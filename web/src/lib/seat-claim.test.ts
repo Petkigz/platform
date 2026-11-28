@@ -98,9 +98,9 @@ describe('what the database and the pages are held to', () => {
     // Nobody is chosen for a reader who has somebody else on the account.
     assert.match(form, /useState\(learners\.length === 0 \? MYSELF : ''\)/u);
     assert.match(form, /disabled=\{busy \|\| who === '' \|\| code\.length < 11\}/u);
-    // What an administrator works with is drawn for an administrator only, marked as English.
+    // What an administrator works with is drawn for an administrator only, in the language its own part is shown in (`seat-desk.test.ts`).
     const seats = read('app/institution/seats/page.tsx');
-    assert.match(seats, /!seats\.isAdmin \?[\s\S]*data-inst-admin[\s\S]*\{\.\.\.english\}[\s\S]*<SeatDesk orders=\{seats\.orders\} \/>/u);
+    assert.match(seats, /!seats\.isAdmin \?[\s\S]*data-inst-admin[\s\S]*\{\.\.\.deskFrame\}[\s\S]*<SeatDesk orders=\{orders\} words=/u);
     assert.match(seats, /if \(seats && !seats\.joined\) redirect\('\/institution'\)/u);
   });
 

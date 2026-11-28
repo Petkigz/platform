@@ -92,6 +92,7 @@ import { CONSOLE } from './console.ts';
 import { SWITCH } from './switch.ts';
 import { TEACH } from './teach.ts';
 import { IADM } from './iadm.ts';
+import { SEAT } from './seat.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -963,6 +964,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   TEACH,
   // What an institution's administrators fill in (`/institution`), on the same rule.
   IADM,
+  // The desk an institution's administrators make and withdraw codes at (`/institution/seats`), on the same rule.
+  SEAT,
 );
 
 /**

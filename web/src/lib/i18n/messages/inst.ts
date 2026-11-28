@@ -15,9 +15,11 @@ import type { Messages } from './en.ts';
  * other. See `UNWRITTEN_WHILE_HELD`.
  *
  * **These are a member's words.** Joining, what joining adds a family to,
- * the counts and leaving are what anybody with an account may meet. The
- * fields an administrator fills in (the name shown, the email domain, the
- * keys) stay in English for now, and `adminEnglish` says so above them.
+ * the counts and leaving are what anybody with an account may meet. What an
+ * administrator works with has parts of its own: the fields (the name shown,
+ * the email domain, the keys) in `iadm.ts`, and making and withdrawing codes
+ * in `seat.ts`. Until both were written those stayed in English and
+ * `adminEnglish` said so above them; since 2026-11-28 no page draws it.
  *
  * **Joining says what it counts before the button.** `joinMeans` is the
  * database's own cohort: the account, and the learners in that account's

@@ -4370,6 +4370,83 @@ export const en = {
   'iadm.eRefused': 'That could not be done. Nothing was changed.',
   'iadm.eUnsure': 'We could not confirm that this was done. Open this page again to see.',
   'iadm.eSignedOut': 'You are signed out. Sign in and try again.',
+  // The desk an institution's administrators make and withdraw codes at, on
+  // `/institution/seats` (2026-11-28). It was the last English block on the
+  // institution pages. A school buys a number of codes: nothing here is
+  // called a seat, because a code is the thing an administrator holds.
+  'seat.what':
+    'A code is one learner on one version of one course. The school buys a number of codes, makes them on this page and gives one to each learner, and whoever uses a code gets the course. The school sees which of its codes were used and when. It is never shown the learner or a name. A school that kept a note of who was given each code can tell whose was used.',
+  'seat.empty':
+    'Your institution has not bought any codes yet. When it does, the order is listed here and you make the codes on this page.',
+  'seat.tBought': 'Codes bought: {count}',
+  'seat.tUsed': 'Codes in use: {count}',
+  'seat.tLeft': 'Codes still to make: {count}',
+  'seat.oVersion': 'Version {number}',
+  'seat.oInvoice': 'Invoice: {reference}',
+  'seat.oRecorded': 'Bought on: {day}',
+  'seat.oMade': 'Codes made: {count}',
+  'seat.oUsed': 'Codes used: {count}',
+  'seat.oWithdrawn': 'Codes withdrawn: {count}',
+  'seat.iLabel': 'How many codes to make now?',
+  'seat.iHelp':
+    'You can make them a few at a time: one class now, the rest later. No more than {max} at once. The codes are shown once, as soon as they are made.',
+  'seat.iDo': 'Make the codes',
+  'seat.iDoing': 'Making the codes…',
+  'seat.iAll': 'Every code on this order has been made.',
+  'seat.nTitle': 'The new codes',
+  'seat.nOnce': 'This is the only time these codes are shown.',
+  'seat.nBody':
+    'Only a fingerprint of each code is kept, so nobody can read one back, the people who run this site included. Print them, copy them or write them down before you leave this page.',
+  'seat.nLost':
+    'A code that is lost cannot be shown again and cannot be made again. Withdraw it in the list below so that nobody who finds it can use it, and write to us.',
+  'seat.nLocked':
+    'Until these codes are hidden nothing else on this page can be done, and the numbers and the list below do not count them yet.',
+  'seat.nCopy': 'Copy all',
+  'seat.nCopied': 'Copied',
+  'seat.nCopyFailed': 'The codes could not be copied. Select them and copy them by hand.',
+  'seat.nPrint': 'Print this page',
+  'seat.nHide': 'I have kept them. Hide them.',
+  'seat.nTail':
+    'Each code works once. Its last four characters stay on this page, so when somebody asks about the code ending {tail}, you can find it in the list below.',
+  'seat.cTitle': 'Codes made so far',
+  'seat.cUnused': 'Not used yet',
+  'seat.cUsed': 'Used',
+  'seat.cWithdrawn': 'Withdrawn',
+  'seat.cWithdrawnUsed': 'Withdrawn after it was used',
+  'seat.cMade': 'Made: {when}',
+  'seat.cUsedOn': 'Used: {when}',
+  'seat.cWhy': 'Why it was withdrawn:',
+  'seat.wOpen': 'Withdraw this code',
+  'seat.wLabel': 'Why is this code being withdrawn?',
+  'seat.wUnused': 'The code will stop working. Nothing else changes.',
+  'seat.wUsed':
+    'This code has been used. Withdrawing it takes the course away from the learner who used it. The work they have already done is kept.',
+  'seat.wKept':
+    'The reason is kept and shown on this page. A withdrawn code is not replaced: no new code is made in its place.',
+  'seat.wDo': 'Withdraw',
+  'seat.wCancel': 'Cancel',
+  'seat.wDone': 'The code was withdrawn.',
+  'seat.wDoneUsed': 'The code was withdrawn, and the learner who used it can no longer open the course.',
+  'seat.wAlready': 'This code had already been withdrawn. Nothing was changed.',
+  'seat.bTitle': 'How a school buys codes',
+  'seat.bBody':
+    'No payment is taken on this site. A school pays by bank transfer or against an invoice, and a member of our staff records the order here with the invoice’s reference. Nothing on this page charges anybody, and nothing on it can give money back.',
+  'seat.bHow':
+    'To buy codes, write to {address} and say which course, how many learners and how the school will pay. When the order has been recorded, it is listed on this page.',
+  'seat.eSignedOut': 'You are signed out. Sign in and try again.',
+  'seat.eNotAdmin': 'Only an administrator of this institution can do that. Nothing was changed.',
+  'seat.eClosed': 'Codes from schools are switched off at the moment. Nothing was changed.',
+  'seat.eOrderGone': 'That order could not be found. No code was made.',
+  'seat.eCodeGone': 'That code could not be found. Nothing was changed.',
+  'seat.eNotEnough':
+    'This order does not have that many codes left to make. No code was made. Look at the number above and try again.',
+  'seat.eCount': 'Type a whole number from {min} to {max}.',
+  'seat.eReason': 'Write why. The reason is kept with the code.',
+  'seat.eRefused': 'That could not be done. Nothing was changed.',
+  'seat.eUnsureIssue':
+    'We do not know whether the codes were made. Look at the list on this page before you try again. If it holds codes you were never shown, they were made and cannot be shown: withdraw them and write to us.',
+  'seat.eUnsureVoid':
+    'We could not confirm that the code was withdrawn. Look at the list on this page before you try again.',
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -21,6 +21,7 @@ import {
   membershipStatusOf,
   type MembershipOutcome,
 } from '@/lib/institution-outcome';
+import { SEAT_ENGLISH, batchOf, isSeatId, seatReasonOf, seatStatusOf, type SeatOutcome } from '@/lib/seat-desk';
 import { generateSeatCode, formatSeatCode, seatCodeTail } from '@/lib/seats';
 
 /**
@@ -280,9 +281,10 @@ export async function POST(request: Request) {
   // Seats
   // -------------------------------------------------------------------------
   //
-  // `recordSeats` is the staff half: an invoice, recorded. `issueSeats` and
-  // `voidSeat` are the school's half. All three go through this one route so a
-  // refusal is turned into a sentence in one place rather than three.
+  // `recordSeats` is the staff half: an invoice, recorded, and it still
+  // answers staff with an English sentence. `issueSeats` and `voidSeat` are
+  // the school's half: answered by name, each name with its own status
+  // (`seat-desk.ts`), and the desk has the sentence in the reader's language.
 
   if (action === 'recordSeats') {
     const institutionId = str(body.institutionId);
@@ -361,33 +363,52 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, ...(data as object) });
   }
 
+  const refuseSeat = (code: SeatOutcome) =>
+    NextResponse.json({ ok: false, code, message: SEAT_ENGLISH[code] }, { status: seatStatusOf(code) });
+
+  /**
+   * One of the school's two functions, asked. A request that could not be
+   * made is an error with no SQLSTATE: whether it was carried out is not
+   * known, and that is what is answered.
+   */
+  const askSeat = async (fn: string, args: Record<string, unknown>) => {
+    const asked = await supabase
+      .rpc(fn, args)
+      .then((r) => r, () => ({ data: null, error: { code: '', message: 'the request could not be made' } }));
+    if (!asked.error) {
+      const data = asked.data && typeof asked.data === 'object' && !Array.isArray(asked.data) ? asked.data : {};
+      return { data: data as Record<string, unknown>, refusal: null };
+    }
+    const code = seatReasonOf(asked.error);
+    if (code === 'refused' || code === 'unconfirmed') {
+      console.error(`institution: ${action} was ${code}:`, asked.error.message);
+    }
+    return { data: null, refusal: refuseSeat(code) };
+  };
+
   if (action === 'issueSeats') {
     const orderId = str(body.orderId);
-    const count = Number(body.count);
-    if (!orderId) return NextResponse.json({ ok: false, message: 'Which order?' }, { status: 400 });
-    if (!Number.isInteger(count) || count < 1 || count > 200) {
-      return NextResponse.json(
-        { ok: false, code: 'codes_out_of_range', message: 'Issue between 1 and 200 codes at a time.' },
-        { status: 400 },
-      );
-    }
+    // An id the database would refuse as malformed is an order that is not there.
+    if (!orderId || !isSeatId(orderId)) return refuseSeat('order_not_found');
+    const count = batchOf(body.count);
+    if (count === null) return refuseSeat('count');
 
     // The codes are made here and never stored. Only a hash and the last four
     // characters cross the wire, exactly as API keys do — so this response is
     // the only place the codes will ever exist.
     const codes = Array.from({ length: count }, () => generateSeatCode((max) => randomInt(max)));
-    const { data, error } = await supabase.rpc('issue_institution_seat_codes', {
+    const { data, refusal } = await askSeat('issue_institution_seat_codes', {
       p_order: orderId,
       p_codes: codes.map((code) => ({
         hash: createHash('sha256').update(code).digest('hex'),
         tail: seatCodeTail(code),
       })),
     });
-    if (error) return fail(error.message);
+    if (refusal) return refusal;
 
     return NextResponse.json({
       ok: true,
-      ...(data as object),
+      issued: typeof data.issued === 'number' ? data.issued : count,
       codes: codes.map(formatSeatCode),
       shownOnce: true,
     });
@@ -395,20 +416,23 @@ export async function POST(request: Request) {
 
   if (action === 'voidSeat') {
     const codeId = str(body.codeId);
+    if (!codeId || !isSeatId(codeId)) return refuseSeat('code_not_found');
     const reason = str(body.reason);
-    if (!codeId) return NextResponse.json({ ok: false, message: 'Which code?' }, { status: 400 });
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
-    const { data, error } = await supabase.rpc('void_institution_seat_code', {
+    if (!reason) return refuseSeat('reason');
+
+    const { data, refusal } = await askSeat('void_institution_seat_code', {
       p_code: codeId,
       p_reason: reason,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    if (refusal) return refusal;
+    // Withdrawing twice is not an error to the database: it changes nothing
+    // the second time and says so, and so does this.
+    return NextResponse.json({
+      ok: true,
+      voided: data.voided === true,
+      alreadyVoided: data.alreadyVoided === true,
+      entitlementRevoked: data.entitlementRevoked === true,
+    });
   }
 
   if (action === 'join' || action === 'leave') {

@@ -45,10 +45,10 @@ import type { Messages } from './en.ts';
  * language, a borrowed word would come out in English inside a block that
  * is not marked as English.
  *
- * Not here, and shown in English, marked as English: the desk on
- * `/institution/seats`. What staff wrote beside a claim, a key's name and
- * the reason it was revoked are what somebody typed, in whatever language
- * they typed it.
+ * Not here: the desk on `/institution/seats`, which has a part of its own
+ * (`seat.`). What staff wrote beside a claim, a key's name and the reason
+ * it was revoked are what somebody typed, in whatever language they typed
+ * it.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/iadm.txt`.

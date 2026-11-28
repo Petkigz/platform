@@ -1,11 +1,14 @@
 import { cookies, headers } from 'next/headers';
 
-import { LOCALE_COOKIE, chooseLocale, formatDateTime, formatNumber, languageShownFor } from '@/lib/i18n';
+import { LOCALE_COOKIE, chooseLocale, formatDateTime, formatDay, formatNumber, languageShownFor } from '@/lib/i18n';
 import type { LocaleCode, translator } from '@/lib/i18n';
 import { DISPLAY_NAME_MAX, DISPLAY_NAME_MIN, KEY_NAME_MAX, KEY_NAME_MIN } from '@/lib/institution-admin';
+import { BATCH_MAX, BATCH_MIN } from '@/lib/seat-desk';
+import type { SeatOrder } from '@/lib/seats';
 import type { ClaimWords } from './claim/claim-form';
 import type { AdminWords } from './institution-console';
 import type { MembershipWords } from './join-button';
+import type { SeatWords } from './seats/seats-desk';
 
 /** The language the institution pages are written in for this reader, and whether that is the one they chose. */
 export async function readerLanguage() {
@@ -180,5 +183,107 @@ export function adminWords(
       refused: t('iadm.eRefused'),
       unconfirmed: t('iadm.eUnsure'),
     },
+  };
+}
+
+/**
+ * What the desk on `/institution/seats` says, in the language the desk is
+ * written in.
+ *
+ * Every name `/api/institution` can answer making codes or withdrawing one
+ * with has a sentence here; not knowing has one for each of the two, because
+ * what to look for afterwards is different.
+ *
+ * Every number, the day an order was bought and the moment a code was made
+ * or used are written here: the numbers in the reader's digits, the day as
+ * it was stored (it has no clock), and each moment in UTC, because the
+ * server knows the reader's language and not their clock, and a moment
+ * written twice in two zones is two different times.
+ */
+export function seatWords(
+  t: ReturnType<typeof translator>,
+  code: LocaleCode,
+  orders: readonly SeatOrder[],
+): SeatWords {
+  const n = (value: number) => formatNumber(code, value);
+  const about: SeatWords['orders'] = {};
+  const codes: SeatWords['codes'] = {};
+  for (const order of orders) {
+    const day = formatDay(code, order.purchasedOn);
+    about[order.orderId] = {
+      version: order.versionNumber === null ? null : t('seat.oVersion', { number: n(order.versionNumber) }),
+      recorded: day ? t('seat.oRecorded', { day }) : null,
+      bought: t('seat.tBought', { count: n(order.seats) }),
+      made: t('seat.oMade', { count: n(order.issued) }),
+      used: t('seat.oUsed', { count: n(order.claimed) }),
+      withdrawn: t('seat.oWithdrawn', { count: n(order.voided) }),
+      left: t('seat.tLeft', { count: n(order.remaining) }),
+    };
+    for (const one of order.codes) {
+      const made = one.issuedAt ? formatDateTime(code, one.issuedAt, 'UTC') : '';
+      const used = one.claimedAt ? formatDateTime(code, one.claimedAt, 'UTC') : '';
+      codes[one.id] = {
+        made: made ? t('seat.cMade', { when: made }) : null,
+        used: used ? t('seat.cUsedOn', { when: used }) : null,
+      };
+    }
+  }
+  return {
+    empty: t('seat.empty'),
+    untitled: t('learn.untitled'),
+    oInvoice: t('seat.oInvoice'),
+    orders: about,
+
+    iLabel: t('seat.iLabel'),
+    iHelp: t('seat.iHelp', { max: n(BATCH_MAX) }),
+    iDo: t('seat.iDo'),
+    iDoing: t('seat.iDoing'),
+    iAll: t('seat.iAll'),
+
+    nTitle: t('seat.nTitle'),
+    nOnce: t('seat.nOnce'),
+    nBody: t('seat.nBody'),
+    nLost: t('seat.nLost'),
+    nLocked: t('seat.nLocked'),
+    nCopy: t('seat.nCopy'),
+    nCopied: t('seat.nCopied'),
+    nCopyFailed: t('seat.nCopyFailed'),
+    nPrint: t('seat.nPrint'),
+    nHide: t('seat.nHide'),
+    nTail: t('seat.nTail'),
+
+    cTitle: t('seat.cTitle'),
+    states: {
+      unused: t('seat.cUnused'),
+      used: t('seat.cUsed'),
+      withdrawn: t('seat.cWithdrawn'),
+      'withdrawn-used': t('seat.cWithdrawnUsed'),
+    },
+    codes,
+    cWhy: t('seat.cWhy'),
+
+    wOpen: t('seat.wOpen'),
+    wLabel: t('seat.wLabel'),
+    wUnused: t('seat.wUnused'),
+    wUsed: t('seat.wUsed'),
+    wKept: t('seat.wKept'),
+    wDo: t('seat.wDo'),
+    wCancel: t('seat.wCancel'),
+    wDone: t('seat.wDone'),
+    wDoneUsed: t('seat.wDoneUsed'),
+    wAlready: t('seat.wAlready'),
+
+    reasons: {
+      not_signed_in: t('seat.eSignedOut'),
+      not_an_admin: t('seat.eNotAdmin'),
+      closed: t('seat.eClosed'),
+      order_not_found: t('seat.eOrderGone'),
+      code_not_found: t('seat.eCodeGone'),
+      not_enough: t('seat.eNotEnough'),
+      count: t('seat.eCount', { min: n(BATCH_MIN), max: n(BATCH_MAX) }),
+      reason: t('seat.eReason'),
+      refused: t('seat.eRefused'),
+    },
+    unsure: { issue: t('seat.eUnsureIssue'), withdraw: t('seat.eUnsureVoid') },
   };
 }

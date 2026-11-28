@@ -330,6 +330,15 @@ for (const [file, key] of [
   ['iadm.ts', 'iadm.kOnce'],
   ['iadm.ts', 'iadm.eUnsure'],
   ['iadm.ts', 'iadm.eDomainTaken'],
+  // The desk an institution's administrators make and withdraw codes at
+  // (2026-11-28). The desk is a script and is handed the reader's words as
+  // properties; that codes are shown once, what withdrawing a used code does
+  // and what is said when nobody knows whether codes were made must be in
+  // the page of one language and in no script.
+  ['seat.ts', 'seat.what'],
+  ['seat.ts', 'seat.nOnce'],
+  ['seat.ts', 'seat.wUsed'],
+  ['seat.ts', 'seat.eUnsureIssue'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

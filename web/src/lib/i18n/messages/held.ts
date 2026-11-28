@@ -144,6 +144,7 @@ export const UNWRITTEN_WHILE_HELD: readonly string[] = [
   'switch',
   'teach',
   'iadm',
+  'seat',
 ];
 
 /** Whether this sentence is deliberately absent from this language's file. */

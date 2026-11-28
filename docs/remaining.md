@@ -700,11 +700,14 @@ written: not a held draft, nothing.
   as English; the pages under `/teach` other than `/teach/apply` are
   still English with no mark. The same day, what an institution's
   administrators fill in on `/institution` (`iadm.`, 64 sentences,
-  unreviewed; sentences about keys and about who may join); the desk for
-  a school's codes, `/institution/seats`, is still English and marked.
+  unreviewed; sentences about keys and about who may join). The same day,
+  the desk for a school's codes on `/institution/seats` (`seat.`, 59
+  sentences, unreviewed; sentences about a code being shown once and about
+  withdrawing one somebody used).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3287 sentences shown, 5.84%, and still prints 6%; with
-  `/teach` it was 5.96% of 3223. What those readers are shown did not get
+  now counts 192 of 3346 sentences shown, 5.74%, and still prints 6%; with
+  the administrators' cards it was 5.84% of 3287, with `/teach` 5.96% of
+  3223. What those readers are shown did not get
   smaller; what is counted got bigger.)* The teacher's class
   manager and the saved-courses list still print the sentence a route
   sends.
@@ -1160,12 +1163,20 @@ written: not a held draft, nothing.
   each refusal, what the school sees and that it can withdraw a code. On
   `/institution/seats` the heading, what a member is told, codes being
   switched off and a read that failed are in the reader's language.
-  **Still English, for every reader:** the whole of an administrator's desk
-  on `/institution/seats` (orders, issuing codes, withdrawing one, how a
-  school buys), marked as English under one sentence saying so, and every
-  sentence the route answers issuing and withdrawing with
-  (`api/institution/route.ts`, not changed and not read again for this). A
-  course's own title.
+  *(2026-11-28)* **The administrator's desk on `/institution/seats` is in
+  the reader's language too** (`messages/seat.ts`, fifty-nine sentences,
+  **read by no speaker**): orders, making codes, withdrawing one, how a
+  school buys. Making and withdrawing are answered by name, and when no
+  answer came the desk says it does not know, not that nothing happened.
+  **Still English, for every reader:** a course's own title, and what
+  staff or an administrator typed (a reference, a note, a reason).
+  **Not checked for the desk:** a real administrator's session, row-level
+  security or the two functions themselves from the app (their refusals
+  are typed into the stand-in; the functions are run by
+  `supabase/tests/institution_seats.test.mjs`, not by this); paper (the
+  print rules are asked about in Chromium's print mode; nothing was
+  printed); the desk in a browser in any language but Arabic and, for one
+  screen, English; Firefox and WebKit.
   **Not built:** a school's name on the page where its code is used (the
   database returns only the course); telling a learner that the school
   withdrew their code, other than the course no longer opening; a way to

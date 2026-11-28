@@ -1657,7 +1657,6 @@ html:has(.policy-notice) { scroll-padding-bottom: 8rem; }
 .inst-file { margin-top: 1rem; }
 .inst-file > p { margin: 0; }
 .inst-code { margin-top: 1.25rem; }
-.inst-english { margin: 0 0 0.75rem; }
 .inst-admin { margin-bottom: 1.25rem; }
 /* The administrator's cards were wider than a phone: a grid column grows to
    its widest item, and an address in a sentence and a status badge had no
@@ -1701,13 +1700,66 @@ html:has(.policy-notice) { scroll-padding-bottom: 8rem; }
 .claim-done > p { margin: 0; }
 .claim-note { margin: 0 0 0.75rem; }
 .claim-links { margin-top: 1.5rem; }
-/* The page the courses an institution bought are listed on. What an
-   administrator works with is one English block; a code, an invoice
-   reference and a course title have no place to break of their own. */
-.seats-admin pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.seats-admin h2, .seats-admin p, .seats-admin li, .seats-admin label { overflow-wrap: anywhere; }
-.seats-admin .lessons li { flex-wrap: wrap; }
+/* The page the courses an institution bought are listed on, and the desk an
+   administrator makes and withdraws codes at. A code, an invoice's reference
+   and a course's title have no place to break of their own; every count is a
+   line of its own; a code is a box inside its order's card with what became
+   of it beside its last four characters. */
+.seats-admin h2, .seats-admin h3, .seats-admin p, .seats-admin li, .seats-admin label { overflow-wrap: anywhere; }
 .seats-admin input { max-width: 100%; }
+.seat-what { max-width: 48rem; margin: 0 0 1rem; }
+.seat-counts, .seat-facts, .seat-codes { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.seat-facts { color: var(--muted); gap: 0.15rem; margin-bottom: 0.75rem; }
+.seat-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.seat-desk > .notice, .seat-desk > .empty { margin: 0; }
+.seat-order { margin: 0; }
+.seat-order > .outline-h { margin-top: 0; }
+.seat-order h2 { margin: 0; font-size: 1.2rem; }
+.seat-order h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; }
+.seat-order .inst-fields { max-width: 36rem; }
+.seat-small { font-size: 0.85rem; }
+.seat-count { width: 7rem; }
+.seat-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+/* A button is as wide as its words here, not as its box: one under every
+   code, each as wide as the list, read as a column of the same thing. */
+.seat-buttons > .btn, .seat-code > .btn { width: auto; max-width: 100%; margin-top: 0; }
+.seat-new { margin: 1rem 0 0; }
+.seat-new:focus { outline: 2px solid var(--green-600); outline-offset: 2px; }
+.seat-new > h3 { margin: 0 0 0.5rem; }
+.seat-new > p { margin: 0.5rem 0 0; }
+.seat-new > p:empty { display: none; }
+.seat-sheet { font-size: 1rem; line-height: 1.8; letter-spacing: 0.05em; }
+.seat-codes { gap: 0.6rem; margin-bottom: 0; }
+.seat-code { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; }
+.seat-code > p { margin: 0.25rem 0 0; }
+.seat-code > .btn, .seat-code > .inst-fields, .seat-code > .notice { margin: 0.6rem 0 0; }
+/* One under every code: said a little smaller than the button that makes codes. */
+.seat-open { font-size: 0.95rem; }
+.seat-code-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.seat-code-head > code { font-size: 1rem; letter-spacing: 0.05em; }
+.seat-note > p { margin: 0 0 0.35rem; }
+.seat-buy { max-width: 48rem; }
+.seat-buy > p:last-child { margin-bottom: 0; }
+/* New codes, on paper. "Print this page" is pressed to get the codes onto a
+   sheet somebody will cut up or read from, so the sheet holds which course
+   they are for, the codes and what to know about them: not the site's header
+   and footer, the other orders, the codes made before, or any button. */
+@media print {
+  body:has(.seat-new) { background: #fff; }
+  body:has(.seat-new) .masthead,
+  body:has(.seat-new) footer,
+  body:has(.seat-new) .no-print,
+  body:has(.seat-new) .crumbs,
+  .seats-admin:has(.seat-new) > :not(.seat-desk),
+  .seat-desk:has(.seat-new) > :not(.seat-new):not(:has(.seat-new)),
+  .seat-order:has(.seat-new) > :not(.outline-h):not(.seat-facts):not(.seat-new),
+  .seat-new > .seat-buttons,
+  .seat-new > [role="status"] { display: none !important; }
+  body:has(.seat-new) main { margin: 0; padding: 0; }
+  .seat-order:has(.seat-new) { border: 0; box-shadow: none; padding: 0; }
+  .seat-new { border: 0; background: none; padding: 0; margin: 0; }
+  .seat-sheet { font-size: 14pt; line-height: 2; border: 1px solid #000; background: none; white-space: pre; break-inside: auto; }
+}
 
 /* The page that asks to teach. One column; what a person typed keeps its
    line breaks and wraps wherever it must, because a web address and a

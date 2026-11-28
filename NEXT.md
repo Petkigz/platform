@@ -11744,9 +11744,9 @@ started: recitation correction, native apps, push notifications.
   refusals. The sentences about a key say what a school's own systems can
   read and that a key cannot be shown twice; the ones about a domain say
   who may join. A wrong one misleads an administrator about access.
-  *Still English:* `/institution/seats` (the desk an administrator hands
-  codes out from; marked as English under one sentence saying so), the
-  headings inside the file, and whatever staff or an administrator typed.
+  *Still English:* the headings inside the file, and whatever staff or an
+  administrator typed. (`/institution/seats` was, when this was written;
+  see the next entry.)
   *What changed besides the words.* (1) **The route answers the four
   writes by name**, each name with its own status (401 signed out, 403
   not an administrator, 404 no such key, 409 switched off, taken or
@@ -11821,3 +11821,79 @@ started: recitation correction, native apps, push notifications.
   not touched; `/institution/seats`. `/admin/panels`,
   `/admin/reviewers`, `/admin/course-reviews` and the other staff pages
   are still English, with no mark.
+- **The desk an institution's administrators make and withdraw codes at,
+  `/institution/seats`, is in the reader's language (2026-11-28, sixth
+  unit).** *From the catalogue* (`seat.`, 59 sentences, the twenty-seven
+  languages, **read by no speaker**): what a code is and what a school
+  sees, three totals, each order's five counts, the box for making codes,
+  the new codes and what to do with them, each code's state, withdrawing
+  one, how a school buys, and a sentence for each of ten refusals. Some of
+  these say what a school can rely on: that a code is shown once and only
+  its fingerprint is kept, that a withdrawn code cannot be used, that
+  withdrawing a code somebody used takes the course from that learner. A
+  wrong one misleads an administrator about a learner's access. Nothing is
+  called a seat any more: a school buys, makes, gives out and withdraws
+  codes. `inst.adminEnglish` ("the parts below are in English") is drawn
+  by no page now and is still in the catalogue, unused.
+  *Still English:* a course's title and what staff or an administrator
+  typed; `/admin/institutions`, where staff record an order.
+  *What changed besides the words.* (1) **The route answers making and
+  withdrawing by name**, each with its own status (401 signed out, 403 not
+  an administrator, 404 no such order or code, 409 switched off or not
+  that many left, 422 not a number from 1 to 200 or no reason, 500
+  refused, 502 no answer). Before, every refusal was a 400 with an
+  English sentence, a lost connection read as a refusal, and whatever
+  else the database returned was passed on. (2) **No answer is
+  said as not knowing.** The codes are made in the route and only their
+  fingerprints stored, so codes whose answer was lost exist and cannot be
+  shown: the desk says to look at the list and to withdraw what nobody
+  holds, not to try again. (3) **A count typed in any script the site
+  writes numbers in is read** (`readDigits()`), so the number printed above
+  the box can be typed into it; more than is left is refused on the page
+  before anything is asked. (4) **While new codes are on the screen** the
+  rest of the page cannot be pressed, the page is not read again (reading
+  it again is what would lose them), and closing or reloading the tab
+  asks first. (5) **Print** now prints the codes: the course, the codes
+  and what to know about them, without the site's header and footer, the
+  buttons and the codes made before. Before, it printed the whole page.
+  (6) A course with no title is said as "untitled" in the reader's
+  language, not as the English "A course". (7) Dates of use are written
+  in UTC and say so; the server's own clock no longer decides the day.
+  *Checked by:* `seat-desk.test.ts` (eleven tests: the part in twenty-seven
+  languages, the names against what the migration's two functions raise
+  and do, the route and the desk by their source);
+  `scripts/seats-route-smoke.mjs` in CI against a stand-in API with the
+  server's clock set away from UTC: the administrator's page whole in
+  English and in Arabic with no English but what was typed, Persian
+  digits, a held language in English; a number typed five ways; twelve
+  refusals of making and six of withdrawing; no answer three ways; that
+  the database is sent a fingerprint and four characters and never a
+  code. With a browser (the responsive workflow): the page in English,
+  Arabic and Tamil at 320, 390 and 1440 pixels; in Arabic at 390, making,
+  copying, printing (asked about in print mode, not on paper), reloading,
+  hiding and withdrawing, each form sent twice in one instant, the
+  connection cut; in English at 320, twenty codes and a title, reference,
+  note and reason of sixty unbroken letters. Thirteen assertions were
+  proved by breaking the code and watching the smoke fail (UTC, passing
+  on the database's own fields, an id's shape, a lost answer called a
+  refusal, reading the page with the codes on it, asking before leaving,
+  an answer without codes, a message whose place is gone, more than is
+  left, reading again with no connection, the second request, the long
+  word, the printed sheet); nothing else was. **Two of those passed while
+  broken until the smoke was made stricter:** a double click never
+  reached the guard because the button was already grey, so the form is
+  now sent twice in one instant; and nothing typed was long enough to
+  need the rule that breaks a long word.
+  *Looked at, drawn (Chromium in the sandbox, Noto fonts put in by
+  hand):* the administrator's page in English at 1440 and in Arabic at
+  390, the new codes in Arabic at 390 and in English at 320. The buttons
+  under each code were as wide as the list and are now as wide as their
+  words. The other pictures (Tamil, the member's page, a withdrawal half
+  done, the refusals) **were not looked at**, and no printed sheet was.
+  **Not done:** read by anybody who speaks any of the languages; a real
+  administrator's session, row-level security or the two functions from
+  the app (the stand-in's refusals and SQLSTATEs are typed into the
+  smoke); the desk in a browser in the other twenty-five languages or
+  with the largest text; Firefox and WebKit; a printer. `/admin/panels`,
+  `/admin/reviewers`, `/admin/course-reviews`, `/admin/institutions` and
+  the other staff pages are still English, with no mark.

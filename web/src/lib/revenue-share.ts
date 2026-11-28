@@ -52,13 +52,12 @@ export function validateRevenueShare(percent: unknown, reason: unknown): Revenue
 const DIGIT_ZEROS = [0x0660, 0x06f0, 0x0966, 0x09e6, 0x0be6, 0x0e50, 0x1040, 0xff10];
 
 /**
- * What the owner typed as a percentage, read as a whole number from 0 to 100,
- * or null. Persian, Dari, Bengali and Nepali readers are shown their own
- * digits on this page, so "۴۰" and "४०" are read as 40. Nothing else is
- * forgiven: no sign, no point, no space inside, and no digit of a script that
- * is not listed above, because a guess at a number is not a number.
+ * What was typed, as the digits 0 to 9, or null when anything in it is not a
+ * digit of one of the sets above. Blanks at the ends are dropped. Nothing
+ * else is forgiven: no sign, no point, no space inside, and no digit of a
+ * script that is not listed, because a guess at a number is not a number.
  */
-export function readPercent(typed: string): number | null {
+export function readDigits(typed: string): string | null {
   let digits = '';
   for (const character of typed.trim()) {
     const point = character.codePointAt(0)!;
@@ -70,7 +69,17 @@ export function readPercent(typed: string): number | null {
     if (zero === undefined) return null;
     digits += String(point - zero);
   }
-  if (!/^[0-9]{1,3}$/.test(digits)) return null;
+  return digits;
+}
+
+/**
+ * What the owner typed as a percentage, read as a whole number from 0 to 100,
+ * or null. Persian, Dari, Bengali and Nepali readers are shown their own
+ * digits on this page, so "۴۰" and "४०" are read as 40.
+ */
+export function readPercent(typed: string): number | null {
+  const digits = readDigits(typed);
+  if (digits === null || !/^[0-9]{1,3}$/.test(digits)) return null;
   const value = Number(digits);
   return value <= 100 ? value : null;
 }
