@@ -5,12 +5,12 @@ import { redirect } from 'next/navigation';
 import { Say } from '@/components/say';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
-import { formatDateTime, formatNumber, translator } from '@/lib/i18n';
+import { formatDateTime, formatNumber, languageShownFor, translator } from '@/lib/i18n';
 import { parseMyInstitution, parseReport, reportCsv, safeLogoUrl, type InstitutionReport } from '@/lib/institution';
 import { reportWindowOf } from '@/lib/institution-outcome';
 import { InstitutionConsole } from './institution-console';
 import { JoinInstitution, LeaveInstitution } from './join-button';
-import { READ_FAILED, membershipWords, readerLanguage } from './reader';
+import { READ_FAILED, adminWords, membershipWords, readerLanguage } from './reader';
 import { ReportFile } from './report-file';
 
 export const dynamic = 'force-dynamic';
@@ -29,10 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
  * database (`my_institution()` returns no domains or keys to a member)
  * rather than by hiding a button.
  *
- * **What a member meets is in their language**: whether they can join and
- * what joining adds their family to, the counts, and leaving. The fields an
- * administrator fills in are drawn for an administrator only, in English for
- * now, inside a block marked as English, under a sentence that says so.
+ * **Both halves are in the reader's language**: whether they can join and
+ * what joining adds their family to, the counts, leaving, and the fields an
+ * administrator fills in, which are drawn for an administrator only and are
+ * a catalogue part of their own (`iadm.`). The page the link above those
+ * fields leads to, `/institution/seats`, still has a desk in English.
  *
  * **Joining says what it counts before the button.** The report's cohort is
  * a member account's own learner and every other learner in that family, so
@@ -148,8 +149,12 @@ export default async function InstitutionPage({
     }
   }
   const count = (value: number) => <strong>{formatNumber(locale, value)}</strong>;
-  // What an administrator fills in is English, whatever the page is in.
-  const english = shown.code === 'en' ? {} : { lang: 'en', dir: 'ltr' as const };
+  // What an administrator fills in is a part of its own. Were it held for a
+  // language the rest of this page is written in, the block says which
+  // language it is in.
+  const admin = languageShownFor(locale, 'iadm');
+  const ta = translator(admin.code);
+  const adminFrame = admin.code !== shown.code ? { lang: admin.code, dir: admin.dir } : {};
 
   return (
     <div className="page wide inst-page" {...frame}>
@@ -255,17 +260,12 @@ export default async function InstitutionPage({
       )}
 
       {isAdmin && (
-        <>
-          {shown.code !== 'en' && <p className="muted inst-english">{t('inst.adminEnglish')}</p>}
-          <div className="inst-admin" data-inst-admin {...english}>
-            <p className="muted">
-              <Link href="/institution/seats">Seats</Link> — the courses this institution has bought,
-              the codes to hand out, and which have been claimed. A seat is one learner for one
-              course. The school sees which of its codes were claimed and when, never the learner.
-            </p>
-            <InstitutionConsole board={board} />
-          </div>
-        </>
+        <div className="inst-admin" data-inst-admin {...adminFrame}>
+          <p className="muted">
+            <Link href="/institution/seats">{ta('iadm.lSeats')}</Link> — {ta('iadm.nSeats')}
+          </p>
+          <InstitutionConsole board={board} words={adminWords(ta, admin.code, board.keys)} />
+        </div>
       )}
 
       <section className="card inst-card" data-inst-leave>

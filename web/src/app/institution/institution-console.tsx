@@ -1,16 +1,94 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 
+import { Say } from '@/components/say';
+import { ACCENTS, dnsRecord, safeLogoUrl, type MyInstitution } from '@/lib/institution';
 import {
-  ACCENTS,
-  SSO_NOTICE,
-  describeDomainStatus,
-  dnsRecord,
-  safeLogoUrl,
-  type MyInstitution,
-} from '@/lib/institution';
+  DISPLAY_NAME_MAX,
+  KEY_NAME_MAX,
+  LOGO_URL_MAX,
+  REASON_MAX,
+  TAGLINE_MAX,
+  adminOutcomeOf,
+  type AdminOutcome,
+} from '@/lib/institution-admin';
+
+/** What the three cards say, already in the reader's language. */
+export type AdminWords = {
+  bTitle: string;
+  bBody: string;
+  bLogoAlt: string;
+  bName: string;
+  bTagline: string;
+  bTaglineExample: string;
+  bTone: string;
+  /** The five tones by the name the database keeps. */
+  tones: Record<string, string>;
+  bLogo: string;
+  /** Has a `{scheme}` gap. */
+  bLogoHelp: string;
+  save: string;
+  saving: string;
+  saved: string;
+
+  dTitle: string;
+  dBody: string;
+  dLabel: string;
+  dClaim: string;
+  dClaiming: string;
+  dClaimed: string;
+  dNone: string;
+  /** The four states of a claim by the name the database keeps. */
+  statuses: Record<string, string>;
+  dRecord: string;
+  dNote: string;
+
+  kTitle: string;
+  /** Has `{endpoint}` and `{header}` gaps. */
+  kBody: string;
+  kName: string;
+  kNameExample: string;
+  kCreate: string;
+  kCreating: string;
+  kCreated: string;
+  kOnce: string;
+  kNone: string;
+  kActive: string;
+  kRevoked: string;
+  /** "Last used: …" for each key that has been used, by the key's id, the moment already written. */
+  used: Record<string, string>;
+  kNeverUsed: string;
+  kRevokedWhy: string;
+  kNoReason: string;
+  kWhy: string;
+  kWhyExample: string;
+  kRevoke: string;
+  kRevokedDone: string;
+
+  /** A sentence for every name the route answers with; `logo` has a `{scheme}` gap and `domain` an `{example}` gap. */
+  reasons: Record<AdminOutcome, string>;
+};
+
+type Said = { where: string; tone: 'ok' | 'warn' | 'error'; text: string };
+
+/** Names a sentence leaves a gap for: they are the same in every language and read left to right. */
+const NAMES: Record<string, ReactNode> = {
+  scheme: <code dir="ltr">https://</code>,
+  example: <bdi dir="ltr">school.example</bdi>,
+  endpoint: <code dir="ltr">GET /api/institution/v1/report?from=&amp;to=</code>,
+  header: <code dir="ltr">Authorization: Bearer ayi_…</code>,
+};
+
+/**
+ * What is typed reads its own way, whatever the page: a school's English name
+ * on an Arabic page, an Arabic one on an English page. Empty, a box stands as
+ * the page does, so the example in it reads the right way.
+ */
+function ownWay(value: string): 'auto' | undefined {
+  return value === '' ? undefined : 'auto';
+}
 
 /**
  * The fields an institution's administrators fill in.
@@ -20,21 +98,31 @@ import {
  * card says a claim is not a verified domain and that staff check the record.
  * The key card shows the secret once and then cannot show it again.
  *
- * **Administrators only, and in English for now.** The page draws this only
- * for an administrator, inside a block marked as English, under a sentence in
- * the reader's language that says so. What every member meets (joining, the
- * counts, leaving) is on the page itself, in their language.
+ * **Administrators only, and in the reader's language.** The page draws this
+ * only for an administrator and hands it its words, because the catalogue
+ * stays on the server. What staff wrote beside a claim, and the reason and
+ * the names an administrator typed, are whatever was typed.
  *
- * The domain card used to be drawn for every member. `my_institution()`
- * gives a member no domains at all, so the card told them "No domain has
- * been claimed" about an institution whose domain they had just joined by.
+ * **A refusal is a name.** The route answers `{ ok: false, code }` with that
+ * name's own status and `words.reasons` has the sentence. A name that arrives
+ * with another status, no name, or no answer at all is `unconfirmed`: the
+ * card says it does not know and the page is read again. A request that got
+ * no answer may still have been carried out, so it is never called a failure
+ * to connect; the page is not read again then, as there is likely nothing to
+ * read it from, and what was typed stays where it is.
+ *
+ * **One request at a time.** A second press while one is being answered asks
+ * nothing: two presses on "Create a key" made two keys and showed one.
+ *
+ * What a card says is drawn inside that card, beside the button that was
+ * pressed. It used to be drawn once, above all three.
  */
-export function InstitutionConsole({ board }: { board: MyInstitution }) {
+export function InstitutionConsole({ board, words }: { board: MyInstitution; words: AdminWords }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const inFlight = useRef(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [said, setSaid] = useState<Said | null>(null);
 
   const [displayName, setDisplayName] = useState(board.branding?.displayName ?? '');
   const [tagline, setTagline] = useState(board.branding?.tagline ?? '');
@@ -48,179 +136,235 @@ export function InstitutionConsole({ board }: { board: MyInstitution }) {
 
   const isAdmin = board.role === 'admin';
   const logo = safeLogoUrl(board.branding?.logoUrl ?? null);
+  const locked = busy !== null || pending;
 
-  async function call(body: Record<string, unknown>, key: string): Promise<Record<string, unknown> | null> {
-    setBusy(key);
-    setError(null);
-    setDone(null);
+  /** Asks the route for one thing. Answers what came back on success, and null (having said why) otherwise. */
+  async function ask(body: Record<string, unknown>, where: string): Promise<Record<string, unknown> | null> {
+    if (inFlight.current) return null;
+    inFlight.current = true;
+    setBusy(where);
+    setSaid(null);
+
+    let status = 0;
+    let json: Record<string, unknown> | null = null;
+    let answered = true;
     try {
       const res = await fetch('/api/institution', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const out = (await res.json()) as Record<string, unknown> & { ok?: boolean; message?: string };
-      if (!out.ok) {
-        setError(out.message ?? 'That did not work.');
-        return null;
-      }
-      startTransition(() => router.refresh());
-      return out;
+      status = res.status;
+      json = (await res.json().catch(() => null)) as Record<string, unknown> | null;
     } catch {
-      setError('The request could not be sent. Nothing changed.');
-      return null;
-    } finally {
-      setBusy(null);
+      // No answer. Whether it was done is not something this page knows.
+      answered = false;
     }
+    inFlight.current = false;
+    setBusy(null);
+
+    if (status >= 200 && status < 300 && json?.ok === true) {
+      startTransition(() => router.refresh());
+      return json;
+    }
+    const named = status >= 400 ? adminOutcomeOf(status, json?.code) : 'unconfirmed';
+    const tone = named === 'unconfirmed' || named === 'refused' || named === 'closed' ? 'warn' : 'error';
+    setSaid({ where, tone, text: words.reasons[named] });
+    // The page may be behind what the database holds: read it again. Not when
+    // nothing answered: with no connection Next gives up on reading and loads
+    // the address afresh, which puts the browser's own "no internet" page
+    // where this one was, with everything that was typed gone.
+    const behind =
+      named === 'unconfirmed' || named === 'key_not_found' || named === 'already_revoked' || named === 'closed';
+    if (behind && answered) startTransition(() => router.refresh());
+    return null;
+  }
+
+  /** What was last said, if it was said about this card. */
+  function about(where: string) {
+    if (!said || said.where !== where) return null;
+    return (
+      <div
+        className={said.tone === 'ok' ? 'notice' : `notice ${said.tone}`}
+        role={said.tone === 'error' ? 'alert' : 'status'}
+        data-iadm-said={said.tone}
+      >
+        <Say text={said.text} parts={NAMES} />
+      </div>
+    );
+  }
+
+  async function saveBranding(event: FormEvent) {
+    event.preventDefault();
+    const out = await ask({ action: 'branding', displayName, tagline, accent, logoUrl }, 'branding');
+    if (out) setSaid({ where: 'branding', tone: 'ok', text: words.saved });
+  }
+
+  async function claimDomain(event: FormEvent) {
+    event.preventDefault();
+    if (domain.trim() === '') return;
+    const out = await ask({ action: 'claim', domain }, 'claim');
+    if (out) {
+      setDomain('');
+      setSaid({ where: 'claim', tone: 'ok', text: words.dClaimed });
+    }
+  }
+
+  async function createKey(event: FormEvent) {
+    event.preventDefault();
+    if (keyName.trim() === '') return;
+    const out = await ask({ action: 'createKey', name: keyName }, 'createKey');
+    if (!out) return;
+    if (typeof out.key !== 'string' || out.key === '') {
+      // Said to be done, with no key in the answer: a key may exist that nobody was shown.
+      setSaid({ where: 'createKey', tone: 'warn', text: words.reasons.unconfirmed });
+      return;
+    }
+    setNewKey(out.key);
+    setKeyName('');
+    setSaid({ where: 'createKey', tone: 'ok', text: words.kCreated });
+  }
+
+  async function revokeKey(event: FormEvent, keyId: string) {
+    event.preventDefault();
+    const where = `revoke:${keyId}`;
+    const out = await ask({ action: 'revokeKey', keyId, reason: reasons[keyId] ?? '' }, where);
+    if (out) setSaid({ where, tone: 'ok', text: words.kRevokedDone });
   }
 
   return (
     <div className="stack">
-      {error && (
-        <div className="notice error" role="alert">
-          {error}
-        </div>
-      )}
-      {done && (
-        <div className="notice" role="status">
-          {done}
-        </div>
-      )}
-
       {board.flags.branding && isAdmin && (
-        <section className="card">
-          <h2 style={{ marginTop: 0 }}>How it looks</h2>
-          <p className="muted">
-            Your name, a line about you, a tone and a logo. The tone is one of five because this
-            platform is white and green on purpose — there is no colour picker, and no upload: the
-            logo is a link to a file you already host.
-          </p>
+        <section className="card" data-iadm-card="branding">
+          <h2>{words.bTitle}</h2>
+          <p className="muted">{words.bBody}</p>
 
           {logo && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt="The institution’s logo" style={{ maxHeight: '64px', marginBottom: '0.75rem' }} />
+            <img src={logo} alt={words.bLogoAlt} className="inst-logo" />
           )}
 
-          <div className="stack" style={{ gap: '0.5rem' }}>
-            <label htmlFor="brand-name">Display name</label>
+          <form className="inst-fields" onSubmit={saveBranding} data-iadm-form="branding">
+            <label htmlFor="brand-name">{words.bName}</label>
             <input
               id="brand-name"
+              dir={ownWay(displayName)}
               value={displayName}
-              maxLength={120}
+              maxLength={DISPLAY_NAME_MAX}
               onChange={(event) => setDisplayName(event.target.value)}
-              disabled={busy === 'branding' || pending}
+              disabled={locked}
             />
 
-            <label htmlFor="brand-tagline">One line about the institution</label>
+            <label htmlFor="brand-tagline">{words.bTagline}</label>
             <input
               id="brand-tagline"
+              dir={ownWay(tagline)}
               value={tagline}
-              maxLength={200}
+              maxLength={TAGLINE_MAX}
               onChange={(event) => setTagline(event.target.value)}
-              disabled={busy === 'branding' || pending}
-              placeholder="Quran and Arabic, every evening"
+              disabled={locked}
+              placeholder={words.bTaglineExample}
             />
 
-            <label htmlFor="brand-accent">Tone</label>
+            <label htmlFor="brand-accent">{words.bTone}</label>
             <select
               id="brand-accent"
               value={accent}
               onChange={(event) => setAccent(event.target.value)}
-              disabled={busy === 'branding' || pending}
+              disabled={locked}
             >
               {ACCENTS.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {words.tones[option.value] ?? option.value}
                 </option>
               ))}
             </select>
 
-            <label htmlFor="brand-logo">Logo address (https)</label>
+            <label htmlFor="brand-logo">{words.bLogo}</label>
             <input
               id="brand-logo"
-              type="url"
+              dir="ltr"
+              inputMode="url"
+              autoCapitalize="none"
+              spellCheck={false}
               value={logoUrl}
-              maxLength={500}
+              maxLength={LOGO_URL_MAX}
               onChange={(event) => setLogoUrl(event.target.value)}
-              disabled={busy === 'branding' || pending}
+              disabled={locked}
               placeholder="https://"
+              aria-describedby="brand-logo-help"
             />
+            <p className="muted" id="brand-logo-help">
+              <Say text={words.bLogoHelp} parts={NAMES} />
+            </p>
 
-            <button
-              type="button"
-              className="btn"
-              disabled={busy === 'branding' || pending}
-              onClick={async () => {
-                const out = await call(
-                  { action: 'branding', displayName, tagline, accent, logoUrl },
-                  'branding',
-                );
-                if (out) setDone('Saved.');
-              }}
-            >
-              {busy === 'branding' ? 'Saving…' : 'Save'}
+            <button type="submit" className="btn" disabled={locked} aria-busy={busy === 'branding'}>
+              {busy === 'branding' ? words.saving : words.save}
             </button>
-          </div>
+            {about('branding')}
+          </form>
         </section>
       )}
 
       {board.flags.sso && isAdmin && (
-        <section className="card">
-          <h2 style={{ marginTop: 0 }}>Your domain</h2>
-          <p className="muted">{SSO_NOTICE}</p>
+        <section className="card" data-iadm-card="domain">
+          <h2>{words.dTitle}</h2>
+          <p className="muted">{words.dBody}</p>
 
-          <div className="row" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
-            <label htmlFor="claim-domain" className="eyebrow" style={{ alignSelf: 'center' }}>
-              Domain
-            </label>
+          <form className="inst-fields" onSubmit={claimDomain} data-iadm-form="claim">
+            <label htmlFor="claim-domain">{words.dLabel}</label>
             <input
               id="claim-domain"
+              dir="ltr"
+              inputMode="url"
+              autoCapitalize="none"
+              spellCheck={false}
               value={domain}
+              maxLength={300}
               onChange={(event) => setDomain(event.target.value)}
               placeholder="school.example"
-              disabled={busy === 'claim' || pending}
-              style={{ flex: '1 1 16rem' }}
+              disabled={locked}
             />
             <button
-              type="button"
+              type="submit"
               className="btn secondary"
-              disabled={busy === 'claim' || pending || domain.trim() === ''}
-              onClick={async () => {
-                const out = await call({ action: 'claim', domain }, 'claim');
-                if (out) {
-                  setDone(
-                    'Claimed. Publish the TXT record below, and a staff member will check it. ' +
-                      'Until they do, nobody can join by this domain.',
-                  );
-                  setDomain('');
-                }
-              }}
+              disabled={locked || domain.trim() === ''}
+              aria-busy={busy === 'claim'}
             >
-              {busy === 'claim' ? 'Claiming…' : 'Claim this domain'}
+              {busy === 'claim' ? words.dClaiming : words.dClaim}
             </button>
-          </div>
+            {about('claim')}
+          </form>
 
           {board.domains.length === 0 ? (
-            <p className="muted">No domain has been claimed.</p>
+            <p className="muted" data-iadm-none="domains">
+              {words.dNone}
+            </p>
           ) : (
-            <div className="stack" style={{ marginTop: '0.75rem' }}>
+            <div className="stack inst-rows">
               {board.domains.map((row) => (
-                <div key={row.id} className="card" style={{ margin: 0 }}>
-                  <div className="outline-h" style={{ marginTop: 0 }}>
-                    <strong>{row.domain}</strong>
+                <div key={row.id} className="card" data-iadm-domain={row.status}>
+                  <div className="outline-h">
+                    <strong>
+                      <bdi dir="ltr">{row.domain}</bdi>
+                    </strong>
                     <span className={row.status === 'verified' ? 'badge ok' : 'badge neutral'}>
-                      {describeDomainStatus(row.status)}
+                      {words.statuses[row.status] ?? row.status}
                     </span>
                   </div>
                   {row.claimToken && (
                     <>
-                      <p className="muted" style={{ marginBottom: '0.25rem' }}>
-                        Add this as a TXT record at your domain, then ask the owner to check it:
-                      </p>
-                      <pre style={{ overflowX: 'auto', margin: 0 }}>{dnsRecord(row.claimToken)}</pre>
+                      <p className="muted">{words.dRecord}</p>
+                      <pre dir="ltr" className="inst-pre">
+                        {dnsRecord(row.claimToken)}
+                      </pre>
                     </>
                   )}
-                  {row.note && <p className="muted">Staff note: {row.note}</p>}
+                  {row.note && (
+                    <p className="muted">
+                      {words.dNote} <bdi>{row.note}</bdi>
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -229,100 +373,96 @@ export function InstitutionConsole({ board }: { board: MyInstitution }) {
       )}
 
       {board.flags.api && isAdmin && (
-        <section className="card">
-          <h2 style={{ marginTop: 0 }}>Keys for your own systems</h2>
+        <section className="card" data-iadm-card="keys">
+          <h2>{words.kTitle}</h2>
           <p className="muted">
-            One endpoint: <code>GET /api/institution/v1/report?from=&amp;to=</code> with{' '}
-            <code>Authorization: Bearer ayi_…</code>. It returns exactly the counts on this page. A
-            key is shown once — only its hash is stored, so it cannot be shown again — and it stops
-            working the moment you revoke it. There are no webhooks: nothing here can call you.
+            <Say text={words.kBody} parts={NAMES} />
           </p>
 
-          <div className="row" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
-            <label htmlFor="key-name" className="eyebrow" style={{ alignSelf: 'center' }}>
-              Name
-            </label>
+          <form className="inst-fields" onSubmit={createKey} data-iadm-form="createKey">
+            <label htmlFor="key-name">{words.kName}</label>
             <input
               id="key-name"
+              dir={ownWay(keyName)}
               value={keyName}
-              maxLength={80}
+              maxLength={KEY_NAME_MAX}
               onChange={(event) => setKeyName(event.target.value)}
-              placeholder="Nightly export"
-              disabled={busy === 'createKey' || pending}
-              style={{ flex: '1 1 16rem' }}
+              placeholder={words.kNameExample}
+              disabled={locked}
             />
             <button
-              type="button"
+              type="submit"
               className="btn secondary"
-              disabled={busy === 'createKey' || pending || keyName.trim() === ''}
-              onClick={async () => {
-                const out = await call({ action: 'createKey', name: keyName }, 'createKey');
-                if (out && typeof out.key === 'string') {
-                  setNewKey(out.key);
-                  setKeyName('');
-                  setDone('Key created. Copy it now — it will not be shown again.');
-                }
-              }}
+              disabled={locked || keyName.trim() === ''}
+              aria-busy={busy === 'createKey'}
             >
-              {busy === 'createKey' ? 'Creating…' : 'Create a key'}
+              {busy === 'createKey' ? words.kCreating : words.kCreate}
             </button>
-          </div>
+            {about('createKey')}
+          </form>
 
           {newKey && (
-            <div className="notice warn" style={{ marginTop: '0.75rem' }}>
-              <strong>This is the only time the key is shown.</strong>
-              <pre style={{ overflowX: 'auto', margin: '0.5rem 0 0' }}>{newKey}</pre>
+            <div className="notice warn" data-iadm-key>
+              <strong>{words.kOnce}</strong>
+              <pre dir="ltr" className="inst-pre">
+                {newKey}
+              </pre>
             </div>
           )}
 
           {board.keys.length === 0 ? (
-            <p className="muted">No keys yet.</p>
+            <p className="muted" data-iadm-none="keys">
+              {words.kNone}
+            </p>
           ) : (
-            <div className="stack" style={{ marginTop: '0.75rem' }}>
+            <div className="stack inst-rows">
               {board.keys.map((key) => (
-                <div key={key.id} className="card" style={{ margin: 0 }}>
-                  <div className="outline-h" style={{ marginTop: 0 }}>
-                    <strong>{key.name}</strong>
+                <div key={key.id} className="card" data-iadm-row={key.revokedAt ? 'revoked' : 'active'}>
+                  <div className="outline-h">
+                    <strong>
+                      <bdi>{key.name}</bdi>
+                    </strong>
                     <span className={key.revokedAt ? 'badge neutral' : 'badge ok'}>
-                      {key.revokedAt ? 'Revoked' : 'Working'}
+                      {key.revokedAt ? words.kRevoked : words.kActive}
                     </span>
                   </div>
                   <p className="meta">
-                    <code>ayi_{key.prefix}_…</code> · last used{' '}
-                    {key.lastUsedAt ? new Date(key.lastUsedAt).toLocaleString('en-GB') : 'never'}
+                    <code dir="ltr">ayi_{key.prefix}_…</code>
                   </p>
+                  <p className="meta">{words.used[key.id] ?? words.kNeverUsed}</p>
                   {key.revokedAt ? (
-                    <p className="muted">Revoked: {key.revokedReason ?? 'no reason recorded'}</p>
+                    <p className="muted">
+                      {words.kRevokedWhy} <bdi>{key.revokedReason ?? words.kNoReason}</bdi>
+                    </p>
                   ) : (
-                    <>
-                      <label htmlFor={`revoke-${key.id}`}>Why is this key being revoked?</label>
+                    <form
+                      className="inst-fields"
+                      onSubmit={(event) => revokeKey(event, key.id)}
+                      data-iadm-form="revokeKey"
+                    >
+                      <label htmlFor={`revoke-${key.id}`}>{words.kWhy}</label>
                       <input
                         id={`revoke-${key.id}`}
+                        dir={ownWay(reasons[key.id] ?? '')}
                         value={reasons[key.id] ?? ''}
-                        maxLength={500}
+                        maxLength={REASON_MAX}
                         onChange={(event) =>
                           setReasons((current) => ({ ...current, [key.id]: event.target.value }))
                         }
-                        disabled={busy === `revoke:${key.id}` || pending}
-                        placeholder="Laptop lost"
+                        disabled={locked}
+                        placeholder={words.kWhyExample}
                       />
                       <button
-                        type="button"
+                        type="submit"
                         className="btn secondary"
-                        style={{ marginTop: '0.5rem' }}
-                        disabled={busy === `revoke:${key.id}` || pending}
-                        onClick={async () => {
-                          const out = await call(
-                            { action: 'revokeKey', keyId: key.id, reason: reasons[key.id] ?? '' },
-                            `revoke:${key.id}`,
-                          );
-                          if (out) setDone('Revoked. It stops working now.');
-                        }}
+                        disabled={locked}
+                        aria-busy={busy === `revoke:${key.id}`}
                       >
-                        Revoke this key
+                        {words.kRevoke}
                       </button>
-                    </>
+                    </form>
                   )}
+                  {about(`revoke:${key.id}`)}
                 </div>
               ))}
             </div>

@@ -1,0 +1,1755 @@
+### ar
+الدورات التي اشترتها المؤسسة
+الرموز التي تُوزَّع وأيُّها استُخدم؛ الرمز الواحد متعلّم واحد لدورة واحدة، وترى المؤسسة متى استُخدم الرمز ولا ترى أبدًا مَن استخدمه
+كيف تظهر
+اسمك، وسطر عنك، ودرجة لون، وشعار. درجة اللون واحدة من خمس، لأن هذه المنصة بيضاء وخضراء عن قصد: لا يوجد منتقي ألوان. ولا يوجد رفع للملفات أيضًا: الشعار عنوان ملف تستضيفه أنت من قبل.
+شعار المؤسسة
+الاسم المعروض
+سطر واحد عن المؤسسة
+القرآن والعربية، كل مساء
+درجة اللون
+أخضر، لون المنصة نفسها
+أخضر مزرق
+زيتوني
+برقوقي
+رمادي أردوازي
+عنوان الشعار
+يبدأ بـ {scheme} ولا مسافات فيه. اتركه فارغًا إن لم يكن هناك شعار.
+حفظ
+جارٍ الحفظ…
+تم الحفظ.
+نطاقك
+أثبِت أنك تتحكم في نطاق، فيجوز لحساب عنوان بريده على ذلك النطاق أن يطلب الانضمام. هذا كل ما في الأمر. الدخول الموحّد غير موصول: يحتاج إلى مزوّد هوية ليس لدى هذه المنصة، فلا يوجد في أي مكان زر «ادخل بحساب مدرستك».
+النطاق
+طالِب بهذا النطاق
+جارٍ تسجيل المطالبة…
+سُجّلت المطالبة. انشر السجل أدناه، وسيتحقق منه أحد أفراد فريق العمل. إلى أن يفعل، لا يستطيع أحد الانضمام عبر هذا النطاق.
+لم يُطالَب بأي نطاق.
+بانتظار أن يتحقق فريق العمل من السجل
+تم التحقق: يجوز للحسابات على هذا النطاق أن تنضم
+مرفوض: لم يُعثر على السجل
+تم التخلي عنه
+أضِف هذا كسجل TXT في نطاقك، ثم اطلب من موظفي المنصة التحقق منه:
+ملاحظة من فريق العمل:
+مفاتيح لأنظمتك أنت
+عنوان واحد يجيب: {endpoint}، ويُسأل مع {header}. يعيد بالضبط الأرقام التي في هذه الصفحة. المفتاح يُعرض مرة واحدة: لا تُحفظ إلا بصمته، فلا يمكن عرضه ثانية. يتوقف عن العمل لحظة تلغيه. لا شيء هنا يستطيع الاتصال بأنظمتك.
+اسم المفتاح
+التصدير الليلي
+أنشئ مفتاحًا
+جارٍ الإنشاء…
+أُنشئ المفتاح. انسخه الآن: لن يُعرض مرة أخرى.
+هذه هي المرة الوحيدة التي يُعرض فيها المفتاح.
+لا مفاتيح بعد.
+يعمل
+ملغى
+آخر استخدام: {when}
+لم يُستخدم قط
+سبب إلغائه:
+لم يُسجَّل سبب.
+لماذا يُلغى هذا المفتاح؟
+ضاع الحاسوب المحمول
+ألغِ هذا المفتاح
+أُلغي. توقف عن العمل الآن.
+لا يستطيع فعل ذلك إلا مسؤول في هذه المؤسسة. لم يتغيّر شيء.
+هذا الجزء موقوف الآن. لم يتغيّر شيء.
+الاسم المعروض بين {min} و{max} حرفًا. اتركه فارغًا لاستخدام اسم المؤسسة نفسه.
+هذا ليس عنوانًا يمكن قراءة شعار منه. يبدأ بـ {scheme} ولا مسافات فيه.
+هذا ليس نطاقًا. اكتب ما يأتي بعد علامة @ في عنوان بريد إلكتروني، مثل {example}.
+هذا النطاق مُطالَب به من قبل، من هذه المؤسسة أو من غيرها. لم يتغيّر شيء.
+أعطِ المفتاح اسمًا بين {min} و{max} حرفًا تعرفه به لاحقًا.
+اكتب السبب. يُحفظ السبب مع المفتاح.
+تعذّر العثور على ذلك المفتاح. افتح هذه الصفحة من جديد.
+ذلك المفتاح أُلغي من قبل.
+تعذّر تنفيذ ذلك. لم يتغيّر شيء.
+لم نتمكّن من التأكّد من تنفيذ ذلك. افتح هذه الصفحة من جديد لترى.
+لقد سُجّل خروجك. سجّل الدخول وحاول مرة أخرى.
+### ur
+ادارے کے خریدے ہوئے کورس
+بانٹنے کے کوڈ اور یہ کہ کون سے استعمال ہو چکے؛ ایک کوڈ ایک کورس کے لیے ایک سیکھنے والا ہے، اور ادارہ دیکھتا ہے کہ کوڈ کب استعمال ہوا، یہ کبھی نہیں کہ کس نے کیا
+یہ کیسا دکھتا ہے
+آپ کا نام، آپ کے بارے میں ایک سطر، رنگ کا ایک انداز اور ایک لوگو۔ رنگ کا انداز پانچ میں سے ایک ہے، کیونکہ یہ پلیٹ فارم جان بوجھ کر سفید اور سبز ہے: رنگ چننے کا کوئی آلہ نہیں۔ فائل چڑھانے کی سہولت بھی نہیں: لوگو اس فائل کا پتا ہے جو آپ پہلے سے خود رکھتے ہیں۔
+ادارے کا لوگو
+ظاہر ہونے والا نام
+ادارے کے بارے میں ایک سطر
+قرآن اور عربی، ہر شام
+رنگ کا انداز
+سبز، پلیٹ فارم کا اپنا رنگ
+نیلگوں سبز
+زیتونی
+جامنی
+سلیٹی
+لوگو کا پتا
+یہ {scheme} سے شروع ہوتا ہے اور اس میں کوئی خالی جگہ نہیں ہوتی۔ لوگو نہ چاہیں تو اسے خالی چھوڑ دیں۔
+محفوظ کریں
+محفوظ ہو رہا ہے…
+محفوظ ہو گیا۔
+آپ کا ڈومین
+ثابت کریں کہ ڈومین آپ کے اختیار میں ہے، تو جس اکاؤنٹ کا ای میل پتا اس ڈومین پر ہے وہ شامل ہونے کی درخواست کر سکتا ہے۔ بس اتنا ہی ہے۔ ایک ہی بار سائن اِن کی سہولت جڑی ہوئی نہیں: اس کے لیے شناخت فراہم کرنے والا درکار ہے جو اس پلیٹ فارم کے پاس نہیں، اس لیے کہیں بھی ”اپنے اسکول کے اکاؤنٹ سے سائن اِن کریں“ کا بٹن نہیں ہے۔
+ڈومین
+اس ڈومین کا دعویٰ کریں
+دعویٰ درج ہو رہا ہے…
+دعویٰ درج ہو گیا۔ نیچے کا ریکارڈ شائع کریں، عملے کا کوئی رکن اسے جانچے گا۔ جب تک وہ نہ جانچے، کوئی اس ڈومین کے ذریعے شامل نہیں ہو سکتا۔
+کسی ڈومین کا دعویٰ نہیں کیا گیا۔
+عملے کے ریکارڈ جانچنے کا انتظار ہے
+جانچ لیا گیا: اس ڈومین کے اکاؤنٹ شامل ہو سکتے ہیں
+مسترد: ریکارڈ نہیں ملا
+چھوڑ دیا گیا
+اسے اپنے ڈومین پر TXT ریکارڈ کے طور پر شامل کریں، پھر پلیٹ فارم کے عملے سے اسے جانچنے کو کہیں:
+عملے کا نوٹ:
+آپ کے اپنے نظاموں کے لیے کلیدیں
+ایک ہی پتا جواب دیتا ہے: {endpoint}، جس سے {header} کے ساتھ پوچھا جاتا ہے۔ یہ ٹھیک وہی اعداد لوٹاتا ہے جو اس صفحے پر ہیں۔ کلید ایک ہی بار دکھائی جاتی ہے: صرف اس کا نشان رکھا جاتا ہے، اس لیے اسے دوبارہ نہیں دکھایا جا سکتا۔ جس لمحے آپ اسے منسوخ کریں یہ کام کرنا بند کر دیتی ہے۔ یہاں کی کوئی چیز آپ کے نظاموں سے رابطہ نہیں کر سکتی۔
+کلید کا نام
+رات کی برآمد
+کلید بنائیں
+بنایا جا رہا ہے…
+کلید بن گئی۔ اسے ابھی نقل کر لیں: یہ دوبارہ نہیں دکھائی جائے گی۔
+کلید صرف اسی ایک بار دکھائی جا رہی ہے۔
+ابھی کوئی کلید نہیں۔
+فعال
+منسوخ
+آخری استعمال: {when}
+کبھی استعمال نہیں ہوئی
+منسوخ کرنے کی وجہ:
+کوئی وجہ درج نہیں کی گئی۔
+یہ کلید کیوں منسوخ کی جا رہی ہے؟
+لیپ ٹاپ گم ہو گیا
+یہ کلید منسوخ کریں
+منسوخ ہو گئی۔ اب یہ کام نہیں کرتی۔
+یہ صرف اس ادارے کا منتظم کر سکتا ہے۔ کچھ نہیں بدلا۔
+یہ حصہ ابھی بند ہے۔ کچھ نہیں بدلا۔
+ظاہر ہونے والے نام میں {min} سے {max} تک حروف ہوتے ہیں۔ ادارے کا اپنا نام استعمال کرنے کے لیے اسے خالی چھوڑ دیں۔
+یہ ایسا پتا نہیں جہاں سے لوگو پڑھا جا سکے۔ یہ {scheme} سے شروع ہوتا ہے اور اس میں کوئی خالی جگہ نہیں ہوتی۔
+یہ ڈومین نہیں ہے۔ وہ لکھیں جو ای میل پتے میں @ کے بعد آتا ہے، مثلاً {example}۔
+اس ڈومین کا دعویٰ پہلے ہی ہو چکا ہے، اس ادارے کی طرف سے یا کسی اور کی طرف سے۔ کچھ نہیں بدلا۔
+کلید کو {min} سے {max} حروف تک کا ایسا نام دیں جسے آپ بعد میں پہچان لیں۔
+وجہ لکھیں۔ وجہ کلید کے ساتھ رکھی جاتی ہے۔
+وہ کلید نہیں ملی۔ یہ صفحہ دوبارہ کھولیں۔
+وہ کلید پہلے ہی منسوخ ہو چکی ہے۔
+یہ نہیں ہو سکا۔ کچھ نہیں بدلا۔
+ہم تصدیق نہیں کر سکے کہ یہ ہو گیا۔ دیکھنے کے لیے یہ صفحہ دوبارہ کھولیں۔
+آپ سائن آؤٹ ہیں۔ سائن ان کریں اور دوبارہ کوشش کریں۔
+### fa
+دوره‌هایی که مؤسسه خریده است
+کدهایی که باید پخش شود و اینکه کدام‌ها استفاده شده‌اند؛ هر کد یک یادگیرنده برای یک دوره است، و مؤسسه می‌بیند کد چه زمانی استفاده شده، نه هرگز اینکه چه کسی از آن استفاده کرده
+ظاهر آن
+نام شما، یک سطر دربارهٔ شما، یک ته‌رنگ و یک نشان. ته‌رنگ یکی از پنج تاست، چون این سکو به‌عمد سفید و سبز است: ابزار انتخاب رنگ وجود ندارد. بارگذاری پرونده هم وجود ندارد: نشان، نشانیِ پرونده‌ای است که خودتان از پیش میزبانی می‌کنید.
+نشان مؤسسه
+نام نمایشی
+یک سطر دربارهٔ مؤسسه
+قرآن و عربی، هر شب
+ته‌رنگ
+سبز، رنگ خودِ سکو
+سبزآبی
+زیتونی
+آلویی
+خاکستری تیره
+نشانیِ نشان
+با {scheme} آغاز می‌شود و فاصله ندارد. اگر نشانی نمی‌خواهید خالی بگذارید.
+ذخیره
+در حال ذخیره…
+ذخیره شد.
+دامنهٔ شما
+ثابت کنید دامنه‌ای در اختیار شماست، آنگاه حسابی که نشانی ایمیلش در آن دامنه است می‌تواند درخواست پیوستن کند. همه‌اش همین است. ورود یکپارچه وصل نیست: به فراهم‌کنندهٔ هویتی نیاز دارد که این سکو ندارد، پس هیچ‌جا دکمهٔ «با حساب مدرسه‌تان وارد شوید» وجود ندارد.
+دامنه
+ادعای این دامنه
+در حال ثبت ادعا…
+ادعا ثبت شد. رکورد زیر را منتشر کنید تا یکی از کارکنان آن را بررسی کند. تا آن زمان هیچ‌کس نمی‌تواند از راه این دامنه بپیوندد.
+هیچ دامنه‌ای ادعا نشده است.
+در انتظار بررسی رکورد به دست کارکنان
+بررسی شد: حساب‌های این دامنه می‌توانند بپیوندند
+رد شد: رکورد پیدا نشد
+رهاشده
+این را به‌صورت رکورد TXT در دامنهٔ خود بیفزایید، سپس از کارکنان سکو بخواهید آن را بررسی کنند:
+یادداشت کارکنان:
+کلیدهایی برای سامانه‌های خودتان
+یک نشانی پاسخ می‌دهد: {endpoint}، که با {header} پرسیده می‌شود. دقیقاً همان عددهای این صفحه را برمی‌گرداند. کلید یک بار نشان داده می‌شود: فقط اثر انگشتی از آن نگه داشته می‌شود، پس دوباره نمی‌توان نشانش داد. همان لحظه که باطلش کنید از کار می‌افتد. هیچ‌چیز در اینجا نمی‌تواند با سامانه‌های شما تماس بگیرد.
+نام کلید
+برون‌بری شبانه
+ساختن کلید
+در حال ساختن…
+کلید ساخته شد. همین حالا رونوشتش را بردارید: دوباره نشان داده نخواهد شد.
+این تنها باری است که کلید نشان داده می‌شود.
+هنوز کلیدی نیست.
+فعال
+باطل‌شده
+آخرین استفاده: {when}
+هرگز استفاده نشده
+دلیل باطل شدن:
+دلیلی ثبت نشده است.
+چرا این کلید باطل می‌شود؟
+لپ‌تاپ گم شد
+باطل کردن این کلید
+باطل شد. از هم‌اکنون کار نمی‌کند.
+فقط مدیر این مؤسسه می‌تواند این کار را بکند. چیزی تغییر نکرد.
+این بخش در حال حاضر خاموش است. چیزی تغییر نکرد.
+نام نمایشی بین {min} تا {max} نویسه دارد. برای استفاده از نام خودِ مؤسسه آن را خالی بگذارید.
+این نشانی‌ای نیست که بتوان نشان را از آن خواند. با {scheme} آغاز می‌شود و فاصله ندارد.
+این دامنه نیست. آنچه را در نشانی ایمیل پس از @ می‌آید بنویسید، مثلاً {example}.
+این دامنه پیش‌تر ادعا شده است، از سوی این مؤسسه یا مؤسسه‌ای دیگر. چیزی تغییر نکرد.
+به کلید نامی بین {min} تا {max} نویسه بدهید که بعداً آن را بشناسید.
+دلیل را بنویسید. دلیل همراه کلید نگه داشته می‌شود.
+آن کلید پیدا نشد. این صفحه را دوباره باز کنید.
+آن کلید پیش‌تر باطل شده است.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+شما از حساب بیرون آمده‌اید. وارد شوید و دوباره تلاش کنید.
+### fa-af
+کورس‌هایی که مؤسسه خریده است
+کودهایی که باید توزیع شود و اینکه کدام‌ها استفاده شده‌اند؛ هر کود یک شاگرد برای یک کورس است، و مؤسسه می‌بیند کود چه وقت استفاده شده، نه هرگز اینکه چه کسی از آن استفاده کرده
+ظاهر آن
+نام شما، یک سطر دربارهٔ شما، یک ته‌رنگ و یک نشان. ته‌رنگ یکی از پنج تاست، چون این پلتفرم قصداً سفید و سبز است: وسیلهٔ انتخاب رنگ وجود ندارد. بارگذاری فایل هم وجود ندارد: نشان، آدرسِ فایلی است که خودتان از قبل میزبانی می‌کنید.
+نشان مؤسسه
+نام نمایشی
+یک سطر دربارهٔ مؤسسه
+قرآن و عربی، هر شام
+ته‌رنگ
+سبز، رنگ خودِ پلتفرم
+سبزآبی
+زیتونی
+آلویی
+خاکستری تیره
+آدرسِ نشان
+با {scheme} شروع می‌شود و فاصله ندارد. اگر نشانی نمی‌خواهید خالی بگذارید.
+ذخیره
+در حال ذخیره…
+ذخیره شد.
+دومین شما
+ثابت کنید دومینی در اختیار شماست، آنگاه حسابی که آدرس ایمیلش در آن دومین است می‌تواند درخواست پیوستن کند. همه‌اش همین است. ورود یکجایی وصل نیست: به فراهم‌کنندهٔ هویتی ضرورت دارد که این پلتفرم ندارد، پس هیچ‌جا دکمهٔ «با حساب مکتب‌تان داخل شوید» وجود ندارد.
+دومین
+ادعای این دومین
+در حال ثبت ادعا…
+ادعا ثبت شد. ریکارد زیر را نشر کنید تا یکی از کارمندان آن را بررسی کند. تا آن وقت هیچ‌کس نمی‌تواند از راه این دومین بپیوندد.
+هیچ دومینی ادعا نشده است.
+در انتظار بررسی ریکارد توسط کارمندان
+بررسی شد: حساب‌های این دومین می‌توانند بپیوندند
+رد شد: ریکارد پیدا نشد
+رهاشده
+این را به‌صورت ریکارد TXT در دومین خود اضافه کنید، سپس از کارمندان پلتفرم بخواهید آن را بررسی کنند:
+یادداشت کارمندان:
+کلیدهایی برای سیستم‌های خودتان
+یک آدرس جواب می‌دهد: {endpoint}، که با {header} پرسیده می‌شود. دقیقاً همان عددهای این صفحه را برمی‌گرداند. کلید یک بار نشان داده می‌شود: فقط نشان انگشتی از آن نگه داشته می‌شود، پس دوباره نمی‌توان نشانش داد. همان لحظه که باطلش کنید از کار می‌افتد. هیچ‌چیز در اینجا نمی‌تواند با سیستم‌های شما تماس بگیرد.
+نام کلید
+صادرات شبانه
+ساختن کلید
+در حال ساختن…
+کلید ساخته شد. همین حالا کاپی‌اش کنید: دوباره نشان داده نخواهد شد.
+این یگانه باری است که کلید نشان داده می‌شود.
+هنوز کلیدی نیست.
+فعال
+باطل‌شده
+آخرین استفاده: {when}
+هرگز استفاده نشده
+دلیل باطل شدن:
+دلیلی ثبت نشده است.
+چرا این کلید باطل می‌شود؟
+لپ‌تاپ گم شد
+باطل کردن این کلید
+باطل شد. از همین حالا کار نمی‌کند.
+فقط مدیر این مؤسسه می‌تواند این کار را بکند. چیزی تغییر نکرد.
+این بخش فعلاً خاموش است. چیزی تغییر نکرد.
+نام نمایشی بین {min} تا {max} حرف دارد. برای استفاده از نام خودِ مؤسسه آن را خالی بگذارید.
+این آدرسی نیست که بتوان نشان را از آن خواند. با {scheme} شروع می‌شود و فاصله ندارد.
+این دومین نیست. آنچه را در آدرس ایمیل بعد از @ می‌آید بنویسید، مثلاً {example}.
+این دومین قبلاً ادعا شده است، از طرف این مؤسسه یا مؤسسهٔ دیگر. چیزی تغییر نکرد.
+به کلید نامی بین {min} تا {max} حرف بدهید که بعداً آن را بشناسید.
+دلیل را بنویسید. دلیل همراه کلید نگه داشته می‌شود.
+آن کلید پیدا نشد. این صفحه را دوباره باز کنید.
+آن کلید قبلاً باطل شده است.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+شما از حساب بیرون شده‌اید. داخل شوید و دوباره کوشش کنید.
+### tr
+Kurumun satın aldığı kurslar
+dağıtılacak kodlar ve hangilerinin kullanıldığı; bir kod, bir kurs için bir öğrencidir ve kurum kodun ne zaman kullanıldığını görür, kimin kullandığını asla görmez
+Nasıl görünür
+Adınız, hakkınızda bir satır, bir renk tonu ve bir logo. Renk tonu beş seçenekten biridir, çünkü bu platform bilerek beyaz ve yeşildir: renk seçici yoktur. Dosya yükleme de yoktur: logo, zaten kendinizin barındırdığı bir dosyanın adresidir.
+Kurumun logosu
+Görünen ad
+Kurum hakkında bir satır
+Kur’an ve Arapça, her akşam
+Renk tonu
+Yeşil, platformun kendi rengi
+Camgöbeği
+Zeytin yeşili
+Mürdüm
+Arduvaz grisi
+Logonun adresi
+{scheme} ile başlar ve boşluk içermez. Logo istemiyorsanız boş bırakın.
+Kaydet
+Kaydediliyor…
+Kaydedildi.
+Alan adınız
+Bir alan adının sizin denetiminizde olduğunu kanıtlayın; e-posta adresi o alan adında olan bir hesap katılmayı isteyebilir. Hepsi bundan ibaret. Tek oturum açma bağlı değildir: bu platformda bulunmayan bir kimlik sağlayıcı gerektirir, bu yüzden hiçbir yerde “okul hesabınızla giriş yapın” düğmesi yoktur.
+Alan adı
+Bu alan adını talep et
+Talep kaydediliyor…
+Talep kaydedildi. Aşağıdaki kaydı yayımlayın; görevlilerden biri onu denetleyecek. O zamana kadar kimse bu alan adıyla katılamaz.
+Hiçbir alan adı talep edilmedi.
+Görevlilerin kaydı denetlemesi bekleniyor
+Denetlendi: bu alan adındaki hesaplar katılabilir
+Reddedildi: kayıt bulunamadı
+Bırakıldı
+Bunu alan adınıza TXT kaydı olarak ekleyin, sonra platform görevlilerinden denetlemesini isteyin:
+Görevlilerin notu:
+Kendi sistemleriniz için anahtarlar
+Tek bir adres yanıt verir: {endpoint}; {header} ile sorulur. Tam olarak bu sayfadaki sayıları döndürür. Anahtar bir kez gösterilir: yalnızca parmak izi saklanır, bu yüzden yeniden gösterilemez. İptal ettiğiniz anda çalışmayı bırakır. Buradaki hiçbir şey sizin sistemlerinizi arayamaz.
+Anahtarın adı
+Gecelik dışa aktarma
+Anahtar oluştur
+Oluşturuluyor…
+Anahtar oluşturuldu. Şimdi kopyalayın: bir daha gösterilmeyecek.
+Anahtar yalnızca bu bir kez gösterilir.
+Henüz anahtar yok.
+Etkin
+İptal edildi
+Son kullanım: {when}
+Hiç kullanılmadı
+İptal edilme nedeni:
+Neden kaydedilmedi.
+Bu anahtar neden iptal ediliyor?
+Dizüstü bilgisayar kayboldu
+Bu anahtarı iptal et
+İptal edildi. Artık çalışmıyor.
+Bunu yalnızca bu kurumun bir yöneticisi yapabilir. Hiçbir şey değişmedi.
+Bu bölüm şu anda kapalı. Hiçbir şey değişmedi.
+Görünen ad {min} ile {max} karakter arasında olur. Kurumun kendi adını kullanmak için boş bırakın.
+Bu, bir logonun okunabileceği bir adres değil. {scheme} ile başlar ve boşluk içermez.
+Bu bir alan adı değil. Bir e-posta adresinde @ işaretinden sonra geleni yazın, örneğin {example}.
+Bu alan adı zaten talep edilmiş; bu kurum ya da başka bir kurum tarafından. Hiçbir şey değişmedi.
+Anahtara, sonradan tanıyacağınız, {min} ile {max} karakter arasında bir ad verin.
+Nedenini yazın. Neden, anahtarla birlikte saklanır.
+O anahtar bulunamadı. Bu sayfayı yeniden açın.
+O anahtar zaten iptal edilmişti.
+Bu yapılamadı. Hiçbir şey değişmedi.
+Bunun yapıldığını doğrulayamadık. Görmek için bu sayfayı yeniden açın.
+Oturumunuz kapalı. Oturum açıp yeniden deneyin.
+### id
+Kursus yang dibeli lembaga
+kode yang akan dibagikan dan mana yang sudah dipakai; satu kode adalah satu peserta didik untuk satu kursus, dan lembaga melihat kapan sebuah kode dipakai, tidak pernah siapa yang memakainya
+Tampilannya
+Nama Anda, sebaris tentang Anda, satu rona warna, dan satu logo. Rona warna adalah salah satu dari lima, karena platform ini sengaja berwarna putih dan hijau: tidak ada pemilih warna. Unggahan juga tidak ada: logo adalah alamat berkas yang sudah Anda simpan sendiri.
+Logo lembaga
+Nama tampilan
+Sebaris tentang lembaga
+Al-Qur’an dan bahasa Arab, setiap malam
+Rona warna
+Hijau, warna platform sendiri
+Hijau kebiruan
+Hijau zaitun
+Ungu prem
+Abu-abu batu
+Alamat logo
+Diawali dengan {scheme} dan tanpa spasi. Biarkan kosong jika tidak ingin memakai logo.
+Simpan
+Menyimpan…
+Tersimpan.
+Domain Anda
+Buktikan bahwa Anda menguasai sebuah domain, maka akun yang alamat emailnya berada di domain itu boleh meminta bergabung. Hanya itu yang ada. Masuk tunggal tidak tersambung: itu memerlukan penyedia identitas yang tidak dimiliki platform ini, jadi tidak ada tombol “masuk dengan akun sekolah Anda” di mana pun.
+Domain
+Klaim domain ini
+Mencatat klaim…
+Klaim dicatat. Terbitkan catatan di bawah ini, lalu seorang staf akan memeriksanya. Sebelum itu, tidak seorang pun dapat bergabung lewat domain ini.
+Belum ada domain yang diklaim.
+Menunggu staf memeriksa catatan
+Sudah diperiksa: akun di domain ini boleh bergabung
+Ditolak: catatan tidak ditemukan
+Dilepas
+Tambahkan ini sebagai catatan TXT di domain Anda, lalu minta staf platform memeriksanya:
+Catatan dari staf:
+Kunci untuk sistem Anda sendiri
+Satu alamat yang menjawab: {endpoint}, ditanya dengan {header}. Alamat itu mengembalikan persis angka-angka di halaman ini. Kunci ditampilkan satu kali: hanya sidik jarinya yang disimpan, jadi tidak dapat ditampilkan lagi. Kunci berhenti berfungsi begitu Anda mencabutnya. Tidak ada apa pun di sini yang dapat menghubungi sistem Anda.
+Nama kunci
+Ekspor tiap malam
+Buat kunci
+Membuat…
+Kunci dibuat. Salin sekarang: kunci tidak akan ditampilkan lagi.
+Hanya kali ini kunci ditampilkan.
+Belum ada kunci.
+Aktif
+Dicabut
+Terakhir dipakai: {when}
+Belum pernah dipakai
+Alasan dicabut:
+Tidak ada alasan yang dicatat.
+Mengapa kunci ini dicabut?
+Laptop hilang
+Cabut kunci ini
+Dicabut. Kunci berhenti berfungsi sekarang.
+Hanya pengelola lembaga ini yang dapat melakukan itu. Tidak ada yang berubah.
+Bagian ini sedang dimatikan saat ini. Tidak ada yang berubah.
+Nama tampilan terdiri atas {min} sampai {max} karakter. Biarkan kosong untuk memakai nama lembaga itu sendiri.
+Itu bukan alamat yang dapat dibaca sebagai logo. Alamat diawali dengan {scheme} dan tanpa spasi.
+Itu bukan domain. Ketik bagian setelah tanda @ pada alamat email, misalnya {example}.
+Domain itu sudah diklaim, oleh lembaga ini atau lembaga lain. Tidak ada yang berubah.
+Beri kunci nama sepanjang {min} sampai {max} karakter yang akan Anda kenali nanti.
+Tulis alasannya. Alasan disimpan bersama kunci.
+Kunci itu tidak ditemukan. Buka halaman ini lagi.
+Kunci itu sudah dicabut sebelumnya.
+Hal itu tidak dapat dilakukan. Tidak ada yang berubah.
+Kami tidak dapat memastikan bahwa hal itu telah dilakukan. Buka halaman ini lagi untuk melihatnya.
+Anda sudah keluar dari akun. Masuk lalu coba lagi.
+### ms
+Kursus yang dibeli oleh institusi
+kod untuk diedarkan dan kod mana yang telah digunakan; satu kod ialah seorang pelajar untuk satu kursus, dan institusi melihat bila sesuatu kod digunakan, tidak sekali-kali siapa yang menggunakannya
+Rupanya
+Nama anda, sebaris tentang anda, satu rona warna dan satu logo. Rona warna ialah salah satu daripada lima, kerana platform ini sengaja berwarna putih dan hijau: tiada pemilih warna. Muat naik juga tiada: logo ialah alamat fail yang sudah anda simpan sendiri.
+Logo institusi
+Nama paparan
+Sebaris tentang institusi
+Al-Quran dan bahasa Arab, setiap malam
+Rona warna
+Hijau, warna platform sendiri
+Hijau kebiruan
+Hijau zaitun
+Ungu plum
+Kelabu batu
+Alamat logo
+Bermula dengan {scheme} dan tiada ruang kosong. Biarkan kosong jika tidak mahu logo.
+Simpan
+Menyimpan…
+Disimpan.
+Domain anda
+Buktikan bahawa anda menguasai sesuatu domain, maka akaun yang alamat e-melnya berada di domain itu boleh meminta untuk menyertai. Itu sahaja yang ada. Daftar masuk tunggal tidak disambungkan: ia memerlukan pembekal identiti yang tidak dimiliki platform ini, jadi tiada butang “daftar masuk dengan akaun sekolah anda” di mana-mana.
+Domain
+Tuntut domain ini
+Merekodkan tuntutan…
+Tuntutan direkodkan. Terbitkan rekod di bawah, dan seorang kakitangan akan menyemaknya. Sehingga itu, tiada sesiapa boleh menyertai melalui domain ini.
+Tiada domain yang dituntut.
+Menunggu kakitangan menyemak rekod
+Telah disemak: akaun di domain ini boleh menyertai
+Ditolak: rekod tidak ditemui
+Dilepaskan
+Tambahkan ini sebagai rekod TXT di domain anda, kemudian minta kakitangan platform menyemaknya:
+Catatan daripada kakitangan:
+Kunci untuk sistem anda sendiri
+Satu alamat yang menjawab: {endpoint}, ditanya dengan {header}. Alamat itu memulangkan tepat angka-angka di halaman ini. Kunci ditunjukkan sekali: hanya cap jarinya yang disimpan, jadi kunci tidak boleh ditunjukkan lagi. Kunci berhenti berfungsi sebaik sahaja anda membatalkannya. Tiada apa-apa di sini yang boleh menghubungi sistem anda.
+Nama kunci
+Eksport setiap malam
+Cipta kunci
+Sedang mencipta…
+Kunci dicipta. Salin sekarang: kunci tidak akan ditunjukkan lagi.
+Inilah satu-satunya kali kunci ditunjukkan.
+Belum ada kunci.
+Aktif
+Dibatalkan
+Kali terakhir digunakan: {when}
+Belum pernah digunakan
+Sebab dibatalkan:
+Tiada sebab direkodkan.
+Mengapa kunci ini dibatalkan?
+Komputer riba hilang
+Batalkan kunci ini
+Dibatalkan. Kunci berhenti berfungsi sekarang.
+Hanya pentadbir institusi ini boleh melakukan itu. Tiada apa-apa yang berubah.
+Bahagian ini dimatikan buat masa ini. Tiada apa-apa yang berubah.
+Nama paparan mempunyai antara {min} hingga {max} aksara. Biarkan kosong untuk menggunakan nama institusi itu sendiri.
+Itu bukan alamat yang logo boleh dibaca daripadanya. Alamat bermula dengan {scheme} dan tiada ruang kosong.
+Itu bukan domain. Taip bahagian selepas tanda @ pada alamat e-mel, contohnya {example}.
+Domain itu sudah dituntut, oleh institusi ini atau institusi lain. Tiada apa-apa yang berubah.
+Beri kunci nama antara {min} hingga {max} aksara yang akan anda kenali kemudian.
+Tulis sebabnya. Sebab disimpan bersama kunci.
+Kunci itu tidak ditemui. Buka halaman ini semula.
+Kunci itu sudah dibatalkan sebelum ini.
+Perkara itu tidak dapat dilakukan. Tiada apa-apa yang berubah.
+Kami tidak dapat mengesahkan bahawa perkara itu telah dilakukan. Buka halaman ini semula untuk melihatnya.
+Anda telah log keluar. Log masuk dan cuba lagi.
+### bn
+প্রতিষ্ঠান যে কোর্সগুলো কিনেছে
+বিলি করার কোডগুলো এবং কোনগুলো ব্যবহার হয়েছে; একটি কোড মানে একটি কোর্সের জন্য একজন শিক্ষার্থী, আর প্রতিষ্ঠান দেখে কোড কখন ব্যবহার হয়েছে, কে ব্যবহার করেছে তা কখনোই নয়
+এটি দেখতে কেমন
+আপনার নাম, আপনার সম্পর্কে এক লাইন, একটি রঙের আভা এবং একটি লোগো। রঙের আভা পাঁচটির একটি, কারণ এই প্ল্যাটফর্ম ইচ্ছা করেই সাদা ও সবুজ: রং বাছাইয়ের কোনো ব্যবস্থা নেই। ফাইল আপলোডও নেই: লোগো হলো এমন একটি ফাইলের ঠিকানা যা আপনি আগে থেকেই নিজে রেখেছেন।
+প্রতিষ্ঠানের লোগো
+প্রদর্শিত নাম
+প্রতিষ্ঠান সম্পর্কে এক লাইন
+কুরআন ও আরবি, প্রতি সন্ধ্যায়
+রঙের আভা
+সবুজ, প্ল্যাটফর্মের নিজের রং
+নীলচে সবুজ
+জলপাই
+বেগুনি
+ধূসর
+লোগোর ঠিকানা
+এটি {scheme} দিয়ে শুরু হয় এবং এতে কোনো ফাঁকা জায়গা থাকে না। লোগো না চাইলে খালি রাখুন।
+সংরক্ষণ
+সংরক্ষণ করা হচ্ছে…
+সংরক্ষিত হয়েছে।
+আপনার ডোমেইন
+প্রমাণ করুন যে একটি ডোমেইন আপনার নিয়ন্ত্রণে আছে, তাহলে যে অ্যাকাউন্টের ইমেইল ঠিকানা সেই ডোমেইনে, সে যোগ দিতে চাইতে পারে। এটুকুই আছে। একক সাইন-ইন সংযুক্ত নয়: এর জন্য এমন পরিচয় প্রদানকারী দরকার যা এই প্ল্যাটফর্মের নেই, তাই কোথাও “আপনার স্কুলের অ্যাকাউন্ট দিয়ে সাইন ইন করুন” বোতাম নেই।
+ডোমেইন
+এই ডোমেইন দাবি করুন
+দাবি লেখা হচ্ছে…
+দাবি লেখা হয়েছে। নিচের রেকর্ডটি প্রকাশ করুন, একজন কর্মী তা যাচাই করবেন। তার আগে কেউ এই ডোমেইন দিয়ে যোগ দিতে পারবে না।
+কোনো ডোমেইন দাবি করা হয়নি।
+কর্মীদের রেকর্ড যাচাইয়ের অপেক্ষায়
+যাচাই করা হয়েছে: এই ডোমেইনের অ্যাকাউন্ট যোগ দিতে পারে
+প্রত্যাখ্যাত: রেকর্ড পাওয়া যায়নি
+ছেড়ে দেওয়া হয়েছে
+এটি আপনার ডোমেইনে TXT রেকর্ড হিসেবে যোগ করুন, তারপর প্ল্যাটফর্মের কর্মীদের তা যাচাই করতে বলুন:
+কর্মীদের মন্তব্য:
+আপনার নিজের সিস্টেমের জন্য চাবি
+একটি ঠিকানাই উত্তর দেয়: {endpoint}, যাকে {header} দিয়ে জিজ্ঞেস করা হয়। এটি ঠিক এই পৃষ্ঠার সংখ্যাগুলোই ফেরত দেয়। চাবি একবারই দেখানো হয়: শুধু তার ছাপ রাখা হয়, তাই আবার দেখানো যায় না। আপনি বাতিল করার মুহূর্তেই এটি কাজ করা বন্ধ করে। এখানকার কিছুই আপনার সিস্টেমের সঙ্গে যোগাযোগ করতে পারে না।
+চাবির নাম
+প্রতি রাতের রপ্তানি
+চাবি তৈরি করুন
+তৈরি হচ্ছে…
+চাবি তৈরি হয়েছে। এখনই কপি করুন: এটি আর দেখানো হবে না।
+চাবিটি শুধু এই একবারই দেখানো হচ্ছে।
+এখনো কোনো চাবি নেই।
+সক্রিয়
+বাতিল
+শেষ ব্যবহার: {when}
+কখনো ব্যবহার হয়নি
+বাতিলের কারণ:
+কোনো কারণ লেখা হয়নি।
+এই চাবি কেন বাতিল করা হচ্ছে?
+ল্যাপটপ হারিয়ে গেছে
+এই চাবি বাতিল করুন
+বাতিল হয়েছে। এটি এখন থেকে আর কাজ করে না।
+শুধু এই প্রতিষ্ঠানের একজন প্রশাসক এটি করতে পারেন। কিছুই বদলায়নি।
+এই অংশটি এখন বন্ধ আছে। কিছুই বদলায়নি।
+প্রদর্শিত নামে {min} থেকে {max}টি অক্ষর থাকে। প্রতিষ্ঠানের নিজের নাম ব্যবহার করতে খালি রাখুন।
+এটি এমন ঠিকানা নয় যেখান থেকে লোগো পড়া যায়। এটি {scheme} দিয়ে শুরু হয় এবং এতে কোনো ফাঁকা জায়গা থাকে না।
+এটি ডোমেইন নয়। ইমেইল ঠিকানায় @ চিহ্নের পরে যা থাকে তা লিখুন, যেমন {example}।
+এই ডোমেইন আগেই দাবি করা হয়েছে, এই প্রতিষ্ঠান বা অন্য কোনো প্রতিষ্ঠান করেছে। কিছুই বদলায়নি।
+চাবিকে {min} থেকে {max}টি অক্ষরের এমন একটি নাম দিন যা আপনি পরে চিনতে পারবেন।
+কারণ লিখুন। কারণটি চাবির সঙ্গে রাখা হয়।
+সেই চাবি পাওয়া যায়নি। এই পৃষ্ঠাটি আবার খুলুন।
+সেই চাবি আগেই বাতিল করা হয়েছে।
+এটি করা যায়নি। কিছুই বদলায়নি।
+এটি করা হয়েছে কি না আমরা নিশ্চিত করতে পারিনি। দেখতে এই পাতা আবার খুলুন।
+আপনি সাইন আউট অবস্থায় আছেন। সাইন ইন করে আবার চেষ্টা করুন।
+### hi
+संस्था के ख़रीदे हुए कोर्स
+बाँटने के कोड और उनमें से कौन से इस्तेमाल हो चुके; एक कोड यानी एक कोर्स के लिए एक शिक्षार्थी, और संस्था देखती है कि कोड कब इस्तेमाल हुआ, यह कभी नहीं कि किसने किया
+यह कैसा दिखता है
+आपका नाम, आपके बारे में एक पंक्ति, रंग की एक छटा और एक लोगो। रंग की छटा पाँच में से एक है, क्योंकि यह प्लेटफ़ॉर्म जान-बूझकर सफ़ेद और हरा है: रंग चुनने का कोई साधन नहीं है। फ़ाइल अपलोड भी नहीं है: लोगो उस फ़ाइल का पता है जिसे आप पहले से ख़ुद रखते हैं।
+संस्था का लोगो
+प्रदर्शित नाम
+संस्था के बारे में एक पंक्ति
+क़ुरआन और अरबी, हर शाम
+रंग की छटा
+हरा, प्लेटफ़ॉर्म का अपना रंग
+नीला-हरा
+जैतूनी
+जामुनी
+स्लेटी
+लोगो का पता
+यह {scheme} से शुरू होता है और इसमें कोई ख़ाली जगह नहीं होती। लोगो न चाहिए तो इसे ख़ाली छोड़ दें।
+सहेजें
+सहेजा जा रहा है…
+सहेज लिया गया।
+आपका डोमेन
+साबित करें कि कोई डोमेन आपके नियंत्रण में है, तो जिस खाते का ईमेल पता उस डोमेन पर है वह जुड़ने का अनुरोध कर सकता है। बस इतना ही है। एकल साइन-इन जुड़ा हुआ नहीं है: उसके लिए ऐसा पहचान प्रदाता चाहिए जो इस प्लेटफ़ॉर्म के पास नहीं है, इसलिए कहीं भी “अपने स्कूल के खाते से साइन इन करें” बटन नहीं है।
+डोमेन
+इस डोमेन का दावा करें
+दावा दर्ज हो रहा है…
+दावा दर्ज हो गया। नीचे का रिकॉर्ड प्रकाशित करें, स्टाफ़ का कोई सदस्य उसे जाँचेगा। तब तक कोई इस डोमेन के ज़रिए नहीं जुड़ सकता।
+किसी डोमेन का दावा नहीं किया गया है।
+स्टाफ़ के रिकॉर्ड जाँचने की प्रतीक्षा है
+जाँच लिया गया: इस डोमेन के खाते जुड़ सकते हैं
+अस्वीकृत: रिकॉर्ड नहीं मिला
+छोड़ दिया गया
+इसे अपने डोमेन पर TXT रिकॉर्ड के रूप में जोड़ें, फिर प्लेटफ़ॉर्म के स्टाफ़ से इसे जाँचने को कहें:
+स्टाफ़ की टिप्पणी:
+आपके अपने सिस्टमों के लिए कुंजियाँ
+एक ही पता जवाब देता है: {endpoint}, जिससे {header} के साथ पूछा जाता है। यह ठीक वही संख्याएँ लौटाता है जो इस पृष्ठ पर हैं। कुंजी एक ही बार दिखाई जाती है: केवल उसकी छाप रखी जाती है, इसलिए उसे दोबारा नहीं दिखाया जा सकता। जिस क्षण आप उसे रद्द करते हैं, वह काम करना बंद कर देती है। यहाँ की कोई चीज़ आपके सिस्टमों से संपर्क नहीं कर सकती।
+कुंजी का नाम
+हर रात का निर्यात
+कुंजी बनाएँ
+बनाया जा रहा है…
+कुंजी बन गई। इसे अभी कॉपी कर लें: यह दोबारा नहीं दिखाई जाएगी।
+कुंजी केवल इसी एक बार दिखाई जा रही है।
+अभी कोई कुंजी नहीं है।
+सक्रिय
+रद्द
+पिछला इस्तेमाल: {when}
+कभी इस्तेमाल नहीं हुई
+रद्द करने का कारण:
+कोई कारण दर्ज नहीं किया गया।
+यह कुंजी क्यों रद्द की जा रही है?
+लैपटॉप खो गया
+यह कुंजी रद्द करें
+रद्द हो गई। अब यह काम नहीं करती।
+यह केवल इस संस्था का प्रशासक कर सकता है। कुछ नहीं बदला।
+यह भाग अभी बंद है। कुछ नहीं बदला।
+प्रदर्शित नाम में {min} से {max} तक अक्षर होते हैं। संस्था का अपना नाम इस्तेमाल करने के लिए इसे ख़ाली छोड़ दें।
+यह ऐसा पता नहीं है जहाँ से लोगो पढ़ा जा सके। यह {scheme} से शुरू होता है और इसमें कोई ख़ाली जगह नहीं होती।
+यह डोमेन नहीं है। वह लिखें जो ईमेल पते में @ के बाद आता है, जैसे {example}।
+इस डोमेन का दावा पहले ही हो चुका है, इस संस्था ने किया है या किसी और ने। कुछ नहीं बदला।
+कुंजी को {min} से {max} अक्षरों तक का ऐसा नाम दें जिसे आप बाद में पहचान लें।
+कारण लिखें। कारण कुंजी के साथ रखा जाता है।
+वह कुंजी नहीं मिली। यह पृष्ठ फिर से खोलें।
+वह कुंजी पहले ही रद्द हो चुकी है।
+यह नहीं हो सका। कुछ नहीं बदला।
+हम पुष्टि नहीं कर सके कि यह हो गया। देखने के लिए यह पृष्ठ फिर खोलें।
+आप साइन आउट हैं। साइन इन करके फिर कोशिश करें।
+### fr
+Cours achetés par l’établissement
+les codes à distribuer et ceux qui ont été utilisés ; un code vaut pour un apprenant et un cours, et l’établissement voit quand un code a été utilisé, jamais par qui
+Son apparence
+Votre nom, une ligne à votre sujet, une teinte et un logo. La teinte est l’une des cinq proposées, car cette plateforme est blanche et verte à dessein : il n’y a pas de sélecteur de couleur. Il n’y a pas non plus de téléversement : le logo est l’adresse d’un fichier que vous hébergez déjà.
+Le logo de l’établissement
+Nom affiché
+Une ligne sur l’établissement
+Coran et arabe, chaque soir
+Teinte
+Vert, celui de la plateforme
+Bleu-vert
+Olive
+Prune
+Ardoise
+Adresse du logo
+Elle commence par {scheme} et ne contient pas d’espace. Laissez-la vide pour ne pas avoir de logo.
+Enregistrer
+Enregistrement…
+Enregistré.
+Votre domaine
+Prouvez que vous contrôlez un domaine, et un compte dont l’adresse e-mail est à ce domaine peut demander à rejoindre l’établissement. C’est tout ce qui existe. L’authentification unique n’est pas branchée : elle demande un fournisseur d’identité que cette plateforme n’a pas, il n’y a donc nulle part de bouton « se connecter avec le compte de votre école ».
+Domaine
+Revendiquer ce domaine
+Enregistrement de la revendication…
+Revendication enregistrée. Publiez l’enregistrement ci-dessous, et un membre du personnel le vérifiera. D’ici là, personne ne peut rejoindre l’établissement par ce domaine.
+Aucun domaine n’a été revendiqué.
+En attente de la vérification de l’enregistrement par le personnel
+Vérifié : les comptes de ce domaine peuvent rejoindre l’établissement
+Refusé : l’enregistrement n’a pas été trouvé
+Libéré
+Ajoutez ceci comme enregistrement TXT à votre domaine, puis demandez au personnel de la plateforme de le vérifier :
+Note du personnel :
+Des clés pour vos propres systèmes
+Une seule adresse répond : {endpoint}, interrogée avec {header}. Elle renvoie exactement les chiffres de cette page. Une clé est montrée une seule fois : seule son empreinte est conservée, elle ne peut donc pas être montrée de nouveau. Elle cesse de fonctionner à l’instant où vous la révoquez. Rien ici ne peut appeler vos systèmes.
+Nom de la clé
+Export de chaque nuit
+Créer une clé
+Création…
+Clé créée. Copiez-la maintenant : elle ne sera plus montrée.
+C’est la seule fois que la clé est montrée.
+Aucune clé pour l’instant.
+Active
+Révoquée
+Dernière utilisation : {when}
+Jamais utilisée
+Raison de la révocation :
+Aucune raison n’a été notée.
+Pourquoi cette clé est-elle révoquée ?
+Ordinateur portable perdu
+Révoquer cette clé
+Révoquée. Elle ne fonctionne plus dès maintenant.
+Seul un administrateur de cet établissement peut faire cela. Rien n’a été modifié.
+Cette partie est désactivée pour le moment. Rien n’a été modifié.
+Un nom affiché compte entre {min} et {max} caractères. Laissez-le vide pour utiliser le nom de l’établissement lui-même.
+Ce n’est pas une adresse où un logo peut être lu. Elle commence par {scheme} et ne contient pas d’espace.
+Ce n’est pas un domaine. Saisissez ce qui suit le @ d’une adresse e-mail, par exemple {example}.
+Ce domaine est déjà revendiqué, par cet établissement ou par un autre. Rien n’a été modifié.
+Donnez à la clé un nom de {min} à {max} caractères que vous reconnaîtrez plus tard.
+Écrivez la raison. Elle est conservée avec la clé.
+Cette clé est introuvable. Ouvrez de nouveau cette page.
+Cette clé était déjà révoquée.
+Cela n’a pas pu être fait. Rien n’a été modifié.
+Nous n’avons pas pu confirmer que cela a été fait. Rouvrez cette page pour le voir.
+Vous êtes déconnecté. Connectez-vous et réessayez.
+### es
+Cursos que compró la institución
+los códigos para repartir y cuáles se han usado; un código es un alumno para un curso, y la institución ve cuándo se usó un código, nunca quién lo usó
+Cómo se ve
+Su nombre, una línea sobre usted, un tono y un logotipo. El tono es uno de cinco, porque esta plataforma es blanca y verde a propósito: no hay selector de color. Tampoco hay subida de archivos: el logotipo es la dirección de un archivo que usted ya aloja.
+El logotipo de la institución
+Nombre visible
+Una línea sobre la institución
+Corán y árabe, cada tarde
+Tono
+Verde, el de la propia plataforma
+Verde azulado
+Oliva
+Ciruela
+Pizarra
+Dirección del logotipo
+Empieza por {scheme} y no tiene espacios. Déjela vacía si no quiere logotipo.
+Guardar
+Guardando…
+Guardado.
+Su dominio
+Demuestre que controla un dominio, y una cuenta cuya dirección de correo esté en ese dominio podrá pedir unirse. Eso es todo lo que hay. El inicio de sesión único no está conectado: necesita un proveedor de identidad que esta plataforma no tiene, así que no hay en ninguna parte un botón de «iniciar sesión con la cuenta de su escuela».
+Dominio
+Reclamar este dominio
+Registrando la reclamación…
+Reclamación registrada. Publique el registro de abajo, y una persona del personal lo comprobará. Hasta entonces, nadie puede unirse por este dominio.
+No se ha reclamado ningún dominio.
+A la espera de que el personal compruebe el registro
+Comprobado: las cuentas de este dominio pueden unirse
+Rechazado: no se encontró el registro
+Liberado
+Añada esto como registro TXT en su dominio y luego pida al personal de la plataforma que lo compruebe:
+Nota del personal:
+Claves para sus propios sistemas
+Responde una sola dirección: {endpoint}, a la que se pregunta con {header}. Devuelve exactamente las cifras de esta página. Una clave se muestra una vez: solo se guarda su huella, así que no se puede volver a mostrar. Deja de funcionar en el momento en que la revoca. Nada de aquí puede llamar a sus sistemas.
+Nombre de la clave
+Exportación de cada noche
+Crear una clave
+Creando…
+Clave creada. Cópiela ahora: no se volverá a mostrar.
+Esta es la única vez que se muestra la clave.
+Todavía no hay claves.
+Activa
+Revocada
+Último uso: {when}
+Nunca se ha usado
+Motivo de la revocación:
+No se anotó ningún motivo.
+¿Por qué se revoca esta clave?
+Portátil perdido
+Revocar esta clave
+Revocada. Deja de funcionar desde ahora.
+Solo un administrador de esta institución puede hacer eso. No se cambió nada.
+Esta parte está desactivada por ahora. No se cambió nada.
+Un nombre visible tiene entre {min} y {max} caracteres. Déjelo vacío para usar el nombre de la propia institución.
+Esa no es una dirección de la que se pueda leer un logotipo. Empieza por {scheme} y no tiene espacios.
+Eso no es un dominio. Escriba lo que sigue a la @ de una dirección de correo, por ejemplo {example}.
+Ese dominio ya está reclamado, por esta institución o por otra. No se cambió nada.
+Dé a la clave un nombre de entre {min} y {max} caracteres que reconozca más adelante.
+Escriba el motivo. El motivo se guarda con la clave.
+No se encontró esa clave. Abra esta página de nuevo.
+Esa clave ya estaba revocada.
+Eso no se pudo hacer. No se cambió nada.
+No pudimos confirmar que eso se hizo. Abra esta página de nuevo para verlo.
+Su sesión está cerrada. Inicie sesión e inténtelo de nuevo.
+### pt
+Cursos que a instituição comprou
+os códigos a distribuir e quais foram usados; um código é um aluno para um curso, e a instituição vê quando um código foi usado, nunca quem o usou
+O aspeto que tem
+O seu nome, uma linha sobre si, um tom e um logótipo. O tom é um de cinco, porque esta plataforma é branca e verde de propósito: não há seletor de cores. Também não há carregamento de ficheiros: o logótipo é o endereço de um ficheiro que já aloja.
+O logótipo da instituição
+Nome a apresentar
+Uma linha sobre a instituição
+Alcorão e árabe, todas as noites
+Tom
+Verde, o da própria plataforma
+Verde-azulado
+Azeitona
+Ameixa
+Ardósia
+Endereço do logótipo
+Começa por {scheme} e não tem espaços. Deixe-o vazio se não quiser logótipo.
+Guardar
+A guardar…
+Guardado.
+O seu domínio
+Prove que controla um domínio, e uma conta cujo endereço de e-mail esteja nesse domínio pode pedir para aderir. É tudo o que existe. O início de sessão único não está ligado: precisa de um fornecedor de identidade que esta plataforma não tem, por isso não há em lado nenhum um botão «iniciar sessão com a conta da sua escola».
+Domínio
+Reivindicar este domínio
+A registar a reivindicação…
+Reivindicação registada. Publique o registo abaixo, e uma pessoa do pessoal irá verificá-lo. Até lá, ninguém pode aderir por este domínio.
+Nenhum domínio foi reivindicado.
+À espera de que o pessoal verifique o registo
+Verificado: as contas deste domínio podem aderir
+Recusado: o registo não foi encontrado
+Libertado
+Acrescente isto como registo TXT no seu domínio e depois peça ao pessoal da plataforma que o verifique:
+Nota do pessoal:
+Chaves para os seus próprios sistemas
+Responde um só endereço: {endpoint}, a que se pergunta com {header}. Devolve exatamente os números desta página. Uma chave é mostrada uma vez: só se guarda a impressão digital dela, por isso não pode voltar a ser mostrada. Deixa de funcionar no momento em que a revoga. Nada aqui pode chamar os seus sistemas.
+Nome da chave
+Exportação de todas as noites
+Criar uma chave
+A criar…
+Chave criada. Copie-a agora: não voltará a ser mostrada.
+Esta é a única vez em que a chave é mostrada.
+Ainda não há chaves.
+Ativa
+Revogada
+Última utilização: {when}
+Nunca foi usada
+Motivo da revogação:
+Não foi registado nenhum motivo.
+Porque está esta chave a ser revogada?
+Portátil perdido
+Revogar esta chave
+Revogada. Deixa de funcionar a partir de agora.
+Só um administrador desta instituição pode fazer isso. Nada foi alterado.
+Esta parte está desligada de momento. Nada foi alterado.
+Um nome a apresentar tem entre {min} e {max} caracteres. Deixe-o vazio para usar o nome da própria instituição.
+Esse não é um endereço de onde se possa ler um logótipo. Começa por {scheme} e não tem espaços.
+Isso não é um domínio. Escreva o que vem a seguir ao @ de um endereço de e-mail, por exemplo {example}.
+Esse domínio já está reivindicado, por esta instituição ou por outra. Nada foi alterado.
+Dê à chave um nome com entre {min} e {max} caracteres que reconheça mais tarde.
+Escreva o motivo. O motivo fica guardado com a chave.
+Não foi possível encontrar essa chave. Abra esta página de novo.
+Essa chave já estava revogada.
+Não foi possível fazer isso. Nada foi alterado.
+Não conseguimos confirmar que isso foi feito. Abra esta página de novo para ver.
+A sua sessão está terminada. Inicie sessão e tente de novo.
+### sw
+Kozi ambazo taasisi ilinunua
+misimbo ya kugawa na ipi imetumika; msimbo mmoja ni mwanafunzi mmoja kwa kozi moja, na taasisi huona msimbo ulitumika lini, kamwe si nani aliyeutumia
+Inavyoonekana
+Jina lako, mstari mmoja kukuhusu, toni ya rangi na nembo. Toni ya rangi ni moja kati ya tano, kwa sababu jukwaa hili ni jeupe na la kijani kwa makusudi: hakuna kichagua rangi. Hakuna kupakia faili pia: nembo ni anwani ya faili ambayo tayari unaihifadhi mwenyewe.
+Nembo ya taasisi
+Jina la kuonyeshwa
+Mstari mmoja kuhusu taasisi
+Qurani na Kiarabu, kila jioni
+Toni ya rangi
+Kijani, rangi ya jukwaa lenyewe
+Kijani-samawati
+Kijani cha mzeituni
+Zambarau
+Kijivu cha jiwe
+Anwani ya nembo
+Huanza na {scheme} na haina nafasi. Iache tupu ikiwa hutaki nembo.
+Hifadhi
+Inahifadhi…
+Imehifadhiwa.
+Kikoa chako
+Thibitisha kwamba unadhibiti kikoa, na akaunti ambayo anwani yake ya barua pepe iko kwenye kikoa hicho inaweza kuomba kujiunga. Ni hayo tu yaliyopo. Kuingia kwa mara moja hakujaunganishwa: kunahitaji mtoa utambulisho ambaye jukwaa hili halina, kwa hiyo hakuna popote kitufe cha “ingia kwa akaunti ya shule yako”.
+Kikoa
+Dai kikoa hiki
+Dai linaandikwa…
+Dai limeandikwa. Chapisha rekodi iliyo hapa chini, na mfanyakazi mmoja ataikagua. Hadi hapo, hakuna anayeweza kujiunga kupitia kikoa hiki.
+Hakuna kikoa kilichodaiwa.
+Inasubiri wafanyakazi wakague rekodi
+Kimekaguliwa: akaunti za kikoa hiki zinaweza kujiunga
+Kimekataliwa: rekodi haikupatikana
+Kimeachiliwa
+Ongeza hii kama rekodi ya TXT kwenye kikoa chako, kisha waombe wafanyakazi wa jukwaa waikague:
+Maelezo ya wafanyakazi:
+Funguo za mifumo yako mwenyewe
+Anwani moja hujibu: {endpoint}, ikiulizwa kwa {header}. Hurudisha hasa namba zilizo kwenye ukurasa huu. Ufunguo huonyeshwa mara moja: ni alama yake tu inayohifadhiwa, kwa hiyo hauwezi kuonyeshwa tena. Huacha kufanya kazi papo hapo unapoubatilisha. Hakuna chochote hapa kinachoweza kuwasiliana na mifumo yako.
+Jina la ufunguo
+Uhamishaji wa kila usiku
+Unda ufunguo
+Inaunda…
+Ufunguo umeundwa. Unakili sasa: hautaonyeshwa tena.
+Hii ndiyo mara pekee ufunguo unaonyeshwa.
+Bado hakuna funguo.
+Unatumika
+Umebatilishwa
+Mara ya mwisho kutumika: {when}
+Haujawahi kutumika
+Sababu ya kubatilishwa:
+Hakuna sababu iliyoandikwa.
+Kwa nini ufunguo huu unabatilishwa?
+Kompyuta ndogo imepotea
+Batilisha ufunguo huu
+Umebatilishwa. Umeacha kufanya kazi sasa.
+Ni msimamizi wa taasisi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.
+Sehemu hii imezimwa kwa sasa. Hakuna kilichobadilishwa.
+Jina la kuonyeshwa lina herufi kati ya {min} na {max}. Liache tupu ili kutumia jina la taasisi yenyewe.
+Hiyo si anwani ambayo nembo inaweza kusomwa kutoka kwayo. Huanza na {scheme} na haina nafasi.
+Hicho si kikoa. Andika kinachofuata alama ya @ katika anwani ya barua pepe, kwa mfano {example}.
+Kikoa hicho tayari kimedaiwa, na taasisi hii au nyingine. Hakuna kilichobadilishwa.
+Upe ufunguo jina la herufi kati ya {min} na {max} utakalolitambua baadaye.
+Andika sababu. Sababu huhifadhiwa pamoja na ufunguo.
+Ufunguo huo haukupatikana. Fungua ukurasa huu tena.
+Ufunguo huo ulikuwa umeshabatilishwa.
+Hilo halikuweza kufanyika. Hakuna kilichobadilishwa.
+Hatukuweza kuthibitisha kwamba hilo limefanyika. Fungua ukurasa huu tena ili uone.
+Umetoka kwenye akaunti. Ingia kisha ujaribu tena.
+### af
+Kursusse wat die instelling gekoop het
+die kodes om uit te deel en watter gebruik is; een kode is een leerder vir een kursus, en die instelling sien wanneer ’n kode gebruik is, nooit wie dit gebruik het nie
+Hoe dit lyk
+Jou naam, ’n reël oor jou, ’n kleurtoon en ’n logo. Die kleurtoon is een van vyf, want hierdie platform is doelbewus wit en groen: daar is geen kleurkieser nie. Daar is ook geen oplaai nie: die logo is die adres van ’n lêer wat jy reeds self huisves.
+Die instelling se logo
+Vertoonnaam
+Een reël oor die instelling
+Koran en Arabies, elke aand
+Kleurtoon
+Groen, die platform se eie
+Blougroen
+Olyfgroen
+Pruimpers
+Leiklipgrys
+Adres van die logo
+Dit begin met {scheme} en het geen spasies nie. Los dit leeg as jy geen logo wil hê nie.
+Stoor
+Stoor tans…
+Gestoor.
+Jou domein
+Bewys dat jy ’n domein beheer, en ’n rekening waarvan die e-posadres by daardie domein is, mag vra om aan te sluit. Dit is al wat daar is. Enkelaanmelding is nie gekoppel nie: dit het ’n identiteitsverskaffer nodig wat hierdie platform nie het nie, dus is daar nêrens ’n knoppie “meld aan met jou skoolrekening” nie.
+Domein
+Eis hierdie domein
+Eis word aangeteken…
+Eis aangeteken. Publiseer die rekord hieronder, en ’n personeellid sal dit nagaan. Tot dan kan niemand deur hierdie domein aansluit nie.
+Geen domein is geëis nie.
+Wag vir die personeel om die rekord na te gaan
+Nagegaan: rekeninge by hierdie domein mag aansluit
+Geweier: die rekord is nie gevind nie
+Vrygestel
+Voeg dit as ’n TXT-rekord by jou domein, en vra dan die platform se personeel om dit na te gaan:
+Nota van die personeel:
+Sleutels vir jou eie stelsels
+Een adres antwoord: {endpoint}, gevra met {header}. Dit gee presies die getalle op hierdie bladsy terug. ’n Sleutel word een keer gewys: slegs ’n vingerafdruk daarvan word gehou, dus kan dit nie weer gewys word nie. Dit hou op werk die oomblik wat jy dit herroep. Niks hier kan jou stelsels kontak nie.
+Naam van die sleutel
+Nagtelike uitvoer
+Skep ’n sleutel
+Skep tans…
+Sleutel geskep. Kopieer dit nou: dit sal nie weer gewys word nie.
+Dit is die enigste keer dat die sleutel gewys word.
+Nog geen sleutels nie.
+Aktief
+Herroep
+Laas gebruik: {when}
+Nog nooit gebruik nie
+Rede vir die herroeping:
+Geen rede is aangeteken nie.
+Waarom word hierdie sleutel herroep?
+Skootrekenaar verloor
+Herroep hierdie sleutel
+Herroep. Dit werk van nou af nie meer nie.
+Slegs ’n administrateur van hierdie instelling kan dit doen. Niks is verander nie.
+Hierdie deel is op die oomblik afgeskakel. Niks is verander nie.
+’n Vertoonnaam het tussen {min} en {max} karakters. Los dit leeg om die instelling se eie naam te gebruik.
+Dit is nie ’n adres waarvandaan ’n logo gelees kan word nie. Dit begin met {scheme} en het geen spasies nie.
+Dit is nie ’n domein nie. Tik wat ná die @ van ’n e-posadres kom, byvoorbeeld {example}.
+Daardie domein is reeds geëis, deur hierdie instelling of deur ’n ander. Niks is verander nie.
+Gee die sleutel ’n naam van tussen {min} en {max} karakters wat jy later sal herken.
+Skryf die rede. Die rede word saam met die sleutel gehou.
+Daardie sleutel kon nie gevind word nie. Maak hierdie bladsy weer oop.
+Daardie sleutel is reeds herroep.
+Dit kon nie gedoen word nie. Niks is verander nie.
+Ons kon nie bevestig dat dit gedoen is nie. Maak hierdie bladsy weer oop om te sien.
+Jy is afgemeld. Meld aan en probeer weer.
+### zh-hans
+机构购买的课程
+要分发的代码以及哪些已被使用；一个代码对应一门课程的一位学习者，机构能看到代码何时被使用，绝不会看到是谁用的
+外观
+你的名称、一行介绍、一种色调和一个标志。色调是五种之一，因为这个平台有意只用白色和绿色：没有取色器。也没有上传功能：标志是你已经自行托管的文件的地址。
+机构的标志
+显示名称
+关于机构的一行介绍
+古兰经和阿拉伯语，每晚
+色调
+绿色，平台自己的颜色
+青绿色
+橄榄色
+李子色
+石板灰
+标志的地址
+以 {scheme} 开头，不含空格。不需要标志就留空。
+保存
+正在保存…
+已保存。
+你的域名
+证明你控制着一个域名，邮箱地址在该域名下的账户就可以申请加入。仅此而已。单点登录没有接通：它需要这个平台所没有的身份提供方，所以任何地方都没有“用学校账户登录”的按钮。
+域名
+认领这个域名
+正在登记认领…
+认领已登记。请发布下面的记录，工作人员会核查它。在此之前，没有人能通过这个域名加入。
+还没有认领任何域名。
+等待工作人员核查记录
+已核查：这个域名下的账户可以加入
+已拒绝：没有找到记录
+已放弃
+把它作为 TXT 记录添加到你的域名，然后请平台的工作人员核查：
+工作人员的备注：
+供你自己的系统使用的密钥
+只有一个地址会应答：{endpoint}，请求时带上 {header}。它返回的正是本页上的数字。密钥只显示一次：只保存它的指纹，所以无法再次显示。你一撤销，它就立即失效。这里没有任何东西能调用你的系统。
+密钥的名称
+每晚导出
+创建密钥
+正在创建…
+密钥已创建。请现在复制：它不会再显示。
+密钥只在这一次显示。
+还没有密钥。
+有效
+已撤销
+上次使用：{when}
+从未使用
+撤销原因：
+没有记录原因。
+为什么要撤销这个密钥？
+笔记本电脑丢失
+撤销这个密钥
+已撤销。它从现在起失效。
+只有这个机构的管理员才能这样做。没有任何更改。
+这一部分目前已关闭。没有任何更改。
+显示名称的长度在 {min} 到 {max} 个字符之间。留空则使用机构自己的名称。
+这不是一个可以读取标志的地址。地址以 {scheme} 开头，不含空格。
+这不是域名。请输入邮箱地址中 @ 后面的部分，例如 {example}。
+这个域名已被认领，认领者是本机构或另一个机构。没有任何更改。
+给密钥起一个 {min} 到 {max} 个字符、你以后认得出的名称。
+请写明原因。原因会与密钥一起保存。
+找不到那个密钥。请重新打开本页。
+那个密钥此前已被撤销。
+无法完成这项操作。没有任何更改。
+我们无法确认这项操作已完成。请重新打开此页面查看。
+你已退出登录。请登录后再试。
+### zh-hant
+機構購買的課程
+要分發的代碼以及哪些已被使用；一個代碼對應一門課程的一位學習者，機構能看到代碼何時被使用，絕不會看到是誰用的
+外觀
+你的名稱、一行介紹、一種色調和一個標誌。色調是五種之一，因為這個平台有意只用白色和綠色：沒有取色器。也沒有上傳功能：標誌是你已經自行託管的檔案的位址。
+機構的標誌
+顯示名稱
+關於機構的一行介紹
+古蘭經和阿拉伯語，每晚
+色調
+綠色，平台自己的顏色
+青綠色
+橄欖色
+李子色
+石板灰
+標誌的位址
+以 {scheme} 開頭，不含空格。不需要標誌就留空。
+儲存
+正在儲存…
+已儲存。
+你的網域
+證明你控制著一個網域，電子郵件地址在該網域下的帳戶就可以申請加入。僅此而已。單一登入沒有接通：它需要這個平台所沒有的身分提供者，所以任何地方都沒有「用學校帳戶登入」的按鈕。
+網域
+認領這個網域
+正在登記認領…
+認領已登記。請發布下面的記錄，工作人員會核查它。在此之前，沒有人能透過這個網域加入。
+還沒有認領任何網域。
+等待工作人員核查記錄
+已核查：這個網域下的帳戶可以加入
+已拒絕：沒有找到記錄
+已放棄
+把它作為 TXT 記錄加到你的網域，然後請平台的工作人員核查：
+工作人員的備註：
+供你自己的系統使用的金鑰
+只有一個位址會回應：{endpoint}，請求時帶上 {header}。它傳回的正是本頁上的數字。金鑰只顯示一次：只保存它的指紋，所以無法再次顯示。你一撤銷，它就立即失效。這裡沒有任何東西能呼叫你的系統。
+金鑰的名稱
+每晚匯出
+建立金鑰
+正在建立…
+金鑰已建立。請現在複製：它不會再顯示。
+金鑰只在這一次顯示。
+還沒有金鑰。
+有效
+已撤銷
+上次使用：{when}
+從未使用
+撤銷原因：
+沒有記錄原因。
+為什麼要撤銷這個金鑰？
+筆記型電腦遺失
+撤銷這個金鑰
+已撤銷。它從現在起失效。
+只有這個機構的管理員才能這樣做。沒有任何變更。
+這一部分目前已關閉。沒有任何變更。
+顯示名稱的長度在 {min} 到 {max} 個字元之間。留空則使用機構自己的名稱。
+這不是一個可以讀取標誌的位址。位址以 {scheme} 開頭，不含空格。
+這不是網域。請輸入電子郵件地址中 @ 後面的部分，例如 {example}。
+這個網域已被認領，認領者是本機構或另一個機構。沒有任何變更。
+給金鑰取一個 {min} 到 {max} 個字元、你以後認得出的名稱。
+請寫明原因。原因會與金鑰一起保存。
+找不到那個金鑰。請重新開啟本頁。
+那個金鑰此前已被撤銷。
+無法完成這項操作。沒有任何變更。
+我們無法確認這項操作已完成。請重新開啟此頁面查看。
+你已登出。請登入後再試。
+### vi
+Các khóa học tổ chức đã mua
+các mã để phát và mã nào đã được dùng; một mã là một học viên cho một khóa học, và tổ chức thấy mã được dùng lúc nào, không bao giờ thấy ai đã dùng
+Giao diện
+Tên của bạn, một dòng về bạn, một tông màu và một logo. Tông màu là một trong năm, vì nền tảng này cố ý chỉ có màu trắng và xanh lá: không có bảng chọn màu. Cũng không có chức năng tải tệp lên: logo là địa chỉ của một tệp mà bạn đã tự lưu trữ sẵn.
+Logo của tổ chức
+Tên hiển thị
+Một dòng về tổ chức
+Kinh Qur’an và tiếng Ả Rập, mỗi tối
+Tông màu
+Xanh lá, màu của chính nền tảng
+Xanh mòng két
+Xanh ô liu
+Tím mận
+Xám đá
+Địa chỉ của logo
+Địa chỉ bắt đầu bằng {scheme} và không có dấu cách. Để trống nếu không muốn có logo.
+Lưu
+Đang lưu…
+Đã lưu.
+Tên miền của bạn
+Hãy chứng minh rằng bạn kiểm soát một tên miền, khi đó tài khoản có địa chỉ email thuộc tên miền ấy có thể xin tham gia. Chỉ có vậy thôi. Đăng nhập một lần chưa được kết nối: việc đó cần một nhà cung cấp danh tính mà nền tảng này không có, nên không ở đâu có nút “đăng nhập bằng tài khoản của trường”.
+Tên miền
+Nhận tên miền này
+Đang ghi nhận yêu cầu…
+Đã ghi nhận yêu cầu. Hãy công bố bản ghi bên dưới, một nhân viên sẽ kiểm tra nó. Cho đến lúc đó, không ai có thể tham gia qua tên miền này.
+Chưa có tên miền nào được nhận.
+Đang chờ nhân viên kiểm tra bản ghi
+Đã kiểm tra: các tài khoản thuộc tên miền này có thể tham gia
+Bị từ chối: không tìm thấy bản ghi
+Đã thôi nhận
+Thêm nội dung này làm bản ghi TXT ở tên miền của bạn, rồi nhờ nhân viên của nền tảng kiểm tra:
+Ghi chú của nhân viên:
+Khóa cho các hệ thống của riêng bạn
+Chỉ một địa chỉ trả lời: {endpoint}, được hỏi kèm {header}. Địa chỉ ấy trả về đúng các con số trên trang này. Khóa chỉ hiện một lần: chỉ dấu vân tay của khóa được giữ lại, nên không thể hiện lại. Khóa ngừng hoạt động ngay khi bạn thu hồi. Không có gì ở đây gọi được đến hệ thống của bạn.
+Tên của khóa
+Xuất dữ liệu hằng đêm
+Tạo khóa
+Đang tạo…
+Đã tạo khóa. Hãy sao chép ngay: khóa sẽ không hiện lại.
+Đây là lần duy nhất khóa được hiện.
+Chưa có khóa nào.
+Đang hoạt động
+Đã thu hồi
+Lần dùng gần nhất: {when}
+Chưa từng được dùng
+Lý do thu hồi:
+Không có lý do nào được ghi lại.
+Vì sao khóa này bị thu hồi?
+Mất máy tính xách tay
+Thu hồi khóa này
+Đã thu hồi. Khóa ngừng hoạt động từ bây giờ.
+Chỉ quản trị viên của tổ chức này mới làm được việc đó. Không có gì thay đổi.
+Phần này hiện đang tắt. Không có gì thay đổi.
+Tên hiển thị có từ {min} đến {max} ký tự. Để trống để dùng tên của chính tổ chức.
+Đó không phải là địa chỉ có thể đọc được logo. Địa chỉ bắt đầu bằng {scheme} và không có dấu cách.
+Đó không phải là tên miền. Hãy nhập phần đứng sau dấu @ của một địa chỉ email, ví dụ {example}.
+Tên miền đó đã được nhận rồi, bởi tổ chức này hoặc tổ chức khác. Không có gì thay đổi.
+Hãy đặt cho khóa một tên dài từ {min} đến {max} ký tự mà sau này bạn nhận ra được.
+Hãy viết lý do. Lý do được giữ cùng với khóa.
+Không tìm thấy khóa đó. Hãy mở lại trang này.
+Khóa đó đã bị thu hồi từ trước.
+Không thể thực hiện việc đó. Không có gì thay đổi.
+Chúng tôi không thể xác nhận việc đó đã được thực hiện. Hãy mở lại trang này để xem.
+Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.
+### th
+หลักสูตรที่สถาบันซื้อ
+รหัสที่จะแจกและรหัสใดถูกใช้แล้ว รหัสหนึ่งรหัสคือผู้เรียนหนึ่งคนสำหรับหนึ่งหลักสูตร และสถาบันเห็นว่ารหัสถูกใช้เมื่อใด แต่ไม่เห็นเลยว่าใครใช้
+หน้าตาของสถาบัน
+ชื่อของคุณ ข้อความหนึ่งบรรทัดเกี่ยวกับคุณ โทนสี และโลโก้ โทนสีเป็นหนึ่งในห้าแบบ เพราะแพลตฟอร์มนี้ตั้งใจให้เป็นสีขาวและเขียว จึงไม่มีตัวเลือกสี และไม่มีการอัปโหลดไฟล์ด้วย โลโก้คือที่อยู่ของไฟล์ที่คุณฝากไว้เองอยู่แล้ว
+โลโก้ของสถาบัน
+ชื่อที่แสดง
+ข้อความหนึ่งบรรทัดเกี่ยวกับสถาบัน
+อัลกุรอานและภาษาอาหรับ ทุกเย็น
+โทนสี
+เขียว สีของแพลตฟอร์มเอง
+เขียวอมฟ้า
+เขียวมะกอก
+ม่วงพลัม
+เทาหินชนวน
+ที่อยู่ของโลโก้
+ขึ้นต้นด้วย {scheme} และไม่มีช่องว่าง เว้นว่างไว้หากไม่ต้องการโลโก้
+บันทึก
+กำลังบันทึก…
+บันทึกแล้ว
+โดเมนของคุณ
+พิสูจน์ว่าคุณควบคุมโดเมนหนึ่ง แล้วบัญชีที่มีที่อยู่อีเมลอยู่ในโดเมนนั้นจะขอเข้าร่วมได้ มีเพียงเท่านี้ การลงชื่อเข้าใช้ครั้งเดียวยังไม่ได้เชื่อมต่อ เพราะต้องใช้ผู้ให้บริการยืนยันตัวตนซึ่งแพลตฟอร์มนี้ไม่มี จึงไม่มีปุ่ม “ลงชื่อเข้าใช้ด้วยบัญชีของโรงเรียน” อยู่ที่ใดเลย
+โดเมน
+อ้างสิทธิ์โดเมนนี้
+กำลังบันทึกการอ้างสิทธิ์…
+บันทึกการอ้างสิทธิ์แล้ว โปรดเผยแพร่ระเบียนด้านล่าง แล้วเจ้าหน้าที่จะตรวจ ก่อนถึงตอนนั้นจะยังไม่มีใครเข้าร่วมผ่านโดเมนนี้ได้
+ยังไม่มีโดเมนใดถูกอ้างสิทธิ์
+รอเจ้าหน้าที่ตรวจระเบียน
+ตรวจแล้ว: บัญชีในโดเมนนี้เข้าร่วมได้
+ปฏิเสธ: ไม่พบระเบียน
+ปล่อยแล้ว
+เพิ่มข้อความนี้เป็นระเบียน TXT ที่โดเมนของคุณ แล้วขอให้เจ้าหน้าที่ของแพลตฟอร์มตรวจ:
+หมายเหตุจากเจ้าหน้าที่:
+คีย์สำหรับระบบของคุณเอง
+มีที่อยู่เดียวที่ตอบ: {endpoint} โดยถามพร้อมกับ {header} ที่อยู่นี้ส่งกลับตัวเลขตรงกับที่อยู่ในหน้านี้ทุกประการ คีย์จะแสดงครั้งเดียว เพราะเก็บไว้เพียงลายนิ้วมือของคีย์ จึงแสดงอีกไม่ได้ คีย์จะหยุดทำงานทันทีที่คุณเพิกถอน ไม่มีสิ่งใดในที่นี้เรียกไปยังระบบของคุณได้
+ชื่อของคีย์
+ส่งออกข้อมูลทุกคืน
+สร้างคีย์
+กำลังสร้าง…
+สร้างคีย์แล้ว โปรดคัดลอกตอนนี้ เพราะจะไม่แสดงอีก
+คีย์จะแสดงเพียงครั้งนี้ครั้งเดียว
+ยังไม่มีคีย์
+ใช้งานอยู่
+ถูกเพิกถอน
+ใช้ครั้งล่าสุด: {when}
+ยังไม่เคยถูกใช้
+เหตุผลที่เพิกถอน:
+ไม่ได้บันทึกเหตุผลไว้
+เหตุใดจึงเพิกถอนคีย์นี้
+แล็ปท็อปหาย
+เพิกถอนคีย์นี้
+เพิกถอนแล้ว คีย์หยุดทำงานตั้งแต่ตอนนี้
+เฉพาะผู้ดูแลของสถาบันนี้เท่านั้นที่ทำสิ่งนั้นได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+ส่วนนี้ปิดอยู่ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง
+ชื่อที่แสดงมีความยาวระหว่าง {min} ถึง {max} อักขระ เว้นว่างไว้เพื่อใช้ชื่อของสถาบันเอง
+นั่นไม่ใช่ที่อยู่ที่อ่านโลโก้ได้ ที่อยู่ขึ้นต้นด้วย {scheme} และไม่มีช่องว่าง
+นั่นไม่ใช่โดเมน โปรดพิมพ์ส่วนที่อยู่หลังเครื่องหมาย @ ของที่อยู่อีเมล เช่น {example}
+โดเมนนั้นถูกอ้างสิทธิ์อยู่แล้ว โดยสถาบันนี้หรือสถาบันอื่น ไม่มีสิ่งใดเปลี่ยนแปลง
+ตั้งชื่อคีย์ให้มีความยาวระหว่าง {min} ถึง {max} อักขระ เป็นชื่อที่คุณจะจำได้ในภายหลัง
+โปรดเขียนเหตุผล เหตุผลจะถูกเก็บไว้กับคีย์
+ไม่พบคีย์นั้น โปรดเปิดหน้านี้อีกครั้ง
+คีย์นั้นถูกเพิกถอนไปก่อนแล้ว
+ทำสิ่งนั้นไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+เรายืนยันไม่ได้ว่าทำสิ่งนั้นแล้ว โปรดเปิดหน้านี้อีกครั้งเพื่อดู
+คุณออกจากระบบแล้ว โปรดเข้าสู่ระบบแล้วลองอีกครั้ง
+### fil
+Mga kursong binili ng institusyon
+ang mga code na ipamimigay at kung alin ang nagamit na; ang isang code ay isang mag-aaral para sa isang kurso, at nakikita ng institusyon kung kailan ginamit ang code, hindi kailanman kung sino ang gumamit
+Ang itsura nito
+Ang iyong pangalan, isang linya tungkol sa iyo, isang tono ng kulay at isang logo. Isa sa lima ang tono ng kulay, dahil sinadyang puti at berde ang platapormang ito: walang pampili ng kulay. Wala ring pag-upload: ang logo ay ang address ng isang file na ikaw na mismo ang nagho-host.
+Ang logo ng institusyon
+Pangalang ipinapakita
+Isang linya tungkol sa institusyon
+Qur’an at Arabic, tuwing gabi
+Tono ng kulay
+Berde, ang sariling kulay ng plataporma
+Berdeng-asul
+Berdeng olibo
+Lilang plum
+Abuhing bato
+Address ng logo
+Nagsisimula ito sa {scheme} at walang puwang. Iwanang blangko kung ayaw ng logo.
+I-save
+Sine-save…
+Na-save na.
+Ang iyong domain
+Patunayang kontrolado mo ang isang domain, at ang account na ang email address ay nasa domain na iyon ay maaaring humiling na sumali. Iyon lang ang mayroon. Hindi nakakabit ang iisang pag-sign in: nangangailangan ito ng tagapagbigay ng pagkakakilanlan na wala sa platapormang ito, kaya walang button na “mag-sign in gamit ang account ng iyong paaralan” saanman.
+Domain
+Angkinin ang domain na ito
+Itinatala ang pag-angkin…
+Naitala ang pag-angkin. Ilathala ang record sa ibaba, at susuriin ito ng isang kawani. Hangga’t hindi pa, walang makakasali sa pamamagitan ng domain na ito.
+Walang domain na inangkin.
+Hinihintay na suriin ng mga kawani ang record
+Nasuri na: maaaring sumali ang mga account sa domain na ito
+Tinanggihan: hindi nakita ang record
+Binitawan
+Idagdag ito bilang TXT record sa iyong domain, pagkatapos ay hilingin sa mga kawani ng plataporma na suriin ito:
+Tala mula sa mga kawani:
+Mga susi para sa sarili mong mga sistema
+Iisang address ang sumasagot: {endpoint}, na tinatanong nang may {header}. Ibinabalik nito ang mismong mga bilang sa pahinang ito. Minsan lang ipinapakita ang susi: tatak-daliri lang nito ang iniingatan, kaya hindi na ito maipapakitang muli. Humihinto itong gumana sa sandaling bawiin mo ito. Walang anuman dito ang makakatawag sa iyong mga sistema.
+Pangalan ng susi
+Pag-export tuwing gabi
+Gumawa ng susi
+Ginagawa…
+Nagawa ang susi. Kopyahin ito ngayon: hindi na ito ipapakitang muli.
+Ngayon lang ipinapakita ang susi.
+Wala pang susi.
+Aktibo
+Binawi
+Huling ginamit: {when}
+Hindi pa kailanman nagamit
+Dahilan ng pagbawi:
+Walang naitalang dahilan.
+Bakit binabawi ang susing ito?
+Nawala ang laptop
+Bawiin ang susing ito
+Binawi. Hindi na ito gumagana mula ngayon.
+Isang tagapangasiwa lang ng institusyong ito ang makakagawa niyan. Walang nabago.
+Nakapatay sa ngayon ang bahaging ito. Walang nabago.
+Ang pangalang ipinapakita ay may {min} hanggang {max} character. Iwanang blangko para gamitin ang sariling pangalan ng institusyon.
+Hindi iyan address na mababasahan ng logo. Nagsisimula ito sa {scheme} at walang puwang.
+Hindi iyan domain. I-type ang kasunod ng @ sa isang email address, halimbawa {example}.
+Inangkin na ang domain na iyan, ng institusyong ito o ng iba. Walang nabago.
+Bigyan ang susi ng pangalang may {min} hanggang {max} character na makikilala mo sa susunod.
+Isulat ang dahilan. Iniingatan ang dahilan kasama ng susi.
+Hindi nakita ang susing iyan. Buksan muli ang pahinang ito.
+Nabawi na ang susing iyan dati.
+Hindi iyon nagawa. Walang nabago.
+Hindi namin nakumpirma na nagawa iyon. Buksan muli ang pahinang ito para makita.
+Naka-sign out ka. Mag-sign in at subukan muli.
+### uz
+Muassasa sotib olgan kurslar
+tarqatiladigan kodlar va qaysilari ishlatilgani; bitta kod bitta kurs uchun bitta oʻquvchi, muassasa esa kod qachon ishlatilganini koʻradi, kim ishlatganini hech qachon koʻrmaydi
+Koʻrinishi
+Ismingiz, oʻzingiz haqingizda bir satr, rang tusi va logotip. Rang tusi beshtadan biri, chunki bu platforma ataylab oq va yashil: rang tanlagich yoʻq. Fayl yuklash ham yoʻq: logotip siz allaqachon oʻzingiz joylashtirgan faylning manzilidir.
+Muassasaning logotipi
+Koʻrinadigan ism
+Muassasa haqida bir satr
+Qurʼon va arab tili, har oqshom
+Rang tusi
+Yashil, platformaning oʻz rangi
+Koʻkish-yashil
+Zaytun rang
+Olxoʻri rang
+Toʻq kulrang
+Logotip manzili
+U {scheme} bilan boshlanadi va unda boʻsh joy boʻlmaydi. Logotip kerak boʻlmasa, boʻsh qoldiring.
+Saqlash
+Saqlanmoqda…
+Saqlandi.
+Sizning domeningiz
+Domen sizning nazoratingizda ekanini isbotlang, shunda pochta manzili oʻsha domenda boʻlgan hisob qoʻshilishni soʻrashi mumkin. Bor narsa shu, xolos. Yagona kirish ulanmagan: unga bu platformada yoʻq boʻlgan shaxsni tasdiqlovchi xizmat kerak, shuning uchun hech qayerda “maktab hisobingiz bilan kiring” tugmasi yoʻq.
+Domen
+Bu domenni talab qilish
+Talab yozilmoqda…
+Talab yozildi. Quyidagi yozuvni eʼlon qiling, xodimlardan biri uni tekshiradi. Ungacha hech kim bu domen orqali qoʻshila olmaydi.
+Hech qanday domen talab qilinmagan.
+Xodimlar yozuvni tekshirishi kutilmoqda
+Tekshirildi: bu domendagi hisoblar qoʻshilishi mumkin
+Rad etildi: yozuv topilmadi
+Voz kechilgan
+Buni domeningizga TXT yozuvi sifatida qoʻshing, soʻng platforma xodimlaridan tekshirishni soʻrang:
+Xodimlarning izohi:
+Oʻz tizimlaringiz uchun kalitlar
+Bitta manzil javob beradi: {endpoint}, unga {header} bilan murojaat qilinadi. U aynan shu sahifadagi sonlarni qaytaradi. Kalit bir marta koʻrsatiladi: faqat uning barmoq izi saqlanadi, shuning uchun uni qayta koʻrsatib boʻlmaydi. Bekor qilganingiz zahoti u ishlamay qoladi. Bu yerdagi hech narsa sizning tizimlaringizga murojaat qila olmaydi.
+Kalit nomi
+Har tungi eksport
+Kalit yaratish
+Yaratilmoqda…
+Kalit yaratildi. Hozir nusxa oling: u qayta koʻrsatilmaydi.
+Kalit faqat shu bir marta koʻrsatiladi.
+Hozircha kalit yoʻq.
+Faol
+Bekor qilingan
+Oxirgi marta ishlatilgan: {when}
+Hech qachon ishlatilmagan
+Bekor qilish sababi:
+Sabab yozilmagan.
+Bu kalit nima uchun bekor qilinmoqda?
+Noutbuk yoʻqoldi
+Bu kalitni bekor qilish
+Bekor qilindi. U endi ishlamaydi.
+Buni faqat shu muassasaning maʼmuri qila oladi. Hech narsa oʻzgarmadi.
+Bu qism hozircha oʻchirilgan. Hech narsa oʻzgarmadi.
+Koʻrinadigan ism {min} tadan {max} tagacha belgidan iborat boʻladi. Muassasaning oʻz nomidan foydalanish uchun boʻsh qoldiring.
+Bu logotipni oʻqib boʻladigan manzil emas. U {scheme} bilan boshlanadi va unda boʻsh joy boʻlmaydi.
+Bu domen emas. Pochta manzilidagi @ belgisidan keyin keladigan qismni yozing, masalan {example}.
+Bu domen allaqachon talab qilingan, shu muassasa yoki boshqasi tomonidan. Hech narsa oʻzgarmadi.
+Kalitga keyin oʻzingiz taniydigan, {min} tadan {max} tagacha belgidan iborat nom bering.
+Sababini yozing. Sabab kalit bilan birga saqlanadi.
+U kalit topilmadi. Bu sahifani qayta oching.
+U kalit allaqachon bekor qilingan.
+Buni bajarib boʻlmadi. Hech narsa oʻzgarmadi.
+Bu bajarilganini tasdiqlay olmadik. Koʻrish uchun bu sahifani qayta oching.
+Siz hisobdan chiqqansiz. Kiring va qayta urinib koʻring.
+### kk
+Мекеме сатып алған курстар
+таратылатын кодтар және қайсысы қолданылғаны; бір код бір курсқа арналған бір оқушы, ал мекеме кодтың қашан қолданылғанын көреді, кім қолданғанын ешқашан көрмейді
+Көрінісі
+Атыңыз, өзіңіз туралы бір жол, түс реңкі және логотип. Түс реңкі бесеудің бірі, өйткені бұл платформа әдейі ақ және жасыл: түс таңдағыш жоқ. Файл жүктеу де жоқ: логотип дегеніміз өзіңіз бұрыннан орналастырып қойған файлдың мекенжайы.
+Мекеменің логотипі
+Көрсетілетін ат
+Мекеме туралы бір жол
+Құран және араб тілі, әр кеш сайын
+Түс реңкі
+Жасыл, платформаның өз түсі
+Көкшіл жасыл
+Зәйтүн түсі
+Қара өрік түсі
+Қою сұр
+Логотиптің мекенжайы
+Ол {scheme} деп басталады және бос орынсыз жазылады. Логотип керек болмаса, бос қалдырыңыз.
+Сақтау
+Сақталуда…
+Сақталды.
+Сіздің доменіңіз
+Доменнің өз бақылауыңызда екенін дәлелдеңіз, сонда пошта мекенжайы сол доменде тұрған тіркелгі қосылуды сұрай алады. Бары осы ғана. Бірыңғай кіру қосылмаған: оған бұл платформада жоқ тұлғаны растайтын қызмет керек, сондықтан еш жерде «мектеп тіркелгіңізбен кіріңіз» деген түйме жоқ.
+Домен
+Осы доменді мәлімдеу
+Мәлімдеме жазылып жатыр…
+Мәлімдеме жазылды. Төмендегі жазбаны жариялаңыз, қызметкерлердің бірі оны тексереді. Оған дейін бұл домен арқылы ешкім қосыла алмайды.
+Ешбір домен мәлімделмеген.
+Қызметкерлердің жазбаны тексеруі күтілуде
+Тексерілді: осы домендегі тіркелгілер қосыла алады
+Қабылданбады: жазба табылмады
+Бас тартылған
+Мұны доменіңізге TXT жазбасы ретінде қосыңыз, содан кейін платформа қызметкерлерінен тексеруді сұраңыз:
+Қызметкерлердің ескертпесі:
+Өз жүйелеріңізге арналған кілттер
+Бір ғана мекенжай жауап береді: {endpoint}, оған {header} арқылы сұрау жасалады. Ол дәл осы беттегі сандарды қайтарады. Кілт бір рет көрсетіледі: тек оның саусақ ізі сақталады, сондықтан оны қайта көрсету мүмкін емес. Күшін жойған сәтіңізде ол жұмысын тоқтатады. Мұндағы ештеңе сіздің жүйелеріңізге хабарласа алмайды.
+Кілттің атауы
+Түн сайынғы экспорт
+Кілт жасау
+Жасалуда…
+Кілт жасалды. Қазір көшіріп алыңыз: ол қайта көрсетілмейді.
+Кілт тек осы бір рет көрсетіледі.
+Әзірге кілт жоқ.
+Белсенді
+Күші жойылған
+Соңғы рет қолданылған: {when}
+Ешқашан қолданылмаған
+Күшін жою себебі:
+Себеп жазылмаған.
+Бұл кілттің күші неге жойылып жатыр?
+Ноутбук жоғалды
+Осы кілттің күшін жою
+Күші жойылды. Ол енді жұмыс істемейді.
+Мұны тек осы мекеменің әкімшісі жасай алады. Ештеңе өзгерген жоқ.
+Бұл бөлім қазір өшірулі. Ештеңе өзгерген жоқ.
+Көрсетілетін ат {min} бен {max} аралығындағы таңбадан тұрады. Мекеменің өз атауын қолдану үшін бос қалдырыңыз.
+Бұл логотипті оқуға болатын мекенжай емес. Ол {scheme} деп басталады және бос орынсыз жазылады.
+Бұл домен емес. Пошта мекенжайындағы @ таңбасынан кейін келетін бөлікті жазыңыз, мысалы {example}.
+Бұл домен бұрыннан мәлімделген, осы мекеме немесе басқа мекеме мәлімдеген. Ештеңе өзгерген жоқ.
+Кілтке кейін өзіңіз танитын, {min} бен {max} аралығындағы таңбадан тұратын атау беріңіз.
+Себебін жазыңыз. Себеп кілтпен бірге сақталады.
+Ол кілт табылмады. Осы бетті қайта ашыңыз.
+Ол кілттің күші бұрыннан жойылған.
+Мұны орындау мүмкін болмады. Ештеңе өзгерген жоқ.
+Мұның орындалғанын растай алмадық. Көру үшін осы бетті қайта ашыңыз.
+Сіз тіркелгіден шыққансыз. Кіріп, қайталап көріңіз.
+### az
+Qurumun aldığı kurslar
+paylanacaq kodlar və hansılarının istifadə olunduğu; bir kod bir kurs üçün bir öyrənəndir, qurum isə kodun nə vaxt istifadə olunduğunu görür, kimin istifadə etdiyini heç vaxt görmür
+Görünüşü
+Adınız, haqqınızda bir sətir, rəng çaları və loqo. Rəng çaları beşindən biridir, çünki bu platforma qəsdən ağ və yaşıldır: rəng seçici yoxdur. Fayl yükləmə də yoxdur: loqo artıq özünüzün yerləşdirdiyiniz faylın ünvanıdır.
+Qurumun loqosu
+Görünən ad
+Qurum haqqında bir sətir
+Quran və ərəb dili, hər axşam
+Rəng çaları
+Yaşıl, platformanın öz rəngi
+Göyümtül yaşıl
+Zeytun rəngi
+Gavalı rəngi
+Tünd boz
+Loqonun ünvanı
+O, {scheme} ilə başlayır və boşluqsuz yazılır. Loqo istəmirsinizsə, boş saxlayın.
+Yadda saxla
+Yadda saxlanılır…
+Yadda saxlanıldı.
+Sizin domeniniz
+Domenin sizin nəzarətinizdə olduğunu sübut edin, onda e-poçt ünvanı həmin domendə olan hesab qoşulmağı xahiş edə bilər. Olan budur. Vahid giriş qoşulmayıb: ona bu platformada olmayan kimlik təminatçısı lazımdır, buna görə heç yerdə “məktəb hesabınızla daxil olun” düyməsi yoxdur.
+Domen
+Bu domeni tələb et
+Tələb qeyd olunur…
+Tələb qeyd olundu. Aşağıdakı qeydi dərc edin, əməkdaşlardan biri onu yoxlayacaq. O vaxta qədər heç kim bu domen vasitəsilə qoşula bilməz.
+Heç bir domen tələb edilməyib.
+Əməkdaşların qeydi yoxlaması gözlənilir
+Yoxlanılıb: bu domendəki hesablar qoşula bilər
+Rədd edilib: qeyd tapılmadı
+İmtina edilib
+Bunu domeninizə TXT qeydi kimi əlavə edin, sonra platformanın işçilərindən yoxlamağı xahiş edin:
+Əməkdaşların qeydi:
+Öz sistemləriniz üçün açarlar
+Bir ünvan cavab verir: {endpoint}, ona {header} ilə müraciət edilir. O, məhz bu səhifədəki rəqəmləri qaytarır. Açar bir dəfə göstərilir: yalnız onun barmaq izi saxlanılır, buna görə onu yenidən göstərmək olmur. Ləğv etdiyiniz anda işləməyi dayandırır. Buradakı heç nə sizin sistemlərinizə müraciət edə bilməz.
+Açarın adı
+Hər gecəki ixrac
+Açar yarat
+Yaradılır…
+Açar yaradıldı. İndi kopyalayın: o, bir daha göstərilməyəcək.
+Açar yalnız bu bir dəfə göstərilir.
+Hələ açar yoxdur.
+Aktiv
+Ləğv edilib
+Son istifadə: {when}
+Heç vaxt istifadə olunmayıb
+Ləğv edilmə səbəbi:
+Səbəb qeyd olunmayıb.
+Bu açar niyə ləğv edilir?
+Noutbuk itib
+Bu açarı ləğv et
+Ləğv edildi. O, artıq işləmir.
+Bunu yalnız bu qurumun idarəçisi edə bilər. Heç nə dəyişmədi.
+Bu hissə hazırda söndürülüb. Heç nə dəyişmədi.
+Görünən ad {min} ilə {max} arasında simvoldan ibarət olur. Qurumun öz adından istifadə etmək üçün boş saxlayın.
+Bu, loqonun oxuna biləcəyi ünvan deyil. O, {scheme} ilə başlayır və boşluqsuz yazılır.
+Bu, domen deyil. E-poçt ünvanında @ işarəsindən sonra gələn hissəni yazın, məsələn {example}.
+Bu domen artıq tələb edilib, bu qurum və ya başqa bir qurum tərəfindən. Heç nə dəyişmədi.
+Açara sonradan tanıyacağınız, {min} ilə {max} arasında simvoldan ibarət ad verin.
+Səbəbini yazın. Səbəb açarla birlikdə saxlanılır.
+Həmin açar tapılmadı. Bu səhifəni yenidən açın.
+Həmin açar artıq ləğv edilib.
+Bunu etmək mümkün olmadı. Heç nə dəyişmədi.
+Bunun edildiyini təsdiqləyə bilmədik. Görmək üçün bu səhifəni yenidən açın.
+Siz hesabdan çıxmısınız. Daxil olun və yenidən cəhd edin.
+### tg
+Курсҳое, ки муассиса харидааст
+рамзҳое, ки тақсим мешаванд ва кадомашон истифода шудааст; як рамз як хонанда барои як курс аст, ва муассиса мебинад, ки рамз кай истифода шудааст, вале ҳеҷ гоҳ намебинад, ки кӣ истифода кардааст
+Намуди он
+Номи шумо, як сатр дар бораи шумо, тобиши ранг ва нишона. Тобиши ранг яке аз панҷ аст, зеро ин платформа қасдан сафед ва сабз аст: интихобкунандаи ранг нест. Боркунии файл низ нест: нишона суроғаи файлест, ки шумо аллакай худатон ҷойгир кардаед.
+Нишонаи муассиса
+Номи намоишӣ
+Як сатр дар бораи муассиса
+Қуръон ва забони арабӣ, ҳар бегоҳ
+Тобиши ранг
+Сабз, ранги худи платформа
+Сабзи кабудтоб
+Зайтунӣ
+Олуранг
+Хокистарии тира
+Суроғаи нишона
+Он бо {scheme} оғоз мешавад ва фосила надорад. Агар нишона нахоҳед, холӣ гузоред.
+Нигоҳ доштан
+Нигоҳ дошта мешавад…
+Нигоҳ дошта шуд.
+Домени шумо
+Исбот кунед, ки домен дар ихтиёри шумост, он гоҳ ҳисобе, ки суроғаи почтааш дар ҳамон домен аст, метавонад пайвастанро дархост кунад. Ҳамааш ҳамин аст. Воридшавии ягона пайваст нест: ба он таъминкунандаи шахсият лозим аст, ки ин платформа надорад, бинобар ин дар ҳеҷ ҷо тугмаи «бо ҳисоби мактабатон ворид шавед» нест.
+Домен
+Даъво кардани ин домен
+Даъво сабт мешавад…
+Даъво сабт шуд. Сабти зеринро нашр кунед, яке аз кормандон онро тафтиш мекунад. То он вақт ҳеҷ кас тавассути ин домен пайваста наметавонад.
+Ягон домен даъво нашудааст.
+Мунтазири он, ки кормандон сабтро тафтиш кунанд
+Тафтиш шуд: ҳисобҳои ин домен метавонанд пайванданд
+Рад шуд: сабт ёфт нашуд
+Даст кашида шудааст
+Инро ҳамчун сабти TXT ба домени худ илова кунед, сипас аз кормандони платформа хоҳиш кунед, ки онро тафтиш кунанд:
+Қайди кормандон:
+Калидҳо барои системаҳои худи шумо
+Як суроға ҷавоб медиҳад: {endpoint}, ки бо {header} пурсида мешавад. Он маҳз ҳамон рақамҳои ин саҳифаро бармегардонад. Калид як бор нишон дода мешавад: танҳо изи ангушти он нигоҳ дошта мешавад, бинобар ин онро дубора нишон додан мумкин нест. Ҳамон лаҳзае ки бекораш мекунед, аз кор мемонад. Ҳеҷ чиз дар ин ҷо ба системаҳои шумо муроҷиат карда наметавонад.
+Номи калид
+Содироти ҳаршаба
+Сохтани калид
+Сохта мешавад…
+Калид сохта шуд. Ҳозир нусха бардоред: он дубора нишон дода намешавад.
+Калид танҳо ҳамин як бор нишон дода мешавад.
+Ҳоло калиде нест.
+Фаъол
+Бекор шудааст
+Бори охир истифода шудааст: {when}
+Ҳеҷ гоҳ истифода нашудааст
+Сабаби бекор кардан:
+Сабаб сабт нашудааст.
+Чаро ин калид бекор карда мешавад?
+Ноутбук гум шуд
+Бекор кардани ин калид
+Бекор шуд. Он акнун кор намекунад.
+Инро танҳо маъмури ин муассиса карда метавонад. Ҳеҷ чиз тағйир наёфт.
+Ин қисм ҳоло хомӯш аст. Ҳеҷ чиз тағйир наёфт.
+Номи намоишӣ аз {min} то {max} аломат дорад. Барои истифодаи номи худи муассиса онро холӣ гузоред.
+Ин суроғае нест, ки аз он нишонаро хондан мумкин бошад. Он бо {scheme} оғоз мешавад ва фосила надорад.
+Ин домен нест. Он чиро нависед, ки дар суроғаи почта пас аз аломати @ меояд, масалан {example}.
+Ин домен аллакай даъво шудааст, аз ҷониби ин муассиса ё муассисаи дигар. Ҳеҷ чиз тағйир наёфт.
+Ба калид номе аз {min} то {max} аломат диҳед, ки баъдтар онро шиносед.
+Сабабро нависед. Сабаб ҳамроҳи калид нигоҳ дошта мешавад.
+Он калид ёфт нашуд. Ин саҳифаро дубора кушоед.
+Он калид аллакай бекор шудааст.
+Ин корро иҷро кардан имкон нашуд. Ҳеҷ чиз тағйир наёфт.
+Мо тасдиқ карда натавонистем, ки ин кор иҷро шудааст. Барои дидан ин саҳифаро дубора кушоед.
+Шумо аз ҳисоб баромадаед. Ворид шавед ва дубора кӯшиш кунед.
+### ky
+Мекеме сатып алган курстар
+таратыла турган коддор жана кайсылары колдонулганы; бир код бир курс үчүн бир окуучу, ал эми мекеме код качан колдонулганын көрөт, ким колдонгонун эч качан көрбөйт
+Көрүнүшү
+Атыңыз, өзүңүз жөнүндө бир сап, түс өңү жана логотип. Түс өңү бешөөнүн бири, анткени бул платформа атайылап ак жана жашыл: түс тандагыч жок. Файл жүктөө да жок: логотип деген өзүңүз мурунтан жайгаштырып койгон файлдын дареги.
+Мекеменин логотиби
+Көрсөтүлүүчү ат
+Мекеме жөнүндө бир сап
+Куран жана араб тили, ар кечте
+Түс өңү
+Жашыл, платформанын өз түсү
+Көгүш жашыл
+Зайтун түсү
+Кара өрүк түсү
+Кочкул боз
+Логотиптин дареги
+Ал {scheme} менен башталат жана боштуксуз жазылат. Логотип керек болбосо, бош калтырыңыз.
+Сактоо
+Сакталууда…
+Сакталды.
+Сиздин домениңиз
+Домен өз көзөмөлүңүздө экенин далилдеңиз, ошондо почта дареги ошол доменде турган аккаунт кошулууну сурай алат. Болгону ушул. Бирдиктүү кирүү туташтырылган эмес: ага бул платформада жок инсандыкты тастыктоочу кызмат керек, ошондуктан эч жерде «мектеп аккаунтуңуз менен кириңиз» деген баскыч жок.
+Домен
+Бул доменди билдирүү
+Билдирүү жазылууда…
+Билдирүү жазылды. Төмөндөгү жазууну жарыялаңыз, кызматкерлердин бири аны текшерет. Ага чейин бул домен аркылуу эч ким кошула албайт.
+Эч бир домен билдирилген эмес.
+Кызматкерлердин жазууну текшерүүсү күтүлүүдө
+Текшерилди: бул домендеги аккаунттар кошула алат
+Четке кагылды: жазуу табылган жок
+Баш тартылган
+Муну домениңизге TXT жазуусу катары кошуңуз, андан кийин платформанын кызматкерлеринен текшерүүнү сураңыз:
+Кызматкерлердин эскертмеси:
+Өз системаларыңыз үчүн ачкычтар
+Бир гана дарек жооп берет: {endpoint}, ага {header} менен кайрылышат. Ал так ушул барактагы сандарды кайтарат. Ачкыч бир жолу көрсөтүлөт: анын манжа изи гана сакталат, ошондуктан аны кайра көрсөтүүгө болбойт. Жокко чыгарган заматта ал иштебей калат. Бул жердеги эч нерсе сиздин системаларыңызга кайрыла албайт.
+Ачкычтын аталышы
+Түн сайынкы экспорт
+Ачкыч түзүү
+Түзүлүүдө…
+Ачкыч түзүлдү. Азыр көчүрүп алыңыз: ал кайра көрсөтүлбөйт.
+Ачкыч ушул бир жолу гана көрсөтүлөт.
+Азырынча ачкыч жок.
+Активдүү
+Жокко чыгарылган
+Акыркы жолу колдонулган: {when}
+Эч качан колдонулган эмес
+Жокко чыгаруунун себеби:
+Себеп жазылган эмес.
+Бул ачкыч эмне үчүн жокко чыгарылууда?
+Ноутбук жоголду
+Бул ачкычты жокко чыгаруу
+Жокко чыгарылды. Ал эми иштебейт.
+Муну ушул мекеменин администратору гана жасай алат. Эч нерсе өзгөргөн жок.
+Бул бөлүк азыр өчүрүлгөн. Эч нерсе өзгөргөн жок.
+Көрсөтүлүүчү ат {min} менен {max} ортосундагы белгиден турат. Мекеменин өз аталышын колдонуу үчүн бош калтырыңыз.
+Бул логотипти окууга боло турган дарек эмес. Ал {scheme} менен башталат жана боштуксуз жазылат.
+Бул домен эмес. Почта дарегиндеги @ белгисинен кийин келген бөлүктү жазыңыз, мисалы {example}.
+Бул домен мурунтан эле билдирилген, ушул мекеме же башка мекеме тарабынан. Эч нерсе өзгөргөн жок.
+Ачкычка кийин өзүңүз тааный турган, {min} менен {max} ортосундагы белгиден турган аталыш бериңиз.
+Себебин жазыңыз. Себеп ачкыч менен бирге сакталат.
+Ал ачкыч табылган жок. Бул баракты кайра ачыңыз.
+Ал ачкыч мурунтан эле жокко чыгарылган.
+Муну аткаруу мүмкүн болгон жок. Эч нерсе өзгөргөн жок.
+Мунун аткарылганын ырастай алган жокпуз. Көрүү үчүн бул бетти кайра ачыңыз.
+Сиз аккаунттан чыккансыз. Кирип, кайра аракет кылыңыз.
+### tk
+Edaranyň satyn alan kurslary
+paýlanjak kodlar we haýsylarynyň ulanylandygy; bir kod bir kurs üçin bir okuwçydyr, edara bolsa koduň haçan ulanylandygyny görýär, kimiň ulanandygyny hiç haçan görmeýär
+Görnüşi
+Adyňyz, özüňiz hakda bir setir, reňk öwüşgini we nyşan. Reňk öwüşgini bäşisiniň biridir, çünki bu platforma bilgeşleýin ak we ýaşyl: reňk saýlaýjy ýok. Faýl ýüklemek hem ýok: nyşan siziň eýýäm özüňiz ýerleşdiren faýlyňyzyň salgysydyr.
+Edaranyň nyşany
+Görkezilýän at
+Edara hakda bir setir
+Gurhan we arap dili, her agşam
+Reňk öwüşgini
+Ýaşyl, platformanyň öz reňki
+Gökümtil ýaşyl
+Zeýtun reňki
+Garaly reňki
+Goýy çal
+Nyşanyň salgysy
+Ol {scheme} bilen başlanýar we boşluksyz ýazylýar. Nyşan gerek bolmasa, boş goýuň.
+Saklamak
+Saklanýar…
+Saklandy.
+Siziň domeniňiz
+Domeniň öz gözegçiligiňizdedigini subut ediň, şonda e-poçta salgysy şol domende bolan hasap goşulmagy sorap biler. Bar zat şundan ybarat. Ýeke-täk giriş birikdirilmedik: oňa bu platformada ýok bolan şahsyýeti tassyklaýjy hyzmat gerek, şonuň üçin hiç ýerde “mekdep hasabyňyz bilen giriň” düwmesi ýok.
+Domen
+Bu domeni talap etmek
+Talap ýazylýar…
+Talap ýazyldy. Aşakdaky ýazgyny çap ediň, işgärleriň biri ony barlar. Şoňa çenli hiç kim bu domen arkaly goşulyp bilmez.
+Hiç bir domen talap edilmedi.
+Işgärleriň ýazgyny barlamagyna garaşylýar
+Barlandy: bu domendäki hasaplar goşulyp biler
+Ret edildi: ýazgy tapylmady
+Ýüz dönderilen
+Muny domeniňize TXT ýazgysy hökmünde goşuň, soňra platformanyň işgärlerinden barlamagy haýyş ediň:
+Işgärleriň belligi:
+Öz ulgamlaryňyz üçin açarlar
+Bir salgy jogap berýär: {endpoint}, oňa {header} bilen ýüz tutulýar. Ol edil şu sahypadaky sanlary gaýtarýar. Açar bir gezek görkezilýär: diňe onuň barmak yzy saklanýar, şonuň üçin ony täzeden görkezip bolmaýar. Ýatyran badyňyza ol işlemesini bes edýär. Bu ýerdäki hiç zat siziň ulgamlaryňyza ýüz tutup bilmez.
+Açaryň ady
+Her gijeki eksport
+Açar döretmek
+Döredilýär…
+Açar döredildi. Häzir göçürip alyň: ol täzeden görkezilmez.
+Açar diňe şu bir gezek görkezilýär.
+Entek açar ýok.
+Işjeň
+Ýatyrylan
+Soňky gezek ulanylan: {when}
+Hiç haçan ulanylmadyk
+Ýatyrylmagynyň sebäbi:
+Sebäp ýazylmady.
+Bu açar näme üçin ýatyrylýar?
+Noutbuk ýitdi
+Bu açary ýatyrmak
+Ýatyryldy. Ol indi işlemeýär.
+Muny diňe şu edaranyň administratory edip biler. Hiç zat üýtgemedi.
+Bu bölüm häzir öçürilen. Hiç zat üýtgemedi.
+Görkezilýän at {min} bilen {max} aralygyndaky nyşandan ybarat bolýar. Edaranyň öz adyny ulanmak üçin boş goýuň.
+Bu nyşany okap bolýan salgy däl. Ol {scheme} bilen başlanýar we boşluksyz ýazylýar.
+Bu domen däl. E-poçta salgysyndaky @ belgisinden soň gelýän bölegi ýazyň, mysal üçin {example}.
+Bu domen eýýäm talap edilen, şu edara ýa-da başga bir edara tarapyndan. Hiç zat üýtgemedi.
+Açara soň özüňiz tanajak, {min} bilen {max} aralygyndaky nyşandan ybarat at beriň.
+Sebäbini ýazyň. Sebäp açar bilen bile saklanýar.
+Ol açar tapylmady. Bu sahypany täzeden açyň.
+Ol açar eýýäm ýatyrylan.
+Muny edip bolmady. Hiç zat üýtgemedi.
+Munuň edilendigini tassyklap bilmedik. Görmek üçin bu sahypany gaýtadan açyň.
+Siz hasapdan çykdyňyz. Giriň we gaýtadan synanyşyň.
+### ta
+நிறுவனம் வாங்கிய பாடநெறிகள்
+வழங்க வேண்டிய குறியீடுகளும் அவற்றில் எவை பயன்படுத்தப்பட்டன என்பதும்; ஒரு குறியீடு என்பது ஒரு பாடநெறிக்கு ஒரு கற்பவர், குறியீடு எப்போது பயன்படுத்தப்பட்டது என்பதை நிறுவனம் பார்க்கிறது, யார் பயன்படுத்தினார் என்பதை ஒருபோதும் பார்ப்பதில்லை
+இது எப்படித் தெரிகிறது
+உங்கள் பெயர், உங்களைப் பற்றிய ஒரு வரி, ஒரு நிறச் சாயல், ஒரு சின்னம். நிறச் சாயல் ஐந்தில் ஒன்று, ஏனெனில் இந்தத் தளம் வேண்டுமென்றே வெள்ளையும் பச்சையுமாக உள்ளது: நிறத் தேர்வி இல்லை. கோப்புப் பதிவேற்றமும் இல்லை: சின்னம் என்பது நீங்கள் ஏற்கனவே வைத்திருக்கும் ஒரு கோப்பின் முகவரி.
+நிறுவனத்தின் சின்னம்
+காட்சிப் பெயர்
+நிறுவனத்தைப் பற்றிய ஒரு வரி
+குர்ஆனும் அரபியும், ஒவ்வொரு மாலையும்
+நிறச் சாயல்
+பச்சை, தளத்தின் சொந்த நிறம்
+நீலப்பச்சை
+ஆலிவ் பச்சை
+கருஞ்சிவப்பு ஊதா
+கருஞ்சாம்பல்
+சின்னத்தின் முகவரி
+அது {scheme} என்று தொடங்கும், இடைவெளி இருக்காது. சின்னம் வேண்டாமெனில் காலியாக விடுங்கள்.
+சேமி
+சேமிக்கப்படுகிறது…
+சேமிக்கப்பட்டது.
+உங்கள் டொமைன்
+ஒரு டொமைன் உங்கள் கட்டுப்பாட்டில் உள்ளது என்பதை நிரூபியுங்கள்; அப்போது அந்த டொமைனில் மின்னஞ்சல் முகவரி உள்ள கணக்கு சேரக் கேட்கலாம். இருப்பது அவ்வளவுதான். ஒற்றை உள்நுழைவு இணைக்கப்படவில்லை: இந்தத் தளத்திடம் இல்லாத ஓர் அடையாள வழங்குநர் அதற்குத் தேவை; எனவே “உங்கள் பள்ளிக் கணக்கின் மூலம் உள்நுழையுங்கள்” என்ற பொத்தான் எங்கும் இல்லை.
+டொமைன்
+இந்த டொமைனைக் கோருங்கள்
+கோரிக்கை பதிவாகிறது…
+கோரிக்கை பதிவானது. கீழே உள்ள பதிவை வெளியிடுங்கள்; பணியாளர்களில் ஒருவர் அதைச் சரிபார்ப்பார். அதுவரை இந்த டொமைன் வழியாக யாரும் சேர முடியாது.
+எந்த டொமைனும் கோரப்படவில்லை.
+பணியாளர்கள் பதிவைச் சரிபார்க்கக் காத்திருக்கிறது
+சரிபார்க்கப்பட்டது: இந்த டொமைனில் உள்ள கணக்குகள் சேரலாம்
+மறுக்கப்பட்டது: பதிவு கிடைக்கவில்லை
+விட்டுக்கொடுக்கப்பட்டது
+இதை உங்கள் டொமைனில் TXT பதிவாகச் சேர்த்து, பின்னர் தளத்தின் பணியாளர்களிடம் சரிபார்க்கச் சொல்லுங்கள்:
+பணியாளர்களின் குறிப்பு:
+உங்கள் சொந்த அமைப்புகளுக்கான திறவுகோல்கள்
+ஒரே முகவரி பதிலளிக்கிறது: {endpoint}; அதனிடம் {header} உடன் கேட்க வேண்டும். இந்தப் பக்கத்தில் உள்ள எண்களையே அது திருப்பித் தருகிறது. திறவுகோல் ஒரு முறை மட்டுமே காட்டப்படும்: அதன் கைரேகை மட்டுமே வைக்கப்படுகிறது, எனவே அதை மீண்டும் காட்ட முடியாது. நீங்கள் ரத்து செய்த கணமே அது வேலை செய்வதை நிறுத்தும். இங்குள்ள எதுவும் உங்கள் அமைப்புகளைத் தொடர்புகொள்ள முடியாது.
+திறவுகோலின் பெயர்
+ஒவ்வொரு இரவும் ஏற்றுமதி
+திறவுகோலை உருவாக்குங்கள்
+உருவாக்கப்படுகிறது…
+திறவுகோல் உருவாக்கப்பட்டது. இப்போதே நகலெடுங்கள்: அது மீண்டும் காட்டப்படாது.
+திறவுகோல் இந்த ஒரு முறை மட்டுமே காட்டப்படுகிறது.
+இன்னும் திறவுகோல்கள் இல்லை.
+செயலில் உள்ளது
+ரத்து செய்யப்பட்டது
+கடைசியாகப் பயன்படுத்தியது: {when}
+ஒருபோதும் பயன்படுத்தப்படவில்லை
+ரத்து செய்ததற்கான காரணம்:
+காரணம் எதுவும் பதிவு செய்யப்படவில்லை.
+இந்தத் திறவுகோல் ஏன் ரத்து செய்யப்படுகிறது?
+மடிக்கணினி தொலைந்துவிட்டது
+இந்தத் திறவுகோலை ரத்து செய்யுங்கள்
+ரத்து செய்யப்பட்டது. இனி அது வேலை செய்யாது.
+இந்த நிறுவனத்தின் நிர்வாகி மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
+இந்தப் பகுதி இப்போது நிறுத்தப்பட்டுள்ளது. எதுவும் மாற்றப்படவில்லை.
+காட்சிப் பெயரில் {min} முதல் {max} வரை எழுத்துகள் இருக்கும். நிறுவனத்தின் சொந்தப் பெயரைப் பயன்படுத்த அதைக் காலியாக விடுங்கள்.
+அது சின்னத்தைப் படிக்கக்கூடிய முகவரி அல்ல. அது {scheme} என்று தொடங்கும், இடைவெளி இருக்காது.
+அது டொமைன் அல்ல. மின்னஞ்சல் முகவரியில் @ குறிக்குப் பின் வருவதைத் தட்டச்சிடுங்கள், எடுத்துக்காட்டாக {example}.
+அந்த டொமைன் ஏற்கனவே கோரப்பட்டுள்ளது; இந்த நிறுவனத்தாலோ வேறொன்றாலோ. எதுவும் மாற்றப்படவில்லை.
+பின்னர் நீங்கள் அடையாளம் காணக்கூடிய, {min} முதல் {max} வரை எழுத்துகள் கொண்ட பெயரைத் திறவுகோலுக்குக் கொடுங்கள்.
+காரணத்தை எழுதுங்கள். காரணம் திறவுகோலுடன் வைக்கப்படும்.
+அந்தத் திறவுகோல் கிடைக்கவில்லை. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+அந்தத் திறவுகோல் ஏற்கனவே ரத்து செய்யப்பட்டது.
+அதைச் செய்ய முடியவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது செய்யப்பட்டது என்பதை எங்களால் உறுதிப்படுத்த முடியவில்லை. பார்க்க இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+நீங்கள் வெளியேறியுள்ளீர்கள். உள்நுழைந்து மீண்டும் முயலுங்கள்.
+### ne
+संस्थाले किनेका कोर्सहरू
+बाँड्ने कोडहरू र तीमध्ये कुन प्रयोग भइसके; एउटा कोड भनेको एउटा कोर्सका लागि एक जना सिकारु हो, र संस्थाले कोड कहिले प्रयोग भयो भनेर देख्छ, कसले प्रयोग गर्‍यो भनेर कहिल्यै देख्दैन
+यो कस्तो देखिन्छ
+तपाईंको नाम, तपाईंबारे एक पङ्क्ति, रङको एउटा छटा र एउटा लोगो। रङको छटा पाँचमध्ये एक हो, किनभने यो प्लेटफर्म जानीजानी सेतो र हरियो छ: रङ छान्ने साधन छैन। फाइल अपलोड पनि छैन: लोगो भनेको तपाईंले पहिल्यै आफैँ राख्नुभएको फाइलको ठेगाना हो।
+संस्थाको लोगो
+देखिने नाम
+संस्थाबारे एक पङ्क्ति
+कुरान र अरबी, हरेक साँझ
+रङको छटा
+हरियो, प्लेटफर्मको आफ्नै रङ
+नीलो-हरियो
+जैतुनी
+गाढा बैजनी
+गाढा खरानी
+लोगोको ठेगाना
+यो {scheme} बाट सुरु हुन्छ र यसमा खाली ठाउँ हुँदैन। लोगो नचाहिए खाली छोड्नुहोस्।
+सुरक्षित गर्नुहोस्
+सुरक्षित गरिँदै छ…
+सुरक्षित गरियो।
+तपाईंको डोमेन
+कुनै डोमेन तपाईंको नियन्त्रणमा छ भनेर प्रमाणित गर्नुहोस्, अनि जुन खाताको इमेल ठेगाना त्यस डोमेनमा छ उसले सामेल हुन अनुरोध गर्न सक्छ। भएको यत्ति नै हो। एकल साइन-इन जोडिएको छैन: त्यसका लागि यो प्लेटफर्मसँग नभएको पहिचान प्रदायक चाहिन्छ, त्यसैले कतै पनि “आफ्नो विद्यालयको खाताबाट साइन इन गर्नुहोस्” भन्ने बटन छैन।
+डोमेन
+यो डोमेन दाबी गर्नुहोस्
+दाबी दर्ता हुँदै छ…
+दाबी दर्ता भयो। तलको रेकर्ड प्रकाशित गर्नुहोस्, कर्मचारीमध्ये एक जनाले त्यसलाई जाँच्नेछन्। त्यतिन्जेल कोही पनि यो डोमेनबाट सामेल हुन सक्दैन।
+कुनै डोमेन दाबी गरिएको छैन।
+कर्मचारीले रेकर्ड जाँच्ने प्रतीक्षामा
+जाँचियो: यो डोमेनका खाताहरू सामेल हुन सक्छन्
+अस्वीकृत: रेकर्ड भेटिएन
+छोडिएको
+यसलाई आफ्नो डोमेनमा TXT रेकर्डका रूपमा थप्नुहोस्, त्यसपछि प्लेटफर्मका कर्मचारीलाई जाँच्न भन्नुहोस्:
+कर्मचारीको टिप्पणी:
+तपाईंका आफ्नै प्रणालीका लागि कुञ्जीहरू
+एउटै ठेगानाले जवाफ दिन्छ: {endpoint}, जसलाई {header} सँग सोधिन्छ। यसले ठ्याक्कै यही पृष्ठका सङ्ख्याहरू फर्काउँछ। कुञ्जी एक पटक मात्र देखाइन्छ: यसको छाप मात्र राखिन्छ, त्यसैले फेरि देखाउन सकिँदैन। तपाईंले रद्द गर्नेबित्तिकै यसले काम गर्न छोड्छ। यहाँको कुनै पनि कुराले तपाईंका प्रणालीलाई सम्पर्क गर्न सक्दैन।
+कुञ्जीको नाम
+हरेक रातको निर्यात
+कुञ्जी बनाउनुहोस्
+बनाइँदै छ…
+कुञ्जी बन्यो। अहिल्यै प्रतिलिपि गर्नुहोस्: यो फेरि देखाइने छैन।
+कुञ्जी यही एक पटक मात्र देखाइन्छ।
+अहिलेसम्म कुनै कुञ्जी छैन।
+सक्रिय
+रद्द गरिएको
+पछिल्लो प्रयोग: {when}
+कहिल्यै प्रयोग नभएको
+रद्द गर्नुको कारण:
+कुनै कारण लेखिएको छैन।
+यो कुञ्जी किन रद्द गरिँदै छ?
+ल्यापटप हरायो
+यो कुञ्जी रद्द गर्नुहोस्
+रद्द भयो। अब यसले काम गर्दैन।
+यो यस संस्थाको प्रशासकले मात्र गर्न सक्छ। केही पनि परिवर्तन भएन।
+यो भाग अहिले बन्द छ। केही पनि परिवर्तन भएन।
+देखिने नाममा {min} देखि {max} सम्म अक्षर हुन्छन्। संस्थाको आफ्नै नाम प्रयोग गर्न खाली छोड्नुहोस्।
+त्यो लोगो पढ्न सकिने ठेगाना होइन। यो {scheme} बाट सुरु हुन्छ र यसमा खाली ठाउँ हुँदैन।
+त्यो डोमेन होइन। इमेल ठेगानामा @ चिह्नपछि आउने कुरा टाइप गर्नुहोस्, जस्तै {example}।
+त्यो डोमेन पहिल्यै दाबी गरिएको छ, यस संस्थाले वा अर्कोले। केही पनि परिवर्तन भएन।
+कुञ्जीलाई पछि तपाईंले चिन्ने, {min} देखि {max} सम्म अक्षरको नाम दिनुहोस्।
+कारण लेख्नुहोस्। कारण कुञ्जीसँगै राखिन्छ।
+त्यो कुञ्जी भेटिएन। यो पृष्ठ फेरि खोल्नुहोस्।
+त्यो कुञ्जी पहिल्यै रद्द गरिएको छ।
+त्यो गर्न सकिएन। केही पनि परिवर्तन भएन।
+त्यो भयो भनी हामीले पुष्टि गर्न सकेनौँ। हेर्न यो पृष्ठ फेरि खोल्नुहोस्।
+तपाईं साइन आउट हुनुहुन्छ। साइन इन गरेर फेरि प्रयास गर्नुहोस्।

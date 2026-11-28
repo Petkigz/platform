@@ -222,7 +222,10 @@ test('the audit over the real register is small, and says so', () => {
   // as the English writes it; the audit stopped asking about those, here and
   // on the staff console, and it stood at 194. The teacher's dashboard, the
   // same day, added two that are the same word in both languages: the French
-  // for "Promotions" and the Filipino for "Draft". It stands at 196.)
+  // for "Promotions" and the Filipino for "Draft". What an institution's
+  // administrators fill in added five more of that kind: "Domain" in
+  // Indonesian, Malay and Filipino, and the French "Olive" and "Active". It
+  // stands at 201.)
   assert.ok(total < 220, `the audit found ${total} things, which is a wall and not a shortlist`);
 
   // And it never claims more than it can see.

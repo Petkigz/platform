@@ -83,7 +83,7 @@ describe('what the database and the page are held to', () => {
       assert.doesNotMatch(source, /supabase|i18n\/messages|translator/u, island);
     }
     // What an administrator fills in is drawn for an administrator only.
-    assert.match(page, /\{isAdmin && \(\s*<>[\s\S]*<InstitutionConsole board=\{board\} \/>/u);
+    assert.match(page, /\{isAdmin && \(\s*<div className="inst-admin"[\s\S]*<InstitutionConsole board=\{board\} words=/u);
     const console_ = read('app/institution/institution-console.tsx');
     assert.match(console_, /board\.flags\.sso && isAdmin/u);
     assert.doesNotMatch(console_, /action: 'leave'|action: 'join'/u);

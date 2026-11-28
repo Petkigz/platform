@@ -11,7 +11,12 @@
 // that joining says the family is counted before the button; the page a
 // member is sent and the page an administrator is sent, in English, in
 // Arabic and in English for a language held for review; that the fields an
-// administrator fills in are drawn for nobody else and are marked as English;
+// administrator fills in are drawn for nobody else and are in the page's own
+// language, with each state of a domain's claim and of a key; what the route
+// answers to saving how the institution looks, claiming a domain, creating a
+// key and revoking one, by each of the thirteen names it has and that name's
+// own status, with what is refused before the database is asked; that a key is
+// shown once and is gone when the page is opened again;
 // that an institution or counts that could not be read are said as unread at
 // status 200 and are neither "not in an institution" nor "nobody enrolled";
 // that two dates the database would refuse are named without asking it; the
@@ -20,6 +25,7 @@
 // typed here rather than imported, so this fails if a catalogue changes
 // without anybody looking at the page.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -52,6 +58,36 @@ const inside = (role, flags = FLAGS) => ({
   keys: [],
   flags: { ...flags },
 });
+// Everything an administrator's three cards can draw at once.
+const KEY_USED = 'c0000000-0000-4000-8000-000000000001';
+const KEY_NEW = 'c0000000-0000-4000-8000-000000000002';
+const KEY_REVOKED = 'c0000000-0000-4000-8000-000000000003';
+const KEY_NO_REASON = 'c0000000-0000-4000-8000-000000000004';
+const KEY_MADE = 'c0000000-0000-4000-8000-000000000009';
+const DOMAIN_MADE = 'd0000000-0000-4000-8000-000000000009';
+const USED_AT = '2026-11-21T07:05:00+00:00';
+const TOKEN = 'ayahspring-verify=synthetic0token0with0no0place0to0break0at0all0in0it';
+const LOGO = 'https://synthetic.example/logo.png';
+const LONG_KEY_NAME = `Synthetic ${'keyNameWithNoPlaceToBreak'.repeat(2)}`;
+const key = (id, name, prefix, more = {}) => ({ id, name, prefix, createdAt: JOINED_AT, lastUsedAt: null, revokedAt: null, revokedReason: null, ...more });
+const full = (flags = FLAGS) => ({
+  ...inside('admin', flags),
+  branding: { displayName: 'Synthetic Display Name', tagline: 'Synthetic line about it', accent: 'teal', logoUrl: LOGO, updatedAt: JOINED_AT },
+  domains: [
+    { id: 'd-1', domain: 'synthetic.example', status: 'verified', claimToken: null, note: null, verifiedAt: JOINED_AT },
+    { id: 'd-2', domain: 'synthetic-school.example', status: 'claimed', claimToken: TOKEN, note: null, verifiedAt: null },
+    { id: 'd-3', domain: 'synthetic-old.example', status: 'rejected', claimToken: null, note: 'Synthetic note from staff', verifiedAt: null },
+    { id: 'd-4', domain: 'synthetic-gone.example', status: 'released', claimToken: null, note: null, verifiedAt: null },
+  ],
+  keys: [
+    key(KEY_USED, 'Synthetic nightly export', '0a1b2c3d4e5f', { lastUsedAt: USED_AT }),
+    key(KEY_NEW, LONG_KEY_NAME, '1a1b2c3d4e5f'),
+    key(KEY_REVOKED, 'Synthetic old laptop', '2a1b2c3d4e5f', { revokedAt: USED_AT, revokedReason: 'Synthetic reason typed' }),
+    key(KEY_NO_REASON, 'Synthetic older still', '3a1b2c3d4e5f', { revokedAt: USED_AT }),
+  ],
+});
+// The four functions an administrator's cards reach.
+const WRITERS = { branding: 'update_institution_branding', claim: 'claim_institution_domain', createKey: 'create_institution_api_key', revokeKey: 'revoke_institution_api_key' };
 const REPORT = {
   institutionId: INSTITUTION,
   totals: { members: 12, learners: 31, enrolments: 1204, completions: 9, certificates: 4 },
@@ -76,6 +112,8 @@ const fresh = () => ({
   // What the two writers answer: 'ok', or [status, body].
   join: 'ok',
   leave: 'ok',
+  // What the administrator's four answer, by action: 'ok', 'gateway', or [status, body].
+  admin: {},
   // What any other writer answers.
   other: [200, {}],
   // How long a writer takes.
@@ -114,6 +152,27 @@ const fake = createServer(async (req, res) => {
       send(joining ? { institutionId: INSTITUTION, role: 'member', domain: 'synthetic.example' } : { status: 'left' });
     } else { res.writeHead(answer[0]); send(answer[1]); }
   }
+  else if (Object.values(WRITERS).some((name) => path === `/rest/v1/rpc/${name}`)) {
+    const action = Object.keys(WRITERS).find((name) => path === `/rest/v1/rpc/${WRITERS[name]}`);
+    const answer = state.admin[action] ?? 'ok';
+    if (state.delay) await new Promise((r) => setTimeout(r, state.delay));
+    if (answer === 'gateway') { res.writeHead(502, { 'content-type': 'text/html' }); res.end('<html>SYNTHETIC-DATABASE gateway</html>'); }
+    else if (answer !== 'ok') { res.writeHead(answer[0]); send(answer[1]); }
+    // What each would leave behind, so the page read again shows it.
+    else if (action === 'branding') {
+      state.board = { ...state.board, branding: { displayName: payload.p_display_name, tagline: payload.p_tagline, accent: payload.p_accent ?? 'green', logoUrl: payload.p_logo_url, updatedAt: JOINED_AT } };
+      send({ status: 'saved' });
+    } else if (action === 'claim') {
+      state.board = { ...state.board, domains: [...state.board.domains, { id: DOMAIN_MADE, domain: payload.p_domain, status: 'claimed', claimToken: TOKEN, note: null, verifiedAt: null }] };
+      send({ id: DOMAIN_MADE, domain: payload.p_domain, claimToken: TOKEN, status: 'claimed' });
+    } else if (action === 'createKey') {
+      state.board = { ...state.board, keys: [key(KEY_MADE, payload.p_name, payload.p_prefix), ...state.board.keys] };
+      send({ id: KEY_MADE, prefix: payload.p_prefix });
+    } else {
+      state.board = { ...state.board, keys: state.board.keys.map((k) => (k.id === payload.p_key_id ? { ...k, revokedAt: USED_AT, revokedReason: payload.p_reason } : k)) };
+      send({ status: 'revoked' });
+    }
+  }
   else if (path === '/rest/v1/rpc/notification_badge') send(0);
   else if (path === '/rest/v1/rpc/has_role') send(false);
   else if (path.startsWith('/rest/v1/rpc/')) { res.writeHead(state.other[0]); send(state.other[1]); }
@@ -129,7 +188,8 @@ const reservation = createServer(); await new Promise((r) => reservation.listen(
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  // The server keeps a clock that is not UTC, as a machine anywhere may: a moment the page writes "UTC" beside is then UTC because the page asked for it.
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, TZ: 'Asia/Kolkata', NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 const seen = { logs: '' };
@@ -152,7 +212,11 @@ const YEAR_AGO = isoDay(Date.parse(`${TODAY}T00:00:00Z`) - 365 * 86400000);
 // itself and what a teacher called a course all begin "Synthetic" here.
 const ENGLISH_ONLY = ['Institutions', 'Your institution', 'could not be read', 'You are not', 'Your email address', 'Joining', 'Join this', 'No institution', 'Do you have', 'Use a code', 'You are a member', 'You joined', 'What its people', 'These are numbers', '>From<', '>To<', 'Show these', 'Download', 'Accounts that', 'Learners', 'Enrolments', 'Courses finished', 'Certificates', 'By course', '>Course<', 'Finished', 'Nobody enrolled', 'Choose', 'Leaving', 'Leave this', 'Account settings', 'Working', 'The headings'];
 // What only an administrator is shown.
-const ADMIN_ONLY = ['data-inst-admin', 'How it looks', 'Your domain', 'Keys for your own systems', 'href="/institution/seats"', 'No domain has been claimed', 'synthetic.example'];
+const ADMIN_ONLY = ['data-inst-admin', 'data-iadm', 'How it looks', 'Your domain', 'Keys for your own systems', 'href="/institution/seats"', 'No domain has been claimed', 'synthetic.example', 'brand-name', 'claim-domain', 'key-name'];
+// English an administrator's translated cards must not hold. What stays in
+// Latin letters on every page is not in it: a domain, the record, the address
+// that answers, "TXT" and "UTC".
+const ADMIN_ENGLISH = ['Courses the', 'the codes', 'How it looks', 'Your name', 'colour picker', 'Display name', 'One line', 'Quran and', 'Tone', 'Green', 'Teal', 'Olive', 'Plum', 'Slate', 'Address of', 'It begins', 'Leave it', 'The institution', 'Save', 'Your domain', 'Prove that', 'Single sign-on', 'Domain', 'Claim', 'No domain', 'Waiting', 'Checked', 'Refused', 'Released', 'Add this', 'Note from', 'Keys for', 'One address', 'A key is', 'Name of', 'Nightly', 'Create', 'No keys', 'Active', 'Revoked', 'Last used', 'Never used', 'Why', 'No reason', 'Laptop', 'Revoke'];
 // What the database calls things. None of it is a sentence.
 const STORED = ['SYNTHETIC', 'institution:', 'no_verified_domain', 'last_admin', '>member<', '>admin<', 'madrasah<', INSTITUTION];
 const UNREAD = 'Your institution could not be read just now. This does not mean you are not in one. Try again in a moment.';
@@ -324,8 +388,8 @@ try {
   has(en, [
     'data-inst-state="joined" data-inst-role="admin"',
     `<ul class="inst-facts"><li>You joined on: <bdi>${moment('en', JOINED_AT)}</bdi></li></ul>`,
-    '<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">Seats</a>',
-    'How it looks', 'Your domain', '<strong>synthetic.example</strong>', 'Keys for your own systems', 'No keys yet.',
+    '<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">Courses the institution bought</a> — the codes to hand out and which have been used;',
+    'How it looks', 'Your domain', '<strong><bdi dir="ltr">synthetic.example</bdi></strong>', 'Keys for your own systems', 'No keys yet.',
     'data-inst-leave="true"', 'data-inst-report="read"',
   ], 'the administrator’s page');
   // An administrator may not be able to leave, so the page does not say they can.
@@ -333,10 +397,125 @@ try {
   // Each card behind its own switch.
   state.board = inside('admin', { branding: false, reporting: false, api: false, sso: false });
   en = await page();
-  has(en, ['<a href="/institution/seats">Seats</a>', 'data-inst-leave="true"'], 'the administrator’s page with every switch off');
+  has(en, ['<a href="/institution/seats">Courses the institution bought</a>', 'data-inst-leave="true"'], 'the administrator’s page with every switch off');
   hasNot(en, ['How it looks', 'Your domain', 'Keys for your own systems', 'data-inst-report'], 'the administrator’s page with every switch off');
   state = fresh();
   console.log('Institution page, an administrator: the three cards and the seats link, each card behind its own switch, and no sentence saying they can leave at any time.');
+
+  // ------------------------------------------- an administrator's three cards
+  // A sentence with a name in a gap, as the page draws it.
+  const SCHEME = '<code dir="ltr">https://</code>';
+  const ENDPOINT = '<code dir="ltr">GET /api/institution/v1/report?from=&amp;to=</code>';
+  const HEADER = '<code dir="ltr">Authorization: Bearer ayi_…</code>';
+  const RECORD = `<pre dir="ltr" class="inst-pre">TXT  @  ${TOKEN}</pre>`;
+  // One tag of the page, by its id, with its attributes in whatever order React wrote them.
+  const tag = (html, id) => { const found = new RegExp(`<(?:input|select)[^>]*id="${id}"[^>]*>`).exec(html)?.[0]; assert.ok(found, `no field ${id}`); return found; };
+  const cards = (w) => [
+    `<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">${w.lSeats}</a> — ${w.nSeats}</p><div class="stack"><section class="card" data-iadm-card="branding"><h2>${w.bTitle}</h2><p class="muted">${w.bBody}</p><img src="${LOGO}" alt="${w.bLogoAlt}" class="inst-logo"/><form class="inst-fields" data-iadm-form="branding"><label for="brand-name">${w.bName}</label>`,
+    `<label for="brand-tagline">${w.bTagline}</label>`, `placeholder="${w.bTaglineExample}"`,
+    `<label for="brand-accent">${w.bTone}</label>`,
+    `<option value="green">${w.tones[0]}</option><option value="teal" selected="">${w.tones[1]}</option><option value="olive">${w.tones[2]}</option><option value="plum">${w.tones[3]}</option><option value="slate">${w.tones[4]}</option></select><label for="brand-logo">${w.bLogo}</label>`,
+    `<p class="muted" id="brand-logo-help">${w.bLogoHelp.replace('{scheme}', SCHEME)}</p><button type="submit" class="btn" aria-busy="false">${w.save}</button></form></section><section class="card" data-iadm-card="domain"><h2>${w.dTitle}</h2><p class="muted">${w.dBody}</p><form class="inst-fields" data-iadm-form="claim"><label for="claim-domain">${w.dLabel}</label>`,
+    // Nothing to claim until something is typed.
+    `<button type="submit" class="btn secondary" disabled="" aria-busy="false">${w.dClaim}</button></form><div class="stack inst-rows"><div class="card" data-iadm-domain="verified"><div class="outline-h"><strong><bdi dir="ltr">synthetic.example</bdi></strong><span class="badge ok">${w.dStVerified}</span></div></div>`,
+    // The record to publish, only while the claim waits; what staff wrote, as they wrote it.
+    `<div class="card" data-iadm-domain="claimed"><div class="outline-h"><strong><bdi dir="ltr">synthetic-school.example</bdi></strong><span class="badge neutral">${w.dStClaimed}</span></div><p class="muted">${w.dRecord}</p>${RECORD}</div>`,
+    `<div class="card" data-iadm-domain="rejected"><div class="outline-h"><strong><bdi dir="ltr">synthetic-old.example</bdi></strong><span class="badge neutral">${w.dStRejected}</span></div><p class="muted">${w.dNote} <bdi>Synthetic note from staff</bdi></p></div>`,
+    `<div class="card" data-iadm-domain="released"><div class="outline-h"><strong><bdi dir="ltr">synthetic-gone.example</bdi></strong><span class="badge neutral">${w.dStReleased}</span></div></div></div></section><section class="card" data-iadm-card="keys"><h2>${w.kTitle}</h2><p class="muted">${w.kBody.replace('{endpoint}', ENDPOINT).replace('{header}', HEADER)}</p><form class="inst-fields" data-iadm-form="createKey"><label for="key-name">${w.kName}</label>`,
+    `placeholder="${w.kNameExample}"`,
+    `<button type="submit" class="btn secondary" disabled="" aria-busy="false">${w.kCreate}</button></form><div class="stack inst-rows"><div class="card" data-iadm-row="active"><div class="outline-h"><strong><bdi>Synthetic nightly export</bdi></strong><span class="badge ok">${w.kActive}</span></div><p class="meta"><code dir="ltr">ayi_0a1b2c3d4e5f_…</code></p><p class="meta">${w.used}</p><form class="inst-fields" data-iadm-form="revokeKey"><label for="revoke-${KEY_USED}">${w.kWhy}</label>`,
+    `placeholder="${w.kWhyExample}"`,
+    `<button type="submit" class="btn secondary" aria-busy="false">${w.kRevoke}</button></form></div><div class="card" data-iadm-row="active"><div class="outline-h"><strong><bdi>${LONG_KEY_NAME}</bdi></strong><span class="badge ok">${w.kActive}</span></div><p class="meta"><code dir="ltr">ayi_1a1b2c3d4e5f_…</code></p><p class="meta">${w.kNeverUsed}</p><form`,
+    // A revoked key has nothing to press, and says why, or that nobody wrote why.
+    `</form></div><div class="card" data-iadm-row="revoked"><div class="outline-h"><strong><bdi>Synthetic old laptop</bdi></strong><span class="badge neutral">${w.kRevoked}</span></div><p class="meta"><code dir="ltr">ayi_2a1b2c3d4e5f_…</code></p><p class="meta">${w.kNeverUsed}</p><p class="muted">${w.kRevokedWhy} <bdi>Synthetic reason typed</bdi></p></div><div class="card" data-iadm-row="revoked"><div class="outline-h"><strong><bdi>Synthetic older still</bdi></strong><span class="badge neutral">${w.kRevoked}</span></div><p class="meta"><code dir="ltr">ayi_3a1b2c3d4e5f_…</code></p><p class="meta">${w.kNeverUsed}</p><p class="muted">${w.kRevokedWhy} <bdi>${w.kNoReason}</bdi></p></div></div></section></div></div><section class="card inst-card" data-inst-leave="true">`,
+  ];
+  const EN = {
+    lSeats: 'Courses the institution bought', nSeats: 'the codes to hand out and which have been used; one code is one learner for one course, and the institution sees when a code was used, never who used it',
+    bTitle: 'How it looks', bBody: 'Your name, a line about you, a tone and a logo. The tone is one of five, because this platform is white and green on purpose: there is no colour picker. There is no upload either: the logo is the address of a file you already host.',
+    bLogoAlt: 'The institution’s logo', bName: 'Display name', bTagline: 'One line about the institution', bTaglineExample: 'Quran and Arabic, every evening', bTone: 'Tone',
+    tones: ['Green, the platform’s own', 'Teal', 'Olive', 'Plum', 'Slate'], bLogo: 'Address of the logo', bLogoHelp: 'It begins with {scheme} and has no spaces. Leave it empty for no logo.', save: 'Save',
+    dTitle: 'Your domain', dBody: 'Prove that you control a domain, and an account whose email address is at that domain may ask to join. That is all there is. Single sign-on is not connected: it needs an identity provider this platform does not have, so there is no “sign in with your school account” button anywhere.',
+    dLabel: 'Domain', dClaim: 'Claim this domain', dNone: 'No domain has been claimed.', dStVerified: 'Checked: accounts at this domain may join', dStClaimed: 'Waiting for staff to check the record', dStRejected: 'Refused: the record was not found', dStReleased: 'Released',
+    dRecord: 'Add this as a TXT record at your domain, then ask the platform’s staff to check it:', dNote: 'Note from staff:',
+    kTitle: 'Keys for your own systems', kBody: 'One address answers: {endpoint}, asked with {header}. It returns exactly the numbers on this page. A key is shown once: only a fingerprint of it is kept, so it cannot be shown again. It stops working the moment you revoke it. Nothing here can call your systems.',
+    kName: 'Name of the key', kNameExample: 'Nightly export', kCreate: 'Create a key', kNone: 'No keys yet.', kActive: 'Active', kRevoked: 'Revoked', used: 'Last used: Nov 21, 2026, 7:05 AM UTC', kNeverUsed: 'Never used',
+    kRevokedWhy: 'Why it was revoked:', kNoReason: 'No reason was recorded.', kWhy: 'Why is this key being revoked?', kWhyExample: 'Laptop lost', kRevoke: 'Revoke this key',
+  };
+  const AR = {
+    lSeats: 'الدورات التي اشترتها المؤسسة', nSeats: 'الرموز التي تُوزَّع وأيُّها استُخدم؛ الرمز الواحد متعلّم واحد لدورة واحدة، وترى المؤسسة متى استُخدم الرمز ولا ترى أبدًا مَن استخدمه',
+    bTitle: 'كيف تظهر', bName: 'الاسم المعروض', bLogo: 'عنوان الشعار', save: 'حفظ', dTitle: 'نطاقك', dLabel: 'النطاق', dClaim: 'طالِب بهذا النطاق', dNone: 'لم يُطالَب بأي نطاق.',
+    dStVerified: 'تم التحقق: يجوز للحسابات على هذا النطاق أن تنضم', dStClaimed: 'بانتظار أن يتحقق فريق العمل من السجل',
+    dRecord: 'أضِف هذا كسجل TXT في نطاقك، ثم اطلب من موظفي المنصة التحقق منه:', dNote: 'ملاحظة من فريق العمل:',
+    kTitle: 'مفاتيح لأنظمتك أنت', kName: 'اسم المفتاح', kCreate: 'أنشئ مفتاحًا', kNone: 'لا مفاتيح بعد.', kActive: 'يعمل', kRevoked: 'ملغى', used: 'آخر استخدام: 21 نوفمبر 2026، 7:05 ص UTC', kNeverUsed: 'لم يُستخدم قط',
+    kRevokedWhy: 'سبب إلغائه:', kNoReason: 'لم يُسجَّل سبب.', kWhy: 'لماذا يُلغى هذا المفتاح؟', kRevoke: 'ألغِ هذا المفتاح',
+  };
+  state = fresh(); state.board = full();
+  en = await page();
+  has(en, cards(EN), 'the administrator’s cards');
+  // What is held is in each field, and each field is as long as its column and no longer.
+  for (const [id, wanted] of [
+    ['brand-name', ['value="Synthetic Display Name"', 'maxLength="120"']], ['brand-tagline', ['value="Synthetic line about it"', 'maxLength="200"']],
+    ['brand-logo', [`value="${LOGO}"`, 'maxLength="500"', 'dir="ltr"', 'aria-describedby="brand-logo-help"', 'placeholder="https://"']],
+    ['claim-domain', ['dir="ltr"', 'placeholder="school.example"', 'value=""']], ['key-name', ['maxLength="80"', 'value=""']], [`revoke-${KEY_USED}`, ['maxLength="500"', 'value=""']],
+  ]) for (const attribute of wanted) assert.ok(tag(en, id).includes(attribute), `${id} lacks ${attribute}: ${tag(en, id)}`);
+  // Nothing an administrator reads is the name the database keeps for it.
+  hasNot(en, ['>claimed<', '>verified<', '>rejected<', '>released<', '>teal<', '>green<', 'lang="en"', '{', 'undefined'], 'the administrator’s cards');
+  // Nothing claimed and no key: a sentence each, and no list.
+  state.board = { ...full(), domains: [], keys: [], branding: null };
+  en = await page();
+  has(en, [
+    '</form><p class="muted" data-iadm-none="domains">No domain has been claimed.</p></section>', '</form><p class="muted" data-iadm-none="keys">No keys yet.</p></section>',
+    // With nothing saved the tone is the platform's own.
+    '<option value="green" selected="">Green, the platform’s own</option>',
+  ], 'the administrator’s cards with nothing in them');
+  hasNot(en, ['inst-rows', '<img', 'data-iadm-key'], 'the administrator’s cards with nothing in them');
+  // A logo's address the browser could not read is not drawn.
+  state.board = { ...full(), branding: { ...full().branding, logoUrl: 'javascript:alert(1)' } };
+  hasNot(await page(), ['<img', 'javascript:alert(1)" alt'], 'a logo that is no address');
+  // Each card behind its own switch, one at a time.
+  for (const [off, gone] of [['branding', 'data-iadm-card="branding"'], ['sso', 'data-iadm-card="domain"'], ['api', 'data-iadm-card="keys"']]) {
+    state.board = full({ ...FLAGS, [off]: false });
+    en = await page();
+    hasNot(en, [gone], `the administrator’s cards with ${off} off`);
+    assert.equal((en.match(/data-iadm-card=/g) ?? []).length, 2, `the administrator’s cards with ${off} off`);
+  }
+  // The same board for a member the database (wrongly) gave everything: no card is drawn for a member.
+  state.board = { ...full(), role: 'member' };
+  hasNot(await page(), ['data-iadm', 'data-inst-admin', TOKEN, 'ayi_0a1b2c3d4e5f', 'Synthetic note from staff'], 'a member’s page with an administrator’s board');
+
+  // In Arabic: the same cards, and no English but what an administrator or staff typed.
+  state.board = full();
+  let arabic = await page('/institution', 'ar');
+  has(arabic, [
+    `<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">${AR.lSeats}</a> — ${AR.nSeats}</p><div class="stack"><section class="card" data-iadm-card="branding"><h2>${AR.bTitle}</h2>`,
+    `<label for="brand-name">${AR.bName}</label>`, `<label for="brand-logo">${AR.bLogo}</label>`, `<button type="submit" class="btn" aria-busy="false">${AR.save}</button>`,
+    `<section class="card" data-iadm-card="domain"><h2>${AR.dTitle}</h2>`, `<label for="claim-domain">${AR.dLabel}</label>`, `<button type="submit" class="btn secondary" disabled="" aria-busy="false">${AR.dClaim}</button>`,
+    `<strong><bdi dir="ltr">synthetic.example</bdi></strong><span class="badge ok">${AR.dStVerified}</span>`,
+    `<span class="badge neutral">${AR.dStClaimed}</span></div><p class="muted">${AR.dRecord}</p>${RECORD}</div>`,
+    `<p class="muted">${AR.dNote} <bdi>Synthetic note from staff</bdi></p>`,
+    `<section class="card" data-iadm-card="keys"><h2>${AR.kTitle}</h2>`, ENDPOINT, HEADER, `<label for="key-name">${AR.kName}</label>`,
+    `<button type="submit" class="btn secondary" disabled="" aria-busy="false">${AR.kCreate}</button>`,
+    `<strong><bdi>Synthetic nightly export</bdi></strong><span class="badge ok">${AR.kActive}</span></div><p class="meta"><code dir="ltr">ayi_0a1b2c3d4e5f_…</code></p><p class="meta">${AR.used}</p><form class="inst-fields" data-iadm-form="revokeKey"><label for="revoke-${KEY_USED}">${AR.kWhy}</label>`,
+    `<button type="submit" class="btn secondary" aria-busy="false">${AR.kRevoke}</button>`,
+    `<span class="badge neutral">${AR.kRevoked}</span></div><p class="meta"><code dir="ltr">ayi_2a1b2c3d4e5f_…</code></p><p class="meta">${AR.kNeverUsed}</p><p class="muted">${AR.kRevokedWhy} <bdi>Synthetic reason typed</bdi></p>`,
+    `<p class="muted">${AR.kRevokedWhy} <bdi>${AR.kNoReason}</bdi></p>`,
+  ], 'the administrator’s cards in Arabic');
+  // Outside what was typed, and the names of things that are the same in every language.
+  const block = (html) => html.slice(html.indexOf('<div class="inst-admin"'), html.indexOf('data-inst-leave'));
+  const typedAway = (html) => block(html).replace(/Synthetic[A-Za-z ]*/g, '').replace(/ (?:class|id|for|data-[a-z-]+|aria-[a-z-]+|inputMode|autoCapitalize|type|value|href|src)="[^"]*"/g, '');
+  hasNot(typedAway(arabic), [...ADMIN_ENGLISH, ...ENGLISH_ONLY, 'lang="en"', '{', 'undefined', 'Invalid'], 'the administrator’s cards in Arabic');
+  state.board = { ...full(), domains: [], keys: [] };
+  arabic = await page('/institution', 'ar');
+  has(arabic, [`<p class="muted" data-iadm-none="domains">${AR.dNone}</p>`, `<p class="muted" data-iadm-none="keys">${AR.kNone}</p>`], 'the administrator’s empty cards in Arabic');
+  // Persian writes when a key was last used in its own calendar and digits, on a clock it names.
+  state.board = full();
+  has(await page('/institution', 'fa'), ['<h2>ظاهر آن</h2>', '<p class="meta">آخرین استفاده: ۳۰ آبان ۱۴۰۵، ۷:۰۵ (UTC)</p>', '<span class="badge ok">فعال</span>', '<span class="badge neutral">باطل‌شده</span>'], 'the administrator’s cards in Persian');
+  // A language held for review reads them in English, inside the page's one mark.
+  const held = await page('/institution', 'ha');
+  has(held, [`<div class="page wide inst-page" lang="en" dir="ltr">${CRUMBS}`, ...cards(EN)], 'the administrator’s cards for a held language');
+  assert.equal((held.match(/lang="en"/g) ?? []).length, 1, 'the administrator’s block is marked a second time');
+  state = fresh();
+  console.log('Institution page, an administrator’s cards: the three drawn whole in English with what is held in each field and each field as long as its column; the four states of a claim, the record only while it waits, what staff wrote as they wrote it; a key used, never used, revoked with a reason and with none; nothing claimed and no key a sentence each; a logo that is no address not drawn; each card behind its own switch; none for a member; in Arabic with no English but what was typed; Persian in its own calendar and digits; a held language in English under the page’s one mark.');
 
   // --------------------------------------------------------------- in Arabic
   state.board = outside(true);
@@ -376,18 +555,21 @@ try {
   has(await page('/institution', 'ar'), ['<div class="notice error" role="alert">تعذّرت قراءة الأعداد الآن. هذا لا يعني أنه لا توجد أعداد. حاول مرة أخرى بعد قليل.</div>'], 'counts unread in Arabic');
   state = fresh(); state.report = { ...REPORT, courses: [] };
   has(await page('/institution', 'ar'), ['<p class="empty">لم يسجّل أحد في أي شيء بين هذين التاريخين.</p>'], 'nobody enrolled in Arabic');
-  // An administrator: the page says in Arabic that what follows is English, and marks it.
+  // An administrator: what they fill in is Arabic too, in a block that is not marked as another language.
   state = fresh(); state.board = inside('admin');
   ar = await page('/institution', 'ar');
-  has(ar, ['<p class="muted inst-english">الأجزاء أدناه خاصة بمسؤولي هذه المؤسسة وهي بالإنجليزية حاليًا.</p><div class="inst-admin" data-inst-admin="true" lang="en" dir="ltr"><p class="muted"><a href="/institution/seats">Seats</a>', 'Keys for your own systems'], 'the administrator’s page in Arabic');
-  // Outside that block the page holds no English.
-  hasNot(ar.slice(0, ar.indexOf('<div class="inst-admin"')) + ar.slice(ar.indexOf('data-inst-leave')), ENGLISH_ONLY, 'the administrator’s page in Arabic, outside the English block');
+  has(ar, ['<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">الدورات التي اشترتها المؤسسة</a> — الرموز التي تُوزَّع وأيُّها استُخدم؛', '<h2>كيف تظهر</h2>', '<h2>نطاقك</h2>', '<h2>مفاتيح لأنظمتك أنت</h2>'], 'the administrator’s page in Arabic');
+  hasNot(ar, [...ENGLISH_ONLY, 'inst-english', 'lang="en"', 'How it looks', 'Your domain', 'Keys for your own systems', 'Courses the institution'], 'the administrator’s page in Arabic');
   state = fresh();
   // A language held for review reads this part in English, and the page says so.
   const ha = await page('/institution', 'ha');
   has(ha, [`<div class="page wide inst-page" lang="en" dir="ltr">${CRUMBS}`, '<h2>What its people studied</h2>', 'Leave this institution'], 'the page for a held language');
   hasNot(ha, ['The headings inside the file'], 'the page for a held language');
-  console.log('Institution page in Arabic: joining, no match, closed, the member’s page, both date refusals, counts unread and nobody enrolled all in Arabic with no other English and no stored word; the administrator’s block announced in Arabic and marked English; a held language reads the page in English, marked.');
+  // And an administrator's block with it, inside the same mark and with none of its own.
+  state.board = inside('admin');
+  has(await page('/institution', 'ha'), ['<div class="inst-admin" data-inst-admin="true"><p class="muted"><a href="/institution/seats">Courses the institution bought</a>', '<h2>How it looks</h2>'], 'the administrator’s page for a held language');
+  state = fresh();
+  console.log('Institution page in Arabic: joining, no match, closed, the member’s page, both date refusals, counts unread and nobody enrolled all in Arabic with no other English and no stored word; the administrator’s block in Arabic with no mark of another language; a held language reads the page in English, marked, the administrator’s block with it.');
 
   // ---------------------------------------------------------------- the route
   // Signed out: named, and no writer is asked.
@@ -421,26 +603,146 @@ try {
   answer = await send({ action: 'leave' });
   assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, status: 'left' });
   assert.equal(rpcs('leave_institution').length, 1);
-  // The screens that are still English are answered as they were: a sentence, at 400.
-  state = fresh(); state.other = refusal(400, '0A000', 'institution:branding_closed');
-  answer = await send({ action: 'branding', displayName: 'Synthetic' });
-  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'branding_closed', message: 'Branding is switched off at the moment. Nothing was saved.' });
-  answer = await send({ action: 'revokeKey' });
-  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, message: 'Which key?' });
+  // ------------------------------------ the route: an administrator's four
+  const KEY_PATTERN = /^ayi_([0-9a-f]{12})_([A-Za-z0-9_-]{43})$/;
+  const GOOD = {
+    branding: { action: 'branding', displayName: '  Synthetic Name  ', tagline: ' Synthetic line ', accent: 'teal', logoUrl: ` ${LOGO} ` },
+    claim: { action: 'claim', domain: '  HTTPS://Synthetic-School.Example/path?x=1  ' },
+    createKey: { action: 'createKey', name: '  Synthetic export  ' },
+    revokeKey: { action: 'revokeKey', keyId: KEY_USED, reason: '  Synthetic reason  ' },
+  };
+  const written = () => calls.filter((c) => Object.values(WRITERS).some((name) => c.path === `/rest/v1/rpc/${name}`));
+  const named = new Set();
+  const refused = (answer, status, code, what) => { expect(answer, status, code, what); named.add(code); };
+  // Signed out: named, and no writer is asked.
+  calls.length = 0;
+  for (const action of Object.keys(WRITERS)) refused(await send(GOOD[action], {}), 401, 'not_signed_in', `${action}, signed out`);
+  assert.equal(written().length, 0, 'a writer was asked for somebody signed out');
+  // What the table would refuse with no name of its own is named here, and the database is not asked.
+  state = fresh(); state.board = full(); calls.length = 0;
+  for (const [body, status, code] of [
+    [{ ...GOOD.branding, displayName: 'S' }, 422, 'name'],
+    [{ ...GOOD.branding, displayName: 'S'.repeat(121) }, 422, 'name'],
+    // Characters as the database counts them: 121 letters outside the first plane are 242 to JavaScript.
+    [{ ...GOOD.branding, displayName: '𝒜'.repeat(121) }, 422, 'name'],
+    [{ ...GOOD.branding, logoUrl: 'http://synthetic.example/logo.png' }, 422, 'logo'],
+    [{ ...GOOD.branding, logoUrl: 'https://synthetic.example/a logo.png' }, 422, 'logo'],
+    [{ ...GOOD.branding, logoUrl: 'javascript:alert(1)' }, 422, 'logo'],
+    // An address the table would keep and no browser could read.
+    [{ ...GOOD.branding, logoUrl: 'https://%' }, 422, 'logo'],
+    [{ ...GOOD.branding, logoUrl: `https://synthetic.example/${'a'.repeat(480)}` }, 422, 'logo'],
+    [{ action: 'claim' }, 422, 'domain'], [{ action: 'claim', domain: '   ' }, 422, 'domain'], [{ action: 'claim', domain: 7 }, 422, 'domain'],
+    [{ action: 'claim', domain: 'synthetic' }, 422, 'domain'], [{ action: 'claim', domain: 'synthetic_school.example' }, 422, 'domain'],
+    [{ action: 'claim', domain: 'probe@synthetic.example' }, 422, 'domain'],
+    // A Cyrillic letter that looks like a Latin one.
+    [{ action: 'claim', domain: 'ѕynthetic.example' }, 422, 'domain'],
+    [{ action: 'createKey' }, 422, 'key_name'], [{ action: 'createKey', name: ' S ' }, 422, 'key_name'], [{ action: 'createKey', name: 'S'.repeat(81) }, 422, 'key_name'],
+    [{ action: 'revokeKey', reason: 'Synthetic reason' }, 404, 'key_not_found'], [{ action: 'revokeKey', keyId: 'd-1', reason: 'Synthetic reason' }, 404, 'key_not_found'],
+    [{ action: 'revokeKey', keyId: KEY_USED }, 422, 'reason'], [{ action: 'revokeKey', keyId: KEY_USED, reason: '   ' }, 422, 'reason'],
+  ]) refused(await send(body), status, code, `refused before the database: ${JSON.stringify(body).slice(0, 90)}`);
+  assert.equal(written().length, 0, 'the database was asked for something this app could already refuse');
+  // Each sentence the four functions raise on purpose, by name and by that name's own status.
+  for (const [action, raised, sqlstate, status, code] of [
+    ['branding', 'not_signed_in', '42501', 401, 'not_signed_in'], ['branding', 'not_an_admin', '42501', 403, 'not_an_admin'], ['branding', 'branding_closed', '0A000', 409, 'closed'],
+    ['claim', 'not_an_admin', '42501', 403, 'not_an_admin'], ['claim', 'domains_closed', '0A000', 409, 'closed'], ['claim', 'domain_required', '22023', 422, 'domain'],
+    ['createKey', 'not_an_admin', '42501', 403, 'not_an_admin'], ['createKey', 'api_closed', '0A000', 409, 'closed'],
+    ['revokeKey', 'not_an_admin', '42501', 403, 'not_an_admin'], ['revokeKey', 'api_closed', '0A000', 409, 'closed'], ['revokeKey', 'reason_required', '22023', 422, 'reason'],
+    ['revokeKey', 'key_not_found', 'P0002', 404, 'key_not_found'], ['revokeKey', 'already_revoked', '23505', 409, 'already_revoked'],
+  ]) {
+    state = fresh(); state.board = full(); state.admin[action] = refusal(400, sqlstate, `institution:${raised}`);
+    refused(await send(GOOD[action]), status, code, `${action} refused as ${raised}`);
+  }
+  // A domain somebody already claimed has no name in the database: it is the index refusing the row.
+  state = fresh(); state.board = full(); state.admin.claim = refusal(409, '23505', 'duplicate key value violates unique constraint "institution_domains_live"');
+  refused(await send(GOOD.claim), 409, 'domain_taken', 'a domain already claimed');
+  // Another index refusing a row is not that.
+  state.admin.createKey = refusal(409, '23505', 'duplicate key value violates unique constraint "institution_api_keys_prefix_key"');
+  refused(await send(GOOD.createKey), 500, 'refused', 'a key whose prefix exists');
+  for (const action of Object.keys(WRITERS)) {
+    state = fresh(); state.board = full();
+    // A refusal nobody named, a table's own rule, a name from another part, and three ways of no answer.
+    state.admin[action] = refusal(403, '42501', DATABASE_SENTENCE);
+    refused(await send(GOOD[action]), 500, 'refused', `${action}, an unnamed refusal`);
+    state.admin[action] = refusal(400, '23514', 'SYNTHETIC-DATABASE new row for relation violates check constraint');
+    refused(await send(GOOD[action]), 500, 'refused', `${action}, a table’s own rule`);
+    state.admin[action] = refusal(400, '23514', 'institution:last_admin');
+    refused(await send(GOOD[action]), 500, 'refused', `${action}, a name that is not its own`);
+    state.admin[action] = noAnswer;
+    refused(await send(GOOD[action]), 502, 'unconfirmed', `${action}, no answer`);
+    state.admin[action] = 'gateway';
+    refused(await send(GOOD[action]), 502, 'unconfirmed', `${action}, a gateway’s page`);
+    state.admin[action] = refusal(503, '08006', 'SYNTHETIC-DATABASE connection failure');
+    refused(await send(GOOD[action]), 502, 'unconfirmed', `${action}, a lost connection`);
+  }
+  // Every name the route has was answered at least once.
+  assert.deepEqual([...named].sort(), ['already_revoked', 'closed', 'domain', 'domain_taken', 'key_name', 'key_not_found', 'logo', 'name', 'not_an_admin', 'not_signed_in', 'reason', 'refused', 'unconfirmed']);
+  // The English beside a name is for a caller with no words of its own, and is this app's.
+  state = fresh(); state.board = full(); state.admin.branding = refusal(400, '0A000', 'institution:branding_closed');
+  assert.deepEqual((await send(GOOD.branding)).json, { ok: false, code: 'closed', message: 'This part is switched off at the moment. Nothing was changed.' });
+
+  // Done. How it looks: what was typed without the blanks at its ends, and empty as nothing.
+  state = fresh(); state.board = full(); calls.length = 0;
+  answer = await send(GOOD.branding);
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true });
+  answer = await send({ action: 'branding', displayName: '', tagline: '   ', accent: 'green', logoUrl: '' });
+  assert.equal(answer.status, 200);
+  // 120 characters as the database counts them is a name, whatever JavaScript makes of its length.
+  answer = await send({ ...GOOD.branding, displayName: '𝒜'.repeat(120) });
+  assert.equal(answer.status, 200);
+  assert.deepEqual(rpcs(WRITERS.branding).map((c) => c.payload), [
+    { p_display_name: 'Synthetic Name', p_tagline: 'Synthetic line', p_accent: 'teal', p_logo_url: LOGO },
+    { p_display_name: null, p_tagline: null, p_accent: 'green', p_logo_url: null },
+    { p_display_name: '𝒜'.repeat(120), p_tagline: 'Synthetic line', p_accent: 'teal', p_logo_url: LOGO },
+  ]);
+  // A domain: sent as the database would keep it, and answered with the record to publish.
+  answer = await send(GOOD.claim);
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, id: DOMAIN_MADE, domain: 'synthetic-school.example', claimToken: TOKEN, status: 'claimed' });
+  assert.deepEqual(rpcs(WRITERS.claim).map((c) => c.payload), [{ p_domain: 'synthetic-school.example' }]);
+  // A key: the whole of it in the answer once, and only its prefix and a fingerprint sent to the database.
+  answer = await send(GOOD.createKey);
+  assert.equal(answer.status, 200);
+  assert.deepEqual(Object.keys(answer.json).sort(), ['id', 'key', 'ok', 'prefix', 'shownOnce']);
+  const [, prefix, secret] = KEY_PATTERN.exec(answer.json.key) ?? [];
+  assert.ok(prefix && secret, `not a key: ${answer.json.key}`);
+  assert.deepEqual([answer.json.id, answer.json.prefix, answer.json.shownOnce], [KEY_MADE, prefix, true]);
+  assert.deepEqual(rpcs(WRITERS.createKey).map((c) => c.payload), [{ p_name: 'Synthetic export', p_prefix: prefix, p_hash: createHash('sha256').update(secret).digest('hex') }]);
+  assert.equal(JSON.stringify(calls).includes(secret), false, 'the secret half of a key was sent to the database');
+  // A second key is another key.
+  const second = await send(GOOD.createKey);
+  assert.match(second.json.key, KEY_PATTERN); assert.notEqual(second.json.key, answer.json.key);
+  // Revoking: which key, and why.
+  answer = await send(GOOD.revokeKey);
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true });
+  assert.deepEqual(rpcs(WRITERS.revokeKey).map((c) => c.payload), [{ p_key_id: KEY_USED, p_reason: 'Synthetic reason' }]);
+  state = fresh();
+  console.log(`Institution route, an administrator’s four: signed out reaches no writer; 22 things refused by name before the database is asked (a name counted as the database counts it, a logo no browser could read, a letter that only looks Latin); each of the 13 sentences the four functions raise answered by name and status; a claimed domain named from the index that refused it and another index not; unnamed, a table’s rule and a name from another part 500; no answer, a gateway’s page and a lost connection 502; all ${named.size} names answered; done, with what was typed trimmed, a domain as the database would keep it, and a key whose secret half went to nobody but the caller.`);
+
+  // The staff desk is still English and is answered as it was: a sentence, at 400.
+  state = fresh(); state.other = refusal(400, '42501', 'institution:not_allowed');
+  answer = await send({ action: 'verifyDomain', domainId: 'd-1', verified: true, reason: 'Synthetic reason' });
+  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'not_allowed', message: 'Only the platform owner can do that.' });
+  answer = await send({ action: 'verifyDomain' });
+  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, message: 'Which claim?' });
   answer = await send({ action: 'SYNTHETIC-ACTION' });
   assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, message: 'Unknown action.' });
   answer = await send('{not json');
   assert.equal(answer.status, 400);
   state = fresh();
-  console.log('Institution route: signed out reaches no writer; each of the five sentences joining and leaving raise answered by name and status; an unnamed refusal and a name from another part 500, no answer 502, with nothing of the database’s in any reply; the English screens’ actions answered as before.');
+  console.log('Institution route, joining and leaving: signed out reaches no writer; each of the five sentences joining and leaving raise answered by name and status; an unnamed refusal and a name from another part 500, no answer 502, with nothing of the database’s in any reply; the staff desk’s actions answered as before.');
 
   // ----------------------------------------------------------- in a browser
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
     const { chromium } = await import(pathToFileURL(process.env.RESPONSIVE_PLAYWRIGHT).href);
     browser = await chromium.launch({ executablePath: process.env.RESPONSIVE_CHROME, headless: true, args: ['--no-sandbox'] });
-    const visit = async (path, code, width) => {
+    // A picture of one dot, so no page here asks the internet for a logo.
+    const DOT = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+    const visit = async (path, code, width, a11y = null) => {
       const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'en', acceptDownloads: true });
-      await context.addCookies([{ name: 'sb-127-auth-token', value: `base64-${encode(session)}`, url: origin }, { name: 'ayahspring_locale', value: code, url: origin }]);
+      await context.addCookies([
+        { name: 'sb-127-auth-token', value: `base64-${encode(session)}`, url: origin }, { name: 'ayahspring_locale', value: code, url: origin },
+        ...(a11y ? [{ name: 'ayahspring_a11y', value: a11y, url: origin }] : []),
+      ]);
+      await context.route('https://synthetic.example/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: DOT }));
       const tab = await context.newPage();
       const errors = []; tab.on('pageerror', (e) => errors.push(String(e)));
       // A refused request is said on the console, and this script refuses on purpose.
@@ -456,6 +758,25 @@ try {
     const shot = async (tab, name) => { if (process.env.RESPONSIVE_SCREENSHOTS) await tab.screenshot({ path: `${process.env.RESPONSIVE_SCREENSHOTS}/${name}.png`, fullPage: true, caret: 'initial' }); };
     const fits = (tab) => tab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     const direction = (tab, selector) => tab.evaluate((s) => getComputedStyle(document.querySelector(s)).direction, selector);
+    // Not wider than the screen, and when it is, what sticks out: a word too
+    // long for its box sticks out of it without making the box any wider, so
+    // the words are measured as well as the boxes.
+    const fitsNamed = async (tab, width, label) => {
+      const scroll = await tab.evaluate(() => document.documentElement.scrollWidth);
+      if (scroll <= width + 1) return;
+      const found = await tab.evaluate((limit) => {
+        const words = []; const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); const range = document.createRange();
+        for (let node = walker.nextNode(); node && words.length < 6; node = walker.nextNode()) {
+          if (!node.textContent.trim()) continue;
+          range.selectNodeContents(node);
+          if ([...range.getClientRects()].some((r) => r.right > limit + 1 || r.left < -1)) words.push(`${node.parentElement.tagName.toLowerCase()}.${node.parentElement.className} "${node.textContent.trim().slice(0, 40)}"`);
+        }
+        const boxes = [...document.querySelectorAll('main *')].filter((el) => { const r = el.getBoundingClientRect(); return r.right > limit + 1 || r.left < -1; }).map((el) => `${el.tagName.toLowerCase()}.${el.className}`).slice(0, 6);
+        return { words, boxes };
+      }, width);
+      assert.fail(`${label}: the page scrolls sideways (${scroll}): boxes ${found.boxes.join(' | ') || 'none'}; words ${found.words.join(' | ') || 'none'}`);
+    };
+    const LARGEST = 'v1.larger.normal.system.dyslexic';
 
     for (const [code, title, dir] of [['en', 'Institutions', 'ltr'], ['ar', 'المؤسسات', 'rtl'], ['ta', 'நிறுவனங்கள்', 'ltr']]) {
       for (const width of [320, 390, 1440]) {
@@ -485,19 +806,58 @@ try {
         if ([390, 1440].includes(width)) await shot(tab, `institution-member-${code}-${width}`);
         assert.deepEqual(errors, [], `${code} ${width}`);
         await context.close();
-        // An administrator: the English block reads left to right on any page.
+        // An administrator: the block is the page's language and reads as the page does.
         state = fresh(); state.board = inside('admin');
         ({ context, tab, errors } = await visit('/institution', code, width));
-        assert.equal(await direction(tab, '[data-inst-admin] h2'), 'ltr');
+        assert.equal(await direction(tab, '[data-inst-admin] h2'), dir);
         assert.equal(await direction(tab, '[data-inst-leave] h2'), dir);
-        assert.equal(await tab.locator('[data-inst-admin]').getAttribute('lang'), code === 'en' ? null : 'en');
+        assert.equal(await tab.locator('[data-inst-admin]').getAttribute('lang'), null);
         assert.ok(await fits(tab), `${code} ${width}: the administrator’s page is wider than the screen`);
-        if (width === 390) await shot(tab, `institution-admin-${code}-${width}`);
+        assert.deepEqual(errors, [], `${code} ${width}`);
+        await context.close();
+        // An administrator with everything the three cards can draw.
+        state = fresh(); state.board = full();
+        ({ context, tab, errors } = await visit('/institution', code, width));
+        assert.equal(await tab.locator('[data-iadm-card]').count(), 3, `${code} ${width}: cards`);
+        // Every field has a label of its own.
+        assert.deepEqual(await tab.locator('[data-inst-admin] input, [data-inst-admin] select').evaluateAll((all) => all.filter((el) => !document.querySelector(`label[for="${el.id}"]`)?.textContent.trim()).map((el) => el.id)), [], `${code} ${width}: a field with no label`);
+        // A domain, an address, the record and a key's prefix read left to right on any page; what was typed takes its own direction.
+        for (const selector of ['[data-iadm-domain] strong bdi', '#brand-logo', '#claim-domain', '.inst-pre', '[data-iadm-row] code']) assert.equal(await direction(tab, selector), 'ltr', `${code} ${width}: ${selector}`);
+        assert.equal(await direction(tab, '[data-iadm-card="keys"] h2'), dir, `${code} ${width}`);
+        // A name typed in English reads left to right on any page; an empty box stands as the page does, so its example reads the right way.
+        assert.equal(await direction(tab, '#brand-name'), 'ltr', `${code} ${width}: a name typed in English`);
+        assert.equal(await direction(tab, '#key-name'), dir, `${code} ${width}: an empty box`);
+        // The record is longer than a phone, and is shown whole: broken where its box ends, not cut off at its edge.
+        assert.deepEqual(await tab.locator('.inst-pre').first().evaluate((el) => { const range = document.createRange(); range.selectNodeContents(el); return [el.scrollWidth <= el.clientWidth, new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1]; }), [true, width < 1440], `${code} ${width}: the record`);
+        // The page opens at its top with the caret nowhere.
+        assert.equal(await tab.evaluate(() => document.activeElement?.id ?? ''), '', `${code} ${width}: the page opened with the caret in a form`);
+        assert.equal(await tab.evaluate(() => window.scrollY), 0, `${code} ${width}: the page opened scrolled down`);
+        await fitsNamed(tab, width, `${code} ${width}, an administrator’s cards`);
+        if ([320, 390].includes(width)) await shot(tab, `institution-admin-${code}-${width}`);
+        if (width === 1440 && code !== 'ta') await shot(tab, `institution-admin-${code}-${width}`);
         assert.deepEqual(errors, [], `${code} ${width}`);
         await context.close();
       }
     }
-    console.log('Institution page in a browser: English, Arabic and Tamil at 320, 390 and 1440; joining, a member and an administrator, nothing wider than the screen, the administrator’s block left to right on a right-to-left page.');
+    // Every language the cards are written in, at their widest: a word longer
+    // than a phone is found by drawing it, and by nothing else.
+    const WRITTEN = ['ar', 'ur', 'fa', 'fa-af', 'tr', 'id', 'ms', 'bn', 'hi', 'fr', 'es', 'pt', 'sw', 'af', 'zh-hans', 'zh-hant', 'vi', 'th', 'fil', 'uz', 'kk', 'az', 'tg', 'ky', 'tk', 'ta', 'ne'];
+    for (const code of ['en', ...WRITTEN]) {
+      state = fresh(); state.board = full();
+      const { context, tab, errors } = await visit('/institution', code, 320, LARGEST);
+      assert.equal(await tab.evaluate(() => document.documentElement.lang), code, code);
+      assert.equal(await tab.locator('[data-iadm-card]').count(), 3, code);
+      // The cards are in this language and not English given in its place.
+      assert.equal(await tab.locator('[data-inst-admin]').getAttribute('lang'), null, `${code}: the cards are framed as another language`);
+      assert.equal(await tab.locator('.inst-page').getAttribute('lang'), null, `${code}: the page is framed as another language`);
+      if (code !== 'en') assert.notEqual(await tab.locator('[data-iadm-card="keys"] h2').textContent(), 'Keys for your own systems', `${code}: the cards are English`);
+      await fitsNamed(tab, 320, `${code} 320 largest text, an administrator’s cards`);
+      if (['en', 'ar', 'ta', 'th', 'kk'].includes(code)) await shot(tab, `institution-admin-${code}-320-largest`);
+      assert.deepEqual(errors, [], code);
+      await context.close();
+    }
+    console.log(`Institution page in a browser, an administrator’s cards: English, Arabic and Tamil at 320, 390 and 1440 and English with each of the ${WRITTEN.length} languages the cards are written in at 320 with the largest text in the dyslexia font, none wider than the screen with a key’s name and a record that have no place to break; every field labelled; a domain, an address, the record and a key’s prefix left to right on every page; the page opens at its top with the caret nowhere.`);
+    console.log('Institution page in a browser: English, Arabic and Tamil at 320, 390 and 1440; joining, a member and an administrator, nothing wider than the screen, the administrator’s block reading as the page does.');
 
     // Joining, in Arabic.
     {
@@ -609,6 +969,259 @@ try {
       assert.deepEqual(errors, []);
       await context.close();
     }
+    // ------------------------------------------- an administrator's cards, used
+    const SAID = {
+      name: 'الاسم المعروض بين 2 و120 حرفًا. اتركه فارغًا لاستخدام اسم المؤسسة نفسه.',
+      logo: 'هذا ليس عنوانًا يمكن قراءة شعار منه. يبدأ بـ https:// ولا مسافات فيه.',
+      domain: 'هذا ليس نطاقًا. اكتب ما يأتي بعد علامة @ في عنوان بريد إلكتروني، مثل school.example.',
+      domain_taken: 'هذا النطاق مُطالَب به من قبل، من هذه المؤسسة أو من غيرها. لم يتغيّر شيء.',
+      key_name: 'أعطِ المفتاح اسمًا بين 2 و80 حرفًا تعرفه به لاحقًا.',
+      reason: 'اكتب السبب. يُحفظ السبب مع المفتاح.',
+      key_not_found: 'تعذّر العثور على ذلك المفتاح. افتح هذه الصفحة من جديد.',
+      already_revoked: 'ذلك المفتاح أُلغي من قبل.',
+      not_an_admin: 'لا يستطيع فعل ذلك إلا مسؤول في هذه المؤسسة. لم يتغيّر شيء.',
+      closed: 'هذا الجزء موقوف الآن. لم يتغيّر شيء.',
+      refused: 'تعذّر تنفيذ ذلك. لم يتغيّر شيء.',
+      unconfirmed: 'لم نتمكّن من التأكّد من تنفيذ ذلك. افتح هذه الصفحة من جديد لترى.',
+      not_signed_in: 'لقد سُجّل خروجك. سجّل الدخول وحاول مرة أخرى.',
+      saved: 'تم الحفظ.',
+      claimed: 'سُجّلت المطالبة. انشر السجل أدناه، وسيتحقق منه أحد أفراد فريق العمل. إلى أن يفعل، لا يستطيع أحد الانضمام عبر هذا النطاق.',
+      created: 'أُنشئ المفتاح. انسخه الآن: لن يُعرض مرة أخرى.',
+      once: 'هذه هي المرة الوحيدة التي يُعرض فيها المفتاح.',
+      revoked: 'أُلغي. توقف عن العمل الآن.',
+    };
+    {
+      state = fresh(); state.board = full();
+      const { context, tab, errors, sent, direct } = await visit('/institution', 'ar', 390);
+      // What a card said: the one sentence on the page, inside the box it is about, in the tone and the role it has.
+      const says = async (inside, tone, text) => {
+        const box = tab.locator(inside).locator('[data-iadm-said]');
+        await box.filter({ hasText: text }).waitFor();
+        assert.equal(await tab.locator('[data-iadm-said]').count(), 1, `${text}: something else is still said`);
+        assert.deepEqual([await box.getAttribute('data-iadm-said'), await box.getAttribute('role'), (await box.textContent()).trim()], [tone, tone === 'error' ? 'alert' : 'status', text]);
+        return box;
+      };
+      const reads = () => rpcs('my_institution').length;
+      // Wait until a refusal that reads the page again has read it.
+      // Wait until nothing is being asked and every button is back: a page read again has been drawn.
+      const idle = () => tab.waitForFunction(() => document.querySelector('[data-iadm-form="branding"] button[type="submit"]')?.disabled === false);
+      const readAgain = async (before) => { for (let i = 0; i < 100 && reads() === before; i += 1) await tab.waitForTimeout(50); assert.ok(reads() > before, 'the page was not read again'); };
+
+      // ---- how it looks
+      const look = tab.locator('[data-iadm-form="branding"]');
+      const save = look.getByRole('button', { name: 'حفظ', exact: true });
+      // One letter is not a name: the route says so, the database is not asked, and what was typed stays.
+      calls.length = 0;
+      await tab.locator('#brand-name').fill('S');
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'error', SAID.name);
+      await tab.locator('#brand-name').fill('اسم اصطناعي');
+      assert.equal(await direction(tab, '#brand-name'), 'rtl');
+      await tab.locator('#brand-name').fill('Synthetic new name');
+      assert.equal(await direction(tab, '#brand-name'), 'ltr');
+      await tab.locator('#brand-logo').fill('http://synthetic.example/logo.png');
+      await save.click();
+      const logo = await says('[data-iadm-form="branding"]', 'error', SAID.logo);
+      // The name in the sentence's gap reads left to right inside an Arabic sentence.
+      assert.deepEqual(await logo.locator('code').evaluate((el) => [el.textContent, el.getAttribute('dir')]), ['https://', 'ltr']);
+      assert.equal(written().length, 0, 'the database was asked for what this app could refuse');
+      await shot(tab, 'institution-admin-ar-390-logo-refused');
+      await tab.locator('#brand-logo').fill('https://synthetic.example/new.png');
+      // Switched off since the page was drawn: said as a warning, and the page is read again.
+      let before = reads();
+      state.admin.branding = refusal(400, '0A000', 'institution:branding_closed');
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.closed);
+      await readAgain(before);
+      state.admin.branding = refusal(400, '42501', 'institution:not_an_admin');
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'error', SAID.not_an_admin);
+      // The database refuses in its own words: none of them reaches the page.
+      state.admin.branding = refusal(403, '42501', DATABASE_SENTENCE);
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.refused);
+      // Nobody can say: no answer, a gateway's page, an answer that is not the route's, a name with another name's status, and no connection.
+      state.admin.branding = noAnswer; before = reads();
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      await readAgain(before);
+      state.admin.branding = 'gateway';
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      state.admin.branding = 'ok';
+      await context.route('**/api/institution', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html>SYNTHETIC not the route</html>' }), { times: 1 });
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      await context.route('**/api/institution', (r) => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'name', message: 'SYNTHETIC not this name’s status' }) }), { times: 1 });
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      // A reply that says it was done and is not the route's is not "Saved."
+      await context.route('**/api/institution', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"SYNTHETIC":true}' }), { times: 1 });
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      // No connection: said, with the page left where it is. Reading it again
+      // with nothing to read it from puts the browser's own page in its place.
+      await idle();
+      before = reads();
+      await context.setOffline(true);
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'warn', SAID.unconfirmed);
+      await tab.waitForTimeout(1500);
+      assert.equal(tab.url(), `${origin}/institution`, 'with no connection the page was replaced by the browser’s own');
+      assert.equal(await save.isEnabled(), true, 'the button stays busy for good when the request cannot be made');
+      assert.equal(await tab.locator('#brand-name').inputValue(), 'Synthetic new name', 'what was typed was lost with the connection');
+      await context.setOffline(false);
+      assert.equal(reads(), before, 'the page was read again with no connection');
+      // Signed out while the page was open.
+      await context.route('**/api/institution', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'not_signed_in', message: 'Sign in first.' }) }), { times: 1 });
+      await save.click();
+      await says('[data-iadm-form="branding"]', 'error', SAID.not_signed_in);
+      assert.equal(await tab.locator('#brand-name').inputValue(), 'Synthetic new name', 'what was typed was lost');
+      // Sent twice in one instant and pressed again while busy: one request, and the page's own heading changes.
+      state.delay = 700; sent.length = 0; calls.length = 0;
+      await look.evaluate((f) => { f.requestSubmit(); f.requestSubmit(); });
+      await look.getByRole('button', { name: 'جارٍ الحفظ…', exact: true }).waitFor();
+      assert.equal(await look.locator('button[type="submit"]').isDisabled(), true);
+      // Every other button waits too.
+      assert.equal(await tab.locator('[data-inst-admin] button:not([disabled])').count(), 0, 'a second thing can be asked while the first is being answered');
+      await says('[data-iadm-form="branding"]', 'ok', SAID.saved);
+      await tab.getByRole('heading', { name: 'Synthetic new name', exact: true, level: 1 }).waitFor();
+      assert.deepEqual(sent, [{ action: 'branding', displayName: 'Synthetic new name', tagline: 'Synthetic line about it', accent: 'teal', logoUrl: 'https://synthetic.example/new.png' }], 'asking twice sent two requests');
+      assert.equal(rpcs(WRITERS.branding).length, 1);
+      state.delay = 0;
+
+      // ---- a domain
+      const claimBox = tab.locator('#claim-domain');
+      const claim = tab.locator('[data-iadm-form="claim"]').getByRole('button', { name: 'طالِب بهذا النطاق', exact: true });
+      // Nothing typed, or blanks: nothing to press.
+      assert.equal(await claim.isDisabled(), true);
+      await claimBox.fill('   ');
+      assert.equal(await claim.isDisabled(), true);
+      calls.length = 0;
+      await claimBox.fill('synthetic');
+      await claim.click();
+      const notDomain = await says('[data-iadm-form="claim"]', 'error', SAID.domain);
+      assert.deepEqual(await notDomain.locator('bdi').evaluate((el) => [el.textContent, el.getAttribute('dir')]), ['school.example', 'ltr']);
+      // What was said about how it looks is gone: one thing is said at a time.
+      assert.equal(await look.locator('[data-iadm-said]').count(), 0);
+      assert.equal(written().length, 0);
+      await claimBox.fill('synthetic.example');
+      state.admin.claim = refusal(409, '23505', 'duplicate key value violates unique constraint "institution_domains_live"');
+      await claim.click();
+      await says('[data-iadm-form="claim"]', 'error', SAID.domain_taken);
+      assert.equal(await claimBox.inputValue(), 'synthetic.example', 'what was typed was lost');
+      // Claimed: as the database keeps it, with the record to publish, and the box emptied.
+      state.admin.claim = 'ok'; sent.length = 0;
+      await claimBox.fill('  HTTPS://Synthetic-New.Example/about  ');
+      await claim.click();
+      await says('[data-iadm-form="claim"]', 'ok', SAID.claimed);
+      await tab.locator('[data-iadm-domain="claimed"]').filter({ hasText: 'synthetic-new.example' }).locator('.inst-pre').filter({ hasText: `TXT  @  ${TOKEN}` }).waitFor();
+      assert.deepEqual(sent, [{ action: 'claim', domain: '  HTTPS://Synthetic-New.Example/about  ' }]);
+      assert.deepEqual(rpcs(WRITERS.claim).at(-1).payload, { p_domain: 'synthetic-new.example' });
+      assert.equal(await claimBox.inputValue(), '');
+      await fitsNamed(tab, 390, 'a domain claimed');
+      await shot(tab, 'institution-admin-ar-390-claimed');
+
+      // ---- a key
+      const make = tab.locator('[data-iadm-form="createKey"]');
+      const nameBox = tab.locator('#key-name');
+      assert.equal(await make.locator('button[type="submit"]').isDisabled(), true);
+      calls.length = 0;
+      await nameBox.fill('S');
+      await make.getByRole('button', { name: 'أنشئ مفتاحًا', exact: true }).click();
+      await says('[data-iadm-form="createKey"]', 'error', SAID.key_name);
+      assert.equal(written().length, 0);
+      assert.equal(await tab.locator('[data-iadm-key]').count(), 0);
+      // Said to be done with no key in the answer: a key may exist that nobody was shown, so the card does not say "created".
+      await context.route('**/api/institution', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, id: KEY_MADE }) }), { times: 1 });
+      await nameBox.fill('Synthetic export');
+      await make.getByRole('button', { name: 'أنشئ مفتاحًا', exact: true }).click();
+      await says('[data-iadm-form="createKey"]', 'warn', SAID.unconfirmed);
+      assert.equal(await tab.locator('[data-iadm-key]').count(), 0);
+      // Sent twice in one instant: one request, one key, shown once.
+      state.delay = 700; sent.length = 0; calls.length = 0;
+      await make.evaluate((f) => { f.requestSubmit(); f.requestSubmit(); });
+      await make.getByRole('button', { name: 'جارٍ الإنشاء…', exact: true }).waitFor();
+      await says('[data-iadm-form="createKey"]', 'ok', SAID.created);
+      state.delay = 0;
+      assert.deepEqual(sent, [{ action: 'createKey', name: 'Synthetic export' }], 'asking twice sent two requests');
+      assert.equal(rpcs(WRITERS.createKey).length, 1, 'two keys were made');
+      const shown = tab.locator('[data-iadm-key]');
+      assert.equal((await shown.locator('strong').textContent()).trim(), SAID.once);
+      const whole = (await shown.locator('pre').textContent()).trim();
+      const [, madePrefix, madeSecret] = KEY_PATTERN.exec(whole) ?? [];
+      assert.ok(madePrefix && madeSecret, `not a key: ${whole}`);
+      assert.equal(await direction(tab, '[data-iadm-key] pre'), 'ltr');
+      // Its row is in the list by its prefix, and the secret half is nowhere but the one box.
+      await tab.locator('[data-iadm-row="active"]').filter({ hasText: `ayi_${madePrefix}_…` }).filter({ hasText: 'Synthetic export' }).waitFor();
+      assert.equal(await tab.evaluate((secret) => document.documentElement.outerHTML.split(secret).length - 1, madeSecret), 1, 'the secret half of the key is on the page twice');
+      assert.equal(await nameBox.inputValue(), '');
+      await fitsNamed(tab, 390, 'a key shown');
+      await shot(tab, 'institution-admin-ar-390-key-shown');
+
+      // ---- revoking
+      const row = tab.locator('[data-iadm-row]').filter({ hasText: 'ayi_0a1b2c3d4e5f_…' });
+      const other = tab.locator('[data-iadm-row]').filter({ hasText: 'ayi_1a1b2c3d4e5f_…' });
+      const revoke = row.getByRole('button', { name: 'ألغِ هذا المفتاح', exact: true });
+      const here = `[data-iadm-row]:has(#revoke-${KEY_USED})`;
+      // No reason: said in this key's own box and in no other's.
+      calls.length = 0;
+      await revoke.click();
+      await says(here, 'error', SAID.reason);
+      assert.equal(await other.locator('[data-iadm-said]').count(), 0);
+      assert.equal(written().length, 0);
+      await tab.locator(`#revoke-${KEY_USED}`).fill('Synthetic reason in the browser');
+      // The page was behind: somebody else revoked it. Said, and the page is read again.
+      state.admin.revokeKey = refusal(400, '23505', 'institution:already_revoked'); before = reads();
+      await revoke.click();
+      await says(here, 'error', SAID.already_revoked);
+      await readAgain(before);
+      state.admin.revokeKey = refusal(400, 'P0002', 'institution:key_not_found'); before = reads();
+      await revoke.click();
+      await says(here, 'error', SAID.key_not_found);
+      await readAgain(before);
+      // Revoked: its row says so with the reason, and has nothing left to press.
+      state.admin.revokeKey = 'ok'; sent.length = 0;
+      await revoke.click();
+      const done = tab.locator('[data-iadm-row="revoked"]').filter({ hasText: 'ayi_0a1b2c3d4e5f_…' });
+      await done.locator('[data-iadm-said="ok"]').filter({ hasText: SAID.revoked }).waitFor();
+      await done.getByText('Synthetic reason in the browser').waitFor();
+      assert.equal(await done.locator('button').count(), 0);
+      assert.deepEqual(sent, [{ action: 'revokeKey', keyId: KEY_USED, reason: 'Synthetic reason in the browser' }]);
+      // The other key's reason was never this one's.
+      assert.equal(await tab.locator(`#revoke-${KEY_NEW}`).inputValue(), '');
+      // The new key is still in its box: nothing but opening the page again takes it away.
+      assert.equal((await shown.locator('pre').textContent()).trim(), whole);
+
+      // Nothing any card said was English or the database's.
+      const text = await tab.locator('[data-inst-admin]').textContent();
+      for (const sentence of ['SYNTHETIC', 'institution:', 'duplicate key', 'Nothing was', 'Sign in', 'could not', 'That ', 'Saved', 'Revoked']) assert.equal(text.includes(sentence), false, `a card says "${sentence}"`);
+      // Opened again, the key is gone for good: it is in no page the server sends.
+      await tab.reload({ waitUntil: 'networkidle' });
+      assert.equal(await tab.locator('[data-iadm-key]').count(), 0, 'the key is shown a second time');
+      assert.equal((await tab.content()).includes(madeSecret), false, 'the secret half of the key came back from the server');
+      assert.equal(await tab.locator('[data-iadm-said]').count(), 0);
+      // Every card asked this app's route and nothing else.
+      assert.deepEqual(direct, [], 'the browser talked to the database itself');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // In English and in Persian: the same refusal, with the two numbers in the reader's digits.
+    for (const [code, press, sentence] of [
+      ['en', 'Save', 'A display name has between 2 and 120 characters. Leave it empty to use the institution’s own name.'],
+      ['fa', 'ذخیره', 'نام نمایشی بین ۲ تا ۱۲۰ نویسه دارد. برای استفاده از نام خودِ مؤسسه آن را خالی بگذارید.'],
+    ]) {
+      state = fresh(); state.board = full();
+      const { context, tab, errors } = await visit('/institution', code, 390);
+      await tab.locator('#brand-name').fill('S');
+      await tab.locator('[data-iadm-form="branding"]').getByRole('button', { name: press, exact: true }).click();
+      const box = tab.locator('[data-iadm-form="branding"] [role="alert"][data-iadm-said="error"]');
+      await box.waitFor();
+      assert.equal((await box.textContent()).trim(), sentence, code);
+      assert.deepEqual(errors, [], code);
+      await context.close();
+    }
+    console.log('Institution cards in Arabic at 390: a name of one letter and a logo that is no address refused with the database not asked and what was typed kept; switched off, not an administrator, the database’s own refusal, six ways of nobody knowing (no answer, a gateway’s page, an answer not the route’s, a name with another’s status, “done” from something that is not the route, no connection) and signed out, each said in Arabic inside its own card and one at a time; saved twice in one instant, one request, and the page’s heading changes; a domain refused, taken, then claimed as the database keeps it with its record; a key’s name refused, “done” with no key not called created, made twice in one instant and one key shown once, its secret half on the page once and gone when the page is opened again; revoking with no reason, a key already revoked and one not found said in that key’s own box, then revoked with its reason. The same refusal in English and in Persian digits. The browser asked only this app.');
     console.log('Institution buttons in Arabic at 390: five refusals of joining said in Arabic with nothing of the database’s; pressed twice, one request, and the page draws the member’s half; the file is what the page drew with a formula made text; the only administrator is told why they cannot leave; leaving draws the other half; a page that was behind is read again; two dates changed in the page are refused in Arabic; the browser asked only this app.');
   }
   console.log('Institution HTTP smoke passed. Not real Auth, RLS or the database’s own rules; every institution, course and number in it is invented.');

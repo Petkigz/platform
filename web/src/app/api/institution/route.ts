@@ -5,6 +5,17 @@ import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { institutionRefusal } from '@/lib/institution';
 import {
+  ADMIN_ENGLISH,
+  adminReasonOf,
+  adminStatusOf,
+  brandingFault,
+  domainOf,
+  isKeyId,
+  isKeyName,
+  typed,
+  type AdminOutcome,
+} from '@/lib/institution-admin';
+import {
   MEMBERSHIP_ENGLISH,
   membershipReasonOf,
   membershipStatusOf,
@@ -25,12 +36,17 @@ import { generateSeatCode, formatSeatCode, seatCodeTail } from '@/lib/seats';
  * afterwards. That is why `create_institution_api_key()` takes a prefix and a
  * hash rather than a secret.
  *
- * **Joining and leaving answer with a name.** Those two are what any member
- * meets, in any language, so `join` and `leave` answer `{ ok: false, code }`
- * with that name's own status (see `lib/institution-outcome.ts`) and the page
- * has the sentence. What the database said beyond a name it raised on purpose
- * is logged here and sent to nobody. The other actions belong to screens that
- * are in English and still read `message`.
+ * **What a member or an administrator asks is answered with a name.** Joining
+ * and leaving (`lib/institution-outcome.ts`), and saving how the institution
+ * looks, claiming a domain, creating a key and revoking one
+ * (`lib/institution-admin.ts`), answer `{ ok: false, code }` with that name's
+ * own status, and the page has the sentence in the reader's language. What
+ * the database said beyond a name it raised on purpose is logged here and
+ * sent to nobody. The English `message` beside the name is for a caller with
+ * no words of its own.
+ *
+ * The staff's actions and the seats desk belong to screens that are in
+ * English and still read `message`.
  */
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
@@ -60,77 +76,93 @@ export async function POST(request: Request) {
   const fail = (message: string, status = 400) =>
     NextResponse.json({ ok: false, ...institutionRefusal(message) }, { status });
 
+  // -------------------------------------------------------------------------
+  // What an institution's administrator fills in
+  // -------------------------------------------------------------------------
+  //
+  // Answered by name, each name with its own status. What the database said
+  // beyond a name it raised on purpose is logged here and sent to nobody.
+
+  const refuseAdmin = (code: AdminOutcome) =>
+    NextResponse.json({ ok: false, code, message: ADMIN_ENGLISH[code] }, { status: adminStatusOf(code) });
+
+  /** One of the four functions, asked; a request that could not be made is an error with no SQLSTATE. */
+  const askAdmin = async (fn: string, args: Record<string, unknown>) => {
+    const asked = await supabase
+      .rpc(fn, args)
+      .then((r) => r, () => ({ data: null, error: { code: '', message: 'the request could not be made' } }));
+    if (!asked.error) {
+      const data = asked.data && typeof asked.data === 'object' && !Array.isArray(asked.data) ? asked.data : {};
+      return { data: data as Record<string, unknown>, refusal: null };
+    }
+    const code = adminReasonOf(asked.error);
+    if (code === 'refused' || code === 'unconfirmed') {
+      console.error(`institution: ${action} was ${code}:`, asked.error.message);
+    }
+    return { data: null, refusal: refuseAdmin(code) };
+  };
+
   if (action === 'branding') {
-    const { error } = await supabase.rpc('update_institution_branding', {
-      p_display_name: str(body.displayName),
-      p_tagline: str(body.tagline),
-      p_accent: str(body.accent),
-      p_logo_url: str(body.logoUrl),
+    const displayName = typed(body.displayName);
+    const logoUrl = typed(body.logoUrl);
+    const fault = brandingFault({ displayName, logoUrl });
+    if (fault) return refuseAdmin(fault);
+
+    const { refusal } = await askAdmin('update_institution_branding', {
+      p_display_name: displayName,
+      p_tagline: typed(body.tagline),
+      p_accent: typed(body.accent),
+      p_logo_url: logoUrl,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true });
+    return refusal ?? NextResponse.json({ ok: true });
   }
 
   if (action === 'claim') {
-    const domain = str(body.domain);
-    if (!domain) {
-      return NextResponse.json(
-        { ok: false, code: 'domain_required', message: 'Type the domain, for example school.example.' },
-        { status: 400 },
-      );
-    }
-    const { data, error } = await supabase.rpc('claim_institution_domain', { p_domain: domain });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    // The database would lower it and cut the scheme and the path itself; it
+    // is sent already cut so that what is refused here is what it would refuse.
+    const domain = domainOf(body.domain);
+    if (!domain) return refuseAdmin('domain');
+
+    const { data, refusal } = await askAdmin('claim_institution_domain', { p_domain: domain });
+    return refusal ?? NextResponse.json({ ok: true, ...data });
   }
 
   if (action === 'createKey') {
-    const name = str(body.name);
-    if (!name) {
-      return NextResponse.json(
-        { ok: false, message: 'Give the key a name you will recognise later.' },
-        { status: 400 },
-      );
-    }
+    const name = typed(body.name);
+    if (!name || !isKeyName(name)) return refuseAdmin('key_name');
+
     const prefix = randomBytes(6).toString('hex');
     const secret = randomBytes(32).toString('base64url');
     const hash = createHash('sha256').update(secret).digest('hex');
 
-    const { data, error } = await supabase.rpc('create_institution_api_key', {
+    const { data, refusal } = await askAdmin('create_institution_api_key', {
       p_name: name,
       p_prefix: prefix,
       p_hash: hash,
     });
-    if (error) return fail(error.message);
+    if (refusal) return refusal;
 
     // The only time the whole key exists. It is not stored anywhere, so there is
     // no "show it again" and the screen has to say so.
     return NextResponse.json({
       ok: true,
-      ...(data as object),
+      ...data,
       key: `ayi_${prefix}_${secret}`,
       shownOnce: true,
     });
   }
 
   if (action === 'revokeKey') {
-    const keyId = str(body.keyId);
-    const reason = str(body.reason);
-    if (!keyId) {
-      return NextResponse.json({ ok: false, message: 'Which key?' }, { status: 400 });
-    }
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
-    const { error } = await supabase.rpc('revoke_institution_api_key', {
+    const keyId = typed(body.keyId);
+    if (!keyId || !isKeyId(keyId)) return refuseAdmin('key_not_found');
+    const reason = typed(body.reason);
+    if (!reason) return refuseAdmin('reason');
+
+    const { refusal } = await askAdmin('revoke_institution_api_key', {
       p_key_id: keyId,
       p_reason: reason,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true });
+    return refusal ?? NextResponse.json({ ok: true });
   }
 
   if (action === 'create') {

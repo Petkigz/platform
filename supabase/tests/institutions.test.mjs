@@ -151,9 +151,13 @@ export async function run(ctx) {
       'the claim token is not the shape a DNS record needs');
     eq(claim.status, 'claimed', 'a new claim is not verified');
 
+    // The app tells an administrator "that domain is already claimed" from
+    // this index's name in the refusal (`adminReasonOf` in
+    // `web/src/lib/institution-admin.ts`): the function raises no name of
+    // its own for it, so the sentence is held to here.
     await rejects(
       () => call(head, 'claim_institution_domain($1)', ['alnoor.example']),
-      /duplicate key|unique/i);
+      /duplicate key value violates unique constraint "institution_domains_live"/);
 
     const member = await scalar(
       `select user_id from public.institution_memberships

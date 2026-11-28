@@ -4293,6 +4293,83 @@ export const en = {
     'Nobody can say whether the course was created. Load the page again and look at your courses before creating it again.',
   'teach.ncESignedOut': 'You are signed out. Sign in again, then try once more.',
   'teach.back': 'Back to my learning',
+  // What an institution's administrators fill in on `/institution`: the
+  // link to the courses it bought, how its page looks, the domain its
+  // people's addresses are at, and the keys its own systems read the counts
+  // with. Drawn for an administrator only. The sentence beside the link
+  // follows a dash. Technical names (a scheme, an address, a header) are
+  // dropped into `{scheme}`, `{endpoint}`, `{header}` and `{example}` by the
+  // page, so no translation has to carry them.
+  'iadm.lSeats': 'Courses the institution bought',
+  'iadm.nSeats':
+    'the codes to hand out and which have been used; one code is one learner for one course, and the institution sees when a code was used, never who used it',
+  'iadm.bTitle': 'How it looks',
+  'iadm.bBody':
+    'Your name, a line about you, a tone and a logo. The tone is one of five, because this platform is white and green on purpose: there is no colour picker. There is no upload either: the logo is the address of a file you already host.',
+  'iadm.bLogoAlt': 'The institution’s logo',
+  'iadm.bName': 'Display name',
+  'iadm.bTagline': 'One line about the institution',
+  'iadm.bTaglineExample': 'Quran and Arabic, every evening',
+  'iadm.bTone': 'Tone',
+  'iadm.toneGreen': 'Green, the platform’s own',
+  'iadm.toneTeal': 'Teal',
+  'iadm.toneOlive': 'Olive',
+  'iadm.tonePlum': 'Plum',
+  'iadm.toneSlate': 'Slate',
+  'iadm.bLogo': 'Address of the logo',
+  'iadm.bLogoHelp': 'It begins with {scheme} and has no spaces. Leave it empty for no logo.',
+  'iadm.save': 'Save',
+  'iadm.saving': 'Saving…',
+  'iadm.saved': 'Saved.',
+  'iadm.dTitle': 'Your domain',
+  'iadm.dBody':
+    'Prove that you control a domain, and an account whose email address is at that domain may ask to join. That is all there is. Single sign-on is not connected: it needs an identity provider this platform does not have, so there is no “sign in with your school account” button anywhere.',
+  'iadm.dLabel': 'Domain',
+  'iadm.dClaim': 'Claim this domain',
+  'iadm.dClaiming': 'Claiming…',
+  'iadm.dClaimed':
+    'Claimed. Publish the record below, and a member of staff will check it. Until they do, nobody can join by this domain.',
+  'iadm.dNone': 'No domain has been claimed.',
+  'iadm.dStClaimed': 'Waiting for staff to check the record',
+  'iadm.dStVerified': 'Checked: accounts at this domain may join',
+  'iadm.dStRejected': 'Refused: the record was not found',
+  'iadm.dStReleased': 'Released',
+  'iadm.dRecord': 'Add this as a TXT record at your domain, then ask the platform’s staff to check it:',
+  'iadm.dNote': 'Note from staff:',
+  'iadm.kTitle': 'Keys for your own systems',
+  'iadm.kBody':
+    'One address answers: {endpoint}, asked with {header}. It returns exactly the numbers on this page. A key is shown once: only a fingerprint of it is kept, so it cannot be shown again. It stops working the moment you revoke it. Nothing here can call your systems.',
+  'iadm.kName': 'Name of the key',
+  'iadm.kNameExample': 'Nightly export',
+  'iadm.kCreate': 'Create a key',
+  'iadm.kCreating': 'Creating…',
+  'iadm.kCreated': 'Key created. Copy it now: it will not be shown again.',
+  'iadm.kOnce': 'This is the only time the key is shown.',
+  'iadm.kNone': 'No keys yet.',
+  'iadm.kActive': 'Active',
+  'iadm.kRevoked': 'Revoked',
+  'iadm.kLastUsed': 'Last used: {when}',
+  'iadm.kNeverUsed': 'Never used',
+  'iadm.kRevokedWhy': 'Why it was revoked:',
+  'iadm.kNoReason': 'No reason was recorded.',
+  'iadm.kWhy': 'Why is this key being revoked?',
+  'iadm.kWhyExample': 'Laptop lost',
+  'iadm.kRevoke': 'Revoke this key',
+  'iadm.kRevokedDone': 'Revoked. It stops working now.',
+  'iadm.eNotAdmin': 'Only an administrator of this institution can do that. Nothing was changed.',
+  'iadm.eClosed': 'This part is switched off at the moment. Nothing was changed.',
+  'iadm.eName':
+    'A display name has between {min} and {max} characters. Leave it empty to use the institution’s own name.',
+  'iadm.eLogo': 'That is not an address a logo can be read from. It begins with {scheme} and has no spaces.',
+  'iadm.eDomain': 'That is not a domain. Type what follows the @ of an email address, for example {example}.',
+  'iadm.eDomainTaken': 'That domain is already claimed, by this institution or by another. Nothing was changed.',
+  'iadm.eKeyName': 'Give the key a name of between {min} and {max} characters that you will recognise later.',
+  'iadm.eReason': 'Write why. The reason is kept with the key.',
+  'iadm.eKeyGone': 'That key could not be found. Open this page again.',
+  'iadm.eAlreadyRevoked': 'That key was already revoked.',
+  'iadm.eRefused': 'That could not be done. Nothing was changed.',
+  'iadm.eUnsure': 'We could not confirm that this was done. Open this page again to see.',
+  'iadm.eSignedOut': 'You are signed out. Sign in and try again.',
 } as const;
 
 export type MessageKey = keyof typeof en;

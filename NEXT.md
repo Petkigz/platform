@@ -11712,10 +11712,12 @@ started: recitation correction, native apps, push notifications.
   breaking them changed nothing in any language: a card already does it.
   `scripts/client-bundle-check.mjs` looks for four of the sentences in
   every script and finds none.
-  *Looked at, drawn (Chromium in the sandbox, Noto fonts put in by hand;
-  `TEACH_SMOKE_SHOTS=<directory>` keeps the pictures):* both pages in
-  English, Arabic and Tamil at 320 and 390 pixels, the dashboard at the
-  largest text, and a refusal in Arabic. On an Arabic page a course with
+  *Drawn, and looked at in part (Chromium in the sandbox, Noto fonts put
+  in by hand; `TEACH_SMOKE_SHOTS=<directory>` keeps the pictures):*
+  pictures were kept of both pages in English, Arabic and Tamil at 320
+  and 390 pixels, of the dashboard at the largest text, and of a refusal
+  in Arabic; which of them were looked at closely was not written down,
+  so read this as "some". On an Arabic page a course with
   an English title has its title and address at the left of its card and
   its badges at the right; that is what "read it the way it was written"
   does, and nobody who reads Arabic has said whether it looks wrong. The
@@ -11728,6 +11730,94 @@ started: recitation correction, native apps, push notifications.
   stand-in's refusals are typed into the smoke); Firefox and WebKit; the
   four English cards; the pages under `/teach`; the box's own "fill in
   this field" bubble, which the browser writes in its own language.
-  `/institution`, `/admin/panels`, `/admin/reviewers`,
-  `/admin/course-reviews` and the other staff pages are still English,
-  with no mark.
+  `/admin/panels`, `/admin/reviewers`, `/admin/course-reviews` and the
+  other staff pages are still English, with no mark. *(What an
+  institution's administrators fill in, the same day: the next entry.)*
+- **What an institution's administrators fill in on `/institution` is in
+  the reader's language (2026-11-28, fifth unit).** *From the catalogue*
+  (`iadm.`, 64 sentences, the twenty-seven languages, **read by no
+  speaker**): the line about the courses a school bought, the card for how
+  the institution looks (name, line, the five tones by name, the logo's
+  address), the card for a domain (the four states of a claim, the record
+  to publish, the note from staff), the card for keys (made, shown once,
+  last used, revoked and why), and a sentence for each of thirteen
+  refusals. The sentences about a key say what a school's own systems can
+  read and that a key cannot be shown twice; the ones about a domain say
+  who may join. A wrong one misleads an administrator about access.
+  *Still English:* `/institution/seats` (the desk an administrator hands
+  codes out from; marked as English under one sentence saying so), the
+  headings inside the file, and whatever staff or an administrator typed.
+  *What changed besides the words.* (1) **The route answers the four
+  writes by name**, each name with its own status (401 signed out, 403
+  not an administrator, 404 no such key, 409 switched off, taken or
+  already revoked, 422 for what was typed, 500 refused, 502 nobody
+  knows), where it answered every one with an English sentence at 400.
+  Only the three cards call these four. (2) **Four things the table
+  refuses with no name are named before the database is asked**: a
+  display name outside 2 to 120 characters (counted as the database
+  counts them), a logo's address, a domain that is not one, a key's name
+  outside 2 to 80. Each used to come back as "That did not work". A
+  domain somebody already claimed is named from the index that refuses
+  it; the database test now holds the index's name in that refusal. (3) A
+  logo's address the table would keep and no browser could read
+  (`https://%`) was saved, called saved, and never drawn; it is refused.
+  (4) What a card says is drawn inside that card, one thing at a time,
+  and a second press while the first is answered asks nothing: two
+  presses on "Create a key" made two keys and showed one. (5) "Done" with
+  no key in the answer is not called created. (6) **The record to publish
+  and a new key are shown whole**, broken where their box ends. They were
+  one line cut off at the edge of a phone, behind a scroll bar a phone
+  does not draw, and both are there to be copied. A claim and a key no
+  longer begin a heading's distance below the top of their box. (7) What
+  is typed reads its own way: a school's English name on an Arabic page.
+  (8) **A fault made in this unit and caught by it before it was
+  pushed:** a card that got no answer said so and then read the page
+  again; with no connection Next gives up reading and loads the address
+  afresh, so the browser's own "no internet" page replaced this one and
+  everything typed went with it. With no answer at all the page is now
+  left where it is. The older buttons (join, leave, the boards) never
+  did this; the other hundred-odd places that read a page again were not
+  gone through for it.
+  *Checked by:* `institution-admin.test.ts` (eleven tests: the part in
+  twenty-seven languages, the names against what the migration raises,
+  the limits against the table's, the route and the cards by their
+  source); `scripts/institution-route-smoke.mjs` in CI against a stand-in
+  API, with the server's clock set away from UTC: the three cards drawn
+  whole in English, in Arabic with no English but what was typed, Persian
+  dates and digits, a held language in English under the page's one mark,
+  each card behind its own switch, none for a member; twenty-two things
+  refused before the database is asked, each sentence the four functions
+  raise, six ways of no answer, and a key whose secret half is sent to
+  nobody but the caller and only its fingerprint to the database. With a
+  browser (the responsive workflow): English, Arabic and Tamil at 320,
+  390 and 1440 pixels and **all twenty-seven languages at 320 pixels with
+  the largest text in the dyslexia font**, none wider than the screen;
+  in Arabic at 390 every refusal said inside its own card, each form
+  sent twice in one instant, the connection cut, a domain claimed, a key
+  made, shown once and gone when the page is opened again, a key
+  revoked. Ten assertions were proved by breaking the code and watching
+  the smoke fail (the check before the database, the index's name, the
+  named clock, the fingerprint, the lower-casing of a domain, "last
+  used", reading again with no connection, the second request, the
+  record cut off, a sentence said in the wrong card); nothing else was.
+  The named clock passed while broken until the server was given a clock
+  that is not UTC. `scripts/client-bundle-check.mjs` looks for four of
+  the sentences in every script and finds none.
+  *Looked at, drawn (Chromium in the sandbox, Noto fonts put in by hand;
+  `RESPONSIVE_SCREENSHOTS=<directory>` keeps the pictures):* the
+  administrator's part in English at 390 and at 1440 pixels, in Arabic
+  at 390 (how it looks, the domain card with a claim just made, the key
+  card with a key shown), and the key card in Arabic at 320 with the
+  largest text. Pictures were kept in Tamil, Thai and Kazakh and of the
+  refused logo, and **were not looked at**. Seen and left: at 320 with
+  the largest text the Arabic example in the box for a reason is cut
+  short; the address that answers breaks after "GET" on a phone.
+  **Not done:** read by anybody who speaks any of the languages; a real
+  administrator's session, row-level security or the table's real
+  constraints from the app (the stand-in's refusals are typed into the
+  smoke); the SQLSTATE each function raises, which the stand-in also
+  types; Firefox and WebKit; a real logo; a record checked in real DNS;
+  the address the keys open (`/api/institution/v1/report`), which was
+  not touched; `/institution/seats`. `/admin/panels`,
+  `/admin/reviewers`, `/admin/course-reviews` and the other staff pages
+  are still English, with no mark.

@@ -1,0 +1,55 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * What an institution's administrators fill in on `/institution`: the link
+ * to the courses it bought with the sentence beside it, how its page looks,
+ * the domain its people's addresses are at, the keys its own systems read
+ * the counts with, and a sentence for each of the thirteen names
+ * `/api/institution` answers those four writes with.
+ *
+ * Written on 2026-11-28, in the same twenty-seven languages as the rest of
+ * the institution pages (`inst.`). **Written by the people who built the
+ * site and read by no speaker.** Some of these sentences say what a school
+ * can rely on: that a key is shown once and cannot be shown again, that it
+ * stops working when it is revoked, that nobody can join by a domain until
+ * staff have checked it, that the institution never sees who used a code. A
+ * wrong one misdescribes a rule. Nothing here enforces one: the database
+ * decides, whatever the sentence says.
+ *
+ * The sentence beside the link follows a dash, so it begins small and ends
+ * without a full stop. The names that are the same in every language are
+ * not in any sentence: the page drops `https://` into `{scheme}`, an
+ * example domain into `{example}`, and the address and header a key is used
+ * with into `{endpoint}` and `{header}`, each marked as reading left to
+ * right. `{min}` and `{max}` are the table's own limits in the reader's
+ * digits, and `{when}` is a moment written by `formatDateTime`. "TXT" is the
+ * kind of record and is written as it is everywhere.
+ *
+ * "Single sign-on" is described, not named by its protocols, and a key's
+ * stored form is called its fingerprint. "Administrator", "institution",
+ * "domain", "code", "learner" and "staff" are said as `inst.` and
+ * `sponsor.staffNote` say them in each language. "Active" and "Revoked"
+ * are written again here rather than copied from an account's or a
+ * certificate's status, because in several languages they agree with "key".
+ * French puts a no-break space before `:`, `;` and `?`. Uzbek writes oʻ and
+ * gʻ with U+02BB and the tutuq with U+02BC.
+ *
+ * Nine sentences are copies, letter for letter, of what older parts say:
+ * "Courses the institution bought" (`inst.seatsTitle`), "Display name"
+ * (`account.formName`), "Save" (`action.save`), "Saving…"
+ * (`course.saving`), "Saved." (`switch.rsSaved`), "Creating…"
+ * (`family.creating`), and the three ways of not being done (`inst.failed`,
+ * `inst.unsure`, `inst.whySignedOut`). They are copied rather than borrowed
+ * so that this part is whole on its own: were one of those parts held for a
+ * language, a borrowed word would come out in English inside a block that
+ * is not marked as English.
+ *
+ * Not here, and shown in English, marked as English: the desk on
+ * `/institution/seats`. What staff wrote beside a claim, a key's name and
+ * the reason it was revoked are what somebody typed, in whatever language
+ * they typed it.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/iadm.txt`.
+ */

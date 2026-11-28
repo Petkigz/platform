@@ -1665,6 +1665,26 @@ html:has(.policy-notice) { scroll-padding-bottom: 8rem; }
 .inst-admin .stack { grid-template-columns: minmax(0, 1fr); }
 .inst-admin .outline-h { flex-wrap: wrap; }
 .inst-admin code, .inst-admin .badge, .inst-admin strong { overflow-wrap: anywhere; white-space: normal; }
+/* What an administrator fills in: one field under another, the button at the
+   start of the line, what was said about it at the full width, and a record
+   or a key that scrolls inside its own box. */
+.inst-admin .card > h2 { margin-top: 0; }
+.inst-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 32rem; margin: 0 0 0.75rem; justify-items: start; }
+.inst-fields > input, .inst-fields > select, .inst-fields > .notice { justify-self: stretch; }
+.inst-fields > label { font-weight: 600; margin-top: 0.4rem; }
+.inst-fields > p { margin: 0; }
+.inst-fields > .btn { margin-top: 0.4rem; }
+.inst-rows { margin-top: 0.75rem; gap: 0.75rem; }
+/* A claim and a key are a box inside a card: closer to their edge, and the
+   name at the top of the box rather than a heading's distance below it. */
+.inst-rows > .card { margin: 0; padding: 1rem; box-shadow: none; }
+.inst-rows .outline-h { margin-top: 0; }
+.inst-rows > .card > :last-child { margin-bottom: 0; }
+.inst-rows .inst-fields { margin-bottom: 0; }
+/* A record and a key are copied whole, so they are shown whole: broken across
+   lines where the box ends, never cut off at its edge behind a scroll bar a
+   phone does not draw. Breaking adds nothing to what is copied. */
+.inst-pre { max-width: 100%; margin: 0.35rem 0 0; padding: 0.5rem 0.65rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* A course keeps a readable column and the table scrolls inside its own box;
    a title with no place to break wraps rather than making that box a mile wide. */
 .inst-page .scroll-x th, .inst-page .scroll-x td { text-align: start; padding: 0.3rem 0.6rem; vertical-align: top; }

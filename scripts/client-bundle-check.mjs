@@ -322,6 +322,14 @@ for (const [file, key] of [
   ['teach.ts', 'teach.scBlocks'],
   ['teach.ts', 'teach.ncEUnsure'],
   ['teach.ts', 'teach.ncEDuplicate'],
+  // What an institution's administrators fill in (2026-11-28). The three
+  // cards are a script and are handed the reader's words as properties; what
+  // they say about a key, and when nobody knows whether something was done,
+  // must be in the page of one language and in no script.
+  ['iadm.ts', 'iadm.bBody'],
+  ['iadm.ts', 'iadm.kOnce'],
+  ['iadm.ts', 'iadm.eUnsure'],
+  ['iadm.ts', 'iadm.eDomainTaken'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

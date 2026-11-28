@@ -698,7 +698,14 @@ written: not a held draft, nothing.
   everything but the takedown notice and its answer, the conduct card,
   the authorisations and the agreement, which stand in one block marked
   as English; the pages under `/teach` other than `/teach/apply` are
-  still English with no mark.)* The teacher's class
+  still English with no mark. The same day, what an institution's
+  administrators fill in on `/institution` (`iadm.`, 64 sentences,
+  unreviewed; sentences about keys and about who may join); the desk for
+  a school's codes, `/institution/seats`, is still English and marked.
+  For each of the nineteen languages that have something held, `/language`
+  now counts 192 of 3287 sentences shown, 5.84%, and still prints 6%; with
+  `/teach` it was 5.96% of 3223. What those readers are shown did not get
+  smaller; what is counted got bigger.)* The teacher's class
   manager and the saved-courses list still print the sentence a route
   sends.
 - *Numbers and dates in the languages a browser has no data for,
@@ -1114,11 +1121,18 @@ written: not a held draft, nothing.
   what joining adds to the counts, the institution's name and when they
   joined, the counts between two dates, the table by course, the file, and
   leaving.
-  **Still English, for every reader:** the three cards an administrator
-  fills in (how it looks, the domain, the keys) and the line about seats
-  above them, marked as English under one sentence saying so; the headings
-  inside the file; an institution's and a course's own names. (The two
-  pages this one links to were English until 2026-11-24; see the next item.)
+  **Still English, for every reader:** the headings inside the file; an
+  institution's and a course's own names; what staff or an administrator
+  typed. (The two pages this one links to were English until 2026-11-24;
+  see the next item.)
+  **The three cards an administrator fills in (2026-11-28)** — how it
+  looks, the domain, the keys — and the line about seats above them are
+  in the reader's language for the same twenty-seven (`messages/iadm.ts`,
+  sixty-four sentences, **read by no speaker**), and saving, claiming,
+  creating a key and revoking one are answered by name with a sentence
+  for each of thirteen names. Four things the table refuses with no name
+  are named before the database is asked. A record to publish and a new
+  key are shown whole on a phone.
   **Not built:** the enrolments by month on the page (the database returns
   them and they are in the file, under an English heading); a member being told which institution their address matches before
   they press Join (the board does not say).
@@ -1129,11 +1143,16 @@ written: not a held draft, nothing.
   both refused pairs of dates; every sentence joining and leaving raise as
   the route answers it; Chromium in English, Arabic and Tamil at 320, 390
   and 1440 wide, and both buttons pressed in Arabic at 390, with the file
-  read back. **Not checked:** a real database or row-level security (that a
-  member receives no domains or keys is the database's code, run in
-  `supabase/tests/institutions.test.mjs`, not here); the administrator's
-  cards being used; a real institution's logo; twenty-four languages in a
-  browser.
+  read back; since 2026-11-28 the administrator's cards in all
+  twenty-seven languages at 320 with the largest text, and used in Arabic
+  at 390 through every refusal, with the connection cut, a key made,
+  shown once and gone when the page is opened again. **Not checked:** a
+  real database or row-level security (that a member receives no domains
+  or keys is the database's code, run in
+  `supabase/tests/institutions.test.mjs`, not here); the SQLSTATE each of
+  the four functions raises (typed into the stand-in); a real
+  institution's logo; a record checked in real DNS; a member's half in
+  twenty-four of the languages in a browser.
 - *A school's code, and what a school bought (2026-11-24).* `/institution/claim`
   is in the reader's language for the twenty-seven languages with nothing
   held (`messages/inst.ts`, thirty more sentences, **read by no speaker**)
