@@ -108,3 +108,34 @@ test('the build fails when a screen reintroduces a physical edge', () => {
   // A check that scans nothing passes for the wrong reason.
   assert.match(repoCheck, /no \.tsx files were scanned/, 'the direction check no longer notices an empty scan');
 });
+
+test('on a right-to-left page, what runs its own way still stands on the page’s side', () => {
+  // The owner's decision, 2026-11-29: everything on an Arabic page is oriented
+  // the Arabic way. What somebody typed, a `<bdi>` in a row, and an address or
+  // a code forced left to right each keep their letters' order and take the
+  // side of what they stand in.
+  const selectors = ":dir\\(rtl\\) > \\[dir='auto' i\\],\\s*:dir\\(rtl\\) > bdi,\\s*:dir\\(rtl\\) > \\[dir='ltr' i\\]:not\\(\\[lang\\], pre\\)";
+  assert.match(globals, new RegExp(`\\n${selectors} \\{ text-align: match-parent; \\}`, 'u'));
+  // Chromium knows the value only by its older name; without this block the rule did nothing there.
+  assert.match(globals, new RegExp(`@supports not \\(text-align: match-parent\\) \\{\\s*${selectors} \\{ text-align: -webkit-match-parent; \\}\\s*\\}`, 'u'));
+  // One rule in its two spellings: no screen sets a side by hand for something typed.
+  assert.equal(globals.match(/match-parent; \}/gu)?.length, 2);
+  assert.doesNotMatch(globals, /\[dir='auto'[^{]*\{[^}]*text-align: end/u);
+  // A screen that set the side by hand would win over the rule; none does.
+  for (const file of ['../app/account/referrals/referrals-panel.tsx', '../app/teach/page.tsx']) {
+    assert.doesNotMatch(read(file), /dir="(?:ltr|auto)"[^>]*textAlign/u, file);
+  }
+});
+
+test('every right-to-left language the site offers is one the built stylesheet knows as such', () => {
+  // The build rewrites `:dir(rtl)` as this list of languages (read out of the built sheet on
+  // 2026-11-29). A right-to-left language missing from it would open with its page mirrored
+  // and what was typed still on the left, in the built site only.
+  const BUILT = ['ae', 'ar', 'arc', 'bcc', 'bqi', 'ckb', 'dv', 'fa', 'glk', 'he', 'ku', 'mzn', 'nqo', 'pnb', 'ps', 'sd', 'ug', 'ur', 'yi'];
+  const rtl = LOCALES.filter((locale) => locale.dir === 'rtl');
+  assert.ok(rtl.length >= 2);
+  for (const locale of rtl) assert.ok(BUILT.includes((locale.code.split('-')[0] ?? '').toLowerCase()), locale.code);
+  // And no left-to-right language of the site is in it.
+  for (const locale of LOCALES.filter((l) => l.dir !== 'rtl')) assert.ok(!BUILT.includes((locale.code.split('-')[0] ?? '').toLowerCase()), locale.code);
+});
+

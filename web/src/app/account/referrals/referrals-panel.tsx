@@ -77,7 +77,7 @@ export function ReferralsPanel({
         {said === 'message' && words.messageCopied}
         {said === 'refused' && words.refused}
       </p>
-      <p className="muted" dir="ltr" data-referral-link style={{ overflowWrap: 'anywhere', textAlign: 'start' }}>
+      <p className="muted" dir="ltr" data-referral-link style={{ overflowWrap: 'anywhere' }}>
         {link}
       </p>
     </>

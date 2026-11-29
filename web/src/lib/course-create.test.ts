@@ -2,66 +2,26 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { courseSlug, createCourse, slugify } from './authoring.ts';
+import { createCourse } from './authoring.ts';
 import { newCourseAnswerOf, newCourseSentence, type NewCourseWords } from './course-create.ts';
 
 // Creating a course from `/teach`, which is written in the reader's language
 // since 2026-11-28: the address a title is given, what the library answers,
 // and how the form reads the route.
 
-const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/u; // the check on `courses.slug`
-const tail = () => 'abcdef0123';
-
-test('a title the address can carry whole keeps its own slug', () => {
-  assert.equal(courseSlug('Introduction to Tajweed', tail), 'introduction-to-tajweed');
-  // An accent is taken off and nothing is lost.
-  assert.equal(courseSlug('Introducción al tajwid', tail), 'introduccion-al-tajwid');
-  assert.equal(courseSlug('Việc học', tail), 'viec-hoc');
-  assert.equal(courseSlug('  Fiqh: level 2!  ', tail), 'fiqh-level-2');
-});
-
-test('a title in letters the address cannot carry is given a tail, not refused', () => {
-  // Until 2026-11-28 each of these was refused as having "no usable letters".
-  for (const title of ['مقدمة في التجويد', 'তাজবিদ পরিচিতি', '泰吉威德入门', 'தஜ்வீத் அறிமுகம்', 'ตัจวีดเบื้องต้น', 'Тәжуидке кіріспе']) {
-    assert.equal(courseSlug(title, tail), 'course-abcdef0123', title);
-  }
-  // Part of the title survives: it is kept, and the tail keeps two such titles apart.
-  assert.equal(courseSlug('Tajweed مقدمة', tail), 'tajweed-abcdef0123');
-  assert.equal(courseSlug('تجويد 1', tail), '1-abcdef0123');
-  // A letter that has no plain form (ı, ß, ø) is a lost letter too.
-  assert.equal(courseSlug('Başlangıç', tail), 'baslang-c-abcdef0123');
-  // Two courses with one such title get two addresses.
-  assert.notEqual(courseSlug('مقدمة في التجويد'), courseSlug('مقدمة في التجويد'));
-});
-
-test('every slug passes the column’s check, however long or odd the title', () => {
-  const titles = [
-    'Introduction to Tajweed', 'مقدمة في التجويد', 'Tajweed مقدمة', 'x'.repeat(200), 'a '.repeat(100),
-    `${'word '.repeat(11)}tail`, `${'ab-'.repeat(19)}ab cd`, `${'long'.repeat(20)} مقدمة`, 'Başlangıç', '1', 'Ａ１',
-  ];
-  for (const title of titles) {
-    const slug = courseSlug(title);
-    assert.match(slug, SLUG, title);
-    assert.ok(slug.length <= 60, title);
-  }
-  // Cutting at sixty used to be able to leave the cut on a hyphen.
-  const cut = `${'a'.repeat(59)} b`;
-  assert.equal(slugify(cut), 'a'.repeat(59));
-  assert.match(slugify(cut), SLUG);
-  // Punctuation alone has no letter to lose and leaves nothing.
-  assert.equal(courseSlug('???', tail), '');
-  assert.equal(courseSlug('—', tail), '');
-});
+// What a slug is made of is in `course-address.test.ts`.
 
 type Step = { data?: unknown; error?: { message: string; code?: string } | null };
-function client(course: Step, version: Step = { data: { id: 'v1' } }) {
+function client(course: Step | Step[], version: Step = { data: { id: 'v1' } }) {
   const inserts: { table: string; row: Record<string, unknown> }[] = [];
+  // A list answers the first attempt at a course, then the second; one answer is given every time.
+  const answers = Array.isArray(course) ? [...course] : null;
   const supabase = {
     from(table: string) {
       return {
         insert(row: Record<string, unknown>) {
           inserts.push({ table, row });
-          const step = table === 'courses' ? course : version;
+          const step = table !== 'courses' ? version : answers ? (answers.shift() ?? { error: { message: 'no answer was prepared' } }) : (course as Step);
           return { select: () => ({ single: async () => ({ data: step.data ?? null, error: step.error ?? null }) }) };
         },
       };
@@ -77,7 +37,9 @@ test('creating a course answers with a reason, never a sentence', async () => {
     value: { courseId: 'c1', versionId: 'v1' },
   });
   assert.equal(made.inserts[0]?.row.title, 'مقدمة في التجويد');
-  assert.match(String(made.inserts[0]?.row.slug), /^course-[0-9a-f]{10}$/u);
+  // The address is the title in its own letters (the owner's decision, 2026-11-29).
+  assert.equal(made.inserts[0]?.row.slug, 'مقدمة-في-التجويد');
+  assert.equal(made.inserts.length, 2);
   assert.deepEqual(made.inserts[1]?.row, { course_id: 'c1', version_number: 1, created_by: 'u1' });
 
   // No title, or punctuation alone: nothing is sent.
@@ -97,6 +59,43 @@ test('creating a course answers with a reason, never a sentence', async () => {
     said: 'new row violates row-level security policy for table "courses"',
   });
   assert.equal(refused.inserts.length, 1);
+});
+
+const OLD_CHECK = { code: '23514', message: 'new row for relation "courses" violates check constraint "courses_slug_check"' };
+
+test('a database that has not taken the new check still gets its course, at an address nobody chose', async () => {
+  const behind = client([{ error: OLD_CHECK }, { data: { id: 'c2' } }]);
+  assert.deepEqual(await createCourse(behind.supabase, { title: 'Tajweed مقدمة', userId: 'u1' }), {
+    ok: true,
+    value: { courseId: 'c2', versionId: 'v1' },
+  });
+  assert.deepEqual(behind.inserts.map((i) => i.table), ['courses', 'courses', 'course_versions']);
+  assert.equal(behind.inserts[0]?.row.slug, 'tajweed-مقدمة');
+  assert.match(String(behind.inserts[1]?.row.slug), /^tajweed-[0-9a-f]{10}$/u);
+  // The title is sent as written both times.
+  assert.equal(behind.inserts[1]?.row.title, 'Tajweed مقدمة');
+
+  // The second attempt's answer is the one reported, whatever it is.
+  const twice = client([{ error: OLD_CHECK }, { error: { code: '42501', message: 'no' } }]);
+  assert.deepEqual(await createCourse(twice.supabase, { title: 'مقدمة', userId: 'u1' }), { ok: false, code: 'refused', said: 'no' });
+  assert.equal(twice.inserts.length, 2);
+  const lost = client([{ error: OLD_CHECK }, { error: { message: '<html>502</html>' } }]);
+  assert.deepEqual(await createCourse(lost.supabase, { title: 'مقدمة', userId: 'u1' }), { ok: false, code: 'unsure' });
+
+  // Not tried again: a plain address the check refused (it cannot be the letters), another
+  // check, another code with the same words, and never a third time.
+  for (const [title, error] of [
+    ['Tajweed', OLD_CHECK],
+    ['مقدمة', { code: '23514', message: 'new row for relation "courses" violates check constraint "courses_title_check"' }],
+    ['مقدمة', { code: '42501', message: 'courses_slug_check' }],
+  ] as const) {
+    const once = client([{ error }, { data: { id: 'never' } }]);
+    assert.deepEqual(await createCourse(once.supabase, { title, userId: 'u1' }), { ok: false, code: 'refused', said: error.message });
+    assert.equal(once.inserts.length, 1, title);
+  }
+  const still = client([{ error: OLD_CHECK }, { error: OLD_CHECK }, { data: { id: 'never' } }]);
+  assert.deepEqual(await createCourse(still.supabase, { title: 'مقدمة', userId: 'u1' }), { ok: false, code: 'refused', said: OLD_CHECK.message });
+  assert.equal(still.inserts.length, 2);
 });
 
 test('no answer is not called a refusal, and neither is a course left without its version', async () => {

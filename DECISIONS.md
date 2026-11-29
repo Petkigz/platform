@@ -10309,3 +10309,63 @@ Not decided by anybody: a parent's consent for a child's board posts (Uganda
 s.8) beyond the guardian verification that already gates a child's
 enrolment.
 
+## An Arabic page is laid out the Arabic way, and a title stays in its own language — **DECIDED 2026-11-29**
+
+Two questions were put to the owner at the end of the unit for
+`/admin/panels`, and answered the same day. The answers, as written:
+
+1. "non latin courses get their titles translated or if translation stays
+   they remain in their original languages."
+2. "everything in an arabic page ghets oriented in the arabic way."
+
+**The second, and how it was built.** Until then, what somebody typed (a
+course's title, a person's name, a recorded sentence) took its side from its
+own letters: on an Arabic page an English title stood at the left of its
+card. Now everything on a right-to-left page stands on the right. Three
+kinds of thing moved: what was typed (`dir="auto"`), a `<bdi>` that is a box
+of its own, and an address or code forced left to right (`dir="ltr"` with no
+`lang`). Each keeps the order of its letters (an English title is still read
+left to right) and starts at the right edge. One rule in `globals.css` does
+it for every screen.
+
+Read narrowly in three places, each of which the owner can overrule:
+
+- *A block shown in English because it is not translated* (`lang="en"
+  dir="ltr"`: the cards on `/teach` not yet in the catalogue, a notice in the
+  words it was sent in, the certificate) is still laid out as English, from
+  the left. It is a paragraph of English, not a name in an Arabic sentence.
+- *A sheet of lines* (`<pre>`: the example of a spreadsheet on the seats desk)
+  keeps one left edge.
+- *A left-to-right page is unchanged*: an Arabic title on an English page is
+  still at the right. The owner spoke of Arabic pages; the same rule the
+  other way round was not asked for and not built.
+
+**The first, and how it was read.** The question had been whether an address
+nobody chose (`course-3f9a2c1b0d`) is acceptable for a course whose title has
+no Latin letter. The answer speaks of titles. Read as: such a course is not
+to be turned into something else; unless and until its title is translated,
+it stays in its own language. There is no translation of course titles on
+the platform (a title is one string, typed by its teacher), so the second
+half applies: the title is shown as written everywhere, which it already
+was, **and the address is the title in its own letters**
+(`/courses/مقدمة-في-التجويد`), which is new.
+
+That last step is the builder's reading and the owner did not say it in so
+many words. What it costs: such an address is long when copied out of a
+browser as plain characters (each Arabic letter becomes six), though it is
+shown as written in the address bar and in most messaging apps. If the owner
+meant only the title, the address can go back to the short random form by
+changing one function (`courseSlug` in `web/src/lib/course-address.ts`);
+courses made in between keep the address they were given.
+
+- **The database** (migration 20261281166000): the check on `courses.slug`
+  takes the letters of any script, and still only `a-z`, `0-9` and single
+  hyphens from a Latin keyboard. It refuses what cannot be seen and what
+  turns text round, so that two addresses that look the same are not two
+  courses; it does not and cannot refuse two different letters that look
+  alike. **Not applied to the hosted project**; until it is, the live site
+  makes such a course at a random address as before.
+- **Addresses already given out are not changed.**
+- **The other three addresses** (a learning path, a teacher's page, a policy)
+  are typed by a person and stay Latin.
+

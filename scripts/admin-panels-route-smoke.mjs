@@ -14,7 +14,8 @@
 // be read is said to be unread rather than thrown; that a word the database
 // sends which the page does not know is not printed; and, with a browser,
 // that every control fits at 320 pixels, that each refusal is said in the
-// reader's language by its name, that an answer nobody could read is not
+// reader's language by its name, that what somebody typed stands on the
+// page's side whichever way its letters run, that an answer nobody could read is not
 // called a refusal, and what each control sends. The expected sentences are
 // typed here rather than imported, so this fails if a catalogue changes
 // without anybody looking at the page.
@@ -406,6 +407,15 @@ try {
         const w = WORDS[code];
         if (w.heading) assert.equal(await tab.getByRole('heading', { name: w.heading, exact: true, level: 1 }).count(), 1, `${label}: heading`);
         await fits(tab, width, `${label} /admin/panels`);
+        // On an Arabic page everything stands on the Arabic side (the owner's decision, 2026-11-29): an
+        // English title or name keeps the order of its letters and starts at the right like everything
+        // else there, and so does the box a name is typed in. An English page is as it was: each on the
+        // side its own letters start.
+        const sides = await tab.evaluate(() => [...document.querySelectorAll('main .pcon-panel > h2, main .pcon-rows h4, main .pcon-panel > p[dir="auto"], main .pcon-rows .panel-facts > bdi, main #pcon-name')].map((el) => { const style = getComputedStyle(el); return { text: (el.textContent ?? '').slice(0, 12), letters: style.direction, side: style.textAlign }; }));
+        assert.ok(sides.length >= 17, `${label}: ${sides.length} typed things were found`);
+        const expected = (s) => (code === 'ar' || s.letters === 'rtl' ? 'right' : 'left');
+        assert.deepEqual(sides.filter((s) => !['start', expected(s)].includes(s.side) || (code === 'ar' && s.side !== 'right')), [], `${label}: something typed is not on its side`);
+        assert.ok(sides.some((s) => s.letters === 'rtl') && sides.some((s) => s.letters === 'ltr'), `${label}: the typed things do not keep their own letters' order`);
         // Every form open at once, each with a refusal under it: the widest the page gets.
         state.write = 'belowQuorum';
         await tab.locator('[data-pcon="open-panel"] button[type="submit"]').click();

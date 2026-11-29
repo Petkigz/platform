@@ -31,6 +31,7 @@ const NATURAL = { flex: '0 1 auto', width: 'auto', margin: 0 } as const;
  */
 export function SaveButton({
   courseId,
+  address,
   signedIn,
   initiallySaved,
   initialId,
@@ -38,6 +39,8 @@ export function SaveButton({
   words,
 }: {
   courseId: string;
+  /** The course's own path, encoded: where signing in sends the reader back to. Not `courseId`, which is no address. */
+  address: string;
   signedIn: boolean;
   initiallySaved: boolean;
   initialId: string | null;
@@ -55,7 +58,7 @@ export function SaveButton({
   if (!signedIn) {
     return (
       <p className="muted" style={{ margin: 0 }}>
-        <Link href={`/sign-in?next=/courses/${courseId}`}>{words.signIn}</Link>
+        <Link href={`/sign-in?next=${address}`}>{words.signIn}</Link>
       </p>
     );
   }

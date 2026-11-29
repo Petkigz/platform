@@ -43,6 +43,7 @@ import { parseLanguages, textProps, type Language } from '@/lib/language';
 import { ArabicInline } from '@/app/_shared/arabic-text';
 import { JsonLdScript } from '../../_shared/json-ld';
 import { WhoTeaches } from '../../_shared/who-teaches';
+import { coursePath, slugFromAddress } from '@/lib/course-address';
 
 export const dynamic = 'force-dynamic';
 
@@ -111,7 +112,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const slug = slugFromAddress((await params).slug);
   if (!isSupabaseConfigured()) return { title: slug.replace(/-/g, ' ') };
 
   const supabase = await createClient();
@@ -124,7 +125,7 @@ export async function generateMetadata({
 
   // A missing course is the page's business: it calls notFound(). Returning the
   // slug here keeps the two paths from disagreeing about what exists.
-  if (!data) return { title: slug.replace(/-/g, ' '), alternates: { canonical: `/courses/${slug}` } };
+  if (!data) return { title: slug.replace(/-/g, ' '), alternates: { canonical: coursePath(slug) } };
 
   const title = String(data.title ?? slug);
   const description = typeof data.description === 'string' ? data.description.trim() : '';
@@ -132,7 +133,7 @@ export async function generateMetadata({
   return {
     title,
     ...(description ? { description, openGraph: { title, description } } : {}),
-    alternates: { canonical: `/courses/${slug}` },
+    alternates: { canonical: coursePath(slug) },
   };
 }
 
@@ -167,7 +168,7 @@ export default async function CoursePage({
 }) {
   if (!isSupabaseConfigured()) notFound();
 
-  const { slug } = await params;
+  const slug = slugFromAddress((await params).slug);
   const supabase = await createClient();
 
   const { data, error } = await supabase
@@ -409,6 +410,7 @@ export default async function CoursePage({
 
         <EnrolButton
           courseId={course.id}
+          address={coursePath(course.slug)}
           state={offering.kind}
           learners={words.learners(learners, course.age_bands)}
           signedIn={Boolean(user)}
@@ -430,6 +432,7 @@ export default async function CoursePage({
         {savedOn && (
           <SaveButton
             courseId={course.id}
+            address={coursePath(course.slug)}
             signedIn
             initiallySaved={savedState.saved}
             initialId={savedState.id}

@@ -39,7 +39,7 @@ const NEW_VERSION = '7c1d9f52-2a0b-4f36-8f4e-1c9a52a0d002';
 const LONG_TITLE = `Synthetic ${'courseTitleWithNoPlaceToBreak'.repeat(3)}`;
 const COURSES = [
   { id: 'a0000000-0000-4000-8000-000000000001', slug: 'synthetic-tajweed', title: 'Synthetic Tajweed for beginners', status: 'active' },
-  { id: 'a0000000-0000-4000-8000-000000000002', slug: 'course-3f9a2c1b0d', title: 'مقدمة اصطناعية في التجويد', status: 'draft' },
+  { id: 'a0000000-0000-4000-8000-000000000002', slug: 'مقدمة-اصطناعية-في-التجويد', title: 'مقدمة اصطناعية في التجويد', status: 'draft' },
   { id: 'a0000000-0000-4000-8000-000000000003', slug: 'synthetic-old', title: LONG_TITLE, status: 'retired' },
   // A state this page has no word for.
   { id: 'a0000000-0000-4000-8000-000000000004', slug: 'synthetic-odd', title: 'Synthetic odd one', status: 'SYNTHETIC_STATE' },
@@ -100,6 +100,8 @@ const fake = createServer(async (req, res) => {
   if (path === '/rest/v1/courses' && req.method === 'GET') return send(state.courses);
   if (path === '/rest/v1/course_versions' && req.method === 'GET') return send(state.published.map((id) => ({ course_id: id })));
   if (path === '/rest/v1/courses' && req.method === 'POST') {
+    // A database that has not taken migration 20261281166000: an address in other letters fails the column's check.
+    if (state.behind && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(payload.slug)) return answer(refusal(400, '23514', 'new row for relation "courses" violates check constraint "courses_slug_check"'));
     if (state.course === 'ok') state.courses = [{ id: NEW_COURSE, slug: payload.slug, title: payload.title, status: 'draft' }, ...state.courses];
     return answer(state.course, { id: NEW_COURSE });
   }
@@ -352,16 +354,32 @@ try {
   assert.equal(answer.status, 200); assert.deepEqual(answer.json, created);
   assert.deepEqual(inserts('courses').map((c) => c.payload), [{ slug: 'synthetic-tajweed', title: 'Synthetic Tajweed', created_by: user.id }]);
   assert.deepEqual(inserts('course_versions').map((c) => c.payload), [{ course_id: NEW_COURSE, version_number: 1, created_by: user.id }]);
-  // A title in letters an address cannot carry is made, with an address nobody chose.
+  // A title in other letters is its own address (the owner's decision, 2026-11-29).
   state = fresh(); calls.length = 0;
-  answer = await send({ action: 'create_course', title: 'مقدمة في التجويد' });
+  answer = await send({ action: 'create_course', title: ' مقدمة في التجويد! ' });
   assert.equal(answer.status, 200); assert.deepEqual(answer.json, created);
-  assert.equal(inserts('courses')[0].payload.title, 'مقدمة في التجويد');
-  assert.match(inserts('courses')[0].payload.slug, /^course-[0-9a-f]{10}$/);
+  assert.deepEqual(inserts('courses').map((c) => c.payload), [{ slug: 'مقدمة-في-التجويد', title: 'مقدمة في التجويد!', created_by: user.id }]);
   calls.length = 0;
   answer = await send({ action: 'create_course', title: 'Synthetic تجويد' });
   assert.equal(answer.status, 200);
-  assert.match(inserts('courses')[0].payload.slug, /^synthetic-[0-9a-f]{10}$/);
+  assert.deepEqual(inserts('courses').map((c) => c.payload.slug), ['synthetic-تجويد']);
+  // A database that has not taken the new check refuses those letters: the course is made all the
+  // same, at an address nobody chose, with the title as written. A plain address is asked for once.
+  state = { ...fresh(), behind: true }; calls.length = 0;
+  answer = await send({ action: 'create_course', title: 'مقدمة في التجويد' });
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, created);
+  assert.equal(inserts('courses').length, 2);
+  assert.equal(inserts('courses')[0].payload.slug, 'مقدمة-في-التجويد');
+  assert.match(inserts('courses')[1].payload.slug, /^course-[0-9a-f]{10}$/);
+  assert.equal(inserts('courses')[1].payload.title, 'مقدمة في التجويد');
+  assert.equal(inserts('course_versions').length, 1);
+  calls.length = 0;
+  answer = await send({ action: 'create_course', title: 'Synthetic تجويد' });
+  assert.equal(answer.status, 200);
+  assert.match(inserts('courses')[1].payload.slug, /^synthetic-[0-9a-f]{10}$/);
+  calls.length = 0;
+  answer = await send({ action: 'create_course', title: 'Synthetic Tajweed' });
+  assert.equal(answer.status, 200); assert.equal(inserts('courses').length, 1);
   // No title, or one of punctuation: named at 400, and the database is not asked.
   for (const title of [undefined, '', '   ', '???', 7]) {
     calls.length = 0;
@@ -399,7 +417,7 @@ try {
   assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'rejected', message: 'Unknown action.' });
   answer = await send({ action: 'create_version' });
   assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'rejected', message: 'Choose a published version to copy.' });
-  console.log('Teach route, a new course: made with the title trimmed and its first version; a title in Arabic made with an address nobody chose, and a half-Latin one with what the address can carry and a tail; five empty titles named at 400 without asking the database; a taken name 409; a refusal 400 with the database’s sentence under its own name and no version asked for; a gateway’s page, a lost connection and a course left without its version 502 "unsure"; signed out reaches no writer; other actions as before.');
+  console.log('Teach route, a new course: made with the title trimmed and its first version; a title in Arabic made with itself as its address, and a half-Latin one with both halves; against a database that still refuses those letters, each made at the second attempt with an address nobody chose and a plain one asked for once; five empty titles named at 400 without asking the database; a taken name 409; a refusal 400 with the database’s sentence under its own name and no version asked for; a gateway’s page, a lost connection and a course left without its version 502 "unsure"; signed out reaches no writer; other actions as before.');
 
   // ----------------------------------------------------------- in a browser
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
@@ -488,6 +506,25 @@ try {
         // Empty, the box stands as the page does, so its example reads the right way.
         assert.equal(await direction(tab, '#course-title'), dir, label);
         await fits(tab, width, `${label}, a teacher`);
+        // On an Arabic page everything stands on the Arabic side (the owner's decision, 2026-11-29):
+        // an English title keeps the order of its letters and starts at the right, and so does a
+        // course's address, which reads left to right. An English page is as it was.
+        const sides = await tab.evaluate(() => [...document.querySelectorAll('main [data-teach-course] > h3, main [data-teach-course] > p[dir="ltr"], main #course-title')].map((el) => {
+          const style = getComputedStyle(el);
+          // Where the words are, not only what the style says: the gap on each side of them.
+          const range = document.createRange(); range.selectNodeContents(el);
+          const box = el.getBoundingClientRect(); const words = range.getBoundingClientRect();
+          return { text: (el.textContent ?? '').trim().slice(0, 16), letters: style.direction, side: style.textAlign, gapLeft: Math.round(words.left - box.left), gapRight: Math.round(box.right - words.right), field: el.tagName === 'INPUT' };
+        }));
+        assert.equal(sides.length, 9, label);
+        for (const s of sides) {
+          const want = dir === 'rtl' || s.letters === 'rtl' ? 'right' : 'left';
+          assert.ok(s.side === want || (s.side === 'start' && s.letters === (want === 'right' ? 'rtl' : 'ltr')), `${label}: ${JSON.stringify(s)} is not on the ${want}`);
+          if (!s.field && s.gapLeft + s.gapRight > 4) assert.ok(want === 'right' ? s.gapRight <= 1 && s.gapLeft > 2 : s.gapLeft <= 1 && s.gapRight > 2, `${label}: ${JSON.stringify(s)} is not drawn on the ${want}`);
+        }
+        assert.ok(sides.some((s) => s.letters === 'ltr' && !s.field) && sides.some((s) => s.letters === 'rtl'), label);
+        // The address in Arabic letters is printed as written, after its stroke.
+        assert.ok(sides.some((s) => s.text.startsWith('/مقدمة-اصطناعية')), label);
         if (!a11y && width !== 1440) await shoot(tab, `teach-dashboard-${code}-${width}`);
         if (a11y) await shoot(tab, `teach-dashboard-${code}-${width}-largest`);
         assert.deepEqual(errors, [], label);
@@ -585,7 +622,7 @@ try {
       await tab.waitForURL(`${origin}/teach/${NEW_COURSE}`);
       assert.deepEqual(sent, [{ action: 'create_course', title: 'مقدمة اصطناعية ٢' }], 'asking twice sent two requests');
       assert.equal(inserts('courses').length, 1, 'two courses were made');
-      assert.match(inserts('courses')[0].payload.slug, /^(course|2)-[0-9a-f]{10}$/);
+      assert.equal(inserts('courses')[0].payload.slug, 'مقدمة-اصطناعية-٢');
       assert.deepEqual(direct, [], 'the browser talked to the database itself');
       assert.deepEqual(errors, []);
       await context.close();

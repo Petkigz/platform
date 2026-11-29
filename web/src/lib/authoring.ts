@@ -20,6 +20,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { courseSlug, isPlainSlug, spareCourseSlug } from './course-address.ts';
 import { one, type Embedded } from './embed.ts';
 import { isNoAnswer } from './flags.ts';
 
@@ -313,51 +314,6 @@ function classify(error: { message: string }): WriteOutcome<never> {
   return { ok: false, code: 'rejected', message: m };
 }
 
-/** `slugify` because the slug is part of the public URL and is unique. */
-export function slugify(title: string): string {
-  return title
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60)
-    // Cutting at sixty can leave the cut on a hyphen, and the column refuses
-    // a slug that ends in one.
-    .replace(/-+$/g, '');
-}
-
-/** Ten letters and digits nobody chose, for a slug the title cannot fill. */
-function spareTail(): string {
-  return crypto.randomUUID().replace(/-/g, '').slice(0, 10);
-}
-
-/**
- * The slug of a new course.
- *
- * The column takes `a-z`, `0-9` and hyphens, because the slug is in the
- * address. A title in Arabic, Bengali or Chinese has none of those, and used
- * to be refused as having "no usable letters", on a page that is written in
- * those languages and suggests a title in them. Now a title whose letters the
- * address cannot carry gets a tail nobody chose: `course-3f9a2c1b0d` when
- * nothing is left, `tajweed-3f9a2c1b0d` when part is. The tail is also what
- * keeps two such titles apart, since what is left of them ("1", "tajweed")
- * says little about whether they are the same name.
- *
- * A title the address carries whole is as it was: its own slug, and a second
- * course of that name is told the name is taken.
- */
-export function courseSlug(title: string, tail: () => string = spareTail): string {
-  const slug = slugify(title);
-  const plain = title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-  // A letter or a digit that is still not ASCII after the accents are taken
-  // off is one the slug has dropped.
-  const lost = /[\p{L}\p{N}]/u.test(plain.replace(/[\u0000-\u007f]/g, ''));
-  if (!lost) return slug;
-  const kept = slug.slice(0, 49).replace(/-+$/g, '');
-  return `${kept === '' ? 'course' : kept}-${tail()}`;
-}
-
 /**
  * What creating a course came to. A reason and never a sentence: the page
  * that asked is written in the reader's language and says it (`teach.ncE…`).
@@ -376,17 +332,28 @@ export async function createCourse(
 ): Promise<CreateCourseOutcome> {
   const title = args.title.trim();
   if (title.length === 0) return { ok: false, code: 'title' };
+  // The address is the title in its own letters (the owner's decision,
+  // 2026-11-29). Punctuation alone ("???") has none and leaves nothing.
   const slug = courseSlug(title);
-  // Punctuation alone ("???") leaves nothing and has lost no letter.
   if (slug.length === 0) return { ok: false, code: 'title' };
 
   // The course and its first version are created together, because a course
   // with no version has nowhere to put content and nothing to publish.
-  const { data: course, error: cErr } = await supabase
+  const insert = (address: string) => supabase
     .from('courses')
-    .insert({ slug, title, created_by: args.userId })
+    .insert({ slug: address, title, created_by: args.userId })
     .select('id')
     .single();
+  let { data: course, error: cErr } = await insert(slug);
+
+  // A database that has not yet taken migration 20261281166000 refuses an
+  // address in other letters by the column's check. The check is evaluated
+  // before the row exists, so nothing was written: the course is created with
+  // the address nobody chose, as it was before that day. Once every database
+  // this runs against has the migration, this branch is never taken.
+  if (cErr && !isPlainSlug(slug) && cErr.code === '23514' && /courses_slug_check/u.test(cErr.message)) {
+    ({ data: course, error: cErr } = await insert(spareCourseSlug(title)));
+  }
 
   if (cErr) {
     // A gateway's page or a cut connection is not a refusal: the row may be

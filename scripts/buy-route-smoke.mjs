@@ -13,6 +13,11 @@
 // expected sentences are typed here rather than imported, so this fails if a
 // catalogue changes without anybody looking at the page.
 //
+// Since 2026-11-29 it also shows a course whose address is in Arabic letters
+// being found, and that the three links on a course's own page that lead here
+// or to an account are built from the course's address. Of that page it shows
+// nothing else: everything it reads besides the course is answered "nothing".
+//
 // Next is started twice: once with no payment provider, which is how the
 // site stands today, and once with a provider that points at this script.
 import assert from 'node:assert/strict';
@@ -86,7 +91,9 @@ const fake = createServer(async (req, res) => {
     if (req.headers.authorization !== `Bearer ${token}`) { res.writeHead(401); res.end('{"message":"not authenticated"}'); return; }
     res.end(JSON.stringify(user)); return;
   }
-  if (!req.url?.startsWith('/rest/v1/') || req.headers.authorization !== `Bearer ${token}`) { res.writeHead(401); res.end('{}'); return; }
+  // A course's own page is public: read with the site's key and nobody's session.
+  const visitor = state.coursePage && req.headers.authorization === 'Bearer fake-anon';
+  if (!req.url?.startsWith('/rest/v1/') || (req.headers.authorization !== `Bearer ${token}` && !visitor)) { res.writeHead(401); res.end('{}'); return; }
   const url = new URL(req.url, 'http://localhost');
   const path = url.pathname;
   // The real server compares a column with the *word* "null" when asked
@@ -122,6 +129,9 @@ const fake = createServer(async (req, res) => {
   else if (path === '/rest/v1/rpc/create_plan_order') writer(state.plan, [{ order_id: ORDER, subscription_id: 'sub-1', amount_minor: '30000', currency_code: 'UGX' }]);
   else if (path === '/rest/v1/rpc/notification_badge') send(0);
   else if (path === '/rest/v1/rpc/has_role') send(false);
+  // The course's own page reads a dozen things this script says nothing about (who teaches, classes,
+  // ratings): each is answered "nothing", so the page is the one a course with none of them has.
+  else if (state.coursePage) send(path.startsWith('/rest/v1/rpc/') || one ? null : []);
   else { res.writeHead(404); res.end('{}'); }
 });
 await new Promise((r) => fake.listen(0, '127.0.0.1', r));
@@ -168,6 +178,8 @@ const has = (html, sentences, what) => { for (const sentence of sentences) asser
 const hasNot = (html, sentences, what) => { for (const sentence of sentences) assert.ok(!html.includes(sentence), `${what} still says "${sentence}"`); };
 const ENGLISH_ONLY = ['Checkout', 'Buy', 'What you will pay', 'Priced for', 'standard price', 'One-off', 'This purchase', 'Who is this for', 'Choose a learner', '(child)', 'Discount code', '(optional)', 'Check the price', 'Have a code', 'Mobile money', 'The number that', 'Continue to payment', 'Access starts', 'Your orders', 'Catalogue', 'Pay with', 'not open', 'No payment provider', 'already has', 'There is nobody', 'Add a child', 'Back to the', 'not priced', 'Nothing has been', 'Contact us', 'This order will', 'Uganda', 'undefined', '{'];
 const BUY = '/courses/reading/buy';
+const VERSION_ON_PAGE = 'c0000000-0000-4000-8000-0000000000cc';
+const LESSON_ON_PAGE = 'd0000000-0000-4000-8000-0000000000dd';
 
 let browser;
 try {
@@ -197,6 +209,66 @@ try {
     sent = await request(BUY, { cookie });
     assert.equal(sent.status, 307); assert.equal(new URL(sent.headers.get('location'), origin).pathname, '/courses/reading');
     state = fresh();
+
+    // ------------------------------------- a course whose address is in Arabic
+    // Since 2026-11-29 a title that is not in Latin letters is its own address.
+    // The browser sends such an address encoded; the page has to find the
+    // course by the letters, and what it sends back in a header has to be
+    // encoded again.
+    {
+      const OWN_LETTERS = 'مقدمة-في-التجويد';
+      const there = `/courses/${encodeURIComponent(OWN_LETTERS)}`;
+      const arabic = () => { const next = fresh(); next.course = { ...next.course, slug: OWN_LETTERS, title: 'مقدمة في التجويد' }; return next; };
+      state = arabic();
+      const out = await request(`${there}/buy`);
+      assert.equal(out.status, 307);
+      assert.match(out.headers.get('location'), /^[\x21-\x7e]+$/, 'the way to sign-in is not written in plain characters');
+      const back = new URL(out.headers.get('location'), origin);
+      // Read once out of the query it is the letters again; sign-in encodes it when it sends the reader back (`course-address.test.ts`).
+      assert.equal(back.pathname, '/sign-in'); assert.equal(back.searchParams.get('next'), `/courses/${OWN_LETTERS}/buy`);
+      // No live price: back to the course's own page, by its encoded address.
+      state.price = { hasLivePrice: false };
+      sent = await request(`${there}/buy`, { cookie });
+      assert.equal(sent.status, 307); assert.equal(sent.headers.get('location'), there);
+      // Found by its letters, and its title printed as written.
+      state = arabic(); state.own = null; state.learners = [];
+      const found = inner(await page(`${there}/buy`, { 'accept-language': 'en' }));
+      has(found, ['<h1 dir="auto">مقدمة في التجويد</h1>', '>مقدمة في التجويد</a>'], 'a course at an Arabic address');
+      assert.match(found, new RegExp(`<a dir="auto" href="/courses/(?:${OWN_LETTERS}|${encodeURIComponent(OWN_LETTERS)})">`), 'the link back to the course');
+      // The same address, not encoded, as some clients send it.
+      assert.equal((await fetch(new URL(`${there}/buy`, origin), { headers: { cookie, ...uganda }, redirect: 'manual' })).status, 200);
+      // Another course's letters find nothing.
+      assert.equal((await request(`/courses/${encodeURIComponent('مقدمة-في-الفقه')}/buy`, { cookie })).status, 404);
+      assert.equal((await request('/courses/%E0%A4%A/buy', { cookie })).status >= 400, true);
+
+      // ------------------------------ the course's own page, and its way here
+      // Until 2026-11-29 "Buy", "Create an account to enrol" and "I already
+      // have an account" on a course's page were built from the row's id, which
+      // is no address: each led to a page that does not exist. They go to the
+      // course's address, in Arabic letters and in Latin ones.
+      const published = { difficulty: 'beginner', audience: 'both', age_bands: [], created_by: user.id, language_code: 'en', course_versions: [{ id: VERSION_ON_PAGE, version_number: 1, language: 'en', version_status: 'published', course_version_subjects: [], course_sections: [{ id: 'section-1', title: 'Synthetic section', position: 1, lessons: [{ id: LESSON_ON_PAGE, title: 'Synthetic lesson', position: 1, is_preview: true }] }] }] };
+      for (const [slug, title] of [[OWN_LETTERS, 'مقدمة في التجويد'], ['reading', 'Synthetic reading course']]) {
+        const at = `/courses/${encodeURIComponent(slug)}`;
+        const withPage = () => { const next = fresh(); next.coursePage = true; next.course = { ...next.course, ...published, slug, title }; return next; };
+        state = withPage();
+        const whole = await page(at, { 'accept-language': 'en' });
+        assert.ok(whole.includes(`<link rel="canonical" href="${at}"/>`), `${slug}: the page's own address in its head`);
+        assert.match(whole, new RegExp(`<title>${title} [^<]*</title>`), slug);
+        const signedIn = inner(whole);
+        has(signedIn, [`<a href="${at}/buy" class="btn">`], `${slug}, a priced course seen signed in`);
+        hasNot(signedIn, [COURSE], `${slug}, signed in: the row's id in a link`);
+        const signedOut = inner(await (async () => { const response = await request(at, { ...uganda, 'accept-language': 'en' }); assert.equal(response.status, 200, slug); return response.text(); })());
+        has(signedOut, [`<a href="/sign-up?next=${at}" class="btn">`, `<a href="/sign-in?next=${at}" class="btn secondary">`], `${slug}, signed out`);
+        hasNot(signedOut, [COURSE], `${slug}, signed out: the row's id in a link`);
+        // And "Buy" arrives: the page it points at is this course's.
+        has(inner(await page(`${at}/buy`, { 'accept-language': 'en' })), [`<h1 dir="auto">${title}</h1>`], `${slug}: where Buy leads`);
+      }
+      // The row's id is not an address.
+      assert.equal((await request(`/courses/${COURSE}`, { cookie })).status, 404);
+      assert.equal((await request(`/courses/${COURSE}/buy`, { cookie })).status, 404);
+      state = fresh();
+    }
+    console.log('A course at an address in Arabic letters: found by its letters whether the address arrives encoded or not, sent to sign-in and back to its page in plain characters, another course’s letters and a broken encoding found nothing. A course’s own page, at that address and at a Latin one: its address in its head, "Buy" signed in and both ways to an account signed out each pointing at the course’s address and never at the row’s id, and "Buy" arriving at the course; the row’s id 404. Synthetic backend; the page’s other parts (teacher, classes, ratings) answered "nothing".');
 
     // ----------------------------------------------------- nobody to buy for
     state.own = null; state.learners = [];

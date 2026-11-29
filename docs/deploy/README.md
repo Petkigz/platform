@@ -196,7 +196,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-372 files in `supabase/migrations/`, applied in filename order — the 14-digit
+373 files in `supabase/migrations/`, applied in filename order — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists.
 
@@ -842,6 +842,20 @@ rules and a reliable renewal worker are not yet complete. Switching off checkout
 does not by itself cancel subscriptions or resolve existing commitments.
 
 ---
+
+
+The 373rd, `20261281166000_course_address_in_its_own_letters.sql`, was written
+on 2026-11-29 and is **not applied to the hosted project**: there is no job
+for it yet, and one is not started without the owner's word. It replaces one
+check, on `courses.slug`, so that a course's address can be written in the
+letters of its title (the owner's decision of that day), and changes no row,
+function, policy or privilege; every address the old check took, the new one
+takes. Until it is applied the hosted database refuses an address in other
+letters, and the application then makes the course at an address nobody
+chose (`course-3f9a2c1b0d`), which is what it did before: nothing fails on
+the live site in the meantime, and nothing changes there either. Its job
+will be the same kind as the twelve before it, on a commit after the one that
+holds the migration.
 
 ## 2. Check that it landed
 

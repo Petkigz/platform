@@ -707,7 +707,12 @@ written: not a held draft, nothing.
   scholarly panels, `/admin/panels` (`pcon.`, 99 sentences, unreviewed;
   sentences about quorum, about dissolving a panel and about who can be
   seated; a panel's name, a person's name, a course's title and a recorded
-  decision stay as written).
+  decision stay as written). The same day, by the owner's two answers: on
+  a right-to-left page what was typed stands at the right with everything
+  else, and a new course's address is its title in its own letters
+  (migration 20261281166000, **not applied to the hosted project**, where
+  such a course still gets a random address until the owner approves that
+  step).
   For each of the nineteen languages that have something held, `/language`
   now counts 192 of 3445 sentences shown, 5.57%, and still prints 6%; with
   the desk for codes it was 5.74% of 3346, with

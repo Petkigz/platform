@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from '@/lib/env';
 import { isFlagEnabled } from '@/lib/flags';
 import { coursePartsWords } from '@/lib/course-parts-words';
 import { LOCALE_COOKIE, chooseLocale, languageShownFor } from '@/lib/i18n';
+import { slugFromAddress } from '@/lib/course-address';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +32,8 @@ export default async function PublicLessonPreview({
   params: Promise<{ slug: string; lessonId: string }>;
 }) {
   if (!isSupabaseConfigured()) notFound();
-  const { slug, lessonId } = await params;
+  const { slug: segment, lessonId } = await params;
+  const slug = slugFromAddress(segment);
   if (!/^[0-9a-f-]{36}$/i.test(lessonId)) notFound();
   const supabase = await createClient();
 

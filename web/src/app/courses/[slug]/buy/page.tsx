@@ -15,6 +15,7 @@ import { REFERRAL_COOKIE, cleanReferralCode } from '@/lib/referrals';
 import { fetchWithdrawalOffer } from '@/lib/withdrawal';
 import { LOCALE_COOKIE, chooseLocale, languageShownFor, translator } from '@/lib/i18n';
 import { BuyForm, type BuyWords } from './buy-form';
+import { coursePath, slugFromAddress } from '@/lib/course-address';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,13 +65,13 @@ export default async function BuyPage({
 }) {
   if (!isSupabaseConfigured()) redirect('/');
 
-  const { slug } = await params;
+  const slug = slugFromAddress((await params).slug);
   const supabase = await createClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect(`/sign-in?next=/courses/${slug}/buy`);
+  if (!user) redirect(`/sign-in?next=${coursePath(slug, '/buy')}`);
 
   const { data: courseData, error: courseError } = await supabase
     .from('courses')
@@ -203,7 +204,7 @@ export default async function BuyPage({
     : first;
   const buyable = owner ? learners.filter((l) => l.id !== owner.id) : learners;
 
-  if (offering.kind === 'free') redirect(`/courses/${slug}`);
+  if (offering.kind === 'free') redirect(coursePath(slug));
 
   // The course is sold, but not on terms this buyer can accept — no price for
   // their country, or two currencies and nothing to choose between them. Saying

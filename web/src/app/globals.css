@@ -1686,7 +1686,11 @@ html:has(.policy-notice) { scroll-padding-bottom: 8rem; }
 .inst-pre { max-width: 100%; margin: 0.35rem 0 0; padding: 0.5rem 0.65rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* A course keeps a readable column and the table scrolls inside its own box;
    a title with no place to break wraps rather than making that box a mile wide. */
-.inst-page .scroll-x th, .inst-page .scroll-x td { text-align: start; padding: 0.3rem 0.6rem; vertical-align: top; }
+.inst-page .scroll-x th, .inst-page .scroll-x td { padding: 0.3rem 0.6rem; vertical-align: top; }
+/* Not a cell that takes its direction from what was typed in it: `start` there is the side its own
+   letters start on, which on a right-to-left page is not the page's (see "On a right-to-left page"). */
+.inst-page .scroll-x th:not([dir='auto' i]), .inst-page .scroll-x td:not([dir='auto' i]) { text-align: start; }
+.inst-page .scroll-x :dir(ltr) > th[dir='auto' i] { text-align: start; }
 .inst-page th[scope='row'] { font-weight: 400; min-width: 10rem; overflow-wrap: anywhere; }
 /* The page a school's code is used on. One column: the code, who it is for,
    what was answered, the button. The code itself is Latin letters whatever
@@ -2076,6 +2080,52 @@ html[data-motion='reduce'] *::after {
 [dir='rtl'] .crumbs span[aria-hidden] {
   display: inline-block;
   transform: scaleX(-1);
+}
+
+/* On a right-to-left page everything is laid out from the right (the owner's
+   decision, 2026-11-29: everything on an Arabic page is oriented the Arabic
+   way). Until then three kinds of thing stood on the left of an Arabic page:
+
+     - what somebody typed (a title, a name, a sentence, and the box it is
+       typed in), which carries `dir="auto"` so that its letters run their own
+       way, and which took its side from its letters as well: an English title
+       stood at the left of its card;
+     - `<bdi>`, which takes its direction the same way, when it is a box of
+       its own in a row and a long English name wraps inside it;
+     - an address, a code or a number that is forced left to right
+       (`dir="ltr"` and no `lang`), such as a course's address on `/teach`.
+
+   Each keeps the order of its letters and takes the side of what it is in.
+   `match-parent` is that: the alignment the element would have had with no
+   direction of its own. `:dir(rtl) >` is "standing in something that runs
+   right to left", so nothing changes on a left-to-right page or inside an
+   English block on an Arabic one.
+
+   Left as they were, and why:
+     - a block that declares a language as well (`lang="en" dir="ltr"`): a
+       page or a notice shown in English because it is not translated, read
+       as English from the left, like the certificate;
+     - `<pre>`: a sheet of lines, which share one edge;
+     - on a left-to-right page, an Arabic title or name: still on the right.
+
+   The build rewrites `:dir(rtl)` for older browsers as a list of the
+   languages that are written right to left (`:lang(ar)`, `:lang(fa)`, …), so
+   on the built site it is the page's `lang` that decides. Here that says the
+   same thing, as long as every right-to-left language the site offers is in
+   that list (`arabic-direction.test.ts` holds the list); the built sheet was
+   drawn in Chromium on 2026-11-29 and gave the same sides as this one.
+
+   Chromium knows `match-parent` only by its older name (seen 2026-11-29 in
+   Chromium 158, where the plain name did nothing), so the older name is given
+   to whatever does not know the plain one, in a block a tool that tidies the
+   sheet cannot fold away. */
+:dir(rtl) > [dir='auto' i],
+:dir(rtl) > bdi,
+:dir(rtl) > [dir='ltr' i]:not([lang], pre) { text-align: match-parent; }
+@supports not (text-align: match-parent) {
+  :dir(rtl) > [dir='auto' i],
+  :dir(rtl) > bdi,
+  :dir(rtl) > [dir='ltr' i]:not([lang], pre) { text-align: -webkit-match-parent; }
 }
 
 /* Digits, dialling codes and amounts keep their own order. `text-align: end`

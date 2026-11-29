@@ -28,6 +28,7 @@ import { enrolOutcomeOf, type EnrolCode, type EnrolLearner, type EnrolWords } fr
  */
 export function EnrolButton({
   courseId,
+  address,
   state,
   signedIn,
   label,
@@ -35,6 +36,13 @@ export function EnrolButton({
   words,
 }: {
   courseId: string;
+  /**
+   * The course's own path, `/courses/<slug>`, encoded. The links below go to
+   * it; until 2026-11-29 they were built from `courseId`, which is the row's
+   * id and no address at all: "Buy" and the way back after signing in or up
+   * led to a page that does not exist.
+   */
+  address: string;
   state: 'free' | 'paid' | 'entitled' | 'not_sold_here';
   signedIn: boolean;
   label: string;
@@ -54,10 +62,10 @@ export function EnrolButton({
   if (!signedIn) {
     return (
       <div className="hero-actions">
-        <a href={`/sign-up?next=/courses/${courseId}`} className="btn">
+        <a href={`/sign-up?next=${address}`} className="btn">
           {words.createToEnrol}
         </a>
-        <a href={`/sign-in?next=/courses/${courseId}`} className="btn secondary">
+        <a href={`/sign-in?next=${address}`} className="btn secondary">
           {words.haveAccount}
         </a>
       </div>
@@ -88,7 +96,7 @@ export function EnrolButton({
     return (
       <div>
         <div className="hero-actions">
-          <a href={`/courses/${courseId}/buy`} className="btn">
+          <a href={`${address}/buy`} className="btn">
             {words.buy}
           </a>
           <a href="/learn" className="btn secondary">

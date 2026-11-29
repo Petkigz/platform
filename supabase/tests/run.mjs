@@ -76,6 +76,7 @@ import { run as childLogin } from './child_login.test.mjs';
 import { run as ijazah } from './ijazah.test.mjs';
 import { run as securitySignals } from './security_signals.test.mjs';
 import { run as courseLanguage } from './course_language.test.mjs';
+import { run as courseAddress } from './course_address.test.mjs';
 import { run as revenueBreakdown } from './revenue_breakdown.test.mjs';
 import { run as assessments } from './assessments.test.mjs';
 import { run as translationReviews } from './translation_reviews.test.mjs';
@@ -417,6 +418,7 @@ for (const [name, fn] of [
   ['ijazah', ijazah],
   ['security_signals', securitySignals],
   ['course_language', courseLanguage],
+  ['course_address', courseAddress],
   ['translation_reviews', translationReviews],
   ['assessments', assessments],
 ].filter(([name]) => ONLY === null || ONLY.has(name))) {

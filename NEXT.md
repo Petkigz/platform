@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 372 migrations and 185 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 373 migrations and 186 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -11665,7 +11665,9 @@ started: recitation correction, native apps, push notifications.
   is left); an accent is stripped, as before; a title that is carried
   whole keeps the address it always had. Nobody was asked whether a
   random address is acceptable for a course's public page: it can be
-  changed in the database and nowhere on a screen. (2) **Making a course
+  changed in the database and nowhere on a screen. (Asked and answered
+  on 2026-11-29: the address is now the title in its own letters; see the
+  entry of that day at the end of this list.) (2) **Making a course
   answers by name**: `title`, `duplicate` (409), `refused` with the
   database's sentence beside it, and `unsure` (502) when there was no
   answer, or when the course was made and its first version was not. The
@@ -11720,7 +11722,9 @@ started: recitation correction, native apps, push notifications.
   so read this as "some". On an Arabic page a course with
   an English title has its title and address at the left of its card and
   its badges at the right; that is what "read it the way it was written"
-  does, and nobody who reads Arabic has said whether it looks wrong. The
+  does, and nobody who reads Arabic has said whether it looks wrong.
+  (The owner said so on 2026-11-29, and both now stand at the right; see
+  the entry of that day.) The
   example in the title box is cut short in Tamil at the largest text. In
   the main navigation at 390 pixels the Arabic word for this page is half
   off the edge until the row is scrolled; that is the navigation, on every
@@ -11997,7 +12001,71 @@ started: recitation correction, native apps, push notifications.
   functions from the app (the stand-in's refusals and SQLSTATEs are typed
   into the smoke); the other twenty-three languages in a browser; Firefox
   and WebKit. An English title or name on an Arabic page stands at the
-  left of its card, as on the other pages (asked of the owner, not
-  answered). `/admin/reviewers`, `/admin/course-reviews`,
+  left of its card, as on the other pages (asked of the owner, and
+  answered the same day: see the next entry). `/admin/reviewers`, `/admin/course-reviews`,
   `/admin/institutions` and the other staff pages are still English, with
   no mark.
+- **Two answers from the owner, built (2026-11-29).** The words are in
+  `DECISIONS.md` under that date, with how each was read.
+  *An Arabic page is laid out the Arabic way.* On a right-to-left page,
+  what somebody typed (`dir="auto"`), a `<bdi>` that is a box of its own
+  and an address or code forced left to right (`dir="ltr"` without
+  `lang`) keep the order of their letters and stand at the right. One
+  rule in `globals.css`, for every screen; `text-align: match-parent`,
+  which Chromium 158 knows only as `-webkit-match-parent` (the plain name
+  did nothing there, found by measuring). Unchanged, on purpose: a block
+  shown in English because it is untranslated (`lang="en" dir="ltr"`), a
+  `<pre>`, and every left-to-right page (an Arabic title on an English
+  page is still at the right). The referral link on `/account/referrals`
+  set its side by hand and no longer does.
+  *A course's address is its title in its own letters.*
+  `web/src/lib/course-address.ts` makes it: a Latin title gives the
+  address it always gave; any other letter is kept, lower-cased where its
+  script has cases; an accent comes off a Latin letter only; what cannot
+  be seen is left out and the two zero-width joiners stay only between
+  letters; sixty characters at most. Migration 20261281166000 widens the
+  check on `courses.slug` to take them (its list of refused characters is
+  compared with the application's, character for character, by
+  `course-address.test.ts`). **The hosted project does not have that
+  migration**: there the database refuses such an address, and
+  `createCourse` then makes the course at a random address as it did
+  before (one more request; tested). Two courses with one non-Latin title
+  are now told "that name is taken", as two English ones always were.
+  A course's pages read their address decoded: the framework hands a page
+  the address as the browser sent it, and the page and its metadata were
+  handed two different forms of one Arabic address (measured). A course's
+  path in a redirect is encoded; sent as written it stopped the request
+  with "Invalid character in header content" (seen, by undoing it).
+  *A fault found on the way, older than this unit.* On a course's own
+  page, "Buy", "Create an account to enrol" and "I already have an
+  account" were built from the row's id and not from the course's
+  address: each led to a page that does not exist. (So was the sign-in
+  link in the "save for later" button, which that page never shows.) **On the live site a priced course could not be bought from its
+  own page.** They are built from the address now. No smoke drew that
+  page before; `buy-route-smoke.mjs` now asks for it, signed in and out,
+  at an Arabic and a Latin address, and follows "Buy" to the buy page.
+  *Checks.* `course-address.test.ts` (8), `course-create.test.ts`,
+  `arabic-direction.test.ts`; database suite `course_address` (5: every
+  old form still taken, fourteen addresses in other letters taken and found, the
+  first 127 characters taken exactly as before, thirty-nine unseen
+  characters refused, the other three slug checks untouched). In a
+  browser (Chromium only): `/teach` in English, Arabic and Tamil and
+  `/admin/panels` in English, Arabic, French and Tamil, at 320, 390 and
+  1440, each title, address and name measured for its side, and on
+  `/teach` for where its words are drawn. *Undone to see the check fail,
+  and it did:* the rule for `dir="ltr"`, the rule for `<bdi>`, the decode
+  on the buy page, the encoding of a redirect, the "Buy" link and a
+  sign-in link built from the id again. *Looked at, drawn:*
+  `/admin/panels` in Arabic at 390 (before the `<bdi>` rule: a long
+  English name wrapped to the left, which is why that rule exists) and
+  `/teach` in Arabic at 390 after. On `/teach` an address in Arabic
+  letters is drawn with its stroke at the left end, as a browser's
+  address bar draws it.
+  **Not done:** the hosted migration (no job written; needs the owner's
+  word); any course made on the live site; a real browser other than
+  Chromium, and a phone's share sheet or a messaging app showing such an
+  address; the other pages that carry `dir="auto"` (about 150 uses) were
+  not each drawn, only the two above; the course's own page beyond its
+  links (the stand-in answers "nothing" for teacher, classes and
+  ratings); renaming a course or changing its address, which no screen
+  offers; the audit, mentioned before, of other links built from an id.
