@@ -2934,6 +2934,21 @@ p.support-small { margin: 0; }
 .crq-decide > * { margin: 0; min-width: 0; }
 .crq-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
+/* The staff desk for institutions (`/admin/institutions`, 2026-11-29), laid
+   out as the panel page is. The record to look for at a domain is one long
+   run of Latin letters: it reads left to right wherever it is, and scrolls
+   inside its own box rather than widen the page. A form that changes an
+   administrator is closed until it is wanted, one in each institution. */
+.idir-page > h1 { overflow-wrap: anywhere; }
+.idir-claims, .idir-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-width: 0; }
+.idir-claims > *, .idir-order > * { margin: 0; min-width: 0; }
+.idir-order { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.idir-record { margin: 0; padding: 0.5rem 0.6rem; max-width: 100%; overflow-x: auto; justify-self: stretch; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.875rem; }
+.idir-change { margin-top: 0.5rem; }
+.idir-change > summary { cursor: pointer; font-weight: 600; }
+.idir-change > .pcon-fields { margin-top: 0.5rem; }
+.idir-page .pcon-fields > p { margin: 0; }
+
 /* --------------------------------------------------------------------------
    The review queue and a reviewer's place on the register (`/review`),
    2026-11-27. These were inline styles while the page was English only.

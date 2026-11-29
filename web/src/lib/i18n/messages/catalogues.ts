@@ -96,6 +96,7 @@ import { SEAT } from './seat.ts';
 import { PCON } from './pcon.ts';
 import { RREG } from './rreg.ts';
 import { CRQ } from './crq.ts';
+import { IDIR } from './idir.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -975,6 +976,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   RREG,
   // The staff queue of learner reviews (`/admin/course-reviews`), on the same rule.
   CRQ,
+  // The staff desk for institutions (`/admin/institutions`), on the same rule.
+  IDIR,
 );
 
 /**

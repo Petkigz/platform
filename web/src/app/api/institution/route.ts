@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server';
 
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
-import { institutionRefusal } from '@/lib/institution';
 import {
   ADMIN_ENGLISH,
   adminReasonOf,
@@ -21,6 +20,25 @@ import {
   membershipStatusOf,
   type MembershipOutcome,
 } from '@/lib/institution-outcome';
+import {
+  FINDING_MAX,
+  STAFF_ENGLISH,
+  STAFF_REASON_MAX,
+  codeOf,
+  emailOf,
+  invoiceOf,
+  isInstitutionKind,
+  isRowId,
+  nameOf,
+  noteOf,
+  reasonOf,
+  seatPriceOf,
+  seatsOf,
+  seenOf,
+  staffReasonOf,
+  staffStatusOf,
+  type StaffOutcome,
+} from '@/lib/institution-staff';
 import { SEAT_ENGLISH, batchOf, isSeatId, seatReasonOf, seatStatusOf, type SeatOutcome } from '@/lib/seat-desk';
 import { generateSeatCode, formatSeatCode, seatCodeTail } from '@/lib/seats';
 
@@ -46,8 +64,8 @@ import { generateSeatCode, formatSeatCode, seatCodeTail } from '@/lib/seats';
  * sent to nobody. The English `message` beside the name is for a caller with
  * no words of its own.
  *
- * The staff's actions and the seats desk belong to screens that are in
- * English and still read `message`.
+ * What staff do at `/admin/institutions` is answered the same way
+ * (`lib/institution-staff.ts`) since 2026-11-29.
  */
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
@@ -74,8 +92,6 @@ export async function POST(request: Request) {
   const str = (value: unknown): string | null =>
     typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 
-  const fail = (message: string, status = 400) =>
-    NextResponse.json({ ok: false, ...institutionRefusal(message) }, { status });
 
   // -------------------------------------------------------------------------
   // What an institution's administrator fills in
@@ -166,201 +182,183 @@ export async function POST(request: Request) {
     return refusal ?? NextResponse.json({ ok: true });
   }
 
+  // -------------------------------------------------------------------------
+  // What staff do at `/admin/institutions`
+  // -------------------------------------------------------------------------
+  //
+  // Answered by name, each name with its own status (`institution-staff.ts`),
+  // and the page has the sentence in the reader's language. What the database
+  // said beyond a name it raised on purpose is logged here and sent to nobody.
+  // Who may do which is the database's to say: the owner all four, governance
+  // the domain check.
+
+  const refuseStaff = (code: StaffOutcome) =>
+    NextResponse.json({ ok: false, code, message: STAFF_ENGLISH[code] }, { status: staffStatusOf(code) });
+
+  /** One of the staff's functions, asked; a request that could not be made is an error with no SQLSTATE. */
+  const askStaff = async (fn: string, args?: Record<string, unknown>) => {
+    const asked = await supabase
+      .rpc(fn, args)
+      .then((r) => r, () => ({ data: null, error: { code: '', message: 'the request could not be made' } }));
+    if (!asked.error) {
+      const data = asked.data && typeof asked.data === 'object' && !Array.isArray(asked.data) ? asked.data : {};
+      return { data: data as Record<string, unknown>, refusal: null };
+    }
+    const code = staffReasonOf(asked.error);
+    if (code === 'refused' || code === 'unconfirmed') {
+      console.error(`institution: ${action} (${fn}) was ${code}:`, asked.error.message);
+    }
+    return { data: null, refusal: refuseStaff(code) };
+  };
+
+  /**
+   * The account an address belongs to. The owner knows a head teacher by
+   * address, not by uuid, and the address is resolved here so that an id is
+   * never trusted from the browser. Reading only: a lookup that got no answer
+   * changed nothing, but the form says the same thing either way.
+   */
+  const accountOf = async (email: string) => {
+    const { data, refusal } = await askStaff('institution_admin_candidate', { p_email: email });
+    if (refusal) return { userId: null, refusal };
+    const userId = typeof data.userId === 'string' ? data.userId : null;
+    return userId ? { userId, refusal: null } : { userId: null, refusal: refuseStaff('account_not_found') };
+  };
+
   if (action === 'create') {
-    const code = str(body.code);
-    const name = str(body.name);
-    const type = str(body.type);
-    const adminEmail = str(body.adminEmail);
-    const reason = str(body.reason);
-    if (!code || !name || !type || !adminEmail) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message: 'A code, a name, a type and the administrator’s email address are all needed.',
-        },
-        { status: 400 },
-      );
-    }
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
+    const code = codeOf(body.code);
+    if (!code) return refuseStaff('code');
+    const name = nameOf(body.name);
+    if (!name) return refuseStaff('name');
+    if (!isInstitutionKind(body.type)) return refuseStaff('kind');
+    const adminEmail = emailOf(body.adminEmail);
+    if (!adminEmail) return refuseStaff('email');
+    const reason = reasonOf(body.reason, STAFF_REASON_MAX);
+    if (!reason) return refuseStaff('reason');
 
-    // The owner knows the head teacher by address, not by uuid. The lookup is a
-    // function of its own so the form never needs a second screen, and so the
-    // address is resolved once rather than being trusted from the browser as an
-    // id somebody could have swapped.
-    const { data: candidate, error: lookupError } = await supabase.rpc(
-      'institution_admin_candidate',
-      { p_email: adminEmail },
-    );
-    if (lookupError) return fail(lookupError.message);
-    const userId = (candidate as { userId?: string } | null)?.userId;
-    if (!userId) {
-      return NextResponse.json(
-        { ok: false, code: 'admin_not_found', message: 'That account does not exist.' },
-        { status: 400 },
-      );
-    }
+    const account = await accountOf(adminEmail);
+    if (account.refusal) return account.refusal;
 
-    const { data, error } = await supabase.rpc('create_institution', {
+    const { refusal } = await askStaff('create_institution', {
       p_code: code,
       p_name: name,
-      p_type: type,
-      p_admin_user_id: userId,
+      p_type: body.type,
+      p_admin_user_id: account.userId,
       p_reason: reason,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    return refusal ?? NextResponse.json({ ok: true });
   }
 
   if (action === 'verifyDomain') {
-    const domainId = str(body.domainId);
-    const verified = body.verified === true;
-    const reason = str(body.reason);
-    if (!domainId) {
-      return NextResponse.json({ ok: false, message: 'Which claim?' }, { status: 400 });
-    }
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
-    const { data, error } = await supabase.rpc('verify_institution_domain', {
-      p_domain_id: domainId,
-      p_verified: verified,
-      p_reason: reason,
+    if (!isRowId(body.domainId)) return refuseStaff('domain_not_found');
+    // Refusing is the answer to anything that is not plainly "it is there".
+    if (typeof body.verified !== 'boolean') return refuseStaff('refused');
+    const finding = reasonOf(body.reason, FINDING_MAX);
+    if (!finding) return refuseStaff('finding');
+
+    const { data, refusal } = await askStaff('verify_institution_domain', {
+      p_domain_id: body.domainId,
+      p_verified: body.verified,
+      p_reason: finding,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    if (refusal) return refusal;
+    // What the database says it recorded, which is what the form reports.
+    const status = data.status === 'verified' || data.status === 'rejected' ? data.status : null;
+    if (status === null || (status === 'verified') !== body.verified) {
+      console.error('institution: verifyDomain answered without the decision it recorded');
+      return refuseStaff('unconfirmed');
+    }
+    return NextResponse.json({ ok: true, status });
   }
 
   if (action === 'setAdmin') {
-    const institutionId = str(body.institutionId);
-    const email = str(body.email);
-    const makeAdmin = body.makeAdmin === true;
-    const reason = str(body.reason);
-    if (!institutionId || !email) {
-      return NextResponse.json(
-        { ok: false, message: 'Which institution, and which account?' },
-        { status: 400 },
-      );
-    }
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
-    const { data: candidate, error: lookupError } = await supabase.rpc(
-      'institution_admin_candidate',
-      { p_email: email },
-    );
-    if (lookupError) return fail(lookupError.message);
-    const userId = (candidate as { userId?: string } | null)?.userId;
-    if (!userId) {
-      return NextResponse.json(
-        { ok: false, code: 'admin_not_found', message: 'That account does not exist.' },
-        { status: 400 },
-      );
-    }
-    const { data, error } = await supabase.rpc('set_institution_admin', {
-      p_institution: institutionId,
-      p_user_id: userId,
-      p_make_admin: makeAdmin,
+    if (!isRowId(body.institutionId)) return refuseStaff('institution_not_found');
+    if (typeof body.makeAdmin !== 'boolean') return refuseStaff('refused');
+    const email = emailOf(body.email);
+    if (!email) return refuseStaff('email');
+    const reason = reasonOf(body.reason, STAFF_REASON_MAX);
+    if (!reason) return refuseStaff('reason');
+
+    const account = await accountOf(email);
+    if (account.refusal) return account.refusal;
+
+    const { data, refusal } = await askStaff('set_institution_admin', {
+      p_institution: body.institutionId,
+      p_user_id: account.userId,
+      p_make_admin: body.makeAdmin,
       p_reason: reason,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    if (refusal) return refusal;
+    const role = data.role === 'admin' || data.role === 'member' ? data.role : null;
+    if (role === null || (role === 'admin') !== body.makeAdmin) {
+      console.error('institution: setAdmin answered without the role it recorded');
+      return refuseStaff('unconfirmed');
+    }
+    return NextResponse.json({ ok: true, role });
   }
 
   // -------------------------------------------------------------------------
   // Seats
   // -------------------------------------------------------------------------
   //
-  // `recordSeats` is the staff half: an invoice, recorded, and it still
-  // answers staff with an English sentence. `issueSeats` and `voidSeat` are
-  // the school's half: answered by name, each name with its own status
-  // (`seat-desk.ts`), and the desk has the sentence in the reader's language.
+  // `recordSeats` is the staff half: an invoice, written down, answered by
+  // name like the three above. `issueSeats` and `voidSeat` are the school's
+  // half (`seat-desk.ts`).
+  //
+  // **An order written down twice is twice the codes**, and nothing in the
+  // database stops it: one invoice can honestly pay for two courses. So the
+  // form sends how many orders the institution had when the page was read,
+  // and this looks again before it writes. The look and the write are two
+  // statements; what is left is the time between them.
 
   if (action === 'recordSeats') {
-    const institutionId = str(body.institutionId);
-    const courseId = str(body.courseId);
-    const seats = Number(body.seats);
-    const invoiceReference = str(body.invoiceReference);
-    const reason = str(body.reason);
+    if (!isRowId(body.institutionId)) return refuseStaff('institution_not_found');
+    if (!isRowId(body.courseId)) return refuseStaff('not_published');
+    const seats = seatsOf(body.seats);
+    if (seats === null) return refuseStaff('seats');
+    const invoice = invoiceOf(body.invoiceReference);
+    if (!invoice) return refuseStaff('invoice');
+    // The amount as it was typed, never as a fraction: a price is a whole
+    // number of the currency's smallest unit, and which unit that is depends
+    // on the currency.
+    const price = seatPriceOf(body.unitPrice, body.currency);
+    if (!price.ok) return refuseStaff(price.fault);
+    const note = noteOf(body.note);
+    if (!note) return refuseStaff('note');
+    const reason = reasonOf(body.reason, STAFF_REASON_MAX);
+    if (!reason) return refuseStaff('reason');
+    const seen = seenOf(body.seen);
+    if (seen === null) return refuseStaff('refused');
 
-    if (!institutionId || !courseId) {
-      return NextResponse.json(
-        { ok: false, message: 'Which institution, and which course?' },
-        { status: 400 },
-      );
+    const looked = await askStaff('institution_seat_directory');
+    if (looked.refusal) return looked.refusal;
+    const rows = Array.isArray(looked.data.institutions) ? looked.data.institutions : null;
+    if (rows === null) {
+      console.error('institution: recordSeats could not read how many orders there are');
+      return refuseStaff('refused');
     }
-    if (!Number.isInteger(seats) || seats < 1 || seats > 500) {
-      return NextResponse.json(
-        { ok: false, code: 'seats_out_of_range', message: 'Choose between 1 and 500 seats for one order.' },
-        { status: 400 },
-      );
-    }
-    if (!invoiceReference) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'invoice_required',
-          message:
-            'Record the invoice or transfer reference. A seat with no record of payment is a seat somebody will argue about.',
-        },
-        { status: 400 },
-      );
-    }
-    if (!reason) {
-      return NextResponse.json(
-        { ok: false, code: 'reason_required', message: 'Write a reason. Somebody will read it.' },
-        { status: 400 },
-      );
-    }
+    const row = rows.find(
+      (entry) => entry && typeof entry === 'object' && (entry as { institutionId?: unknown }).institutionId === body.institutionId,
+    ) as { orders?: unknown } | undefined;
+    // An institution that has bought nothing is not in the list.
+    const now = row === undefined ? 0 : row.orders;
+    if (now !== seen) return refuseStaff('changed');
 
-    // A price is either recorded in full — minor units and a currency — or not
-    // at all. Half of one would be a number the owner never said.
-    const priceRaw = body.unitPrice;
-    const currency = str(body.currency)?.toUpperCase() ?? null;
-    let unitPriceMinor: number | null = null;
-    if (priceRaw !== undefined && priceRaw !== null && String(priceRaw).trim() !== '') {
-      const amount = Number(priceRaw);
-      if (!Number.isFinite(amount) || amount < 0) {
-        return NextResponse.json(
-          { ok: false, message: 'A price is a number of zero or more.' },
-          { status: 400 },
-        );
-      }
-      if (!currency || !/^[A-Z]{3}$/.test(currency)) {
-        return NextResponse.json(
-          {
-            ok: false,
-            code: 'money_incomplete',
-            message: 'Give both the price per seat and the currency, or neither. Half a price is not a record.',
-          },
-          { status: 400 },
-        );
-      }
-      unitPriceMinor = Math.round(amount * 100);
-    }
-
-    const { data, error } = await supabase.rpc('record_institution_seat_order', {
-      p_institution: institutionId,
-      p_course: courseId,
+    const { data, refusal } = await askStaff('record_institution_seat_order', {
+      p_institution: body.institutionId,
+      p_course: body.courseId,
       p_seats: seats,
-      p_invoice_reference: invoiceReference,
+      p_invoice_reference: invoice,
       p_reason: reason,
-      p_unit_price_minor: unitPriceMinor,
-      p_currency: unitPriceMinor === null ? null : currency,
-      p_note: str(body.note),
+      p_unit_price_minor: price.price === null ? null : price.price.minor,
+      p_currency: price.price === null ? null : price.price.currency,
+      p_note: note.note,
     });
-    if (error) return fail(error.message);
-    return NextResponse.json({ ok: true, ...(data as object) });
+    if (refusal) return refusal;
+    if (data.seats !== seats) {
+      console.error('institution: recordSeats answered without the number it recorded');
+      return refuseStaff('unconfirmed');
+    }
+    return NextResponse.json({ ok: true, seats });
   }
 
   const refuseSeat = (code: SeatOutcome) =>

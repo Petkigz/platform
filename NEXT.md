@@ -12479,14 +12479,72 @@ started: recitation correction, native apps, push notifications.
   now puts a held review in, reads the queue as the owner, changes the
   review, has the first clock refused as `edited`, publishes with the
   second, and has a second decision from the old page refused as
-  `decided`. **Written and not run here:** the request server cannot be
-  fetched into this sandbox. Its database half was rehearsed on PostgreSQL
-  19.0 with all 375 migrations, as the owner and as a stranger under
-  row-level security: the clock is one 32-character string both times, a
-  change moves it, the stranger is refused with `42501`, the owner's
-  decision is recorded. The first run of that workflow after this push is
-  the first time the route has met the real request server.
+  `decided`. It could not be run in the sandbox (the request server cannot
+  be fetched into it); its database half was rehearsed on PostgreSQL 19.0
+  with all 375 migrations, as the owner and as a stranger under row-level
+  security. **It then ran on GitHub and passed** (run `46279051200`, on
+  the commit that added it): the first time the route met the real request
+  server, and the clock was written the same way both times.
   **Not done:** no browser pressed either button, so that a refusal
   appears beside the form, and that the page fits at 320 pixels, were not
   seen; nobody who speaks any of the twenty-seven languages has read a
   sentence.
+- **The staff desk for institutions, rewritten and in the reader's
+  language (2026-11-29).** `/admin/institutions`, its four forms and the
+  staff half of `/api/institution` (`idir.`, 108 sentences in twenty-seven
+  languages, **read by no speaker**; the catalogue is 3696, and a reader
+  of a held language is shown 192 of them, 5.19%).
+  *What the page got wrong, found while reading it.*
+  (1) **No order could be recorded.** The form that records what a school
+  bought was imported by the page on 2026-10-28 and drawn nowhere. The
+  functions, the school's desk and the page where a code is used were all
+  built and tested; the one way in for an order was not on any page. It is
+  now, for the owner, while `commerce.institutions` is on (it is off on
+  the hosted project, and the page says so).
+  (2) **A price was a hundred times too large or ten times too small.**
+  The route multiplied what was typed by 100, as a fraction, for every
+  currency, and `seatPriceSentence()` divided by 100 to print it. Wrong for
+  a shilling or a yen (nothing smaller) and for a dinar (a thousand). The
+  price is now read as text in the digits this site's languages write and
+  kept in the currency's own smallest unit (`seatPriceOf()` in
+  `web/src/lib/institution-staff.ts`, on `money.ts`); a comma is refused
+  and never guessed at; `seatPriceSentence()` divides by the currency's
+  own divisor. No order existed on the hosted project, so nothing recorded
+  is wrong. (No page prints a recorded price yet: that function is called
+  by none.)
+  (3) **Governance had no form for the one thing it may do.** The database
+  lets governance decide a domain claim; the page gave the form to the
+  owner only. Governance now has it and reads the rest.
+  (4) **The page said seats could not be bought**, a month after they
+  could. It printed an institution's kind as the database spells it.
+  (5) **Every refusal was the database's sentence, in English**, printed
+  beside the form. Refusals now travel by name; an answer that does not
+  say what was recorded (the other decision, the other role, another
+  number of seats) is a 502 named `unconfirmed`, and the page then reads
+  the lists again rather than saying either thing.
+  *An order written twice is twice the codes*, and nothing in the database
+  stops it. The form sends how many orders the institution had when the
+  page was read and the route looks again before it writes: a different
+  count is refused as `changed`. **This narrows the gap and does not close
+  it**: two statements, as with the review queue; closing it is a
+  migration and a hosted job, not written (`docs/remaining.md`).
+  *Checks.* `web/src/lib/institution-staff.test.ts` (12 tests; one reads
+  the two migrations and fails if a function raises something the route
+  has no name for); `scripts/admin-institutions-route-smoke.mjs` in CI,
+  the real page and route against a stand-in, HTTP only, in English,
+  Arabic, Persian, Dari, French, Swahili, Uzbek, Thai and one held
+  language. Thirty-one changes to the library and twenty-two to the page
+  and route were each made to see a check fail; all fifty-three did (three
+  did not at first: the 403, a count of more than three figures, and a
+  finding longer than a reason; a check was added for each).
+  `npm test` 2996; lint (1130 files), TypeScript and the build pass; 254
+  workflow step names. The bundle check now looks for this part's
+  sentences in every script, and for the register's and the queue's, which
+  it had not been told about (3503 sentences; none found).
+  `scripts/institution-route-smoke.mjs` pinned the old answers of the
+  staff actions (a sentence, at 400) and was changed to the new ones.
+  **Not done:** no browser pressed any button; the page was not seen at
+  320 pixels; the PostgREST contract walk does not visit this page, so the
+  route has not met the real request server; nobody who speaks any of the
+  twenty-seven languages has read a sentence, and the Dari was made from
+  the Persian by substituting words.

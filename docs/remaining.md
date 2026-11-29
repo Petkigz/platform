@@ -723,9 +723,15 @@ written: not a held draft, nothing.
   about what publishing and withdrawing do to a rating, and about a review
   changed after it was read), and one sentence on the course page
   rewritten in all twenty-seven because it was false (`cparts.revHeld`).
+  And the staff desk for institutions, `/admin/institutions` (`idir.`, 108
+  sentences, unreviewed; sentences about what an institution's
+  administrators can and cannot read, about a price left empty, and about
+  what to do when nobody knows whether an order was recorded; Dari made
+  from the Persian by substituting words, and looked at less than any
+  other).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3588 sentences shown, 5.35%, and prints 5% where it
-  printed 6% (3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 3696 sentences shown, 5.19%, and prints 5% where it
+  printed 6% (3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
@@ -1204,6 +1210,40 @@ written: not a held draft, nothing.
   withdrew their code, other than the course no longer opening; a way to
   move a used code to another learner (a code is one learner, once; the
   school withdraws it and gives another).
+  *(2026-11-29)* **The staff desk on `/admin/institutions` is in the
+  reader's language** (`messages/idir.ts`, 108 sentences, **read by no
+  speaker**) and was rewritten: open an institution, check a domain,
+  change an administrator, record an order. *What was wrong with it:* the
+  form that records an order was imported by the page and drawn nowhere
+  from 2026-10-28, so no order could be recorded from the site at all;
+  governance was shown no form for the domain check the database allows
+  it; a price was multiplied by a hundred whatever the currency (and the
+  function that prints one, `seatPriceSentence()`, divided by a hundred),
+  so a price in shillings or dinars would have been recorded wrongly had
+  the form been reachable; the page said seats could not be bought. The hosted
+  project held no institution and no order on that day, so nothing
+  recorded is wrong.
+  **Not checked:** a real owner's session, row-level security or any of
+  the seven functions from the app (their refusals are typed into the
+  stand-in; the functions are run by `supabase/tests/institutions.test.mjs`
+  and `institution_seats.test.mjs`); any button in a browser; the page at
+  320 pixels; a record looked up in real DNS (a person does that, and
+  types what they found).
+  **Not closed:** *an order written down twice is twice the codes.* The
+  form sends how many orders the institution had and the route looks again
+  before it writes, which stops a second press from a stale page and does
+  not stop two presses that arrive together: the look and the write are two
+  statements. Nothing in the database is unique on an invoice reference,
+  and rightly (one invoice can pay for two courses). Closing it means the
+  function taking the count and comparing under a lock: a migration (the
+  376th) and a hosted job. Not written. Until then an order recorded twice
+  is put right by hand, and there is no page that removes an order.
+  **Not built:** no page shows a recorded price to anybody. The owner
+  types it, the database keeps it, and neither this page nor the school's
+  desk prints it (`seatPriceSentence()` is English and is called by no
+  page).
+  **Still English:** `/admin/reviews` and the requirement panel; the
+  ijazah console.
   Checked by `scripts/seats-route-smoke.mjs` on a synthetic backend in which
   every school, course, learner and code is invented: HTTP in English and
   Arabic and one held language; signed out; an account on its own and a
@@ -3232,6 +3272,9 @@ Also decided, and smaller: the author of a version can read that an approval
 of it was set aside (the publication gate tells them the same thing when they
 ask to publish); the reviewer, a learner and another reviewer of the same
 version cannot.
+
+A seventh thing is not about suspension and was not settled; it is numbered
+on so that the other documents can point at it:
 
 7. **A learner's rating waits with their words** *(found 2026-11-29; not
    decided here, only described truthfully)*. A rating with no words counts

@@ -315,8 +315,8 @@ test('the route answers the two writes by name, and never with the database’s 
   // Only a fingerprint and the last four characters are sent, and the codes go back once, as a person reads them.
   assert.match(block, /p_codes: codes\.map\(\(code\) => \(\{\s*hash: createHash\('sha256'\)\.update\(code\)\.digest\('hex'\),\s*tail: seatCodeTail\(code\),\s*\}\)\),/u);
   assert.match(block, /codes: codes\.map\(formatSeatCode\),/u);
-  // The staff half of the same route is as it was.
-  assert.match(ROUTE, /if \(action === 'recordSeats'\) \{[\s\S]*record_institution_seat_order[\s\S]*if \(error\) return fail\(error\.message\);/u);
+  // The staff half of the same route is answered by name too (`institution-staff.test.ts`).
+  assert.match(ROUTE, /if \(action === 'recordSeats'\) \{[\s\S]*askStaff\('record_institution_seat_order'/u);
 });
 
 test('the desk holds no sentence of its own and is handed every word', () => {

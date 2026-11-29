@@ -717,12 +717,18 @@ try {
   state = fresh();
   console.log(`Institution route, an administrator’s four: signed out reaches no writer; 22 things refused by name before the database is asked (a name counted as the database counts it, a logo no browser could read, a letter that only looks Latin); each of the 13 sentences the four functions raise answered by name and status; a claimed domain named from the index that refused it and another index not; unnamed, a table’s rule and a name from another part 500; no answer, a gateway’s page and a lost connection 502; all ${named.size} names answered; done, with what was typed trimmed, a domain as the database would keep it, and a key whose secret half went to nobody but the caller.`);
 
-  // The staff desk is still English and is answered as it was: a sentence, at 400.
+  // The staff desk is answered by name too since 2026-11-29, each name with its own status
+  // (`scripts/admin-institutions-route-smoke.mjs` walks all of it). Here: that an administrator
+  // who sends a staff action is refused by the database's rule, by name, and that a claim
+  // which is not an id is refused before the database is asked.
   state = fresh(); state.other = refusal(400, '42501', 'institution:not_allowed');
+  answer = await send({ action: 'verifyDomain', domainId: '00000000-0000-4000-8000-0000000000d1', verified: true, reason: 'Synthetic reason' });
+  assert.equal(answer.status, 403); assert.equal(answer.json.ok, false); assert.equal(answer.json.code, 'not_allowed');
+  assert.equal(JSON.stringify(answer.json).includes('institution:'), false, 'the database’s own words were sent to the browser');
   answer = await send({ action: 'verifyDomain', domainId: 'd-1', verified: true, reason: 'Synthetic reason' });
-  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'not_allowed', message: 'Only the platform owner can do that.' });
+  assert.equal(answer.status, 404); assert.equal(answer.json.code, 'domain_not_found');
   answer = await send({ action: 'verifyDomain' });
-  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, message: 'Which claim?' });
+  assert.equal(answer.status, 404); assert.equal(answer.json.code, 'domain_not_found');
   answer = await send({ action: 'SYNTHETIC-ACTION' });
   assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, message: 'Unknown action.' });
   answer = await send('{not json');

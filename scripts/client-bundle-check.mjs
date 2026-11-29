@@ -348,6 +348,23 @@ for (const [file, key] of [
   ['pcon.ts', 'pcon.dissolveWarn'],
   ['pcon.ts', 'pcon.eContradicts'],
   ['pcon.ts', 'pcon.eBelowQuorum'],
+  // The reviewer register and the queue of learner reviews (2026-11-29),
+  // on the same rule; not looked for until the desk below was added.
+  ['rreg.ts', 'rreg.lede'],
+  ['rreg.ts', 'rreg.eUnsure'],
+  ['crq.ts', 'crq.lede'],
+  ['crq.ts', 'crq.eEdited'],
+  // The staff desk for institutions (2026-11-29). Its four forms are a
+  // script and are handed the reader's words as properties; what an
+  // institution is not, that an institution keeps one administrator, that
+  // an order was recorded since the page was read and what to do when
+  // nobody knows whether one was must be in the page of one language and
+  // in no script.
+  ['idir.ts', 'idir.lede'],
+  ['idir.ts', 'idir.notBody'],
+  ['idir.ts', 'idir.eLastAdmin'],
+  ['idir.ts', 'idir.eChanged'],
+  ['idir.ts', 'idir.eUnsureOrder'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

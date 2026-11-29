@@ -101,6 +101,10 @@ test('a price is shown per seat, and an absent price is not a zero', () => {
   assert.equal(seatPriceSentence(order({ unitPriceMinor: null, currency: null })), 'Price not recorded');
   // A bursary must not read as "0 USD per seat", which is a claim about money.
   assert.doesNotMatch(seatPriceSentence(order({ unitPriceMinor: null, currency: null })), /\b0\b/);
+  // The smallest unit is the currency's own: a shilling has none smaller, a dinar has a thousand.
+  assert.equal(seatPriceSentence(order({ unitPriceMinor: 50000, currency: 'UGX' })), '50,000 UGX per seat');
+  assert.equal(seatPriceSentence(order({ unitPriceMinor: 1250, currency: 'KWD' })), '1.250 KWD per seat');
+  assert.equal(seatPriceSentence(order({ unitPriceMinor: 1550, currency: 'USD' })), '15.50 USD per seat');
 });
 
 test('counts are said in a way that survives being read aloud', () => {

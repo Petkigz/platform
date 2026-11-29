@@ -4736,6 +4736,142 @@ export const en = {
   'crq.eRefused': 'It was not recorded. Load the page again to see what is waiting.',
   'crq.eUnsure':
     'Nobody can say whether that was recorded. Load the page again and look before deciding it again.',
+  // The staff desk for institutions, `/admin/institutions` (2026-11-29): opening
+  // one, checking a domain, changing an administrator and writing down what a
+  // school bought. "The owner" is whoever holds `platform_admin`. An "order"
+  // and a "code" are the words the school's own desk uses (`seat.`). A name, a
+  // domain, an invoice's reference and a short name stay as they were typed.
+  'idir.eyebrow': 'Administration',
+  'idir.title': 'Institutions',
+  'idir.lede':
+    'A madrasah, a school, a mosque or an organisation with a page of its own. Its administrators set how it looks, claim its domain and read counts of its own people. They cannot do anything a staff role does.',
+  'idir.notTitle': 'What an institution is not',
+  'idir.notBody':
+    'It is not a way to see learners: what an institution reads is counts, with no name and no learner’s number. It is not a checkout: a school pays outside this site, and what it bought is written down on this page.',
+  'idir.sso':
+    'An institution proves that it controls a domain, and an account whose address is at that domain may then ask to join. Signing in with a school’s own account is not connected, and no page offers it.',
+  'idir.unread':
+    'The list of institutions could not be read. Nothing was changed. Open this page again.',
+  'idir.ownerOnly':
+    'Opening an institution, changing its administrators and recording an order are the owner’s work. Checking a domain is yours too.',
+  'idir.openTitle': 'Open an institution',
+  'idir.openBody':
+    'The first administrator can set how the institution looks, claim its domain and make keys for its own systems. No administrator of an institution can publish a course, appoint a teacher or see a learner’s name.',
+  'idir.code': 'Short name',
+  'idir.codeHint':
+    'Small Latin letters, figures and hyphens, {min} to {max} of them. It is how the institution is told apart in lists, and this page cannot change it afterwards.',
+  'idir.name': 'Name',
+  'idir.kind': 'Kind',
+  'idir.kMadrasah': 'Madrasah',
+  'idir.kSchool': 'School',
+  'idir.kMosque': 'Mosque',
+  'idir.kOrganisation': 'Organisation',
+  'idir.adminEmail': 'Email address of the first administrator',
+  'idir.adminEmailHint':
+    'The account must exist already. The institution is there for them the next time they open this site.',
+  'idir.openWhy': 'Why is it being opened?',
+  'idir.whyHint': 'Kept in the record of what staff decided.',
+  'idir.open': 'Open it',
+  'idir.opened': 'Opened. Its administrator can set it up now.',
+  'idir.domTitle': 'Domains waiting to be checked',
+  'idir.domBody':
+    'An administrator says the institution controls a domain and has been given a record to publish there. Look the record up yourself, then write what you found. Nobody joins by a domain until somebody here has checked it.',
+  'idir.domNone': 'No domain is waiting.',
+  'idir.domOf': 'Claimed by: {institution}',
+  'idir.domSince': 'Claimed: {date}',
+  'idir.domLook': 'The TXT record to look for at the domain:',
+  'idir.finding': 'What did you find?',
+  'idir.findingHint': 'Kept on the claim, and shown to the institution’s administrators.',
+  'idir.verify': 'It is there. Let them join.',
+  'idir.reject': 'It is not there. Refuse the claim.',
+  'idir.verified': 'Recorded as checked. Accounts at that domain may ask to join now.',
+  'idir.rejected': 'The claim was refused, and what you wrote is kept on it.',
+  'idir.listTitle': 'Every institution',
+  'idir.listNone': 'No institution has been opened yet.',
+  'idir.members': 'Members: {count}',
+  'idir.admins': 'Administrators: {count}',
+  'idir.domains': 'Domains checked: {count}',
+  'idir.waiting': 'Domains waiting: {count}',
+  'idir.suspended': 'Suspended',
+  'idir.archived': 'Archived',
+  'idir.chTitle': 'Change an administrator',
+  'idir.chBody': 'The account must already be a member of this institution.',
+  'idir.chEmail': 'The member’s email address',
+  'idir.chWhy': 'Why?',
+  'idir.chUp': 'Make them an administrator',
+  'idir.chDown': 'Make them a member only',
+  'idir.chUpDone': 'That account is an administrator of this institution now.',
+  'idir.chDownDone': 'That account is a member only now.',
+  'idir.seatTitle': 'What schools have bought',
+  'idir.seatBody':
+    'No payment is taken on this site. A school pays by bank transfer or against an invoice, and the owner writes the order down here with the invoice’s reference. Then the school’s administrators make one code for each learner. Nothing on this page charges anybody, and nothing on it can give money back.',
+  'idir.seatOff':
+    'Recording an order is switched off: {flag} is off, and an order would be refused. The owner switches it on from the staff console.',
+  'idir.seatUnread':
+    'What has been bought could not be read, so no order can be recorded from this page now. Open this page again.',
+  'idir.seatNoInst': 'Open an institution first. An order belongs to one.',
+  'idir.seatNoCourse': 'No course is active, so there is nothing to buy yet.',
+  'idir.seatCoursesUnread':
+    'The courses could not be read, so no order can be recorded now. Open this page again.',
+  'idir.seatFormTitle': 'Record an order',
+  'idir.seatInstitution': 'Institution',
+  'idir.seatCourse': 'Course',
+  'idir.seatCourseHint':
+    'The newest published version is what is bought. A course with nothing published is refused.',
+  'idir.seatCount': 'How many learners?',
+  'idir.seatCountHint': 'From {min} to {max} in one order.',
+  'idir.seatInvoice': 'Invoice or transfer reference',
+  'idir.seatInvoiceHint': 'Shown to the school’s administrators.',
+  'idir.seatPrice': 'Price for one learner (optional)',
+  'idir.seatCurrency': 'Currency, as three letters',
+  'idir.seatPriceHint':
+    'Leave both empty for a bursary or a trial. A zero would say that a price of nothing was agreed.',
+  'idir.seatNote': 'Note for the school (optional)',
+  'idir.seatWhy': 'Why?',
+  'idir.seatWhyHint': 'Kept in the record of what staff decided, and not shown to the school.',
+  'idir.seatRecord': 'Record the order',
+  'idir.seatRecorded': 'Recorded. Codes the school can make now: {count}',
+  'idir.seatListTitle': 'Orders so far',
+  'idir.seatListNone': 'Nothing has been bought yet.',
+  'idir.sOrders': 'Orders: {count}',
+  'idir.sBought': 'Codes bought: {count}',
+  'idir.sUsed': 'Codes in use: {count}',
+  'idir.working': 'Working…',
+  'idir.foot': 'An institution’s administrators manage their own page here: {address}',
+  'idir.eSignedOut': 'You are signed out. Sign in and try again.',
+  'idir.eNotAllowed': 'Your account may not do that. Nothing was changed.',
+  'idir.eAccount': 'No account has that email address. Nothing was changed.',
+  'idir.eInstitution': 'That institution could not be found. Nothing was changed.',
+  'idir.eDomain': 'That claim could not be found. Nothing was changed.',
+  'idir.eClosed': 'Recording an order is switched off at the moment. Nothing was recorded.',
+  'idir.eDecided':
+    'Somebody has already decided that claim. Nothing was changed. Open this page again.',
+  'idir.eNotMember': 'That account is not a member of this institution. Nothing was changed.',
+  'idir.eLastAdmin':
+    'That is the institution’s only administrator. Make somebody else an administrator first.',
+  'idir.eCodeTaken': 'Another institution already has that short name. Nothing was opened.',
+  'idir.eNotPublished':
+    'That course has no published version, so there is nothing to buy. Nothing was recorded.',
+  'idir.eChanged':
+    'An order has been recorded for this institution since this page was read. Nothing was recorded now. Look at the list below, and record this one if it is another order.',
+  'idir.eCode':
+    'Write the short name in small Latin letters, figures and hyphens, {min} to {max} of them.',
+  'idir.eName': 'Write the name, {min} to {max} characters.',
+  'idir.eKind': 'Choose what kind of institution it is.',
+  'idir.eEmail': 'Write an email address.',
+  'idir.eReason': 'Write why, in no more than {max} characters.',
+  'idir.eFinding': 'Write what you found, in no more than {max} characters.',
+  'idir.eSeats': 'Type a whole number from {min} to {max}.',
+  'idir.eInvoice': 'Write the invoice or transfer reference, {min} to {max} characters.',
+  'idir.ePrice':
+    'Write the price in figures, with a point before the smaller part, like this: {example}. A currency with no smaller part takes a whole number.',
+  'idir.eCurrency':
+    'Write the currency as its three letters, like this: {example}. A price needs a currency, and a currency needs a price.',
+  'idir.eNote': 'Write the note in no more than {max} characters.',
+  'idir.eRefused': 'That could not be done. Nothing was changed.',
+  'idir.eUnsure': 'We could not confirm that this was done. Open this page again to see.',
+  'idir.eUnsureOrder':
+    'We do not know whether the order was recorded. Look at the list below before you record it again: if it is there, it was recorded.',
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -16,6 +16,8 @@
  * defence the institution report already uses, applied to the same audience.
  */
 
+import { minorUnitDivisor } from './money.ts';
+
 /** No `I`, `L`, `O`, `0` or `1`: these codes are read off paper and typed by hand. */
 export const SEAT_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const SEAT_CODE_LENGTH = 10;
@@ -255,10 +257,20 @@ export function seatPriceSentence(order: SeatOrder): string {
   if (order.unitPriceMinor === null || order.currency === null) {
     return 'Price not recorded';
   }
-  const amount = order.unitPriceMinor / 100;
+  // How many of the smallest unit make one is the currency's own: none for a
+  // shilling, a thousand for a dinar. This divided by a hundred whatever the
+  // currency until 2026-11-29, as the route that wrote the price multiplied.
+  let divisor = 100;
+  try {
+    divisor = minorUnitDivisor(order.currency);
+  } catch {
+    return 'Price not recorded';
+  }
+  const places = String(divisor).length - 1;
+  const amount = order.unitPriceMinor / divisor;
   const formatted = amount.toLocaleString('en-GB', {
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: amount % 1 === 0 ? 0 : places,
+    maximumFractionDigits: places,
   });
   return `${formatted} ${order.currency} per seat`;
 }
