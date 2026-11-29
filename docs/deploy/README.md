@@ -1075,11 +1075,13 @@ before.
 
 The 377th, `20261281170000_a_rating_counts_while_its_words_wait.sql`, was
 written on 2026-11-29 on the owner's "Go with your recommendation for item 7"
-(`docs/remaining.md`, the last list, item 7). **It is not on the hosted
-project until its job has run**, and the job waits for the owner's approval.
-Until then the hosted database does what the 376 do: a learner's rating sent
-with words is in neither the average nor the count of a course until staff
-have published the words.
+(`docs/remaining.md`, the last list, item 7). **It is on the hosted
+project**: run `46318269443` applied it the same day (trigger commit
+`5e25e97`, the tree pinned at `0f86fe9`, approved by the owner). That job is
+spent: never run it again, and never push its trigger words again. Before
+it, the hosted database did what the 376 do: a learner's rating sent with
+words was in neither the average nor the count of a course until staff had
+published the words.
 
 What it does: `course_review_summary()` counts a review that is `visible` or
 `pending`, where it counted only `visible`. A rating counts from the moment
@@ -1107,11 +1109,12 @@ are true only of a database that has the migration. Read through the
 read-only connector while this was written, SELECTs only, nothing written
 (2026-11-29): `learning.reviews` is `false` on the hosted project and it
 holds no learner's review, so nobody can be shown either sentence about a
-review of their own. **Do not switch `learning.reviews` on before the job
-has run.** Any other database this application is pointed at needs all 377.
+review of their own; the switch was not to be put on before the job had run,
+and it was not. Any other database this application is pointed at needs all
+377.
 
-Its one-time job is `scripts/hosted-migration-377.mjs`, run by the workflow
-"Apply Supabase test migration 377" on a commit that begins with that
+Its one-time job was `scripts/hosted-migration-377.mjs`, run by the workflow
+"Apply Supabase test migration 377" on a commit that began with that
 workflow's trigger words, behind the same environment and approval as the
 fifteen before it. Read through the read-only connector before it was
 finished (2026-11-29): PostgreSQL 17.11; 376 entries ending at
@@ -1125,8 +1128,8 @@ function of that name, the three descriptions, the one policy on
 forced, and the one trigger. The query that adds up what the function counts
 was run there as well: no review, none waiting, none withdrawn, none counted.
 
-It refuses unless the hosted history is exactly the 376, those eight lines
-are as expected, and the function there counts exactly the reviews that are
+It refused unless the hosted history was exactly the 376, those eight lines
+were as expected, and the function there counted exactly the reviews that are
 visible. Then it runs the migration on the hosted database inside one
 transaction and rolls it back, and requires of what it left: the eight lines
 of the tested database after all 377 (the new body and the three new
@@ -1150,6 +1153,18 @@ once by hand against a real PostgreSQL (19.0, with the real driver and a
 stand-in for the CLI) holding three reviews, one of each state: it counted
 one before, two in rehearsal and two after, and a second run applied
 nothing.
+
+Read again through the read-only connector after the run, two SELECTs,
+nothing written (2026-11-29): 377 entries, 377 distinct, ending at
+`20261281170000`; the eight lines exactly those of the facts file's `after`,
+digests included (the new body and the three new descriptions; one function
+of the name; the policy, row security and the trigger as they were); `anon`
+and `authenticated` can execute the function, and nothing is granted to
+`public`; no learner's review, none waiting, none withdrawn, none counted;
+`learning.reviews` still `false`. So no rating began to be counted by the
+run: there was none. **Not seen on the hosted project:** the function
+answering for a course with a waiting review, because no review exists
+there; and what the hosted request server answers a visitor who asks.
 
 What it does not prove: how the two functions behave on the hosted engine, on
 PostgREST or in the application. It decides no review and records no order;

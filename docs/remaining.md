@@ -3311,11 +3311,10 @@ for item 7"):
    sentence of 2026-11-25 put back in all twenty-seven languages), and the
    staff queue says that the rating of a review waiting there is counted
    already (`crq.rule`).
-   **Not on the hosted project until its job has run** (see
-   `docs/deploy/README.md`): until then the hosted database holds a rating
-   back with its words. `learning.reviews` is off there and no review
-   exists, so nobody is shown the sentence; the switch should stay off
-   until the job has run.
+   **On the hosted project since 2026-11-29** (run `46318269443`, approved
+   by the owner; see `docs/deploy/README.md`). `learning.reviews` was off
+   there and no review existed when it ran, so no number moved and nobody
+   had been shown a sentence that was not yet true.
    What was settled with it, as the smaller act, and is the owner's to
    reverse:
    - **Withdrawing is still the whole review.** When staff withdraw a
@@ -3327,5 +3326,5 @@ for item 7"):
    - **A learner whose review was withdrawn may write again, and the new
      rating counts at once**, with words (which wait) or without. Without
      words it always did.
-   - **Nothing is looked back at.** A review that waits on the day the job
-     runs begins to count that day; the job says how many.
+   - **Nothing is looked back at.** A review that waited on the day the job
+     ran would have begun to count that day; there was none.

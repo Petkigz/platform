@@ -12844,8 +12844,8 @@ started: recitation correction, native apps, push notifications.
   body of the function from the migrations and requires both sentences in
   every language. The contract walk asks the real request server, as a
   visitor who is not signed in, for a course's numbers before and after a
-  review with words is put in, and for the words (**written, and first
-  run by CI on this push**: PostgREST cannot be fetched here). The
+  review with words is put in, and for the words (PostgREST cannot be
+  fetched here, so it first ran in CI: run `46315972383`, passed). The
   course-review queue smoke reads the new sentence in English and Arabic.
   `npm test` 3001; lint (1133 files), TypeScript and the build pass; the
   bundle check looks for 3594 sentences in 123 scripts and finds none.
@@ -12858,9 +12858,17 @@ started: recitation correction, native apps, push notifications.
   through the read-only connector, nothing written: the hosted project
   has the 376 before it, the eight lines the job compares are those of
   the tested database, `learning.reviews` is off and no review exists.
-  **Not done, and not seen:** the migration is **not on the hosted
-  project** until the owner approves the job's run; until then the hosted
-  database holds a rating back with its words, and `learning.reviews`
-  should stay off. No browser showed a course page with a waiting review.
+  *Applied.* Trigger commit `5e25e97`, run `46318269443`, approved by the
+  owner, succeeded 2026-11-29 23:15 UTC. **Spent: never run it again and
+  never push its trigger words again.** Read through the read-only
+  connector afterwards, nothing written: 377 entries ending at
+  `20261281170000`, the eight lines those of the facts file's `after`,
+  `anon` and `authenticated` may execute the function, no review exists
+  and `learning.reviews` is still off. No rating began to be counted,
+  because there was none.
+  **Not done, and not seen:** on the hosted project the function has never
+  answered for a course with a waiting review, and the hosted request
+  server was not asked. No browser showed a course page with a waiting
+  review.
   Nothing tells a teacher or a visitor that a count includes ratings whose
   words are unread; the page shows the number and the reviews it may show.
