@@ -1,0 +1,85 @@
+# The one migration after the 376, on the AyahSpring test project only:
+# 20261281170000_a_rating_counts_while_its_words_wait.sql (a learner's rating
+# counts from the moment it is given, and only the words beside it wait for
+# staff). It replaces one function where it stands, with the same argument,
+# the same answer and the same callers, and writes three descriptions again;
+# it changes no table, index, policy, trigger or grant, and writes no row.
+# One-time: scripts/hosted-migration-377.mjs refuses unless the hosted history
+# is exactly the 376, the function is line for line that of the tested
+# database with no other function of its name, the policy and the trigger on
+# the table are as the tested database has them, and a rehearsal on the
+# hosted database, rolled back, leaves the function of the tested database,
+# every learner's review as it was, and the function counting exactly the
+# reviews that are not withdrawn.
+#
+# Decided by the owner on 2026-11-29 ("Go with your recommendation for item
+# 7", docs/remaining.md), under the standing "write the job .and continue".
+# It starts only on a commit whose message begins with the words in the `if`
+# below; the environment then still requires the owner's approval before the
+# job, and so before any secret, is released. One-time: once it has run,
+# never push those words again.
+#
+# Like the steps before it, this one does not refuse a project that holds
+# accounts: the site is deployed. It does change what a course page shows,
+# which is what it is for: the job says how many ratings whose words wait
+# begin to be counted. `learning.reviews` should stay off until it has run.
+#
+# The job checks out the commit this step was reviewed at (0f86fe9,
+# which holds exactly the 377) and runs that tree's script, test and
+# migrations, so a migration added later cannot reach the hosted project
+# through it.
+name: Apply Supabase test migration 377
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+permissions:
+  contents: read
+# A group of its own, as the ones before it had: every push starts every one
+# of these workflows (each then skips), and GitHub keeps one run waiting in a
+# group and cancels the rest. The script refuses unless the hosted history is
+# exactly the 376.
+concurrency:
+  group: ayahspring-supabase-test-migration-377
+  cancel-in-progress: false
+jobs:
+  apply-377:
+    if: >-
+      github.repository == 'Petkigz/platform' && github.ref == 'refs/heads/arena/4f30fd1d-platform' && startsWith(github.event.head_commit.message, 'test: apply ayahspring test migration 377')
+    runs-on: ubuntu-latest
+    environment: ayahspring-test-migration-apply
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # The tree with exactly the 377 migrations this step was reviewed for.
+          ref: 0f86fe9dbbc973094cafa09936fbc1da4fffdaad
+          persist-credentials: false
+      - name: The tree is the one reviewed, with 377 migrations and no more
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '0f86fe9dbbc973094cafa09936fbc1da4fffdaad'
+          test "$(ls supabase/migrations/*.sql | wc -l)" = '377'
+          test "$(ls supabase/migrations/*.sql | tail -1)" = 'supabase/migrations/20261281170000_a_rating_counts_while_its_words_wait.sql'
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+      # Everything below this comment and above the last step runs without the
+      # database secret.
+      - name: Install reviewed dependencies and CLI
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/ayahspring-cli" --no-save --no-audit --no-fund supabase@3.1.0
+          test "$("$RUNNER_TEMP/ayahspring-cli/node_modules/.bin/supabase" --version)" = '3.1.0'
+      - name: The plan, against the real migration in a local engine
+        run: node --test scripts/hosted-migration-377.test.mjs
+      - name: What the tested database gives anon and authenticated
+        run: node scripts/api-role-privileges.mjs --write "$RUNNER_TEMP/expected-privileges.json"
+      - name: Check, rehearse on the test project, apply the one, compare
+        run: node scripts/hosted-migration-377.mjs
+        env:
+          SUPABASE_CLI_BIN: ${{ runner.temp }}/ayahspring-cli/node_modules/.bin/supabase
+          AYAHSPRING_EXPECTED_PRIVILEGES: ${{ runner.temp }}/expected-privileges.json
+          AYAHSPRING_TEST_DATABASE_URL: ${{ secrets.AYAHSPRING_TEST_DATABASE_URL }}
+          AYAHSPRING_TEST_DATABASE_PASSWORD: ${{ secrets.AYAHSPRING_TEST_DATABASE_PASSWORD }}
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
