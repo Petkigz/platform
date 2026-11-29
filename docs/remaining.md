@@ -677,7 +677,8 @@ written: not a held draft, nothing.
   written in the twenty-seven languages by 2026-11-27, unreviewed, and
   so was `/review`, the queue and a reviewer's place on the register
   (`review.`, 96 sentences, unreviewed), and on 2026-11-28 the page of
-  one assignment, `/review/[assignmentId]` (`ra.`, 53 sentences,
+  one assignment, `/review/[assignmentId]` (`ra.`, 53 sentences and a
+  54th on 2026-11-29 for a reviewer who is no longer verified,
   unreviewed), except the two panels it shares with the staff pages,
   which are marked as English there. Also on 2026-11-28, the top of
   the staff console, `/admin`: what is waiting, the queues, what a new
@@ -718,8 +719,8 @@ written: not a held draft, nothing.
   what a declaration bars; a person's name, a qualification's title, a
   subject and a recorded reason stay as written).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3550 sentences shown, 5.41%, and prints 5% where it
-  printed 6%; with the staff page for panels it was 5.57% of 3445, with
+  now counts 192 of 3551 sentences shown, 5.41%, and prints 5% where it
+  printed 6% (3550 before the one sentence added to `ra.` that day); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
   3223. What those readers are shown did not get

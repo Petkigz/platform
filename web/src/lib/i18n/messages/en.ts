@@ -3933,6 +3933,8 @@ export const en = {
   'ra.eNotOpen':
     'This review is not open for that any more. Load the page again to see where it stands.',
   'ra.eConflict': 'A conflict you declared bars you from deciding this review.',
+  'ra.eNotActive':
+    'You are not a verified reviewer at the moment, so no decision can be recorded on this review.',
   'ra.eReason': 'Give a reason for the decision.',
   'ra.eRefused': 'It was not recorded. Load the page again to see where the review stands.',
   'ra.standHead': 'Cannot review this impartially?',

@@ -41,7 +41,7 @@ const KEYS = (Object.keys(en) as (keyof typeof en)[]).filter((key) => key.starts
 const ID = '11111111-1111-4111-8111-111111111111';
 
 test('ra. is written in every language the dashboard is', () => {
-  assert.equal(KEYS.length, 53);
+  assert.equal(KEYS.length, 54);
   assert.deepEqual(Object.keys(REVIEW_ASSIGNMENT).sort(), [...LANGUAGES].sort());
   for (const code of LANGUAGES) {
     const own = REVIEW_ASSIGNMENT[code];
@@ -112,6 +112,10 @@ test('a refusal is told by its name, and no answer is not a refusal', () => {
   assert.equal(of('a review that is declined is not made accepted by its reviewer', '42501'), 'notOpen');
   assert.equal(of('a review is completed by recording a decision on it', '23514'), 'notOpen');
   assert.equal(of('reviewer 1 has an unresolved conflict declaration against course version 2; no decision is recorded until it is heard', '42501'), 'conflict');
+  // The sentence of 20261281167000, as the database writes it for each state of the register.
+  for (const held of ['applicant', 'pending_verification', 'suspended', 'inactive', 'removed']) {
+    assert.equal(of(`reviewer 1 is not an active reviewer (the register holds them as ${held}); no decision is recorded in their name`, '42501'), 'notActive', held);
+  }
   assert.equal(of('decisions must be recorded by the assigned reviewer, not by 3', '42501'), 'notYours');
   assert.equal(of('new row violates row-level security policy for table "content_review_decisions"', '42501'), 'notYours');
   assert.equal(of('permission denied for table content_review_assignments', '42501'), 'notYours');
@@ -126,7 +130,7 @@ test('a refusal is told by its name, and no answer is not a refusal', () => {
     assert.ok(migration.includes(sentence), sentence);
   }
 
-  assert.deepEqual(ASSIGNMENT_REFUSALS.map(assignmentStatusOf), [401, 403, 409, 409, 422, 422, 502]);
+  assert.deepEqual(ASSIGNMENT_REFUSALS.map(assignmentStatusOf), [401, 403, 409, 409, 403, 422, 422, 502]);
   assert.ok(isAssignmentRefusal('notOpen'));
   for (const not of ['rejected', 'forbidden', '', null, undefined, 3]) assert.equal(isAssignmentRefusal(not), false, String(not));
 

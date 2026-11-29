@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 373 migrations and 187 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 374 migrations and 188 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -12203,3 +12203,58 @@ started: recitation correction, native apps, push notifications.
   annotation and each step sent the last 5000 characters, so the error,
   which is last, was the part cut. Each of the 43 steps sends the last
   2500 now. Not explained; the next push runs it again.
+
+- **The 374th migration: a review is given to, and decided by, a verified
+  reviewer (2026-11-29).** `20261281167000_review_by_a_verified_reviewer.sql`
+  closes what the entry on `/admin/reviewers` above wrote down as (1).
+  `validate_review_assignment()` now refuses a profile the register does
+  not hold as `active` (any other state, or removed), at either scope;
+  `validate_review_decision()` refuses a decision when its reviewer is no
+  longer `active` at that moment, with or without a session. The first
+  function now runs with its owner's rights on a fixed path, as the second
+  has since 371, so the answer does not depend on which member of staff
+  asks. Everything either asked before is asked still, in the same order;
+  a profile id that names nobody is still the foreign key's to refuse.
+  No table, row, policy or grant changes.
+  *Decided here and worth the owner's eye:* (a) an approval given while
+  active still counts after the reviewer is suspended (the reason
+  20261221000100 gives for never reopening a requirement by itself); (b) a
+  version that names no subject is still publishable on one approval from
+  any verified reviewer, authorised in nothing in particular: that is what
+  20261221000100 says was meant, and whether it should stay so is the
+  owner's decision; (c) a suspended reviewer can still accept an offer and
+  read the version; they cannot decide it.
+  *The reviewer's page.* A reviewer suspended after accepting a review used
+  to be able to decide it. Now the database refuses, and the route says so
+  by name (`notActive`, 403, `ra.eNotActive`, written in the twenty-seven
+  languages from words the catalogue already used for "verified reviewer"
+  and "no decision can be recorded", **read by no speaker**). The page
+  still shows such a reviewer the decision form; the refusal is what tells
+  them. The catalogue is 3551 sentences. `review.notActive` ("no approval
+  you give would let anything be published") was not true of a version
+  with no subject until this migration; it is now.
+  *The staff page.* `/admin/reviews` is still in English and passes the
+  database's sentence through as it does every other refusal; it offered
+  only verified reviewers before and still does, so nobody meets the new
+  sentence there without sending a request by hand.
+  *Checks.* `supabase/tests/review_verified_reviewer.test.mjs` (14 tests):
+  the three steps that were measured, each now refused; every state of the
+  register read from the catalogue and tried, for an assignment at both
+  scopes and for a decision; a removed profile; the foreign key; the
+  author, subject and conflict rules as before; suspended then reinstated;
+  the order of the two refusals of a decision; how the functions run and
+  who may call them; and the SELECT in `docs/deploy/README.md` that looks
+  for a decision made the old way, run against one (made with the two
+  triggers switched off inside a transaction that is rolled back, and a
+  test after it that they are on). Fourteen changes to the migration were
+  each made to see a test fail, and each did. All 188 suites pass with the
+  migration; no other suite had assigned somebody unverified, because the
+  fixture that makes a reviewer makes an active one. `npm test` 2960;
+  the assignment smoke passes with its seventh refusal, in a browser too.
+  **Not on the hosted project.** It needs its own one-time job behind the
+  owner's approval, and none is written. Read there through the read-only
+  connector on 2026-11-29 (one SELECT): 373 migrations, the old function
+  (not running with its owner's rights), and no reviewer profile,
+  assignment, decision or course version, so nothing was ever approved
+  through the hole. Until the job runs, the hosted database would still
+  take such an assignment from a request sent by hand by a member of staff.

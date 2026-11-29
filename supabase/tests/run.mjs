@@ -116,6 +116,7 @@ import { run as mediaUploadAbandonment } from './media_upload_abandonment.test.m
 import { run as supportCaseHistory } from './support_case_history.test.mjs';
 import { run as reviewerRegister } from './reviewer_register.test.mjs';
 import { run as reviewerDesk } from './reviewer_desk.test.mjs';
+import { run as reviewVerifiedReviewer } from './review_verified_reviewer.test.mjs';
 import { run as reviewRequirements } from './review_requirements.test.mjs';
 import { run as adultLearningShares } from './adult_learning_shares.test.mjs';
 import { run as currencyReporting } from './currency_reporting.test.mjs';
@@ -315,6 +316,7 @@ for (const [name, fn] of [
   ['support case history', supportCaseHistory],
   ['reviewer register', reviewerRegister],
   ['reviewer desk', reviewerDesk],
+  ['review by a verified reviewer', reviewVerifiedReviewer],
   ['review requirements', reviewRequirements],
   ['adult learning shares', adultLearningShares],
   ['currency reporting', currencyReporting],

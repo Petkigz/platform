@@ -91,6 +91,7 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotYours': 'هذه المراجعة ليست لك.',
     'ra.eNotOpen': 'لم تعد هذه المراجعة مفتوحة لذلك. أعد تحميل الصفحة لترى أين وصلت.',
     'ra.eConflict': 'تعارض أفصحت عنه يمنعك من البتّ في هذه المراجعة.',
+    'ra.eNotActive': 'لستَ مراجعًا موثَّقًا في الوقت الحالي، فلا يمكن تسجيل قرار في هذه المراجعة.',
     'ra.eReason': 'اذكر سببًا للقرار.',
     'ra.eRefused': 'لم يُسجَّل. أعد تحميل الصفحة لترى أين وصلت المراجعة.',
     'ra.standHead': 'لا تستطيع مراجعتها بحياد؟',
@@ -162,6 +163,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'یہ جائزہ اب اس کام کے لیے کھلا نہیں۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ یہ کہاں کھڑا ہے۔',
     'ra.eConflict': 'آپ کا اعلان کردہ ایک تعارض آپ کو اس جائزے کا فیصلہ کرنے سے روکتا ہے۔',
+    'ra.eNotActive':
+      'آپ اس وقت تصدیق شدہ جائزہ لینے والے نہیں ہیں، اس لیے اس جائزے پر کوئی فیصلہ درج نہیں ہو سکتا۔',
     'ra.eReason': 'فیصلے کی وجہ بتائیں۔',
     'ra.eRefused': 'یہ درج نہیں ہوا۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ جائزہ کہاں کھڑا ہے۔',
     'ra.standHead': 'اس کا غیر جانب دارانہ جائزہ نہیں لے سکتے؟',
@@ -232,6 +235,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'این بازبینی دیگر برای این کار باز نیست. صفحه را دوباره بار کنید تا ببینید در چه وضعی است.',
     'ra.eConflict': 'تعارضی که اعلام کرده‌اید مانع تصمیم‌گیری شما دربارهٔ این بازبینی است.',
+    'ra.eNotActive':
+      'شما در حال حاضر بازبین تأییدشده نیستید، پس نمی‌توان تصمیمی برای این بازبینی ثبت کرد.',
     'ra.eReason': 'برای تصمیم دلیلی بنویسید.',
     'ra.eRefused': 'ثبت نشد. صفحه را دوباره بار کنید تا ببینید بازبینی در چه وضعی است.',
     'ra.standHead': 'نمی‌توانید بی‌طرفانه بازبینی کنید؟',
@@ -302,6 +307,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'این بازبینی دیگر برای این کار باز نیست. صفحه را دوباره باز کنید تا ببینید در چه حالت است.',
     'ra.eConflict': 'تعارضی که اعلام کرده‌اید مانع تصمیم‌گیری شما دربارهٔ این بازبینی است.',
+    'ra.eNotActive':
+      'شما فعلاً بازبین تأییدشده نیستید، پس تصمیمی برای این بازبینی ثبت شده نمی‌تواند.',
     'ra.eReason': 'برای تصمیم دلیلی بنویسید.',
     'ra.eRefused': 'ثبت نشد. صفحه را دوباره باز کنید تا ببینید بازبینی در چه حالت است.',
     'ra.standHead': 'بی‌طرفانه بازبینی کرده نمی‌توانید؟',
@@ -372,6 +379,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Bu değerlendirme artık buna açık değil. Ne durumda olduğunu görmek için sayfayı yeniden yükleyin.',
     'ra.eConflict':
       'Beyan ettiğiniz bir çıkar çatışması bu değerlendirmede karar vermenize engel oluyor.',
+    'ra.eNotActive':
+      'Şu anda doğrulanmış değerlendirici değilsiniz; bu yüzden bu değerlendirmeye karar kaydedilemez.',
     'ra.eReason': 'Karar için bir gerekçe yazın.',
     'ra.eRefused':
       'Kaydedilmedi. Değerlendirmenin ne durumda olduğunu görmek için sayfayı yeniden yükleyin.',
@@ -445,6 +454,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Tinjauan ini tidak lagi terbuka untuk hal itu. Muat ulang halaman untuk melihat keadaannya.',
     'ra.eConflict':
       'Benturan kepentingan yang Anda nyatakan menghalangi Anda memutuskan tinjauan ini.',
+    'ra.eNotActive':
+      'Saat ini Anda bukan peninjau terverifikasi, jadi keputusan tidak dapat dicatat pada tinjauan ini.',
     'ra.eReason': 'Berikan alasan untuk keputusan itu.',
     'ra.eRefused': 'Tidak dicatat. Muat ulang halaman untuk melihat keadaan tinjauan ini.',
     'ra.standHead': 'Tidak dapat meninjau ini secara tidak memihak?',
@@ -518,6 +529,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Semakan ini tidak lagi terbuka untuk itu. Muat semula halaman untuk melihat kedudukannya.',
     'ra.eConflict':
       'Konflik yang anda isytiharkan menghalang anda daripada memutuskan semakan ini.',
+    'ra.eNotActive':
+      'Buat masa ini anda bukan penyemak disahkan, jadi keputusan tidak boleh direkodkan pada semakan ini.',
     'ra.eReason': 'Berikan sebab bagi keputusan itu.',
     'ra.eRefused': 'Tidak direkodkan. Muat semula halaman untuk melihat kedudukan semakan ini.',
     'ra.standHead': 'Tidak dapat menyemak ini secara saksama?',
@@ -588,6 +601,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'এই পর্যালোচনাটি আর এ কাজের জন্য খোলা নেই। এটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।',
     'ra.eConflict': 'আপনার ঘোষণা করা একটি সংঘাত আপনাকে এই পর্যালোচনায় সিদ্ধান্ত দিতে বাধা দিচ্ছে।',
+    'ra.eNotActive':
+      'এই মুহূর্তে আপনি যাচাইকৃত পর্যালোচক নন, তাই এই পর্যালোচনায় কোনো সিদ্ধান্ত নথিভুক্ত করা যাবে না।',
     'ra.eReason': 'সিদ্ধান্তের একটি কারণ লিখুন।',
     'ra.eRefused': 'এটি নথিভুক্ত হয়নি। পর্যালোচনাটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।',
     'ra.standHead': 'নিরপেক্ষভাবে পর্যালোচনা করতে পারছেন না?',
@@ -659,6 +674,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'यह समीक्षा अब इस काम के लिए खुली नहीं है। यह कहाँ खड़ी है, देखने के लिए पेज फिर से लोड करें।',
     'ra.eConflict': 'आपका घोषित किया हुआ एक टकराव आपको इस समीक्षा का फ़ैसला करने से रोकता है।',
+    'ra.eNotActive':
+      'इस समय आप सत्यापित समीक्षक नहीं हैं, इसलिए इस समीक्षा पर कोई फ़ैसला दर्ज नहीं किया जा सकता।',
     'ra.eReason': 'फ़ैसले का कारण लिखें।',
     'ra.eRefused': 'यह दर्ज नहीं हुआ। समीक्षा कहाँ खड़ी है, देखने के लिए पेज फिर से लोड करें।',
     'ra.standHead': 'इसकी निष्पक्ष समीक्षा नहीं कर सकते?',
@@ -731,6 +748,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Cette relecture n’est plus ouverte à cela. Rechargez la page pour voir où elle en est.',
     'ra.eConflict': 'Un conflit que vous avez déclaré vous empêche de trancher cette relecture.',
+    'ra.eNotActive':
+      'Vous n’êtes pas relecteur vérifié en ce moment ; aucune décision ne peut donc être consignée pour cette relecture.',
     'ra.eReason': 'Donnez un motif à la décision.',
     'ra.eRefused': 'Rien n’a été consigné. Rechargez la page pour voir où en est la relecture.',
     'ra.standHead': 'Vous ne pouvez pas relire ceci de façon impartiale ?',
@@ -803,6 +822,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Esta revisión ya no está abierta para eso. Vuelva a cargar la página para ver en qué punto está.',
     'ra.eConflict': 'Un conflicto que usted declaró le impide decidir esta revisión.',
+    'ra.eNotActive':
+      'En este momento usted no es revisor verificado, así que no puede registrarse ninguna decisión en esta revisión.',
     'ra.eReason': 'Dé un motivo para la decisión.',
     'ra.eRefused':
       'No se registró. Vuelva a cargar la página para ver en qué punto está la revisión.',
@@ -876,6 +897,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Esta revisão já não está aberta para isso. Volte a carregar a página para ver em que ponto está.',
     'ra.eConflict': 'Um conflito que declarou impede-o de decidir esta revisão.',
+    'ra.eNotActive':
+      'Neste momento não é revisor verificado, por isso não pode ser registada nenhuma decisão nesta revisão.',
     'ra.eReason': 'Indique um motivo para a decisão.',
     'ra.eRefused':
       'Não foi registado. Volte a carregar a página para ver em que ponto está a revisão.',
@@ -947,6 +970,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Ukaguzi huu hauko wazi tena kwa jambo hilo. Pakia ukurasa upya uone ulipofikia.',
     'ra.eConflict': 'Mgongano uliotamka unakuzuia kuamua ukaguzi huu.',
+    'ra.eNotActive':
+      'Kwa sasa wewe si mkaguzi aliyethibitishwa, kwa hiyo hakuna uamuzi unaoweza kuandikwa juu ya ukaguzi huu.',
     'ra.eReason': 'Toa sababu ya uamuzi.',
     'ra.eRefused': 'Haukuandikwa. Pakia ukurasa upya uone ukaguzi ulipofikia.',
     'ra.standHead': 'Huwezi kukagua hii bila upendeleo?',
@@ -1021,6 +1046,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Hierdie beoordeling is nie meer daarvoor oop nie. Laai die bladsy weer om te sien waar dit staan.',
     'ra.eConflict':
       '’n Botsing wat jy verklaar het, verhinder jou om oor hierdie beoordeling te besluit.',
+    'ra.eNotActive':
+      'Jy is op die oomblik nie ’n geverifieerde beoordelaar nie, dus kan geen besluit op hierdie beoordeling aangeteken word nie.',
     'ra.eReason': 'Gee ’n rede vir die besluit.',
     'ra.eRefused':
       'Dit is nie aangeteken nie. Laai die bladsy weer om te sien waar die beoordeling staan.',
@@ -1079,6 +1106,7 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotYours': '那次审阅不属于你。',
     'ra.eNotOpen': '这次审阅已不再接受该操作。请重新加载页面，查看它的现状。',
     'ra.eConflict': '你申报的一项利益冲突使你不能对这次审阅作出决定。',
+    'ra.eNotActive': '你目前不是已核实的审阅者，因此无法为这次审阅记录决定。',
     'ra.eReason': '请为决定写明理由。',
     'ra.eRefused': '没有记录。请重新加载页面，查看这次审阅的现状。',
     'ra.standHead': '无法公正地审阅它？',
@@ -1135,6 +1163,7 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotYours': '那次審閱不屬於你。',
     'ra.eNotOpen': '這次審閱已不再接受該操作。請重新載入頁面，查看它的現狀。',
     'ra.eConflict': '你申報的一項利益衝突使你不能對這次審閱作出決定。',
+    'ra.eNotActive': '你目前不是已核實的審閱者，因此無法為這次審閱記錄決定。',
     'ra.eReason': '請為決定寫明理由。',
     'ra.eRefused': '沒有記錄。請重新載入頁面，查看這次審閱的現狀。',
     'ra.standHead': '無法公正地審閱它？',
@@ -1204,6 +1233,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Lượt duyệt này không còn mở cho việc đó. Hãy tải lại trang để xem nó đang ở đâu.',
     'ra.eConflict': 'Một xung đột bạn đã khai báo ngăn bạn quyết định lượt duyệt này.',
+    'ra.eNotActive':
+      'Hiện bạn không phải là người duyệt đã xác minh nên không thể ghi nhận quyết định cho lượt duyệt này.',
     'ra.eReason': 'Hãy nêu lý do cho quyết định.',
     'ra.eRefused': 'Chưa được ghi nhận. Hãy tải lại trang để xem lượt duyệt đang ở đâu.',
     'ra.standHead': 'Không thể duyệt một cách vô tư?',
@@ -1272,6 +1303,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'งานตรวจทานนี้ไม่เปิดให้ทำเช่นนั้นแล้ว โปรดโหลดหน้านี้ใหม่เพื่อดูว่างานอยู่ในสถานะใด',
     'ra.eConflict': 'ผลประโยชน์ทับซ้อนที่คุณแจ้งไว้ทำให้คุณตัดสินงานตรวจทานนี้ไม่ได้',
+    'ra.eNotActive':
+      'ขณะนี้คุณไม่ใช่ผู้ตรวจทานที่ยืนยันแล้ว จึงบันทึกคำตัดสินของงานตรวจทานนี้ไม่ได้',
     'ra.eReason': 'โปรดให้เหตุผลของคำตัดสิน',
     'ra.eRefused': 'ไม่ได้บันทึก โปรดโหลดหน้านี้ใหม่เพื่อดูว่างานตรวจทานอยู่ในสถานะใด',
     'ra.standHead': 'ตรวจทานงานนี้อย่างเป็นกลางไม่ได้ใช่ไหม',
@@ -1343,6 +1376,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Hindi na bukas ang pagsusuring ito para diyan. I-load muli ang pahina para makita kung nasaan na ito.',
     'ra.eConflict':
       'Isang salungatang idineklara mo ang pumipigil sa iyong pagpasyahan ang pagsusuring ito.',
+    'ra.eNotActive':
+      'Hindi ka beripikadong tagasuri sa ngayon, kaya walang pasyang maitatala sa pagsusuring ito.',
     'ra.eReason': 'Magbigay ng dahilan para sa pasya.',
     'ra.eRefused':
       'Hindi ito naitala. I-load muli ang pahina para makita kung nasaan na ang pagsusuri.',
@@ -1417,6 +1452,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Bu taqriz endi buning uchun ochiq emas. Uning qay holatda ekanini koʻrish uchun sahifani qayta yuklang.',
     'ra.eConflict':
       'Siz bayon qilgan toʻqnashuv bu taqriz boʻyicha qaror qilishingizga toʻsqinlik qiladi.',
+    'ra.eNotActive':
+      'Hozir siz tasdiqlangan taqrizchi emassiz, shuning uchun bu taqrizga qaror qayd etib boʻlmaydi.',
     'ra.eReason': 'Qaror uchun sabab yozing.',
     'ra.eRefused':
       'Qayd etilmadi. Taqriz qay holatda ekanini koʻrish uchun sahifani qayta yuklang.',
@@ -1489,6 +1526,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Бұл рецензия енді бұған ашық емес. Оның қандай күйде екенін көру үшін бетті қайта жүктеңіз.',
     'ra.eConflict':
       'Сіз мәлімдеген қақтығыс осы рецензия бойынша шешім қабылдауыңызға кедергі болады.',
+    'ra.eNotActive':
+      'Қазір сіз расталған рецензент емессіз, сондықтан бұл рецензияға шешім тіркеу мүмкін емес.',
     'ra.eReason': 'Шешімнің себебін жазыңыз.',
     'ra.eRefused': 'Тіркелмеді. Рецензияның қандай күйде екенін көру үшін бетті қайта жүктеңіз.',
     'ra.standHead': 'Мұны бейтарап рецензиялай алмайсыз ба?',
@@ -1559,6 +1598,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.eNotOpen':
       'Bu rəy artıq bunun üçün açıq deyil. Onun hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.',
     'ra.eConflict': 'Bəyan etdiyiniz toqquşma bu rəy üzrə qərar verməyinizə mane olur.',
+    'ra.eNotActive':
+      'Hazırda siz təsdiqlənmiş rəyçi deyilsiniz, ona görə bu rəyə qərar qeyd etmək olmaz.',
     'ra.eReason': 'Qərar üçün səbəb yazın.',
     'ra.eRefused':
       'Qeyd olunmadı. Rəyin hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.',
@@ -1631,6 +1672,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Ин бознигарӣ дигар барои ин кор кушода нест. Саҳифаро аз нав бор кунед, то бинед, ки он дар чӣ ҳолат аст.',
     'ra.eConflict':
       'Бархӯрде, ки шумо изҳор кардаед, ба шумо имкон намедиҳад, ки оид ба ин бознигарӣ қарор кунед.',
+    'ra.eNotActive':
+      'Айни замон шумо бознигари тасдиқшуда нестед, бинобар ин ба ин бознигарӣ қарор сабт кардан мумкин нест.',
     'ra.eReason': 'Сабаби қарорро нависед.',
     'ra.eRefused':
       'Сабт нашуд. Саҳифаро аз нав бор кунед, то бинед, ки бознигарӣ дар чӣ ҳолат аст.',
@@ -1703,6 +1746,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Бул рецензия эми буга ачык эмес. Анын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.',
     'ra.eConflict':
       'Сиз билдирген кагылыш бул рецензия боюнча чечим кабыл алууңузга тоскоол болот.',
+    'ra.eNotActive':
+      'Азыр сиз ырасталган рецензент эмессиз, ошондуктан бул рецензияга чечим каттоо мүмкүн эмес.',
     'ra.eReason': 'Чечимдин себебин жазыңыз.',
     'ra.eRefused':
       'Катталган жок. Рецензиянын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.',
@@ -1774,6 +1819,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'Bu syn indi munuň üçin açyk däl. Onuň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.',
     'ra.eConflict':
       'Siziň beýan eden çaknyşmagyňyz bu syn boýunça karar bermegiňize päsgel berýär.',
+    'ra.eNotActive':
+      'Häzir siz tassyklanan synçy dälsiňiz, şonuň üçin bu syna karar ýazga geçirip bolmaýar.',
     'ra.eReason': 'Kararyň sebäbini ýazyň.',
     'ra.eRefused':
       'Ýazga geçirilmedi. Synyň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.',
@@ -1848,6 +1895,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'இந்த மதிப்பாய்வு இனி அதற்குத் திறந்திருக்கவில்லை. இது எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.',
     'ra.eConflict':
       'நீங்கள் அறிவித்த ஒரு முரண் இந்த மதிப்பாய்வில் முடிவு செய்வதிலிருந்து உங்களைத் தடுக்கிறது.',
+    'ra.eNotActive':
+      'தற்போது நீங்கள் சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் அல்ல, எனவே இந்த மதிப்பாய்வில் முடிவைப் பதிவு செய்ய முடியாது.',
     'ra.eReason': 'முடிவுக்கு ஒரு காரணம் எழுதுங்கள்.',
     'ra.eRefused':
       'இது பதிவாகவில்லை. மதிப்பாய்வு எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.',
@@ -1921,6 +1970,8 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
       'यो समीक्षा अब त्यसका लागि खुला छैन। यो कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।',
     'ra.eConflict':
       'तपाईंले घोषणा गरेको एउटा द्वन्द्वले तपाईंलाई यो समीक्षाको निर्णय गर्नबाट रोक्छ।',
+    'ra.eNotActive':
+      'अहिले तपाईं प्रमाणित समीक्षक हुनुहुन्न, त्यसैले यो समीक्षामा निर्णय दर्ता गर्न सकिँदैन।',
     'ra.eReason': 'निर्णयको कारण लेख्नुहोस्।',
     'ra.eRefused': 'यो दर्ता भएन। समीक्षा कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।',
     'ra.standHead': 'यसको निष्पक्ष समीक्षा गर्न सक्नुहुन्न?',

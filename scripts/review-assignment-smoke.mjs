@@ -57,12 +57,14 @@ const RESOURCES = [
 const RENDITIONS = [{ id: 'rn1', asset_id: ENCODED, profile: '480p', mime_type: 'video/mp4', bucket: 'delivery', object_key: 'synthetic/480.mp4', byte_size: 1000, width: 854, height: 480, duration_seconds: 60 }];
 const DECISION = { id: 'd1', decision: 'revision_requested', rationale: 'الدرس الثاني فارغ.', decided_at: '2026-11-22T10:00:00Z' };
 // The database's own words. None of these may reach a reader.
-const DATABASE_WORDS = ['SYNTHETIC', 'Untitled course', 'is still open; this one is', 'unresolved conflict declaration', 'assigned reviewer', 'permission denied', 'row-level security'];
+const DATABASE_WORDS = ['SYNTHETIC', 'Untitled course', 'is still open; this one is', 'unresolved conflict declaration', 'assigned reviewer', 'permission denied', 'row-level security', 'is not an active reviewer', 'the register holds them'];
 const REFUSALS = {
   notOpen: [400, { code: '23514', message: 'a decision is recorded on a review that was accepted and is still open; this one is cancelled' }],
   notMade: [403, { code: '42501', message: 'a review that is declined is not made accepted by its reviewer' }],
   conflict: [403, { code: '42501', message: `reviewer ${user.id} has an unresolved conflict declaration against course version ${VERSION}; no decision is recorded until it is heard` }],
   notYours: [403, { code: '42501', message: `decisions must be recorded by the assigned reviewer, not by ${user.id}` }],
+  // Migration 374: suspended, or no longer reviewing, since the review was given.
+  notActive: [403, { code: '42501', message: `reviewer ${user.id} is not an active reviewer (the register holds them as suspended); no decision is recorded in their name` }],
   policy: [403, { code: '42501', message: 'new row violates row-level security policy for table "content_review_decisions"' }],
   odd: [400, { code: '23514', message: 'SYNTHETIC rule nobody wrote a sentence for' }],
   author: [403, { code: '42501', message: 'SYNTHETIC the author of a version may not approve it' }],
@@ -389,7 +391,7 @@ try {
   let failed = await refusedAs(RESPOND, 502, 'unsure', 'a gateway’s page');
   assert.equal(failed.message, 'The answer could not be read.');
 
-  for (const [decide, status, code] of [['notOpen', 409, 'notOpen'], ['conflict', 409, 'conflict'], ['notYours', 403, 'notYours'], ['policy', 403, 'notYours'], ['odd', 422, 'refused'], ['author', 422, 'refused']]) {
+  for (const [decide, status, code] of [['notOpen', 409, 'notOpen'], ['conflict', 409, 'conflict'], ['notYours', 403, 'notYours'], ['notActive', 403, 'notActive'], ['policy', 403, 'notYours'], ['odd', 422, 'refused'], ['author', 422, 'refused']]) {
     reset({ decide }); calls.length = 0;
     await refusedAs(DECIDE, status, code, `decide ${decide}`);
     assert.equal(asked('rpc/set_course_version_status').length, 0, `${decide}: the course was moved on a decision that was refused`);
@@ -421,7 +423,7 @@ try {
   reset({ move: 'odd', versionStatus: 'approved' });
   got = await post(DECIDE);
   assert.deepEqual([got.status, got.json], [200, { ok: true, value: { decision: 'approved' }, moved: 'already' }]);
-  console.log('Assignment route: thirteen requests refused by their shape with the database not asked; signed out is 401; accepting and declining each send one change; no row answered is “not yours”; six of the database’s refusals of a decision each come back by name with the course not touched; a gateway’s page is 502 “unsure” and is not passed on; an assignment that could not be read is refused rather than called somebody else’s; a decision whose course did not move is answered as recorded, with “no” or “already”.');
+  console.log('Assignment route: thirteen requests refused by their shape with the database not asked; signed out is 401; accepting and declining each send one change; no row answered is “not yours”; seven of the database’s refusals of a decision each come back by name with the course not touched; a gateway’s page is 502 “unsure” and is not passed on; an assignment that could not be read is refused rather than called somebody else’s; a decision whose course did not move is answered as recorded, with “no” or “already”.');
 
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
     const { chromium } = await import(pathToFileURL(process.env.RESPONSIVE_PLAYWRIGHT).href);
@@ -519,6 +521,7 @@ try {
         ['conflict', 'conflict', 'تعارض أفصحت عنه يمنعك من البتّ في هذه المراجعة.'],
         ['notOpen', 'notOpen', 'لم تعد هذه المراجعة مفتوحة لذلك. أعد تحميل الصفحة لترى أين وصلت.'],
         ['notYours', 'notYours', 'هذه المراجعة ليست لك.'],
+        ['notActive', 'notActive', 'لستَ مراجعًا موثَّقًا في الوقت الحالي، فلا يمكن تسجيل قرار في هذه المراجعة.'],
         ['odd', 'refused', 'لم يُسجَّل. أعد تحميل الصفحة لترى أين وصلت المراجعة.'],
         ['gateway', 'unsure', UNSURE],
       ]) {
@@ -573,10 +576,10 @@ try {
       assert.deepEqual(asked('rpc/declare_reviewer_conflict').at(-1).payload, { p_conflict_type: 'family', p_description: 'المؤلف أخي.', p_course_version_id: VERSION });
       assert.deepEqual(errors, []);
       await context.close();
-      console.log('Synthetic assignment forms in Arabic: an offer answered by a gateway’s page is “nobody can say” and the buttons work again; no decision can be sent without a reason; a conflict, a closed review, somebody else’s review, a refusal with no sentence of its own, a gateway’s page and a request that never arrived are each said in Arabic by name with what was typed kept; a decision recorded on a course that did not move is said to be recorded, with the decision shown and no form or declaration left; an empty declaration is refused with nothing sent, and one that is made names this version and is shown as made.');
+      console.log('Synthetic assignment forms in Arabic: an offer answered by a gateway’s page is “nobody can say” and the buttons work again; no decision can be sent without a reason; a conflict, a closed review, somebody else’s review, a reviewer the register no longer holds as verified, a refusal with no sentence of its own, a gateway’s page and a request that never arrived are each said in Arabic by name with what was typed kept; a decision recorded on a course that did not move is said to be recorded, with the decision shown and no form or declaration left; an empty declaration is refused with nothing sent, and one that is made names this version and is shown as made.');
     }
   }
-  console.log('Assignment HTTP smoke passed. Not real Auth, RLS, the triggers of migration 371 or `set_course_version_status()`; no review was accepted, no decision was recorded and no course moved, and no speaker has read the translations.');
+  console.log('Assignment HTTP smoke passed. Not real Auth, RLS, the triggers of migrations 371 and 374 or `set_course_version_status()`; no review was accepted, no decision was recorded and no course moved, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }
 finally {
   if (browser) await browser.close();

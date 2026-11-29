@@ -46,6 +46,7 @@
 هذه المراجعة ليست لك.
 لم تعد هذه المراجعة مفتوحة لذلك. أعد تحميل الصفحة لترى أين وصلت.
 تعارض أفصحت عنه يمنعك من البتّ في هذه المراجعة.
+لستَ مراجعًا موثَّقًا في الوقت الحالي، فلا يمكن تسجيل قرار في هذه المراجعة.
 اذكر سببًا للقرار.
 لم يُسجَّل. أعد تحميل الصفحة لترى أين وصلت المراجعة.
 لا تستطيع مراجعتها بحياد؟
@@ -100,6 +101,7 @@
 یہ جائزہ آپ کا نہیں۔
 یہ جائزہ اب اس کام کے لیے کھلا نہیں۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ یہ کہاں کھڑا ہے۔
 آپ کا اعلان کردہ ایک تعارض آپ کو اس جائزے کا فیصلہ کرنے سے روکتا ہے۔
+آپ اس وقت تصدیق شدہ جائزہ لینے والے نہیں ہیں، اس لیے اس جائزے پر کوئی فیصلہ درج نہیں ہو سکتا۔
 فیصلے کی وجہ بتائیں۔
 یہ درج نہیں ہوا۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ جائزہ کہاں کھڑا ہے۔
 اس کا غیر جانب دارانہ جائزہ نہیں لے سکتے؟
@@ -154,6 +156,7 @@
 این بازبینی از آنِ شما نیست.
 این بازبینی دیگر برای این کار باز نیست. صفحه را دوباره بار کنید تا ببینید در چه وضعی است.
 تعارضی که اعلام کرده‌اید مانع تصمیم‌گیری شما دربارهٔ این بازبینی است.
+شما در حال حاضر بازبین تأییدشده نیستید، پس نمی‌توان تصمیمی برای این بازبینی ثبت کرد.
 برای تصمیم دلیلی بنویسید.
 ثبت نشد. صفحه را دوباره بار کنید تا ببینید بازبینی در چه وضعی است.
 نمی‌توانید بی‌طرفانه بازبینی کنید؟
@@ -208,6 +211,7 @@
 این بازبینی از شما نیست.
 این بازبینی دیگر برای این کار باز نیست. صفحه را دوباره باز کنید تا ببینید در چه حالت است.
 تعارضی که اعلام کرده‌اید مانع تصمیم‌گیری شما دربارهٔ این بازبینی است.
+شما فعلاً بازبین تأییدشده نیستید، پس تصمیمی برای این بازبینی ثبت شده نمی‌تواند.
 برای تصمیم دلیلی بنویسید.
 ثبت نشد. صفحه را دوباره باز کنید تا ببینید بازبینی در چه حالت است.
 بی‌طرفانه بازبینی کرده نمی‌توانید؟
@@ -262,6 +266,7 @@ Kararınız kaydedildi. Kursun kendisi buradan ilerletilemedi; platform görevli
 Bu değerlendirme sizin değil.
 Bu değerlendirme artık buna açık değil. Ne durumda olduğunu görmek için sayfayı yeniden yükleyin.
 Beyan ettiğiniz bir çıkar çatışması bu değerlendirmede karar vermenize engel oluyor.
+Şu anda doğrulanmış değerlendirici değilsiniz; bu yüzden bu değerlendirmeye karar kaydedilemez.
 Karar için bir gerekçe yazın.
 Kaydedilmedi. Değerlendirmenin ne durumda olduğunu görmek için sayfayı yeniden yükleyin.
 Bunu tarafsızca değerlendiremiyor musunuz?
@@ -316,6 +321,7 @@ Keputusan Anda sudah dicatat. Kursusnya sendiri tidak dapat dipindahkan dari sin
 Tinjauan itu bukan milik Anda.
 Tinjauan ini tidak lagi terbuka untuk hal itu. Muat ulang halaman untuk melihat keadaannya.
 Benturan kepentingan yang Anda nyatakan menghalangi Anda memutuskan tinjauan ini.
+Saat ini Anda bukan peninjau terverifikasi, jadi keputusan tidak dapat dicatat pada tinjauan ini.
 Berikan alasan untuk keputusan itu.
 Tidak dicatat. Muat ulang halaman untuk melihat keadaan tinjauan ini.
 Tidak dapat meninjau ini secara tidak memihak?
@@ -370,6 +376,7 @@ Keputusan anda telah direkodkan. Kursus itu sendiri tidak dapat dipindahkan dari
 Semakan itu bukan milik anda.
 Semakan ini tidak lagi terbuka untuk itu. Muat semula halaman untuk melihat kedudukannya.
 Konflik yang anda isytiharkan menghalang anda daripada memutuskan semakan ini.
+Buat masa ini anda bukan penyemak disahkan, jadi keputusan tidak boleh direkodkan pada semakan ini.
 Berikan sebab bagi keputusan itu.
 Tidak direkodkan. Muat semula halaman untuk melihat kedudukan semakan ini.
 Tidak dapat menyemak ini secara saksama?
@@ -424,6 +431,7 @@ Pengisytiharan serta-merta menghalang anda daripada memutuskan semakan ini, dan 
 ওই পর্যালোচনাটি আপনার নয়।
 এই পর্যালোচনাটি আর এ কাজের জন্য খোলা নেই। এটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।
 আপনার ঘোষণা করা একটি সংঘাত আপনাকে এই পর্যালোচনায় সিদ্ধান্ত দিতে বাধা দিচ্ছে।
+এই মুহূর্তে আপনি যাচাইকৃত পর্যালোচক নন, তাই এই পর্যালোচনায় কোনো সিদ্ধান্ত নথিভুক্ত করা যাবে না।
 সিদ্ধান্তের একটি কারণ লিখুন।
 এটি নথিভুক্ত হয়নি। পর্যালোচনাটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।
 নিরপেক্ষভাবে পর্যালোচনা করতে পারছেন না?
@@ -478,6 +486,7 @@ Pengisytiharan serta-merta menghalang anda daripada memutuskan semakan ini, dan 
 वह समीक्षा आपकी नहीं है।
 यह समीक्षा अब इस काम के लिए खुली नहीं है। यह कहाँ खड़ी है, देखने के लिए पेज फिर से लोड करें।
 आपका घोषित किया हुआ एक टकराव आपको इस समीक्षा का फ़ैसला करने से रोकता है।
+इस समय आप सत्यापित समीक्षक नहीं हैं, इसलिए इस समीक्षा पर कोई फ़ैसला दर्ज नहीं किया जा सकता।
 फ़ैसले का कारण लिखें।
 यह दर्ज नहीं हुआ। समीक्षा कहाँ खड़ी है, देखने के लिए पेज फिर से लोड करें।
 इसकी निष्पक्ष समीक्षा नहीं कर सकते?
@@ -532,6 +541,7 @@ Votre décision a été consignée. Le cours lui-même n’a pas pu être avanc�
 Cette relecture n’est pas la vôtre.
 Cette relecture n’est plus ouverte à cela. Rechargez la page pour voir où elle en est.
 Un conflit que vous avez déclaré vous empêche de trancher cette relecture.
+Vous n’êtes pas relecteur vérifié en ce moment ; aucune décision ne peut donc être consignée pour cette relecture.
 Donnez un motif à la décision.
 Rien n’a été consigné. Rechargez la page pour voir où en est la relecture.
 Vous ne pouvez pas relire ceci de façon impartiale ?
@@ -586,6 +596,7 @@ Su decisión quedó registrada. El curso en sí no pudo avanzarse desde aquí; e
 Esa revisión no es suya.
 Esta revisión ya no está abierta para eso. Vuelva a cargar la página para ver en qué punto está.
 Un conflicto que usted declaró le impide decidir esta revisión.
+En este momento usted no es revisor verificado, así que no puede registrarse ninguna decisión en esta revisión.
 Dé un motivo para la decisión.
 No se registró. Vuelva a cargar la página para ver en qué punto está la revisión.
 ¿No puede revisar esto con imparcialidad?
@@ -640,6 +651,7 @@ A sua decisão foi registada. O curso em si não pôde ser avançado a partir da
 Essa revisão não é sua.
 Esta revisão já não está aberta para isso. Volte a carregar a página para ver em que ponto está.
 Um conflito que declarou impede-o de decidir esta revisão.
+Neste momento não é revisor verificado, por isso não pode ser registada nenhuma decisão nesta revisão.
 Indique um motivo para a decisão.
 Não foi registado. Volte a carregar a página para ver em que ponto está a revisão.
 Não consegue rever isto com imparcialidade?
@@ -694,6 +706,7 @@ Uamuzi wako umeandikwa. Kozi yenyewe haikuweza kusogezwa mbele kutoka hapa; wafa
 Ukaguzi huo si wako.
 Ukaguzi huu hauko wazi tena kwa jambo hilo. Pakia ukurasa upya uone ulipofikia.
 Mgongano uliotamka unakuzuia kuamua ukaguzi huu.
+Kwa sasa wewe si mkaguzi aliyethibitishwa, kwa hiyo hakuna uamuzi unaoweza kuandikwa juu ya ukaguzi huu.
 Toa sababu ya uamuzi.
 Haukuandikwa. Pakia ukurasa upya uone ukaguzi ulipofikia.
 Huwezi kukagua hii bila upendeleo?
@@ -748,6 +761,7 @@ Jou besluit is aangeteken. Die kursus self kon nie van hier af aangeskuif word n
 Daardie beoordeling is nie joune nie.
 Hierdie beoordeling is nie meer daarvoor oop nie. Laai die bladsy weer om te sien waar dit staan.
 ’n Botsing wat jy verklaar het, verhinder jou om oor hierdie beoordeling te besluit.
+Jy is op die oomblik nie ’n geverifieerde beoordelaar nie, dus kan geen besluit op hierdie beoordeling aangeteken word nie.
 Gee ’n rede vir die besluit.
 Dit is nie aangeteken nie. Laai die bladsy weer om te sien waar die beoordeling staan.
 Kan jy dit nie onpartydig beoordeel nie?
@@ -802,6 +816,7 @@ Die verklaring verhinder jou dadelik om oor hierdie beoordeling te besluit, en h
 那次审阅不属于你。
 这次审阅已不再接受该操作。请重新加载页面，查看它的现状。
 你申报的一项利益冲突使你不能对这次审阅作出决定。
+你目前不是已核实的审阅者，因此无法为这次审阅记录决定。
 请为决定写明理由。
 没有记录。请重新加载页面，查看这次审阅的现状。
 无法公正地审阅它？
@@ -856,6 +871,7 @@ Die verklaring verhinder jou dadelik om oor hierdie beoordeling te besluit, en h
 那次審閱不屬於你。
 這次審閱已不再接受該操作。請重新載入頁面，查看它的現狀。
 你申報的一項利益衝突使你不能對這次審閱作出決定。
+你目前不是已核實的審閱者，因此無法為這次審閱記錄決定。
 請為決定寫明理由。
 沒有記錄。請重新載入頁面，查看這次審閱的現狀。
 無法公正地審閱它？
@@ -910,6 +926,7 @@ Quyết định của bạn đã được ghi nhận. Riêng khóa học thì ch
 Lượt duyệt đó không phải của bạn.
 Lượt duyệt này không còn mở cho việc đó. Hãy tải lại trang để xem nó đang ở đâu.
 Một xung đột bạn đã khai báo ngăn bạn quyết định lượt duyệt này.
+Hiện bạn không phải là người duyệt đã xác minh nên không thể ghi nhận quyết định cho lượt duyệt này.
 Hãy nêu lý do cho quyết định.
 Chưa được ghi nhận. Hãy tải lại trang để xem lượt duyệt đang ở đâu.
 Không thể duyệt một cách vô tư?
@@ -964,6 +981,7 @@ Khai báo sẽ lập tức ngăn bạn quyết định lượt duyệt này, và
 งานตรวจทานนั้นไม่ใช่ของคุณ
 งานตรวจทานนี้ไม่เปิดให้ทำเช่นนั้นแล้ว โปรดโหลดหน้านี้ใหม่เพื่อดูว่างานอยู่ในสถานะใด
 ผลประโยชน์ทับซ้อนที่คุณแจ้งไว้ทำให้คุณตัดสินงานตรวจทานนี้ไม่ได้
+ขณะนี้คุณไม่ใช่ผู้ตรวจทานที่ยืนยันแล้ว จึงบันทึกคำตัดสินของงานตรวจทานนี้ไม่ได้
 โปรดให้เหตุผลของคำตัดสิน
 ไม่ได้บันทึก โปรดโหลดหน้านี้ใหม่เพื่อดูว่างานตรวจทานอยู่ในสถานะใด
 ตรวจทานงานนี้อย่างเป็นกลางไม่ได้ใช่ไหม
@@ -1018,6 +1036,7 @@ Naitala ang pasya mo. Ang kurso mismo ay hindi naisulong mula rito; nakikita ng 
 Hindi sa iyo ang pagsusuring iyon.
 Hindi na bukas ang pagsusuring ito para diyan. I-load muli ang pahina para makita kung nasaan na ito.
 Isang salungatang idineklara mo ang pumipigil sa iyong pagpasyahan ang pagsusuring ito.
+Hindi ka beripikadong tagasuri sa ngayon, kaya walang pasyang maitatala sa pagsusuring ito.
 Magbigay ng dahilan para sa pasya.
 Hindi ito naitala. I-load muli ang pahina para makita kung nasaan na ang pagsusuri.
 Hindi mo ito masusuri nang walang kinikilingan?
@@ -1072,6 +1091,7 @@ Qaroringiz qayd etildi. Kursning oʻzini bu yerdan oldinga surib boʻlmadi; plat
 U taqriz sizniki emas.
 Bu taqriz endi buning uchun ochiq emas. Uning qay holatda ekanini koʻrish uchun sahifani qayta yuklang.
 Siz bayon qilgan toʻqnashuv bu taqriz boʻyicha qaror qilishingizga toʻsqinlik qiladi.
+Hozir siz tasdiqlangan taqrizchi emassiz, shuning uchun bu taqrizga qaror qayd etib boʻlmaydi.
 Qaror uchun sabab yozing.
 Qayd etilmadi. Taqriz qay holatda ekanini koʻrish uchun sahifani qayta yuklang.
 Buni xolis taqriz qila olmaysizmi?
@@ -1126,6 +1146,7 @@ Bayonot sizni bu taqriz boʻyicha qaror qilishdan darhol toʻsadi va platforma x
 Ол рецензия сіздікі емес.
 Бұл рецензия енді бұған ашық емес. Оның қандай күйде екенін көру үшін бетті қайта жүктеңіз.
 Сіз мәлімдеген қақтығыс осы рецензия бойынша шешім қабылдауыңызға кедергі болады.
+Қазір сіз расталған рецензент емессіз, сондықтан бұл рецензияға шешім тіркеу мүмкін емес.
 Шешімнің себебін жазыңыз.
 Тіркелмеді. Рецензияның қандай күйде екенін көру үшін бетті қайта жүктеңіз.
 Мұны бейтарап рецензиялай алмайсыз ба?
@@ -1180,6 +1201,7 @@ Qərarınız qeyd olundu. Kursun özünü buradan irəli aparmaq mümkün olmad�
 O rəy sizin deyil.
 Bu rəy artıq bunun üçün açıq deyil. Onun hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.
 Bəyan etdiyiniz toqquşma bu rəy üzrə qərar verməyinizə mane olur.
+Hazırda siz təsdiqlənmiş rəyçi deyilsiniz, ona görə bu rəyə qərar qeyd etmək olmaz.
 Qərar üçün səbəb yazın.
 Qeyd olunmadı. Rəyin hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.
 Buna qərəzsiz rəy verə bilmirsiniz?
@@ -1234,6 +1256,7 @@ Bəyanat bu rəy üzrə qərar verməyinizə dərhal mane olur və platforma əm
 Он бознигарӣ аз они шумо нест.
 Ин бознигарӣ дигар барои ин кор кушода нест. Саҳифаро аз нав бор кунед, то бинед, ки он дар чӣ ҳолат аст.
 Бархӯрде, ки шумо изҳор кардаед, ба шумо имкон намедиҳад, ки оид ба ин бознигарӣ қарор кунед.
+Айни замон шумо бознигари тасдиқшуда нестед, бинобар ин ба ин бознигарӣ қарор сабт кардан мумкин нест.
 Сабаби қарорро нависед.
 Сабт нашуд. Саҳифаро аз нав бор кунед, то бинед, ки бознигарӣ дар чӣ ҳолат аст.
 Инро беғаразона бознигарӣ карда наметавонед?
@@ -1288,6 +1311,7 @@ Bəyanat bu rəy üzrə qərar verməyinizə dərhal mane olur və platforma əm
 Ал рецензия сиздики эмес.
 Бул рецензия эми буга ачык эмес. Анын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.
 Сиз билдирген кагылыш бул рецензия боюнча чечим кабыл алууңузга тоскоол болот.
+Азыр сиз ырасталган рецензент эмессиз, ошондуктан бул рецензияга чечим каттоо мүмкүн эмес.
 Чечимдин себебин жазыңыз.
 Катталган жок. Рецензиянын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.
 Муну калыс рецензиялай албайсызбы?
@@ -1342,6 +1366,7 @@ Kararyňyz ýazga geçirildi. Kursuň özüni bu ýerden öňe süýşürip bolm
 Ol syn siziňki däl.
 Bu syn indi munuň üçin açyk däl. Onuň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.
 Siziň beýan eden çaknyşmagyňyz bu syn boýunça karar bermegiňize päsgel berýär.
+Häzir siz tassyklanan synçy dälsiňiz, şonuň üçin bu syna karar ýazga geçirip bolmaýar.
 Kararyň sebäbini ýazyň.
 Ýazga geçirilmedi. Synyň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.
 Muňa bitarap syn berip bilmeýärsiňizmi?
@@ -1396,6 +1421,7 @@ Beýannama sizi bu syn boýunça karar bermekden derrew saklaýar we platformany
 அந்த மதிப்பாய்வு உங்களுடையது அல்ல.
 இந்த மதிப்பாய்வு இனி அதற்குத் திறந்திருக்கவில்லை. இது எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
 நீங்கள் அறிவித்த ஒரு முரண் இந்த மதிப்பாய்வில் முடிவு செய்வதிலிருந்து உங்களைத் தடுக்கிறது.
+தற்போது நீங்கள் சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் அல்ல, எனவே இந்த மதிப்பாய்வில் முடிவைப் பதிவு செய்ய முடியாது.
 முடிவுக்கு ஒரு காரணம் எழுதுங்கள்.
 இது பதிவாகவில்லை. மதிப்பாய்வு எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
 இதை நடுநிலையாக மதிப்பாய்வு செய்ய முடியவில்லையா?
@@ -1450,6 +1476,7 @@ Beýannama sizi bu syn boýunça karar bermekden derrew saklaýar we platformany
 त्यो समीक्षा तपाईंको होइन।
 यो समीक्षा अब त्यसका लागि खुला छैन। यो कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
 तपाईंले घोषणा गरेको एउटा द्वन्द्वले तपाईंलाई यो समीक्षाको निर्णय गर्नबाट रोक्छ।
+अहिले तपाईं प्रमाणित समीक्षक हुनुहुन्न, त्यसैले यो समीक्षामा निर्णय दर्ता गर्न सकिँदैन।
 निर्णयको कारण लेख्नुहोस्।
 यो दर्ता भएन। समीक्षा कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
 यसको निष्पक्ष समीक्षा गर्न सक्नुहुन्न?

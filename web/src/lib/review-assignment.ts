@@ -10,12 +10,13 @@ import type { RegisterRefusal } from './review-register.ts';
  * Nothing here asks the database anything.
  *
  * The sentences matched below are those of the review migrations, the last
- * of them `20261281164000_review_decided_in_own_name.sql`: a decision is
+ * of them `20261281167000_review_by_a_verified_reviewer.sql`: a decision is
  * recorded on a review that was accepted and is still open, a reviewer who
- * declared a conflict is barred, and an offer is answered once.
+ * declared a conflict is barred, an offer is answered once, and nobody the
+ * register no longer holds as an active reviewer decides anything.
  */
 
-export const ASSIGNMENT_REFUSALS = ['signedOut', 'notYours', 'notOpen', 'conflict', 'reason', 'refused', 'unsure'] as const;
+export const ASSIGNMENT_REFUSALS = ['signedOut', 'notYours', 'notOpen', 'conflict', 'notActive', 'reason', 'refused', 'unsure'] as const;
 export type AssignmentRefusal = (typeof ASSIGNMENT_REFUSALS)[number];
 
 export const ASSIGNMENT_REFUSAL_KEY = {
@@ -23,6 +24,8 @@ export const ASSIGNMENT_REFUSAL_KEY = {
   notYours: 'ra.eNotYours',
   notOpen: 'ra.eNotOpen',
   conflict: 'ra.eConflict',
+  // From migration 374: whoever was suspended, or stopped reviewing, after a review was given to them.
+  notActive: 'ra.eNotActive',
   reason: 'ra.eReason',
   refused: 'ra.eRefused',
   // Said once for the whole of `/review`: nobody can say whether it was recorded.
@@ -46,6 +49,7 @@ export function assignmentRefusalOf(error: { message?: string | null; state?: st
   const text = String(error?.message ?? '');
   if (/is still open; this one is |is not made \S+ by its reviewer|completed by recording a decision|the times on an assignment/u.test(text)) return 'notOpen';
   if (text.includes('unresolved conflict declaration')) return 'conflict';
+  if (text.includes('is not an active reviewer')) return 'notActive';
   if (/recorded by the assigned reviewer|policy|permission denied/u.test(text)) return 'notYours';
   // `respondToAssignment()` and `recordDecision()` put their own sentence in place of a policy's, and mark it.
   if (error?.code === 'forbidden') return 'notYours';
@@ -55,7 +59,7 @@ export function assignmentRefusalOf(error: { message?: string | null; state?: st
 /** The HTTP status that goes with a name. */
 export function assignmentStatusOf(code: AssignmentRefusal): number {
   if (code === 'signedOut') return 401;
-  if (code === 'notYours') return 403;
+  if (code === 'notYours' || code === 'notActive') return 403;
   if (code === 'notOpen' || code === 'conflict') return 409;
   if (code === 'unsure') return 502;
   return 422;

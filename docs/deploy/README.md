@@ -196,7 +196,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-373 files in `supabase/migrations/`, applied in filename order — the 14-digit
+374 files in `supabase/migrations/`, applied in filename order — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists.
 
@@ -897,6 +897,44 @@ course, so no course has been made at such an address on the hosted project
 by anybody (still true after the apply: the table is empty). Taking it back by hand (the old check restored, the history
 entry removed) is possible only while no course has an address in other
 letters; after the first one the old check would refuse to be added.
+
+The 374th, `20261281167000_review_by_a_verified_reviewer.sql`, was written on
+2026-11-29 and **is not on the hosted project**; no job for it exists yet.
+Until it is applied there, the hosted database does what the 373 do: a
+governance administrator can give a review to somebody the register holds as
+an applicant (the page offers only verified reviewers; the route behind it and
+the table take any profile id), and on a course version that names no subject
+that person's approval is the one approval publication asks for. The
+migration refuses an assignment to anybody the register does not hold as
+`active`, and a decision by a reviewer who is no longer `active`. It replaces
+two trigger functions and changes no table, row, policy or grant. Suite:
+`supabase/tests/review_verified_reviewer.test.mjs`.
+
+It does not look back. Whether such an approval was ever recorded is a
+question for the data, and this asks it (one SELECT, nothing written; the
+suite runs these same lines against a decision made that way):
+
+```sql
+-- decisions by somebody the register did not hold as verified at the time
+select d.id as decision, d.decided_at, d.decision as said, d.review_scope,
+       d.course_version_id, cv.version_status,
+       rp.id as reviewer_profile, rp.reviewer_status, rp.verified_at
+  from public.content_review_decisions d
+  join public.content_review_assignments a on a.id = d.review_assignment_id
+  join public.reviewer_profiles rp on rp.id = a.reviewer_profile_id
+  join public.course_versions cv on cv.id = d.course_version_id
+ where rp.verified_at is null or rp.verified_at > d.decided_at
+ order by d.decided_at;
+```
+
+It finds a decision by somebody never verified, or verified only afterwards.
+It cannot find one by a reviewer who was suspended at the time and has been
+reinstated since: the register keeps the day somebody was verified and not
+the days they were suspended (`governance_audit_events` has those, under
+`reviewer.status_set`). Read on the hosted project through the read-only
+connector on 2026-11-29: no row, and nothing it could be about (no reviewer
+profile, no assignment, no decision, no course version). The hole was not
+used there.
 
 ## 2. Check that it landed
 
