@@ -1,0 +1,1458 @@
+### ar
+الإدارة
+إسناد المراجعات
+دورات تنتظر مراجعًا. إسناد المراجعة قرار يتخذه الطاقم: لا يستطيع المراجع أن يأخذ دورة لنفسه، ولا يستطيع المعلّم أن يختار من يراجع دورته.
+مقدَّمة للمراجعة: {count}
+المراجعون الموثَّقون: {count}
+لا يوجد مراجع موثَّق حتى الآن، فلا يمكن إسناد شيء مما في الأسفل. يتقدّم الشخص بنفسه من صفحة المراجعة الخاصة به، ويُنظر في طلبه في سجلّ المراجعين؛ ولا يستطيع الطاقم أن يجعل غيره مراجعًا.
+تعذّرت الآن قراءة الدورات المقدَّمة للمراجعة. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.
+تعذّرت قراءة السجل الآن. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.
+تعذّرت قراءة ما إذا كانت هناك دورة تنتظر مراجعة جديدة. أعد تحميل الصفحة قبل أن تعدّ القائمة أدناه كاملة.
+تنتظر مراجعة جديدة: {count}
+مراجع وافق على هذه الإصدارات ثم أُوقف بعد ذلك، فنُحّيت موافقته ولم تعد تُحتسب. يحتاج كل منها إلى مراجعة من مراجع موثَّق آخر. الدورة المنشورة من قبل تبقى منشورة في هذه الأثناء؛ وسحبها قرارك أنت، ولا تفعله أي مراجعة.
+منها إصدارات مقدَّمة للمراجعة، معلَّمة في القائمة أدناه: {count}
+دورة تعذّرت قراءة عنوانها
+الإصدار {number}
+منشورة، وما زالت منشورة
+موافَق عليها، غير منشورة
+موافقات نُحّيت لأن المراجع أُوقف: {count}
+موافقات ما زالت قائمة: {standing}. المطلوب: {needed}
+متطلبات مراجعة فُتحت من جديد، وكل منها يحتاج إلى مراجع يحق له مراجعة مادته: {count}
+مراجعون أعادوا هذا الإصدار أو رفضوه: {count}
+ما زال منشورًا: لا يسحبه أحد سواك.
+لم يُحرَّك من مكانه.
+مراجعات أُسندت وما زالت مفتوحة: {count}
+لا أحد لديه مراجعة مفتوحة لهذا الإصدار.
+تعذّرت الآن قراءة من لديه مراجعة مفتوحة لهذا الإصدار.
+مقدَّمة للمراجعة
+لم يُقدَّم شيء للمراجعة.
+متطلبات مراجعة ما زالت مفتوحة: {count}
+تعذّرت الآن قراءة متطلبات المراجعة لهذا الإصدار. أعد تحميل الصفحة.
+ما تحتاج إليه هذه النسخة، وما جرى التحقق منه
+الفحوص الناجحة: {passed} من {all}
+اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.
+سجلّ المراجعين
+أسنِد إلى مراجع
+المراجع
+مراجع بلا اسم
+نوع المراجعة
+تقنية
+علمية
+أسنِد
+جارٍ العمل…
+أُسندت. يجدها المراجع في صفحة المراجعة الخاصة به، وله أن يقبلها أو يعتذر عنها.
+سجّل الدخول من جديد أولًا.
+الطاقم وحده يسند المراجعات. لم يتغيّر شيء.
+اختر مراجعًا أولًا.
+هذا المراجع هو من كتب هذا الإصدار، ولا أحد يكون المراجع العلمي لدورته. اختر مراجعًا آخر.
+هذا الشخص لم يعد مراجعًا موثَّقًا. لم يُسند شيء. أعد تحميل الصفحة.
+هذا المراجع لا يحق له مراجعة مادة يتطلبها هذا الإصدار، في هذا النوع من المراجعة. اختر مراجعًا آخر، أو امنحه المادة أولًا في سجلّ المراجعين.
+إفصاح في سجلّ المراجعين يمنع إسناد هذا الإصدار إلى هذا المراجع. اختر مراجعًا آخر.
+هذا المراجع لديه من قبل مراجعة مفتوحة لهذا الإصدار من هذا النوع. لم يُسند شيء مرة ثانية.
+هذا الإصدار أو هذا المراجع لم يعد موجودًا. أعد تحميل الصفحة.
+لم تُسند. أعد تحميل الصفحة لترى ما ينتظر.
+لا أحد يستطيع أن يقول هل أُسندت. أعد تحميل الصفحة وانظر من لديه مراجعة مفتوحة لهذا الإصدار قبل أن تسندها من جديد.
+### ur
+انتظامیہ
+جائزے تفویض کریں
+جائزہ لینے والے کے منتظر کورس۔ جائزہ سونپنا عملے کا فیصلہ ہے: جائزہ لینے والا خود کوئی کورس نہیں لے سکتا، اور استاد یہ نہیں چن سکتا کہ اس کے کورس کا جائزہ کون لے۔
+جائزے کے لیے جمع: {count}
+تصدیق شدہ جائزہ لینے والے: {count}
+ابھی تک کوئی تصدیق شدہ جائزہ لینے والا نہیں، اس لیے نیچے کی کوئی چیز سونپی نہیں جا سکتی۔ ہر شخص اپنے جائزے کے صفحے سے خود درخواست دیتا ہے اور اس کی جانچ جائزہ لینے والوں کے رجسٹر میں ہوتی ہے؛ عملہ کسی اور کو جائزہ لینے والا نہیں بنا سکتا۔
+جائزے کے لیے جمع کورس ابھی پڑھے نہیں جا سکے۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔
+رجسٹر ابھی پڑھا نہیں جا سکا۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔
+یہ پڑھا نہیں جا سکا کہ کوئی کورس نئے جائزے کا منتظر ہے یا نہیں۔ نیچے کی فہرست کو مکمل سمجھنے سے پہلے صفحہ دوبارہ کھولیں۔
+نئے جائزے کے منتظر: {count}
+جس جائزہ لینے والے نے انہیں منظور کیا تھا اسے بعد میں معطل کر دیا گیا، اس لیے وہ منظوری الگ رکھ دی گئی اور اب شمار نہیں ہوتی۔ ہر ایک کو کسی دوسرے تصدیق شدہ جائزہ لینے والے کا جائزہ درکار ہے۔ جو کورس پہلے سے شائع ہے وہ اس دوران شائع رہتا ہے؛ اسے ہٹانا آپ کا فیصلہ ہے، کوئی جائزہ یہ نہیں کرتا۔
+ان میں سے جائزے کے لیے جمع ورژن، جو نیچے کی فہرست میں نشان زد ہیں: {count}
+ایک کورس جس کا عنوان پڑھا نہیں جا سکا
+ورژن {number}
+شائع شدہ، اور اب بھی شائع ہے
+منظور، غیر شائع شدہ
+منظوریاں جو جائزہ لینے والے کی معطلی کی وجہ سے الگ رکھی گئیں: {count}
+منظوریاں جو اب بھی قائم ہیں: {standing}۔ درکار: {needed}
+جائزے کے تقاضے جو دوبارہ کھل گئے، اور ہر ایک کو ایسا جائزہ لینے والا چاہیے جو اس کے مضمون کا جائزہ لے سکتا ہو: {count}
+جائزہ لینے والے جنہوں نے یہ ورژن واپس کیا یا مسترد کیا: {count}
+یہ اب بھی شائع ہے: آپ کے سوا اسے کوئی نہیں ہٹاتا۔
+اسے اپنی جگہ سے نہیں ہٹایا گیا۔
+سونپے گئے جائزے جو اب بھی کھلے ہیں: {count}
+اس ورژن کا کوئی جائزہ کسی کے پاس کھلا نہیں۔
+یہ ابھی پڑھا نہیں جا سکا کہ اس ورژن کا جائزہ کس کے پاس کھلا ہے۔
+جائزے کے لیے جمع
+جائزے کے لیے کچھ جمع نہیں ہوا۔
+جائزے کے تقاضے جو اب بھی کھلے ہیں: {count}
+اس ورژن کے جائزے کے تقاضے ابھی پڑھے نہیں جا سکے۔ صفحہ دوبارہ کھولیں۔
+اس نسخے کو کیا درکار ہے، اور کیا جانچا جا چکا ہے
+کامیاب جانچیں: {all} میں سے {passed}
+نیچے کے دونوں خانے فی الحال انگریزی میں ہیں۔
+جائزہ لینے والوں کا رجسٹر
+جائزہ لینے والے کو سونپیں
+جائزہ لینے والا
+بے نام جائزہ لینے والا
+جائزے کی قسم
+تکنیکی
+علمی
+سونپیں
+کام جاری ہے…
+سونپ دیا گیا۔ جائزہ لینے والا اسے اپنے جائزے کے صفحے پر پائے گا، اور اسے قبول کر سکتا ہے یا معذرت کر سکتا ہے۔
+پہلے دوبارہ سائن ان کریں۔
+جائزہ صرف عملہ سونپتا ہے۔ کچھ نہیں بدلا۔
+پہلے جائزہ لینے والا چنیں۔
+یہ ورژن اسی جائزہ لینے والے نے لکھا ہے، اور کوئی اپنے ہی کورس کا علمی جائزہ لینے والا نہیں ہوتا۔ کوئی دوسرا جائزہ لینے والا چنیں۔
+یہ شخص اب تصدیق شدہ جائزہ لینے والا نہیں رہا۔ کچھ نہیں سونپا گیا۔ صفحہ دوبارہ کھولیں۔
+یہ جائزہ لینے والا اس قسم کے جائزے میں اس مضمون کا جائزہ نہیں لے سکتا جو اس ورژن کو درکار ہے۔ کوئی دوسرا جائزہ لینے والا چنیں، یا پہلے جائزہ لینے والوں کے رجسٹر میں اسے وہ مضمون دیں۔
+جائزہ لینے والوں کے رجسٹر کا ایک اعلان اس جائزہ لینے والے کو یہ ورژن سونپے جانے سے روکتا ہے۔ کوئی دوسرا جائزہ لینے والا چنیں۔
+اس جائزہ لینے والے کے پاس اس قسم کے جائزے کے لیے یہ ورژن پہلے سے کھلا ہے۔ دوسری بار کچھ نہیں سونپا گیا۔
+یہ ورژن یا یہ جائزہ لینے والا اب موجود نہیں۔ صفحہ دوبارہ کھولیں۔
+یہ نہیں سونپا گیا۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ کیا منتظر ہے۔
+کوئی نہیں بتا سکتا کہ یہ سونپا گیا یا نہیں۔ صفحہ دوبارہ کھولیں اور دوبارہ سونپنے سے پہلے دیکھ لیں کہ اس ورژن کا جائزہ کس کے پاس کھلا ہے۔
+### fa
+مدیریت
+واگذاری بازبینی‌ها
+دوره‌هایی که منتظر بازبین‌اند. واگذاری بازبینی تصمیم کارکنان است: بازبین نمی‌تواند دوره‌ای را برای خودش بردارد، و معلم نمی‌تواند انتخاب کند چه کسی دوره‌اش را بازبینی کند.
+فرستاده‌شده برای بازبینی: {count}
+بازبین‌های تأییدشده: {count}
+هنوز هیچ بازبین تأییدشده‌ای نیست، پس هیچ‌یک از موارد پایین را نمی‌توان واگذار کرد. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد و در فهرست بازبینان بررسی می‌شود؛ کارکنان نمی‌توانند کس دیگری را بازبین کنند.
+دوره‌های فرستاده‌شده برای بازبینی اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.
+فهرست اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.
+خوانده نشد که آیا دوره‌ای منتظر بازبینی تازه است یا نه. پیش از آنکه فهرست پایین را کامل بدانید، صفحه را دوباره بار کنید.
+منتظر بازبینی تازه: {count}
+بازبینی که این‌ها را تأیید کرده بود بعداً تعلیق شد، پس آن تأیید کنار گذاشته شد و دیگر به حساب نمی‌آید. هر یک به بازبینیِ بازبین تأییدشدهٔ دیگری نیاز دارد. دوره‌ای که پیش‌تر منتشر شده در این میان منتشر می‌ماند؛ برداشتن آن تصمیم شماست و هیچ بازبینی‌ای این کار را نمی‌کند.
+از این میان، نسخه‌های فرستاده‌شده برای بازبینی که در فهرست پایین نشان‌دار شده‌اند: {count}
+دوره‌ای که عنوانش خوانده نشد
+نسخهٔ {number}
+منتشرشده، و هنوز منتشر است
+تأییدشده، منتشرنشده
+تأییدهایی که به سبب تعلیق بازبین کنار گذاشته شد: {count}
+تأییدهایی که هنوز پابرجاست: {standing}. لازم: {needed}
+الزام‌های بازبینی که دوباره باز شده‌اند و هر یک بازبینی می‌خواهد که بتواند موضوع آن را بازبینی کند: {count}
+بازبین‌هایی که این نسخه را برگردانده یا رد کرده‌اند: {count}
+هنوز منتشر است: جز شما کسی آن را برنمی‌دارد.
+جابه‌جا نشده است.
+بازبینی‌های واگذارشده که هنوز بازند: {count}
+هیچ‌کس بازبینیِ بازی از این نسخه ندارد.
+اکنون خوانده نشد که چه کسی بازبینیِ بازی از این نسخه دارد.
+فرستاده‌شده برای بازبینی
+چیزی برای بازبینی فرستاده نشده است.
+الزام‌های بازبینی که هنوز بازند: {count}
+الزام‌های بازبینیِ این نسخه اکنون خوانده نشد. صفحه را دوباره بار کنید.
+آنچه این نسخه لازم دارد، و آنچه بررسی شده است
+بررسی‌های موفق: {passed} از {all}
+دو بخش زیر فعلاً به انگلیسی است.
+فهرست بازبینان
+واگذاری به یک بازبین
+بازبین
+بازبین بی‌نام
+نوع بازبینی
+فنی
+علمی
+واگذار کنید
+در حال انجام…
+واگذار شد. بازبین آن را در صفحهٔ بازبینی خودش می‌یابد و می‌تواند آن را بپذیرد یا نپذیرد.
+نخست دوباره وارد شوید.
+فقط کارکنان بازبینی واگذار می‌کنند. چیزی تغییر نکرد.
+نخست یک بازبین انتخاب کنید.
+این بازبین خودش این نسخه را نوشته است، و هیچ‌کس بازبین علمی دورهٔ خودش نیست. بازبین دیگری انتخاب کنید.
+این شخص دیگر بازبین تأییدشده نیست. چیزی واگذار نشد. صفحه را دوباره بار کنید.
+این بازبین نمی‌تواند موضوعی را که این نسخه لازم دارد، در این نوع بازبینی، بازبینی کند. بازبین دیگری انتخاب کنید، یا نخست در فهرست بازبینان آن موضوع را به او بدهید.
+یک اعلام تعارض در فهرست بازبینان مانع واگذاری این نسخه به این بازبین است. بازبین دیگری انتخاب کنید.
+این بازبین از پیش بازبینیِ بازی از این نسخه، از همین نوع، دارد. چیزی برای بار دوم واگذار نشد.
+این نسخه یا این بازبین دیگر وجود ندارد. صفحه را دوباره بار کنید.
+واگذار نشد. صفحه را دوباره بار کنید تا ببینید چه چیزی منتظر است.
+هیچ‌کس نمی‌تواند بگوید واگذار شد یا نه. صفحه را دوباره بار کنید و پیش از واگذاری دوباره ببینید چه کسی بازبینیِ بازی از این نسخه دارد.
+### fa-af
+اداره
+سپردن بازبینی‌ها
+کورس‌هایی که منتظر بازبین‌اند. سپردن بازبینی تصمیم کارمندان است: بازبین نمی‌تواند کورسی را برای خودش بگیرد، و استاد نمی‌تواند انتخاب کند چه کسی کورسش را بازبینی کند.
+فرستاده‌شده برای بازبینی: {count}
+بازبین‌های تأییدشده: {count}
+هنوز هیچ بازبین تأییدشده‌ای نیست، پس هیچ‌یک از موارد پایین را نمی‌توان سپرد. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد و در فهرست بازبین‌ها بررسی می‌شود؛ کارمندان نمی‌توانند کس دیگری را بازبین کنند.
+کورس‌های فرستاده‌شده برای بازبینی فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.
+فهرست فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.
+خوانده نشد که آیا کورسی منتظر بازبینی تازه است یا نه. پیش از آنکه فهرست پایین را مکمل بدانید، صفحه را دوباره باز کنید.
+منتظر بازبینی تازه: {count}
+بازبینی که این‌ها را تأیید کرده بود بعداً تعلیق شد، پس آن تأیید کنار گذاشته شد و دیگر حساب نمی‌شود. هر یک به بازبینیِ بازبین تأییدشدهٔ دیگری نیاز دارد. کورسی که پیش‌تر نشر شده در این میان نشرشده می‌ماند؛ برداشتن آن تصمیم شماست و هیچ بازبینی‌ای این کار را نمی‌کند.
+از این میان، نسخه‌های فرستاده‌شده برای بازبینی که در فهرست پایین نشانی شده‌اند: {count}
+کورسی که عنوانش خوانده نشد
+نسخهٔ {number}
+نشرشده، و هنوز نشر است
+تأییدشده، نشرنشده
+تأییدهایی که به سبب تعلیق بازبین کنار گذاشته شد: {count}
+تأییدهایی که هنوز پابرجاست: {standing}. ضرورت: {needed}
+شرط‌های بازبینی که دوباره باز شده‌اند و هر یک بازبینی می‌خواهد که بتواند مضمون آن را بازبینی کند: {count}
+بازبین‌هایی که این نسخه را پس فرستاده یا رد کرده‌اند: {count}
+هنوز نشر است: جز شما کسی آن را برنمی‌دارد.
+از جایش حرکت داده نشده است.
+بازبینی‌های سپرده‌شده که هنوز بازند: {count}
+هیچ‌کس بازبینیِ بازِ این نسخه را در دست ندارد.
+فعلاً خوانده نشد که بازبینیِ بازِ این نسخه در دست چه کسی است.
+فرستاده‌شده برای بازبینی
+چیزی برای بازبینی فرستاده نشده است.
+شرط‌های بازبینی که هنوز بازند: {count}
+شرط‌های بازبینیِ این نسخه فعلاً خوانده نشد. صفحه را دوباره باز کنید.
+آنچه این نسخه ضرورت دارد، و آنچه بررسی شده است
+بررسی‌های کامیاب: {passed} از {all}
+دو بخش زیر فعلاً به انگلیسی است.
+فهرست بازبین‌ها
+سپردن به یک بازبین
+بازبین
+بازبین بی‌نام
+نوع بازبینی
+تخنیکی
+علمی
+بسپارید
+در حال اجرا…
+سپرده شد. بازبین آن را در صفحهٔ بازبینی خودش می‌یابد و می‌تواند آن را بپذیرد یا نپذیرد.
+اول دوباره داخل شوید.
+تنها کارمندان بازبینی می‌سپارند. چیزی تغییر نکرد.
+اول یک بازبین انتخاب کنید.
+این بازبین خودش این نسخه را نوشته است، و هیچ‌کس بازبین علمی کورس خودش نیست. بازبین دیگری انتخاب کنید.
+این شخص دیگر بازبین تأییدشده نیست. چیزی سپرده نشد. صفحه را دوباره باز کنید.
+این بازبین نمی‌تواند مضمونی را که این نسخه ضرورت دارد، در این نوع بازبینی، بازبینی کند. بازبین دیگری انتخاب کنید، یا اول در فهرست بازبین‌ها آن مضمون را به او بدهید.
+یک اعلام تعارض در فهرست بازبین‌ها مانع سپردن این نسخه به این بازبین است. بازبین دیگری انتخاب کنید.
+این بازبین از پیش بازبینیِ بازی از این نسخه، از همین نوع، دارد. چیزی برای بار دوم سپرده نشد.
+این نسخه یا این بازبین دیگر وجود ندارد. صفحه را دوباره باز کنید.
+سپرده نشد. صفحه را دوباره باز کنید تا ببینید چه چیزی منتظر است.
+هیچ‌کس گفته نمی‌تواند که سپرده شد یا نه. صفحه را دوباره باز کنید و پیش از دوباره سپردن ببینید بازبینیِ بازِ این نسخه در دست چه کسی است.
+### tr
+Yönetim
+Değerlendirme ata
+Değerlendirici bekleyen kurslar. Değerlendirme atamak görevlilerin kararıdır: bir değerlendirici kendine kurs alamaz, bir öğretmen de kursunu kimin değerlendireceğini seçemez.
+Değerlendirmeye gönderildi: {count}
+Doğrulanmış değerlendiriciler: {count}
+Henüz doğrulanmış bir değerlendirici yok; bu yüzden aşağıdakilerin hiçbiri atanamaz. Kişi kendi değerlendirme sayfasından kendisi başvurur ve değerlendirici kütüğünde kontrol edilir; görevliler başka birini değerlendirici yapamaz.
+Değerlendirmeye gönderilen kurslar şu anda okunamadı. Hiçbir şey değişmedi. Biraz sonra yeniden deneyin.
+Kütük şu anda okunamadı. Hiçbir şey değişmedi. Biraz sonra yeniden deneyin.
+Yeni bir değerlendirme bekleyen kurs olup olmadığı okunamadı. Aşağıdaki listeyi eksiksiz saymadan önce sayfayı yeniden yükleyin.
+Yeni bir değerlendirme bekliyor: {count}
+Bunları onaylayan bir değerlendirici sonradan askıya alındı; bu yüzden o onay bir kenara ayrıldı ve artık sayılmıyor. Her birinin doğrulanmış başka bir değerlendiricinin değerlendirmesine ihtiyacı var. Daha önce yayımlanmış bir kurs bu sırada yayımda kalır; onu yayımdan kaldırmak sizin kararınızdır, hiçbir değerlendirme bunu yapmaz.
+Bunlardan, aşağıdaki listede işaretlenmiş olan değerlendirmeye gönderilmiş sürümler: {count}
+Başlığı okunamayan bir kurs
+Sürüm {number}
+Yayımlandı ve hâlâ yayımda
+Onaylandı, yayımlanmadı
+Değerlendirici askıya alındığı için bir kenara ayrılan onaylar: {count}
+Hâlâ geçerli olan onaylar: {standing}. Gereken: {needed}
+Yeniden açılan ve her biri konusunu değerlendirebilecek bir değerlendirici gerektiren değerlendirme şartları: {count}
+Bu sürümü geri gönderen ya da reddeden değerlendiriciler: {count}
+Hâlâ yayımda: onu sizden başka hiçbir şey yayımdan kaldırmaz.
+Yerinden oynatılmadı.
+Atanmış ve hâlâ açık olan değerlendirmeler: {count}
+Bu sürümün açık bir değerlendirmesi kimsede yok.
+Bu sürümün açık değerlendirmesinin kimde olduğu şu anda okunamadı.
+Değerlendirmeye gönderildi
+Değerlendirmeye hiçbir şey gönderilmedi.
+Hâlâ açık olan değerlendirme şartları: {count}
+Bu sürümün değerlendirme şartları şu anda okunamadı. Sayfayı yeniden yükleyin.
+Bu sürümün neye ihtiyacı var ve neler denetlendi
+Geçilen denetimler: {all} içinden {passed}
+Aşağıdaki iki bölüm şimdilik İngilizce.
+Değerlendirici kütüğü
+Bir değerlendirici ata
+Değerlendirici
+Adsız değerlendirici
+Değerlendirme türü
+Teknik
+İlmî
+Ata
+Çalışıyor…
+Atandı. Değerlendirici bunu kendi değerlendirme sayfasında bulur; kabul edebilir ya da geri çevirebilir.
+Önce yeniden oturum açın.
+Değerlendirmeyi yalnızca görevliler atar. Hiçbir şey değişmedi.
+Önce bir değerlendirici seçin.
+Bu sürümü o değerlendirici yazdı ve kimse kendi kursunun ilmî değerlendiricisi olamaz. Başka bir değerlendirici seçin.
+Bu kişi artık doğrulanmış bir değerlendirici değil. Hiçbir şey atanmadı. Sayfayı yeniden yükleyin.
+O değerlendirici, bu sürümün gerektirdiği bir konuyu bu değerlendirme türünde değerlendiremez. Başka bir değerlendirici seçin ya da önce değerlendirici kütüğünde konuyu ona verin.
+Değerlendirici kütüğündeki bir beyan, bu sürümün o değerlendiriciye atanmasına engel oluyor. Başka bir değerlendirici seçin.
+O değerlendiricide bu sürüm, bu değerlendirme türü için zaten açık. İkinci kez hiçbir şey atanmadı.
+Bu sürüm ya da bu değerlendirici artık yok. Sayfayı yeniden yükleyin.
+Atanmadı. Neyin beklediğini görmek için sayfayı yeniden yükleyin.
+Bunun atanıp atanmadığını kimse söyleyemez. Sayfayı yeniden yükleyin ve yeniden atamadan önce bu sürümün açık değerlendirmesinin kimde olduğuna bakın.
+### id
+Administrasi
+Tugaskan tinjauan
+Kursus yang menunggu peninjau. Menugaskan tinjauan adalah keputusan staf: peninjau tidak dapat mengambil kursus untuk dirinya sendiri, dan guru tidak dapat memilih siapa yang meninjau kursusnya.
+Diajukan untuk ditinjau: {count}
+Peninjau terverifikasi: {count}
+Belum ada peninjau terverifikasi, sehingga tidak ada satu pun di bawah ini yang dapat ditugaskan. Seseorang mendaftar sendiri, di halaman tinjauannya sendiri, lalu diperiksa di daftar peninjau; staf tidak dapat menjadikan orang lain peninjau.
+Kursus yang diajukan untuk ditinjau tidak dapat dibaca saat ini. Tidak ada yang berubah. Coba lagi sebentar lagi.
+Daftar tidak dapat dibaca saat ini. Tidak ada yang berubah. Coba lagi sebentar lagi.
+Tidak dapat dibaca apakah ada kursus yang menunggu tinjauan baru. Muat ulang halaman sebelum menganggap daftar di bawah ini sudah lengkap.
+Menunggu tinjauan baru: {count}
+Peninjau yang menyetujui versi-versi ini kemudian ditangguhkan, sehingga persetujuan itu dikesampingkan dan tidak lagi dihitung. Masing-masing memerlukan tinjauan dari peninjau terverifikasi lain. Kursus yang sudah terbit tetap terbit sementara itu; menariknya adalah keputusan Anda, dan tidak ada tinjauan yang melakukannya.
+Di antaranya, versi yang diajukan untuk ditinjau dan ditandai dalam daftar di bawah: {count}
+Kursus yang judulnya tidak dapat dibaca
+Versi {number}
+Diterbitkan, dan masih terbit
+Disetujui, belum terbit
+Persetujuan yang dikesampingkan karena peninjaunya ditangguhkan: {count}
+Persetujuan yang masih berlaku: {standing}. Yang diperlukan: {needed}
+Persyaratan tinjauan yang terbuka lagi, masing-masing memerlukan peninjau yang boleh meninjau bidangnya: {count}
+Peninjau yang mengembalikan atau menolak versi ini: {count}
+Masih terbit: tidak ada yang menariknya selain Anda.
+Belum dipindahkan.
+Tinjauan yang ditugaskan dan masih terbuka: {count}
+Tidak ada yang memegang tinjauan terbuka atas versi ini.
+Siapa yang memegang tinjauan terbuka atas versi ini tidak dapat dibaca saat ini.
+Diajukan untuk ditinjau
+Belum ada yang diajukan untuk ditinjau.
+Persyaratan tinjauan yang masih terbuka: {count}
+Persyaratan tinjauan versi ini tidak dapat dibaca saat ini. Muat ulang halaman.
+Apa yang dibutuhkan versi ini, dan apa yang sudah diperiksa
+Pemeriksaan yang lulus: {passed} dari {all}
+Dua panel di bawah ini untuk sementara berbahasa Inggris.
+Daftar peninjau
+Tugaskan peninjau
+Peninjau
+Peninjau tanpa nama
+Jenis tinjauan
+Teknis
+Keilmuan
+Tugaskan
+Sedang diproses…
+Ditugaskan. Peninjau menemukannya di halaman tinjauannya sendiri, dan boleh menerima atau menolak tawaran itu.
+Masuk lagi terlebih dahulu.
+Hanya staf yang menugaskan tinjauan. Tidak ada yang berubah.
+Pilih peninjau terlebih dahulu.
+Peninjau itu menulis versi ini, dan tidak seorang pun menjadi peninjau keilmuan bagi kursusnya sendiri. Pilih peninjau lain.
+Orang itu bukan lagi peninjau terverifikasi. Tidak ada yang ditugaskan. Muat ulang halaman.
+Peninjau itu tidak boleh meninjau bidang yang disyaratkan versi ini, untuk jenis tinjauan ini. Pilih peninjau lain, atau berikan dahulu bidang itu di daftar peninjau.
+Sebuah pernyataan di daftar peninjau menghalangi peninjau itu dari versi ini. Pilih peninjau lain.
+Peninjau itu sudah memegang versi ini secara terbuka untuk jenis tinjauan ini. Tidak ada yang ditugaskan untuk kedua kalinya.
+Versi itu atau peninjau itu sudah tidak ada. Muat ulang halaman.
+Tidak ditugaskan. Muat ulang halaman untuk melihat apa yang menunggu.
+Tidak ada yang dapat memastikan apakah itu ditugaskan. Muat ulang halaman dan lihat siapa yang memegang tinjauan terbuka atas versi ini sebelum menugaskannya lagi.
+### ms
+Pentadbiran
+Tugaskan semakan
+Kursus yang menunggu penyemak. Menugaskan semakan ialah keputusan kakitangan: penyemak tidak boleh mengambil kursus untuk dirinya sendiri, dan guru tidak boleh memilih siapa yang menyemak kursusnya.
+Dihantar untuk semakan: {count}
+Penyemak disahkan: {count}
+Belum ada penyemak disahkan, maka tiada satu pun di bawah ini boleh ditugaskan. Seseorang memohon sendiri, di halaman semakannya sendiri, dan disemak dalam daftar penyemak; kakitangan tidak boleh menjadikan orang lain penyemak.
+Kursus yang dihantar untuk semakan tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Cuba lagi sebentar lagi.
+Daftar tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Cuba lagi sebentar lagi.
+Tidak dapat dibaca sama ada mana-mana kursus sedang menunggu semakan baharu. Muat semula halaman sebelum menganggap senarai di bawah ini lengkap.
+Menunggu semakan baharu: {count}
+Penyemak yang meluluskan versi-versi ini kemudiannya digantung, maka kelulusan itu diketepikan dan tidak lagi dikira. Setiap satu memerlukan semakan oleh penyemak disahkan yang lain. Kursus yang sudah diterbitkan kekal diterbitkan buat sementara; menariknya ialah keputusan anda, dan tiada semakan yang melakukannya.
+Antaranya, versi yang dihantar untuk semakan dan ditandakan dalam senarai di bawah: {count}
+Kursus yang tajuknya tidak dapat dibaca
+Versi {number}
+Diterbitkan, dan masih diterbitkan
+Diluluskan, belum diterbitkan
+Kelulusan yang diketepikan kerana penyemaknya digantung: {count}
+Kelulusan yang masih kekal: {standing}. Diperlukan: {needed}
+Keperluan semakan yang terbuka semula, setiap satu memerlukan penyemak yang boleh menyemak subjeknya: {count}
+Penyemak yang memulangkan atau menolak versi ini: {count}
+Masih diterbitkan: tiada yang menariknya selain anda.
+Belum dialihkan.
+Semakan yang ditugaskan dan masih terbuka: {count}
+Tiada sesiapa memegang semakan terbuka bagi versi ini.
+Siapa yang memegang semakan terbuka bagi versi ini tidak dapat dibaca sekarang.
+Dihantar untuk semakan
+Tiada apa-apa yang dihantar untuk semakan.
+Keperluan semakan yang masih terbuka: {count}
+Keperluan semakan versi ini tidak dapat dibaca sekarang. Muat semula halaman.
+Apa yang diperlukan oleh versi ini, dan apa yang telah diperiksa
+Pemeriksaan yang lulus: {passed} daripada {all}
+Dua panel di bawah buat masa ini dalam bahasa Inggeris.
+Daftar penyemak
+Tugaskan penyemak
+Penyemak
+Penyemak tanpa nama
+Jenis semakan
+Teknikal
+Keilmuan
+Tugaskan
+Sedang diproses…
+Ditugaskan. Penyemak menemuinya di halaman semakannya sendiri, dan boleh menerima atau menolak tawaran itu.
+Log masuk semula dahulu.
+Hanya kakitangan yang menugaskan semakan. Tiada apa-apa yang berubah.
+Pilih penyemak dahulu.
+Penyemak itu menulis versi ini, dan tiada sesiapa menjadi penyemak keilmuan bagi kursusnya sendiri. Pilih penyemak lain.
+Orang itu bukan lagi penyemak disahkan. Tiada apa-apa yang ditugaskan. Muat semula halaman.
+Penyemak itu tidak boleh menyemak subjek yang dikehendaki oleh versi ini, bagi jenis semakan ini. Pilih penyemak lain, atau berikan subjek itu dahulu dalam daftar penyemak.
+Satu perisytiharan dalam daftar penyemak menghalang penyemak itu daripada versi ini. Pilih penyemak lain.
+Penyemak itu sudah memegang versi ini secara terbuka bagi jenis semakan ini. Tiada apa-apa yang ditugaskan buat kali kedua.
+Versi itu atau penyemak itu sudah tiada. Muat semula halaman.
+Tidak ditugaskan. Muat semula halaman untuk melihat apa yang sedang menunggu.
+Tiada sesiapa dapat memastikan sama ada itu ditugaskan. Muat semula halaman dan lihat siapa yang memegang semakan terbuka bagi versi ini sebelum menugaskannya lagi.
+### bn
+প্রশাসন
+পর্যালোচনা বরাদ্দ করুন
+পর্যালোচকের অপেক্ষায় থাকা কোর্স। পর্যালোচনার দায়িত্ব দেওয়া কর্মীদের সিদ্ধান্ত: কোনো পর্যালোচক নিজে থেকে কোনো কোর্স নিতে পারেন না, আর কোনো শিক্ষক ঠিক করতে পারেন না তাঁর কোর্স কে পর্যালোচনা করবেন।
+পর্যালোচনার জন্য জমা দেওয়া: {count}
+যাচাইকৃত পর্যালোচক: {count}
+এখনো কোনো যাচাইকৃত পর্যালোচক নেই, তাই নিচের কোনোটিরই দায়িত্ব দেওয়া যাবে না। প্রত্যেকে নিজের পর্যালোচনা পাতা থেকে নিজেই আবেদন করেন এবং পর্যালোচকদের তালিকায় তাঁকে যাচাই করা হয়; কর্মীরা অন্য কাউকে পর্যালোচক বানাতে পারেন না।
+পর্যালোচনার জন্য জমা দেওয়া কোর্সগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।
+তালিকা এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।
+কোনো কোর্স নতুন পর্যালোচনার অপেক্ষায় আছে কি না পড়া যায়নি। নিচের তালিকাকে সম্পূর্ণ ধরে নেওয়ার আগে পাতাটি আবার লোড করুন।
+নতুন পর্যালোচনার অপেক্ষায়: {count}
+যে পর্যালোচক এগুলো অনুমোদন করেছিলেন তাঁকে পরে স্থগিত করা হয়েছে, তাই সেই অনুমোদন সরিয়ে রাখা হয়েছে এবং আর গোনা হয় না। প্রতিটির জন্য অন্য কোনো যাচাইকৃত পর্যালোচকের পর্যালোচনা লাগবে। আগে থেকেই প্রকাশিত কোর্স এর মধ্যে প্রকাশিতই থাকে; সেটি নামিয়ে নেওয়া আপনার সিদ্ধান্ত, কোনো পর্যালোচনা তা করে না।
+এগুলোর মধ্যে পর্যালোচনার জন্য জমা দেওয়া সংস্করণ, যা নিচের তালিকায় চিহ্নিত: {count}
+এমন একটি কোর্স যার শিরোনাম পড়া যায়নি
+সংস্করণ {number}
+প্রকাশিত, এবং এখনো প্রকাশিত
+অনুমোদিত, অপ্রকাশিত
+পর্যালোচক স্থগিত হওয়ায় সরিয়ে রাখা অনুমোদন: {count}
+যে অনুমোদনগুলো এখনো বহাল: {standing}। দরকার: {needed}
+আবার খোলা পর্যালোচনার শর্ত, যার প্রতিটির জন্য এমন পর্যালোচক লাগবে যিনি তার বিষয় পর্যালোচনা করতে পারেন: {count}
+যে পর্যালোচকেরা এই সংস্করণ ফেরত দিয়েছেন বা প্রত্যাখ্যান করেছেন: {count}
+এটি এখনো প্রকাশিত: আপনি ছাড়া আর কিছুই এটি নামায় না।
+এটি সরানো হয়নি।
+দায়িত্ব দেওয়া এবং এখনো খোলা পর্যালোচনা: {count}
+এই সংস্করণের কোনো পর্যালোচনা কারও কাছে খোলা নেই।
+এই সংস্করণের পর্যালোচনা কার কাছে খোলা আছে তা এখন পড়া যায়নি।
+পর্যালোচনার জন্য জমা দেওয়া
+পর্যালোচনার জন্য কিছুই জমা দেওয়া হয়নি।
+এখনো খোলা পর্যালোচনার শর্ত: {count}
+এই সংস্করণের পর্যালোচনার শর্তগুলো এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
+এই সংস্করণের কী দরকার, আর কী যাচাই করা হয়েছে
+উত্তীর্ণ যাচাই: {all}-এর মধ্যে {passed}
+নিচের দুটি প্যানেল আপাতত ইংরেজিতে।
+পর্যালোচকদের তালিকা
+একজন পর্যালোচককে দায়িত্ব দিন
+পর্যালোচক
+নামহীন পর্যালোচক
+পর্যালোচনার ধরন
+কারিগরি
+ইলমি
+দায়িত্ব দিন
+কাজ চলছে…
+দায়িত্ব দেওয়া হয়েছে। পর্যালোচক এটি নিজের পর্যালোচনা পাতায় পাবেন, এবং গ্রহণ করতে বা ফিরিয়ে দিতে পারেন।
+আগে আবার সাইন ইন করুন।
+পর্যালোচনার দায়িত্ব শুধু কর্মীরাই দেন। কিছুই বদলায়নি।
+আগে একজন পর্যালোচক বেছে নিন।
+এই সংস্করণ ওই পর্যালোচকই লিখেছেন, আর কেউ নিজের কোর্সের ইলমি পর্যালোচক হন না। অন্য কোনো পর্যালোচক বেছে নিন।
+ওই ব্যক্তি আর যাচাইকৃত পর্যালোচক নন। কোনো দায়িত্ব দেওয়া হয়নি। পাতাটি আবার লোড করুন।
+এই ধরনের পর্যালোচনায়, এই সংস্করণের দরকারি একটি বিষয় ওই পর্যালোচক পর্যালোচনা করতে পারেন না। অন্য কোনো পর্যালোচক বেছে নিন, অথবা আগে পর্যালোচকদের তালিকায় তাঁকে বিষয়টি দিন।
+পর্যালোচকদের তালিকার একটি ঘোষণা ওই পর্যালোচককে এই সংস্করণের দায়িত্ব দেওয়ায় বাধা দিচ্ছে। অন্য কোনো পর্যালোচক বেছে নিন।
+এই ধরনের পর্যালোচনার জন্য এই সংস্করণ ওই পর্যালোচকের কাছে আগে থেকেই খোলা আছে। দ্বিতীয়বার কোনো দায়িত্ব দেওয়া হয়নি।
+ওই সংস্করণ বা ওই পর্যালোচক আর নেই। পাতাটি আবার লোড করুন।
+দায়িত্ব দেওয়া হয়নি। কী অপেক্ষায় আছে দেখতে পাতাটি আবার লোড করুন।
+দায়িত্ব দেওয়া হয়েছে কি না কেউ বলতে পারে না। পাতাটি আবার লোড করুন এবং আবার দায়িত্ব দেওয়ার আগে দেখে নিন এই সংস্করণের পর্যালোচনা কার কাছে খোলা আছে।
+### hi
+प्रशासन
+समीक्षाएँ सौंपें
+समीक्षक की प्रतीक्षा कर रहे कोर्स। समीक्षा सौंपना कर्मचारियों का फ़ैसला है: कोई समीक्षक ख़ुद कोई कोर्स नहीं ले सकता, और कोई शिक्षक यह नहीं चुन सकता कि उसके कोर्स की समीक्षा कौन करे।
+समीक्षा के लिए जमा: {count}
+सत्यापित समीक्षक: {count}
+अभी कोई सत्यापित समीक्षक नहीं है, इसलिए नीचे का कुछ भी सौंपा नहीं जा सकता। हर व्यक्ति अपने समीक्षा पृष्ठ से ख़ुद आवेदन करता है और उसकी जाँच समीक्षकों की पंजी में होती है; कर्मचारी किसी और को समीक्षक नहीं बना सकते।
+समीक्षा के लिए जमा कोर्स अभी पढ़े नहीं जा सके। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।
+पंजी अभी पढ़ी नहीं जा सकी। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।
+यह पढ़ा नहीं जा सका कि कोई कोर्स नई समीक्षा की प्रतीक्षा में है या नहीं। नीचे की सूची को पूरा मानने से पहले पेज फिर से लोड करें।
+नई समीक्षा की प्रतीक्षा में: {count}
+जिस समीक्षक ने इन्हें मंज़ूर किया था उसे बाद में निलंबित कर दिया गया, इसलिए वह मंज़ूरी अलग रख दी गई और अब गिनी नहीं जाती। हर एक को किसी दूसरे सत्यापित समीक्षक की समीक्षा चाहिए। जो कोर्स पहले से प्रकाशित है वह इस बीच प्रकाशित रहता है; उसे हटाना आपका फ़ैसला है, कोई समीक्षा यह नहीं करती।
+इनमें से समीक्षा के लिए जमा संस्करण, जो नीचे की सूची में चिह्नित हैं: {count}
+एक कोर्स जिसका शीर्षक पढ़ा नहीं जा सका
+संस्करण {number}
+प्रकाशित, और अब भी प्रकाशित है
+मंज़ूर, अप्रकाशित
+समीक्षक के निलंबन के कारण अलग रखी गई मंज़ूरियाँ: {count}
+जो मंज़ूरियाँ अब भी क़ायम हैं: {standing}। ज़रूरी: {needed}
+समीक्षा की शर्तें जो फिर खुल गई हैं, और हर एक को ऐसा समीक्षक चाहिए जो उसके विषय की समीक्षा कर सकता हो: {count}
+समीक्षक जिन्होंने यह संस्करण लौटाया या नामंज़ूर किया: {count}
+यह अब भी प्रकाशित है: आपके सिवा इसे कोई नहीं हटाता।
+इसे अपनी जगह से नहीं हटाया गया है।
+सौंपी गई समीक्षाएँ जो अब भी खुली हैं: {count}
+इस संस्करण की कोई समीक्षा किसी के पास खुली नहीं है।
+यह अभी पढ़ा नहीं जा सका कि इस संस्करण की समीक्षा किसके पास खुली है।
+समीक्षा के लिए जमा
+समीक्षा के लिए कुछ जमा नहीं हुआ है।
+समीक्षा की शर्तें जो अब भी खुली हैं: {count}
+इस संस्करण की समीक्षा की शर्तें अभी पढ़ी नहीं जा सकीं। पेज फिर से लोड करें।
+इस संस्करण को क्या चाहिए, और क्या जाँचा जा चुका है
+पास हुई जाँचें: {all} में से {passed}
+नीचे के दोनों पैनल फ़िलहाल अंग्रेज़ी में हैं।
+समीक्षकों की पंजी
+किसी समीक्षक को सौंपें
+समीक्षक
+बिना नाम का समीक्षक
+समीक्षा का प्रकार
+तकनीकी
+इल्मी
+सौंपें
+काम चल रहा है…
+सौंप दी गई। समीक्षक इसे अपने समीक्षा पृष्ठ पर पाएगा, और इसे स्वीकार कर सकता है या मना कर सकता है।
+पहले दोबारा साइन इन करें।
+समीक्षा केवल कर्मचारी सौंपते हैं। कुछ नहीं बदला।
+पहले एक समीक्षक चुनें।
+यह संस्करण उसी समीक्षक ने लिखा है, और कोई अपने ही कोर्स का इल्मी समीक्षक नहीं होता। कोई दूसरा समीक्षक चुनें।
+वह व्यक्ति अब सत्यापित समीक्षक नहीं है। कुछ नहीं सौंपा गया। पेज फिर से लोड करें।
+वह समीक्षक इस प्रकार की समीक्षा में उस विषय की समीक्षा नहीं कर सकता जो इस संस्करण को चाहिए। कोई दूसरा समीक्षक चुनें, या पहले समीक्षकों की पंजी में उसे वह विषय दें।
+समीक्षकों की पंजी की एक घोषणा उस समीक्षक को यह संस्करण सौंपे जाने से रोकती है। कोई दूसरा समीक्षक चुनें।
+उस समीक्षक के पास इस प्रकार की समीक्षा के लिए यह संस्करण पहले से खुला है। दूसरी बार कुछ नहीं सौंपा गया।
+वह संस्करण या वह समीक्षक अब नहीं है। पेज फिर से लोड करें।
+यह नहीं सौंपी गई। क्या प्रतीक्षा में है यह देखने के लिए पेज फिर से लोड करें।
+कोई नहीं बता सकता कि यह सौंपी गई या नहीं। पेज फिर से लोड करें और दोबारा सौंपने से पहले देख लें कि इस संस्करण की समीक्षा किसके पास खुली है।
+### fr
+Administration
+Attribuer les relectures
+Cours en attente d’un relecteur. Attribuer une relecture est une décision de l’équipe : un relecteur ne peut pas prendre un cours pour lui-même, et un enseignant ne peut pas choisir qui relit le sien.
+Soumis à la relecture : {count}
+Relecteurs vérifiés : {count}
+Personne n’est encore relecteur vérifié : rien de ce qui suit ne peut donc être attribué. Chacun se porte candidat lui-même, sur sa propre page de relecture, et est vérifié dans le registre des relecteurs ; l’équipe ne peut pas faire de quelqu’un d’autre un relecteur.
+Les cours soumis à la relecture n’ont pas pu être lus pour l’instant. Rien n’a été modifié. Réessayez dans un instant.
+Le registre n’a pas pu être lu pour l’instant. Rien n’a été modifié. Réessayez dans un instant.
+Impossible de lire si un cours attend une nouvelle relecture. Rechargez la page avant de tenir la liste ci-dessous pour complète.
+En attente d’une nouvelle relecture : {count}
+Un relecteur qui avait approuvé ces versions a été suspendu ensuite : cette approbation a donc été mise de côté et ne compte plus. Chacune a besoin d’une relecture par un autre relecteur vérifié. Un cours déjà publié le reste entre-temps ; le retirer est votre décision, et aucune relecture ne le fait.
+Parmi elles, versions soumises à la relecture et signalées dans la liste ci-dessous : {count}
+Un cours dont le titre n’a pas pu être lu
+Version n° {number}
+Publié, et toujours publié
+Approuvé, non publié
+Approbations mises de côté parce que le relecteur a été suspendu : {count}
+Approbations qui tiennent encore : {standing}. Nécessaires : {needed}
+Exigences de relecture de nouveau ouvertes, chacune demandant un relecteur qui peut relire sa matière : {count}
+Relecteurs qui ont renvoyé ou rejeté cette version : {count}
+Il est toujours publié : rien ne le retire, sinon vous.
+Il n’a pas été déplacé.
+Relectures attribuées et encore ouvertes : {count}
+Personne n’a de relecture ouverte pour cette version.
+Impossible de lire pour l’instant qui a une relecture ouverte pour cette version.
+Soumis à la relecture
+Rien n’a été soumis à la relecture.
+Exigences de relecture encore ouvertes : {count}
+Les exigences de relecture de cette version n’ont pas pu être lues pour l’instant. Rechargez la page.
+Ce dont cette version a besoin, et ce qui a été vérifié
+Contrôles réussis : {passed} sur {all}
+Les deux panneaux ci-dessous sont en anglais pour l’instant.
+Registre des relecteurs
+Attribuer à un relecteur
+Relecteur
+Relecteur sans nom
+Type de relecture
+Technique
+Savante
+Attribuer
+En cours…
+Attribuée. Le relecteur la trouve sur sa page de relecture, et peut l’accepter ou la décliner.
+Reconnectez-vous d’abord.
+Seule l’équipe attribue une relecture. Rien n’a été modifié.
+Choisissez d’abord un relecteur.
+Ce relecteur a écrit cette version, et personne n’est le relecteur savant de son propre cours. Choisissez un autre relecteur.
+Cette personne n’est plus un relecteur vérifié. Rien n’a été attribué. Rechargez la page.
+Ce relecteur ne peut pas relire une matière que cette version exige, pour ce type de relecture. Choisissez un autre relecteur, ou accordez-lui d’abord la matière dans le registre des relecteurs.
+Une déclaration dans le registre des relecteurs empêche d’attribuer cette version à ce relecteur. Choisissez un autre relecteur.
+Ce relecteur a déjà cette version ouverte pour ce type de relecture. Rien n’a été attribué une seconde fois.
+Cette version ou ce relecteur n’existe plus. Rechargez la page.
+Elle n’a pas été attribuée. Rechargez la page pour voir ce qui attend.
+Personne ne peut dire si elle a été attribuée. Rechargez la page et regardez qui a une relecture ouverte pour cette version avant de l’attribuer à nouveau.
+### es
+Administración
+Asignar revisiones
+Cursos que esperan a un revisor. Asignar una revisión es una decisión del personal: un revisor no puede tomar un curso para sí mismo, y un docente no puede elegir quién revisa el suyo.
+Enviado a revisión: {count}
+Revisores verificados: {count}
+Todavía no hay ningún revisor verificado, así que nada de lo que sigue se puede asignar. Cada persona lo solicita por sí misma, en su propia página de revisión, y se la comprueba en el registro de revisores; el personal no puede convertir a otra persona en revisor.
+No se pudieron leer en este momento los cursos enviados a revisión. No se cambió nada. Inténtelo de nuevo en un momento.
+No se pudo leer el registro en este momento. No se cambió nada. Inténtelo de nuevo en un momento.
+No se pudo leer si algún curso espera una nueva revisión. Vuelva a cargar la página antes de dar por completa la lista de abajo.
+En espera de una nueva revisión: {count}
+Un revisor que aprobó estas versiones fue suspendido después, así que esa aprobación se dejó a un lado y ya no cuenta. Cada una necesita una revisión de otro revisor verificado. Un curso ya publicado sigue publicado mientras tanto; retirarlo es decisión suya, y ninguna revisión lo hace.
+De ellas, versiones enviadas a revisión y marcadas en la lista de abajo: {count}
+Un curso cuyo título no se pudo leer
+Versión {number}
+Publicado, y sigue publicado
+Aprobado, sin publicar
+Aprobaciones dejadas a un lado porque el revisor fue suspendido: {count}
+Aprobaciones que siguen en pie: {standing}. Necesarias: {needed}
+Requisitos de revisión abiertos de nuevo, cada uno de los cuales necesita un revisor que pueda revisar su materia: {count}
+Revisores que han devuelto o rechazado esta versión: {count}
+Sigue publicado: nada lo retira salvo usted.
+No se ha movido.
+Revisiones asignadas y todavía abiertas: {count}
+Nadie tiene abierta una revisión de esta versión.
+No se pudo leer en este momento quién tiene abierta una revisión de esta versión.
+Enviado a revisión
+No se ha enviado nada a revisión.
+Requisitos de revisión todavía abiertos: {count}
+No se pudieron leer en este momento los requisitos de revisión de esta versión. Vuelva a cargar la página.
+Lo que necesita esta versión, y lo que se ha comprobado
+Comprobaciones superadas: {passed} de {all}
+Los dos paneles de abajo están en inglés por ahora.
+Registro de revisores
+Asignar a un revisor
+Revisor
+Revisor sin nombre
+Tipo de revisión
+Técnica
+Erudita
+Asignar
+Procesando…
+Asignada. El revisor la encuentra en su página de revisión, y puede aceptarla o declinarla.
+Inicie sesión de nuevo primero.
+Solo el personal asigna una revisión. No se cambió nada.
+Elija primero un revisor.
+Ese revisor escribió esta versión, y nadie es el revisor erudito de su propio curso. Elija otro revisor.
+Esa persona ya no es un revisor verificado. No se asignó nada. Vuelva a cargar la página.
+Ese revisor no puede revisar una materia que esta versión exige, para este tipo de revisión. Elija otro revisor, o concédale antes la materia en el registro de revisores.
+Una declaración en el registro de revisores impide asignar esta versión a ese revisor. Elija otro revisor.
+Ese revisor ya tiene abierta esta versión para este tipo de revisión. No se asignó nada por segunda vez.
+Esa versión o ese revisor ya no existe. Vuelva a cargar la página.
+No se asignó. Vuelva a cargar la página para ver qué está en espera.
+Nadie puede decir si eso se asignó. Vuelva a cargar la página y mire quién tiene abierta una revisión de esta versión antes de asignarla otra vez.
+### pt
+Administração
+Atribuir revisões
+Cursos à espera de um revisor. Atribuir uma revisão é uma decisão da equipa: um revisor não pode tomar um curso para si, e um professor não pode escolher quem revê o seu.
+Enviado para revisão: {count}
+Revisores verificados: {count}
+Ainda não há nenhum revisor verificado, pelo que nada do que se segue pode ser atribuído. Cada pessoa candidata-se por si própria, na sua página de revisão, e é verificada no registo de revisores; a equipa não pode fazer de outra pessoa um revisor.
+Não foi possível ler neste momento os cursos enviados para revisão. Nada foi alterado. Tente de novo daqui a pouco.
+Não foi possível ler o registo neste momento. Nada foi alterado. Tente de novo daqui a pouco.
+Não foi possível ler se algum curso está à espera de uma nova revisão. Volte a carregar a página antes de dar a lista abaixo por completa.
+À espera de uma nova revisão: {count}
+Um revisor que aprovou estas versões foi suspenso depois, pelo que essa aprovação foi posta de parte e já não conta. Cada uma precisa de uma revisão por outro revisor verificado. Um curso já publicado continua publicado entretanto; retirá-lo é decisão sua, e nenhuma revisão o faz.
+Destas, versões enviadas para revisão e assinaladas na lista abaixo: {count}
+Um curso cujo título não foi possível ler
+Versão {number}
+Publicado, e continua publicado
+Aprovado, não publicado
+Aprovações postas de parte porque o revisor foi suspenso: {count}
+Aprovações que ainda se mantêm: {standing}. Necessárias: {needed}
+Requisitos de revisão abertos de novo, cada um a precisar de um revisor que possa rever a sua matéria: {count}
+Revisores que devolveram ou rejeitaram esta versão: {count}
+Continua publicado: nada o retira, a não ser por decisão sua.
+Não foi movido.
+Revisões atribuídas e ainda em aberto: {count}
+Ninguém tem uma revisão desta versão em aberto.
+Não foi possível ler neste momento quem tem uma revisão desta versão em aberto.
+Enviado para revisão
+Nada foi enviado para revisão.
+Requisitos de revisão ainda em aberto: {count}
+Não foi possível ler neste momento os requisitos de revisão desta versão. Volte a carregar a página.
+O que esta versão precisa, e o que foi verificado
+Verificações aprovadas: {passed} de {all}
+Os dois painéis abaixo estão em inglês por agora.
+Registo de revisores
+Atribuir a um revisor
+Revisor
+Revisor sem nome
+Tipo de revisão
+Técnica
+Erudita
+Atribuir
+A processar…
+Atribuída. O revisor encontra-a na sua página de revisão, e pode aceitá-la ou recusá-la.
+Inicie sessão de novo primeiro.
+Só a equipa atribui uma revisão. Nada foi alterado.
+Escolha primeiro um revisor.
+Esse revisor escreveu esta versão, e ninguém é o revisor erudito do seu próprio curso. Escolha outro revisor.
+Essa pessoa já não é um revisor verificado. Nada foi atribuído. Volte a carregar a página.
+Esse revisor não pode rever uma matéria que esta versão exige, para este tipo de revisão. Escolha outro revisor, ou conceda-lhe primeiro a matéria no registo de revisores.
+Uma declaração no registo de revisores impede que esta versão seja atribuída a esse revisor. Escolha outro revisor.
+Esse revisor já tem esta versão em aberto para este tipo de revisão. Nada foi atribuído uma segunda vez.
+Essa versão ou esse revisor já não existe. Volte a carregar a página.
+Não foi atribuída. Volte a carregar a página para ver o que está à espera.
+Ninguém pode dizer se isso foi atribuído. Volte a carregar a página e veja quem tem uma revisão desta versão em aberto antes de a atribuir outra vez.
+### sw
+Usimamizi
+Panga ukaguzi
+Kozi zinazosubiri mkaguzi. Kupanga ukaguzi ni uamuzi wa wafanyakazi: mkaguzi hawezi kujichukulia kozi, na mwalimu hawezi kuchagua nani akague kozi yake.
+Yaliyowasilishwa kwa ukaguzi: {count}
+Wakaguzi waliothibitishwa: {count}
+Bado hakuna mkaguzi aliyethibitishwa, kwa hiyo hakuna chochote hapa chini kinachoweza kupangwa. Mtu huomba mwenyewe, kwenye ukurasa wake wa ukaguzi, na hukaguliwa kwenye rejista ya wakaguzi; wafanyakazi hawawezi kumfanya mtu mwingine kuwa mkaguzi.
+Kozi zilizowasilishwa kwa ukaguzi hazikuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Jaribu tena baada ya muda mfupi.
+Rejista haikuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Jaribu tena baada ya muda mfupi.
+Haikuwezekana kusoma kama kuna kozi inayosubiri ukaguzi mpya. Pakia ukurasa upya kabla ya kuichukulia orodha iliyo hapa chini kuwa kamili.
+Yanayosubiri ukaguzi mpya: {count}
+Mkaguzi aliyeidhinisha matoleo haya alisimamishwa baadaye, kwa hiyo idhini hiyo iliwekwa kando na haihesabiwi tena. Kila moja linahitaji ukaguzi wa mkaguzi mwingine aliyethibitishwa. Kozi iliyokwisha chapishwa hubaki imechapishwa wakati huo; kuiondoa ni uamuzi wako, na hakuna ukaguzi unaofanya hivyo.
+Kati ya hayo, matoleo yaliyowasilishwa kwa ukaguzi na kuwekewa alama kwenye orodha iliyo hapa chini: {count}
+Kozi ambayo kichwa chake hakikuweza kusomwa
+Toleo la {number}
+Imechapishwa, na bado imechapishwa
+Limekubaliwa, halijachapishwa
+Idhini zilizowekwa kando kwa sababu mkaguzi alisimamishwa: {count}
+Idhini ambazo bado zinasimama: {standing}. Zinazohitajika: {needed}
+Masharti ya ukaguzi yaliyofunguliwa tena, kila moja likihitaji mkaguzi anayeweza kukagua somo lake: {count}
+Wakaguzi waliorudisha au kukataa toleo hili: {count}
+Bado imechapishwa: hakuna kinachoiondoa isipokuwa wewe.
+Haijahamishwa.
+Kaguzi zilizopangwa na ambazo bado ziko wazi: {count}
+Hakuna mwenye ukaguzi ulio wazi wa toleo hili.
+Haikuwezekana kusoma kwa sasa nani ana ukaguzi ulio wazi wa toleo hili.
+Limewasilishwa kwa ukaguzi
+Hakuna kilichowasilishwa kwa ukaguzi.
+Masharti ya ukaguzi ambayo bado yako wazi: {count}
+Masharti ya ukaguzi ya toleo hili hayakuweza kusomwa kwa sasa. Pakia ukurasa upya.
+Toleo hili linahitaji nini, na nini kimehakikiwa
+Hakiki zilizopita: {passed} kati ya {all}
+Paneli mbili zilizo hapa chini ziko kwa Kiingereza kwa sasa.
+Rejista ya wakaguzi
+Mpangie mkaguzi
+Mkaguzi
+Mkaguzi asiye na jina
+Aina ya ukaguzi
+Kiufundi
+Kielimu
+Panga
+Inafanya kazi…
+Umepangwa. Mkaguzi atauona kwenye ukurasa wake wa ukaguzi, na anaweza kuukubali au kuukataa.
+Ingia tena kwanza.
+Ni wafanyakazi pekee wanaopanga ukaguzi. Hakuna kilichobadilishwa.
+Chagua mkaguzi kwanza.
+Mkaguzi huyo ndiye aliyeandika toleo hili, na hakuna anayekuwa mkaguzi wa kielimu wa kozi yake mwenyewe. Chagua mkaguzi mwingine.
+Mtu huyo si mkaguzi aliyethibitishwa tena. Hakuna kilichopangwa. Pakia ukurasa upya.
+Mkaguzi huyo hawezi kukagua somo ambalo toleo hili linahitaji, kwa aina hii ya ukaguzi. Chagua mkaguzi mwingine, au kwanza mpe somo hilo kwenye rejista ya wakaguzi.
+Tamko lililo kwenye rejista ya wakaguzi linamzuia mkaguzi huyo kupangiwa toleo hili. Chagua mkaguzi mwingine.
+Mkaguzi huyo tayari ana toleo hili wazi kwa aina hii ya ukaguzi. Hakuna kilichopangwa mara ya pili.
+Toleo hilo au mkaguzi huyo hayupo tena. Pakia ukurasa upya.
+Haukupangwa. Pakia ukurasa upya uone kinachosubiri.
+Hakuna anayeweza kusema kama ulipangwa. Pakia ukurasa upya na uangalie nani ana ukaguzi ulio wazi wa toleo hili kabla ya kuupanga tena.
+### af
+Administrasie
+Ken beoordelings toe
+Kursusse wat op ’n beoordelaar wag. Om ’n beoordeling toe te wys is ’n besluit vir personeel: ’n beoordelaar kan nie self ’n kursus neem nie, en ’n onderwyser kan nie kies wie syne beoordeel nie.
+Ingedien vir beoordeling: {count}
+Geverifieerde beoordelaars: {count}
+Niemand is nog ’n geverifieerde beoordelaar nie, dus kan niks hieronder toegewys word nie. ’n Persoon doen self aansoek, op sy eie beoordelingsbladsy, en word in die beoordelaarsregister nagegaan; personeel kan nie iemand anders ’n beoordelaar maak nie.
+Die kursusse wat vir beoordeling ingedien is, kon nie nou gelees word nie. Niks is verander nie. Probeer oor ’n oomblik weer.
+Die register kon nie nou gelees word nie. Niks is verander nie. Probeer oor ’n oomblik weer.
+Of enige kursus op ’n nuwe beoordeling wag, kon nie gelees word nie. Laai die bladsy weer voordat jy die lys hieronder as volledig beskou.
+Wag op ’n nuwe beoordeling: {count}
+’n Beoordelaar wat hierdie weergawes goedgekeur het, is daarna opgeskort, dus is daardie goedkeuring opsy gesit en tel dit nie meer nie. Elkeen het ’n beoordeling deur ’n ander geverifieerde beoordelaar nodig. ’n Kursus wat reeds gepubliseer is, bly intussen gepubliseer; om dit te onttrek is jou besluit, en geen beoordeling doen dit nie.
+Hiervan is weergawes wat vir beoordeling ingedien is en in die lys hieronder gemerk is: {count}
+’n Kursus waarvan die titel nie gelees kon word nie
+Weergawe {number}
+Gepubliseer, en steeds gepubliseer
+Goedgekeur, nie gepubliseer nie
+Goedkeurings wat opsy gesit is omdat die beoordelaar opgeskort is: {count}
+Goedkeurings wat nog staan: {standing}. Nodig: {needed}
+Beoordelingsvereistes wat weer oop is, elk met ’n beoordelaar nodig wat sy vak mag beoordeel: {count}
+Beoordelaars wat hierdie weergawe teruggestuur of verwerp het: {count}
+Dit is steeds gepubliseer: niks onttrek dit behalwe jy nie.
+Dit is nie geskuif nie.
+Beoordelings wat toegewys is en nog oop is: {count}
+Niemand het ’n oop beoordeling van hierdie weergawe nie.
+Wie ’n oop beoordeling van hierdie weergawe het, kon nie nou gelees word nie.
+Ingedien vir beoordeling
+Niks is vir beoordeling ingedien nie.
+Beoordelingsvereistes wat nog oop is: {count}
+Die beoordelingsvereistes van hierdie weergawe kon nie nou gelees word nie. Laai die bladsy weer.
+Wat hierdie weergawe nodig het, en wat nagegaan is
+Kontroles geslaag: {passed} uit {all}
+Die twee panele hieronder is vir eers in Engels.
+Beoordelaarsregister
+Wys aan ’n beoordelaar toe
+Beoordelaar
+Beoordelaar sonder naam
+Soort beoordeling
+Tegnies
+Geleerd
+Wys toe
+Besig…
+Toegewys. Die beoordelaar kry dit op sy beoordelingsbladsy, en kan dit aanvaar of van die hand wys.
+Meld eers weer aan.
+Net personeel wys ’n beoordeling toe. Niks is verander nie.
+Kies eers ’n beoordelaar.
+Daardie beoordelaar het hierdie weergawe geskryf, en niemand is die geleerde beoordelaar van sy eie kursus nie. Kies ’n ander beoordelaar.
+Daardie persoon is nie meer ’n geverifieerde beoordelaar nie. Niks is toegewys nie. Laai die bladsy weer.
+Daardie beoordelaar mag nie ’n vak beoordeel wat hierdie weergawe vereis nie, vir hierdie soort beoordeling. Kies ’n ander beoordelaar, of ken eers die vak in die beoordelaarsregister toe.
+’n Verklaring in die beoordelaarsregister verhinder dat hierdie weergawe aan daardie beoordelaar toegewys word. Kies ’n ander beoordelaar.
+Daardie beoordelaar het hierdie weergawe reeds oop vir hierdie soort beoordeling. Niks is ’n tweede keer toegewys nie.
+Daardie weergawe of daardie beoordelaar is nie meer daar nie. Laai die bladsy weer.
+Dit is nie toegewys nie. Laai die bladsy weer om te sien wat wag.
+Niemand kan sê of dit toegewys is nie. Laai die bladsy weer en kyk wie ’n oop beoordeling van hierdie weergawe het voordat jy dit weer toewys.
+### zh-hans
+管理
+分派审阅
+等待审阅者的课程。分派审阅由工作人员决定：审阅者不能自行领取课程，教师也不能挑选由谁审阅自己的课程。
+已提交审阅：{count}
+已核实的审阅者：{count}
+目前还没有已核实的审阅者，因此下面的内容都无法分派。每个人在自己的审阅页面上自行申请，并在审阅者名册上接受核实；工作人员不能把别人设为审阅者。
+目前无法读取已提交审阅的课程。没有任何更改。请稍后再试。
+目前无法读取名册。没有任何更改。请稍后再试。
+无法读取是否有课程在等待重新审阅。请先重新加载页面，再把下面的列表当作完整的列表。
+等待重新审阅：{count}
+曾通过这些版本的一位审阅者后来被暂停，因此那条通过意见已被搁置，不再计入。每个版本都需要由另一位已核实的审阅者审阅。已经发布的课程在此期间保持发布；是否下架由你决定，任何审阅都不会让它下架。
+其中已提交审阅、并在下面的列表中标出的版本：{count}
+无法读取标题的课程
+第 {number} 版
+已发布，并且仍在发布
+已通过，未发布
+因审阅者被暂停而搁置的通过意见：{count}
+仍然有效的通过意见：{standing}。需要：{needed}
+重新开放的审阅要求，每一项都需要一位可以审阅该学科的审阅者：{count}
+已退回或否决这个版本的审阅者：{count}
+它仍在发布：除了你，没有什么会让它下架。
+它没有被移动。
+已分派且仍未完成的审阅：{count}
+没有人手上有这个版本尚未完成的审阅。
+目前无法读取谁手上有这个版本尚未完成的审阅。
+已提交审阅
+还没有提交审阅的内容。
+仍未满足的审阅要求：{count}
+目前无法读取这个版本的审阅要求。请重新加载页面。
+这个版本需要什么，以及已检查了什么
+已通过的检查：{all} 项中的 {passed} 项
+下面两个面板暂时为英文。
+审阅者名册
+分派给审阅者
+审阅者
+未署名的审阅者
+审阅类型
+技术
+学术
+分派
+处理中…
+已分派。审阅者会在自己的审阅页面上看到它，可以接受，也可以谢绝。
+请先重新登录。
+只有工作人员可以分派审阅。没有任何更改。
+请先选择一位审阅者。
+这个版本就是那位审阅者写的，而任何人都不能做自己课程的学术审阅者。请选择另一位审阅者。
+那个人已不再是已核实的审阅者。没有分派任何内容。请重新加载页面。
+就这种审阅类型而言，那位审阅者不能审阅这个版本所要求的某个学科。请选择另一位审阅者，或先在审阅者名册上授予该学科。
+审阅者名册上的一项申报禁止把这个版本分派给那位审阅者。请选择另一位审阅者。
+那位审阅者手上已有这个版本尚未完成的同类审阅。没有再次分派。
+那个版本或那位审阅者已不存在。请重新加载页面。
+没有分派。请重新加载页面，查看有哪些在等待。
+无法确定是否已分派。请重新加载页面，先查看谁手上有这个版本尚未完成的审阅，再决定是否重新分派。
+### zh-hant
+管理
+分派審閱
+等待審閱者的課程。分派審閱由工作人員決定：審閱者不能自行領取課程，教師也不能挑選由誰審閱自己的課程。
+已提交審閱：{count}
+已核實的審閱者：{count}
+目前還沒有已核實的審閱者，因此下面的內容都無法分派。每個人在自己的審閱頁面上自行申請，並在審閱者名冊上接受核實；工作人員不能把別人設為審閱者。
+目前無法讀取已提交審閱的課程。沒有任何變更。請稍後再試。
+目前無法讀取名冊。沒有任何變更。請稍後再試。
+無法讀取是否有課程在等待重新審閱。請先重新載入頁面，再把下面的清單當作完整的清單。
+等待重新審閱：{count}
+曾通過這些版本的一位審閱者後來被暫停，因此那條通過意見已被擱置，不再計入。每個版本都需要由另一位已核實的審閱者審閱。已經發布的課程在此期間保持發布；是否下架由你決定，任何審閱都不會讓它下架。
+其中已提交審閱、並在下面的清單中標出的版本：{count}
+無法讀取標題的課程
+第 {number} 版
+已發布，並且仍在發布
+已通過，未發布
+因審閱者被暫停而擱置的通過意見：{count}
+仍然有效的通過意見：{standing}。需要：{needed}
+重新開放的審閱要求，每一項都需要一位可以審閱該學科的審閱者：{count}
+已退回或否決這個版本的審閱者：{count}
+它仍在發布：除了你，沒有什麼會讓它下架。
+它沒有被移動。
+已分派且仍未完成的審閱：{count}
+沒有人手上有這個版本尚未完成的審閱。
+目前無法讀取誰手上有這個版本尚未完成的審閱。
+已提交審閱
+還沒有提交審閱的內容。
+仍未滿足的審閱要求：{count}
+目前無法讀取這個版本的審閱要求。請重新載入頁面。
+這個版本需要什麼，以及已檢查了什麼
+已通過的檢查：{all} 項中的 {passed} 項
+下面兩個面板暫時為英文。
+審閱者名冊
+分派給審閱者
+審閱者
+未署名的審閱者
+審閱類型
+技術
+學術
+分派
+處理中…
+已分派。審閱者會在自己的審閱頁面上看到它，可以接受，也可以婉拒。
+請先重新登入。
+只有工作人員可以分派審閱。沒有任何變更。
+請先選擇一位審閱者。
+這個版本就是那位審閱者寫的，而任何人都不能做自己課程的學術審閱者。請選擇另一位審閱者。
+那個人已不再是已核實的審閱者。沒有分派任何內容。請重新載入頁面。
+就這種審閱類型而言，那位審閱者不能審閱這個版本所要求的某個學科。請選擇另一位審閱者，或先在審閱者名冊上授予該學科。
+審閱者名冊上的一項申報禁止把這個版本分派給那位審閱者。請選擇另一位審閱者。
+那位審閱者手上已有這個版本尚未完成的同類審閱。沒有再次分派。
+那個版本或那位審閱者已不存在。請重新載入頁面。
+沒有分派。請重新載入頁面，查看有哪些在等待。
+無法確定是否已分派。請重新載入頁面，先查看誰手上有這個版本尚未完成的審閱，再決定是否重新分派。
+### vi
+Quản trị
+Giao việc duyệt
+Các khóa học đang chờ người duyệt. Giao việc duyệt là quyết định của nhân viên: người duyệt không thể tự nhận một khóa học, và giáo viên không thể chọn ai duyệt khóa học của mình.
+Đã gửi để duyệt: {count}
+Người duyệt đã xác minh: {count}
+Chưa có ai là người duyệt đã xác minh, nên không mục nào bên dưới có thể được giao. Mỗi người tự đăng ký, trên trang duyệt của chính mình, và được kiểm tra trong sổ đăng ký người duyệt; nhân viên không thể biến người khác thành người duyệt.
+Hiện không đọc được các khóa học đã gửi để duyệt. Không có gì thay đổi. Hãy thử lại sau giây lát.
+Hiện không đọc được sổ. Không có gì thay đổi. Hãy thử lại sau giây lát.
+Không đọc được liệu có khóa học nào đang chờ một lượt duyệt mới hay không. Hãy tải lại trang trước khi coi danh sách bên dưới là đầy đủ.
+Đang chờ một lượt duyệt mới: {count}
+Một người duyệt đã chấp thuận các phiên bản này về sau bị tạm ngưng, nên chấp thuận đó bị gác lại và không còn được tính. Mỗi phiên bản cần một lượt duyệt của người duyệt đã xác minh khác. Khóa học đã xuất bản thì trong lúc đó vẫn được xuất bản; gỡ nó xuống là quyết định của bạn, và không lượt duyệt nào làm việc đó.
+Trong số này, các phiên bản đã gửi để duyệt và được đánh dấu trong danh sách bên dưới: {count}
+Một khóa học không đọc được tiêu đề
+Phiên bản {number}
+Đã xuất bản, và vẫn đang được xuất bản
+Đã chấp thuận, chưa xuất bản
+Chấp thuận bị gác lại vì người duyệt bị tạm ngưng: {count}
+Chấp thuận vẫn còn hiệu lực: {standing}. Cần có: {needed}
+Yêu cầu duyệt được mở lại, mỗi yêu cầu cần một người duyệt được duyệt môn của nó: {count}
+Người duyệt đã trả lại hoặc bác bỏ phiên bản này: {count}
+Nó vẫn đang được xuất bản: không gì gỡ nó xuống ngoài bạn.
+Nó chưa bị dời đi.
+Lượt duyệt đã giao và còn mở: {count}
+Không ai đang có lượt duyệt còn mở cho phiên bản này.
+Hiện không đọc được ai đang có lượt duyệt còn mở cho phiên bản này.
+Đã gửi để duyệt
+Chưa có gì được gửi để duyệt.
+Yêu cầu duyệt còn mở: {count}
+Hiện không đọc được các yêu cầu duyệt của phiên bản này. Hãy tải lại trang.
+Phiên bản này cần gì, và những gì đã được kiểm tra
+Kiểm tra đã đạt: {passed} trên {all}
+Hai bảng bên dưới hiện bằng tiếng Anh.
+Sổ đăng ký người duyệt
+Giao cho một người duyệt
+Người duyệt
+Người duyệt chưa có tên
+Loại duyệt
+Kỹ thuật
+Học thuật
+Giao
+Đang xử lý…
+Đã giao. Người duyệt thấy nó trên trang duyệt của mình, và có thể nhận hoặc từ chối nhận.
+Hãy đăng nhập lại trước.
+Chỉ nhân viên mới giao việc duyệt. Không có gì thay đổi.
+Hãy chọn một người duyệt trước.
+Người duyệt đó đã viết phiên bản này, và không ai là người duyệt học thuật cho khóa học của chính mình. Hãy chọn người duyệt khác.
+Người đó không còn là người duyệt đã xác minh. Không có gì được giao. Hãy tải lại trang.
+Người duyệt đó không được duyệt một môn mà phiên bản này yêu cầu, với loại duyệt này. Hãy chọn người duyệt khác, hoặc cấp môn đó trước trong sổ đăng ký người duyệt.
+Một khai báo trong sổ đăng ký người duyệt ngăn việc giao phiên bản này cho người duyệt đó. Hãy chọn người duyệt khác.
+Người duyệt đó đã có phiên bản này còn mở cho loại duyệt này. Không có gì được giao lần thứ hai.
+Phiên bản đó hoặc người duyệt đó không còn nữa. Hãy tải lại trang.
+Chưa được giao. Hãy tải lại trang để xem những gì đang chờ.
+Không ai có thể nói việc đó đã được giao hay chưa. Hãy tải lại trang và xem ai đang có lượt duyệt còn mở cho phiên bản này trước khi giao lần nữa.
+### th
+การดูแลระบบ
+มอบหมายงานตรวจทาน
+คอร์สที่รอผู้ตรวจทาน การมอบหมายงานตรวจทานเป็นการตัดสินใจของเจ้าหน้าที่ ผู้ตรวจทานรับคอร์สเองไม่ได้ และผู้สอนเลือกไม่ได้ว่าใครจะตรวจทานคอร์สของตน
+ส่งให้ตรวจทานแล้ว: {count}
+ผู้ตรวจทานที่ยืนยันแล้ว: {count}
+ยังไม่มีผู้ตรวจทานที่ยืนยันแล้ว จึงมอบหมายสิ่งใดด้านล่างไม่ได้ แต่ละคนสมัครด้วยตนเองในหน้าการตรวจทานของตน และได้รับการตรวจสอบในทะเบียนผู้ตรวจทาน เจ้าหน้าที่ทำให้คนอื่นเป็นผู้ตรวจทานไม่ได้
+อ่านคอร์สที่ส่งให้ตรวจทานไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่
+อ่านทะเบียนไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่
+อ่านไม่ได้ว่ามีคอร์สใดรอการตรวจทานใหม่อยู่หรือไม่ โปรดโหลดหน้านี้ใหม่ก่อนจะถือว่ารายการด้านล่างครบถ้วน
+รอการตรวจทานใหม่: {count}
+ผู้ตรวจทานที่อนุมัติเวอร์ชันเหล่านี้ถูกระงับในภายหลัง การอนุมัตินั้นจึงถูกพักไว้และไม่นับอีกต่อไป แต่ละเวอร์ชันต้องได้รับการตรวจทานจากผู้ตรวจทานที่ยืนยันแล้วอีกคน คอร์สที่เผยแพร่แล้วยังคงเผยแพร่อยู่ในระหว่างนี้ การถอดคอร์สออกเป็นการตัดสินใจของคุณ และไม่มีการตรวจทานใดทำเช่นนั้น
+ในจำนวนนี้ เวอร์ชันที่ส่งให้ตรวจทานแล้วและทำเครื่องหมายไว้ในรายการด้านล่าง: {count}
+คอร์สที่อ่านชื่อไม่ได้
+ฉบับที่ {number}
+เผยแพร่แล้ว และยังเผยแพร่อยู่
+อนุมัติแล้ว ยังไม่เผยแพร่
+การอนุมัติที่ถูกพักไว้เพราะผู้ตรวจทานถูกระงับ: {count}
+การอนุมัติที่ยังมีผลอยู่: {standing} ที่ต้องมี: {needed}
+ข้อกำหนดการตรวจทานที่เปิดอีกครั้ง แต่ละข้อต้องมีผู้ตรวจทานที่ตรวจทานวิชานั้นได้: {count}
+ผู้ตรวจทานที่ส่งคืนหรือไม่อนุมัติเวอร์ชันนี้: {count}
+ยังเผยแพร่อยู่ ไม่มีสิ่งใดถอดออกได้นอกจากคุณ
+ยังไม่ได้ถูกย้าย
+งานตรวจทานที่มอบหมายแล้วและยังเปิดอยู่: {count}
+ไม่มีใครมีงานตรวจทานของเวอร์ชันนี้เปิดค้างอยู่
+อ่านไม่ได้ในขณะนี้ว่าใครมีงานตรวจทานของเวอร์ชันนี้เปิดค้างอยู่
+ส่งให้ตรวจทานแล้ว
+ยังไม่มีสิ่งใดส่งให้ตรวจทาน
+ข้อกำหนดการตรวจทานที่ยังเปิดอยู่: {count}
+อ่านข้อกำหนดการตรวจทานของเวอร์ชันนี้ไม่ได้ในขณะนี้ โปรดโหลดหน้านี้ใหม่
+เวอร์ชันนี้ต้องการอะไร และตรวจอะไรไปแล้ว
+การตรวจที่ผ่าน: {passed} จาก {all}
+สองแผงด้านล่างยังเป็นภาษาอังกฤษอยู่ในตอนนี้
+ทะเบียนผู้ตรวจทาน
+มอบหมายให้ผู้ตรวจทาน
+ผู้ตรวจทาน
+ผู้ตรวจทานที่ไม่มีชื่อ
+ประเภทการตรวจทาน
+ด้านเทคนิค
+ด้านวิชาการศาสนา
+มอบหมาย
+กำลังดำเนินการ…
+มอบหมายแล้ว ผู้ตรวจทานจะพบงานนี้ในหน้าการตรวจทานของตน และจะรับหรือไม่รับก็ได้
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+มีเพียงเจ้าหน้าที่เท่านั้นที่มอบหมายงานตรวจทาน ไม่มีสิ่งใดเปลี่ยนแปลง
+โปรดเลือกผู้ตรวจทานก่อน
+ผู้ตรวจทานคนนั้นเป็นผู้เขียนเวอร์ชันนี้ และไม่มีใครเป็นผู้ตรวจทานด้านวิชาการศาสนาของคอร์สตนเอง โปรดเลือกผู้ตรวจทานคนอื่น
+บุคคลนั้นไม่ใช่ผู้ตรวจทานที่ยืนยันแล้วอีกต่อไป ไม่มีการมอบหมายสิ่งใด โปรดโหลดหน้านี้ใหม่
+ผู้ตรวจทานคนนั้นตรวจทานวิชาที่เวอร์ชันนี้กำหนดไม่ได้ สำหรับการตรวจทานประเภทนี้ โปรดเลือกผู้ตรวจทานคนอื่น หรือมอบวิชานั้นในทะเบียนผู้ตรวจทานก่อน
+การแจ้งรายการหนึ่งในทะเบียนผู้ตรวจทานห้ามมอบหมายเวอร์ชันนี้ให้ผู้ตรวจทานคนนั้น โปรดเลือกผู้ตรวจทานคนอื่น
+ผู้ตรวจทานคนนั้นมีเวอร์ชันนี้เปิดค้างอยู่แล้วสำหรับการตรวจทานประเภทนี้ ไม่มีการมอบหมายซ้ำเป็นครั้งที่สอง
+เวอร์ชันนั้นหรือผู้ตรวจทานคนนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่
+ไม่ได้มอบหมาย โปรดโหลดหน้านี้ใหม่เพื่อดูว่ามีอะไรรออยู่
+ไม่มีใครบอกได้ว่าได้มอบหมายแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าใครมีงานตรวจทานของเวอร์ชันนี้เปิดค้างอยู่ก่อนมอบหมายอีกครั้ง
+### fil
+Pangangasiwa
+Magtalaga ng mga pagsusuri
+Mga kursong naghihintay ng tagasuri. Desisyon ng mga kawani ang pag-aatas ng pagsusuri: hindi makakakuha ng kurso ang tagasuri para sa sarili niya, at hindi mapipili ng guro kung sino ang susuri sa kurso niya.
+Isinumite para suriin: {count}
+Mga beripikadong tagasuri: {count}
+Wala pang beripikadong tagasuri, kaya walang maiaatas sa alinman sa nasa ibaba. Ang tao mismo ang nag-aaplay, sa sarili niyang pahina ng pagsusuri, at sinusuri siya sa talaan ng mga tagasuri; hindi magagawang tagasuri ng mga kawani ang ibang tao.
+Hindi mabasa sa ngayon ang mga kursong isinumite para suriin. Walang nabago. Subukan muli maya-maya.
+Hindi mabasa ang talaan sa ngayon. Walang nabago. Subukan muli maya-maya.
+Hindi mabasa kung may kursong naghihintay ng bagong pagsusuri. I-load muli ang pahina bago ituring na kumpleto ang listahan sa ibaba.
+Naghihintay ng bagong pagsusuri: {count}
+Sinuspinde pagkatapos ang isang tagasuring nag-apruba sa mga ito, kaya isinantabi ang pag-aprubang iyon at hindi na ito binibilang. Kailangan ng bawat isa ng pagsusuri mula sa ibang beripikadong tagasuri. Ang kursong nailathala na ay nananatiling nakalathala pansamantala; ikaw ang magpapasya kung aalisin ito, at walang pagsusuring gumagawa niyon.
+Sa mga ito, mga bersiyong isinumite para suriin at minarkahan sa listahan sa ibaba: {count}
+Isang kursong hindi mabasa ang pamagat
+Bersyon {number}
+Nailathala, at nakalathala pa rin
+Inaprubahan, hindi pa nailalathala
+Mga pag-aprubang isinantabi dahil sinuspinde ang tagasuri: {count}
+Mga pag-aprubang nananatili pa: {standing}. Kailangan: {needed}
+Mga kinakailangan sa pagsusuri na bukas muli, na bawat isa ay nangangailangan ng tagasuring maaaring magsuri ng paksa nito: {count}
+Mga tagasuring nagbalik o hindi nag-apruba sa bersiyong ito: {count}
+Nakalathala pa rin ito: walang mag-aalis nito kundi ikaw.
+Hindi ito nagalaw.
+Mga pagsusuring iniatas at bukas pa: {count}
+Walang may hawak ng bukas na pagsusuri ng bersiyong ito.
+Hindi mabasa sa ngayon kung sino ang may hawak ng bukas na pagsusuri ng bersiyong ito.
+Isinumite para suriin
+Walang naisumite para suriin.
+Mga kinakailangan sa pagsusuri na bukas pa: {count}
+Hindi mabasa sa ngayon ang mga kinakailangan sa pagsusuri ng bersiyong ito. I-load muli ang pahina.
+Ang kailangan ng bersiyong ito, at ang nasuri na
+Mga tsek na pumasa: {passed} sa {all}
+Nasa Ingles muna ang dalawang panel sa ibaba.
+Talaan ng mga tagasuri
+Iatas sa isang tagasuri
+Tagasuri
+Tagasuring walang pangalan
+Uri ng pagsusuri
+Teknikal
+Pang-iskolar
+Iatas
+Ginagawa…
+Naiatas na. Makikita ito ng tagasuri sa sarili niyang pahina ng pagsusuri, at maaari niya itong tanggapin o tanggihan.
+Mag-sign in muna ulit.
+Mga kawani lang ang nag-aatas ng pagsusuri. Walang nabago.
+Pumili muna ng tagasuri.
+Ang tagasuring iyon ang sumulat ng bersiyong ito, at walang sinumang nagiging pang-iskolar na tagasuri ng sarili niyang kurso. Pumili ng ibang tagasuri.
+Hindi na beripikadong tagasuri ang taong iyon. Walang naiatas. I-load muli ang pahina.
+Hindi maaaring suriin ng tagasuring iyon ang isang paksang hinihingi ng bersiyong ito, para sa uring ito ng pagsusuri. Pumili ng ibang tagasuri, o ibigay muna ang paksa sa talaan ng mga tagasuri.
+May deklarasyon sa talaan ng mga tagasuri na humahadlang sa pag-aatas ng bersiyong ito sa tagasuring iyon. Pumili ng ibang tagasuri.
+Hawak na ng tagasuring iyon ang bersiyong ito nang bukas para sa uring ito ng pagsusuri. Walang naiatas sa ikalawang pagkakataon.
+Wala na ang bersiyong iyon o ang tagasuring iyon. I-load muli ang pahina.
+Hindi ito naiatas. I-load muli ang pahina para makita kung ano ang naghihintay.
+Walang makapagsasabi kung naiatas iyon. I-load muli ang pahina at tingnan kung sino ang may hawak ng bukas na pagsusuri ng bersiyong ito bago ito iatas ulit.
+### uz
+Boshqaruv
+Taqrizlarni biriktirish
+Taqrizchini kutayotgan kurslar. Taqrizni topshirish xodimlarning qarori: taqrizchi kursni oʻzi ola olmaydi, oʻqituvchi esa kursini kim taqriz qilishini tanlay olmaydi.
+Taqrizga yuborilgan: {count}
+Tasdiqlangan taqrizchilar: {count}
+Hali hech kim tasdiqlangan taqrizchi emas, shuning uchun quyidagilarning hech birini topshirib boʻlmaydi. Kishi oʻzi, oʻzining taqriz sahifasida ariza beradi va taqrizchilar roʻyxatida tekshiriladi; xodimlar boshqa birovni taqrizchi qila olmaydi.
+Taqrizga yuborilgan kurslarni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Birozdan soʻng qayta urinib koʻring.
+Roʻyxatni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Birozdan soʻng qayta urinib koʻring.
+Biror kurs yangi taqrizni kutayotgan-kutmayotganini oʻqib boʻlmadi. Quyidagi roʻyxatni toʻliq deb hisoblashdan oldin sahifani qayta yuklang.
+Yangi taqrizni kutmoqda: {count}
+Bularni maʼqullagan taqrizchi keyin toʻxtatib qoʻyildi, shuning uchun oʻsha maʼqullash chetga qoʻyildi va endi hisobga olinmaydi. Har biriga boshqa tasdiqlangan taqrizchining taqrizi kerak. Allaqachon nashr etilgan kurs bu orada nashr etilganicha qoladi; uni olib tashlash sizning qaroringiz, hech bir taqriz buni qilmaydi.
+Shulardan taqrizga yuborilgan va quyidagi roʻyxatda belgilangan versiyalar: {count}
+Sarlavhasini oʻqib boʻlmagan kurs
+{number}-versiya
+Nashr etilgan va hamon nashrda
+Maʼqullangan, nashr qilinmagan
+Taqrizchi toʻxtatib qoʻyilgani uchun chetga qoʻyilgan maʼqullashlar: {count}
+Hamon kuchda boʻlgan maʼqullashlar: {standing}. Kerak: {needed}
+Qayta ochilgan taqriz talablari, har biriga oʻz fanini taqriz qila oladigan taqrizchi kerak: {count}
+Bu versiyani qaytargan yoki rad etgan taqrizchilar: {count}
+U hamon nashrda: uni sizdan boshqa hech narsa olib tashlamaydi.
+U joyidan qoʻzgʻatilmagan.
+Topshirilgan va hamon ochiq taqrizlar: {count}
+Bu versiyaning ochiq taqrizi hech kimda yoʻq.
+Bu versiyaning ochiq taqrizi kimda ekanini hozir oʻqib boʻlmadi.
+Taqrizga yuborilgan
+Taqrizga hech narsa yuborilmagan.
+Hamon ochiq taqriz talablari: {count}
+Bu versiyaning taqriz talablarini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
+Bu versiyaga nima kerak va nimalar tekshirilgan
+Oʻtgan tekshiruvlar: {all} dan {passed}
+Quyidagi ikki panel hozircha ingliz tilida.
+Taqrizchilar roʻyxati
+Taqrizchiga topshirish
+Taqrizchi
+Ismsiz taqrizchi
+Taqriz turi
+Texnik
+Ilmiy
+Topshirish
+Bajarilmoqda…
+Topshirildi. Taqrizchi uni oʻzining taqriz sahifasida topadi va qabul qilishi yoki rad etishi mumkin.
+Avval qayta kiring.
+Taqrizni faqat xodimlar topshiradi. Hech narsa oʻzgarmadi.
+Avval taqrizchini tanlang.
+Bu versiyani oʻsha taqrizchi yozgan, hech kim esa oʻz kursining ilmiy taqrizchisi boʻlmaydi. Boshqa taqrizchini tanlang.
+U kishi endi tasdiqlangan taqrizchi emas. Hech narsa topshirilmadi. Sahifani qayta yuklang.
+Oʻsha taqrizchi bu taqriz turida ushbu versiya talab qiladigan fanni taqriz qila olmaydi. Boshqa taqrizchini tanlang yoki avval taqrizchilar roʻyxatida unga oʻsha fanni bering.
+Taqrizchilar roʻyxatidagi bayonot bu versiyani oʻsha taqrizchiga topshirishga toʻsiq boʻladi. Boshqa taqrizchini tanlang.
+Oʻsha taqrizchida bu versiya ushbu taqriz turi uchun allaqachon ochiq. Ikkinchi marta hech narsa topshirilmadi.
+Oʻsha versiya yoki oʻsha taqrizchi endi yoʻq. Sahifani qayta yuklang.
+Topshirilmadi. Nima kutayotganini koʻrish uchun sahifani qayta yuklang.
+Bu topshirilgan-topshirilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va qayta topshirishdan oldin bu versiyaning ochiq taqrizi kimda ekaniga qarang.
+### kk
+Әкімшілік
+Рецензияларды тағайындау
+Рецензентті күтіп тұрған курстар. Рецензияны тапсыру – қызметкерлердің шешімі: рецензент курсты өзі ала алмайды, ал мұғалім өз курсын кім рецензиялайтынын таңдай алмайды.
+Рецензияға жіберілген: {count}
+Расталған рецензенттер: {count}
+Әзірге ешкім расталған рецензент емес, сондықтан төмендегілердің ешқайсысын тапсыруға болмайды. Адам өзі, өзінің рецензия бетінде өтінім береді және рецензенттер тізілімінде тексеріледі; қызметкерлер басқа біреуді рецензент ете алмайды.
+Рецензияға жіберілген курстарды қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Сәлден кейін қайталап көріңіз.
+Тізілімді қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Сәлден соң қайталап көріңіз.
+Қандай да бір курстың жаңа рецензияны күтіп тұрған-тұрмағанын оқу мүмкін болмады. Төмендегі тізімді толық деп санамас бұрын бетті қайта жүктеңіз.
+Жаңа рецензияны күтуде: {count}
+Бұларды мақұлдаған рецензент кейін тоқтатыла тұрды, сондықтан сол мақұлдау шетке қойылды және енді есепке алынбайды. Әрқайсысына басқа расталған рецензенттің рецензиясы қажет. Бұрыннан жарияланған курс осы аралықта жарияланған күйінде қалады; оны алып тастау – сіздің шешіміңіз, ешбір рецензия мұны істемейді.
+Солардың ішінде рецензияға жіберілген және төмендегі тізімде белгіленген нұсқалар: {count}
+Тақырыбын оқу мүмкін болмаған курс
+{number}-нұсқа
+Жарияланған және әлі де жарияланып тұр
+Мақұлданған, жарияланбаған
+Рецензент тоқтатыла тұрғандықтан шетке қойылған мақұлдаулар: {count}
+Әлі күшінде тұрған мақұлдаулар: {standing}. Қажет: {needed}
+Қайта ашылған рецензия талаптары, әрқайсысына өз пәнін рецензиялай алатын рецензент қажет: {count}
+Осы нұсқаны қайтарған немесе қабылдамаған рецензенттер: {count}
+Ол әлі де жарияланып тұр: оны сізден басқа ештеңе алып тастамайды.
+Ол орнынан қозғалған жоқ.
+Тапсырылған және әлі ашық рецензиялар: {count}
+Осы нұсқаның ашық рецензиясы ешкімде жоқ.
+Осы нұсқаның ашық рецензиясы кімде екенін қазір оқу мүмкін болмады.
+Рецензияға жіберілген
+Рецензияға ештеңе жіберілген жоқ.
+Әлі ашық рецензия талаптары: {count}
+Осы нұсқаның рецензия талаптарын қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
+Бұл нұсқаға не керек және не тексерілген
+Өткен тексерулер: {all} ішінен {passed}
+Төмендегі екі панель әзірге ағылшын тілінде.
+Рецензенттер тізілімі
+Рецензентке тапсыру
+Рецензент
+Аты жоқ рецензент
+Рецензия түрі
+Техникалық
+Ғылыми
+Тапсыру
+Орындалып жатыр…
+Тапсырылды. Рецензент оны өзінің рецензия бетінен табады және оны қабылдай немесе одан бас тарта алады.
+Алдымен қайта кіріңіз.
+Рецензияны тек қызметкерлер тапсырады. Ештеңе өзгерген жоқ.
+Алдымен рецензентті таңдаңыз.
+Осы нұсқаны сол рецензент жазған, ал ешкім өз курсының ғылыми рецензенті болмайды. Басқа рецензентті таңдаңыз.
+Ол адам енді расталған рецензент емес. Ештеңе тапсырылған жоқ. Бетті қайта жүктеңіз.
+Сол рецензент рецензияның осы түрінде бұл нұсқа талап ететін пәнді рецензиялай алмайды. Басқа рецензентті таңдаңыз немесе алдымен рецензенттер тізілімінде оған сол пәнді беріңіз.
+Рецензенттер тізіліміндегі мәлімдеме осы нұсқаны сол рецензентке тапсыруға кедергі болады. Басқа рецензентті таңдаңыз.
+Сол рецензентте бұл нұсқа рецензияның осы түрі үшін онсыз да ашық тұр. Екінші рет ештеңе тапсырылған жоқ.
+Сол нұсқа немесе сол рецензент енді жоқ. Бетті қайта жүктеңіз.
+Тапсырылмады. Не күтіп тұрғанын көру үшін бетті қайта жүктеңіз.
+Мұның тапсырылған-тапсырылмағанын ешкім айта алмайды. Бетті қайта жүктеп, қайта тапсырмас бұрын осы нұсқаның ашық рецензиясы кімде екенін қараңыз.
+### az
+İdarəetmə
+Rəyləri təyin et
+Rəyçi gözləyən kurslar. Rəyi tapşırmaq əməkdaşların qərarıdır: rəyçi kursu özü götürə bilməz, müəllim isə kursuna kimin rəy verəcəyini seçə bilməz.
+Rəyə göndərilib: {count}
+Təsdiqlənmiş rəyçilər: {count}
+Hələ heç kim təsdiqlənmiş rəyçi deyil, ona görə aşağıdakıların heç biri tapşırıla bilməz. Şəxs özü, öz rəy səhifəsində müraciət edir və rəyçilər reyestrində yoxlanılır; əməkdaşlar başqasını rəyçi edə bilməz.
+Rəyə göndərilmiş kursları hazırda oxumaq mümkün olmadı. Heç nə dəyişmədi. Bir azdan yenidən cəhd edin.
+Reyestri hazırda oxumaq mümkün olmadı. Heç nə dəyişmədi. Bir azdan yenidən cəhd edin.
+Hansısa kursun yeni rəy gözləyib-gözləmədiyini oxumaq mümkün olmadı. Aşağıdakı siyahını tam saymazdan əvvəl səhifəni yenidən yükləyin.
+Yeni rəy gözləyir: {count}
+Bunları təsdiq etmiş rəyçi sonradan dayandırılıb, ona görə həmin təsdiq kənara qoyulub və artıq sayılmır. Hər birinə başqa təsdiqlənmiş rəyçinin rəyi lazımdır. Artıq dərc olunmuş kurs bu müddətdə dərc olunmuş qalır; onu götürmək sizin qərarınızdır və heç bir rəy bunu etmir.
+Bunlardan rəyə göndərilmiş və aşağıdakı siyahıda işarələnmiş versiyalar: {count}
+Başlığını oxumaq mümkün olmayan kurs
+Versiya {number}
+Dərc olunub və hələ də dərcdədir
+Təsdiqlənib, dərc olunmayıb
+Rəyçi dayandırıldığı üçün kənara qoyulmuş təsdiqlər: {count}
+Hələ qüvvədə olan təsdiqlər: {standing}. Lazımdır: {needed}
+Yenidən açılmış rəy tələbləri, hər birinə öz fənninə rəy verə bilən rəyçi lazımdır: {count}
+Bu versiyanı geri qaytarmış və ya rədd etmiş rəyçilər: {count}
+O hələ də dərcdədir: onu sizdən başqa heç nə götürmür.
+O yerindən tərpədilməyib.
+Tapşırılmış və hələ açıq olan rəylər: {count}
+Bu versiyanın açıq rəyi heç kimdə yoxdur.
+Bu versiyanın açıq rəyinin kimdə olduğunu hazırda oxumaq mümkün olmadı.
+Rəyə göndərilib
+Rəyə heç nə göndərilməyib.
+Hələ açıq olan rəy tələbləri: {count}
+Bu versiyanın rəy tələblərini hazırda oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
+Bu versiyaya nə lazımdır və nələr yoxlanılıb
+Keçilmiş yoxlamalar: {all} yoxlamadan {passed}
+Aşağıdakı iki panel hələlik ingilis dilindədir.
+Rəyçilər reyestri
+Rəyçiyə tapşırın
+Rəyçi
+Adsız rəyçi
+Rəyin növü
+Texniki
+Elmi
+Tapşırın
+İcra olunur…
+Tapşırıldı. Rəyçi onu öz rəy səhifəsində tapır və onu qəbul edə və ya ondan imtina edə bilər.
+Əvvəlcə yenidən daxil olun.
+Rəyi yalnız əməkdaşlar tapşırır. Heç nə dəyişmədi.
+Əvvəlcə rəyçi seçin.
+Bu versiyanı həmin rəyçi yazıb, heç kim isə öz kursunun elmi rəyçisi olmur. Başqa rəyçi seçin.
+Həmin şəxs artıq təsdiqlənmiş rəyçi deyil. Heç nə tapşırılmadı. Səhifəni yenidən yükləyin.
+Həmin rəyçi rəyin bu növündə bu versiyanın tələb etdiyi fənnə rəy verə bilməz. Başqa rəyçi seçin və ya əvvəlcə rəyçilər reyestrində ona həmin fənni verin.
+Rəyçilər reyestrindəki bir bəyanat bu versiyanın həmin rəyçiyə tapşırılmasına mane olur. Başqa rəyçi seçin.
+Bu versiya rəyin bu növü üçün həmin rəyçidə onsuz da açıqdır. İkinci dəfə heç nə tapşırılmadı.
+Həmin versiya və ya həmin rəyçi artıq yoxdur. Səhifəni yenidən yükləyin.
+Tapşırılmadı. Nəyin gözlədiyini görmək üçün səhifəni yenidən yükləyin.
+Bunun tapşırılıb-tapşırılmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və yenidən tapşırmazdan əvvəl bu versiyanın açıq rəyinin kimdə olduğuna baxın.
+### tg
+Маъмурият
+Супурдани бознигариҳо
+Курсҳое, ки бознигарро интизоранд. Супоридани бознигарӣ қарори кормандон аст: бознигар курсро худаш гирифта наметавонад ва муаллим интихоб карда наметавонад, ки курси ӯро кӣ бознигарӣ мекунад.
+Ба бознигарӣ фиристода шудааст: {count}
+Бознигарони тасдиқшуда: {count}
+Ҳанӯз ҳеҷ кас бознигари тасдиқшуда нест, бинобар ин ҳеҷ яке аз чизҳои поён супорида намешавад. Шахс худаш, дар саҳифаи бознигарии худ, ариза медиҳад ва дар феҳристи бознигарон тафтиш мешавад; кормандон каси дигарро бознигар карда наметавонанд.
+Курсҳои ба бознигарӣ фиристодашударо ҳоло хондан муяссар нашуд. Ҳеҷ чиз тағйир наёфт. Пас аз лаҳзае дубора кӯшиш кунед.
+Феҳристро ҳоло хондан имкон нашуд. Ҳеҷ чиз тағйир наёфт. Каме баъдтар дубора кӯшиш кунед.
+Хондан муяссар нашуд, ки оё ягон курс бознигарии навро интизор аст. Пеш аз он ки рӯйхати поёнро пурра ҳисобед, саҳифаро аз нав бор кунед.
+Бознигарии навро интизор аст: {count}
+Бознигаре, ки инҳоро тасдиқ карда буд, баъдтар боздошта шуд, бинобар ин он тасдиқ як сӯ гузошта шуд ва дигар ба ҳисоб намеравад. Ҳар яке ба бознигарии бознигари дигари тасдиқшуда ниёз дорад. Курсе, ки аллакай нашр шудааст, дар ин миён нашршуда мемонад; бардоштани он қарори шумост ва ҳеҷ бознигарӣ ин корро намекунад.
+Аз инҳо нусхаҳое, ки ба бознигарӣ фиристода шудаанд ва дар рӯйхати поён нишона шудаанд: {count}
+Курсе, ки унвонашро хондан муяссар нашуд
+Нусхаи {number}
+Нашр шудааст ва ҳанӯз дар нашр аст
+Тасдиқшуда, нашрнашуда
+Тасдиқҳое, ки бо сабаби боздошта шудани бознигар як сӯ гузошта шудаанд: {count}
+Тасдиқҳое, ки ҳанӯз эътибор доранд: {standing}. Лозим: {needed}
+Талаботи бознигарие, ки аз нав кушода шудаанд ва ҳар яке бознигареро мехоҳад, ки фанни онро бознигарӣ карда тавонад: {count}
+Бознигароне, ки ин нусхаро баргардондаанд ё рад кардаанд: {count}
+Он ҳанӯз дар нашр аст: онро ҷуз шумо ҳеҷ чиз намебардорад.
+Он аз ҷояш ҷунбонда нашудааст.
+Бознигариҳои супоридашуда ва ҳанӯз кушода: {count}
+Бознигарии кушодаи ин нусха дар дасти ҳеҷ кас нест.
+Ҳоло хондан муяссар нашуд, ки бознигарии кушодаи ин нусха дар дасти кист.
+Барои бознигарӣ пешниҳод шудааст
+Ба бознигарӣ ҳеҷ чиз фиристода нашудааст.
+Талаботи бознигарие, ки ҳанӯз кушодаанд: {count}
+Талаботи бознигарии ин нусхаро ҳоло хондан муяссар нашуд. Саҳифаро аз нав бор кунед.
+Ба ин нусха чӣ лозим аст ва чӣ тафтиш шудааст
+Санҷишҳои гузашта: {passed} аз {all}
+Ду панели поён ҳоло ба забони англисӣ мебошанд.
+Феҳристи бознигарон
+Ба бознигар супоред
+Бознигар
+Бознигари беном
+Навъи бознигарӣ
+Техникӣ
+Илмӣ
+Супоред
+Кор карда истодааст…
+Супорида шуд. Бознигар онро дар саҳифаи бознигарии худ меёбад ва метавонад онро қабул кунад ё аз он даст кашад.
+Аввал аз нав ворид шавед.
+Бознигариро танҳо кормандон месупоранд. Ҳеҷ чиз тағйир наёфт.
+Аввал бознигарро интихоб кунед.
+Ин нусхаро ҳамон бознигар навиштааст ва ҳеҷ кас бознигари илмии курси худ намешавад. Бознигари дигарро интихоб кунед.
+Он шахс дигар бознигари тасдиқшуда нест. Ҳеҷ чиз супорида нашуд. Саҳифаро аз нав бор кунед.
+Он бознигар дар ин навъи бознигарӣ фаннеро, ки ин нусха талаб мекунад, бознигарӣ карда наметавонад. Бознигари дигарро интихоб кунед ё аввал дар феҳристи бознигарон он фанро ба ӯ диҳед.
+Изҳороте дар феҳристи бознигарон намегузорад, ки ин нусха ба он бознигар супорида шавад. Бознигари дигарро интихоб кунед.
+Ин нусха барои ин навъи бознигарӣ аллакай дар дасти он бознигар кушода аст. Бори дуюм ҳеҷ чиз супорида нашуд.
+Он нусха ё он бознигар дигар нест. Саҳифаро аз нав бор кунед.
+Супорида нашуд. Саҳифаро аз нав бор кунед, то бинед, ки чӣ интизор аст.
+Ҳеҷ кас гуфта наметавонад, ки ин супорида шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз дубора супоридан нигаред, ки бознигарии кушодаи ин нусха дар дасти кист.
+### ky
+Башкаруу
+Рецензияларды дайындоо
+Рецензентти күтүп турган курстар. Рецензияны тапшыруу — кызматкерлердин чечими: рецензент курсту өзү ала албайт, ал эми мугалим курсун ким рецензиялай турганын тандай албайт.
+Рецензияга жөнөтүлгөн: {count}
+Ырасталган рецензенттер: {count}
+Азырынча эч ким ырасталган рецензент эмес, ошондуктан төмөндөгүлөрдүн эч бирин тапшырууга болбойт. Адам өзү, өзүнүн рецензия бетинде арыз берет жана рецензенттер реестринде текшерилет; кызматкерлер башка бирөөнү рецензент кыла албайт.
+Рецензияга жөнөтүлгөн курстарды азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Бир аздан кийин кайра аракет кылыңыз.
+Реестрди азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Бир аздан кийин кайра аракет кылыңыз.
+Кайсы бир курс жаңы рецензияны күтүп жатканын же күтпөй жатканын окуу мүмкүн болгон жок. Төмөндөгү тизмени толук деп эсептөөрдөн мурда баракты кайра жүктөңүз.
+Жаңы рецензияны күтүүдө: {count}
+Буларды жактырган рецензент кийин токтотулуп турган, ошондуктан ошол жактыруу четке коюлду жана мындан ары эсепке алынбайт. Ар бирине башка ырасталган рецензенттин рецензиясы керек. Мурунтан жарыяланган курс ушул аралыкта жарыяланган бойдон калат; аны алып салуу — сиздин чечимиңиз, эч бир рецензия муну кылбайт.
+Алардын ичинен рецензияга жөнөтүлгөн жана төмөндөгү тизмеде белгиленген версиялар: {count}
+Аталышын окуу мүмкүн болбогон курс
+{number}-версия
+Жарыяланган жана дагы эле жарыяланып турат
+Жактырылган, жарыялана элек
+Рецензент токтотулуп тургандыктан четке коюлган жактыруулар: {count}
+Дагы эле күчүндө турган жактыруулар: {standing}. Керек: {needed}
+Кайра ачылган рецензия талаптары, ар бирине өз предметин рецензиялай алган рецензент керек: {count}
+Бул версияны кайтарган же четке каккан рецензенттер: {count}
+Ал дагы эле жарыяланып турат: аны сизден башка эч нерсе алып салбайт.
+Ал ордунан жылдырылган жок.
+Тапшырылган жана дагы эле ачык рецензиялар: {count}
+Бул версиянын ачык рецензиясы эч кимде жок.
+Бул версиянын ачык рецензиясы кимде экенин азыр окуу мүмкүн болгон жок.
+Рецензияга жөнөтүлгөн
+Рецензияга эч нерсе жөнөтүлгөн жок.
+Дагы эле ачык рецензия талаптары: {count}
+Бул версиянын рецензия талаптарын азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
+Бул версияга эмне керек жана эмнелер текшерилген
+Өткөн текшерүүлөр: {all} ичинен {passed}
+Төмөндөгү эки панель азырынча англис тилинде.
+Рецензенттер реестри
+Рецензентке тапшыруу
+Рецензент
+Аты жок рецензент
+Рецензиянын түрү
+Техникалык
+Илимий
+Тапшыруу
+Иштеп жатат…
+Тапшырылды. Рецензент аны өзүнүн рецензия бетинен табат жана аны кабыл ала же андан баш тарта алат.
+Адегенде кайра кириңиз.
+Рецензияны кызматкерлер гана тапшырат. Эч нерсе өзгөргөн жок.
+Адегенде рецензентти тандаңыз.
+Бул версияны ошол рецензент жазган, ал эми эч ким өз курсунун илимий рецензенти болбойт. Башка рецензентти тандаңыз.
+Ал адам мындан ары ырасталган рецензент эмес. Эч нерсе тапшырылган жок. Баракты кайра жүктөңүз.
+Ошол рецензент рецензиянын бул түрүндө ушул версия талап кылган предметти рецензиялай албайт. Башка рецензентти тандаңыз же адегенде рецензенттер реестринде ага ошол предметти бериңиз.
+Рецензенттер реестриндеги билдирүү бул версияны ошол рецензентке тапшырууга тоскоол болот. Башка рецензентти тандаңыз.
+Ошол рецензентте бул версия рецензиянын ушул түрү үчүн ансыз да ачык турат. Экинчи жолу эч нерсе тапшырылган жок.
+Ошол версия же ошол рецензент мындан ары жок. Баракты кайра жүктөңүз.
+Тапшырылган жок. Эмне күтүп турганын көрүү үчүн баракты кайра жүктөңүз.
+Мунун тапшырылганын же тапшырылбаганын эч ким айта албайт. Баракты кайра жүктөп, кайра тапшыраардан мурда бул версиянын ачык рецензиясы кимде экенин караңыз.
+### tk
+Dolandyryş
+Synlary bellemek
+Synça garaşýan kurslar. Syny tabşyrmak işgärleriň kararydyr: synçy kursy özi alyp bilmeýär, mugallym bolsa kursuna kimiň syn berjegini saýlap bilmeýär.
+Syna iberilen: {count}
+Tassyklanan synçylar: {count}
+Entek hiç kim tassyklanan synçy däl, şonuň üçin aşakdakylaryň hiç birini tabşyryp bolmaýar. Adam özi, öz syn sahypasynda ýüz tutýar we synçylaryň sanawynda barlanýar; işgärler başga birini synçy edip bilmeýär.
+Syna iberilen kurslary häzir okap bolmady. Hiç zat üýtgemedi. Biraz wagtdan täzeden synanyşyň.
+Sanawy häzir okap bolmady. Hiç zat üýtgemedi. Biraz wagtdan gaýtadan synanyşyň.
+Haýsydyr bir kursuň täze syna garaşýandygyny ýa-da garaşmaýandygyny okap bolmady. Aşakdaky sanawy doly hasaplamazdan öň sahypany täzeden ýükläň.
+Täze syna garaşýar: {count}
+Bulary tassyklan synçy soň togtadyldy, şonuň üçin şol tassyklama bir gyra goýuldy we indi hasaba alynmaýar. Her birine başga bir tassyklanan synçynyň syny gerek. Eýýäm çap edilen kurs bu aralykda çap edilen ýagdaýynda galýar; ony aýyrmak siziň kararyňyz, hiç bir syn muny etmeýär.
+Şolardan syna iberilen we aşakdaky sanawda bellenen wersiýalar: {count}
+Ady okap bolmadyk kurs
+Wersiýa {number}
+Çap edilen we henizem çapda
+Tassyklanan, çap edilmedik
+Synçy togtadylandygy sebäpli bir gyra goýlan tassyklamalar: {count}
+Henizem güýjünde duran tassyklamalar: {standing}. Gerek: {needed}
+Täzeden açylan syn talaplary, her birine öz dersine syn berip bilýän synçy gerek: {count}
+Bu wersiýany yzyna gaýtaran ýa-da ret eden synçylar: {count}
+Ol henizem çapda: ony sizden başga hiç zat aýyrmaýar.
+Ol ýerinden gozgalmady.
+Tabşyrylan we henizem açyk synlar: {count}
+Bu wersiýanyň açyk syny hiç kimde ýok.
+Bu wersiýanyň açyk synynyň kimdedigini häzir okap bolmady.
+Syna iberilen
+Syna hiç zat iberilmedi.
+Henizem açyk syn talaplary: {count}
+Bu wersiýanyň syn talaplaryny häzir okap bolmady. Sahypany täzeden ýükläň.
+Bu wersiýa näme gerek we nämeler barlandy
+Geçen barlaglar: {all} sanydan {passed}
+Aşakdaky iki panel häzirlikçe iňlis dilinde.
+Synçylaryň sanawy
+Synça tabşyrmak
+Synçy
+Atsyz synçy
+Synyň görnüşi
+Tehniki
+Ylmy
+Tabşyrmak
+Işlenýär…
+Tabşyryldy. Synçy ony öz syn sahypasynda tapýar we ony kabul edip ýa-da ondan ýüz dönderip bilýär.
+Ilki täzeden giriň.
+Syny diňe işgärler tabşyrýar. Hiç zat üýtgemedi.
+Ilki synçyny saýlaň.
+Bu wersiýany şol synçy ýazdy, hiç kim bolsa öz kursunyň ylmy synçysy bolmaýar. Başga synçyny saýlaň.
+Ol adam indi tassyklanan synçy däl. Hiç zat tabşyrylmady. Sahypany täzeden ýükläň.
+Şol synçy synyň bu görnüşinde şu wersiýanyň talap edýän dersine syn berip bilmeýär. Başga synçyny saýlaň ýa-da ilki synçylaryň sanawynda oňa şol dersi beriň.
+Synçylaryň sanawyndaky bir beýannama bu wersiýany şol synça tabşyrmaga päsgel berýär. Başga synçyny saýlaň.
+Bu wersiýa synyň şu görnüşi üçin şol synçyda eýýäm açyk dur. Ikinji gezek hiç zat tabşyrylmady.
+Şol wersiýa ýa-da şol synçy indi ýok. Sahypany täzeden ýükläň.
+Tabşyrylmady. Nämäniň garaşýandygyny görmek üçin sahypany täzeden ýükläň.
+Munuň tabşyrylandygyny ýa-da tabşyrylmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we täzeden tabşyrmazdan öň bu wersiýanyň açyk synynyň kimdedigine serediň.
+### ta
+நிர்வாகம்
+மதிப்பாய்வுகளை ஒப்படைக்க
+மதிப்பாய்வாளருக்காகக் காத்திருக்கும் பாடநெறிகள். மதிப்பாய்வை ஒதுக்குவது பணியாளர்களின் முடிவு: மதிப்பாய்வாளர் ஒரு பாடநெறியைத் தாமே எடுத்துக்கொள்ள முடியாது, ஆசிரியர் தம் பாடநெறியை யார் மதிப்பாய்வு செய்வது என்று தேர்ந்தெடுக்க முடியாது.
+மதிப்பாய்வுக்குச் சமர்ப்பிக்கப்பட்டவை: {count}
+சரிபார்க்கப்பட்ட மதிப்பாய்வாளர்கள்: {count}
+இன்னும் யாரும் சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் இல்லை; எனவே கீழே உள்ள எதையும் ஒதுக்க முடியாது. ஒவ்வொருவரும் தம் சொந்த மதிப்பாய்வுப் பக்கத்தில் தாமே விண்ணப்பிக்கிறார், மதிப்பாய்வாளர் பதிவேட்டில் சரிபார்க்கப்படுகிறார்; பணியாளர்கள் வேறொருவரை மதிப்பாய்வாளராக்க முடியாது.
+மதிப்பாய்வுக்குச் சமர்ப்பிக்கப்பட்ட பாடநெறிகளை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.
+பதிவேட்டை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.
+ஏதேனும் பாடநெறி புதிய மதிப்பாய்வுக்காகக் காத்திருக்கிறதா என்று படிக்க முடியவில்லை. கீழே உள்ள பட்டியலை முழுமையானதாகக் கொள்ளும் முன் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+புதிய மதிப்பாய்வுக்காகக் காத்திருப்பவை: {count}
+இவற்றை அங்கீகரித்த மதிப்பாய்வாளர் பின்னர் இடைநிறுத்தப்பட்டார்; எனவே அந்த அங்கீகாரம் ஒதுக்கி வைக்கப்பட்டது, இனி கணக்கில் வராது. ஒவ்வொன்றுக்கும் வேறொரு சரிபார்க்கப்பட்ட மதிப்பாய்வாளரின் மதிப்பாய்வு தேவை. ஏற்கெனவே வெளியிடப்பட்ட பாடநெறி இதற்கிடையில் வெளியிடப்பட்டதாகவே இருக்கும்; அதை நீக்குவது உங்கள் முடிவு, எந்த மதிப்பாய்வும் அதைச் செய்யாது.
+இவற்றில், மதிப்பாய்வுக்குச் சமர்ப்பிக்கப்பட்டு கீழே உள்ள பட்டியலில் குறிக்கப்பட்ட பதிப்புகள்: {count}
+தலைப்பைப் படிக்க முடியாத ஒரு பாடநெறி
+பதிப்பு {number}
+வெளியிடப்பட்டது, இன்னும் வெளியீட்டில் உள்ளது
+அங்கீகரிக்கப்பட்டது, வெளியிடப்படவில்லை
+மதிப்பாய்வாளர் இடைநிறுத்தப்பட்டதால் ஒதுக்கி வைக்கப்பட்ட அங்கீகாரங்கள்: {count}
+இன்னும் நிலைத்திருக்கும் அங்கீகாரங்கள்: {standing}. தேவை: {needed}
+மீண்டும் திறக்கப்பட்ட மதிப்பாய்வுத் தேவைகள்; ஒவ்வொன்றுக்கும் அதன் பாடத்தை மதிப்பாய்வு செய்யக்கூடிய மதிப்பாய்வாளர் தேவை: {count}
+இந்தப் பதிப்பைத் திருப்பி அனுப்பிய அல்லது நிராகரித்த மதிப்பாய்வாளர்கள்: {count}
+இது இன்னும் வெளியீட்டில் உள்ளது: உங்களைத் தவிர எதுவும் இதை நீக்காது.
+இது நகர்த்தப்படவில்லை.
+ஒதுக்கப்பட்டு இன்னும் திறந்திருக்கும் மதிப்பாய்வுகள்: {count}
+இந்தப் பதிப்பின் திறந்த மதிப்பாய்வு யாரிடமும் இல்லை.
+இந்தப் பதிப்பின் திறந்த மதிப்பாய்வு யாரிடம் உள்ளது என்று இப்போது படிக்க முடியவில்லை.
+மதிப்பாய்வுக்குச் சமர்ப்பிக்கப்பட்டது
+மதிப்பாய்வுக்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.
+இன்னும் திறந்திருக்கும் மதிப்பாய்வுத் தேவைகள்: {count}
+இந்தப் பதிப்பின் மதிப்பாய்வுத் தேவைகளை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பதிப்புக்கு என்ன தேவை, என்ன சரிபார்க்கப்பட்டுள்ளது
+தேர்ச்சி பெற்ற சரிபார்ப்புகள்: {all} இல் {passed}
+கீழே உள்ள இரண்டு பலகங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.
+மதிப்பாய்வாளர் பதிவேடு
+மதிப்பாய்வாளருக்கு ஒதுக்குங்கள்
+மதிப்பாய்வாளர்
+பெயரில்லாத மதிப்பாய்வாளர்
+மதிப்பாய்வின் வகை
+தொழில்நுட்பம்
+மார்க்க அறிவு
+ஒதுக்குங்கள்
+செயல்படுகிறது…
+ஒதுக்கப்பட்டது. மதிப்பாய்வாளர் இதைத் தம் மதிப்பாய்வுப் பக்கத்தில் காண்பார்; இதை ஏற்கலாம் அல்லது மறுக்கலாம்.
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+மதிப்பாய்வைப் பணியாளர்கள் மட்டுமே ஒதுக்குகிறார்கள். எதுவும் மாற்றப்படவில்லை.
+முதலில் ஒரு மதிப்பாய்வாளரைத் தேர்ந்தெடுங்கள்.
+இந்தப் பதிப்பை எழுதியவர் அந்த மதிப்பாய்வாளரே; யாரும் தம் சொந்தப் பாடநெறியின் மார்க்க அறிவு மதிப்பாய்வாளர் ஆவதில்லை. வேறொரு மதிப்பாய்வாளரைத் தேர்ந்தெடுங்கள்.
+அந்த நபர் இனி சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் இல்லை. எதுவும் ஒதுக்கப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்த வகை மதிப்பாய்வில், இந்தப் பதிப்புக்குத் தேவையான ஒரு பாடத்தை அந்த மதிப்பாய்வாளர் மதிப்பாய்வு செய்ய முடியாது. வேறொரு மதிப்பாய்வாளரைத் தேர்ந்தெடுங்கள், அல்லது முதலில் மதிப்பாய்வாளர் பதிவேட்டில் அவருக்கு அந்தப் பாடத்தை வழங்குங்கள்.
+மதிப்பாய்வாளர் பதிவேட்டில் உள்ள ஓர் அறிவிப்பு இந்தப் பதிப்பை அந்த மதிப்பாய்வாளருக்கு ஒதுக்குவதைத் தடுக்கிறது. வேறொரு மதிப்பாய்வாளரைத் தேர்ந்தெடுங்கள்.
+இந்த வகை மதிப்பாய்வுக்காக இந்தப் பதிப்பு அந்த மதிப்பாய்வாளரிடம் ஏற்கெனவே திறந்திருக்கிறது. இரண்டாவது முறை எதுவும் ஒதுக்கப்படவில்லை.
+அந்தப் பதிப்பு அல்லது அந்த மதிப்பாய்வாளர் இனி இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இது ஒதுக்கப்படவில்லை. எவை காத்திருக்கின்றன என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அது ஒதுக்கப்பட்டதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, மீண்டும் ஒதுக்கும் முன் இந்தப் பதிப்பின் திறந்த மதிப்பாய்வு யாரிடம் உள்ளது என்று பாருங்கள்.
+### ne
+प्रशासन
+समीक्षा जिम्मा लगाउनुहोस्
+समीक्षक पर्खिरहेका कोर्सहरू। समीक्षा दिनु कर्मचारीको निर्णय हो: समीक्षकले आफैँ कोर्स लिन सक्दैन, र शिक्षकले आफ्नो कोर्सको समीक्षा कसले गर्ने भनेर रोज्न सक्दैन।
+समीक्षाका लागि पेस गरिएका: {count}
+प्रमाणित समीक्षकहरू: {count}
+अहिलेसम्म कोही पनि प्रमाणित समीक्षक छैन, त्यसैले तलका कुनै पनि कुरा दिन सकिँदैन। व्यक्तिले आफ्नै समीक्षा पृष्ठबाट आफैँ आवेदन दिन्छ र समीक्षकहरूको दर्तामा जाँचिन्छ; कर्मचारीले अरू कसैलाई समीक्षक बनाउन सक्दैनन्।
+समीक्षाका लागि पेस गरिएका कोर्सहरू अहिले पढ्न सकिएन। केही पनि परिवर्तन भएन। एकैछिनमा फेरि प्रयास गर्नुहोस्।
+दर्ता अहिले पढ्न सकिएन। केही पनि परिवर्तन भएन। केही बेरमा फेरि प्रयास गर्नुहोस्।
+कुनै कोर्स नयाँ समीक्षा पर्खिरहेको छ कि छैन पढ्न सकिएन। तलको सूचीलाई पूरा मान्नुअघि पृष्ठ फेरि लोड गर्नुहोस्।
+नयाँ समीक्षा पर्खिरहेका: {count}
+यिनलाई स्वीकृत गर्ने समीक्षक पछि निलम्बित भए, त्यसैले त्यो स्वीकृति पन्छाइयो र अब गनिँदैन। हरेकलाई अर्को प्रमाणित समीक्षकको समीक्षा चाहिन्छ। पहिले नै प्रकाशित कोर्स यस बीचमा प्रकाशित नै रहन्छ; त्यसलाई हटाउनु तपाईंको निर्णय हो, र कुनै समीक्षाले त्यो गर्दैन।
+यीमध्ये समीक्षाका लागि पेस गरिएका र तलको सूचीमा चिन्ह लगाइएका संस्करणहरू: {count}
+शीर्षक पढ्न नसकिएको कोर्स
+संस्करण {number}
+प्रकाशित, र अझै प्रकाशित छ
+स्वीकृत, अप्रकाशित
+समीक्षक निलम्बित भएकाले पन्छाइएका स्वीकृतिहरू: {count}
+अझै कायम रहेका स्वीकृतिहरू: {standing}। चाहिने: {needed}
+फेरि खुलेका समीक्षाका सर्तहरू, जसमा हरेकलाई आफ्नो विषयको समीक्षा गर्न सक्ने समीक्षक चाहिन्छ: {count}
+यो संस्करण फर्काएका वा अस्वीकार गरेका समीक्षकहरू: {count}
+यो अझै प्रकाशित छ: तपाईंबाहेक कसैले पनि यसलाई हटाउँदैन।
+यसलाई सारिएको छैन।
+दिइएका र अझै खुला समीक्षाहरू: {count}
+यो संस्करणको खुला समीक्षा कसैसँग छैन।
+यो संस्करणको खुला समीक्षा कोसँग छ भनेर अहिले पढ्न सकिएन।
+समीक्षाका लागि पेस गरिएको
+समीक्षाका लागि केही पनि पेस गरिएको छैन।
+अझै खुला समीक्षाका सर्तहरू: {count}
+यो संस्करणका समीक्षाका सर्तहरू अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो संस्करणलाई के चाहिन्छ, र के जाँचिएको छ
+पास भएका जाँचहरू: {all} मध्ये {passed}
+तलका दुई प्यानल अहिलेका लागि अङ्ग्रेजीमा छन्।
+समीक्षकहरूको दर्ता
+समीक्षकलाई दिनुहोस्
+समीक्षक
+नाम नभएको समीक्षक
+समीक्षाको प्रकार
+प्राविधिक
+इल्मी
+दिनुहोस्
+काम भइरहेको छ…
+दिइयो। समीक्षकले यसलाई आफ्नो समीक्षा पृष्ठमा भेट्छन्, र यसलाई स्वीकार गर्न वा नलिन सक्छन्।
+पहिले फेरि साइन इन गर्नुहोस्।
+समीक्षा कर्मचारीले मात्र दिन्छन्। केही पनि परिवर्तन भएन।
+पहिले एक जना समीक्षक छान्नुहोस्।
+यो संस्करण त्यही समीक्षकले लेखेका हुन्, र कोही पनि आफ्नै कोर्सको इल्मी समीक्षक हुँदैन। अर्को समीक्षक छान्नुहोस्।
+त्यो व्यक्ति अब प्रमाणित समीक्षक होइन। केही पनि दिइएन। पृष्ठ फेरि लोड गर्नुहोस्।
+त्यो समीक्षकले यस प्रकारको समीक्षामा यो संस्करणलाई चाहिने विषयको समीक्षा गर्न सक्दैनन्। अर्को समीक्षक छान्नुहोस्, वा पहिले समीक्षकहरूको दर्तामा उहाँलाई त्यो विषय दिनुहोस्।
+समीक्षकहरूको दर्तामा रहेको एउटा घोषणाले यो संस्करण त्यो समीक्षकलाई दिन रोक्छ। अर्को समीक्षक छान्नुहोस्।
+यस प्रकारको समीक्षाका लागि यो संस्करण त्यो समीक्षकसँग पहिले नै खुला छ। दोस्रो पटक केही पनि दिइएन।
+त्यो संस्करण वा त्यो समीक्षक अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो दिइएन। के पर्खिरहेको छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+यो दिइयो कि दिइएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र फेरि दिनुअघि यो संस्करणको खुला समीक्षा कोसँग छ हेर्नुहोस्।

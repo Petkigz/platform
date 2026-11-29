@@ -210,6 +210,9 @@ jobs:
       - name: Staff desk for institutions synthetic HTTP regression
         run: node scripts/admin-institutions-route-smoke.mjs
 
+      - name: Staff page that assigns reviews synthetic HTTP regression
+        run: node scripts/admin-reviews-route-smoke.mjs
+
       - name: Teaching application synthetic HTTP regression
         run: node scripts/teach-apply-route-smoke.mjs
 

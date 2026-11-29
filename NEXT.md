@@ -12739,3 +12739,63 @@ started: recitation correction, native apps, push notifications.
   triggers, not seen. The suites alone do not see the count narrowed to
   the caller's own orders (they record every order as one person); the
   races do.
+- **`/admin/reviews` is in the reader's language, and says what it could
+  not read (2026-11-29).** The page staff give a course to a reviewer from
+  (`messages/rasg.ts`, 53 sentences in twenty-seven languages, **read by no
+  speaker**), its form and its route were rewritten.
+  *What was wrong with it.* (1) The route sent the database's own sentence
+  to the browser and the form printed it: English, with a reviewer's and a
+  subject's identifiers in it. (2) A reply nobody could read was "Could not
+  assign that reviewer", a refusal said about something that may have
+  happened; a reply that was not JSON threw inside the handler and the
+  form then said nothing at all, and a request that never came back left
+  the button saying "Assigning…" for good. (3) A request that named no kind of
+  review, or a third kind, was taken to mean a scholarly one. (4) Nothing
+  on the page said whether a submitted version had already been given to
+  somebody. (5) A failed read of the submitted versions, of the reviewers
+  or of one version's requirements threw, and staff were shown the page
+  that says the site broke. (6) After assigning, the page was refreshed
+  under the reader.
+  *What it does now.* A refusal travels by name
+  (`web/src/lib/review-assign.ts`): the author as their own scholarly
+  reviewer, somebody the register no longer holds as verified, a subject
+  the reviewer may not review, a declaration that bars them, the same
+  review already open, a version or a reviewer that is gone, not staff,
+  signed out, and "it was not assigned" for anything else, whose reason
+  stays in the log. No answer from the database, a gateway's page and a
+  row that was written and did not come back are "nobody can say whether
+  that was assigned", with where to look. The kind of review must be one
+  of the two and must be said. Each version shows who has a review of it
+  open. Each list is read on its own and one that could not be read says
+  so; a count that could not be read is not printed. After assigning, the
+  form says so and offers the button again, and the page is not reloaded.
+  The two panels folded under a version (what it needs, what was checked)
+  are shared with the reviewer's and the teacher's pages and are still
+  English: they sit inside a mark that says so, and a reader of another
+  language is told.
+  *Checks.* `web/src/lib/review-assign.test.ts` (10 tests): the names are
+  chosen from the four sentences the last body of
+  `validate_review_assignment()` raises, read from the migrations, and
+  from the index, the two foreign keys and the policy by the names the
+  migrations give them, so a change to any of those fails the test; the
+  catalogue in all twenty-seven languages; the page and the form hold no
+  sentence of their own. `scripts/admin-reviews-route-smoke.mjs`, a new
+  step in CI: the real page and route against a synthetic backend, in
+  English, Arabic, Persian (every number in its digits), a held language,
+  Swahili, French and Turkish for the states, and the route's answer to
+  each refusal with none of the database's words. Eighteen deliberate
+  changes to the library, the route, the page and the form: each failed
+  the unit test, and the eleven that change what is served each failed
+  the smoke, run separately. `npm test` 3000; lint (1133 files),
+  TypeScript and the build pass; 262 workflow step names; the bundle
+  check looks for 3594 sentences in 123 scripts and finds none.
+  **Not done, and not seen:** no browser opened the form or pressed its
+  button, in any language; the page was not looked at on the hosted
+  project, where no reviewer exists yet, so no review has been assigned
+  through it there. Somebody who has a review open and is no longer among
+  the verified reviewers is counted and shown as a reviewer with no name,
+  because the page reads names only for those it may offer. The list of
+  who has a version open is as the page read it: after assigning, it is
+  not updated until the page is loaded again. The two shared panels are
+  English for every reader, and `refresh_review_requirements()` is still
+  called once for each submitted version every time the page is read.

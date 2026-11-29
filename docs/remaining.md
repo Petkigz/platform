@@ -729,6 +729,11 @@ written: not a held draft, nothing.
   what to do when nobody knows whether an order was recorded; Dari made
   from the Persian by substituting words, and looked at less than any
   other).
+  And the page that gives a course to a reviewer, `/admin/reviews`
+  (`rasg.`, 53 sentences, unreviewed; sentences about an approval set
+  aside, about a published course staying published until staff take it
+  down, about who may not review what, and about what to do when nobody
+  knows whether a review was assigned).
   For each of the nineteen languages that have something held, `/language`
   now counts 192 of 3696 sentences shown, 5.19%, and prints 5% where it
   printed 6% (3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
@@ -1254,8 +1259,11 @@ written: not a held draft, nothing.
   types it, the database keeps it, and neither this page nor the school's
   desk prints it (`seatPriceSentence()` is English and is called by no
   page).
-  **Still English:** `/admin/reviews` and the requirement panel; the
-  ijazah console.
+  **Still English:** the requirement panel and the panel of checks
+  (shared by `/admin/reviews`, `/review/[assignmentId]` and
+  `/teach/[courseId]`; on the first two they sit inside a mark that says
+  they are English, and the rest of each page is in the reader's
+  language; `/admin/reviews` since 2026-11-29); the ijazah console.
   Checked by `scripts/seats-route-smoke.mjs` on a synthetic backend in which
   every school, course, learner and code is invented: HTTP in English and
   Arabic and one held language; signed out; an account on its own and a

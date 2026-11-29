@@ -365,6 +365,15 @@ for (const [file, key] of [
   ['idir.ts', 'idir.eLastAdmin'],
   ['idir.ts', 'idir.eChanged'],
   ['idir.ts', 'idir.eUnsureOrder'],
+  // Giving a course to a reviewer (2026-11-29). The form is a script and is
+  // handed the reader's words as properties; who decides, what a set-aside
+  // approval means, that nobody reviews their own course and what to do
+  // when nobody knows whether a review was assigned must be in the page of
+  // one language and in no script.
+  ['rasg.ts', 'rasg.lede'],
+  ['rasg.ts', 'rasg.asideWhy'],
+  ['rasg.ts', 'rasg.eAuthor'],
+  ['rasg.ts', 'rasg.eUnsure'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

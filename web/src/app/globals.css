@@ -2949,6 +2949,17 @@ p.support-small { margin: 0; }
 .idir-change > .pcon-fields { margin-top: 0.5rem; }
 .idir-page .pcon-fields > p { margin: 0; }
 
+/* Giving a course to a reviewer (`/admin/reviews`, 2026-11-29), laid out as
+   the panel page is. The two panels inside a version are English and keep
+   their own direction; the box that holds them may scroll sideways rather
+   than widen a narrow page. */
+.rasg-page > h1 { overflow-wrap: anywhere; }
+.rasg-head { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+.rasg-list { margin: 0; padding-inline-start: 1.25rem; }
+.rasg-needs > summary { cursor: pointer; font-weight: 600; }
+.rasg-needs > summary > .panel-facts { display: inline-flex; font-size: inherit; }
+.rasg-needs > div { margin-top: 0.75rem; max-width: 100%; overflow-x: auto; }
+
 /* --------------------------------------------------------------------------
    The review queue and a reviewer's place on the register (`/review`),
    2026-11-27. These were inline styles while the page was English only.

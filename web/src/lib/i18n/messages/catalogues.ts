@@ -97,6 +97,7 @@ import { PCON } from './pcon.ts';
 import { RREG } from './rreg.ts';
 import { CRQ } from './crq.ts';
 import { IDIR } from './idir.ts';
+import { RASG } from './rasg.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -978,6 +979,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   CRQ,
   // The staff desk for institutions (`/admin/institutions`), on the same rule.
   IDIR,
+  // The staff page that gives a course to a reviewer (`/admin/reviews`), on the same rule.
+  RASG,
 );
 
 /**

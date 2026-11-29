@@ -128,15 +128,16 @@ test('staff are told what suspending does before they do it, and are shown what 
   const reviewers = source('../app/admin/reviewers/page.tsx');
   assert.match(reviewers, /\{runsRegister && <li data-rreg-rule="suspends">\{t\('rreg\.stSuspends'\)\}<\/li>\}/);
   const reviews = source('../app/admin/reviews/page.tsx');
-  assert.match(reviews, /awaiting = await fetchAwaitingReReview\(supabase\);/);
+  assert.match(reviews, /readOrNull<AwaitingReReview\[\]>\('the versions awaiting a fresh review', \(\) => fetchAwaitingReReview\(supabase\)\)/);
   // Unread is said, not shown as an empty list; a submitted version is marked where it already is.
-  assert.match(reviews, /\{awaiting === null && \(\s*<div className="notice error" role="alert"[^>]*data-rereview="unread">/);
+  assert.match(reviews, /\{awaiting === null && \(\s*<div className="notice error" role="alert"[^>]*data-rereview="unread">\{t\('rasg\.asideUnread'\)\}/);
   assert.match(reviews, /const elsewhere = \(awaiting \?\? \[\]\)\.filter\(\(row\) => row\.status !== 'submitted'\);/);
-  assert.match(reviews, /\{setAside\.has\(v\.id\) \? <ReReviewFacts row=\{setAside\.get\(v\.id\)!\} \/> : null\}/);
+  assert.match(reviews, /\{setAside\.has\(v\.id\) \? facts\(setAside\.get\(v\.id\)!\) : null\}/);
   // A version that is not submitted can be given to a reviewer from here, and from nowhere else.
-  assert.match(reviews, /<AssignForm versionId=\{row\.id\} courseTitle=\{row\.courseTitle\} reviewers=\{reviewers\} \/>/);
-  assert.match(reviews, /Published, and still published/);
-  assert.match(reviews, /data-rereview-against/);
+  assert.match(reviews, /\{elsewhere\.map\(\(row\) => \([\s\S]*?<AssignForm versionId=\{row\.id\} reviewers=\{offered\} words=\{words\} \/>/);
+  assert.match(reviews, /row\.status === 'published' \? t\('rasg\.stPublished'\) : t\('rasg\.stApproved'\)/);
+  assert.equal(en['rasg.stPublished'], 'Published, and still published');
+  assert.match(reviews, /<li data-rereview-against>\s*<strong>\{t\('rasg\.fAgainst', \{ count: n\(row\.decisionsAgainst\) \}\)\}<\/strong>\{' '\}\s*\{row\.status === 'published' \? t\('rasg\.fStillPublished'\) : t\('rasg\.fNotMoved'\)\}/);
 });
 
 test('the two sentences are written in every language, say something of their own, and keep the conventions', () => {

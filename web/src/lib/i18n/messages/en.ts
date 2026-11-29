@@ -4872,6 +4872,79 @@ export const en = {
   'idir.eUnsure': 'We could not confirm that this was done. Open this page again to see.',
   'idir.eUnsureOrder':
     'We do not know whether the order was recorded. Look at the list below before you record it again: if it is there, it was recorded.',
+
+  // Giving a course to a reviewer (`/admin/reviews`), in the reader's
+  // language since 2026-11-29. A count follows a colon, so that no word has
+  // to agree with it. What the database says in its own words is not here: a
+  // refusal reaches the reader as one of the `rasg.e…` sentences.
+  'rasg.eyebrow': 'Administration',
+  'rasg.title': 'Assign reviews',
+  'rasg.lede':
+    'Courses waiting for a reviewer. Assigning one is a decision for staff: a reviewer cannot take a course for themselves, and a teacher cannot choose who reviews theirs.',
+  'rasg.nSubmitted': 'Submitted for review: {count}',
+  'rasg.nVerified': 'Verified reviewers: {count}',
+  'rasg.noneVerified':
+    'Nobody is a verified reviewer yet, so nothing below can be assigned. A person applies for themselves, on their own review page, and is checked on the reviewer register; staff cannot make somebody else a reviewer.',
+  'rasg.unread':
+    'The courses submitted for review could not be read just now. Nothing was changed. Try again in a moment.',
+  'rasg.registerUnread':
+    'The register could not be read just now. Nothing was changed. Try again in a moment.',
+  'rasg.asideUnread':
+    'Whether any course is waiting for a fresh review could not be read. Load the page again before taking the list below for all there is.',
+  'rasg.asideHead': 'Waiting for a fresh review: {count}',
+  'rasg.asideWhy':
+    'A reviewer who approved these was suspended afterwards, so that approval was set aside and no longer counts. Each needs a review by another verified reviewer. A course already published stays published meanwhile; taking it down is your decision, and no review does it.',
+  'rasg.asideBelow': 'Of these, submitted versions marked in the list below: {count}',
+  'rasg.noTitle': 'A course whose title could not be read',
+  'rasg.version': 'Version {number}',
+  'rasg.stPublished': 'Published, and still published',
+  'rasg.stApproved': 'Approved, not published',
+  'rasg.fSetAside': 'Approvals set aside because the reviewer was suspended: {count}',
+  'rasg.fStanding': 'Approvals that still stand: {standing}. Needed: {needed}',
+  'rasg.fOpenReq':
+    'Review requirements open again, each needing a reviewer who may review its subject: {count}',
+  'rasg.fAgainst': 'Reviewers who have returned or rejected this version: {count}',
+  'rasg.fStillPublished': 'It is still published: nothing takes it down but you.',
+  'rasg.fNotMoved': 'It has not been moved.',
+  'rasg.open': 'Reviews assigned and still open: {count}',
+  'rasg.noneOpen': 'Nobody has a review of this version open.',
+  'rasg.openUnread': 'Who has a review of this version open could not be read just now.',
+  'rasg.subHead': 'Submitted for review',
+  'rasg.none': 'Nothing has been submitted for review.',
+  'rasg.reqOpen': 'Review requirements still open: {count}',
+  'rasg.needsUnread':
+    'The review requirements of this version could not be read just now. Load the page again.',
+  'rasg.needs': 'What this version needs, and what has been checked',
+  'rasg.checks': 'Checks passed: {passed} of {all}',
+  'rasg.english': 'The two panels below are in English for now.',
+  'rasg.regLink': 'Reviewer register',
+  'rasg.assign': 'Assign a reviewer',
+  'rasg.reviewer': 'Reviewer',
+  'rasg.unnamed': 'Unnamed reviewer',
+  'rasg.scope': 'Kind of review',
+  'rasg.scopeTechnical': 'Technical',
+  'rasg.scopeScholarly': 'Scholarly',
+  'rasg.submit': 'Assign',
+  'rasg.working': 'Working…',
+  'rasg.done':
+    'Assigned. The reviewer finds it on their review page, and may accept it or decline it.',
+  'rasg.eSignedOut': 'Sign in again first.',
+  'rasg.eNotYours': 'Only staff assign a review. Nothing was changed.',
+  'rasg.eChoose': 'Choose a reviewer first.',
+  'rasg.eAuthor':
+    'That reviewer wrote this version, and nobody is the scholarly reviewer of their own course. Choose another reviewer.',
+  'rasg.eNotActive':
+    'That person is not a verified reviewer any more. Nothing was assigned. Load the page again.',
+  'rasg.eNotAuthorised':
+    'That reviewer may not review a subject this version requires, for this kind of review. Choose another reviewer, or grant the subject on the reviewer register first.',
+  'rasg.eConflict':
+    'A declaration on the reviewer register bars that reviewer from this version. Choose another reviewer.',
+  'rasg.eAlready':
+    'That reviewer already has this version open for this kind of review. Nothing was assigned a second time.',
+  'rasg.eGone': 'That version or that reviewer is no longer there. Load the page again.',
+  'rasg.eRefused': 'It was not assigned. Load the page again to see what is waiting.',
+  'rasg.eUnsure':
+    'Nobody can say whether that was assigned. Load the page again and look at who has this version open before assigning it again.',
 } as const;
 
 export type MessageKey = keyof typeof en;

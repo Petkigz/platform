@@ -1,20 +1,63 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
+import { LOCALE_COOKIE, chooseLocale, formatNumber, languageShownFor, translator } from '@/lib/i18n';
 import {
   fetchAssignableReviewers,
   fetchAwaitingReReview,
+  fetchOpenAssignments,
   fetchPendingVersions,
   fetchSubjectOptions,
   type AwaitingReReview,
+  type OpenAssignment,
+  type PendingVersion,
+  type Reviewer,
 } from '@/lib/review';
+import {
+  ASSIGN_REFUSALS,
+  ASSIGN_REFUSAL_KEY,
+  ASSIGN_SCOPES,
+  ASSIGN_SCOPE_KEY,
+  type AssignRefusal,
+  type AssignScope,
+  type AssignWords,
+} from '@/lib/review-assign';
 import { fetchVersionReviewState } from '@/lib/review-requirements';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
 import { VersionChecks } from '@/app/_shared/version-checks';
 import { AssignForm } from './assign-form';
 
 export const dynamic = 'force-dynamic';
+
+/** The language this page is written in for this reader, and whether that is the one they chose. */
+async function readerLanguage() {
+  const jar = await cookies();
+  const hdrs = await headers();
+  const { code: locale } = chooseLocale({
+    chosen: jar.get(LOCALE_COOKIE)?.value ?? null,
+    acceptLanguage: hdrs.get('accept-language'),
+  });
+  return { locale, shown: languageShownFor(locale, 'rasg') };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { shown } = await readerLanguage();
+  return { title: translator(shown.code)('rasg.title') };
+}
+
+/** A read that failed is `null`, with the database's sentence left in the log. */
+async function readOrNull<T>(what: string, read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch (error) {
+    console.error(`admin reviews: ${what} could not be read: ${error instanceof Error ? error.message : String(error)}`);
+    return null;
+  }
+}
 
 /**
  * Assign reviewers to submitted courses.
@@ -37,6 +80,20 @@ export const dynamic = 'force-dynamic';
  * it to another reviewer, and nothing would say that a course people are
  * learning from is waiting for a fresh review. A published version stays
  * published throughout; taking it down is a decision for a person.
+ *
+ * **In the reader's language** since 2026-11-29 (`messages/rasg.ts`), apart
+ * from the two panels inside each version, which are marked as English and
+ * said to be, to a reader of another language. A course's title and
+ * a reviewer's name are somebody's own words and are shown as written, each
+ * in its own direction. A count follows a colon and is in the reader's
+ * digits.
+ *
+ * **Each list is read on its own, and one that could not be read says so.**
+ * Until then a failed read of the submitted versions, of the reviewers or of
+ * one version's requirements threw, and staff were shown the page that says
+ * the site broke. And **who has a version open is shown**: until then
+ * nothing on this page said whether a submitted version had already been
+ * given to somebody.
  */
 export default async function AdminReviewsPage() {
   if (!isSupabaseConfigured()) redirect('/');
@@ -61,212 +118,208 @@ export default async function AdminReviewsPage() {
   ]);
   const isGovernance = governance === true || platformAdmin === true;
 
-  const [versions, reviewers, subjectOptions] = await Promise.all([
-    fetchPendingVersions(supabase),
-    fetchAssignableReviewers(supabase),
-    fetchSubjectOptions(supabase),
+  const [versions, reviewers, subjectOptions, awaiting] = await Promise.all([
+    readOrNull<PendingVersion[]>('the submitted versions', () => fetchPendingVersions(supabase)),
+    readOrNull<Reviewer[]>('the verified reviewers', () => fetchAssignableReviewers(supabase)),
+    // Only the English panel's dropdown uses these: without them it offers no subject.
+    readOrNull('the subjects', () => fetchSubjectOptions(supabase)),
+    // A list that could not be read is said to be unread, not shown as "nothing is waiting for a fresh review".
+    readOrNull<AwaitingReReview[]>('the versions awaiting a fresh review', () => fetchAwaitingReReview(supabase)),
   ]);
 
-  const states = await Promise.all(
-    versions.map((v) => fetchVersionReviewState(supabase, v.id)),
-  );
-
-  // Read on its own: a list that could not be read is said to be unread, not
-  // shown as "nothing is waiting for a fresh review".
-  let awaiting: AwaitingReReview[] | null = null;
-  try {
-    awaiting = await fetchAwaitingReReview(supabase);
-  } catch (error) {
-    console.error(`admin reviews: the versions awaiting a fresh review could not be read: ${error instanceof Error ? error.message : String(error)}`);
-  }
   const setAside = new Map((awaiting ?? []).map((row) => [row.id, row]));
   // A submitted version is in the list below, with its own form; the rest have nowhere else to be assigned from.
   const elsewhere = (awaiting ?? []).filter((row) => row.status !== 'submitted');
 
-  return (
-    <div className="container section">
-      <p className="eyebrow">
-        <Link href="/admin">Administration</Link>
-      </p>
-      <h1>Assign reviews</h1>
-      <p className="lede">
-        Courses waiting for a reviewer. Assigning one is a staff decision — a
-        reviewer cannot claim work, and a teacher cannot nominate their own.
-      </p>
+  const [states, openBy] = await Promise.all([
+    // One version whose requirements could not be read does not take the page with it.
+    Promise.all((versions ?? []).map((v) => readOrNull(`what version ${v.id} needs`, () => fetchVersionReviewState(supabase, v.id)))),
+    readOrNull('who has each version open', () =>
+      fetchOpenAssignments(supabase, [...new Set([...(versions ?? []).map((v) => v.id), ...elsewhere.map((row) => row.id)])]),
+    ),
+  ]);
 
-      <div className="stats">
-        <div>
-          <div className="n">{versions.length}</div>
-          <div className="l">Awaiting review</div>
-        </div>
-        <div>
-          <div className="n">{reviewers.length}</div>
-          <div className="l">Active reviewers</div>
-        </div>
+  const { locale, shown } = await readerLanguage();
+  const t = translator(shown.code);
+  const frame = shown.code !== locale ? { lang: shown.code, dir: shown.dir } : {};
+  const n = (value: number) => formatNumber(shown.code, value);
+
+  const words: AssignWords = {
+    assign: t('rasg.assign'),
+    reviewer: t('rasg.reviewer'),
+    unnamed: t('rasg.unnamed'),
+    scope: t('rasg.scope'),
+    scopes: Object.fromEntries(ASSIGN_SCOPES.map((name) => [name, t(ASSIGN_SCOPE_KEY[name])])) as Record<AssignScope, string>,
+    submit: t('rasg.submit'),
+    working: t('rasg.working'),
+    done: t('rasg.done'),
+    refusals: Object.fromEntries(ASSIGN_REFUSALS.map((name) => [name, t(ASSIGN_REFUSAL_KEY[name])])) as Record<AssignRefusal, string>,
+  };
+  // Only what the form shows goes to the browser: a name and the id it is chosen by.
+  const offered = (reviewers ?? []).map((r) => ({ reviewerProfileId: r.reviewerProfileId, displayName: r.displayName }));
+  const nameOf = new Map(offered.map((r) => [r.reviewerProfileId, r.displayName]));
+  const scopeWord = (scope: string) => {
+    const known = ASSIGN_SCOPES.find((name) => name === scope);
+    return known ? t(ASSIGN_SCOPE_KEY[known]) : '';
+  };
+
+  /** Who has a review of this version open: unread, nobody, or a count and the names. */
+  const open = (versionId: string) => {
+    if (openBy === null) return <p className="muted" data-rasg-open-reviews="unread">{t('rasg.openUnread')}</p>;
+    const list: OpenAssignment[] = openBy.get(versionId) ?? [];
+    if (list.length === 0) return <p className="muted" data-rasg-open-reviews="none">{t('rasg.noneOpen')}</p>;
+    return (
+      <div data-rasg-open-reviews={list.length}>
+        <p className="muted">{t('rasg.open', { count: n(list.length) })}</p>
+        <ul className="muted rasg-list">
+          {list.map((a, i) => (
+            <li key={`${a.reviewerProfileId}-${a.scope}-${i}`} className="panel-facts">
+              <bdi>{nameOf.get(a.reviewerProfileId) ?? t('rasg.unnamed')}</bdi>
+              {scopeWord(a.scope) ? <span>{scopeWord(a.scope)}</span> : null}
+            </li>
+          ))}
+        </ul>
       </div>
+    );
+  };
 
-      {reviewers.length === 0 && (
-        <div className="notice warn" style={{ marginTop: '1.5rem' }}>
-          There are no verified reviewers, so nothing below can be assigned. A
-          reviewer applies on{' '}
-          <Link href="/review">their own review page</Link> and is checked on the{' '}
-          <Link href="/admin/reviewers">reviewer register</Link> — staff cannot
-          create a profile for somebody else, and an unchecked applicant cannot be
-          assigned.
-        </div>
+  /** Where a version with an approval set aside stands, in numbers the database gave. */
+  const facts = (row: AwaitingReReview) => (
+    <ul className="muted rasg-list" data-rereview-facts>
+      <li>{t('rasg.fSetAside', { count: n(row.approvalsSetAside) })}</li>
+      <li>{t('rasg.fStanding', { standing: n(row.approvalsStanding), needed: n(row.approvalsRequired) })}</li>
+      {row.openRequirements > 0 && <li>{t('rasg.fOpenReq', { count: n(row.openRequirements) })}</li>}
+      {row.decisionsAgainst > 0 && (
+        <li data-rereview-against>
+          <strong>{t('rasg.fAgainst', { count: n(row.decisionsAgainst) })}</strong>{' '}
+          {row.status === 'published' ? t('rasg.fStillPublished') : t('rasg.fNotMoved')}
+        </li>
       )}
+    </ul>
+  );
+
+  const below = awaiting === null ? 0 : awaiting.length - elsewhere.length;
+
+  return (
+    <div className="container section pcon-page rasg-page" {...frame}>
+      <p className="eyebrow"><Link href="/admin">{t('rasg.eyebrow')}</Link></p>
+      <h1>{t('rasg.title')}</h1>
+      <p className="lede">{t('rasg.lede')}</p>
+
+      <p className="muted panel-facts" data-rasg-counts>
+        {versions !== null && <span>{t('rasg.nSubmitted', { count: n(versions.length) })}</span>}
+        {reviewers !== null && <span>{t('rasg.nVerified', { count: n(reviewers.length) })}</span>}
+      </p>
+
+      {reviewers === null ? (
+        <div className="notice error" role="alert" data-rasg-state="register-unread">{t('rasg.registerUnread')}</div>
+      ) : reviewers.length === 0 ? (
+        <div className="notice warn" data-rasg-state="nobody">
+          <p>{t('rasg.noneVerified')}</p>
+          <p><Link href="/admin/reviewers">{t('rasg.regLink')}</Link></p>
+        </div>
+      ) : null}
 
       {awaiting === null && (
-        <div className="notice error" role="alert" style={{ marginTop: '1.5rem' }} data-rereview="unread">
-          Whether any course is waiting for a fresh review could not be read. Load the page again before
-          treating the list below as complete.
-        </div>
+        <div className="notice error" role="alert" data-rereview="unread">{t('rasg.asideUnread')}</div>
       )}
 
       {awaiting !== null && awaiting.length > 0 && (
         <section data-rereview="list">
-          <div className="outline-h" style={{ marginTop: '1.75rem' }}>
-            <h3>Waiting for a fresh review</h3>
-            <span className="badge warn">{awaiting.length}</span>
+          <h2 className="rasg-head">{t('rasg.asideHead', { count: n(awaiting.length) })}</h2>
+          <p className="muted">{t('rasg.asideWhy')}</p>
+          <div className="pcon-desk">
+            {elsewhere.map((row) => (
+              <section className="card pcon-panel" key={row.id} data-rereview-version={row.status}>
+                <h3 dir="auto">{row.courseTitle || t('rasg.noTitle')}</h3>
+                <p className="muted panel-facts">
+                  <span>{t('rasg.version', { number: n(row.versionNumber) })}</span>
+                  <strong>{row.status === 'published' ? t('rasg.stPublished') : t('rasg.stApproved')}</strong>
+                  {row.courseSlug ? <span dir="ltr">/{row.courseSlug}</span> : null}
+                </p>
+                {facts(row)}
+                {open(row.id)}
+                <AssignForm versionId={row.id} reviewers={offered} words={words} />
+              </section>
+            ))}
           </div>
-          <p className="muted">
-            A reviewer who approved these was suspended afterwards, so that approval was set aside and no
-            longer counts. Each needs a review by another verified reviewer. A course that is already
-            published stays published in the meantime; retiring it is your decision, not something a
-            review does.
-          </p>
-          {elsewhere.map((row) => (
-            <div className="card" key={row.id} style={{ marginBottom: '1rem' }} data-rereview-version={row.status}>
-              <div className="outline-h" style={{ marginTop: 0 }}>
-                <h3 style={{ margin: 0 }} dir="auto">{row.courseTitle || 'A course whose title could not be read'}</h3>
-                <span className="badge neutral">Version {row.versionNumber}</span>
-                <span className={`badge ${row.status === 'published' ? 'warn' : 'neutral'}`}>
-                  {row.status === 'published' ? 'Published, and still published' : 'Approved, not published'}
-                </span>
-              </div>
-              {row.courseSlug ? <p className="meta" style={{ marginTop: '0.5rem' }}>/{row.courseSlug}</p> : null}
-              <ReReviewFacts row={row} />
-              <AssignForm versionId={row.id} courseTitle={row.courseTitle} reviewers={reviewers} />
-            </div>
-          ))}
-          {elsewhere.length < awaiting.length && (
-            <p className="muted" data-rereview="below">
-              {awaiting.length - elsewhere.length === 1
-                ? 'One more is a submitted version, marked in the list below.'
-                : `${awaiting.length - elsewhere.length} more are submitted versions, marked in the list below.`}
-            </p>
-          )}
+          {below > 0 && <p className="muted" data-rereview="below">{t('rasg.asideBelow', { count: n(below) })}</p>}
         </section>
       )}
 
-      <div className="outline-h" style={{ marginTop: '1.75rem' }}>
-        <h3>Submitted for review</h3>
-      </div>
+      <h2 className="rasg-head">{t('rasg.subHead')}</h2>
 
-      {versions.length === 0 ? (
-        <div className="empty">
-          Nothing has been submitted for review.
-        </div>
+      {versions === null ? (
+        <div className="notice error" role="alert" data-rasg-state="unread">{t('rasg.unread')}</div>
+      ) : versions.length === 0 ? (
+        <p className="muted" data-rasg-state="none">{t('rasg.none')}</p>
       ) : (
-        versions.map((v, i) => (
-          <div className="card" key={v.id} style={{ marginBottom: '1rem' }}>
-            <div className="outline-h" style={{ marginTop: 0 }}>
-              <h3 style={{ margin: 0 }}>{v.courseTitle}</h3>
-              <span className="badge neutral">Version {v.versionNumber}</span>
-              {states[i] && states[i].openRequirements > 0 && (
-                <span className="badge warn">
-                  {states[i].openRequirements} requirement{states[i].openRequirements === 1 ? '' : 's'} open
-                </span>
-              )}
-            </div>
-            <p className="meta" style={{ marginTop: '0.5rem' }}>
-              /{v.courseSlug}
-            </p>
-            {setAside.has(v.id) ? <ReReviewFacts row={setAside.get(v.id)!} /> : null}
-            <AssignForm
-              versionId={v.id}
-              courseTitle={v.courseTitle}
-              reviewers={reviewers}
-            />
-            {states[i] && (
-              <details style={{ marginTop: '0.75rem' }}>
-                <summary style={{ cursor: 'pointer', color: 'var(--green-700, #176b45)' }}>
-                  What this version needs before it can publish
-                  {states[i].latestChecks.length > 0
-                    ? ` · ${states[i].latestChecks.filter((c) => c.passed).length}/${states[i].latestChecks.length} checks passed`
-                    : ''}
-                  {states[i].assessments[0]
-                    ? ` · classified as ${states[i].assessments[0].changeClass.replace(/_/g, ' ')}`
-                    : ''}
-                </summary>
-                <div style={{ marginTop: '0.75rem' }}>
-                  <RequirementPanel
-                    versionId={v.id}
-                    requirements={states[i].requirements}
-                    subjects={subjectOptions}
-                    blockedBecause={states[i].blockedBecause}
-                    approvalsSetAside={states[i].approvalsSetAside}
-                    recountError={states[i].recountError}
-                    canRequire={isGovernance}
-                    canWaive={isGovernance}
-                  />
-                  <div style={{ marginTop: '1rem' }}>
-                    <VersionChecks
-                      versionId={v.id}
-                      latestChecks={states[i].latestChecks}
-                      checks={states[i].checks}
-                      assessments={states[i].assessments}
-                      versions={[]}
-                      canCheck={false}
-                      canAssess={isGovernance}
-                    />
-                  </div>
-                </div>
-              </details>
-            )}
-          </div>
-        ))
+        <div className="pcon-desk">
+          {versions.map((v, i) => {
+            const state = states[i] ?? null;
+            const passed = state ? state.latestChecks.filter((c) => c.passed).length : 0;
+            return (
+              <section className="card pcon-panel" key={v.id} data-rasg-version={v.id}>
+                <h3 dir="auto">{v.courseTitle || t('rasg.noTitle')}</h3>
+                <p className="muted panel-facts">
+                  <span>{t('rasg.version', { number: n(v.versionNumber) })}</span>
+                  {state && state.openRequirements > 0 && (
+                    <strong data-rasg-open-requirements>{t('rasg.reqOpen', { count: n(state.openRequirements) })}</strong>
+                  )}
+                  {v.courseSlug ? <span dir="ltr">/{v.courseSlug}</span> : null}
+                </p>
+                {setAside.has(v.id) ? facts(setAside.get(v.id)!) : null}
+                {open(v.id)}
+                <AssignForm versionId={v.id} reviewers={offered} words={words} />
+                {state === null && (
+                  <div className="notice error" role="alert" data-rasg-needs="unread">{t('rasg.needsUnread')}</div>
+                )}
+                {state && (
+                  <details className="rasg-needs">
+                    <summary>
+                      <span className="panel-facts">
+                        <span>{t('rasg.needs')}</span>
+                        {state.latestChecks.length > 0 && (
+                          <span>{t('rasg.checks', { passed: n(passed), all: n(state.latestChecks.length) })}</span>
+                        )}
+                      </span>
+                    </summary>
+                    {shown.code !== 'en' && <p className="muted">{t('rasg.english')}</p>}
+                    {/* The two panels are English, and read left to right whatever the page does. */}
+                    <div lang="en" dir="ltr">
+                      <RequirementPanel
+                        versionId={v.id}
+                        requirements={state.requirements}
+                        subjects={subjectOptions ?? []}
+                        blockedBecause={state.blockedBecause}
+                        approvalsSetAside={state.approvalsSetAside}
+                        recountError={state.recountError}
+                        canRequire={isGovernance}
+                        canWaive={isGovernance}
+                      />
+                      <div style={{ marginTop: '1rem' }}>
+                        <VersionChecks
+                          versionId={v.id}
+                          latestChecks={state.latestChecks}
+                          checks={state.checks}
+                          assessments={state.assessments}
+                          versions={[]}
+                          canCheck={false}
+                          canAssess={isGovernance}
+                        />
+                      </div>
+                    </div>
+                  </details>
+                )}
+              </section>
+            );
+          })}
+        </div>
       )}
 
-      <p style={{ marginTop: '1.5rem' }}>
-        <Link href="/admin/reviewers">Reviewer register</Link>
-        {' · '}
-        <Link href="/admin">Back to feature flags</Link>
+      <p className="muted pcon-foot">
+        <Link href="/admin/reviewers">{t('rasg.regLink')}</Link>
       </p>
     </div>
-  );
-}
-
-/** Where a version with an approval set aside stands, in numbers the database gave. */
-function ReReviewFacts({ row }: { row: AwaitingReReview }) {
-  return (
-    <ul className="muted" style={{ margin: '0.5rem 0 0.75rem', paddingInlineStart: '1.25rem' }} data-rereview-facts>
-      <li>
-        {row.approvalsSetAside === 1 ? '1 approval was set aside' : `${row.approvalsSetAside} approvals were set aside`} because
-        the reviewer was suspended. {row.approvalsStanding} of the {row.approvalsRequired} needed still{' '}
-        {row.approvalsStanding === 1 ? 'stands' : 'stand'}.
-      </li>
-      {row.openRequirements > 0 && (
-        <li>
-          {row.openRequirements === 1 ? '1 review requirement is' : `${row.openRequirements} review requirements are`} open
-          again, and {row.openRequirements === 1 ? 'needs' : 'need'} a reviewer authorised for the subject.
-        </li>
-      )}
-      {row.openReviews > 0 ? (
-        <li data-rereview-open>
-          {row.openReviews === 1 ? 'A fresh review has been given and is still open.' : `${row.openReviews} fresh reviews have been given and are still open.`}
-        </li>
-      ) : (
-        <li data-rereview-open="none">Nobody has been given a fresh review yet.</li>
-      )}
-      {row.decisionsAgainst > 0 && (
-        <li data-rereview-against>
-          <strong>
-            {row.decisionsAgainst === 1 ? 'A reviewer has returned or rejected this version.' : `${row.decisionsAgainst} reviewers have returned or rejected this version.`}
-          </strong>{' '}
-          {row.status === 'published' ? 'It is still published: nothing takes it down but you.' : 'It has not been moved.'}
-        </li>
-      )}
-    </ul>
   );
 }

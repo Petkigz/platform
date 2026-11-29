@@ -423,7 +423,7 @@ test('the panel says an approval was set aside only when there is one, and says 
   assert.match(panel, /stays set aside if\s+the reviewer is reinstated: the version needs a fresh review by another reviewer\./u);
   // Each page that shows the panel hands it the count.
   for (const [path, from] of [
-    ['../app/admin/reviews/page.tsx', 'states[i]'],
+    ['../app/admin/reviews/page.tsx', 'state'],
     ['../app/review/[assignmentId]/page.tsx', 'reviewState'],
     ['../app/teach/[courseId]/page.tsx', 'reviewState'],
   ] as const) {

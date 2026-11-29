@@ -21,6 +21,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { one, type Embedded } from './embed.ts';
+import { OPEN_ASSIGNMENT_STATUSES, assignRefusalOf, type AssignFailure, type AssignRequest } from './review-assign.ts';
 
 export type AssignmentStatus =
   | 'offered'
@@ -461,7 +462,8 @@ export async function fetchPendingVersions(
   return ((data ?? []) as unknown as Row[]).map((r) => ({
     id: r.id,
     versionNumber: r.version_number,
-    courseTitle: one(r.courses)?.title ?? 'Untitled course',
+    // No title is no title: the page says so in the reader's language.
+    courseTitle: one(r.courses)?.title ?? '',
     courseSlug: one(r.courses)?.slug ?? '',
     submittedBy: r.created_by,
   }));
@@ -524,10 +526,60 @@ export async function fetchAwaitingReReview(supabase: SupabaseClient): Promise<A
   return awaitingReReviewOf(data);
 }
 
+/** A review that is somebody's to do now: offered, accepted or in progress. */
+export type OpenAssignment = { reviewerProfileId: string; scope: string; status: string };
+
+/**
+ * Who has a review of each of these versions open, by version.
+ *
+ * For staff, who read every assignment through `cra_read`. Until 2026-11-29
+ * `/admin/reviews` showed nothing of this for a submitted version: a member
+ * of staff gave a course to a reviewer without being shown whether somebody
+ * already had it, and after a reply nobody could read had nowhere to look.
+ * A read that failed throws: an empty answer would say nobody has it.
+ */
+export async function fetchOpenAssignments(
+  supabase: SupabaseClient,
+  versionIds: readonly string[],
+): Promise<Map<string, OpenAssignment[]>> {
+  const byVersion = new Map<string, OpenAssignment[]>();
+  if (versionIds.length === 0) return byVersion;
+  const { data, error } = await supabase
+    .from('content_review_assignments')
+    .select('course_version_id, reviewer_profile_id, review_scope, assignment_status')
+    .in('course_version_id', [...versionIds])
+    .in('assignment_status', [...OPEN_ASSIGNMENT_STATUSES])
+    .order('assigned_at', { ascending: true });
+  if (error) throw new Error(error.message);
+  if (!Array.isArray(data)) throw new Error('content_review_assignments did not answer with a list');
+  for (const item of data as unknown[]) {
+    if (typeof item !== 'object' || item === null) continue;
+    const r = item as Record<string, unknown>;
+    if (typeof r.course_version_id !== 'string' || typeof r.reviewer_profile_id !== 'string') continue;
+    const list = byVersion.get(r.course_version_id) ?? [];
+    list.push({
+      reviewerProfileId: r.reviewer_profile_id,
+      scope: typeof r.review_scope === 'string' ? r.review_scope : '',
+      status: typeof r.assignment_status === 'string' ? r.assignment_status : '',
+    });
+    byVersion.set(r.course_version_id, list);
+  }
+  return byVersion;
+}
+
+/**
+ * Give one version to one reviewer, as an offer.
+ *
+ * An insert: `cra_write` admits staff only, and the trigger
+ * `validate_review_assignment()` decides the rest. What the database refuses
+ * comes back as a name (`review-assign.ts`), never as its sentence. A row
+ * that was written and did not come back is not called a refusal: nobody
+ * can say, and the page shows who has the version open.
+ */
 export async function assignReviewer(
   supabase: SupabaseClient,
-  args: { versionId: string; reviewerProfileId: string; scope: ReviewScope; assignedBy: string },
-): Promise<ReviewOutcome<{ assignmentId: string }>> {
+  args: AssignRequest & { assignedBy: string },
+): Promise<{ ok: true; assignmentId: string } | AssignFailure> {
   const { data, error } = await supabase
     .from('content_review_assignments')
     .insert({
@@ -537,25 +589,24 @@ export async function assignReviewer(
       assigned_by: args.assignedBy,
       assignment_status: 'offered',
     })
-    .select('id');
+    .select('id')
+    .then((r) => r, () => ({ data: null, error: { code: '', message: 'the request could not be made' } }));
 
   if (error) {
-    // cra_write is privileged only, so anyone else gets a policy error.
-    if (/policy|permission/i.test(error.message)) {
-      return {
-        ok: false,
-        code: 'forbidden',
-        message: 'Only platform staff can assign a reviewer.',
-      };
+    const failure = assignRefusalOf({ message: error.message, state: error.code });
+    if (failure.code === 'refused' || failure.code === 'unsure') {
+      // The reason stays in the log: it is the database's sentence, in English.
+      console.error(`admin reviews: an assignment was ${failure.code}: ${error.message}`);
     }
-    return { ok: false, code: 'rejected', message: error.message };
+    return failure;
   }
 
-  const row = (data?.[0] ?? null) as { id?: string } | null;
-  if (!row?.id) {
-    return { ok: false, code: 'rejected', message: 'The assignment was not created.' };
+  const row = (Array.isArray(data) ? data[0] : null) as { id?: unknown } | null;
+  if (typeof row?.id !== 'string' || row.id === '') {
+    console.error('admin reviews: an assignment was sent and no row came back');
+    return { ok: false, code: 'unsure' };
   }
-  return { ok: true, value: { assignmentId: row.id } };
+  return { ok: true, assignmentId: row.id };
 }
 
 // ---------------------------------------------------------------------------

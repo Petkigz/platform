@@ -1,0 +1,60 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * Giving a course to a reviewer, `/admin/reviews`: what the page is for and
+ * who decides, how many versions wait and how many reviewers are verified,
+ * the versions whose approval was set aside when their reviewer was
+ * suspended, the facts beside each version, who has it open, the form that
+ * assigns it, what came of assigning, and a sentence for each way an
+ * assignment is refused.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the other
+ * staff pages (`staff.`, `console.`, `pcon.`, `rreg.`, `crq.`, `idir.`).
+ * **Written by the people who built the site and read by no speaker.**
+ * Several of these sentences say what a member of staff can rely on: that a
+ * reviewer cannot take a course and a teacher cannot choose a reviewer, that
+ * an approval set aside no longer counts, that a published course stays
+ * published until staff withdraw it, that nobody is the scholarly reviewer
+ * of their own course, that nothing was assigned a second time, and what to
+ * do when nobody knows whether an assignment was made. A wrong one
+ * misdescribes a rule, and the last of them could have one version given to
+ * one reviewer twice over, if the database did not refuse the second.
+ * Nothing here enforces any of it: the database and the route decide,
+ * whatever the sentence says.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}`, `{standing}`, `{needed}`, `{passed}`, `{all}` and
+ * `{number}` arrive in the reader's digits.
+ *
+ * A "review", a "reviewer", "verified", "suspended", "set aside", the
+ * "register", a "subject" and "staff" are said as `rreg.` says them, since
+ * this page and the register describe one rule; a "version", "submitted"
+ * and "approved" as `pcon.` says them; a "teacher" as `ra.` says it. To
+ * "assign" is the word `rreg.noneVerified` already uses for it. French puts
+ * a no-break space before `:` and `;`. Uzbek writes oʻ and gʻ with U+02BB
+ * and the glottal mark with U+02BC. Thai has no full stops. Chinese never
+ * says 您. Dari is the Persian with the words the older parts use in
+ * Afghanistan.
+ *
+ * Sixteen sentences are copies, letter for letter, of what older parts say
+ * in every one of the languages: the eyebrow, the title (the register's
+ * link to this page), the count of verified reviewers, "the register could
+ * not be read", "Version {number}", "Approved", "Submitted for review", the
+ * heading over what a version still needs, the note that what follows is in
+ * English, the register's name, "A reviewer with no name", "Kind of
+ * review", its two kinds, "Working…" and the refusal for somebody signed
+ * out. They are copied rather than borrowed so that this part is whole on
+ * its own.
+ *
+ * Not here: a course's title and a reviewer's name are somebody's own
+ * words, in whatever language they were typed. The two panels under "what
+ * this version still needs" are shared with the reviewer's and the
+ * teacher's pages and are still in English; the page marks them as English
+ * and says so. Nothing the database says in its own words is here either: a
+ * refusal reaches the reader as one of the `rasg.e…` sentences or not at
+ * all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/rasg.txt`.
+ */
