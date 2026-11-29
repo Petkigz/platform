@@ -161,7 +161,7 @@ export default async function PanelPage() {
                 <h3 dir="auto">{row.courseTitle}</h3>
                 <p className="muted panel-facts">
                   <span>{t('panel.version', { number: n(row.versionNumber) })}</span>
-                  <bdi>{row.panelName}</bdi>
+                  <span><bdi>{row.panelName}</bdi></span>
                 </p>
                 <p className="muted">{quorumLine(row.cast, row.quorum)}</p>
 

@@ -7,11 +7,16 @@
  * direction of somebody else's vote stays hidden until the reader has voted —
  * and the controls a governance admin sees stop at opening the case.
  *
- * `outcomeProblem()` mirrors the database's refusals rather than inventing a
+ * `outcomeProblemOf()` mirrors the database's refusals rather than inventing a
  * majority rule: it checks the quorum, and it refuses a contradiction (approving
  * while more voted to reject). Which majority the owner wants — simple,
  * two-thirds, unanimity — is the owner's to state, and the screen shows the tally
  * beside the choice instead of deciding it for them.
+ *
+ * Nothing here writes a sentence (2026-11-29). Both screens, the member's
+ * (`/panel`) and the staff's (`/admin/panels`), say everything from the
+ * catalogue; this file tells them which sentence, by its key or by a name,
+ * and a word the database sends that no screen knows is not printed.
  */
 
 export type PanelTally = { approve: number; reject: number; abstain: number; cast: number };
@@ -89,90 +94,37 @@ export type MyPanelWork = {
   }[];
 };
 
-const PANEL_STATUS: Record<string, string> = {
-  active: 'Convened',
-  inactive: 'Not convened',
-  dissolved: 'Dissolved',
-};
-
-export function panelStatusLabel(status: string | null | undefined): string {
-  return PANEL_STATUS[String(status ?? '')] ?? 'Not convened';
-}
-
-export function panelMemberRole(role: string | null | undefined): string {
-  return String(role ?? '') === 'chair' ? 'Chair' : 'Member';
-}
-
-export function voteLabel(vote: string | null | undefined): string {
-  switch (String(vote ?? '')) {
-    case 'approve': return 'Approve';
-    case 'reject': return 'Reject';
-    case 'abstain': return 'Abstain';
-    default: return 'Not voted';
-  }
-}
-
 export function quorumMet(cast: number, quorum: number): boolean {
   return cast >= quorum;
 }
 
-/** "2 of 3 votes cast", and whether that is enough. */
-export function quorumSentence(cast: number, quorum: number): string {
-  const votes = `${cast} of ${quorum} ${quorum === 1 ? 'vote' : 'votes'} cast`;
-  return quorumMet(cast, quorum) ? `Quorum met — ${votes}.` : `Waiting on quorum — ${votes}.`;
-}
-
 /**
- * Why a decision cannot be recorded, in the order the database checks it.
- *
- * Returns null when the outcome may be recorded. `p_outcome` is one of
- * `approved`, `rejected`, `withdrawn`.
+ * Why a decision cannot be recorded, in the order the database checks it:
+ * the quorum first, then whether the outcome contradicts the votes. `null`
+ * when the outcome may be recorded. `outcome` is one of `approved`,
+ * `rejected`, `withdrawn`; a withdrawal contradicts nothing, and still needs
+ * the quorum.
  */
-export function outcomeProblem(
+export type PanelOutcomeProblem = 'quorumNotMet' | 'contradicts';
+
+export function outcomeProblemOf(
   outcome: string,
-  tally: PanelTally | null,
+  tally: PanelTally | null | undefined,
   quorum: number,
-): string | null {
+): PanelOutcomeProblem | null {
   const cast = Number(tally?.cast ?? 0);
-  if (cast < quorum) {
-    return `The panel has not reached its quorum: ${cast} of ${quorum} votes cast. `
-      + 'A decision cannot be recorded until enough members have voted.';
-  }
+  if (cast < quorum) return 'quorumNotMet';
   const yes = Number(tally?.approve ?? 0);
   const no = Number(tally?.reject ?? 0);
-  if (outcome === 'approved' && !(yes >= 1 && yes > no)) {
-    return `The votes do not approve this: ${yes} approve, ${no} reject. `
-      + 'Recording approval here would contradict the panel.';
-  }
-  if (outcome === 'rejected' && !(no >= 1 && no >= yes)) {
-    return `The votes do not reject this: ${yes} approve, ${no} reject. `
-      + 'Recording rejection here would contradict the panel.';
-  }
+  if (outcome === 'approved' && !(yes >= 1 && yes > no)) return 'contradicts';
+  if (outcome === 'rejected' && !(no >= 1 && no >= yes)) return 'contradicts';
   return null;
-}
-
-export function tallySentence(tally: PanelTally | null): string {
-  if (!tally || tally.cast === 0) return 'No votes cast yet.';
-  return `${tally.approve} approve · ${tally.reject} reject · ${tally.abstain} abstain`;
-}
-
-/** The version states a case may be opened against, in words. */
-export function versionLabel(status: string | null | undefined): string {
-  switch (String(status ?? '')) {
-    case 'draft': return 'draft';
-    case 'submitted': return 'submitted for review';
-    case 'approved': return 'approved, not published';
-    case 'published': return 'published';
-    case 'retired': return 'retired';
-    case 'rejected': return 'rejected';
-    default: return String(status ?? 'unknown');
-  }
 }
 
 /**
  * What a member's own page says when a vote is not recorded, by name
- * (2026-11-27). The page says each in the reader's language; the English
- * sentences of `describePanelError()` below are the staff screens'.
+ * (2026-11-27). The page says each in the reader's language; the staff
+ * screen has names of its own, `panelDeskRefusalOf()` below.
  *
  * `unsure` is not a refusal: an answer with no state (a gateway's page, a
  * connection that went) leaves nobody able to say whether the vote was
@@ -209,8 +161,9 @@ export type PanelVoteWords = {
 /** The key of a panel's state, a seat, a vote and an outcome; anything unknown reads as the cautious one. */
 export const PANEL_STATUS_KEY = { active: 'panel.convened', inactive: 'panel.notConvened', dissolved: 'panel.dissolved' } as const;
 export function panelStatusKey(status: string | null | undefined): (typeof PANEL_STATUS_KEY)[keyof typeof PANEL_STATUS_KEY] {
-  const known = PANEL_STATUS_KEY[String(status ?? '') as keyof typeof PANEL_STATUS_KEY];
-  return known ?? 'panel.notConvened';
+  const value = String(status ?? '');
+  // `hasOwn`, because every object answers to `constructor` and `toString` too.
+  return Object.hasOwn(PANEL_STATUS_KEY, value) ? PANEL_STATUS_KEY[value as keyof typeof PANEL_STATUS_KEY] : 'panel.notConvened';
 }
 export function panelSeatKey(role: string | null | undefined): 'panel.chair' | 'panel.member' {
   return String(role ?? '') === 'chair' ? 'panel.chair' : 'panel.member';
@@ -226,72 +179,195 @@ export function panelOutcomeKey(outcome: string | null | undefined): 'panel.outc
 }
 
 /**
- * A refusal from the database, in a sentence somebody can act on.
+ * The staff screen, `/admin/panels` (2026-11-29).
  *
- * The quorum sentence is written here rather than read from the database's hint
- * because PostgREST returns the message and not the hint — so the wording has to
- * name the rule and leave the number to the screen, which already has it.
+ * The limits the database holds, so that the screen can say them before it
+ * asks. They are the database's: change one there and here together.
  */
-export function describePanelError(message: string | null | undefined): string {
-  const text = String(message ?? '').trim();
-  if (text.includes('panel:not_allowed')) {
-    return 'Only the platform owner convenes or seats a panel; governance staff may open a case.';
-  }
-  if (text.includes('panel:not_enough_members')) {
-    return 'Not enough people are seated to convene this panel. Seat at least as many as the quorum.';
-  }
-  if (text.includes('panel:below_quorum')) {
-    return 'Removing this member would leave the panel below its quorum, unable to decide anything. '
-      + 'Close the panel first, or lower the quorum, and then remove them.';
-  }
-  if (text.includes('panel:quorum_not_met')) {
-    return 'The panel has not reached its quorum. A decision cannot be recorded until enough members have voted.';
-  }
-  if (text.includes('panel:outcome_contradicts_votes')) {
-    return 'That decision contradicts the votes recorded. The tally is on the case — read it before deciding.';
-  }
-  if (text.includes('panel:already_voted')) {
-    return 'You have already voted on this case. One vote each, and a vote is not edited afterwards.';
-  }
-  if (text.includes('panel:already_decided')) return 'That case has already been decided.';
-  if (text.includes('panel:not_convened')) {
-    return 'This panel is not convened, and a board that is not sitting decides nothing.';
-  }
-  if (text.includes('panel:dissolved')) return 'This panel has been dissolved.';
-  if (text.includes('panel:case_open')) {
-    return 'This version already has a case waiting for the panel.';
-  }
-  if (text.includes('panel:already_published')) {
-    return 'That version is already published. A panel decides before publication, not after it.';
-  }
-  if (text.includes('panel:appointment_required')) {
-    return 'That person has not been appointed to the board. The owner appoints a board member on the roles screen first.';
-  }
-  if (text.includes('panel:reviewer_not_active')) {
-    return 'That reviewer has not been checked yet, so there is no seat to give them.';
-  }
-  if (text.includes('panel:not_a_member')) {
-    return 'Only a seated member of the panel hearing the case may vote on it.';
-  }
-  if (text.includes('panel:reason_required')) return 'Write the reason. It is kept with the record.';
-  if (text.includes('panel:summary_required')) {
-    return 'Write what the panel decided, in a sentence — a decision nobody can read is not a record.';
-  }
-  if (text.includes('panel:quorum_invalid')) {
-    return 'A quorum is a whole number of people, at least one and at most twenty-five.';
-  }
-  if (text.includes('panel:name_required')) return 'Give the panel a name, at least three characters.';
-  if (text.includes('panel:role_invalid')) return 'A seat is a chair or a member.';
-  if (text.includes('panel:vote_invalid')) return 'A vote is approve, reject or abstain.';
-  if (text.includes('panel:outcome_invalid')) return 'A decision is approved, rejected or withdrawn.';
-  if (text.includes('panel:not_signed_in')) return 'Sign in first.';
-  if (text.includes('panel:not_found')) return 'That panel or case does not exist.';
-  if (text.includes('panel:version_not_found')) return 'That course version does not exist.';
-  if (text.includes('panel:reviewer_not_found')) return 'That reviewer does not exist.';
-  if (text.includes('panel:subject_not_found')) return 'That subject area does not exist.';
-  if (text.includes('panel:status_invalid')) return 'That is not a panel status.';
-  if (text.includes('panel:open_cases')) {
-    return 'This panel still has cases open. Close them before dissolving it.';
-  }
-  return text || 'Something went wrong. Nothing was changed.';
+export const PANEL_NAME_MIN = 3;
+export const PANEL_QUORUM_MIN = 1;
+export const PANEL_QUORUM_MAX = 25;
+export const PANEL_REASON_MIN = 3;
+export const PANEL_SUMMARY_MIN = 10;
+
+/** How many characters somebody typed, as the database counts them: blanks at the ends dropped, a letter outside the first plane once. */
+export function typedLength(text: string | null | undefined): number {
+  return [...String(text ?? '').trim()].length;
 }
+
+/**
+ * What the staff screen says when the database does not do what was asked,
+ * by name. Each name is a sentence in the catalogue (`pcon.e…`).
+ *
+ * `unsure` is not a refusal: an answer with no state (a gateway's page, a
+ * connection that went) leaves nobody able to say whether it was done.
+ * `refused` is every refusal this screen has no sentence for, among them the
+ * ones its own controls cannot ask for (a seat that is neither chair nor
+ * member, a status that is not one). The database's own sentence and its
+ * hint are never printed.
+ */
+export type PanelDeskRefusal =
+  | 'notAllowed' | 'signedOut' | 'name' | 'quorum' | 'gone' | 'dissolved' | 'alreadySeated'
+  | 'reason' | 'notSeated' | 'belowQuorum' | 'notEnough' | 'openCases' | 'notConvened'
+  | 'published' | 'caseOpen' | 'decided' | 'summary' | 'quorumNotMet' | 'contradicts'
+  | 'refused' | 'unsure';
+
+/** The database's name for a refusal, and this screen's. The longer names come first where one begins another. */
+const PANEL_DESK_REFUSALS: readonly (readonly [string, PanelDeskRefusal])[] = [
+  ['panel:not_allowed', 'notAllowed'],
+  ['panel:not_signed_in', 'signedOut'],
+  ['panel:name_required', 'name'],
+  ['panel:quorum_invalid', 'quorum'],
+  ['panel:quorum_not_met', 'quorumNotMet'],
+  ['panel:subject_not_found', 'gone'],
+  ['panel:reviewer_not_found', 'gone'],
+  ['panel:version_not_found', 'gone'],
+  ['panel:not_found', 'gone'],
+  ['panel:dissolved', 'dissolved'],
+  ['panel:already_a_member', 'alreadySeated'],
+  ['panel:reason_required', 'reason'],
+  ['panel:not_a_member', 'notSeated'],
+  ['panel:below_quorum', 'belowQuorum'],
+  ['panel:not_enough_members', 'notEnough'],
+  ['panel:open_cases', 'openCases'],
+  ['panel:not_convened', 'notConvened'],
+  ['panel:already_published', 'published'],
+  ['panel:case_open', 'caseOpen'],
+  ['panel:already_decided', 'decided'],
+  ['panel:summary_required', 'summary'],
+  ['panel:outcome_contradicts_votes', 'contradicts'],
+];
+
+export function panelDeskRefusalOf(error: { message?: string | null; code?: string | null } | null | undefined): PanelDeskRefusal {
+  const text = String(error?.message ?? '');
+  for (const [name, refusal] of PANEL_DESK_REFUSALS) {
+    // A name ends where it ends: `panel:not_found` is not the start of another.
+    if (new RegExp(`${name}(?![a-z_])`, 'u').test(text)) return refusal;
+  }
+  const state = String(error?.code ?? '');
+  // The session ran out between the page and the button.
+  if (state === 'PGRST301' || state === 'PGRST303') return 'signedOut';
+  if (state === '' || state.startsWith('08')) return 'unsure';
+  return 'refused';
+}
+
+/** The key of each refusal's sentence. */
+export const PANEL_DESK_REFUSAL_KEY = {
+  notAllowed: 'pcon.eNotAllowed',
+  signedOut: 'pcon.eSignedOut',
+  name: 'pcon.eName',
+  quorum: 'pcon.eQuorum',
+  gone: 'pcon.eGone',
+  dissolved: 'pcon.eDissolved',
+  alreadySeated: 'pcon.eAlreadySeated',
+  reason: 'pcon.eReason',
+  notSeated: 'pcon.eNotSeated',
+  belowQuorum: 'pcon.eBelowQuorum',
+  notEnough: 'pcon.eNotEnough',
+  openCases: 'pcon.eOpenCases',
+  notConvened: 'pcon.eNotConvened',
+  published: 'pcon.ePublished',
+  caseOpen: 'pcon.eCaseOpen',
+  decided: 'pcon.eDecided',
+  summary: 'pcon.eSummary',
+  quorumNotMet: 'pcon.eQuorumNotMet',
+  contradicts: 'pcon.eContradicts',
+  refused: 'pcon.eRefused',
+  unsure: 'pcon.eUnsure',
+} as const satisfies Record<PanelDeskRefusal, string>;
+
+/** A panel's state on the staff screen; anything unknown reads as the cautious one. */
+const PANEL_DESK_STATUS_KEY = { active: 'pcon.sConvened', inactive: 'pcon.sNotConvened', dissolved: 'pcon.sDissolved' } as const;
+export function panelDeskStatusKey(status: string | null | undefined): (typeof PANEL_DESK_STATUS_KEY)[keyof typeof PANEL_DESK_STATUS_KEY] {
+  const value = String(status ?? '');
+  return Object.hasOwn(PANEL_DESK_STATUS_KEY, value) ? PANEL_DESK_STATUS_KEY[value as keyof typeof PANEL_DESK_STATUS_KEY] : 'pcon.sNotConvened';
+}
+export function panelDeskSeatKey(role: string | null | undefined): 'pcon.rChair' | 'pcon.rMember' {
+  return String(role ?? '') === 'chair' ? 'pcon.rChair' : 'pcon.rMember';
+}
+/** How a member who no longer has a seat left; `null` for one who has it, and for a word this screen does not know. */
+export function panelLeftKey(status: string | null | undefined): 'pcon.mSteppedDown' | 'pcon.mRemoved' | null {
+  const value = String(status ?? '');
+  return value === 'stepped_down' ? 'pcon.mSteppedDown' : value === 'removed' ? 'pcon.mRemoved' : null;
+}
+/** The state of a course's version; `null` for one this screen has no word for. */
+const PANEL_VERSION_KEY = {
+  draft: 'pcon.vDraft',
+  submitted: 'pcon.vSubmitted',
+  approved: 'pcon.vApproved',
+  published: 'pcon.vPublished',
+  retired: 'pcon.vRetired',
+  rejected: 'pcon.vRejected',
+} as const;
+export function panelVersionKey(status: string | null | undefined): (typeof PANEL_VERSION_KEY)[keyof typeof PANEL_VERSION_KEY] | null {
+  const value = String(status ?? '');
+  return Object.hasOwn(PANEL_VERSION_KEY, value) ? PANEL_VERSION_KEY[value as keyof typeof PANEL_VERSION_KEY] : null;
+}
+/**
+ * Whether a case still waits for a decision. `deliberating` is a state the
+ * table allows and nothing sets; if a row ever holds it, the case waits.
+ */
+export function panelCaseWaits(status: string | null | undefined): boolean {
+  const value = String(status ?? '');
+  return value === 'open' || value === 'deliberating';
+}
+/** The state of a case; `null` for one this screen has no word for. */
+export function panelCaseKey(status: string | null | undefined): 'pcon.csOpen' | 'pcon.csApproved' | 'pcon.csRejected' | 'pcon.csWithdrawn' | null {
+  const value = String(status ?? '');
+  if (panelCaseWaits(value)) return 'pcon.csOpen';
+  return value === 'approved' ? 'pcon.csApproved' : value === 'rejected' ? 'pcon.csRejected' : value === 'withdrawn' ? 'pcon.csWithdrawn' : null;
+}
+
+export type PanelDeskOutcome = 'approved' | 'rejected' | 'withdrawn';
+
+/** Every sentence the staff screen's controls say, handed over by the page, numbers already written. */
+export type PanelDeskWords = {
+  working: string;
+  cancel: string;
+  /** "Reason, kept with the record": above the reason for a removal and for dissolving. */
+  why: string;
+
+  oTitle: string;
+  oBody: string;
+  oName: string;
+  oWhat: string;
+  oSubject: string;
+  oEvery: string;
+  oQuorum: string;
+  oDo: string;
+  oDone: string;
+
+  seatLabel: string;
+  seatChoose: string;
+  seatAs: string;
+  seats: { member: string; chair: string };
+  seatDo: string;
+  seatDone: string;
+  seatNobody: string;
+
+  rmOpen: string;
+  rmHow: string;
+  left: { stepped_down: string; removed: string };
+  rmDone: string;
+
+  convene: string;
+  conveneDone: string;
+  adjourn: string;
+  adjournDone: string;
+  dissolve: string;
+  dissolveWarn: string;
+  dissolveDone: string;
+
+  dOpen: string;
+  dLabel: string;
+  outcomes: Record<PanelDeskOutcome, string>;
+  dSummary: string;
+  dDone: string;
+
+  ocLabel: string;
+  ocChoose: string;
+  ocDo: string;
+  ocDone: string;
+
+  refusals: Record<PanelDeskRefusal, string>;
+};

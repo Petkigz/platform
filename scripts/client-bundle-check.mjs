@@ -339,6 +339,15 @@ for (const [file, key] of [
   ['seat.ts', 'seat.nOnce'],
   ['seat.ts', 'seat.wUsed'],
   ['seat.ts', 'seat.eUnsureIssue'],
+  // The staff page for scholarly panels (2026-11-29). Its seven controls are
+  // a script and are handed the reader's words as properties; what dissolving
+  // a panel does, that a decision contradicts the votes and what is said when
+  // nobody knows whether something was done must be in the page of one
+  // language and in no script.
+  ['pcon.ts', 'pcon.lede'],
+  ['pcon.ts', 'pcon.dissolveWarn'],
+  ['pcon.ts', 'pcon.eContradicts'],
+  ['pcon.ts', 'pcon.eBelowQuorum'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

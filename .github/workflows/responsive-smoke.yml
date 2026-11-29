@@ -444,6 +444,19 @@ jobs:
             node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-5000).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=School codes responsive test::${s}`)' "$RUNNER_TEMP/seats-responsive.log"
             exit 1
           fi
+      - name: Check the staff page for scholarly panels in four languages, and that every control says a refusal in the reader's own
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-panels-route-smoke.mjs > "$RUNNER_TEMP/admin-panels-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-panels-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-panels-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-5000).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Scholarly panels staff page responsive test::${s}`)' "$RUNNER_TEMP/admin-panels-responsive.log"
+            exit 1
+          fi
       - name: Check the page that asks to teach in three languages, and that a mistake is said under its own box
         env:
           RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs

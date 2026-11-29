@@ -4447,6 +4447,125 @@ export const en = {
     'We do not know whether the codes were made. Look at the list on this page before you try again. If it holds codes you were never shown, they were made and cannot be shown: withdraw them and write to us.',
   'seat.eUnsureVoid':
     'We could not confirm that the code was withdrawn. Look at the list on this page before you try again.',
+  // The desk staff open, seat, convene and dissolve a scholarly panel at, and
+  // open and decide its cases, on `/admin/panels` (2026-11-29). "The owner"
+  // is who `panel.` says it is; a panel that is not sitting is "adjourned" by
+  // a button and "not convened" as a state, the word the members' page uses.
+  'pcon.eyebrow': 'Administration',
+  'pcon.title': 'Scholarly panels',
+  'pcon.lede':
+    'A panel of scholars decides a question that one reviewer should not settle alone. The owner opens a panel and sets its quorum; staff open a case about a version of a course that is not published; the members vote; the chair, governance staff or the owner records the decision.',
+  'pcon.cPanels': 'Panels: {count}',
+  'pcon.cConvened': 'Convened: {count}',
+  'pcon.cWaiting': 'Cases waiting: {count}',
+  'pcon.required': "Publication waits for a panel's decision.",
+  'pcon.notRequired': "Publication does not wait for a panel's decision yet.",
+  'pcon.readOnly':
+    'You can read this page, open a case and record a decision. Only the owner opens a panel, seats its members, convenes it and dissolves it.',
+  'pcon.foot':
+    'A case is approved only when the panel has reached its quorum and more members voted to approve than to reject. While publication does not wait for a panel, none of this holds a publication up: a panel can be used before it is required. Whether publication waits is set on the controls page, with a written reason.',
+  'pcon.controls': 'Controls',
+  'pcon.unread': 'The panels could not be read just now. Nothing was changed. Try again in a moment.',
+  'pcon.none': 'No panel has been opened.',
+  'pcon.oTitle': 'Open a panel',
+  'pcon.oBody':
+    'A panel covers one subject area, or every subject if none is chosen. The quorum is the number of members who must vote before a decision can be recorded. It is yours to set; no number is suggested.',
+  'pcon.oName': 'Name of the panel',
+  'pcon.oWhat': 'What it decides, in a sentence (optional)',
+  'pcon.oSubject': 'Subject area',
+  'pcon.oEvery': 'Every subject',
+  'pcon.oQuorum': 'Quorum: how many members must vote',
+  'pcon.oDo': 'Open the panel',
+  'pcon.working': 'Working…',
+  'pcon.oDone': 'The panel is opened and is not convened yet. Seat its members, then convene it.',
+  'pcon.sConvened': 'Convened',
+  'pcon.sNotConvened': 'Not convened',
+  'pcon.sDissolved': 'Dissolved',
+  'pcon.quorum': 'Quorum: {count}',
+  'pcon.seated': 'Members seated: {count}',
+  'pcon.rChair': 'Chair',
+  'pcon.rMember': 'Member',
+  'pcon.mSteppedDown': 'Stepped down',
+  'pcon.mRemoved': 'Removed',
+  'pcon.rmOpen': 'Remove from the panel',
+  'pcon.rmHow': 'How the record says they left',
+  'pcon.why': 'Reason, kept with the record',
+  'pcon.cancel': 'Cancel',
+  'pcon.rmDone': 'That member is no longer seated.',
+  'pcon.seatLabel': 'Seat a member',
+  'pcon.seatChoose': 'Choose a reviewer…',
+  'pcon.seatAs': 'Seat them as',
+  'pcon.seatDo': 'Seat',
+  'pcon.seatDone': 'Seated. Convene the panel once enough members are seated.',
+  'pcon.seatNobody':
+    'Nobody can be seated now: no reviewer who is checked and appointed to the board is left to seat.',
+  'pcon.seatRule':
+    'Only a reviewer who has been checked, and whom the owner has appointed to the board, can be seated. The owner makes the appointment on the roles page; governance staff check a reviewer on the reviewer register.',
+  'pcon.roles': 'Roles and appointments',
+  'pcon.register': 'Reviewer register',
+  'pcon.convene': 'Convene the panel',
+  'pcon.conveneDone': 'The panel is convened. Cases can be opened and votes cast.',
+  'pcon.adjourn': 'Adjourn the panel',
+  'pcon.adjournDone':
+    'The panel is no longer sitting. Nothing can be voted on or decided until it is convened again.',
+  'pcon.dissolve': 'Dissolve the panel',
+  'pcon.dissolveWarn':
+    'A dissolved panel cannot be convened again, and nobody can be seated on it. Its cases stay on the record.',
+  'pcon.dissolveDone': 'The panel is dissolved. Its cases stay on the record.',
+  'pcon.cTitle': 'Cases',
+  'pcon.cNone': 'No case has been opened for this panel.',
+  'pcon.version': 'Version {number}',
+  'pcon.vDraft': 'Draft',
+  'pcon.vSubmitted': 'Submitted for review',
+  'pcon.vApproved': 'Approved, not published',
+  'pcon.vPublished': 'Published',
+  'pcon.vRetired': 'Retired',
+  'pcon.vRejected': 'Rejected',
+  'pcon.csOpen': 'Waiting for a decision',
+  'pcon.csApproved': 'Approved',
+  'pcon.csRejected': 'Rejected',
+  'pcon.csWithdrawn': 'Withdrawn',
+  'pcon.qMet': 'Quorum met. Votes cast: {cast}. Needed: {quorum}',
+  'pcon.qWaiting': 'Waiting on quorum. Votes cast: {cast}. Needed: {quorum}',
+  'pcon.tally': 'The votes so far. Approve: {approve}. Reject: {reject}. Abstain: {abstain}',
+  'pcon.dOpen': 'Record the decision',
+  'pcon.dLabel': "The panel's decision",
+  'pcon.dSummary': 'What was decided, in a sentence',
+  'pcon.dDone': 'The decision is recorded.',
+  'pcon.ocLabel': 'Open a case about a version',
+  'pcon.ocChoose': 'Choose a version of a course…',
+  'pcon.ocDo': 'Open the case',
+  'pcon.ocDone': 'The case is open. Seated members can vote on it now.',
+  'pcon.ocNone': 'No unpublished version is waiting for a case.',
+  'pcon.eNotAllowed':
+    'Only the owner opens a panel, seats or removes a member, and convenes, adjourns or dissolves it. Governance staff may open a case and record a decision. Nothing was changed.',
+  'pcon.eSignedOut': 'You are signed out. Sign in and try again.',
+  'pcon.eName': 'Give the panel a name of at least {min} characters.',
+  'pcon.eQuorum': 'A quorum is a whole number of members, from {min} to {max}.',
+  'pcon.eGone':
+    'That is no longer there: the panel, the person, the version or the case. Nothing was changed.',
+  'pcon.eDissolved': 'This panel has been dissolved. Nothing was changed.',
+  'pcon.eAlreadySeated': 'That person is already seated on this panel.',
+  'pcon.eReason': 'Write the reason, in at least {min} characters. It is kept with the record.',
+  'pcon.eNotSeated': 'That person is no longer seated on this panel.',
+  'pcon.eBelowQuorum':
+    'Removing this member would leave a convened panel with fewer members than its quorum, unable to decide anything. Adjourn the panel first, then remove the member.',
+  'pcon.eNotEnough':
+    'Fewer members are seated than the quorum. Seat at least as many as the quorum, then convene the panel.',
+  'pcon.eOpenCases': 'This panel still has cases waiting. Record a decision on each before dissolving it.',
+  'pcon.eNotConvened':
+    'This panel is not convened. A case is opened, voted on and decided only while it is, and only the owner convenes it.',
+  'pcon.ePublished':
+    'That version is already published or retired. A panel decides before publication, not after.',
+  'pcon.eCaseOpen': 'That version already has a case waiting for a panel.',
+  'pcon.eDecided': 'That case has already been decided.',
+  'pcon.eSummary':
+    'Write what the panel decided, in at least {min} characters. A decision nobody can read is not a record.',
+  'pcon.eQuorumNotMet':
+    'The panel has not reached its quorum. A decision cannot be recorded until enough members have voted.',
+  'pcon.eContradicts': 'That decision contradicts the votes. Read the count on the case before deciding.',
+  'pcon.eRefused': 'That could not be done. Nothing was changed.',
+  'pcon.eUnsure': 'We could not confirm that this was done. Open this page again to see.',
 } as const;
 
 export type MessageKey = keyof typeof en;

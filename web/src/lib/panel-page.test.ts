@@ -80,7 +80,8 @@ test('the page and the vote say nothing that is not in the catalogue', () => {
   const page = strip(PAGE);
   assert.match(page, /<strong dir="auto">\{panel\.name\}<\/strong>/u);
   assert.match(page, /<h3 dir="auto">\{row\.courseTitle\}<\/h3>/u);
-  assert.match(page, /<bdi>\{row\.panelName\}<\/bdi>/u);
+  // Inside a <span>: the dot between two facts is drawn by the fact, and a bare <bdi> of the other direction drew it on its far side (seen 2026-11-29).
+  assert.match(page, /<span><bdi>\{row\.panelName\}<\/bdi><\/span>/u);
   assert.match(page, /<p className="muted" dir="auto">\{row\.outcomeSummary\}<\/p>/u);
   // Work that could not be read is said to be unread, not thrown.
   assert.doesNotMatch(page, /if \(error\) throw/u);
@@ -119,6 +120,9 @@ test('a word the database sends that this page does not know is not printed', ()
   assert.equal(panelStatusKey('dissolved'), 'panel.dissolved');
   assert.equal(panelStatusKey('something_new'), 'panel.notConvened');
   assert.equal(panelStatusKey(null), 'panel.notConvened');
+  // A word every object answers to is not a state (found on 2026-11-29: it was handed back as a function).
+  assert.equal(panelStatusKey('constructor'), 'panel.notConvened');
+  assert.equal(panelStatusKey('toString'), 'panel.notConvened');
   assert.equal(panelSeatKey('chair'), 'panel.chair');
   assert.equal(panelSeatKey('anything'), 'panel.member');
   assert.equal(panelVoteKey('approve'), 'panel.approve');

@@ -93,6 +93,7 @@ import { SWITCH } from './switch.ts';
 import { TEACH } from './teach.ts';
 import { IADM } from './iadm.ts';
 import { SEAT } from './seat.ts';
+import { PCON } from './pcon.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -966,6 +967,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   IADM,
   // The desk an institution's administrators make and withdraw codes at (`/institution/seats`), on the same rule.
   SEAT,
+  // The staff page for scholarly panels (`/admin/panels`), on the same rule.
+  PCON,
 );
 
 /**

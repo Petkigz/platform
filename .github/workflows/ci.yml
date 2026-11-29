@@ -198,6 +198,9 @@ jobs:
       - name: School codes synthetic HTTP regression
         run: node scripts/seats-route-smoke.mjs
 
+      - name: Staff page for scholarly panels synthetic HTTP regression
+        run: node scripts/admin-panels-route-smoke.mjs
+
       - name: Teaching application synthetic HTTP regression
         run: node scripts/teach-apply-route-smoke.mjs
 

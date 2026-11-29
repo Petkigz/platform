@@ -145,7 +145,7 @@ try {
     '<p class="lede">The cases waiting for a decision from a panel you sit on. One vote each, and a vote is not changed afterwards. How the other members voted is shown once you have voted, so that nobody is led by the first name in the list.</p>',
     '<h2>Your panels</h2>', '<li class="card" data-panel="active"><strong dir="auto">مجلس الفقه</strong><span class="muted panel-facts"><span>Chair</span><span>Convened</span><span>Quorum: 3</span></span></li>',
     `<li class="card" data-panel="inactive"><strong dir="auto">Tafsir board ${LONG}</strong><span class="muted panel-facts"><span>Member</span><span>Not convened</span><span>Quorum: 2</span></span><p class="muted">This panel is not convened, so nothing can be decided here until the owner convenes it. That is the rule, not a fault.</p></li>`,
-    '<h2>Waiting for you</h2>', '<li class="card" data-panel-case="open"><h3 dir="auto">أحكام الطهارة</h3><p class="muted panel-facts"><span>Version 2</span><bdi>مجلس الفقه</bdi></p><p class="muted">Waiting on quorum. Votes cast: 1. Needed: 3</p><form class="panel-vote" data-panel-vote="true"><p class="muted">A vote cannot be undone.</p><fieldset><legend>Your vote</legend>',
+    '<h2>Waiting for you</h2>', '<li class="card" data-panel-case="open"><h3 dir="auto">أحكام الطهارة</h3><p class="muted panel-facts"><span>Version 2</span><span><bdi>مجلس الفقه</bdi></span></p><p class="muted">Waiting on quorum. Votes cast: 1. Needed: 3</p><form class="panel-vote" data-panel-vote="true"><p class="muted">A vote cannot be undone.</p><fieldset><legend>Your vote</legend>',
     '<span>Approve</span>', '<span>Reject</span>', '<span>Abstain</span>', '<label for="rationale-c1">Why, in a sentence (optional, kept with the case)</label>', '<button type="submit" class="btn">Cast my vote</button>',
     `<li class="card" data-panel-case="voted"><h3 dir="auto">Reading fluently ${LONG}</h3>`, '<p class="muted">Quorum met. Votes cast: 3. Needed: 3</p><p><strong>Your vote: Approve</strong></p><p class="muted">The votes so far. Approve: 2. Reject: 1. Abstain: 0</p><p class="muted">The chair, the governance team or the owner records the decision once the panel has finished.</p></li>',
     '<h2>Decided, and how you voted</h2>', '<li class="card" data-panel-decided="approved"><strong dir="auto">Tajwid basics</strong><span class="muted panel-facts"><span>Approved</span><span>Your vote: Abstain</span></span><p class="muted" dir="auto">موافَق عليها بشرط تعديل الدرس الثالث.</p></li>',
@@ -165,7 +165,7 @@ try {
     '<div class="container section panel-page">', '<a href="/learn">تعلّمي</a>', '<h1>الهيئة العلمية</h1>', '<h2>هيئاتك</h2>',
     '<strong dir="auto">مجلس الفقه</strong><span class="muted panel-facts"><span>رئيس</span><span>منعقدة</span><span>النصاب: AR3</span></span>',
     `<strong dir="auto">Tafsir board ${LONG}</strong><span class="muted panel-facts"><span>عضو</span><span>غير منعقدة</span><span>النصاب: AR2</span></span><p class="muted">هذه الهيئة غير منعقدة، فلا يُقرَّر هنا شيء حتى يعقدها المالك. هذه هي القاعدة وليست خللًا.</p>`,
-    '<h2>بانتظارك</h2>', '<span>الإصدار AR2</span><bdi>مجلس الفقه</bdi>', 'بانتظار اكتمال النصاب. الأصوات المدلى بها: AR1. المطلوب: AR3',
+    '<h2>بانتظارك</h2>', '<span>الإصدار AR2</span><span><bdi>مجلس الفقه</bdi></span>', 'بانتظار اكتمال النصاب. الأصوات المدلى بها: AR1. المطلوب: AR3',
     '<p class="muted">لا يمكن التراجع عن الصوت.</p><fieldset><legend>صوتك</legend>', '<span>موافقة</span>', '<span>رفض</span>', '<span>امتناع</span>',
     '<label for="rationale-c1">السبب في جملة (اختياري، ويُحفظ مع القضية)</label>', '<button type="submit" class="btn">أدلِ بصوتي</button>',
     'اكتمل النصاب. الأصوات المدلى بها: AR3. المطلوب: AR3', '<strong>صوتك: موافقة</strong>', 'الأصوات حتى الآن. موافقة: AR2. رفض: AR1. امتناع: AR0',
@@ -241,7 +241,8 @@ try {
         assert.equal(await tab.getByRole('button', { name: castWord, exact: true }).count(), 1, `${label}: the vote`);
         await fits(tab, width, `${label} /panel`);
         // A vote's word is on one line: a radio button given the row's width once left it a sliver.
-        const broken = await tab.evaluate(() => [...document.querySelectorAll('[data-panel-vote] fieldset label span')].filter((el) => el.getClientRects().length > 1).map((el) => el.textContent));
+        // (Measured by height since 2026-11-29: the word is a box of its own in its row, so it has one rectangle however many lines it takes, and counting rectangles could not fail.)
+        const broken = await tab.evaluate(() => [...document.querySelectorAll('[data-panel-vote] fieldset label span')].filter((el) => el.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(el).lineHeight)).map((el) => el.textContent));
         assert.deepEqual(broken, [], `${label}: a vote's word is broken across lines`);
         // A refusal under the vote must fit too.
         state.vote = 'already';

@@ -1,533 +1,619 @@
 'use client';
 
-import { useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { createClient } from '@/lib/supabase/client';
 import {
-  describePanelError,
-  outcomeProblem,
-  panelMemberRole,
-  panelStatusLabel,
-  quorumSentence,
-  tallySentence,
-  versionLabel,
-  type Panel,
-  type PanelRegister,
+  PANEL_NAME_MIN,
+  PANEL_QUORUM_MAX,
+  PANEL_QUORUM_MIN,
+  PANEL_REASON_MIN,
+  PANEL_SUMMARY_MIN,
+  outcomeProblemOf,
+  panelDeskRefusalOf,
+  typedLength,
+  type PanelDeskOutcome,
+  type PanelDeskRefusal,
+  type PanelDeskWords,
+  type PanelTally,
 } from '@/lib/panels';
-
-type Notice = { tone: 'error' | 'done'; text: string };
+import { readDigits } from '@/lib/revenue-share';
 
 /**
- * The console.
+ * The controls of the staff page for scholarly panels.
  *
- * Each control is the one the database will accept, and each refusal is shown as
- * a sentence rather than as a constraint name. Nothing here decides a majority:
- * the tally is on the case, and the outcome is the chair's to record — refused
- * only when the votes contradict it.
+ * The page draws everything that is only read, on the server, and puts one of
+ * these wherever something can be done. Each is the one act the database will
+ * accept, and each says what came of it beside itself, in the reader's
+ * language: the words are handed over once by the page (`PanelDesk`), numbers
+ * already written.
+ *
+ * What the database answers is told by its name (`panelDeskRefusalOf`) and
+ * said with the page's own sentence. Its text and its hint are never printed.
+ * An answer nobody could read is not called a refusal: the control says it
+ * could not confirm that the thing was done. After any answer the page is
+ * read again, so what is shown is what the database holds.
+ *
+ * Nothing here decides a majority. The count is on the case, and the outcome
+ * is for whoever records it to choose; no outcome is chosen for them.
  */
-export function PanelConsole({
-  register,
-  isOwner,
-  subjects,
-}: {
-  register: PanelRegister | null;
-  isOwner: boolean;
-  subjects: { id: string; name: string }[];
-}) {
-  const router = useRouter();
-  const [notice, setNotice] = useState<Notice | null>(null);
-  const [busy, setBusy] = useState(false);
 
-  const [draft, setDraft] = useState({
-    name: '', description: '', subject: '', quorum: '3',
+type Client = ReturnType<typeof createClient>;
+type Answer = { error: { message?: string | null; code?: string | null } | null };
+type Said = { tone: 'error' | 'done'; text: string };
+
+const Words = createContext<PanelDeskWords | null>(null);
+
+/** Hands the words to every control inside it. */
+export function PanelDesk({ words, children }: { words: PanelDeskWords; children: ReactNode }) {
+  return <Words.Provider value={words}>{children}</Words.Provider>;
+}
+
+/** One control's work: what it is doing, what it said last, and the one way it asks the database. */
+function useDesk() {
+  const words = useContext(Words);
+  if (!words) throw new Error('A panel control was drawn outside <PanelDesk>.');
+  const router = useRouter();
+  const inFlight = useRef(false);
+  const said = useRef<HTMLParagraphElement>(null);
+  const focusSaid = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [about, setAbout] = useState<Said | null>(null);
+
+  // A form that closes when it is done takes the keyboard's place with it; what
+  // was said takes it instead. Looked at after every drawing, not only the one
+  // that brought the sentence: the sentence is first drawn inside the form,
+  // which closes a moment later and takes that drawing of it away too (found
+  // with a browser on 2026-11-29: the keyboard was left on nothing).
+  useEffect(() => {
+    const drawn = said.current;
+    if (focusSaid.current && drawn && !drawn.closest('form')) {
+      focusSaid.current = false;
+      drawn.focus();
+    }
   });
 
-  if (!register) {
-    return (
-      <div className="notice error" style={{ maxWidth: '48rem', marginTop: '1rem' }}>
-        The panel register could not be read. Nothing has been changed.
-      </div>
-    );
+  /** Says a refusal the control found for itself, before asking. */
+  function refuse(refusal: PanelDeskRefusal) {
+    setAbout({ tone: 'error', text: words!.refusals[refusal] });
   }
 
-  async function run(
-    action: () => Promise<{ error: { message: string } | null }>,
-    done: string,
-  ) {
-    setNotice(null);
+  /** Asks once. A second press while the first is out is dropped, not sent. */
+  async function ask(call: (supabase: Client) => PromiseLike<Answer>, done: string, closes = false): Promise<boolean> {
+    if (inFlight.current) return false;
+    inFlight.current = true;
     setBusy(true);
+    setAbout(null);
+    let refusal: PanelDeskRefusal | null = null;
     try {
-      const { error } = await action();
-      if (error) {
-        setNotice({ tone: 'error', text: describePanelError(error.message) });
-        return false;
-      }
-      setNotice({ tone: 'done', text: done });
-      router.refresh();
-      return true;
+      const { error } = await call(createClient());
+      if (error) refusal = panelDeskRefusalOf(error);
     } catch {
-      setNotice({ tone: 'error', text: 'Could not reach the server. Nothing was changed.' });
-      return false;
-    } finally {
-      setBusy(false);
+      refusal = 'unsure';
     }
+    inFlight.current = false;
+    setBusy(false);
+    focusSaid.current = closes && refusal === null;
+    setAbout(refusal ? { tone: 'error', text: words!.refusals[refusal] } : { tone: 'done', text: done });
+    router.refresh();
+    return refusal === null;
   }
 
-  async function openPanel() {
-    const quorum = Number(draft.quorum);
-    if (!Number.isInteger(quorum) || quorum < 1) {
-      setNotice({ tone: 'error', text: 'A quorum is a whole number of people, at least one.' });
-      return;
+  const notice = about ? (
+    <p
+      ref={said}
+      tabIndex={-1}
+      className={about.tone === 'error' ? 'notice error' : 'notice'}
+      role={about.tone === 'error' ? 'alert' : 'status'}
+      data-pcon-said={about.tone}
+    >
+      {about.text}
+    </p>
+  ) : null;
+
+  return { words, busy, ask, refuse, notice, clear: () => setAbout(null) };
+}
+
+/** Puts the keyboard in a form's first field when the form opens, and back on what opened it when it is cancelled. */
+function useOpening(open: boolean) {
+  const first = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const cancelled = useRef(false);
+  useEffect(() => {
+    if (open) first.current?.focus();
+    else if (cancelled.current) {
+      cancelled.current = false;
+      opener.current?.focus();
     }
-    const ok = await run(
-      async () => {
-        const supabase = createClient();
-        const { error } = await supabase.rpc('open_panel', {
-          p_name: draft.name,
-          p_description: draft.description.trim() ? draft.description : null,
-          p_subject_area_id: draft.subject || null,
-          p_quorum_size: quorum,
-        });
-        return { error };
-      },
-      'The panel exists, on paper. Seat people and convene it.',
+  }, [open]);
+  return { first, opener, cancelled };
+}
+
+/** Opening a panel: its name, what it decides, its subject, and the quorum the owner sets. */
+export function OpenPanel({ subjects }: { subjects: { id: string; name: string }[] }) {
+  const { words, busy, ask, refuse, notice } = useDesk();
+  const [draft, setDraft] = useState({ name: '', what: '', subject: '', quorum: '' });
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (typedLength(draft.name) < PANEL_NAME_MIN) return refuse('name');
+    const digits = readDigits(draft.quorum);
+    const quorum = digits === null || digits === '' || digits.length > 3 ? Number.NaN : Number(digits);
+    if (!(quorum >= PANEL_QUORUM_MIN && quorum <= PANEL_QUORUM_MAX)) return refuse('quorum');
+    const done = await ask(
+      (supabase) => supabase.rpc('open_panel', {
+        p_name: draft.name.trim(),
+        p_description: draft.what.trim() ? draft.what.trim() : null,
+        p_subject_area_id: draft.subject || null,
+        p_quorum_size: quorum,
+      }),
+      words.oDone,
     );
-    if (ok) setDraft({ name: '', description: '', subject: '', quorum: '3' });
+    if (done) setDraft({ name: '', what: '', subject: '', quorum: '' });
   }
 
   return (
-    <div style={{ marginTop: '1.5rem', display: 'grid', gap: '1rem', maxWidth: '52rem' }}>
-      {notice && (
-        <div className={`notice${notice.tone === 'error' ? ' error' : ''}`}
-             role={notice.tone === 'error' ? 'alert' : 'status'}>
-          {notice.text}
-        </div>
-      )}
+    <section className="card pcon-open" data-pcon="open-panel" aria-labelledby="pcon-open-title">
+      <h2 id="pcon-open-title">{words.oTitle}</h2>
+      <p className="muted" id="pcon-open-body">{words.oBody}</p>
+      <form className="pcon-fields" onSubmit={submit} noValidate>
+        <label htmlFor="pcon-name">{words.oName}</label>
+        <input
+          id="pcon-name"
+          type="text"
+          dir="auto"
+          autoComplete="off"
+          value={draft.name}
+          onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+          disabled={busy}
+        />
+        <label htmlFor="pcon-what">{words.oWhat}</label>
+        <input
+          id="pcon-what"
+          type="text"
+          dir="auto"
+          autoComplete="off"
+          value={draft.what}
+          onChange={(event) => setDraft({ ...draft, what: event.target.value })}
+          disabled={busy}
+        />
+        <label htmlFor="pcon-subject">{words.oSubject}</label>
+        <select
+          id="pcon-subject"
+          value={draft.subject}
+          onChange={(event) => setDraft({ ...draft, subject: event.target.value })}
+          disabled={busy}
+        >
+          <option value="">{words.oEvery}</option>
+          {subjects.map((subject) => (
+            <option key={subject.id} value={subject.id}>{subject.name}</option>
+          ))}
+        </select>
+        <label htmlFor="pcon-quorum">{words.oQuorum}</label>
+        <input
+          id="pcon-quorum"
+          className="pcon-number"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          aria-describedby="pcon-open-body"
+          value={draft.quorum}
+          onChange={(event) => setDraft({ ...draft, quorum: event.target.value })}
+          disabled={busy}
+        />
+        {notice}
+        <button type="submit" className="btn" disabled={busy} aria-busy={busy}>
+          {busy ? words.working : words.oDo}
+        </button>
+      </form>
+    </section>
+  );
+}
 
-      {isOwner && (
-        <section className="card" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 style={{ margin: 0 }}>Open a panel</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            A panel covers one subject area, or every subject if none is chosen. The quorum is
-            the number of members who must vote before a decision can be recorded — your number,
-            not a default.
-          </p>
-          <label htmlFor="panel-name">Name</label>
-          <input
-            id="panel-name"
-            type="text"
-            value={draft.name}
-            onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-            placeholder="Fiqh judgements panel"
-            disabled={busy}
-          />
-          <label htmlFor="panel-description">What it decides, in a sentence</label>
-          <input
-            id="panel-description"
-            type="text"
-            value={draft.description}
-            onChange={(event) => setDraft({ ...draft, description: event.target.value })}
-            disabled={busy}
-          />
-          <label htmlFor="panel-subject">Subject area</label>
-          <select
-            id="panel-subject"
-            value={draft.subject}
-            onChange={(event) => setDraft({ ...draft, subject: event.target.value })}
-            disabled={busy}
-          >
-            <option value="">Every subject</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>{subject.name}</option>
+/** Giving a reviewer a seat. The page offers only those who are checked, appointed and not seated here. */
+export function SeatMember({ panelId, candidates }: { panelId: string; candidates: { id: string; name: string }[] }) {
+  const { words, busy, ask, notice } = useDesk();
+  const [who, setWho] = useState('');
+  const [as, setAs] = useState<'member' | 'chair'>('member');
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!who) return;
+    const done = await ask(
+      (supabase) => supabase.rpc('add_panel_member', {
+        p_panel_id: panelId,
+        p_reviewer_profile_id: who,
+        p_member_role: as,
+      }),
+      words.seatDone,
+    );
+    if (done) setWho('');
+  }
+
+  return (
+    <div data-pcon="seat">
+      {candidates.length === 0 ? (
+        <p className="muted pcon-small">{words.seatNobody}</p>
+      ) : (
+        <form className="pcon-fields" onSubmit={submit} noValidate>
+          <label htmlFor={`pcon-seat-${panelId}`}>{words.seatLabel}</label>
+          <select id={`pcon-seat-${panelId}`} value={who} onChange={(event) => setWho(event.target.value)} disabled={busy}>
+            <option value="">{words.seatChoose}</option>
+            {candidates.map((candidate) => (
+              <option key={candidate.id} value={candidate.id}>{candidate.name}</option>
             ))}
           </select>
-          <label htmlFor="panel-quorum">Quorum — members who must vote</label>
-          <input
-            id="panel-quorum"
-            type="number"
-            min={1}
-            max={25}
-            value={draft.quorum}
-            onChange={(event) => setDraft({ ...draft, quorum: event.target.value })}
+          <label htmlFor={`pcon-as-${panelId}`}>{words.seatAs}</label>
+          <select
+            id={`pcon-as-${panelId}`}
+            value={as}
+            onChange={(event) => setAs(event.target.value === 'chair' ? 'chair' : 'member')}
             disabled={busy}
-          />
-          <p style={{ margin: 0 }}>
-            <button type="button" className="btn" onClick={openPanel} disabled={busy}>
-              {busy ? 'Working…' : 'Open the panel'}
-            </button>
-          </p>
-        </section>
+          >
+            <option value="member">{words.seats.member}</option>
+            <option value="chair">{words.seats.chair}</option>
+          </select>
+          <button type="submit" className="btn" disabled={busy || !who} aria-busy={busy}>
+            {busy ? words.working : words.seatDo}
+          </button>
+        </form>
       )}
-
-      {register.panels.length === 0 ? (
-        <p className="muted">
-          No panel has been opened. Nothing is waiting on one: publication does not require a
-          panel decision while <code>governance.panel_required</code> is off.
-        </p>
-      ) : (
-        register.panels.map((panel) => (
-          <PanelCard
-            key={panel.id}
-            panel={panel}
-            isOwner={isOwner}
-            candidates={register.candidates}
-            awaiting={register.awaiting}
-            busy={busy}
-            run={run}
-          />
-        ))
-      )}
+      {notice}
     </div>
   );
 }
 
-function PanelCard({
-  panel,
-  isOwner,
-  candidates,
-  awaiting,
-  busy,
-  run,
-}: {
-  panel: Panel;
-  isOwner: boolean;
-  candidates: PanelRegister['candidates'];
-  awaiting: PanelRegister['awaiting'];
-  busy: boolean;
-  run: (action: () => Promise<{ error: { message: string } | null }>, done: string) => Promise<boolean>;
-}) {
-  const [seat, setSeat] = useState('');
-  const [seatRole, setSeatRole] = useState('member');
-  const [removal, setRemoval] = useState<{ id: string; reason: string } | null>(null);
-  const [versionId, setVersionId] = useState('');
-  const [decision, setDecision] = useState<{ id: string; outcome: string; summary: string } | null>(null);
+/**
+ * Taking a member's seat, with how the record says they left and why.
+ *
+ * Drawn for every member, seated or not, so that what it said stays on the
+ * page when the member it was said about no longer has a seat.
+ */
+export function MemberRemoval({ membershipId, seated }: { membershipId: string; seated: boolean }) {
+  const { words, busy, ask, refuse, notice, clear } = useDesk();
+  const [open, setOpen] = useState(false);
+  const [how, setHow] = useState<'stepped_down' | 'removed'>('stepped_down');
+  const [reason, setReason] = useState('');
+  const { first, opener, cancelled } = useOpening(open);
 
-  const seated = new Set(panel.members.filter((m) => m.status === 'active').map((m) => m.reviewerProfileId));
-  const available = awaiting.filter((row) => !row.hasOpenCase);
-  const openCases = panel.cases.filter((c) => c.status === 'open' || c.status === 'deliberating');
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (typedLength(reason) < PANEL_REASON_MIN) return refuse('reason');
+    const done = await ask(
+      (supabase) => supabase.rpc('remove_panel_member', {
+        p_membership_id: membershipId,
+        p_reason: reason.trim(),
+        p_status: how,
+      }),
+      words.rmDone,
+      true,
+    );
+    if (done) {
+      setOpen(false);
+      setReason('');
+    }
+  }
 
   return (
-    <section className="card" style={{ display: 'grid', gap: '0.5rem' }}>
-      <h2 style={{ margin: 0 }}>
-        {panel.name}{' '}
-        <span className="muted" style={{ fontSize: '0.9rem', fontWeight: 400 }}>
-          — {panelStatusLabel(panel.status)} · quorum {panel.quorum}
-          {panel.subject ? ` · ${panel.subject}` : ' · every subject'}
-        </span>
-      </h2>
-      {panel.description && <p className="muted" style={{ margin: 0 }}>{panel.description}</p>}
-
-      <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-        {panel.activeMembers} seated
-        {panel.activeMembers < panel.quorum ? ' — fewer than the quorum' : ''}
-      </p>
-
-      <ul style={{ margin: 0, paddingInlineStart: '1.1rem' }}>
-        {panel.members.map((member) => (
-          <li key={member.id} style={{ marginBottom: '0.25rem' }}>
-            {member.name}{' '}
-            <span className="muted">
-              · {panelMemberRole(member.memberRole)} · {member.status === 'active' ? 'seated' : member.status}
-            </span>{' '}
-            {isOwner && member.status === 'active' && (
-              removal?.id === member.id ? (
-                <span style={{ display: 'inline-flex', gap: '0.35rem', alignItems: 'center' }}>
-                  <label htmlFor={`remove-${member.id}`}>Reason</label>
-                  <input
-                    id={`remove-${member.id}`}
-                    type="text"
-                    value={removal.reason}
-                    onChange={(event) => setRemoval({ id: member.id, reason: event.target.value })}
-                    disabled={busy}
-                    style={{ width: '14rem' }}
-                  />
-                  <button
-                    type="button"
-                    className="btn secondary"
-                    disabled={busy}
-                    onClick={async () => {
-                      const ok = await run(async () => {
-                        const supabase = createClient();
-                        const { error } = await supabase.rpc('remove_panel_member', {
-                          p_membership_id: member.id,
-                          p_reason: removal.reason,
-                        });
-                        return { error };
-                      }, `${member.name} is no longer seated.`);
-                      if (ok) setRemoval(null);
-                    }}
-                  >
-                    Remove
-                  </button>
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  className="btn secondary"
-                  onClick={() => setRemoval({ id: member.id, reason: '' })}
-                  disabled={busy}
-                >
-                  Remove
-                </button>
-              )
-            )}
-          </li>
-        ))}
-      </ul>
-
-      {isOwner && panel.status !== 'dissolved' && (
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'end' }}>
-          <span>
-            <label htmlFor={`seat-${panel.id}`}>Seat somebody</label>
-            <select
-              id={`seat-${panel.id}`}
-              value={seat}
-              onChange={(event) => setSeat(event.target.value)}
-              disabled={busy}
-            >
-              <option value="">Choose a checked reviewer…</option>
-              {candidates
-                .filter((c) => c.appointed && !seated.has(c.reviewerProfileId))
-                .map((c) => (
-                  <option key={c.reviewerProfileId} value={c.reviewerProfileId}>{c.name}</option>
-                ))}
-            </select>
-          </span>
-          <span>
-            <label htmlFor={`role-${panel.id}`}>As</label>
-            <select
-              id={`role-${panel.id}`}
-              value={seatRole}
-              onChange={(event) => setSeatRole(event.target.value)}
-              disabled={busy}
-            >
-              <option value="member">Member</option>
-              <option value="chair">Chair</option>
-            </select>
-          </span>
-          <button
-            type="button"
-            className="btn"
-            disabled={busy || !seat}
-            onClick={async () => {
-              const ok = await run(async () => {
-                const supabase = createClient();
-                const { error } = await supabase.rpc('add_panel_member', {
-                  p_panel_id: panel.id,
-                  p_reviewer_profile_id: seat,
-                  p_member_role: seatRole,
-                });
-                return { error };
-              }, 'Seated. Convene the panel once enough people are on it.');
-              if (ok) setSeat('');
-            }}
-          >
-            Seat
-          </button>
-        </div>
+    <div className="pcon-act" data-pcon="removal">
+      {seated && !open && (
+        <button
+          ref={opener}
+          type="button"
+          className="btn secondary tiny"
+          onClick={() => { clear(); setOpen(true); }}
+          disabled={busy}
+        >
+          {words.rmOpen}
+        </button>
       )}
-
-      <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-        Only a checked reviewer who holds the board appointment can be seated — the owner makes
-        the appointment on <a href="/admin/roles">Roles</a>, and governance checks the person on{' '}
-        <a href="/admin/reviewers">the reviewer register</a>.
-      </p>
-
-      {isOwner && panel.status !== 'dissolved' && (
-        <p style={{ margin: 0, display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {panel.status === 'inactive' ? (
-            <button
-              type="button"
-              className="btn"
-              disabled={busy}
-              onClick={() => run(async () => {
-                const supabase = createClient();
-                const { error } = await supabase.rpc('set_panel_status', {
-                  p_panel_id: panel.id, p_status: 'active', p_reason: null,
-                });
-                return { error };
-              }, 'The panel is convened. Cases can be opened and votes cast.')}
-            >
-              Convene the panel
+      {seated && open && (
+        <form className="pcon-fields" onSubmit={submit} noValidate>
+          <label htmlFor={`pcon-how-${membershipId}`}>{words.rmHow}</label>
+          <select
+            id={`pcon-how-${membershipId}`}
+            ref={(node) => { first.current = node; }}
+            value={how}
+            onChange={(event) => setHow(event.target.value === 'removed' ? 'removed' : 'stepped_down')}
+            disabled={busy}
+          >
+            <option value="stepped_down">{words.left.stepped_down}</option>
+            <option value="removed">{words.left.removed}</option>
+          </select>
+          <label htmlFor={`pcon-why-${membershipId}`}>{words.why}</label>
+          <input
+            id={`pcon-why-${membershipId}`}
+            type="text"
+            dir="auto"
+            autoComplete="off"
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            disabled={busy}
+          />
+          {notice}
+          <div className="pcon-buttons">
+            <button type="submit" className="btn secondary" disabled={busy} aria-busy={busy}>
+              {busy ? words.working : words.rmOpen}
             </button>
-          ) : (
             <button
               type="button"
-              className="btn secondary"
+              className="btn ghost"
+              onClick={() => { cancelled.current = true; clear(); setOpen(false); }}
               disabled={busy}
-              onClick={() => run(async () => {
-                const supabase = createClient();
-                const { error } = await supabase.rpc('set_panel_status', {
-                  p_panel_id: panel.id, p_status: 'inactive', p_reason: null,
-                });
-                return { error };
-              }, 'The panel is no longer sitting. Nothing can be voted on until it is convened again.')}
             >
-              Close the panel
+              {words.cancel}
+            </button>
+          </div>
+        </form>
+      )}
+      {!(seated && open) && notice}
+    </div>
+  );
+}
+
+/**
+ * Convening, adjourning and dissolving.
+ *
+ * The page says beside this why a panel cannot be convened (too few seats)
+ * or dissolved (cases waiting) and passes `canConvene` and `canDissolve`, so
+ * that no button is offered that the database is known to refuse. Dissolving
+ * cannot be undone: it asks for a reason, which the record keeps, and says so
+ * before it is pressed.
+ */
+export function PanelState({
+  panelId,
+  status,
+  canConvene,
+  canDissolve,
+}: {
+  panelId: string;
+  status: 'active' | 'inactive' | 'dissolved';
+  canConvene: boolean;
+  canDissolve: boolean;
+}) {
+  const { words, busy, ask, refuse, notice, clear } = useDesk();
+  const [dissolving, setDissolving] = useState(false);
+  const [reason, setReason] = useState('');
+  const { first, opener, cancelled } = useOpening(dissolving);
+
+  const set = (to: 'active' | 'inactive', done: string) =>
+    ask((supabase) => supabase.rpc('set_panel_status', { p_panel_id: panelId, p_status: to, p_reason: null }), done, true);
+
+  async function dissolve(event: FormEvent) {
+    event.preventDefault();
+    if (typedLength(reason) < PANEL_REASON_MIN) return refuse('reason');
+    const done = await ask(
+      (supabase) => supabase.rpc('set_panel_status', {
+        p_panel_id: panelId,
+        p_status: 'dissolved',
+        p_reason: reason.trim(),
+      }),
+      words.dissolveDone,
+      true,
+    );
+    if (done) {
+      setDissolving(false);
+      setReason('');
+    }
+  }
+
+  const live = status !== 'dissolved';
+  // With nothing to offer, nothing is drawn: not an empty row either.
+  const offers = (status === 'inactive' && canConvene) || status === 'active' || canDissolve;
+  return (
+    <div className="pcon-act" data-pcon="state">
+      {live && !dissolving && offers && (
+        <div className="pcon-buttons">
+          {status === 'inactive' && canConvene && (
+            <button type="button" className="btn" onClick={() => set('active', words.conveneDone)} disabled={busy} aria-busy={busy}>
+              {busy ? words.working : words.convene}
             </button>
           )}
-          <button
-            type="button"
-            className="btn secondary"
-            disabled={busy || openCases.length > 0}
-            onClick={() => run(async () => {
-              const supabase = createClient();
-              const { error } = await supabase.rpc('set_panel_status', {
-                p_panel_id: panel.id,
-                p_status: 'dissolved',
-                p_reason: 'Dissolved from the panel console.',
-              });
-              return { error };
-            }, 'The panel is dissolved. Its cases stay on the record.')}
-          >
-            {openCases.length > 0 ? 'Dissolve — close its cases first' : 'Dissolve the panel'}
-          </button>
-        </p>
+          {status === 'active' && (
+            <button type="button" className="btn secondary" onClick={() => set('inactive', words.adjournDone)} disabled={busy} aria-busy={busy}>
+              {busy ? words.working : words.adjourn}
+            </button>
+          )}
+          {canDissolve && (
+            <button
+              ref={opener}
+              type="button"
+              className="btn secondary"
+              onClick={() => { clear(); setDissolving(true); }}
+              disabled={busy}
+            >
+              {words.dissolve}
+            </button>
+          )}
+        </div>
       )}
+      {live && dissolving && (
+        <form className="pcon-fields" onSubmit={dissolve} noValidate>
+          <p className="notice warn" id={`pcon-warn-${panelId}`}>{words.dissolveWarn}</p>
+          <label htmlFor={`pcon-end-${panelId}`}>{words.why}</label>
+          <input
+            id={`pcon-end-${panelId}`}
+            ref={(node) => { first.current = node; }}
+            type="text"
+            dir="auto"
+            autoComplete="off"
+            aria-describedby={`pcon-warn-${panelId}`}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            disabled={busy}
+          />
+          {notice}
+          <div className="pcon-buttons">
+            <button type="submit" className="btn danger" disabled={busy} aria-busy={busy}>
+              {busy ? words.working : words.dissolve}
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={() => { cancelled.current = true; clear(); setDissolving(false); }}
+              disabled={busy}
+            >
+              {words.cancel}
+            </button>
+          </div>
+        </form>
+      )}
+      {!(live && dissolving) && notice}
+    </div>
+  );
+}
 
-      <div style={{ borderTop: '1px solid var(--border)', paddingTop: '0.75rem' }}>
-        <h3 style={{ margin: '0 0 0.35rem' }}>Cases</h3>
-        {panel.cases.length === 0 ? (
-          <p className="muted" style={{ margin: 0 }}>No case has been opened for this panel.</p>
-        ) : (
-          <ul style={{ margin: 0, paddingInlineStart: '1.1rem' }}>
-            {panel.cases.map((row) => (
-              <li key={row.id} style={{ marginBottom: '0.5rem' }}>
-                <strong>{row.courseTitle}</strong>{' '}
-                <span className="muted">
-                  — version {row.versionNumber} ({versionLabel(row.versionStatus)}) · {row.status} ·{' '}
-                  {panel.quorum > 0 ? quorumSentence(row.tally.cast, panel.quorum) : ''} ·{' '}
-                  {tallySentence(row.tally)}
-                </span>
-                {row.outcomeSummary && (
-                  <p className="muted" style={{ margin: '0.2rem 0 0' }}>{row.outcomeSummary}</p>
-                )}
-                {(row.status === 'open' || row.status === 'deliberating') && (
-                  decision?.id === row.id ? (
-                    <div style={{ display: 'grid', gap: '0.35rem', marginTop: '0.35rem' }}>
-                      <label htmlFor={`outcome-${row.id}`}>The panel&rsquo;s decision</label>
-                      <select
-                        id={`outcome-${row.id}`}
-                        value={decision.outcome}
-                        onChange={(event) => setDecision({ ...decision, outcome: event.target.value })}
-                        disabled={busy}
-                      >
-                        <option value="approved">Approved</option>
-                        <option value="rejected">Rejected</option>
-                        <option value="withdrawn">Withdrawn</option>
-                      </select>
-                      <label htmlFor={`summary-${row.id}`}>What was decided, in a sentence</label>
-                      <textarea
-                        id={`summary-${row.id}`}
-                        value={decision.summary}
-                        onChange={(event) => setDecision({ ...decision, summary: event.target.value })}
-                        rows={2}
-                        style={{ width: '100%', fontFamily: 'inherit' }}
-                        disabled={busy}
-                      />
-                      {(() => {
-                        const problem = outcomeProblem(decision.outcome, row.tally, panel.quorum);
-                        return problem ? (
-                          <div className="notice" style={{ margin: 0 }}>{problem}</div>
-                        ) : null;
-                      })()}
-                      <p style={{ margin: 0, display: 'flex', gap: '0.5rem' }}>
-                        <button
-                          type="button"
-                          className="btn"
-                          disabled={busy || outcomeProblem(decision.outcome, row.tally, panel.quorum) !== null}
-                          onClick={async () => {
-                            const ok = await run(async () => {
-                              const supabase = createClient();
-                              const { error } = await supabase.rpc('decide_panel_case', {
-                                p_case_id: row.id,
-                                p_outcome: decision.outcome,
-                                p_summary: decision.summary,
-                              });
-                              return { error };
-                            }, 'The decision is recorded. A withdrawn case leaves the version unpublished.');
-                            if (ok) setDecision(null);
-                          }}
-                        >
-                          Record the decision
-                        </button>
-                        <button
-                          type="button"
-                          className="btn secondary"
-                          onClick={() => setDecision(null)}
-                          disabled={busy}
-                        >
-                          Cancel
-                        </button>
-                      </p>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      className="btn secondary"
-                      style={{ marginTop: '0.35rem' }}
-                      onClick={() => setDecision({ id: row.id, outcome: 'approved', summary: '' })}
-                      disabled={busy}
-                    >
-                      Record the decision
-                    </button>
-                  )
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+/**
+ * Recording what a panel decided.
+ *
+ * Drawn for every case, waiting or not, so that "The decision is recorded."
+ * stays beside the case it was recorded on. No outcome is chosen beforehand.
+ * One that the votes contradict is said to, and is not sent.
+ */
+export function CaseDecision({
+  caseId,
+  canDecide,
+  tally,
+  quorum,
+}: {
+  caseId: string;
+  canDecide: boolean;
+  tally: PanelTally;
+  quorum: number;
+}) {
+  const { words, busy, ask, refuse, notice, clear } = useDesk();
+  const [open, setOpen] = useState(false);
+  const [outcome, setOutcome] = useState<PanelDeskOutcome | ''>('');
+  const [summary, setSummary] = useState('');
+  const { first, opener, cancelled } = useOpening(open);
 
-        {panel.status === 'active' ? (
-          available.length > 0 ? (
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'end', marginTop: '0.5rem' }}>
-              <span>
-                <label htmlFor={`case-${panel.id}`}>Open a case against a version</label>
-                <select
-                  id={`case-${panel.id}`}
-                  value={versionId}
-                  onChange={(event) => setVersionId(event.target.value)}
+  const problem = outcome === '' ? null : outcomeProblemOf(outcome, tally, quorum);
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (outcome === '') return;
+    if (problem) return refuse(problem);
+    if (typedLength(summary) < PANEL_SUMMARY_MIN) return refuse('summary');
+    const done = await ask(
+      (supabase) => supabase.rpc('decide_panel_case', {
+        p_case_id: caseId,
+        p_outcome: outcome,
+        p_summary: summary.trim(),
+      }),
+      words.dDone,
+      true,
+    );
+    if (done) {
+      setOpen(false);
+      setOutcome('');
+      setSummary('');
+    }
+  }
+
+  return (
+    <div className="pcon-act" data-pcon="decision">
+      {canDecide && !open && (
+        <button
+          ref={opener}
+          type="button"
+          className="btn secondary"
+          onClick={() => { clear(); setOpen(true); }}
+          disabled={busy}
+        >
+          {words.dOpen}
+        </button>
+      )}
+      {canDecide && open && (
+        <form className="pcon-fields" onSubmit={submit} noValidate>
+          <fieldset className="pcon-choice">
+            <legend>{words.dLabel}</legend>
+            {(['approved', 'rejected', 'withdrawn'] as const).map((option, index) => (
+              <label key={option} htmlFor={`pcon-outcome-${caseId}-${option}`}>
+                <input
+                  id={`pcon-outcome-${caseId}-${option}`}
+                  ref={index === 0 ? (node) => { first.current = node; } : undefined}
+                  type="radio"
+                  name={`pcon-outcome-${caseId}`}
+                  value={option}
+                  checked={outcome === option}
+                  onChange={() => { clear(); setOutcome(option); }}
                   disabled={busy}
-                >
-                  <option value="">Choose a course version…</option>
-                  {available.map((row) => (
-                    <option key={row.versionId} value={row.versionId}>
-                      {row.courseTitle} — version {row.versionNumber} ({versionLabel(row.versionStatus)})
-                    </option>
-                  ))}
-                </select>
-              </span>
-              <button
-                type="button"
-                className="btn"
-                disabled={busy || !versionId}
-                onClick={async () => {
-                  const ok = await run(async () => {
-                    const supabase = createClient();
-                    const { error } = await supabase.rpc('open_panel_case', {
-                      p_panel_id: panel.id,
-                      p_version_id: versionId,
-                    });
-                    return { error };
-                  }, 'The case is open. Seated members can vote on it now.');
-                  if (ok) setVersionId('');
-                }}
-              >
-                Open the case
-              </button>
-            </div>
-          ) : (
-            <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.9rem' }}>
-              No unpublished version is waiting for a case right now.
-            </p>
-          )
-        ) : (
-          <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.9rem' }}>
-            A case can only be opened while the panel is convened, and only the owner convenes one.
-          </p>
-        )}
-      </div>
-    </section>
+                />
+                <span>{words.outcomes[option]}</span>
+              </label>
+            ))}
+          </fieldset>
+          {problem && <p className="notice warn" data-pcon-problem={problem}>{words.refusals[problem]}</p>}
+          <label htmlFor={`pcon-summary-${caseId}`}>{words.dSummary}</label>
+          <textarea
+            id={`pcon-summary-${caseId}`}
+            rows={2}
+            dir="auto"
+            value={summary}
+            onChange={(event) => setSummary(event.target.value)}
+            disabled={busy}
+          />
+          {notice}
+          <div className="pcon-buttons">
+            <button type="submit" className="btn" disabled={busy || outcome === '' || problem !== null} aria-busy={busy}>
+              {busy ? words.working : words.dOpen}
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={() => { cancelled.current = true; clear(); setOpen(false); }}
+              disabled={busy}
+            >
+              {words.cancel}
+            </button>
+          </div>
+        </form>
+      )}
+      {!(canDecide && open) && notice}
+    </div>
+  );
+}
+
+/**
+ * Opening a case about a version that is not published.
+ *
+ * Drawn for every panel that is not dissolved, so that what it said stays
+ * when the last version it offered is taken. The page writes each version's
+ * line (the course's title in its own direction, the version, its state) and
+ * says, beside this, why no case can be opened when none can.
+ */
+export function OpenCase({ panelId, versions }: { panelId: string; versions: { id: string; label: string }[] }) {
+  const { words, busy, ask, notice } = useDesk();
+  const [version, setVersion] = useState('');
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!version) return;
+    const done = await ask(
+      (supabase) => supabase.rpc('open_panel_case', { p_panel_id: panelId, p_version_id: version }),
+      words.ocDone,
+    );
+    if (done) setVersion('');
+  }
+
+  return (
+    <div data-pcon="open-case">
+      {versions.length > 0 && (
+        <form className="pcon-fields" onSubmit={submit} noValidate>
+          <label htmlFor={`pcon-case-${panelId}`}>{words.ocLabel}</label>
+          <select id={`pcon-case-${panelId}`} value={version} onChange={(event) => setVersion(event.target.value)} disabled={busy}>
+            <option value="">{words.ocChoose}</option>
+            {versions.map((row) => (
+              <option key={row.id} value={row.id}>{row.label}</option>
+            ))}
+          </select>
+          <button type="submit" className="btn" disabled={busy || !version} aria-busy={busy}>
+            {busy ? words.working : words.ocDo}
+          </button>
+        </form>
+      )}
+      {notice}
+    </div>
   );
 }

@@ -12,7 +12,7 @@ import re, sys
 section, const, stem, n, what, words = sys.argv[1:7]
 n = int(n)
 # The day written into the count's comment. Set it to the day of the unit.
-DAY = '2026-11-28'
+DAY = '2026-11-29'
 def edit(path, fn):
     s = open(path, encoding='utf8').read(); t = fn(s); assert t != s, path; open(path, 'w', encoding='utf8').write(t)
 def last_import(s, pat, line):

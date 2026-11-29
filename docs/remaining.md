@@ -703,10 +703,15 @@ written: not a held draft, nothing.
   unreviewed; sentences about keys and about who may join). The same day,
   the desk for a school's codes on `/institution/seats` (`seat.`, 59
   sentences, unreviewed; sentences about a code being shown once and about
-  withdrawing one somebody used).
+  withdrawing one somebody used). On 2026-11-29, the staff page for
+  scholarly panels, `/admin/panels` (`pcon.`, 99 sentences, unreviewed;
+  sentences about quorum, about dissolving a panel and about who can be
+  seated; a panel's name, a person's name, a course's title and a recorded
+  decision stay as written).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3346 sentences shown, 5.74%, and still prints 6%; with
-  the administrators' cards it was 5.84% of 3287, with `/teach` 5.96% of
+  now counts 192 of 3445 sentences shown, 5.57%, and still prints 6%; with
+  the desk for codes it was 5.74% of 3346, with
+  the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
   3223. What those readers are shown did not get
   smaller; what is counted got bigger.)* The teacher's class
   manager and the saved-courses list still print the sentence a route

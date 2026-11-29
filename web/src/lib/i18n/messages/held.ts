@@ -145,6 +145,7 @@ export const UNWRITTEN_WHILE_HELD: readonly string[] = [
   'teach',
   'iadm',
   'seat',
+  'pcon',
 ];
 
 /** Whether this sentence is deliberately absent from this language's file. */

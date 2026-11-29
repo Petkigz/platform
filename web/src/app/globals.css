@@ -2816,6 +2816,52 @@ p.support-small { margin: 0; }
 .panel-vote textarea { width: 100%; font-family: inherit; }
 .panel-list.stack { gap: 0.75rem; }
 
+/* The staff page for scholarly panels (`/admin/panels`, 2026-11-29). One
+   card for each panel; in it the members, what can be done to the panel, and
+   its cases. Every form is a single column, so that a label, its field and
+   what the control said read in one line down the page whichever way the
+   page reads, and at 320 pixels as at any width. A name, a title and a
+   sentence somebody typed may break anywhere rather than widen the page. */
+.pcon-page > .lede, .pcon-page > .notice, .pcon-page > .pcon-foot { max-width: 48rem; }
+.pcon-page .notice > p { margin: 0 0 0.35rem; }
+.pcon-page .notice > p:last-child { margin-bottom: 0; }
+.pcon-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 52rem; margin-top: 1.5rem; }
+.pcon-desk > * { margin: 0; min-width: 0; }
+.pcon-open, .pcon-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; overflow-wrap: anywhere; }
+.pcon-open > *, .pcon-panel > * { margin: 0; min-width: 0; }
+.pcon-open h2, .pcon-panel h2 { font-size: 1.2rem; }
+.pcon-panel h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.pcon-panel h4 { font-size: 1rem; margin: 0; }
+.pcon-rows { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.pcon-rows > li { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.75rem; }
+.pcon-rows > li > p { margin: 0.25rem 0 0; }
+.pcon-rows > li > p:first-child { margin-top: 0; }
+.pcon-small { font-size: 0.875rem; }
+.pcon-cases { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.pcon-cases > p { margin: 0.5rem 0 0; }
+.pcon-cases > .pcon-rows { margin: 0; }
+.pcon-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 34rem; margin: 0; justify-items: start; }
+.pcon-fields > input, .pcon-fields > select, .pcon-fields > textarea, .pcon-fields > .notice, .pcon-fields > fieldset { justify-self: stretch; }
+.pcon-fields > label, .pcon-choice > legend { font-weight: 600; margin: 0.4rem 0 0; }
+.pcon-fields > label:first-child { margin-top: 0; }
+.pcon-fields > .notice { margin: 0.4rem 0 0; }
+.pcon-fields textarea { width: 100%; font-family: inherit; }
+/* A button is as wide as its words here, not as its card. */
+.pcon-fields > .btn, .pcon-buttons > .btn, .pcon-act > .btn { width: auto; max-width: 100%; margin-top: 0.4rem; }
+.pcon-fields > input.pcon-number { justify-self: start; width: 7rem; max-width: 100%; }
+.pcon-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pcon-act:empty { display: none; }
+.pcon-act > .notice, [data-pcon] > .notice { margin: 0.5rem 0 0; }
+[data-pcon] > .notice:focus { outline: 2px solid var(--green-600); outline-offset: 2px; }
+[data-pcon]:empty { display: none; }
+.pcon-rows > li > .pcon-act > .pcon-fields, .pcon-rows > li > .pcon-act > .btn { margin-top: 0.5rem; }
+.pcon-choice { border: 0; padding: 0; margin: 0; display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; min-width: 0; }
+.pcon-choice > legend { padding: 0; }
+.pcon-choice > label { display: flex; gap: 0.35rem; align-items: baseline; min-width: 0; margin: 0; font-weight: 400; }
+/* Every input is given its row's whole width above; a radio button is not. */
+.pcon-choice input[type='radio'] { width: auto; padding: 0; flex: none; }
+.pcon-foot { margin-top: 2rem; }
+
 /* --------------------------------------------------------------------------
    The review queue and a reviewer's place on the register (`/review`),
    2026-11-27. These were inline styles while the page was English only.

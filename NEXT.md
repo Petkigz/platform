@@ -11897,3 +11897,107 @@ started: recitation correction, native apps, push notifications.
   with the largest text; Firefox and WebKit; a printer. `/admin/panels`,
   `/admin/reviewers`, `/admin/course-reviews`, `/admin/institutions` and
   the other staff pages are still English, with no mark.
+- **The staff page for scholarly panels, `/admin/panels`, is in the
+  reader's language (2026-11-29, seventh unit).** *From the catalogue*
+  (`pcon.`, 99 sentences, the twenty-seven languages, **read by no
+  speaker**): what a panel is and who does what, three counts, whether
+  publication waits for a panel, opening a panel, each panel's state,
+  quorum and members, seating and removing, convening, adjourning and
+  dissolving, each case with its version, its count of votes and its
+  decision, opening a case, and a sentence for each of twenty-one
+  refusals. Twenty-seven of the ninety-nine are copies of sentences the
+  member's page, the staff page and the teacher's page already say, held
+  equal by a test, so that one thing has one name. Some of these state a
+  rule: that a decision is not recorded below quorum, that a dissolved
+  panel cannot be convened again, that only somebody checked and
+  appointed can be seated. A wrong one misleads staff about what the
+  database will do.
+  *Still as written:* a panel's name and description, a person's name, a
+  course's title, a subject's name and the sentence a decision was
+  recorded with, each in its own direction.
+  *What changed besides the words.* (1) **A register that could not be
+  read is said to be unread.** Before, the page threw, and staff were
+  shown the page that says the site broke. Staff the database turns away
+  go back to `/admin`. (2) **Every answer is told by its name**
+  (`panelDeskRefusalOf()`): twenty-one names, a session that ran out, and
+  an answer nobody could read, which is said as "could not confirm" and
+  not as "nothing was changed". Before, whatever was not recognised was
+  printed as the database wrote it. (3) **Dissolving asks first.** It
+  shows what dissolving does and takes a typed reason; before, one press
+  dissolved the panel and the page wrote the reason itself, in English
+  ("Dissolved from the panel console."). (4) **A removal records how the
+  member left** (stepped down, or removed); before, every removal was
+  recorded as stepping down. (5) **No button where the page can see the
+  database would refuse**: convening with fewer members than the quorum,
+  dissolving with cases waiting, deciding below quorum, opening a case on
+  a panel that is not convened. The sentence that says why stands where
+  the button would be. Before, convening below quorum was offered and
+  refused, and recording a decision below quorum opened a form whose
+  button was grey. Removing a member is still always offered; one that
+  would leave a convened panel below quorum is refused by the database
+  and said under the form. (6) **No decision is chosen
+  beforehand**; before, the form opened on "Approved". (7) What nobody
+  could confirm is not said as "nothing was changed"; before, a cut
+  connection was. Unchanged: governance staff are handed none of the
+  owner's six controls (they are now told so in one sentence); only a
+  reviewer who is checked, appointed and not already seated on that panel
+  is offered a seat; a version with a case waiting is not offered another.
+  Two refusals that had a sentence of their own have none now, because
+  the page does not offer what leads to them: somebody whose appointment
+  or check was taken away between the page and the press is answered
+  "That could not be done. Nothing was changed.", under the rule that says
+  who can be seated.
+  (8) A quorum typed in any script the site writes numbers in is read.
+  (9) A second press while the first is out is dropped. (10) The page is
+  read again after every answer, a refusal too, so what staff see is what
+  the database holds. (11) When a form closes because it was done, the
+  keyboard goes to what was said. (12) `panels.ts` makes no English
+  sentence any more; a state the page has no word for is not printed
+  (`constructor` and `toString` were answered as words until this was
+  tested, on the member's page too).
+  *Two faults found on the way, both older than this unit.* **On `/panel`
+  and here, the dot between two facts was drawn on the far side of a name
+  written in the other direction** (an Arabic board's name on an English
+  page read "Version 2 name ·"). The name is now inside a `<span>`. And
+  **the check that a vote's word is on one line could not fail**: it
+  counted rectangles, and the word is a box with one rectangle however
+  many lines it takes. It measures height now, in both smokes; `/panel`
+  passes it at every size.
+  *Checked by:* `panels.test.ts` (seven tests) and
+  `admin-panels-page.test.ts` (five: the part in twenty-seven languages,
+  the copies, the page and the controls by their source, the five limits
+  against the migration); `scripts/admin-panels-route-smoke.mjs` in CI
+  against a stand-in API: signed out, not staff, turned away; the owner's
+  page whole in English and in Arabic with no English but what was typed;
+  Persian and Bengali digits; a held language in English; governance
+  staff; no panel; a subject list and a register that could not be read.
+  With a browser (the responsive workflow): English, Arabic, French and
+  Tamil at 320, 390 and 1440 pixels and at 320 with the largest text and
+  the dyslexia font, each with four forms open and a refusal under them;
+  then in Arabic at 390 every control: twenty-two answers of the database
+  by name, a gateway's page, a cut connection, what each control sends,
+  what the page shows afterwards, three presses in one instant.
+  **Run here with a browser** (Chromium 158 from an npm package, Noto
+  Sans Arabic, Tamil and Bengali converted by hand; not the browser CI
+  uses) and passed, as did `/panel`'s smoke. Fourteen assertions were
+  proved by breaking the code and watching a test or the smoke fail (a
+  seat offered to governance, a decision below quorum, a version with a
+  case offered again, somebody not appointed offered, a raw state
+  printed, a count not in the reader's digits, no redirect, no frame, a
+  wrong name for a refusal, the second request, a reason not trimmed,
+  Arabic digits not read, a radio button as wide as its row, a number box
+  wider than the card); nothing else was.
+  *Looked at, drawn:* the owner's page at 320 in English and in Arabic,
+  and in Tamil with the largest text, each with every form open. In
+  Tamil with the largest text a decision's word breaks across two lines;
+  it is wider than the card there. The French pictures and every picture
+  at 390 **were not looked at**; 1440 was not drawn to a picture.
+  **Not done:** read by anybody who speaks any of the languages; a real
+  owner's or governance session, row-level security or the seven
+  functions from the app (the stand-in's refusals and SQLSTATEs are typed
+  into the smoke); the other twenty-three languages in a browser; Firefox
+  and WebKit. An English title or name on an Arabic page stands at the
+  left of its card, as on the other pages (asked of the owner, not
+  answered). `/admin/reviewers`, `/admin/course-reviews`,
+  `/admin/institutions` and the other staff pages are still English, with
+  no mark.
