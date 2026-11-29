@@ -12106,6 +12106,21 @@ started: recitation correction, native apps, push notifications.
   and nothing failed:* the requirement that the twenty-five are refused,
   because the text of the new check is compared first and catches the
   same migrations; both are kept.
+  **Applied to the hosted project on 2026-11-29**: trigger commit
+  `5701f09`, run `46244176985`, job `apply-373`, approved by the owner,
+  success at 10:25 UTC (77 seconds, every step succeeded). Read back
+  afterwards through the read-only connector, one SELECT: 373 entries,
+  373 distinct, ending at `20261281166000`; `courses_slug_check` is the
+  new check, its refused characters exactly the migration's, the only
+  check on the column; the three other `slug` checks with the Latin
+  pattern and `live_sessions.room_slug` with its own; no course. The
+  workflow's header says SPENT. *Not read:* the job's log; from here its
+  download ends in EOF (as the logs of the red responsive run did), so
+  the lines the step prints, the thirty-eight answers among them, have
+  been seen by nobody on this side. The owner can read them on the run's
+  page. A minute before it ran, the same SELECT still showed 372 and the
+  owner was told the approval had not registered; it had, at about that
+  moment.
   **Not proven by it:** Auth, PostgREST, the application; no course is
   made by the job, and none has been made at such an address on the live
   site.

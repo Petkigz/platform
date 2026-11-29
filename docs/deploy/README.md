@@ -848,11 +848,23 @@ The 373rd, `20261281166000_course_address_in_its_own_letters.sql`, was written
 on 2026-11-29. It replaces one check, on `courses.slug`, so that a course's
 address can be written in the letters of its title (the owner's decision of
 that day), and changes no row, function, policy or privilege; every address
-the old check took, the new one takes. Until it is applied the hosted
-database refuses an address in other letters, and the application then makes
-the course at an address nobody chose (`course-3f9a2c1b0d`), which is what it
-did before: nothing fails on the live site in the meantime, and nothing
-changes there either.
+the old check took, the new one takes. Until it was applied the hosted
+database refused an address in other letters, and the application then made
+the course at an address nobody chose (`course-3f9a2c1b0d`).
+
+**Applied to the hosted project on 2026-11-29**: trigger commit `5701f09`, run
+`46244176985`, job `apply-373`, approved by the owner, success at 10:25 UTC
+(77 seconds; every step of the job succeeded). The job's log could not be
+fetched from the workspace that wrote it (the download ends in EOF), so its
+own lines have been read by nobody there; what is known is the job's result
+and the read-back. Read back through the read-only connector afterwards, one
+SELECT, separately from the job: 373 entries, 373 distinct, ending at
+`20261281166000`; `courses_slug_check` is the new check, with the refused
+characters exactly as the migration lists them, and the only check on that
+column; the checks on `instructor_public_profiles.slug`,
+`learning_paths.slug` and `policy_documents.slug` still hold the Latin
+pattern, and `live_sessions.room_slug` its own; no course. The workflow is
+marked SPENT: never run it again, never push its trigger words again.
 
 Its one-time job is `scripts/hosted-migration-373.mjs`, run by the workflow
 "Apply Supabase test migration 373" on a commit that begins with that
@@ -882,7 +894,7 @@ applies. Afterwards it reads all of that again from the applied database.
 
 What it does not prove: Auth, PostgREST or the application. It makes no
 course, so no course has been made at such an address on the hosted project
-by anybody. Taking it back by hand (the old check restored, the history
+by anybody (still true after the apply: the table is empty). Taking it back by hand (the old check restored, the history
 entry removed) is possible only while no course has an address in other
 letters; after the first one the old check would refuse to be added.
 

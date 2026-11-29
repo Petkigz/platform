@@ -9,7 +9,9 @@
 # check taking plain addresses and addresses in other letters, refusing what
 # must never be an address, and every course, address and title as it was.
 #
-# Asked for by the owner on 2026-11-29 ("write the job .and continue"). It
+# SPENT: run 46244176985 applied it on 2026-11-29 (trigger commit 5701f09,
+# approved by the owner). Never run it again and never push its trigger words
+# again. Asked for by the owner on 2026-11-29 ("write the job .and continue"). It
 # starts only on a commit whose message begins with the words in the `if`
 # below; the environment then still requires the owner's approval before the
 # job, and so before any secret, is released. One-time: once it has run, never
