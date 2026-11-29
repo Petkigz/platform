@@ -3191,3 +3191,39 @@ checked a 90-row synthetic CTE across a 50-row timestamp/UUID boundary: 50 and
 now also exercises the actual Supabase client’s encoded REST URLs with simulated
 responses. Neither test exercises hosted PostgREST, RLS, logged-in users or the
 moderation UI; those remain deployment checks.
+
+### Owner decision: what a reviewer's suspension leaves as it is (2026-11-29)
+
+The owner decided on 2026-11-29 that a suspended reviewer loses access to the
+courses assigned to them and that what they approved needs a fresh review.
+Migration 375 does that (`NEXT.md`, the entry of that day). Building it meant
+settling six things nobody had been asked about. Each is how the system
+behaves now, each was chosen as the smaller act, and each is the owner's to
+reverse:
+
+1. **A course already published stays published.** Its approval is set aside
+   and it is listed for staff as waiting for a fresh review; learners keep it
+   meanwhile. Taking a published course down because of who approved it is an
+   act with consequences for the people enrolled, so a person does it (staff
+   can retire a version), and the suspension does not.
+2. **A fresh review that goes against a published course does not take it
+   down.** The decision is recorded and staff are shown how many decisions
+   went against the version. The other choice is that a rejection unpublishes.
+3. **Reinstating a reviewer restores nothing.** The approvals stay set aside
+   and the reviews stay cancelled; the courses are reviewed again.
+4. **"No longer reviewing" is not a suspension.** Making a reviewer `inactive`
+   stops new work (migration 374) and sets nothing aside.
+5. **The `reviewer` role stays.** Suspension is a state on the register, and
+   the role is a separate grant. Somebody suspended who still holds the role
+   can do what the role alone allows: marking a hand-marked answer is the one
+   found, and the dashboard still shows them the link to `/review`. Taking
+   the role away is done on `/admin/roles`.
+6. **Nobody suspended before the migration is looked back at.** The hosted
+   project held no reviewer when this was written, and the job that applies
+   the migration refuses to start if anybody suspended holds an approval or
+   an open review by then.
+
+Also decided, and smaller: the author of a version can read that an approval
+of it was set aside (the publication gate tells them the same thing when they
+ask to publish); the reviewer, a learner and another reviewer of the same
+version cannot.

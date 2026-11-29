@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 374 migrations and 188 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 375 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -12224,6 +12224,8 @@ started: recitation correction, native apps, push notifications.
   20261221000100 says was meant, and whether it should stay so is the
   owner's decision; (c) a suspended reviewer can still accept an offer and
   read the version; they cannot decide it.
+  **(a) and (c) were reversed by the owner the same day; the 375th, in the
+  entry after this one, is that.**
   *The reviewer's page.* A reviewer suspended after accepting a review used
   to be able to decide it. Now the database refuses, and the route says so
   by name (`notActive`, 403, `ra.eNotActive`, written in the twenty-seven
@@ -12252,9 +12254,157 @@ started: recitation correction, native apps, push notifications.
   fixture that makes a reviewer makes an active one. `npm test` 2960;
   the assignment smoke passes with its seventh refusal, in a browser too.
   **Not on the hosted project.** It needs its own one-time job behind the
-  owner's approval, and none is written. Read there through the read-only
+  owner's approval, and none was written with it (one is now, for this
+  migration and the next together: the last entry). Read there through the read-only
   connector on 2026-11-29 (one SELECT): 373 migrations, the old function
   (not running with its owner's rights), and no reviewer profile,
   assignment, decision or course version, so nothing was ever approved
   through the hole. Until the job runs, the hosted database would still
   take such an assignment from a request sent by hand by a member of staff.
+- **The 375th migration: suspending a reviewer closes their reviews and
+  sets their approvals aside (2026-11-29).** The owner's answer to (a) and
+  (c) above: a suspended reviewer loses access to the courses assigned to
+  them, and what they approved needs a fresh review.
+  `20261281168000_suspension_sets_approvals_aside.sql`.
+  *What happens at the moment of suspension* (a trigger on the register,
+  whoever suspends and by whatever path): the reviewer's open reviews are
+  cancelled; each approval they gave gets a row in
+  `review_approvals_set_aside`; each requirement that no longer has enough
+  standing approvals from reviewers authorised today is reopened (audited,
+  `review.requirement_reopened`; a waived one is left); one audit event
+  says how many of each (`reviewer.suspension_applied`). A decision is
+  never altered or removed: what is set aside is a row beside it.
+  *What counts afterwards.* `enforce_publication_gate()` and
+  `refresh_review_requirements()` count only approvals that stand. The
+  gate says why when it refuses: "N more set aside because the reviewer
+  was suspended; it needs a fresh review".
+  *What is closed.* `can_review_version()`, `may_review_version_media()`
+  and `can_see_review_of()` now ask that the assigned reviewer is `active`
+  and not removed, so the unpublished lessons, the files and the review
+  records of a version are closed to anybody else who was assigned. Such
+  a reviewer still sees the list of reviews given to them. The author,
+  the enrolled and staff see what they saw.
+  *Two things held in order.* A decision takes a shared lock on its
+  reviewer's row, so a suspension and an approval arriving together are
+  put one after the other (either the approval is refused, or it is
+  recorded and then set aside). And a suspended reviewer cannot change
+  their own status: the register's own function already refused that, but
+  the table's policy let the row's owner write it.
+  *Why not by date.* The first version compared the time of a decision
+  with the time of the suspension. A decision's time is written by
+  whoever inserts it, and inside one transaction `now()` does not move, so
+  an approval after a suspension could not be told from one before.
+  Abandoned for one row per approval.
+  *What staff are given.* `versions_awaiting_re_review()` (staff only):
+  each version with an approval set aside, with how many approvals stand,
+  how many are needed, the open requirements, the fresh reviews open, the
+  decisions that went against it, and whether it is published.
+  *Decided here, not asked, and each the owner's to reverse*
+  (`docs/remaining.md`, the last section, says each in a sentence): a
+  published course stays published and is listed; a fresh review against
+  a published course is recorded and shown, and takes nothing down;
+  reinstatement restores nothing; `inactive` sets nothing aside; the
+  `reviewer` role is not taken away, so somebody suspended who holds it
+  can still mark a hand-marked answer (three functions ask the role, not
+  the register) and the dashboard still links them to `/review`; nobody
+  suspended before the migration is looked back at; a requirement can
+  also reopen at that moment because another reviewer's authorisation has
+  lapsed since; the author of a version may read that an approval of it
+  was set aside, and no other reviewer or learner may.
+  *The pages.* `/review`: no link to a review unless the reader is an
+  `active` reviewer (each state had one before, to a page the database
+  now shows them nothing on), and a suspended reviewer is told what the
+  suspension did. `/review/[assignmentId]`: for a reader the register does
+  not hold as active, the review's name, its state and `ra.eNotActive`,
+  with nothing of the course asked for; staff and the author get the whole
+  page; a standing that could not be read is said to be unread.
+  `/admin/reviewers`: what suspending does, said above the forms to those
+  who can change a status. `/admin/reviews` (English): "Waiting for a
+  fresh review" above the submitted versions, assignable from there, and
+  "Published, and still published" where that is so. The requirement
+  panel (three pages): how many approvals were set aside, when the reader
+  may know. Two sentences in twenty-seven languages (`review.suspended`,
+  `rreg.stSuspends`), **read by no speaker**; the catalogue is 3553.
+  *Checks.* `supabase/tests/suspension_sets_aside.test.mjs` (21 tests) and
+  three tests of the 374 suite rewritten for what a suspension now does.
+  Forty-four changes to the migration were each made to see a test fail;
+  forty-three did. The one that did not ("staff refused too", in the rule
+  about one's own status) is believed to change nothing a test could see.
+  `supabase/tests/review_suspension_lock_protocol.postgres.mjs`, on real
+  PostgreSQL with two connections: an approval in flight and then a
+  suspension (set aside); the suspension first (approval refused, review
+  cancelled); a suspension rolled back (approval stands); a decision made
+  with no session on a completed review, then suspension (set aside);
+  acceptance then suspension (cancelled); suspension then acceptance
+  (refused). Six pass here on an embedded PostgreSQL 19.0 (the sandbox has
+  none of its own); the race workflow runs them as its third step.
+  All 189 suites pass with the migration, **in two batches** (124 suites,
+  1919 assertions; 65 suites, 970), because one run of all of them does
+  not finish in this sandbox: the first whole run was stopped at 124
+  suites with one failure, a test of the new suite that counted rows other
+  suites leave in the shared table and passed alone. It asks about its own
+  reviewer now. Two batches do not test what a suite leaves for a suite in
+  the other batch; CI runs them as one.
+  Application: `review-suspension.test.ts` (9), two tests added to
+  `review-requirements.test.ts`, and the three smokes
+  (`review-route-smoke`, `review-assignment-smoke`,
+  `admin-reviewers-route-smoke`) each with the new states, against a
+  stand-in. Two changes to the pages (the link always offered; the
+  standing not asked) were each made to see a test fail, and did.
+  `npm test` 2971; lint, TypeScript and the build pass.
+  **Not done:** the two pages were not drawn in a browser after this
+  change; `/admin/reviews` and the requirement panel are still English;
+  the sentence the gate gives is passed through on `/admin/reviews` as
+  every other refusal is; no page lets staff see who was suspended behind
+  a version (the list names versions, not people); nothing tells an
+  enrolled learner that the course they are in is waiting for a fresh
+  review, which follows from leaving it published.
+- **The job for the 374th and 375th (2026-11-29).**
+  `scripts/hosted-migration-375.mjs` and
+  `.github/workflows/supabase-test-375.yml`, the same kind as the thirteen
+  before: the environment's approval, a pinned tree with exactly 375
+  migrations, the CLI's dry run naming those two files, then the apply.
+  *What is its own.* The two migrations replace seven functions and add
+  five, three triggers and a table, and write no row. So the step compares
+  that part of the schema line for line with the database the suites run
+  on: each function by whether it runs with its owner's rights, its
+  settings and a digest of its body; each trigger on the four tables by
+  name, timing, whether it is on and what it runs; the new table by its
+  columns, constraints, indexes, row-level security and its one policy as
+  the database prints it. Before it starts the lines must be those of the
+  tested database after 373; in a rehearsal on the hosted database, rolled
+  back, and again after the apply, those after 375. The expected lines are
+  in `scripts/hosted-migration-375.facts.json` (26 before, 44 after), and
+  the test builds them again from the migrations. Every reviewer, review,
+  decision, requirement and course version must be as before (counts and
+  a mark over each id and state), no approval may be recorded as set
+  aside, and `anon` and `authenticated` must hold exactly the tested
+  database's privileges.
+  *The premise it checks.* The 375th does not look back. The job does not
+  start if anybody already suspended holds an approval or an open review,
+  and says how many.
+  *Read from the hosted project first* (connector, one SELECT, nothing
+  written): PostgreSQL 17.11, 373 entries ending at `20261281166000`, and
+  all 26 lines exactly those the tested database gives after 373,
+  digests included; no reviewer, review, decision or course version. So
+  the comparison the job starts with has been seen to hold there once.
+  *Checks.* `scripts/hosted-migration-375.test.mjs` (9 tests, the real
+  migrations in PGlite with a stand-in for the CLI): the whole step and a
+  second run that applies nothing; a project with two reviewers, an
+  approval and an open review, left as it was, and the rules then in force
+  on it; somebody suspended holding an approval, or an open review, and
+  the step not starting; six migrations wrong in one way each (fails
+  outright; leaves a trigger off; a function not the one reviewed; writes
+  a row; sets an approval aside by itself; gives a role something) and
+  each stopped before the CLI is called; a dry run that names one file or
+  three; the database changing between the rehearsal and the apply; a
+  history that is not the 373; a function made to run with its owner's
+  rights by hand; a trigger off; a trigger nobody wrote; the table already
+  there; and a CLI that fails, lies, or leaves something else behind.
+  Twenty changes to the script (a comparison skipped, the premise not
+  checked or half checked, the rehearsal committed instead of rolled back,
+  a part of a line left out) were each made to see a test fail, and each
+  did.
+  **What it does not show:** how the rules behave on the hosted engine, on
+  Auth, on PostgREST or in the application. It suspends nobody and gives
+  no review. Its log cannot be read from this sandbox.

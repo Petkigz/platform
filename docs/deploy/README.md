@@ -196,7 +196,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-374 files in `supabase/migrations/`, applied in filename order — the 14-digit
+375 files in `supabase/migrations/`, applied in filename order — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists.
 
@@ -898,19 +898,78 @@ by anybody (still true after the apply: the table is empty). Taking it back by h
 entry removed) is possible only while no course has an address in other
 letters; after the first one the old check would refuse to be added.
 
-The 374th, `20261281167000_review_by_a_verified_reviewer.sql`, was written on
-2026-11-29 and **is not on the hosted project**; no job for it exists yet.
-Until it is applied there, the hosted database does what the 373 do: a
+The 374th, `20261281167000_review_by_a_verified_reviewer.sql`, and the 375th,
+`20261281168000_suspension_sets_approvals_aside.sql`, were written on
+2026-11-29 and **are not on the hosted project** until the owner approves
+their one job (below). Until then, the hosted database does what the 373 do: a
 governance administrator can give a review to somebody the register holds as
 an applicant (the page offers only verified reviewers; the route behind it and
 the table take any profile id), and on a course version that names no subject
 that person's approval is the one approval publication asks for. The
-migration refuses an assignment to anybody the register does not hold as
+374th refuses an assignment to anybody the register does not hold as
 `active`, and a decision by a reviewer who is no longer `active`. It replaces
 two trigger functions and changes no table, row, policy or grant. Suite:
 `supabase/tests/review_verified_reviewer.test.mjs`.
 
-It does not look back. Whether such an approval was ever recorded is a
+The 375th is the owner's answer (2026-11-29) to what the 374th left open: a
+suspended reviewer loses access to the courses assigned to them, and what they
+approved needs a fresh review. At the moment a reviewer's status becomes
+`suspended` the database cancels the reviews they have open, records each
+approval they gave in `review_approvals_set_aside` (one row for each; the
+decision itself is never altered, and reinstating the reviewer removes no
+row), and reopens each requirement that no longer has enough standing
+approvals. The publication gate and the requirement recount count only
+approvals that stand. The review records and the unpublished material of a
+version are closed to an assigned reviewer who is not `active`. Staff are
+given `versions_awaiting_re_review()`; the author of a version can read that
+an approval of it was set aside. Suites:
+`supabase/tests/suspension_sets_aside.test.mjs` and, on real PostgreSQL, the
+six races in `supabase/tests/review_suspension_lock_protocol.postgres.mjs`.
+
+What it leaves as it is, each of them a decision the owner can reverse: a
+course already published stays published, and is listed for staff as waiting
+for a fresh review; a fresh review that returns or rejects a published course
+is recorded and shown to staff, and does not take the course down by itself;
+making a reviewer `inactive` (no longer reviewing) sets nothing aside; the
+`reviewer` role is not taken away, so somebody suspended can still do what
+that role alone allows (grading by hand, for one); and it does not look back
+at anybody suspended before it was applied.
+
+Their one-time job is `scripts/hosted-migration-375.mjs`, run by the workflow
+"Apply Supabase test migrations 374 and 375" on a commit that begins with
+that workflow's trigger words, behind the same environment and approval as
+the thirteen before it. Read through the read-only connector before it was
+finished, one SELECT, nothing written: PostgreSQL 17.11; 373 entries ending
+at `20261281166000`; the seven functions the two migrations replace, and the
+thirteen triggers on the four tables they touch, line for line those of the
+database the suites run on (each function by whether it runs with its owner's
+rights, its settings and a digest of its body); none of the five functions,
+three triggers or the table they add; no reviewer, review, decision or course
+version.
+
+It refuses unless the hosted history is exactly the 373 and those lines are
+what the tested database holds after the same 373
+(`scripts/hosted-migration-375.facts.json`, which the test rebuilds from the
+migrations). It refuses if anybody already suspended holds an approval or an
+open review: not looking back was decided for a project where nobody did, and
+the job checks that instead of trusting it. Then it runs both migrations on
+the hosted database inside one transaction and rolls it back, and requires of
+what they left: the twelve functions, the triggers and the new table with its
+columns, constraints, indexes and one policy, line for line those of the
+tested database after all 375; every reviewer, review, decision, requirement
+and course version as it was (counts and a mark over each id and state); no
+approval recorded as set aside; and `anon` and `authenticated` holding exactly
+what the tested database gives them. Only then the CLI's own dry run must name
+those two files and no other, and it applies. Afterwards it reads all of that
+again from the applied database. Writes to `reviewer_profiles` and
+`content_review_decisions` wait for a second or two, twice.
+
+What it does not prove: how the rules behave on the hosted engine, on Auth,
+on PostgREST or in the application. It suspends nobody and gives no review;
+that the same functions are in place is what it shows.
+
+The 374th by itself does not look back either. Whether an approval by
+somebody unverified was ever recorded is a
 question for the data, and this asks it (one SELECT, nothing written; the
 suite runs these same lines against a decision made that way):
 
