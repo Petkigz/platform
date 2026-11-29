@@ -2912,6 +2912,18 @@ p.support-small { margin: 0; }
 .pcon-choice input[type='radio'] { width: auto; padding: 0; flex: none; }
 .pcon-foot { margin-top: 2rem; }
 
+/* The reviewer register (`/admin/reviewers`, 2026-11-29) is laid out as the
+   panel page is: one card for each person, single-column forms, a control's
+   answer under the control. These three are its own: the groups to show, the
+   rules said once above the cards instead of in every card, and a list of
+   facts that sits in the card's own grid. */
+.rreg-groups { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.rreg-rules { max-width: 48rem; margin: 1rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
+.rreg-page .pcon-panel > .facts { margin: 0; }
+/* The heading's first word in Tamil is wider than a 320px page at the largest
+   text with the dyslexia font. It breaks rather than widen the page. */
+.rreg-page > h1 { overflow-wrap: anywhere; }
+
 /* --------------------------------------------------------------------------
    The review queue and a reviewer's place on the register (`/review`),
    2026-11-27. These were inline styles while the page was English only.

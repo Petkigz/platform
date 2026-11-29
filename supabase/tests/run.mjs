@@ -115,6 +115,7 @@ import { run as masterAccess } from './master_access.test.mjs';
 import { run as mediaUploadAbandonment } from './media_upload_abandonment.test.mjs';
 import { run as supportCaseHistory } from './support_case_history.test.mjs';
 import { run as reviewerRegister } from './reviewer_register.test.mjs';
+import { run as reviewerDesk } from './reviewer_desk.test.mjs';
 import { run as reviewRequirements } from './review_requirements.test.mjs';
 import { run as adultLearningShares } from './adult_learning_shares.test.mjs';
 import { run as currencyReporting } from './currency_reporting.test.mjs';
@@ -313,6 +314,7 @@ for (const [name, fn] of [
   ['media upload abandonment', mediaUploadAbandonment],
   ['support case history', supportCaseHistory],
   ['reviewer register', reviewerRegister],
+  ['reviewer desk', reviewerDesk],
   ['review requirements', reviewRequirements],
   ['adult learning shares', adultLearningShares],
   ['currency reporting', currencyReporting],

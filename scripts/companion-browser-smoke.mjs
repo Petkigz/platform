@@ -512,11 +512,13 @@ try {
     // review assignment. It failed in CI the same way a second time, so
     // `held-translations.test.ts` now reads the two lines below and fails
     // before a push when the number here is not the number it works out.)
-    assert.ok(settings.includes('6%'), 'the language page does not show the lower number');
-    assert.ok(!settings.includes('6% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
+    // (2026-11-29: 192 of 3550, which is 5% (5.41%), with the staff page for
+    // the reviewer register. Nothing a Hausa reader is shown got smaller.)
+    assert.ok(settings.includes('5%'), 'the language page does not show the lower number');
+    assert.ok(!settings.includes('5% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
     assert.deepEqual(reader.pageErrors, []);
     await reader.context.close();
-    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 6% in Hausa.`);
+    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 5% in Hausa.`);
   }
 
   // ------------------------------------------------------ 6. withheld whole

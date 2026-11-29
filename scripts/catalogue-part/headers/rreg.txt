@@ -1,0 +1,60 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The staff page for the reviewer register, `/admin/reviewers`: who may
+ * review and in which subjects, the four counts, the three groups the
+ * register can be narrowed to, a reviewer's status and deciding it, their
+ * qualifications and recording one as checked or not accepted, the subjects
+ * they have been granted and whether each grant is in force, the conflicts
+ * they declared and hearing one, and a sentence for each way the database
+ * refuses one of those.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the
+ * reviewer's own page (`review.`) and the rest of the staff pages
+ * (`staff.`, `console.`, `pcon.`). **Written by the people who built the
+ * site and read by no speaker.** Several of these sentences say what the
+ * owner and the governance team can rely on: that nobody can be made a
+ * reviewer by staff, that a qualification is checked by the owner or by the
+ * convened scholarly board and not by a governance administrator, that a
+ * subject is granted only to a verified reviewer with a checked
+ * qualification in it, that a granted subject may still not be in force and
+ * why, that a declaration bars an assignment until it is heard, and that
+ * two answers end that bar. A wrong one misdescribes a rule. Nothing here
+ * enforces one: the database decides, whatever the sentence says.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}` arrives in the reader's digits and `{date}` as the
+ * reader's calendar writes a day; `{name}` and `{text}` are what somebody
+ * typed.
+ *
+ * "Reviewer", "verified", "qualification", "subject", "checked", "declare",
+ * "bars", "the register", "the owner", "the scholarly board" and "the
+ * governance team" are said as `review.` says them in each language, since
+ * the reviewer reads the same facts on their own page. French puts a
+ * no-break space before `:`, `;` and `?`. Uzbek writes oʻ and gʻ with
+ * U+02BB and the tutuq with U+02BC. Thai has no full stops. Dari is the
+ * Persian with the words the older parts use in Afghanistan.
+ *
+ * Thirty-nine sentences are copies, letter for letter, of what older parts
+ * say: the page's name and its eyebrow, the four states of a reviewer, the
+ * kinds of qualification and two of its states, four kinds of conflict and
+ * the five states of a declaration, the two kinds of review, "Applied",
+ * "Checked", "Checked by", "Not yet", "Working…", the link to the reviews
+ * page, and five ways of not being done. They are copied rather than
+ * borrowed so that this part is whole on its own. Three more say in English
+ * what an older key says and are written anew, because the older word is
+ * another thing: "Verified" here names a group of people, "Revoked" a
+ * grant of a subject, and "Subject" a field of study rather than the
+ * subject of a message.
+ *
+ * Not here: a reviewer's name and what they wrote about themselves, a
+ * qualification's title and who issued it, a subject's name, a course's
+ * title, and the reason somebody typed are what somebody typed, in whatever
+ * language they typed it. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `rreg.e…`
+ * sentences or not at all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/rreg.txt`.
+ */

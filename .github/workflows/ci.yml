@@ -201,6 +201,9 @@ jobs:
       - name: Staff page for scholarly panels synthetic HTTP regression
         run: node scripts/admin-panels-route-smoke.mjs
 
+      - name: Staff page for the reviewer register synthetic HTTP regression
+        run: node scripts/admin-reviewers-route-smoke.mjs
+
       - name: Teaching application synthetic HTTP regression
         run: node scripts/teach-apply-route-smoke.mjs
 

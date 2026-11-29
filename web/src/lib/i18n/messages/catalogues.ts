@@ -94,6 +94,7 @@ import { TEACH } from './teach.ts';
 import { IADM } from './iadm.ts';
 import { SEAT } from './seat.ts';
 import { PCON } from './pcon.ts';
+import { RREG } from './rreg.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -969,6 +970,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   SEAT,
   // The staff page for scholarly panels (`/admin/panels`), on the same rule.
   PCON,
+  // The staff page for the reviewer register, on the same rule.
+  RREG,
 );
 
 /**

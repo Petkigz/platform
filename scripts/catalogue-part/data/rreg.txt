@@ -1,0 +1,2862 @@
+### ar
+الإدارة
+سجلّ المراجعين
+من يحق له المراجعة، وما مؤهلات كل شخص، وما الذي عليه أن يتنحّى عنه. توثيق الشخص هنا هو ما يتيح تكليفه بمراجعة، وموافقة المراجع هي ما يتيح نشر الدورة.
+بانتظار التحقق: {count}
+المراجعون الموثَّقون: {count}
+ممنوعون بسبب إفصاح: {count}
+المواد: {count}
+لا يوجد مراجع موثَّق حتى الآن، فلا يمكن التكليف بأي مراجعة ولا نشر أي دورة. يتقدّم الشخص بنفسه من صفحة المراجعة الخاصة به؛ ولا يستطيع الطاقم أن يجعل غيره مراجعًا. ثم يُنظر في الطلب هنا.
+يتحقق من المؤهلات المالكُ، أو الهيئة العلمية ما دام المالك قد عقدها.
+ما زال بإمكانك توثيق الشخص ومنحه المواد التي يحق له مراجعتها.
+بصفتك عضوًا في الهيئة العلمية المنعقدة، يحق لك التحقق من مؤهل. لكن هذه الصفحة لا تستطيع أن تعرض لك المؤهلات المنتظِرة: لا يقرؤها إلا المالك وفريق الحوكمة.
+تعذّرت قراءة السجل الآن. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.
+لم يتقدّم أحد للمراجعة حتى الآن. يتقدّم الشخص بنفسه من صفحة المراجعة الخاصة به؛ ولا يستطيع الطاقم أن يجعل غيره مراجعًا.
+الجميع
+الموثَّقون
+الموقوفون أو من لم يعودوا يراجعون
+لا أحد في هذه المجموعة.
+اختر واحدًا
+مراجع بلا اسم
+متقدّم
+بانتظار التحقق
+مراجع موثَّق
+موقوف
+لم يعد يراجع
+تاريخ التقدّم
+تم التحقق
+المتحقِّق
+ليس بعد
+يحق له مراجعة
+مادة لم تعد في القائمة
+إفصاح أدناه يمنع تكليف هذا المراجع، في كل الدورات أو في دورة واحدة، إلى أن يُنظر فيه. الإفصاحات المانعة: {count}
+قرّر حالته
+السبب. لازم لإيقافه أو لإنهاء مراجعته.
+سجّله
+جارٍ العمل…
+تسجيل شخص مراجعًا موثَّقًا هو معنى التحقق منه. في المرة الأولى يُسجَّل أنك تحققت منه ومتى؛ وإعادته لاحقًا لا تغيّر ذلك. إيقافه أو إنهاء مراجعته يحتاج إلى سبب مكتوب. ولا يمكن إرجاع أحد إلى حالة المتقدّم.
+المؤهلات: {count}
+لم يُسجَّل شيء بعد.
+شهادة
+درجة علمية
+إجازة
+خبرة
+انتساب إلى مؤسسة
+بلا عنوان
+غير مقبول
+منتهي الصلاحية
+قرّره: {name}
+صالح حتى: {date}
+آخر يوم لصلاحيته (اختياري)
+سجّله متحقَّقًا منه
+سجّله غير مقبول
+الوثيقة التي يستند إليها المؤهل لا تُعرض على أي شاشة. التحقق من مؤهل حكمٌ يُبنى على وثيقة محفوظة خارج هذا الموقع، ويُسجَّل معه من أصدره ومتى.
+ما يحق له مراجعته. الساري: {count}
+لم تُمنح أي مادة. وإلى أن تُمنح مادة، لا يمكن تكليف هذا المراجع إلا بإصدار من دورة لا يسمّي مادة للمراجعة.
+لم تُمنح بعد
+ممنوحة
+ملغاة
+سارية
+ممنوحة، غير سارية
+غير سارية: هذا الشخص ليس مراجعًا موثَّقًا الآن.
+غير سارية: ليس له مؤهل متحقَّق منه في هذه المادة ما زال صالحًا.
+غير سارية: انقضى آخر يوم لها.
+منحها: {name}
+المادة
+نوع المراجعة
+تقنية
+علمية
+ما يصير إليه
+لا تُمنح المادة إلا لمراجع موثَّق له مؤهل متحقَّق منه فيها. المنحة المعلّقة أو الممنوحة تُعدَّل في مكانها. أما الموقوفة أو الملغاة فتبقى كما هي، ومنحها من جديد يكتب منحة جديدة بجانبها.
+الإفصاحات: {count}
+لم يُفصَح عن شيء.
+هو من كتبها
+قد يربح منها
+قرابة
+درّسهم أو درّسوه
+المؤسسة نفسها
+شخصي
+شيء آخر
+عن كل الدورات
+عن إصدار واحد من دورة
+أُفصح عنه، بانتظار التقييم
+قيد التقييم
+سُمع، وليس مانعًا
+يمنع التكليف
+تم الحل
+قيّمه: {name}
+السبب المسجَّل: {text}
+السبب. لازم للقول إنه ليس مانعًا، أو إنه يمنعه.
+جوابان يتيحان تكليف هذا المراجع من جديد: أن الإفصاح سُمع وليس مانعًا، وأنه حُلّ. وكلاهما ينهي منعًا كان يحمي دورة. والأول يحتاج إلى سببه مكتوبًا.
+سجّل الدخول من جديد أولًا.
+هذا القرار ليس لك.
+اختر واحدًا أولًا.
+اذكر السبب كتابةً.
+هذا طويل جدًا. أقصى عدد من الأحرف: {max}
+هذا ليس تاريخًا.
+هذا اليوم قد مضى. اختر يومًا بعده، أو اتركه فارغًا.
+لم يعد هذا في السجل. أعد تحميل الصفحة.
+هذه المادة لم تعد في القائمة. أعد تحميل الصفحة واختر غيرها.
+هذا الشخص ليس مراجعًا موثَّقًا. وثّقه أولًا ثم امنحه المادة.
+ليس له مؤهل متحقَّق منه في تلك المادة ما زال صالحًا، فلا يمكن منحها.
+لم يُسجَّل. أعد تحميل الصفحة لترى ما في السجل.
+لا أحد يستطيع أن يقول هل سُجّل ذلك. أعد تحميل الصفحة وانظر قبل أن ترسله من جديد.
+سُجِّل.
+لم يتغيّر شيء: السجل يقول ذلك من قبل.
+إسناد المراجعات
+### ur
+انتظامیہ
+جائزہ لینے والوں کا رجسٹر
+کون جائزہ لے سکتا ہے، ہر شخص کی اہلیت کیا ہے، اور ہر ایک کو کس چیز سے الگ رہنا ہے۔ یہاں کسی شخص کی تصدیق ہی سے اسے جائزہ سونپا جا سکتا ہے، اور جائزہ لینے والے کی منظوری ہی سے کورس شائع ہو سکتا ہے۔
+جانچ کے منتظر: {count}
+تصدیق شدہ جائزہ لینے والے: {count}
+اعلان کی وجہ سے رکے ہوئے: {count}
+مضامین: {count}
+ابھی تک کوئی تصدیق شدہ جائزہ لینے والا نہیں، اس لیے نہ کوئی جائزہ سونپا جا سکتا ہے اور نہ کوئی کورس شائع ہو سکتا ہے۔ ہر شخص اپنے جائزے کے صفحے سے خود درخواست دیتا ہے؛ عملہ کسی اور کو جائزہ لینے والا نہیں بنا سکتا۔ پھر درخواست کی جانچ یہاں ہوتی ہے۔
+اہلیتوں کی جانچ مالک کرتا ہے، یا علمی بورڈ، جب مالک نے اسے طلب کر رکھا ہو۔
+آپ پھر بھی اس شخص کی تصدیق کر سکتے ہیں اور وہ مضامین دے سکتے ہیں جن کا وہ جائزہ لے سکتا ہے۔
+طلب کیے گئے علمی بورڈ کے رکن کی حیثیت سے آپ کسی اہلیت کی جانچ کر سکتے ہیں۔ لیکن یہ صفحہ آپ کو منتظر اہلیتیں نہیں دکھا سکتا: انہیں صرف مالک اور گورننس کا عملہ پڑھ سکتا ہے۔
+رجسٹر ابھی پڑھا نہیں جا سکا۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔
+ابھی تک کسی نے جائزہ لینے کی درخواست نہیں دی۔ ہر شخص اپنے جائزے کے صفحے سے خود درخواست دیتا ہے؛ عملہ کسی اور کو جائزہ لینے والا نہیں بنا سکتا۔
+سب
+تصدیق شدہ
+معطل یا جو اب جائزہ نہیں لیتے
+اس گروہ میں کوئی نہیں۔
+ایک چنیں
+بے نام جائزہ لینے والا
+درخواست گزار
+جانچ کا منتظر
+تصدیق شدہ جائزہ لینے والا
+معطل
+اب جائزہ نہیں لیتا
+درخواست کی تاریخ
+جانچ ہو گئی
+جانچنے والا
+ابھی نہیں
+جائزہ لے سکتا ہے
+ایک مضمون جو اب فہرست میں نہیں
+نیچے کا ایک اعلان اس جائزہ لینے والے کو ذمہ داری دیے جانے سے روکتا ہے، ہر کورس میں یا ایک میں، جب تک اسے سن نہ لیا جائے۔ روکنے والے اعلانات: {count}
+اس کی حیثیت طے کریں
+وجہ۔ معطل کرنے یا اس کا جائزہ لینا ختم کرنے کے لیے لازم ہے۔
+درج کریں
+کام جاری ہے…
+کسی کو تصدیق شدہ جائزہ لینے والا درج کرنا ہی اس کی جانچ ہے۔ پہلی بار یہ درج ہوتا ہے کہ آپ نے اس کی جانچ کی اور کب؛ بعد میں بحال کرنے سے یہ نہیں بدلتا۔ معطل کرنے یا اس کا جائزہ لینا ختم کرنے کے لیے تحریری وجہ لازم ہے۔ کسی کو واپس درخواست گزار نہیں بنایا جا سکتا۔
+اہلیتیں: {count}
+ابھی کچھ درج نہیں۔
+سرٹیفکیٹ
+ڈگری
+اجازہ
+تجربہ
+ادارے سے وابستگی
+بلا عنوان
+قبول نہیں ہوئی
+میعاد ختم
+فیصلہ کرنے والا: {name}
+اس تاریخ تک درست: {date}
+درست رہنے کا آخری دن (اختیاری)
+اسے جانچ شدہ درج کریں
+اسے نامنظور درج کریں
+اہلیت کے پیچھے کی دستاویز کسی اسکرین پر نہیں دکھائی جاتی۔ کسی اہلیت کی جانچ ایک فیصلہ ہے جو اس سائٹ سے باہر رکھی دستاویز دیکھ کر کیا جاتا ہے، اور اس کے ساتھ درج ہوتا ہے کہ کس نے کیا اور کب۔
+وہ کس کا جائزہ لے سکتا ہے۔ نافذ: {count}
+کوئی مضمون نہیں دیا گیا۔ جب تک کوئی نہ دیا جائے، اس جائزہ لینے والے کو صرف کورس کا وہ ورژن سونپا جا سکتا ہے جو جائزے کے لیے کسی مضمون کا نام نہیں لیتا۔
+ابھی نہیں دیا گیا
+دیا گیا
+منسوخ
+نافذ
+دیا گیا، نافذ نہیں
+نافذ نہیں: یہ شخص اس وقت تصدیق شدہ جائزہ لینے والا نہیں ہے۔
+نافذ نہیں: اس مضمون میں اس کی کوئی جانچ شدہ اہلیت نہیں جو اب بھی درست ہو۔
+نافذ نہیں: اس کا آخری دن گزر چکا ہے۔
+دینے والا: {name}
+مضمون
+جائزے کی قسم
+تکنیکی
+علمی
+اس کا کیا ہوگا
+مضمون صرف اس تصدیق شدہ جائزہ لینے والے کو دیا جا سکتا ہے جس کی اس میں جانچ شدہ اہلیت ہو۔ جو اجازت زیرِ التوا یا دی ہوئی ہے وہ اپنی جگہ بدل دی جاتی ہے۔ جو معطل یا منسوخ ہو چکی وہ ویسی ہی رکھی جاتی ہے، اور دوبارہ دینے سے اس کے ساتھ ایک نئی لکھی جاتی ہے۔
+اعلانات: {count}
+کچھ اعلان نہیں کیا گیا۔
+اسی نے لکھا
+اس سے نفع ہو سکتا ہے
+رشتہ داری
+انہیں پڑھایا، یا ان سے پڑھا
+ایک ہی ادارہ
+ذاتی
+کچھ اور
+ہر کورس کے بارے میں
+کورس کے ایک ورژن کے بارے میں
+اعلان ہو چکا، جانچ کا منتظر
+جانچ جاری ہے
+سن لیا گیا، رکاوٹ نہیں
+ذمہ داری میں رکاوٹ ہے
+حل ہو گیا
+جانچنے والا: {name}
+درج شدہ وجہ: {text}
+وجہ۔ یہ کہنے کے لیے لازم ہے کہ یہ رکاوٹ نہیں، یا یہ کہ یہ اسے روکتا ہے۔
+دو جواب اس جائزہ لینے والے کو دوبارہ ذمہ داری دینے دیتے ہیں: یہ کہ اعلان سن لیا گیا اور رکاوٹ نہیں، اور یہ کہ وہ حل ہو گیا۔ دونوں ایک ایسی رکاوٹ ختم کرتے ہیں جو کسی کورس کی حفاظت کر رہی تھی۔ پہلے کے لیے تحریری وجہ لازم ہے۔
+پہلے دوبارہ سائن ان کریں۔
+یہ فیصلہ آپ کا نہیں۔
+پہلے ایک چنیں۔
+وجہ تحریر کریں۔
+یہ بہت طویل ہے۔ زیادہ سے زیادہ حروف: {max}
+یہ تاریخ نہیں ہے۔
+یہ دن گزر چکا ہے۔ بعد کا کوئی دن چنیں، یا اسے خالی چھوڑ دیں۔
+یہ اب رجسٹر میں نہیں ہے۔ صفحہ دوبارہ کھولیں۔
+یہ مضمون اب فہرست میں نہیں۔ صفحہ دوبارہ کھولیں اور کوئی اور چنیں۔
+یہ شخص تصدیق شدہ جائزہ لینے والا نہیں ہے۔ پہلے اس کی تصدیق کریں، پھر مضمون دیں۔
+اس مضمون میں اس کی کوئی جانچ شدہ اہلیت نہیں جو اب بھی درست ہو، اس لیے یہ نہیں دیا جا سکتا۔
+یہ درج نہیں ہوا۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ رجسٹر میں کیا ہے۔
+کوئی نہیں بتا سکتا کہ یہ درج ہوا یا نہیں۔ صفحہ دوبارہ کھولیں اور دوبارہ بھیجنے سے پہلے دیکھ لیں۔
+درج ہو گیا۔
+کچھ نہیں بدلا: رجسٹر میں پہلے سے یہی درج تھا۔
+جائزے تفویض کریں
+### fa
+مدیریت
+فهرست بازبینان
+چه کسی می‌تواند بازبینی کند، هر کس چه صلاحیتی دارد، و هر کس باید از چه چیزی کنار بکشد. تأیید یک شخص در اینجا همان چیزی است که واگذاری بازبینی به او را ممکن می‌کند، و تأیید بازبین همان چیزی است که انتشار دوره را ممکن می‌کند.
+در انتظار بررسی: {count}
+بازبین‌های تأییدشده: {count}
+بازداشته‌شده به‌سبب اعلام تعارض: {count}
+موضوع‌ها: {count}
+هنوز هیچ بازبین تأییدشده‌ای نیست، پس هیچ بازبینی‌ای نمی‌تواند واگذار شود و هیچ دوره‌ای نمی‌تواند منتشر شود. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد؛ کارکنان نمی‌توانند کس دیگری را بازبین کنند. سپس درخواست در اینجا بررسی می‌شود.
+صلاحیت‌ها را مالک بررسی می‌کند، یا هیئت علمی تا وقتی که مالک آن را تشکیل داده باشد.
+شما همچنان می‌توانید شخص را تأیید کنید و موضوع‌هایی را که می‌تواند بازبینی کند به او بدهید.
+شما به‌عنوان عضو هیئت علمیِ تشکیل‌شده می‌توانید یک صلاحیت را بررسی کنید. اما این صفحه نمی‌تواند صلاحیت‌های در انتظار را به شما نشان دهد: فقط مالک و کارکنان حاکمیت می‌توانند آن‌ها را بخوانند.
+فهرست اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.
+هنوز کسی برای بازبینی درخواست نداده است. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد؛ کارکنان نمی‌توانند کس دیگری را بازبین کنند.
+همه
+تأییدشده‌ها
+تعلیق‌شده یا کسانی که دیگر بازبینی نمی‌کنند
+کسی در این گروه نیست.
+یکی را انتخاب کنید
+بازبین بی‌نام
+متقاضی
+در انتظار بررسی
+بازبین تأییدشده
+معلق
+دیگر بازبینی نمی‌کند
+تاریخ درخواست
+بررسی شد
+بررسی‌کننده
+هنوز نه
+می‌تواند بازبینی کند
+موضوعی که دیگر در فهرست نیست
+یک اعلام تعارض در پایین مانع واگذاری به این بازبین می‌شود، در همهٔ دوره‌ها یا در یکی، تا زمانی که شنیده شود. اعلام‌های مانع: {count}
+وضعیت او را تعیین کنید
+چرا. برای تعلیق او یا پایان دادن به بازبینی‌اش لازم است.
+ثبت کنید
+در حال انجام…
+ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.
+صلاحیت‌ها: {count}
+هنوز چیزی ثبت نشده است.
+گواهی
+مدرک دانشگاهی
+اجازه
+تجربه
+وابستگی به مؤسسه
+بی‌عنوان
+پذیرفته نشد
+منقضی‌شده
+تصمیم‌گیرنده: {name}
+معتبر تا: {date}
+آخرین روز اعتبار (اختیاری)
+به‌عنوان بررسی‌شده ثبت کنید
+به‌عنوان پذیرفته‌نشده ثبت کنید
+سندی که پشتوانهٔ یک صلاحیت است در هیچ صفحه‌ای نشان داده نمی‌شود. بررسی یک صلاحیت داوری‌ای است بر پایهٔ سندی که بیرون از این سایت نگهداری می‌شود، و ثبت می‌شود که چه کسی و چه زمانی آن را انجام داد.
+آنچه می‌تواند بازبینی کند. نافذ: {count}
+هیچ موضوعی داده نشده است. تا وقتی موضوعی داده نشود، به این بازبین فقط نسخه‌ای از دوره را می‌توان واگذار کرد که هیچ موضوعی را برای بازبینی نام نمی‌برد.
+هنوز داده نشده
+داده‌شده
+لغوشده
+نافذ
+داده‌شده، نافذ نیست
+نافذ نیست: این شخص اکنون بازبین تأییدشده نیست.
+نافذ نیست: در این موضوع صلاحیت بررسی‌شده‌ای ندارد که هنوز معتبر باشد.
+نافذ نیست: آخرین روز آن گذشته است.
+دهنده: {name}
+موضوع
+نوع بازبینی
+فنی
+علمی
+سرانجام آن
+موضوع را فقط می‌توان به بازبین تأییدشده‌ای داد که در آن صلاحیت بررسی‌شده دارد. اجازه‌ای که در انتظار یا داده‌شده است در جای خود تغییر می‌کند. اجازه‌ای که تعلیق یا لغو شده همان‌گونه نگه داشته می‌شود، و دادن دوباره اجازهٔ تازه‌ای در کنار آن می‌نویسد.
+اعلام‌های تعارض: {count}
+چیزی اعلام نشده است.
+خودش آن را نوشته است
+ممکن است از آن سود ببرد
+خویشاوندی
+به آنان درس داده، یا از آنان درس گرفته است
+همان مؤسسه
+شخصی
+چیز دیگری
+دربارهٔ همهٔ دوره‌ها
+دربارهٔ یک نسخه از یک دوره
+اعلام‌شده، در انتظار ارزیابی
+در حال ارزیابی
+شنیده شد، و مانع نیست
+مانع واگذاری است
+حل‌شده
+ارزیابی‌کننده: {name}
+دلیل ثبت‌شده: {text}
+چرا. برای گفتن اینکه مانع نیست، یا اینکه مانع اوست، لازم است.
+دو پاسخ واگذاری دوباره به این بازبین را ممکن می‌کند: اینکه اعلام شنیده شد و مانع نیست، و اینکه حل شده است. هر یک مانعی را برمی‌دارد که از دوره‌ای محافظت می‌کرد. اولی به دلیل کتبی نیاز دارد.
+نخست دوباره وارد شوید.
+این تصمیم با شما نیست.
+نخست یکی را انتخاب کنید.
+دلیل را بنویسید.
+این بیش از حد طولانی است. بیشترین تعداد نویسه: {max}
+این تاریخ نیست.
+آن روز گذشته است. روزی پس از آن انتخاب کنید، یا آن را خالی بگذارید.
+این دیگر در فهرست نیست. صفحه را دوباره بار کنید.
+این موضوع دیگر در فهرست نیست. صفحه را دوباره بار کنید و موضوع دیگری انتخاب کنید.
+این شخص بازبین تأییدشده نیست. نخست او را تأیید کنید، سپس موضوع را بدهید.
+در آن موضوع صلاحیت بررسی‌شده‌ای ندارد که هنوز معتبر باشد، پس نمی‌توان آن را داد.
+ثبت نشد. صفحه را دوباره بار کنید تا ببینید در فهرست چه هست.
+هیچ‌کس نمی‌تواند بگوید ثبت شد یا نه. صفحه را دوباره بار کنید و پیش از ارسال دوباره نگاه کنید.
+ثبت شد.
+چیزی تغییر نکرد: فهرست از پیش همین را می‌گفت.
+واگذاری بازبینی‌ها
+### fa-af
+اداره
+فهرست بازبین‌ها
+چه کسی می‌تواند بازبینی کند، هر کس چه صلاحیتی دارد، و هر کس باید از چه چیزی کنار بکشد. تأیید یک شخص در اینجا همان چیزی است که سپردن بازبینی به او را ممکن می‌کند، و تأیید بازبین همان چیزی است که نشر کورس را ممکن می‌کند.
+در انتظار بررسی: {count}
+بازبین‌های تأییدشده: {count}
+بازداشته‌شده به‌سبب اعلام تعارض: {count}
+مضمون‌ها: {count}
+هنوز هیچ بازبین تأییدشده‌ای نیست، پس هیچ بازبینی‌ای نمی‌تواند سپرده شود و هیچ کورسی نمی‌تواند نشر شود. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد؛ کارمندان نمی‌توانند کس دیگری را بازبین کنند. سپس درخواست در اینجا بررسی می‌شود.
+صلاحیت‌ها را مالک بررسی می‌کند، یا هیئت علمی تا وقتی که مالک آن را دایر کرده باشد.
+شما همچنان می‌توانید شخص را تأیید کنید و مضمون‌هایی را که می‌تواند بازبینی کند به او بدهید.
+شما به‌عنوان عضو هیئت علمیِ دایرشده می‌توانید یک صلاحیت را بررسی کنید. اما این صفحه نمی‌تواند صلاحیت‌های در انتظار را به شما نشان دهد: تنها مالک و کارمندان حکومتداری می‌توانند آن‌ها را بخوانند.
+فهرست فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.
+هنوز کسی برای بازبینی درخواست نداده است. هر کس خودش، از صفحهٔ بازبینی خودش، درخواست می‌دهد؛ کارمندان نمی‌توانند کس دیگری را بازبین کنند.
+همه
+تأییدشده‌ها
+تعلیق‌شده یا کسانی که دیگر بازبینی نمی‌کنند
+کسی در این گروه نیست.
+یکی را انتخاب کنید
+بازبین بی‌نام
+درخواست‌کننده
+در انتظار بررسی
+بازبین تأییدشده
+تعلیق‌شده
+دیگر بازبینی نمی‌کند
+تاریخ درخواست
+بررسی شد
+بررسی‌کننده
+هنوز نه
+می‌تواند بازبینی کند
+مضمونی که دیگر در فهرست نیست
+یک اعلام تعارض در پایین مانع سپردن به این بازبین می‌شود، در همهٔ کورس‌ها یا در یکی، تا زمانی که شنیده شود. اعلام‌های مانع: {count}
+وضعیت او را تعیین کنید
+چرا. برای تعلیق او یا پایان دادن به بازبینی‌اش لازم است.
+ثبت کنید
+در حال اجرا…
+ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.
+صلاحیت‌ها: {count}
+هنوز چیزی ثبت نشده است.
+تصدیق‌نامه
+سند تحصیلی
+اجازه
+تجربه
+وابستگی به مؤسسه
+بی‌عنوان
+پذیرفته نشد
+تاریخ‌گذشته
+تصمیم‌گیرنده: {name}
+معتبر تا: {date}
+آخرین روز اعتبار (اختیاری)
+به‌عنوان بررسی‌شده ثبت کنید
+به‌عنوان پذیرفته‌نشده ثبت کنید
+سندی که پشتوانهٔ یک صلاحیت است در هیچ صفحه‌ای نشان داده نمی‌شود. بررسی یک صلاحیت داوری‌ای است بر پایهٔ سندی که بیرون از این سایت نگهداری می‌شود، و ثبت می‌شود که چه کسی و چه زمانی آن را انجام داد.
+آنچه می‌تواند بازبینی کند. نافذ: {count}
+هیچ مضمونی داده نشده است. تا وقتی مضمونی داده نشود، به این بازبین تنها نسخه‌ای از کورس را می‌توان سپرد که هیچ مضمونی را برای بازبینی نام نمی‌برد.
+هنوز داده نشده
+داده‌شده
+لغوشده
+نافذ
+داده‌شده، نافذ نیست
+نافذ نیست: این شخص فعلاً بازبین تأییدشده نیست.
+نافذ نیست: در این مضمون صلاحیت بررسی‌شده‌ای ندارد که هنوز معتبر باشد.
+نافذ نیست: آخرین روز آن گذشته است.
+دهنده: {name}
+مضمون
+نوع بازبینی
+تخنیکی
+علمی
+سرانجام آن
+مضمون را تنها می‌توان به بازبین تأییدشده‌ای داد که در آن صلاحیت بررسی‌شده دارد. اجازه‌ای که در انتظار یا داده‌شده است در جای خود تغییر می‌کند. اجازه‌ای که تعلیق یا لغو شده همان‌گونه نگه داشته می‌شود، و دادن دوباره اجازهٔ تازه‌ای در کنار آن می‌نویسد.
+اعلام‌های تعارض: {count}
+چیزی اعلام نشده است.
+خودش آن را نوشته است
+ممکن است از آن سود ببرد
+خویشاوندی
+به آنان درس داده، یا از آنان درس گرفته است
+همان مؤسسه
+شخصی
+چیز دیگر
+دربارهٔ همهٔ کورس‌ها
+دربارهٔ یک نسخه از یک کورس
+اعلام‌شده، در انتظار ارزیابی
+در حال ارزیابی
+شنیده شد، و مانع نیست
+مانع سپردن است
+حل‌شده
+ارزیابی‌کننده: {name}
+دلیل ثبت‌شده: {text}
+چرا. برای گفتن اینکه مانع نیست، یا اینکه مانع اوست، لازم است.
+دو پاسخ سپردن دوباره به این بازبین را ممکن می‌کند: اینکه اعلام شنیده شد و مانع نیست، و اینکه حل شده است. هر یک مانعی را برمی‌دارد که از کورسی محافظت می‌کرد. اولی به دلیل کتبی نیاز دارد.
+اول دوباره داخل شوید.
+این تصمیم با شما نیست.
+نخست یکی را انتخاب کنید.
+دلیل را بنویسید.
+این بسیار دراز است. بیشترین شمار حروف: {max}
+این تاریخ نیست.
+آن روز گذشته است. روزی پس از آن انتخاب کنید، یا آن را خالی بگذارید.
+این دیگر در فهرست نیست. صفحه را دوباره باز کنید.
+این مضمون دیگر در فهرست نیست. صفحه را دوباره باز کنید و مضمون دیگری انتخاب کنید.
+این شخص بازبین تأییدشده نیست. نخست او را تأیید کنید، سپس مضمون را بدهید.
+در آن مضمون صلاحیت بررسی‌شده‌ای ندارد که هنوز معتبر باشد، پس نمی‌توان آن را داد.
+ثبت نشد. صفحه را دوباره باز کنید تا ببینید در فهرست چه است.
+هیچ‌کس گفته نمی‌تواند که ثبت شد یا نه. صفحه را دوباره باز کنید و پیش از دوباره فرستادن نگاه کنید.
+ثبت شد.
+چیزی تغییر نکرد: فهرست از پیش همین را می‌گفت.
+سپردن بازبینی‌ها
+### tr
+Yönetim
+Değerlendirici kütüğü
+Kimin değerlendirme yapabileceği, her kişinin hangi yeterliliklere sahip olduğu ve her birinin neyin dışında kalması gerektiği. Bir kişiyi burada doğrulamak, ona değerlendirme verilebilmesini sağlar; bir değerlendiricinin onayı da kursun yayımlanabilmesini sağlar.
+Kontrol bekleyenler: {count}
+Doğrulanmış değerlendiriciler: {count}
+Bir beyan nedeniyle engelli: {count}
+Konular: {count}
+Henüz doğrulanmış bir değerlendirici yok; bu yüzden hiçbir değerlendirme verilemez ve hiçbir kurs yayımlanamaz. Kişi kendi değerlendirme sayfasından kendisi başvurur; görevliler başka birini değerlendirici yapamaz. Başvuru sonra burada kontrol edilir.
+Yeterlilikleri platformun sahibi ya da sahibi topladığı sürece ilim kurulu kontrol eder.
+Yine de kişiyi doğrulayabilir ve değerlendirebileceği konuları verebilirsiniz.
+Toplanmış ilim kurulunun bir üyesi olarak bir yeterliliği kontrol edebilirsiniz. Ancak bu sayfa size bekleyen yeterlilikleri gösteremez: onları yalnızca platformun sahibi ve yönetişim görevlileri okuyabilir.
+Kütük şu anda okunamadı. Hiçbir şey değişmedi. Biraz sonra yeniden deneyin.
+Henüz kimse değerlendirici olmak için başvurmadı. Kişi kendi değerlendirme sayfasından kendisi başvurur; görevliler başka birini değerlendirici yapamaz.
+Herkes
+Doğrulanmış olanlar
+Askıya alınanlar ya da artık değerlendirme yapmayanlar
+Bu grupta kimse yok.
+Birini seçin
+Adsız değerlendirici
+Başvuran
+Kontrol bekliyor
+Doğrulanmış değerlendirici
+Askıya alındı
+Artık değerlendirmiyor
+Başvuru
+Kontrol edildi
+Kontrol eden
+Henüz değil
+Değerlendirebilir
+Artık listede olmayan bir konu
+Aşağıdaki bir beyan, dinlenene kadar bu değerlendiricinin görevlendirilmesine engel oluyor; her kurs için ya da biri için. Engel olan beyanlar: {count}
+Durumuna karar verin
+Neden. Askıya almak ya da değerlendiriciliğine son vermek için gereklidir.
+Kaydet
+Çalışıyor…
+Birini doğrulanmış değerlendirici olarak kaydetmek, onu kontrol etmek demektir. İlk seferde onu sizin kontrol ettiğiniz ve ne zaman ettiğiniz kaydedilir; sonradan yeniden göreve almak bunu değiştirmez. Askıya almak ya da değerlendiriciliğine son vermek yazılı bir neden ister. Kimse başvuran durumuna geri alınamaz.
+Yeterlilikler: {count}
+Henüz bir şey kaydedilmedi.
+Sertifika
+Diploma
+İcazet
+Deneyim
+Kurum bağlantısı
+Başlıksız
+Kabul edilmedi
+Süresi doldu
+Karar veren: {name}
+Geçerlilik sonu: {date}
+Geçerli olduğu son gün (isteğe bağlı)
+Kontrol edildi olarak kaydet
+Kabul edilmedi olarak kaydet
+Bir yeterliliğin dayandığı belge hiçbir ekranda gösterilmez. Bir yeterliliği kontrol etmek, bu sitenin dışında tutulan bir belgeye dayanan bir yargıdır; kimin, ne zaman verdiği kaydedilir.
+Neleri değerlendirebilir. Yürürlükte: {count}
+Hiçbir konu verilmedi. Biri verilene kadar bu değerlendirici yalnızca, değerlendirilecek bir konu belirtmeyen bir kurs sürümüne görevlendirilebilir.
+Henüz verilmedi
+Verildi
+İptal edildi
+Yürürlükte
+Verildi, yürürlükte değil
+Yürürlükte değil: bu kişi şu anda doğrulanmış bir değerlendirici değil.
+Yürürlükte değil: bu konuda hâlâ geçerli, kontrol edilmiş bir yeterliliği yok.
+Yürürlükte değil: son günü geçti.
+Veren: {name}
+Konu
+Değerlendirme türü
+Teknik
+İlmî
+Ne olacağı
+Bir konu yalnızca, o konuda kontrol edilmiş bir yeterliliği olan doğrulanmış bir değerlendiriciye verilebilir. Bekleyen ya da verilmiş bir yetki yerinde değiştirilir. Askıya alınmış ya da iptal edilmiş olan olduğu gibi saklanır; yeniden vermek onun yanına yenisini yazar.
+Beyanlar: {count}
+Hiçbir şey beyan edilmedi.
+Kendisi yazdı
+Bundan kazanç sağlayabilir
+Akrabalık
+Onlara ders verdi ya da onlardan ders aldı
+Aynı kurum
+Kişisel
+Başka bir şey
+Her kurs hakkında
+Bir kursun tek bir sürümü hakkında
+Beyan edildi, değerlendirilmeyi bekliyor
+Değerlendiriliyor
+Dinlendi, engel değil
+Görevlendirmeye engel
+Çözüldü
+Değerlendiren: {name}
+Kaydedilen neden: {text}
+Neden. Engel olmadığını ya da ona engel olduğunu söylemek için gereklidir.
+İki yanıt bu değerlendiricinin yeniden görevlendirilmesini sağlar: beyanın dinlendiği ve engel olmadığı, ya da çözüldüğü. Her biri bir kursu koruyan bir engeli kaldırır. İlki için nedenin yazılı olması gerekir.
+Önce yeniden oturum açın.
+Bu karar size ait değil.
+Önce birini seçin.
+Nedenini yazın.
+Bu çok uzun. İzin verilen en fazla karakter: {max}
+Bu bir tarih değil.
+O gün geçti. Daha sonraki bir gün seçin ya da boş bırakın.
+Bu artık kütükte değil. Sayfayı yeniden yükleyin.
+Bu konu artık listede yok. Sayfayı yeniden yükleyin ve başka bir konu seçin.
+Bu kişi doğrulanmış bir değerlendirici değil. Önce onu doğrulayın, sonra konuyu verin.
+O konuda hâlâ geçerli, kontrol edilmiş bir yeterliliği yok; bu yüzden verilemez.
+Kaydedilmedi. Kütükte ne olduğunu görmek için sayfayı yeniden yükleyin.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. Sayfayı yeniden yükleyin ve yeniden göndermeden önce bakın.
+Kaydedildi.
+Hiçbir şey değişmedi: kütükte zaten böyle yazıyordu.
+Değerlendirme ata
+### id
+Administrasi
+Daftar peninjau
+Siapa yang boleh meninjau, apa kualifikasi tiap orang, dan dari apa tiap orang harus menyingkir. Memverifikasi seseorang di sini itulah yang membuat tinjauan dapat ditugaskan kepadanya, dan persetujuan peninjau itulah yang membuat kursus dapat diterbitkan.
+Menunggu diperiksa: {count}
+Peninjau terverifikasi: {count}
+Terhalang oleh pernyataan: {count}
+Bidang: {count}
+Belum ada peninjau terverifikasi, sehingga tidak ada tinjauan yang dapat ditugaskan dan tidak ada kursus yang dapat diterbitkan. Seseorang mendaftar sendiri, di halaman tinjauannya sendiri; staf tidak dapat menjadikan orang lain peninjau. Pendaftaran itu kemudian diperiksa di sini.
+Kualifikasi diperiksa oleh pemilik, atau oleh dewan keilmuan selama pemilik mengaktifkannya.
+Anda tetap dapat memverifikasi orang itu dan memberikan bidang yang boleh ditinjaunya.
+Sebagai anggota dewan keilmuan yang sedang aktif, Anda boleh memeriksa kualifikasi. Halaman ini tidak dapat menampilkan kualifikasi yang menunggu kepada Anda: hanya pemilik dan staf tata kelola yang dapat membacanya.
+Daftar tidak dapat dibaca saat ini. Tidak ada yang berubah. Coba lagi sebentar lagi.
+Belum ada yang mendaftar untuk meninjau. Seseorang mendaftar sendiri, di halaman tinjauannya sendiri; staf tidak dapat menjadikan orang lain peninjau.
+Semua orang
+Terverifikasi
+Ditangguhkan atau tidak lagi meninjau
+Tidak ada orang dalam kelompok ini.
+Pilih satu
+Peninjau tanpa nama
+Pendaftar
+Menunggu diperiksa
+Peninjau terverifikasi
+Ditangguhkan
+Tidak lagi meninjau
+Mendaftar
+Diperiksa
+Diperiksa oleh
+Belum
+Boleh meninjau
+Bidang yang tidak lagi ada dalam daftar
+Sebuah pernyataan di bawah menghalangi peninjau ini dari penugasan, untuk semua kursus atau untuk satu kursus, sampai pernyataan itu didengar. Pernyataan yang menghalangi: {count}
+Putuskan statusnya
+Alasan. Wajib untuk menangguhkannya atau mengakhiri tugasnya meninjau.
+Catat
+Sedang diproses…
+Mencatat seseorang sebagai peninjau terverifikasi itulah arti memeriksanya. Pada kali pertama, tercatat bahwa Anda yang memeriksanya dan kapan; mengaktifkannya kembali kelak tidak mengubah hal itu. Menangguhkannya atau mengakhiri tugasnya meninjau memerlukan alasan tertulis. Tidak seorang pun dapat dikembalikan menjadi pendaftar.
+Kualifikasi: {count}
+Belum ada yang dicatat.
+Sertifikat
+Gelar
+Ijazah sanad
+Pengalaman
+Afiliasi lembaga
+Tanpa judul
+Tidak diterima
+Kedaluwarsa
+Diputuskan oleh: {name}
+Berlaku sampai: {date}
+Hari terakhir berlakunya (opsional)
+Catat sebagai sudah diperiksa
+Catat sebagai tidak diterima
+Dokumen di balik suatu kualifikasi tidak ditampilkan di layar mana pun. Memeriksa kualifikasi adalah penilaian berdasarkan dokumen yang disimpan di luar situs ini, dan tercatat siapa yang menilainya dan kapan.
+Apa yang boleh ditinjaunya. Berlaku: {count}
+Belum ada bidang yang diberikan. Sampai ada, peninjau ini hanya dapat ditugaskan pada versi kursus yang tidak menyebut bidang untuk ditinjau.
+Belum diberikan
+Diberikan
+Dicabut
+Berlaku
+Diberikan, tidak berlaku
+Tidak berlaku: orang ini sekarang bukan peninjau terverifikasi.
+Tidak berlaku: ia tidak punya kualifikasi yang sudah diperiksa dan masih berlaku dalam bidang ini.
+Tidak berlaku: hari terakhirnya sudah lewat.
+Diberikan oleh: {name}
+Bidang
+Jenis tinjauan
+Teknis
+Keilmuan
+Menjadi apa
+Bidang hanya dapat diberikan kepada peninjau terverifikasi yang punya kualifikasi yang sudah diperiksa dalam bidang itu. Pemberian yang masih menunggu atau sudah diberikan diubah di tempatnya. Pemberian yang ditangguhkan atau dicabut dibiarkan apa adanya, dan memberikan lagi menulis pemberian baru di sampingnya.
+Pernyataan: {count}
+Tidak ada yang dinyatakan.
+Ia yang menulisnya
+Bisa mendapat untung darinya
+Keluarga
+Mengajar mereka, atau diajar oleh mereka
+Lembaga yang sama
+Pribadi
+Hal lain
+Tentang semua kursus
+Tentang satu versi kursus
+Dinyatakan, menunggu dinilai
+Sedang dinilai
+Didengar, dan bukan penghalang
+Menghalangi penugasan
+Terselesaikan
+Dinilai oleh: {name}
+Alasan yang dicatat: {text}
+Alasan. Wajib untuk mengatakan bahwa itu bukan penghalang, atau bahwa itu menghalanginya.
+Dua jawaban membuat peninjau ini dapat ditugaskan lagi: bahwa pernyataan itu sudah didengar dan bukan penghalang, dan bahwa pernyataan itu sudah selesai. Masing-masing mengakhiri halangan yang tadinya melindungi sebuah kursus. Yang pertama memerlukan alasan tertulis.
+Masuk lagi terlebih dahulu.
+Itu bukan keputusan Anda.
+Pilih satu dulu.
+Tuliskan alasannya.
+Itu terlalu panjang. Jumlah karakter paling banyak: {max}
+Itu bukan tanggal.
+Hari itu sudah lewat. Pilih hari yang lebih kemudian, atau biarkan kosong.
+Itu tidak lagi ada dalam daftar. Muat ulang halaman.
+Bidang itu tidak lagi ada dalam daftar. Muat ulang halaman dan pilih yang lain.
+Orang ini bukan peninjau terverifikasi. Verifikasi dulu, lalu berikan bidangnya.
+Ia tidak punya kualifikasi yang sudah diperiksa dan masih berlaku dalam bidang itu, jadi bidang itu tidak dapat diberikan.
+Tidak dicatat. Muat ulang halaman untuk melihat apa yang ada dalam daftar.
+Tidak ada yang dapat memastikan apakah itu tercatat. Muat ulang halaman dan lihat dahulu sebelum mengirimnya lagi.
+Dicatat.
+Tidak ada yang berubah: daftar sudah mengatakan demikian.
+Tugaskan tinjauan
+### ms
+Pentadbiran
+Daftar penyemak
+Siapa yang boleh menyemak, apa kelayakan setiap orang, dan daripada apa setiap orang perlu menarik diri. Mengesahkan seseorang di sini itulah yang membolehkan semakan ditugaskan kepadanya, dan kelulusan penyemak itulah yang membolehkan kursus diterbitkan.
+Menunggu disemak: {count}
+Penyemak disahkan: {count}
+Dihalang oleh perisytiharan: {count}
+Subjek: {count}
+Belum ada penyemak disahkan, maka tiada semakan boleh ditugaskan dan tiada kursus boleh diterbitkan. Seseorang memohon sendiri, di halaman semakannya sendiri; kakitangan tidak boleh menjadikan orang lain penyemak. Permohonan itu kemudian disemak di sini.
+Kelayakan disemak oleh pemilik, atau oleh lembaga keilmuan selagi pemilik mengaktifkannya.
+Anda masih boleh mengesahkan orang itu dan memberikan subjek yang boleh disemaknya.
+Sebagai ahli lembaga keilmuan yang sedang aktif, anda boleh menyemak kelayakan. Halaman ini tidak dapat menunjukkan kelayakan yang menunggu kepada anda: hanya pemilik dan kakitangan tadbir urus boleh membacanya.
+Daftar tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Cuba lagi sebentar lagi.
+Belum ada sesiapa memohon untuk menyemak. Seseorang memohon sendiri, di halaman semakannya sendiri; kakitangan tidak boleh menjadikan orang lain penyemak.
+Semua orang
+Disahkan
+Digantung atau tidak lagi menyemak
+Tiada sesiapa dalam kumpulan ini.
+Pilih satu
+Penyemak tanpa nama
+Pemohon
+Menunggu disemak
+Penyemak disahkan
+Digantung
+Tidak lagi menyemak
+Memohon
+Disemak
+Disemak oleh
+Belum lagi
+Boleh menyemak
+Subjek yang tidak lagi tersenarai
+Satu perisytiharan di bawah menghalang penyemak ini daripada ditugaskan, bagi semua kursus atau bagi satu kursus, sehingga perisytiharan itu didengar. Perisytiharan yang menghalang: {count}
+Putuskan statusnya
+Sebab. Wajib untuk menggantungnya atau menamatkan tugasnya menyemak.
+Rekodkan
+Sedang diproses…
+Merekodkan seseorang sebagai penyemak disahkan itulah maksud menyemaknya. Pada kali pertama, direkodkan bahawa anda yang menyemaknya dan bila; mengembalikannya kemudian tidak mengubah hal itu. Menggantungnya atau menamatkan tugasnya menyemak memerlukan sebab bertulis. Tiada sesiapa boleh dikembalikan menjadi pemohon.
+Kelayakan: {count}
+Belum ada yang direkodkan.
+Sijil
+Ijazah akademik
+Ijazah sanad
+Pengalaman
+Gabungan institusi
+Tanpa tajuk
+Tidak diterima
+Tamat tempoh
+Diputuskan oleh: {name}
+Sah sehingga: {date}
+Hari terakhir ia sah (pilihan)
+Rekodkan sebagai telah disemak
+Rekodkan sebagai tidak diterima
+Dokumen di sebalik sesuatu kelayakan tidak ditunjukkan pada mana-mana skrin. Menyemak kelayakan ialah satu pertimbangan berdasarkan dokumen yang disimpan di luar laman ini, dan direkodkan siapa yang membuatnya dan bila.
+Apa yang boleh disemaknya. Berkuat kuasa: {count}
+Tiada subjek diberikan. Selagi belum ada, penyemak ini hanya boleh ditugaskan kepada versi kursus yang tidak menamakan subjek untuk disemak.
+Belum diberikan
+Diberikan
+Dibatalkan
+Berkuat kuasa
+Diberikan, tidak berkuat kuasa
+Tidak berkuat kuasa: orang ini bukan penyemak disahkan sekarang.
+Tidak berkuat kuasa: dia tiada kelayakan yang telah disemak dan masih sah dalam subjek ini.
+Tidak berkuat kuasa: hari terakhirnya sudah berlalu.
+Diberikan oleh: {name}
+Subjek
+Jenis semakan
+Teknikal
+Keilmuan
+Jadi apa
+Subjek hanya boleh diberikan kepada penyemak disahkan yang mempunyai kelayakan yang telah disemak dalam subjek itu. Pemberian yang masih menunggu atau sudah diberikan diubah di tempatnya. Pemberian yang digantung atau dibatalkan dikekalkan seadanya, dan memberikan semula menulis pemberian baharu di sebelahnya.
+Perisytiharan: {count}
+Tiada apa-apa diisytiharkan.
+Dia yang menulisnya
+Boleh mendapat untung daripadanya
+Keluarga
+Mengajar mereka, atau diajar oleh mereka
+Institusi yang sama
+Peribadi
+Perkara lain
+Tentang semua kursus
+Tentang satu versi kursus
+Diisytiharkan, menunggu dinilai
+Sedang dinilai
+Didengar, dan bukan halangan
+Menghalang tugasan
+Diselesaikan
+Dinilai oleh: {name}
+Sebab yang direkodkan: {text}
+Sebab. Wajib untuk mengatakan ia bukan halangan, atau ia menghalangnya.
+Dua jawapan membolehkan penyemak ini ditugaskan semula: bahawa perisytiharan itu telah didengar dan bukan halangan, dan bahawa ia telah selesai. Setiap satunya menamatkan halangan yang melindungi sesebuah kursus. Yang pertama memerlukan sebab bertulis.
+Log masuk semula dahulu.
+Itu bukan keputusan anda.
+Pilih satu dahulu.
+Tuliskan sebabnya.
+Itu terlalu panjang. Bilangan aksara paling banyak: {max}
+Itu bukan tarikh.
+Hari itu sudah berlalu. Pilih hari yang lebih lewat, atau biarkan kosong.
+Itu tidak lagi ada dalam daftar. Muat semula halaman.
+Subjek itu tidak lagi ada dalam senarai. Muat semula halaman dan pilih yang lain.
+Orang ini bukan penyemak disahkan. Sahkan dia dahulu, kemudian berikan subjek itu.
+Dia tiada kelayakan yang telah disemak dan masih sah dalam subjek itu, maka subjek itu tidak boleh diberikan.
+Tidak direkodkan. Muat semula halaman untuk melihat apa yang ada dalam daftar.
+Tiada sesiapa dapat memastikan sama ada itu direkodkan. Muat semula halaman dan lihat dahulu sebelum menghantarnya lagi.
+Direkodkan.
+Tiada apa-apa yang berubah: daftar sudah mengatakan demikian.
+Tugaskan semakan
+### bn
+প্রশাসন
+পর্যালোচকদের তালিকা
+কে পর্যালোচনা করতে পারেন, কার কী যোগ্যতা, এবং কাকে কী থেকে সরে থাকতে হবে। এখানে কাউকে যাচাই করলেই তাঁকে পর্যালোচনার দায়িত্ব দেওয়া যায়, আর পর্যালোচকের অনুমোদনেই কোর্স প্রকাশ করা যায়।
+যাচাইয়ের অপেক্ষায়: {count}
+যাচাইকৃত পর্যালোচক: {count}
+ঘোষণার কারণে বাধাপ্রাপ্ত: {count}
+বিষয়: {count}
+এখনো কোনো যাচাইকৃত পর্যালোচক নেই, তাই কোনো পর্যালোচনার দায়িত্ব দেওয়া যাবে না এবং কোনো কোর্স প্রকাশ করা যাবে না। প্রত্যেকে নিজের পর্যালোচনা পাতা থেকে নিজেই আবেদন করেন; কর্মীরা অন্য কাউকে পর্যালোচক বানাতে পারেন না। এরপর আবেদনটি এখানে যাচাই করা হয়।
+যোগ্যতা যাচাই করেন মালিক, অথবা আলেম বোর্ড, যতক্ষণ মালিক তা আহ্বান করে রেখেছেন।
+আপনি তবু ব্যক্তিটিকে যাচাই করতে পারেন এবং যে বিষয়গুলো তিনি পর্যালোচনা করতে পারবেন তা দিতে পারেন।
+আহূত আলেম বোর্ডের সদস্য হিসেবে আপনি যোগ্যতা যাচাই করতে পারেন। কিন্তু এই পাতা আপনাকে অপেক্ষমাণ যোগ্যতাগুলো দেখাতে পারে না: সেগুলো কেবল মালিক ও পরিচালনা কর্মীরা পড়তে পারেন।
+তালিকা এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।
+এখনো কেউ পর্যালোচনার জন্য আবেদন করেননি। প্রত্যেকে নিজের পর্যালোচনা পাতা থেকে নিজেই আবেদন করেন; কর্মীরা অন্য কাউকে পর্যালোচক বানাতে পারেন না।
+সবাই
+যাচাইকৃত
+স্থগিত বা আর পর্যালোচনা করেন না
+এই দলে কেউ নেই।
+একটি বেছে নিন
+নামহীন পর্যালোচক
+আবেদনকারী
+যাচাইয়ের অপেক্ষায়
+যাচাইকৃত পর্যালোচক
+স্থগিত
+আর পর্যালোচনা করেন না
+আবেদনের তারিখ
+যাচাই হয়েছে
+যাচাই করেছেন
+এখনও নয়
+পর্যালোচনা করতে পারেন
+একটি বিষয় যা আর তালিকায় নেই
+নিচের একটি ঘোষণা এই পর্যালোচককে দায়িত্ব দেওয়ায় বাধা দিচ্ছে, সব কোর্সে বা একটিতে, যতক্ষণ না তা শোনা হয়। বাধা দেওয়া ঘোষণা: {count}
+তাঁর অবস্থা ঠিক করুন
+কারণ। স্থগিত করতে বা তাঁর পর্যালোচনা শেষ করতে এটি আবশ্যক।
+নথিভুক্ত করুন
+কাজ চলছে…
+কাউকে যাচাইকৃত পর্যালোচক হিসেবে নথিভুক্ত করাই তাঁকে যাচাই করা। প্রথমবার নথিভুক্ত হয় যে আপনি তাঁকে যাচাই করেছেন এবং কখন; পরে তাঁকে ফিরিয়ে আনলে তা বদলায় না। স্থগিত করতে বা তাঁর পর্যালোচনা শেষ করতে লিখিত কারণ লাগে। কাউকে আবার আবেদনকারী করা যায় না।
+যোগ্যতা: {count}
+এখনো কিছু নথিভুক্ত হয়নি।
+সনদ
+ডিগ্রি
+ইজাজা
+অভিজ্ঞতা
+প্রতিষ্ঠানের সঙ্গে সম্পৃক্ততা
+শিরোনামহীন
+গৃহীত হয়নি
+মেয়াদোত্তীর্ণ
+সিদ্ধান্ত দিয়েছেন: {name}
+বৈধ থাকবে: {date} পর্যন্ত
+বৈধতার শেষ দিন (ঐচ্ছিক)
+যাচাই হয়েছে বলে নথিভুক্ত করুন
+গৃহীত হয়নি বলে নথিভুক্ত করুন
+যোগ্যতার পেছনের নথি কোনো পর্দায় দেখানো হয় না। যোগ্যতা যাচাই করা একটি বিচার, যা এই সাইটের বাইরে রাখা নথি দেখে করা হয়; কে করেছেন এবং কখন, তা নথিভুক্ত থাকে।
+তিনি কী পর্যালোচনা করতে পারেন। কার্যকর: {count}
+কোনো বিষয় দেওয়া হয়নি। না দেওয়া পর্যন্ত এই পর্যালোচককে কেবল কোর্সের এমন সংস্করণের দায়িত্ব দেওয়া যাবে, যা পর্যালোচনার জন্য কোনো বিষয়ের নাম বলে না।
+এখনো দেওয়া হয়নি
+দেওয়া হয়েছে
+প্রত্যাহার করা হয়েছে
+কার্যকর
+দেওয়া হয়েছে, কার্যকর নয়
+কার্যকর নয়: এই ব্যক্তি এখন যাচাইকৃত পর্যালোচক নন।
+কার্যকর নয়: এই বিষয়ে তাঁর এমন কোনো যাচাই হওয়া যোগ্যতা নেই যা এখনো বৈধ।
+কার্যকর নয়: এর শেষ দিন পেরিয়ে গেছে।
+দিয়েছেন: {name}
+বিষয়
+পর্যালোচনার ধরন
+কারিগরি
+ইলমি
+এর কী হবে
+বিষয় কেবল এমন যাচাইকৃত পর্যালোচককে দেওয়া যায়, যাঁর সেই বিষয়ে যাচাই হওয়া যোগ্যতা আছে। যে অনুমতি অপেক্ষমাণ বা দেওয়া আছে তা নিজের জায়গায় বদলানো হয়। যা স্থগিত বা প্রত্যাহার করা হয়েছে তা যেমন আছে তেমন রাখা হয়, আর আবার দিলে তার পাশে নতুন একটি লেখা হয়।
+ঘোষণা: {count}
+কিছু ঘোষণা করা হয়নি।
+তিনিই এটি লিখেছেন
+এ থেকে লাভবান হতে পারেন
+আত্মীয়তা
+তাঁদের পড়িয়েছেন, বা তাঁদের কাছে পড়েছেন
+একই প্রতিষ্ঠান
+ব্যক্তিগত
+অন্য কিছু
+সব কোর্স সম্পর্কে
+কোর্সের একটি সংস্করণ সম্পর্কে
+ঘোষিত, মূল্যায়নের অপেক্ষায়
+মূল্যায়ন চলছে
+শোনা হয়েছে, বাধা নয়
+দায়িত্ব দেওয়ায় বাধা
+সমাধান হয়েছে
+মূল্যায়ন করেছেন: {name}
+নথিভুক্ত কারণ: {text}
+কারণ। এটি বাধা নয়, অথবা এটি তাঁকে বাধা দেয়, তা বলতে এটি আবশ্যক।
+দুটি উত্তরে এই পর্যালোচককে আবার দায়িত্ব দেওয়া যায়: ঘোষণাটি শোনা হয়েছে এবং তা বাধা নয়, এবং তা মীমাংসিত। প্রতিটিই এমন এক বাধা শেষ করে যা একটি কোর্সকে রক্ষা করছিল। প্রথমটির জন্য লিখিত কারণ লাগে।
+আগে আবার সাইন ইন করুন।
+এই সিদ্ধান্ত আপনার নয়।
+আগে একটি বেছে নিন।
+কারণটি লিখে জানান।
+এটি অনেক বড়। সর্বোচ্চ অক্ষর: {max}
+এটি তারিখ নয়।
+সেই দিন পেরিয়ে গেছে। পরের কোনো দিন বেছে নিন, অথবা ফাঁকা রাখুন।
+এটি আর তালিকায় নেই। পাতাটি আবার লোড করুন।
+এই বিষয়টি আর তালিকায় নেই। পাতাটি আবার লোড করুন এবং অন্যটি বেছে নিন।
+এই ব্যক্তি যাচাইকৃত পর্যালোচক নন। আগে তাঁকে যাচাই করুন, তারপর বিষয়টি দিন।
+সেই বিষয়ে তাঁর এমন কোনো যাচাই হওয়া যোগ্যতা নেই যা এখনো বৈধ, তাই তা দেওয়া যাবে না।
+এটি নথিভুক্ত হয়নি। তালিকায় কী আছে দেখতে পাতাটি আবার লোড করুন।
+এটি নথিভুক্ত হয়েছে কি না কেউ বলতে পারে না। পাতাটি আবার লোড করুন এবং আবার পাঠানোর আগে দেখে নিন।
+নথিভুক্ত হয়েছে।
+কিছুই বদলায়নি: তালিকায় আগে থেকেই তা ছিল।
+পর্যালোচনা বরাদ্দ করুন
+### hi
+प्रशासन
+समीक्षकों की पंजी
+कौन समीक्षा कर सकता है, किसकी क्या योग्यता है, और किसे किस चीज़ से अलग रहना है। यहाँ किसी व्यक्ति को सत्यापित करने से ही उसे समीक्षा सौंपी जा सकती है, और समीक्षक की मंज़ूरी से ही कोर्स प्रकाशित हो सकता है।
+जाँच की प्रतीक्षा में: {count}
+सत्यापित समीक्षक: {count}
+घोषणा के कारण रुके हुए: {count}
+विषय: {count}
+अभी कोई सत्यापित समीक्षक नहीं है, इसलिए न कोई समीक्षा सौंपी जा सकती है और न कोई कोर्स प्रकाशित हो सकता है। हर व्यक्ति अपने समीक्षा पृष्ठ से ख़ुद आवेदन करता है; कर्मचारी किसी और को समीक्षक नहीं बना सकते। फिर आवेदन की जाँच यहाँ होती है।
+योग्यताओं की जाँच मालिक करता है, या विद्वत् बोर्ड, जब तक मालिक ने उसे बुला रखा हो।
+आप फिर भी व्यक्ति को सत्यापित कर सकते हैं और वे विषय दे सकते हैं जिनकी वह समीक्षा कर सकता है।
+बुलाए गए विद्वत् बोर्ड के सदस्य के रूप में आप किसी योग्यता की जाँच कर सकते हैं। पर यह पृष्ठ आपको प्रतीक्षा में पड़ी योग्यताएँ नहीं दिखा सकता: उन्हें केवल मालिक और गवर्नेंस कर्मचारी पढ़ सकते हैं।
+पंजी अभी पढ़ी नहीं जा सकी। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।
+अभी तक किसी ने समीक्षा करने के लिए आवेदन नहीं किया। हर व्यक्ति अपने समीक्षा पृष्ठ से ख़ुद आवेदन करता है; कर्मचारी किसी और को समीक्षक नहीं बना सकते।
+सभी
+सत्यापित
+निलंबित या जो अब समीक्षा नहीं करते
+इस समूह में कोई नहीं।
+एक चुनें
+बिना नाम का समीक्षक
+आवेदक
+जाँच का इंतज़ार
+सत्यापित समीक्षक
+निलंबित
+अब समीक्षा नहीं करते
+आवेदन की तारीख़
+जाँच हो गई
+जाँचने वाले
+अभी नहीं
+समीक्षा कर सकता है
+एक विषय जो अब सूची में नहीं है
+नीचे की एक घोषणा इस समीक्षक को ज़िम्मेदारी दिए जाने से रोकती है, हर कोर्स में या एक में, जब तक उसे सुन न लिया जाए। रोकने वाली घोषणाएँ: {count}
+उसकी स्थिति तय करें
+कारण। निलंबित करने या उसका समीक्षा करना समाप्त करने के लिए ज़रूरी है।
+दर्ज करें
+काम चल रहा है…
+किसी को सत्यापित समीक्षक दर्ज करना ही उसकी जाँच है। पहली बार यह दर्ज होता है कि आपने उसकी जाँच की और कब; बाद में बहाल करने से यह नहीं बदलता। निलंबित करने या उसका समीक्षा करना समाप्त करने के लिए लिखित कारण चाहिए। किसी को वापस आवेदक नहीं बनाया जा सकता।
+योग्यताएँ: {count}
+अभी कुछ दर्ज नहीं है।
+प्रमाणपत्र
+डिग्री
+इजाज़ा
+अनुभव
+संस्था से जुड़ाव
+बिना शीर्षक
+स्वीकार नहीं हुई
+अवधि समाप्त
+फ़ैसला करने वाला: {name}
+इस तारीख़ तक मान्य: {date}
+मान्य रहने का आख़िरी दिन (वैकल्पिक)
+जाँची हुई दर्ज करें
+अस्वीकृत दर्ज करें
+योग्यता के पीछे का दस्तावेज़ किसी स्क्रीन पर नहीं दिखाया जाता। योग्यता की जाँच एक निर्णय है जो इस साइट के बाहर रखे दस्तावेज़ को देखकर किया जाता है, और यह दर्ज होता है कि किसने किया और कब।
+वह किसकी समीक्षा कर सकता है। लागू: {count}
+कोई विषय नहीं दिया गया है। जब तक कोई न दिया जाए, इस समीक्षक को कोर्स का केवल वही संस्करण सौंपा जा सकता है जो समीक्षा के लिए किसी विषय का नाम नहीं लेता।
+अभी नहीं दिया गया
+दिया गया
+रद्द
+लागू
+दिया गया, लागू नहीं
+लागू नहीं: यह व्यक्ति अभी सत्यापित समीक्षक नहीं है।
+लागू नहीं: इस विषय में उसकी कोई जाँची हुई योग्यता नहीं है जो अब भी मान्य हो।
+लागू नहीं: इसका आख़िरी दिन बीत चुका है।
+देने वाला: {name}
+विषय
+समीक्षा का प्रकार
+तकनीकी
+इल्मी
+इसका क्या होगा
+विषय केवल उस सत्यापित समीक्षक को दिया जा सकता है जिसकी उसमें जाँची हुई योग्यता हो। जो अनुमति लंबित या दी हुई है, वह अपनी जगह बदल दी जाती है। जो निलंबित या रद्द हो चुकी है, वह वैसी ही रखी जाती है, और फिर से देने पर उसके साथ एक नई लिखी जाती है।
+घोषणाएँ: {count}
+कुछ घोषित नहीं किया गया।
+उसी ने लिखा है
+इससे लाभ हो सकता है
+रिश्तेदारी
+उन्हें पढ़ाया, या उनसे पढ़ा
+एक ही संस्था
+निजी
+कुछ और
+हर कोर्स के बारे में
+कोर्स के एक संस्करण के बारे में
+घोषित, आकलन का इंतज़ार
+आकलन जारी है
+सुन लिया गया, रुकावट नहीं
+ज़िम्मेदारी में रुकावट
+हल हो गया
+आकलन करने वाले: {name}
+दर्ज कारण: {text}
+कारण। यह कहने के लिए ज़रूरी है कि यह रुकावट नहीं है, या कि यह उसे रोकती है।
+दो जवाबों से इस समीक्षक को फिर ज़िम्मेदारी दी जा सकती है: कि घोषणा सुन ली गई और रुकावट नहीं है, और कि वह सुलझ गई है। दोनों में से हर एक वह रुकावट ख़त्म करता है जो किसी कोर्स की रक्षा कर रही थी। पहले के लिए लिखित कारण चाहिए।
+पहले दोबारा साइन इन करें।
+यह फ़ैसला आपका नहीं है।
+पहले एक चुनें।
+कारण लिखकर बताएँ।
+यह बहुत लंबा है। ज़्यादा से ज़्यादा अक्षर: {max}
+यह तारीख़ नहीं है।
+वह दिन बीत चुका है। बाद का कोई दिन चुनें, या इसे ख़ाली छोड़ दें।
+यह अब पंजी में नहीं है। पेज फिर से लोड करें।
+यह विषय अब सूची में नहीं है। पेज फिर से लोड करें और दूसरा चुनें।
+यह व्यक्ति सत्यापित समीक्षक नहीं है। पहले उसे सत्यापित करें, फिर विषय दें।
+उस विषय में उसकी कोई जाँची हुई योग्यता नहीं है जो अब भी मान्य हो, इसलिए वह नहीं दिया जा सकता।
+यह दर्ज नहीं हुआ। पंजी में क्या है यह देखने के लिए पेज फिर से लोड करें।
+कोई नहीं बता सकता कि यह दर्ज हुआ या नहीं। पेज फिर से लोड करें और दोबारा भेजने से पहले देख लें।
+दर्ज हो गया।
+कुछ नहीं बदला: पंजी में पहले से यही दर्ज था।
+समीक्षाएँ सौंपें
+### fr
+Administration
+Registre des relecteurs
+Qui peut relire, quelles sont les qualifications de chacun, et ce dont chacun doit se tenir à l’écart. Vérifier une personne ici, c’est ce qui permet de lui attribuer une relecture, et l’approbation d’un relecteur, c’est ce qui permet de publier un cours.
+En attente de vérification : {count}
+Relecteurs vérifiés : {count}
+Écartés par une déclaration : {count}
+Matières : {count}
+Personne n’est encore relecteur vérifié : aucune relecture ne peut donc être attribuée et aucun cours ne peut être publié. Chacun se porte candidat lui-même, sur sa propre page de relecture ; l’équipe ne peut pas faire de quelqu’un d’autre un relecteur. La candidature est ensuite vérifiée ici.
+Les qualifications sont vérifiées par le propriétaire, ou par le conseil savant tant que le propriétaire l’a convoqué.
+Vous pouvez tout de même vérifier la personne et lui accorder les matières qu’elle peut relire.
+En tant que membre du conseil savant convoqué, vous pouvez vérifier une qualification. Cette page ne peut pas vous montrer les qualifications en attente : seuls le propriétaire et l’équipe de gouvernance peuvent les lire.
+Le registre n’a pas pu être lu pour l’instant. Rien n’a été modifié. Réessayez dans un instant.
+Personne ne s’est encore porté candidat à la relecture. Chacun se porte candidat lui-même, sur sa propre page de relecture ; l’équipe ne peut pas faire de quelqu’un d’autre un relecteur.
+Tout le monde
+Vérifiés
+Suspendus ou ne relisant plus
+Personne dans ce groupe.
+Choisissez
+Relecteur sans nom
+Candidat
+En attente de vérification
+Relecteur vérifié
+Suspendu
+Ne relit plus
+Candidature
+Vérifié
+Vérifié par
+Pas encore
+Peut relire
+Une matière qui ne figure plus dans la liste
+Une déclaration ci-dessous empêche d’attribuer une relecture à ce relecteur, pour tous les cours ou pour un seul, jusqu’à ce qu’elle soit entendue. Déclarations qui l’empêchent : {count}
+Décider de son statut
+Motif. Obligatoire pour le suspendre ou pour mettre fin à ses relectures.
+Consigner
+En cours…
+Consigner quelqu’un comme relecteur vérifié, c’est cela, le vérifier. La première fois, il est consigné que vous l’avez vérifié et quand ; le rétablir plus tard n’y change rien. Le suspendre ou mettre fin à ses relectures exige un motif écrit. Personne ne peut être ramené à l’état de candidat.
+Qualifications : {count}
+Rien n’est encore consigné.
+Certificat
+Diplôme
+Ijaza
+Expérience
+Affiliation à une institution
+Sans titre
+Non acceptée
+Expirée
+Décidé par : {name}
+Valable jusqu’au : {date}
+Dernier jour de validité (facultatif)
+Consigner comme vérifiée
+Consigner comme non acceptée
+Le document sur lequel repose une qualification n’est affiché sur aucun écran. Vérifier une qualification est un jugement porté d’après un document conservé hors de ce site ; il est consigné avec le nom de qui l’a porté et la date.
+Ce qu’il peut relire. En vigueur : {count}
+Aucune matière n’a été accordée. Tant qu’aucune ne l’est, ce relecteur ne peut se voir attribuer qu’une version de cours qui ne nomme aucune matière à relire.
+Pas encore accordée
+Accordée
+Révoquée
+En vigueur
+Accordée, pas en vigueur
+Pas en vigueur : cette personne n’est pas relecteur vérifié en ce moment.
+Pas en vigueur : il n’a dans cette matière aucune qualification vérifiée encore valable.
+Pas en vigueur : son dernier jour est passé.
+Accordée par : {name}
+Matière
+Type de relecture
+Technique
+Savante
+Ce qu’elle devient
+Une matière ne peut être accordée qu’à un relecteur vérifié qui y possède une qualification vérifiée. Une habilitation en attente ou accordée est modifiée sur place. Une habilitation suspendue ou révoquée est conservée telle quelle, et accorder de nouveau en écrit une nouvelle à côté.
+Déclarations : {count}
+Rien n’a été déclaré.
+Il en est l’auteur
+Pourrait en tirer profit
+Famille
+Leur a enseigné, ou a été leur élève
+Même institution
+Personnel
+Autre chose
+Pour tous les cours
+Pour une seule version d’un cours
+Déclaré, en attente d’examen
+En cours d’examen
+Entendu, et sans obstacle
+Empêche l’attribution
+Résolu
+Examiné par : {name}
+Motif consigné : {text}
+Motif. Obligatoire pour dire que ce n’est pas un obstacle, ou que cela l’écarte.
+Deux réponses permettent d’attribuer de nouveau une relecture à ce relecteur : que la déclaration a été entendue et n’est pas un obstacle, et qu’elle est résolue. Chacune lève un empêchement qui protégeait un cours. La première exige un motif écrit.
+Reconnectez-vous d’abord.
+Ce n’est pas à vous d’en décider.
+Choisissez d’abord.
+Donnez le motif par écrit.
+C’est trop long. Nombre maximal de caractères : {max}
+Ce n’est pas une date.
+Ce jour est déjà passé. Choisissez-en un plus tard, ou laissez le champ vide.
+Cela ne figure plus au registre. Rechargez la page.
+Cette matière n’est plus dans la liste. Rechargez la page et choisissez-en une autre.
+Cette personne n’est pas relecteur vérifié. Vérifiez-la d’abord, puis accordez la matière.
+Il n’a dans cette matière aucune qualification vérifiée encore valable : elle ne peut donc pas être accordée.
+Rien n’a été consigné. Rechargez la page pour voir ce que contient le registre.
+Personne ne peut dire si cela a été consigné. Rechargez la page et regardez avant de l’envoyer à nouveau.
+Consigné.
+Rien n’a été modifié : le registre le disait déjà.
+Attribuer les relectures
+### es
+Administración
+Registro de revisores
+Quién puede revisar, qué cualificaciones tiene cada persona y de qué debe apartarse cada una. Verificar aquí a una persona es lo que permite asignarle una revisión, y la aprobación de un revisor es lo que permite publicar un curso.
+Pendientes de comprobación: {count}
+Revisores verificados: {count}
+Apartados por una declaración: {count}
+Materias: {count}
+Todavía no hay ningún revisor verificado, así que no se puede asignar ninguna revisión ni publicar ningún curso. Cada persona lo solicita por sí misma, en su propia página de revisión; el personal no puede convertir a otra persona en revisor. Después, la solicitud se comprueba aquí.
+Las cualificaciones las comprueba el propietario, o el consejo de eruditos mientras el propietario lo tenga convocado.
+Aun así, puede verificar a la persona y concederle las materias que puede revisar.
+Como miembro del consejo de eruditos convocado, puede comprobar una cualificación. Esta página no puede mostrarle las cualificaciones pendientes: solo pueden leerlas el propietario y el personal de gobernanza.
+No se pudo leer el registro en este momento. No se cambió nada. Inténtelo de nuevo en un momento.
+Todavía nadie ha solicitado revisar. Cada persona lo solicita por sí misma, en su propia página de revisión; el personal no puede convertir a otra persona en revisor.
+Todos
+Verificados
+Suspendidos o que ya no revisan
+Nadie en este grupo.
+Elija una opción
+Revisor sin nombre
+Solicitante
+A la espera de comprobación
+Revisor verificado
+Suspendido
+Ya no revisa
+Solicitud
+Comprobado
+Comprobado por
+Todavía no
+Puede revisar
+Una materia que ya no figura en la lista
+Una declaración de abajo impide asignar a este revisor, en todos los cursos o en uno, hasta que se oiga. Declaraciones que lo impiden: {count}
+Decidir su estado
+Motivo. Obligatorio para suspenderlo o para poner fin a su labor de revisión.
+Registrar
+Procesando…
+Registrar a alguien como revisor verificado es lo que significa comprobarlo. La primera vez queda registrado que usted lo comprobó y cuándo; restituirlo más adelante no cambia eso. Suspenderlo o poner fin a su labor de revisión exige un motivo por escrito. Nadie puede volver a ser solicitante.
+Cualificaciones: {count}
+Todavía no hay nada registrado.
+Certificado
+Título universitario
+Ijaza
+Experiencia
+Afiliación institucional
+Sin título
+No aceptada
+Caducada
+Decidido por: {name}
+Válida hasta: {date}
+Último día de validez (opcional)
+Registrar como comprobada
+Registrar como no aceptada
+El documento en que se apoya una cualificación no se muestra en ninguna pantalla. Comprobar una cualificación es un juicio hecho a partir de un documento guardado fuera de este sitio, y queda registrado quién lo hizo y cuándo.
+Lo que puede revisar. En vigor: {count}
+No se ha concedido ninguna materia. Hasta que se conceda una, a este revisor solo se le puede asignar una versión de curso que no nombre ninguna materia para revisar.
+Aún no concedida
+Concedida
+Revocada
+En vigor
+Concedida, no en vigor
+No en vigor: esta persona no es revisor verificado ahora.
+No en vigor: no tiene en esta materia ninguna cualificación comprobada que siga siendo válida.
+No en vigor: su último día ya pasó.
+Concedida por: {name}
+Materia
+Tipo de revisión
+Técnica
+Erudita
+Qué pasa con ella
+Una materia solo puede concederse a un revisor verificado que tenga en ella una cualificación comprobada. Una autorización pendiente o concedida se cambia en su sitio. Una que fue suspendida o revocada se conserva tal cual, y conceder de nuevo escribe una nueva a su lado.
+Declaraciones: {count}
+No se ha declarado nada.
+Lo escribió
+Podría obtener un beneficio
+Familia
+Les dio clase, o recibió clase de ellos
+Misma institución
+Personal
+Otra cosa
+Sobre todos los cursos
+Sobre una versión de un curso
+Declarado, a la espera de evaluación
+En evaluación
+Oído, y no es impedimento
+Impide la asignación
+Resuelto
+Evaluado por: {name}
+Motivo registrado: {text}
+Motivo. Obligatorio para decir que no es impedimento, o que le impide la asignación.
+Dos respuestas permiten volver a asignar a este revisor: que la declaración se oyó y no es impedimento, y que está resuelta. Cualquiera de las dos pone fin a un impedimento que protegía un curso. La primera necesita su motivo por escrito.
+Inicie sesión de nuevo primero.
+Eso no le corresponde decidirlo a usted.
+Elija primero una opción.
+Indique el motivo por escrito.
+Es demasiado largo. Número máximo de caracteres: {max}
+Eso no es una fecha.
+Ese día ya pasó. Elija uno posterior, o déjelo vacío.
+Eso ya no está en el registro. Vuelva a cargar la página.
+Esa materia ya no está en la lista. Vuelva a cargar la página y elija otra.
+Esta persona no es revisor verificado. Verifíquela primero y después conceda la materia.
+No tiene en esa materia ninguna cualificación comprobada que siga siendo válida, así que no se puede conceder.
+No se registró. Vuelva a cargar la página para ver qué contiene el registro.
+Nadie puede decir si eso se registró. Vuelva a cargar la página y mire antes de enviarlo otra vez.
+Registrado.
+No se cambió nada: el registro ya decía eso.
+Asignar revisiones
+### pt
+Administração
+Registo de revisores
+Quem pode rever, que qualificações tem cada pessoa e de que é que cada uma tem de se afastar. Verificar aqui uma pessoa é o que permite atribuir-lhe uma revisão, e a aprovação de um revisor é o que permite publicar um curso.
+A aguardar verificação: {count}
+Revisores verificados: {count}
+Afastados por uma declaração: {count}
+Matérias: {count}
+Ainda não há nenhum revisor verificado, pelo que nenhuma revisão pode ser atribuída e nenhum curso pode ser publicado. Cada pessoa candidata-se por si própria, na sua página de revisão; a equipa não pode fazer de outra pessoa um revisor. A candidatura é depois verificada aqui.
+As qualificações são verificadas pelo proprietário, ou pelo conselho de estudiosos enquanto o proprietário o tiver convocado.
+Pode, ainda assim, verificar a pessoa e conceder-lhe as matérias que pode rever.
+Como membro do conselho de estudiosos convocado, pode verificar uma qualificação. Esta página não lhe pode mostrar as qualificações que aguardam: só o proprietário e a equipa de governação as podem ler.
+Não foi possível ler o registo neste momento. Nada foi alterado. Tente de novo daqui a pouco.
+Ainda ninguém se candidatou a rever. Cada pessoa candidata-se por si própria, na sua página de revisão; a equipa não pode fazer de outra pessoa um revisor.
+Todos
+Verificados
+Suspensos ou que já não reveem
+Ninguém neste grupo.
+Escolha uma opção
+Revisor sem nome
+Candidato
+A aguardar verificação
+Revisor verificado
+Suspenso
+Já não revê
+Candidatura
+Verificado
+Verificado por
+Ainda não
+Pode rever
+Uma matéria que já não consta da lista
+Uma declaração abaixo impede que este revisor receba atribuições, em todos os cursos ou num só, até ser ouvida. Declarações que impedem: {count}
+Decidir o seu estado
+Motivo. Obrigatório para o suspender ou para pôr fim ao seu trabalho de revisão.
+Registar
+A processar…
+Registar alguém como revisor verificado é o que significa verificá-lo. Da primeira vez, fica registado que foi o utilizador quem o verificou e quando; reintegrá-lo mais tarde não altera isso. Suspendê-lo ou pôr fim ao seu trabalho de revisão exige um motivo por escrito. Ninguém pode voltar a ser candidato.
+Qualificações: {count}
+Ainda não há nada registado.
+Certificado
+Grau académico
+Ijaza
+Experiência
+Afiliação institucional
+Sem título
+Não aceite
+Expirada
+Decidido por: {name}
+Válida até: {date}
+Último dia de validade (opcional)
+Registar como verificada
+Registar como não aceite
+O documento em que assenta uma qualificação não é mostrado em nenhum ecrã. Verificar uma qualificação é um juízo feito a partir de um documento guardado fora deste site, e fica registado quem o fez e quando.
+O que pode rever. Em vigor: {count}
+Nenhuma matéria foi concedida. Até que uma o seja, a este revisor só pode ser atribuída uma versão de curso que não nomeie nenhuma matéria para rever.
+Ainda não concedida
+Concedida
+Revogada
+Em vigor
+Concedida, não em vigor
+Não em vigor: esta pessoa não é revisor verificado neste momento.
+Não em vigor: não tem nesta matéria nenhuma qualificação verificada que ainda seja válida.
+Não em vigor: o seu último dia já passou.
+Concedida por: {name}
+Matéria
+Tipo de revisão
+Técnica
+Erudita
+O que lhe acontece
+Uma matéria só pode ser concedida a um revisor verificado que nela tenha uma qualificação verificada. Uma autorização pendente ou concedida é alterada no próprio lugar. Uma que foi suspensa ou revogada é mantida tal como está, e conceder de novo escreve uma nova ao lado.
+Declarações: {count}
+Nada foi declarado.
+Foi quem o escreveu
+Poderia lucrar com ele
+Família
+Deu-lhes aulas, ou teve aulas com eles
+Mesma instituição
+Pessoal
+Outra coisa
+Sobre todos os cursos
+Sobre uma versão de um curso
+Declarado, a aguardar avaliação
+Em avaliação
+Ouvido, e não é impedimento
+Impede a atribuição
+Resolvido
+Avaliado por: {name}
+Motivo registado: {text}
+Motivo. Obrigatório para dizer que não é impedimento, ou que o impede.
+Duas respostas permitem voltar a atribuir revisões a este revisor: que a declaração foi ouvida e não é impedimento, e que está resolvida. Qualquer uma delas põe fim a um impedimento que protegia um curso. A primeira precisa do motivo por escrito.
+Inicie sessão de novo primeiro.
+Essa decisão não lhe cabe.
+Escolha primeiro uma opção.
+Indique o motivo por escrito.
+É demasiado longo. Número máximo de caracteres: {max}
+Isso não é uma data.
+Esse dia já passou. Escolha um posterior, ou deixe em branco.
+Isso já não está no registo. Volte a carregar a página.
+Essa matéria já não está na lista. Volte a carregar a página e escolha outra.
+Esta pessoa não é revisor verificado. Verifique-a primeiro e depois conceda a matéria.
+Não tem nessa matéria nenhuma qualificação verificada que ainda seja válida, pelo que não pode ser concedida.
+Não foi registado. Volte a carregar a página para ver o que o registo contém.
+Ninguém pode dizer se isso foi registado. Volte a carregar a página e veja antes de enviar outra vez.
+Registado.
+Nada foi alterado: o registo já dizia isso.
+Atribuir revisões
+### sw
+Usimamizi
+Rejista ya wakaguzi
+Nani anaweza kukagua, kila mtu ana sifa gani, na kila mmoja anapaswa kujitenga na nini. Kumthibitisha mtu hapa ndiko kunakowezesha ukaguzi kupangwa kwake, na idhini ya mkaguzi ndiyo inayowezesha kozi kuchapishwa.
+Wanaosubiri kukaguliwa: {count}
+Wakaguzi waliothibitishwa: {count}
+Waliozuiwa na tamko: {count}
+Masomo: {count}
+Bado hakuna mkaguzi aliyethibitishwa, kwa hiyo hakuna ukaguzi unaoweza kupangwa na hakuna kozi inayoweza kuchapishwa. Mtu huomba mwenyewe, kwenye ukurasa wake wa ukaguzi; wafanyakazi hawawezi kumfanya mtu mwingine kuwa mkaguzi. Kisha ombi hukaguliwa hapa.
+Sifa hukaguliwa na mmiliki, au na bodi ya wanazuoni wakati mmiliki ameiitisha.
+Bado unaweza kumthibitisha mtu huyo na kumpa masomo anayoweza kuyakagua.
+Ukiwa mjumbe wa bodi ya wanazuoni iliyoitishwa, unaweza kukagua sifa. Ukurasa huu hauwezi kukuonyesha sifa zinazosubiri: ni mmiliki na wafanyakazi wa utawala pekee wanaoweza kuzisoma.
+Rejista haikuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Jaribu tena baada ya muda mfupi.
+Bado hakuna aliyeomba kukagua. Mtu huomba mwenyewe, kwenye ukurasa wake wa ukaguzi; wafanyakazi hawawezi kumfanya mtu mwingine kuwa mkaguzi.
+Wote
+Waliothibitishwa
+Waliosimamishwa au wasiokagua tena
+Hakuna mtu katika kundi hili.
+Chagua moja
+Mkaguzi asiye na jina
+Mwombaji
+Inasubiri kukaguliwa
+Mkaguzi aliyethibitishwa
+Amesimamishwa
+Hakagui tena
+Aliomba
+Amekaguliwa
+Amekaguliwa na
+Bado
+Anaweza kukagua
+Somo ambalo halimo tena kwenye orodha
+Tamko lililo hapa chini linamzuia mkaguzi huyu kupangiwa kazi, kwa kila kozi au kwa moja, mpaka lisikilizwe. Matamko yanayozuia: {count}
+Amua hali yake
+Sababu. Inahitajika ili kumsimamisha au kukomesha ukaguzi wake.
+Andika
+Inafanya kazi…
+Kumwandika mtu kuwa mkaguzi aliyethibitishwa ndiyo maana ya kumkagua. Mara ya kwanza, huandikwa kwamba wewe ndiye uliyemkagua na lini; kumrejesha baadaye hakubadilishi hilo. Kumsimamisha au kukomesha ukaguzi wake kunahitaji sababu iliyoandikwa. Hakuna anayeweza kurudishwa kuwa mwombaji.
+Sifa: {count}
+Hakuna kilichoandikwa bado.
+Cheti
+Shahada
+Ijaza
+Uzoefu
+Uhusiano na taasisi
+Bila kichwa
+Haikukubaliwa
+Imeisha muda
+Aliyeamua: {name}
+Inatumika hadi: {date}
+Siku ya mwisho ya kutumika (si lazima)
+Iandike kuwa imekaguliwa
+Iandike kuwa haikukubaliwa
+Hati iliyo nyuma ya sifa haionyeshwi kwenye skrini yoyote. Kukagua sifa ni uamuzi unaofanywa kutokana na hati inayotunzwa nje ya tovuti hii, na huandikwa ni nani aliyeufanya na lini.
+Anachoweza kukagua. Zinazotumika: {count}
+Hakuna somo lililotolewa. Mpaka litolewe, mkaguzi huyu anaweza kupangiwa tu toleo la kozi lisilotaja somo la kukaguliwa.
+Bado halijatolewa
+Limetolewa
+Limefutwa
+Linatumika
+Limetolewa, halitumiki
+Halitumiki: mtu huyu si mkaguzi aliyethibitishwa kwa sasa.
+Halitumiki: hana sifa iliyokaguliwa katika somo hili ambayo bado inatumika.
+Halitumiki: siku yake ya mwisho imepita.
+Aliyelitoa: {name}
+Somo
+Aina ya ukaguzi
+Kiufundi
+Kielimu
+Litakuwaje
+Somo linaweza kutolewa tu kwa mkaguzi aliyethibitishwa mwenye sifa iliyokaguliwa katika somo hilo. Ruhusa inayosubiri au iliyotolewa hubadilishwa pale pale. Iliyosimamishwa au kufutwa huachwa ilivyo, na kutoa tena huandika mpya kando yake.
+Matamko: {count}
+Hakuna kilichotamkwa.
+Ndiye aliyeiandika
+Anaweza kupata faida kutokana nayo
+Undugu
+Aliwafundisha, au alifundishwa nao
+Taasisi ileile
+Binafsi
+Jambo jingine
+Kuhusu kila kozi
+Kuhusu toleo moja la kozi
+Limetamkwa, linasubiri kutathminiwa
+Linatathminiwa
+Limesikilizwa, si kizuizi
+Linazuia kupangiwa kazi
+Limetatuliwa
+Limetathminiwa na: {name}
+Sababu iliyoandikwa: {text}
+Sababu. Inahitajika ili kusema si kizuizi, au kwamba linamzuia.
+Majibu mawili yanamwezesha mkaguzi huyu kupangiwa kazi tena: kwamba tamko limesikilizwa na si kizuizi, na kwamba limetatuliwa. Kila moja linaondoa kizuizi kilichokuwa kikilinda kozi. La kwanza linahitaji sababu yake iliyoandikwa.
+Ingia tena kwanza.
+Uamuzi huo si wako.
+Chagua moja kwanza.
+Eleza sababu kwa maandishi.
+Hiyo ni ndefu mno. Idadi kubwa zaidi ya herufi: {max}
+Hiyo si tarehe.
+Siku hiyo imeshapita. Chagua ya baadaye, au iache tupu.
+Hilo halimo tena kwenye rejista. Pakia ukurasa upya.
+Somo hilo halimo tena kwenye orodha. Pakia ukurasa upya na uchague jingine.
+Mtu huyu si mkaguzi aliyethibitishwa. Mthibitishe kwanza, kisha mpe somo.
+Hana sifa iliyokaguliwa katika somo hilo ambayo bado inatumika, kwa hiyo haliwezi kutolewa.
+Halikuandikwa. Pakia ukurasa upya uone kilichomo kwenye rejista.
+Hakuna anayeweza kusema kama hilo liliandikwa. Pakia ukurasa upya na uangalie kabla ya kutuma tena.
+Imeandikwa.
+Hakuna kilichobadilishwa: rejista tayari ilisema hivyo.
+Panga ukaguzi
+### af
+Administrasie
+Beoordelaarsregister
+Wie mag beoordeel, watter kwalifikasies elke persoon het, en waarvan elkeen hom moet onttrek. Om ’n persoon hier te verifieer is wat toelaat dat ’n beoordeling aan hom toegewys word, en ’n beoordelaar se goedkeuring is wat toelaat dat ’n kursus gepubliseer word.
+Wag om nagegaan te word: {count}
+Geverifieerde beoordelaars: {count}
+Deur ’n verklaring uitgesluit: {count}
+Vakke: {count}
+Niemand is nog ’n geverifieerde beoordelaar nie, dus kan geen beoordeling toegewys en geen kursus gepubliseer word nie. ’n Persoon doen self aansoek, op sy eie beoordelingsbladsy; personeel kan nie iemand anders ’n beoordelaar maak nie. Die aansoek word dan hier nagegaan.
+Kwalifikasies word nagegaan deur die eienaar, of deur die raad van geleerdes terwyl die eienaar dit byeengeroep het.
+Jy kan steeds die persoon verifieer en die vakke toeken wat hy mag beoordeel.
+As lid van die byeengeroepte raad van geleerdes mag jy ’n kwalifikasie nagaan. Hierdie bladsy kan jou nie die kwalifikasies wys wat wag nie: net die eienaar en die bestuurspersoneel kan hulle lees.
+Die register kon nie nou gelees word nie. Niks is verander nie. Probeer oor ’n oomblik weer.
+Niemand het nog aansoek gedoen om te beoordeel nie. ’n Persoon doen self aansoek, op sy eie beoordelingsbladsy; personeel kan nie iemand anders ’n beoordelaar maak nie.
+Almal
+Geverifieer
+Opgeskort of beoordeel nie meer nie
+Niemand in hierdie groep nie.
+Kies een
+Beoordelaar sonder naam
+Aansoeker
+Wag om nagegaan te word
+Geverifieerde beoordelaar
+Opgeskort
+Beoordeel nie meer nie
+Aansoek gedoen
+Nagegaan
+Nagegaan deur
+Nog nie
+Mag beoordeel
+’n Vak wat nie meer gelys is nie
+’n Verklaring hieronder verhinder dat hierdie beoordelaar ’n opdrag kry, vir elke kursus of vir een, totdat dit aangehoor is. Verklarings wat verhinder: {count}
+Besluit oor sy status
+Rede. Verpligtend om hom op te skort of om sy beoordelingswerk te beëindig.
+Teken aan
+Besig…
+Om iemand as ’n geverifieerde beoordelaar aan te teken is wat dit beteken om hom na te gaan. Die eerste keer word aangeteken dat jy hom nagegaan het en wanneer; om hom later te herstel verander dit nie. Om hom op te skort of sy beoordelingswerk te beëindig vereis ’n geskrewe rede. Niemand kan weer aansoeker gemaak word nie.
+Kwalifikasies: {count}
+Nog niks aangeteken nie.
+Sertifikaat
+Graad
+Idjaza
+Ervaring
+Verbintenis met ’n instelling
+Sonder titel
+Nie aanvaar nie
+Verval
+Besluit deur: {name}
+Geldig tot: {date}
+Laaste dag waarop dit geldig is (opsioneel)
+Teken dit aan as nagegaan
+Teken dit aan as nie aanvaar nie
+Die dokument agter ’n kwalifikasie word op geen skerm gewys nie. Om een na te gaan is ’n oordeel wat gevel word uit ’n dokument wat buite hierdie werf gehou word, en daar word aangeteken wie dit gevel het en wanneer.
+Wat hy mag beoordeel. Van krag: {count}
+Geen vak is toegeken nie. Totdat een toegeken is, kan hierdie beoordelaar net toegewys word aan ’n kursusweergawe wat geen vak noem om te beoordeel nie.
+Nog nie toegeken nie
+Toegeken
+Herroep
+Van krag
+Toegeken, nie van krag nie
+Nie van krag nie: hierdie persoon is nie nou ’n geverifieerde beoordelaar nie.
+Nie van krag nie: hy het geen nagegaande kwalifikasie in hierdie vak wat nog geldig is nie.
+Nie van krag nie: sy laaste dag is verby.
+Toegeken deur: {name}
+Vak
+Soort beoordeling
+Tegnies
+Geleerd
+Wat daarvan word
+’n Vak kan net toegeken word aan ’n geverifieerde beoordelaar wat ’n nagegaande kwalifikasie daarin het. ’n Magtiging wat hangende of toegeken is, word op sy plek verander. Een wat opgeskort of herroep is, word gehou soos dit is, en om weer toe te ken skryf ’n nuwe een daarnaas.
+Verklarings: {count}
+Niks is verklaar nie.
+Het dit geskryf
+Kan daaruit voordeel trek
+Familie
+Het hulle onderrig, of is deur hulle onderrig
+Dieselfde instelling
+Persoonlik
+Iets anders
+Oor elke kursus
+Oor een kursusweergawe
+Verklaar, wag om beoordeel te word
+Word beoordeel
+Aangehoor, en geen struikelblok nie
+Verhinder die opdrag
+Opgelos
+Beoordeel deur: {name}
+Aangetekende rede: {text}
+Rede. Verpligtend om te sê dit is geen struikelblok nie, of dat dit hom uitsluit.
+Twee antwoorde laat toe dat hierdie beoordelaar weer ’n opdrag kry: dat die verklaring aangehoor is en geen struikelblok is nie, en dat dit opgelos is. Elkeen beëindig ’n uitsluiting wat ’n kursus beskerm het. Die eerste het sy rede op skrif nodig.
+Meld eers weer aan.
+Dit is nie joune om te besluit nie.
+Kies eers een.
+Gee die rede op skrif.
+Dit is te lank. Die meeste karakters wat toegelaat word: {max}
+Dit is nie ’n datum nie.
+Daardie dag is reeds verby. Kies ’n latere een, of laat dit leeg.
+Dit is nie meer in die register nie. Laai die bladsy weer.
+Daardie vak is nie meer in die lys nie. Laai die bladsy weer en kies ’n ander.
+Hierdie persoon is nie ’n geverifieerde beoordelaar nie. Verifieer hom eers en ken dan die vak toe.
+Hy het geen nagegaande kwalifikasie in daardie vak wat nog geldig is nie, dus kan dit nie toegeken word nie.
+Dit is nie aangeteken nie. Laai die bladsy weer om te sien wat in die register staan.
+Niemand kan sê of dit aangeteken is nie. Laai die bladsy weer en kyk voordat jy dit weer stuur.
+Aangeteken.
+Niks is verander nie: die register het dit reeds gesê.
+Ken beoordelings toe
+### zh-hans
+管理
+审阅者名册
+谁可以审阅，每个人有什么资历，每个人必须回避什么。在这里核实一个人，才能把审阅分派给他；审阅者通过，课程才能发布。
+等待核实：{count}
+已核实的审阅者：{count}
+因申报而不能分派：{count}
+学科：{count}
+目前还没有已核实的审阅者，因此无法分派任何审阅，也无法发布任何课程。每个人在自己的审阅页面上自行申请；工作人员不能把别人设为审阅者。之后在这里核实申请。
+资历由所有者核实，或者在所有者召集学术委员会期间由委员会核实。
+你仍然可以核实此人，并授予他可以审阅的学科。
+作为已召集的学术委员会的成员，你可以核实资历。但本页无法向你显示等待核实的资历：只有所有者和治理人员可以读取。
+目前无法读取名册。没有任何更改。请稍后再试。
+还没有人申请审阅。每个人在自己的审阅页面上自行申请；工作人员不能把别人设为审阅者。
+所有人
+已核实
+已暂停或不再审阅
+这一组里没有人。
+请选择一项
+未署名的审阅者
+申请人
+等待核实
+已核实的审阅者
+已暂停
+不再审阅
+申请日期
+已核实
+核实人
+尚未获得
+可以审阅
+已不在列表中的学科
+下面有一项申报，在听取之前禁止给这位审阅者分派任务，涉及所有课程或其中一门。禁止分派的申报：{count}
+决定其状态
+原因。暂停或终止其审阅工作时必须填写。
+登记
+处理中…
+把某人登记为已核实的审阅者，就是对他的核实。第一次登记时，会记下是你核实的以及核实时间；以后恢复其资格不会改变这一点。暂停或终止其审阅工作需要书面原因。任何人都不能退回申请人状态。
+资历：{count}
+尚无记录。
+证书
+学位
+伊扎泽（传授许可）
+经验
+机构隶属
+无标题
+未被接受
+已过期
+决定人：{name}
+有效期至：{date}
+有效的最后一天（可选）
+登记为已核实
+登记为不予接受
+资历所依据的文件不会在任何屏幕上显示。核实资历是根据保存在本站之外的文件作出的判断，并会记下由谁作出、何时作出。
+可以审阅的内容。生效中：{count}
+尚未授予任何学科。在授予之前，只能给这位审阅者分派没有写明审阅学科的课程版本。
+尚未授予
+已授予
+已撤销
+生效中
+已授予，未生效
+未生效：此人目前不是已核实的审阅者。
+未生效：他在该学科没有仍然有效的已核实资历。
+未生效：最后一天已过。
+授予人：{name}
+学科
+审阅类型
+技术
+学术
+如何处理
+学科只能授予在该学科有已核实资历的已核实审阅者。待定或已授予的授权会在原处修改。已暂停或已撤销的授权保持原样，再次授予时会在旁边另写一条新的。
+申报：{count}
+没有任何申报。
+是其作者
+可能从中获利
+亲属
+教过他们，或受教于他们
+同一机构
+个人原因
+其他情况
+涉及所有课程
+涉及某一课程版本
+已申报，等待评估
+正在评估
+已听取，不构成障碍
+禁止分派
+已解决
+评估人：{name}
+登记的原因：{text}
+原因。说明它不构成障碍或它禁止分派时必须填写。
+有两种答复可以让这位审阅者重新接受分派：申报已听取且不构成障碍，以及申报已解决。任何一种都会结束一项原本保护着课程的禁止。第一种需要书面原因。
+请先重新登录。
+这不由你决定。
+请先选择一项。
+请写明原因。
+内容太长。最多允许的字符数：{max}
+这不是日期。
+那一天已经过去。请选择更晚的一天，或者留空。
+这已不在名册上。请重新加载页面。
+该学科已不在列表中。请重新加载页面并另选一个。
+此人不是已核实的审阅者。请先核实，再授予学科。
+他在该学科没有仍然有效的已核实资历，因此无法授予。
+没有记录。请重新加载页面，查看名册上的内容。
+无法确定是否已记录。请重新加载页面，先查看，再决定是否重新发送。
+已登记。
+没有任何更改：名册上原本就是这样。
+分派审阅
+### zh-hant
+管理
+審閱者名冊
+誰可以審閱，每個人有什麼資歷，每個人必須迴避什麼。在這裡核實一個人，才能把審閱分派給他；審閱者通過，課程才能發布。
+等待核實：{count}
+已核實的審閱者：{count}
+因申報而不能分派：{count}
+學科：{count}
+目前還沒有已核實的審閱者，因此無法分派任何審閱，也無法發布任何課程。每個人在自己的審閱頁面上自行申請；工作人員不能把別人設為審閱者。之後在這裡核實申請。
+資歷由擁有者核實，或者在擁有者召集學術委員會期間由委員會核實。
+你仍然可以核實此人，並授予他可以審閱的學科。
+作為已召集的學術委員會的成員，你可以核實資歷。但本頁無法向你顯示等待核實的資歷：只有擁有者和治理人員可以讀取。
+目前無法讀取名冊。沒有任何變更。請稍後再試。
+還沒有人申請審閱。每個人在自己的審閱頁面上自行申請；工作人員不能把別人設為審閱者。
+所有人
+已核實
+已暫停或不再審閱
+這一組裡沒有人。
+請選擇一項
+未署名的審閱者
+申請人
+等待核實
+已核實的審閱者
+已暫停
+不再審閱
+申請日期
+已核實
+核實人
+尚未獲得
+可以審閱
+已不在清單中的學科
+下面有一項申報，在聽取之前禁止給這位審閱者分派任務，涉及所有課程或其中一門。禁止分派的申報：{count}
+決定其狀態
+原因。暫停或終止其審閱工作時必須填寫。
+登記
+處理中…
+把某人登記為已核實的審閱者，就是對他的核實。第一次登記時，會記下是你核實的以及核實時間；以後恢復其資格不會改變這一點。暫停或終止其審閱工作需要書面原因。任何人都不能退回申請人狀態。
+資歷：{count}
+尚無記錄。
+證書
+學位
+伊扎澤（傳授許可）
+經驗
+機構隸屬
+無標題
+未被接受
+已過期
+決定人：{name}
+有效期至：{date}
+有效的最後一天（選填）
+登記為已核實
+登記為不予接受
+資歷所依據的文件不會在任何螢幕上顯示。核實資歷是根據保存在本站之外的文件作出的判斷，並會記下由誰作出、何時作出。
+可以審閱的內容。生效中：{count}
+尚未授予任何學科。在授予之前，只能給這位審閱者分派沒有寫明審閱學科的課程版本。
+尚未授予
+已授予
+已撤銷
+生效中
+已授予，未生效
+未生效：此人目前不是已核實的審閱者。
+未生效：他在該學科沒有仍然有效的已核實資歷。
+未生效：最後一天已過。
+授予人：{name}
+學科
+審閱類型
+技術
+學術
+如何處理
+學科只能授予在該學科有已核實資歷的已核實審閱者。待定或已授予的授權會在原處修改。已暫停或已撤銷的授權保持原樣，再次授予時會在旁邊另寫一條新的。
+申報：{count}
+沒有任何申報。
+是其作者
+可能從中獲利
+親屬
+教過他們，或受教於他們
+同一機構
+個人原因
+其他情況
+涉及所有課程
+涉及某一課程版本
+已申報，等待評估
+正在評估
+已聽取，不構成障礙
+禁止分派
+已解決
+評估人：{name}
+登記的原因：{text}
+原因。說明它不構成障礙或它禁止分派時必須填寫。
+有兩種答覆可以讓這位審閱者重新接受分派：申報已聽取且不構成障礙，以及申報已解決。任何一種都會結束一項原本保護著課程的禁止。第一種需要書面原因。
+請先重新登入。
+這不由你決定。
+請先選擇一項。
+請寫明原因。
+內容太長。最多允許的字元數：{max}
+這不是日期。
+那一天已經過去。請選擇更晚的一天，或者留空。
+這已不在名冊上。請重新載入頁面。
+該學科已不在清單中。請重新載入頁面並另選一個。
+此人不是已核實的審閱者。請先核實，再授予學科。
+他在該學科沒有仍然有效的已核實資歷，因此無法授予。
+沒有記錄。請重新載入頁面，查看名冊上的內容。
+無法確定是否已記錄。請重新載入頁面，先查看，再決定是否重新傳送。
+已登記。
+沒有任何變更：名冊上原本就是這樣。
+分派審閱
+### vi
+Quản trị
+Sổ đăng ký người duyệt
+Ai được duyệt, mỗi người có trình độ gì, và mỗi người phải đứng ngoài việc gì. Xác minh một người ở đây chính là điều cho phép giao một lượt duyệt cho họ, và sự chấp thuận của người duyệt chính là điều cho phép xuất bản một khóa học.
+Đang chờ kiểm tra: {count}
+Người duyệt đã xác minh: {count}
+Bị ngăn do một khai báo: {count}
+Môn: {count}
+Chưa có ai là người duyệt đã xác minh, nên không lượt duyệt nào có thể được giao và không khóa học nào có thể được xuất bản. Mỗi người tự đăng ký, trên trang duyệt của chính mình; nhân viên không thể biến người khác thành người duyệt. Sau đó đơn đăng ký được kiểm tra ở đây.
+Trình độ do chủ sở hữu kiểm tra, hoặc do hội đồng học giả kiểm tra trong lúc chủ sở hữu triệu tập hội đồng.
+Bạn vẫn có thể xác minh người đó và cấp các môn họ được duyệt.
+Là thành viên của hội đồng học giả đang được triệu tập, bạn được kiểm tra trình độ. Nhưng trang này không thể cho bạn xem các trình độ đang chờ: chỉ chủ sở hữu và nhân viên quản trị mới đọc được.
+Hiện không đọc được sổ. Không có gì thay đổi. Hãy thử lại sau giây lát.
+Chưa có ai đăng ký làm người duyệt. Mỗi người tự đăng ký, trên trang duyệt của chính mình; nhân viên không thể biến người khác thành người duyệt.
+Tất cả
+Đã xác minh
+Bị tạm ngưng hoặc không còn duyệt
+Không có ai trong nhóm này.
+Chọn một mục
+Người duyệt chưa có tên
+Người nộp đơn
+Đang chờ kiểm tra
+Người duyệt đã xác minh
+Bị tạm ngưng
+Không còn duyệt nữa
+Ngày nộp đơn
+Đã kiểm tra
+Người kiểm tra
+Chưa đạt
+Được duyệt
+Một môn không còn trong danh sách
+Một khai báo bên dưới ngăn việc giao cho người duyệt này, với mọi khóa học hoặc với một khóa, cho đến khi nó được nghe. Khai báo đang ngăn: {count}
+Quyết định trạng thái của họ
+Lý do. Bắt buộc khi tạm ngưng họ hoặc chấm dứt việc duyệt của họ.
+Ghi nhận
+Đang xử lý…
+Ghi nhận ai đó là người duyệt đã xác minh chính là kiểm tra họ. Lần đầu tiên, sổ ghi rằng bạn đã kiểm tra họ và vào lúc nào; sau này phục hồi họ không làm thay đổi điều đó. Tạm ngưng họ hoặc chấm dứt việc duyệt của họ cần lý do bằng văn bản. Không ai có thể bị đưa trở lại thành người đăng ký.
+Trình độ: {count}
+Chưa ghi nhận gì.
+Chứng chỉ
+Bằng cấp
+Ijazah
+Kinh nghiệm
+Trực thuộc tổ chức
+Chưa có tên
+Không được chấp nhận
+Đã hết hạn
+Người quyết định: {name}
+Có hiệu lực đến: {date}
+Ngày cuối cùng còn hiệu lực (không bắt buộc)
+Ghi nhận là đã kiểm tra
+Ghi nhận là không được chấp nhận
+Tài liệu đứng sau một trình độ không được hiển thị trên bất kỳ màn hình nào. Kiểm tra trình độ là một phán đoán dựa trên tài liệu được giữ bên ngoài trang web này, và được ghi lại cùng với người đưa ra và thời điểm.
+Những gì họ được duyệt. Đang có hiệu lực: {count}
+Chưa có môn nào được cấp. Cho đến khi có, người duyệt này chỉ có thể được giao một phiên bản khóa học không nêu môn nào cần duyệt.
+Chưa được cấp
+Đã cấp
+Đã thu hồi
+Đang có hiệu lực
+Đã cấp, không có hiệu lực
+Không có hiệu lực: người này hiện không phải là người duyệt đã xác minh.
+Không có hiệu lực: họ không có trình độ đã kiểm tra nào còn hiệu lực trong môn này.
+Không có hiệu lực: ngày cuối cùng đã qua.
+Người cấp: {name}
+Môn
+Loại duyệt
+Kỹ thuật
+Học thuật
+Sẽ ra sao
+Một môn chỉ có thể được cấp cho người duyệt đã xác minh có trình độ đã kiểm tra trong môn đó. Một lượt cấp đang chờ hoặc đã cấp được sửa ngay tại chỗ. Một lượt cấp đã bị tạm ngưng hoặc thu hồi được giữ nguyên, và cấp lại sẽ viết một lượt mới bên cạnh.
+Khai báo: {count}
+Không có gì được khai báo.
+Chính họ đã viết
+Có thể hưởng lợi từ đó
+Gia đình
+Đã dạy họ, hoặc được họ dạy
+Cùng một tổ chức
+Cá nhân
+Việc khác
+Về mọi khóa học
+Về một phiên bản khóa học
+Đã khai báo, đang chờ thẩm định
+Đang được thẩm định
+Đã được nghe, và không phải là trở ngại
+Ngăn việc giao
+Đã giải quyết
+Người thẩm định: {name}
+Lý do đã ghi: {text}
+Lý do. Bắt buộc khi nói rằng nó không phải là trở ngại, hoặc rằng nó ngăn họ.
+Hai câu trả lời cho phép giao lại cho người duyệt này: rằng khai báo đã được nghe và không phải là trở ngại, và rằng nó đã được giải quyết. Câu nào cũng chấm dứt một sự ngăn chặn đang bảo vệ một khóa học. Câu thứ nhất cần lý do bằng văn bản.
+Hãy đăng nhập lại trước.
+Việc đó không do bạn quyết định.
+Hãy chọn một mục trước.
+Hãy viết lý do.
+Như vậy là quá dài. Số ký tự tối đa: {max}
+Đó không phải là ngày.
+Ngày đó đã qua. Hãy chọn một ngày muộn hơn, hoặc để trống.
+Mục đó không còn trong sổ. Hãy tải lại trang.
+Môn đó không còn trong danh sách. Hãy tải lại trang và chọn môn khác.
+Người này không phải là người duyệt đã xác minh. Hãy xác minh họ trước, rồi cấp môn.
+Họ không có trình độ đã kiểm tra nào còn hiệu lực trong môn đó, nên không thể cấp.
+Chưa được ghi nhận. Hãy tải lại trang để xem trong sổ có gì.
+Không ai có thể nói điều đó đã được ghi hay chưa. Hãy tải lại trang và xem trước khi gửi lần nữa.
+Đã ghi nhận.
+Không có gì thay đổi: sổ đã ghi như vậy từ trước.
+Giao việc duyệt
+### th
+การดูแลระบบ
+ทะเบียนผู้ตรวจทาน
+ใครตรวจทานได้ แต่ละคนมีคุณวุฒิอะไร และแต่ละคนต้องถอนตัวจากอะไร การยืนยันบุคคลที่นี่คือสิ่งที่ทำให้มอบหมายการตรวจทานให้เขาได้ และการอนุมัติของผู้ตรวจทานคือสิ่งที่ทำให้เผยแพร่คอร์สได้
+รอการตรวจสอบ: {count}
+ผู้ตรวจทานที่ยืนยันแล้ว: {count}
+ถูกห้ามเพราะการแจ้ง: {count}
+วิชา: {count}
+ยังไม่มีผู้ตรวจทานที่ยืนยันแล้ว จึงมอบหมายการตรวจทานใดไม่ได้และเผยแพร่คอร์สใดไม่ได้ แต่ละคนสมัครด้วยตนเองในหน้าการตรวจทานของตน เจ้าหน้าที่ทำให้คนอื่นเป็นผู้ตรวจทานไม่ได้ จากนั้นใบสมัครจะได้รับการตรวจสอบที่นี่
+คุณวุฒิได้รับการตรวจสอบโดยเจ้าของ หรือโดยคณะกรรมการผู้ทรงความรู้ในขณะที่เจ้าของเรียกประชุมไว้
+คุณยังยืนยันบุคคลนั้นและมอบวิชาที่เขาตรวจทานได้
+ในฐานะสมาชิกของคณะกรรมการผู้ทรงความรู้ที่เรียกประชุมไว้ คุณตรวจสอบคุณวุฒิได้ แต่หน้านี้แสดงคุณวุฒิที่รออยู่ให้คุณเห็นไม่ได้ มีเพียงเจ้าของและเจ้าหน้าที่ฝ่ายกำกับดูแลที่อ่านได้
+อ่านทะเบียนไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่
+ยังไม่มีใครสมัครเป็นผู้ตรวจทาน แต่ละคนสมัครด้วยตนเองในหน้าการตรวจทานของตน เจ้าหน้าที่ทำให้คนอื่นเป็นผู้ตรวจทานไม่ได้
+ทุกคน
+ยืนยันแล้ว
+ถูกระงับหรือไม่ได้ตรวจทานแล้ว
+ไม่มีใครในกลุ่มนี้
+เลือกหนึ่งรายการ
+ผู้ตรวจทานที่ไม่มีชื่อ
+ผู้สมัคร
+รอการตรวจสอบ
+ผู้ตรวจทานที่ยืนยันแล้ว
+ถูกระงับ
+ไม่ได้ตรวจทานแล้ว
+วันที่สมัคร
+ตรวจสอบแล้ว
+ผู้ตรวจสอบ
+ยังไม่ได้รับ
+ตรวจทานได้
+วิชาที่ไม่อยู่ในรายการแล้ว
+การแจ้งรายการหนึ่งด้านล่างห้ามมอบหมายงานให้ผู้ตรวจทานคนนี้ ทุกคอร์สหรือคอร์สเดียว จนกว่าจะได้รับฟัง การแจ้งที่ห้ามอยู่: {count}
+ตัดสินสถานะของเขา
+เหตุผล จำเป็นเมื่อระงับเขาหรือยุติการตรวจทานของเขา
+บันทึก
+กำลังดำเนินการ…
+การบันทึกว่าใครเป็นผู้ตรวจทานที่ยืนยันแล้วคือการตรวจสอบเขา ครั้งแรกจะบันทึกว่าคุณเป็นผู้ตรวจสอบเขาและเมื่อใด การคืนสถานะให้เขาในภายหลังไม่เปลี่ยนสิ่งนั้น การระงับเขาหรือยุติการตรวจทานของเขาต้องมีเหตุผลเป็นลายลักษณ์อักษร ไม่มีใครถูกตั้งกลับเป็นผู้สมัครได้
+คุณวุฒิ: {count}
+ยังไม่มีการบันทึก
+ใบรับรอง
+ปริญญา
+อิญาซะฮ์
+ประสบการณ์
+สังกัดสถาบัน
+ไม่มีชื่อ
+ไม่ได้รับการยอมรับ
+หมดอายุ
+ผู้ตัดสิน: {name}
+ใช้ได้ถึง: {date}
+วันสุดท้ายที่ใช้ได้ (ไม่บังคับ)
+บันทึกว่าตรวจสอบแล้ว
+บันทึกว่าไม่รับ
+เอกสารที่อยู่เบื้องหลังคุณวุฒิไม่แสดงบนหน้าจอใด การตรวจสอบคุณวุฒิเป็นการวินิจฉัยจากเอกสารที่เก็บไว้นอกเว็บไซต์นี้ และบันทึกไว้ว่าใครเป็นผู้วินิจฉัยและเมื่อใด
+สิ่งที่เขาตรวจทานได้ มีผลอยู่: {count}
+ยังไม่ได้มอบวิชาใด จนกว่าจะมอบ ผู้ตรวจทานคนนี้รับมอบหมายได้เฉพาะเวอร์ชันของคอร์สที่ไม่ได้ระบุวิชาให้ตรวจทาน
+ยังไม่ได้มอบ
+มอบแล้ว
+เพิกถอนแล้ว
+มีผลอยู่
+มอบแล้ว ไม่มีผล
+ไม่มีผล: บุคคลนี้ไม่ได้เป็นผู้ตรวจทานที่ยืนยันแล้วในขณะนี้
+ไม่มีผล: เขาไม่มีคุณวุฒิที่ตรวจสอบแล้วในวิชานี้ที่ยังใช้ได้อยู่
+ไม่มีผล: วันสุดท้ายผ่านไปแล้ว
+ผู้มอบ: {name}
+วิชา
+ประเภทการตรวจทาน
+ด้านเทคนิค
+ด้านวิชาการศาสนา
+จะเป็นอย่างไร
+วิชามอบได้เฉพาะแก่ผู้ตรวจทานที่ยืนยันแล้วซึ่งมีคุณวุฒิที่ตรวจสอบแล้วในวิชานั้น การมอบที่รออยู่หรือมอบแล้วจะถูกแก้ไขในที่เดิม การมอบที่ถูกระงับหรือเพิกถอนจะเก็บไว้ตามเดิม และการมอบอีกครั้งจะเขียนรายการใหม่ไว้ข้างกัน
+การแจ้ง: {count}
+ไม่มีการแจ้งสิ่งใด
+เป็นผู้เขียนเอง
+อาจได้ประโยชน์จากสิ่งนี้
+ญาติ
+เคยสอนพวกเขา หรือเคยเรียนกับพวกเขา
+สถาบันเดียวกัน
+เรื่องส่วนตัว
+เรื่องอื่น
+เกี่ยวกับทุกคอร์ส
+เกี่ยวกับคอร์สเวอร์ชันเดียว
+แจ้งแล้ว รอการประเมิน
+กำลังประเมิน
+รับฟังแล้ว และไม่เป็นอุปสรรค
+ห้ามมอบหมาย
+แก้ไขแล้ว
+ผู้ประเมิน: {name}
+เหตุผลที่บันทึกไว้: {text}
+เหตุผล จำเป็นเมื่อบอกว่าไม่เป็นอุปสรรค หรือว่าห้ามเขา
+คำตอบสองอย่างทำให้มอบหมายงานให้ผู้ตรวจทานคนนี้ได้อีก คือการแจ้งได้รับฟังแล้วและไม่เป็นอุปสรรค และการแจ้งคลี่คลายแล้ว แต่ละอย่างยุติข้อห้ามที่กำลังปกป้องคอร์สอยู่ อย่างแรกต้องมีเหตุผลเป็นลายลักษณ์อักษร
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+เรื่องนี้ไม่ใช่ของคุณที่จะตัดสิน
+เลือกหนึ่งรายการก่อน
+โปรดเขียนเหตุผล
+ยาวเกินไป จำนวนอักขระมากที่สุด: {max}
+นั่นไม่ใช่วันที่
+วันนั้นผ่านไปแล้ว โปรดเลือกวันหลังจากนั้น หรือเว้นว่างไว้
+สิ่งนั้นไม่อยู่ในทะเบียนแล้ว โปรดโหลดหน้านี้ใหม่
+วิชานั้นไม่อยู่ในรายการแล้ว โปรดโหลดหน้านี้ใหม่และเลือกวิชาอื่น
+บุคคลนี้ไม่ได้เป็นผู้ตรวจทานที่ยืนยันแล้ว โปรดยืนยันเขาก่อน แล้วจึงมอบวิชา
+เขาไม่มีคุณวุฒิที่ตรวจสอบแล้วในวิชานั้นที่ยังใช้ได้อยู่ จึงมอบไม่ได้
+ไม่ได้บันทึก โปรดโหลดหน้านี้ใหม่เพื่อดูว่าในทะเบียนมีอะไร
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกหรือไม่ โปรดโหลดหน้านี้ใหม่และดูก่อนส่งอีกครั้ง
+บันทึกแล้ว
+ไม่มีสิ่งใดเปลี่ยนแปลง: ทะเบียนระบุไว้เช่นนั้นอยู่แล้ว
+มอบหมายงานตรวจทาน
+### fil
+Pangangasiwa
+Talaan ng mga tagasuri
+Sino ang maaaring magsuri, ano ang kwalipikasyon ng bawat tao, at saan dapat umiwas ang bawat isa. Ang pagberipika sa isang tao rito ang nagpapahintulot na maiatas sa kanya ang isang pagsusuri, at ang pag-apruba ng tagasuri ang nagpapahintulot na mailathala ang isang kurso.
+Naghihintay na masuri: {count}
+Mga beripikadong tagasuri: {count}
+Hinadlangan ng deklarasyon: {count}
+Mga paksa: {count}
+Wala pang beripikadong tagasuri, kaya walang pagsusuring maiaatas at walang kursong mailalathala. Ang tao mismo ang nag-aaplay, sa sarili niyang pahina ng pagsusuri; hindi magagawang tagasuri ng mga kawani ang ibang tao. Pagkatapos, sinusuri rito ang aplikasyon.
+Ang mga kwalipikasyon ay sinusuri ng may-ari, o ng lupon ng mga iskolar habang ipinatawag ito ng may-ari.
+Maaari mo pa ring beripikahin ang tao at ibigay ang mga paksang maaari niyang suriin.
+Bilang kasapi ng ipinatawag na lupon ng mga iskolar, maaari kang magsuri ng kwalipikasyon. Hindi maipapakita sa iyo ng pahinang ito ang mga kwalipikasyong naghihintay: ang may-ari at ang mga kawani ng pamamahala lamang ang makababasa ng mga iyon.
+Hindi mabasa ang talaan sa ngayon. Walang nabago. Subukan muli maya-maya.
+Wala pang nag-aaplay para magsuri. Ang tao mismo ang nag-aaplay, sa sarili niyang pahina ng pagsusuri; hindi magagawang tagasuri ng mga kawani ang ibang tao.
+Lahat
+Beripikado
+Sinuspinde o hindi na nagsusuri
+Walang tao sa pangkat na ito.
+Pumili ng isa
+Tagasuring walang pangalan
+Aplikante
+Naghihintay na masuri
+Beripikadong tagasuri
+Suspendido
+Hindi na nagsusuri
+Nag-apply
+Nasuri na
+Sinuri ni
+Hindi pa
+Maaaring magsuri ng
+Isang paksang wala na sa listahan
+May deklarasyon sa ibaba na humahadlang sa pag-aatas sa tagasuring ito, sa bawat kurso o sa isa, hanggang mapakinggan ito. Mga deklarasyong humahadlang: {count}
+Pagpasyahan ang katayuan niya
+Dahilan. Kailangan para suspindihin siya o tapusin ang pagsusuri niya.
+Itala
+Ginagawa…
+Ang pagtatala sa isang tao bilang beripikadong tagasuri ang mismong pagsusuri sa kanya. Sa unang pagkakataon, itinatala na ikaw ang nagsuri sa kanya at kung kailan; hindi iyon nababago ng pagbabalik sa kanya sa hinaharap. Kailangan ng nakasulat na dahilan para suspindihin siya o tapusin ang pagsusuri niya. Walang maibabalik sa pagiging aplikante.
+Mga kwalipikasyon: {count}
+Wala pang naitala.
+Sertipiko
+Digri
+Ijazah
+Karanasan
+Kaugnayan sa institusyon
+Walang pamagat
+Hindi tinanggap
+Paso na
+Nagpasya: {name}
+May bisa hanggang: {date}
+Huling araw na may bisa ito (opsiyonal)
+Itala bilang nasuri na
+Itala bilang hindi tinanggap
+Ang dokumentong batayan ng kwalipikasyon ay hindi ipinapakita sa anumang screen. Ang pagsusuri ng kwalipikasyon ay isang paghatol mula sa dokumentong itinatago sa labas ng site na ito, at itinatala kung sino ang gumawa nito at kung kailan.
+Ang maaari niyang suriin. Umiiral: {count}
+Walang paksang naibigay. Hangga’t wala, maiaatas lamang ang tagasuring ito sa bersiyon ng kurso na walang binabanggit na paksang susuriin.
+Hindi pa naibibigay
+Naibigay
+Binawi
+Umiiral
+Naibigay, hindi umiiral
+Hindi umiiral: hindi beripikadong tagasuri ang taong ito sa ngayon.
+Hindi umiiral: wala siyang nasuring kwalipikasyon sa paksang ito na may bisa pa.
+Hindi umiiral: lumipas na ang huling araw nito.
+Nagbigay: {name}
+Paksa
+Uri ng pagsusuri
+Teknikal
+Pang-iskolar
+Ano ang mangyayari rito
+Maibibigay lamang ang paksa sa beripikadong tagasuri na may nasuring kwalipikasyon dito. Ang pahintulot na nakabinbin o naibigay na ay binabago sa mismong kinalalagyan nito. Ang sinuspinde o binawi ay pinananatili kung ano ito, at ang muling pagbibigay ay sumusulat ng bago sa tabi nito.
+Mga deklarasyon: {count}
+Walang idineklara.
+Siya ang sumulat nito
+Maaaring makinabang dito
+Pamilya
+Nagturo sa kanila, o tinuruan nila
+Parehong institusyon
+Personal
+Iba pa
+Tungkol sa bawat kurso
+Tungkol sa isang bersiyon ng kurso
+Idineklara, naghihintay na matasa
+Tinatasa
+Napakinggan, at hindi hadlang
+Hadlang sa pag-aatas
+Nalutas na
+Tinasa ni: {name}
+Itinalang dahilan: {text}
+Dahilan. Kailangan para sabihing hindi ito hadlang, o na hinahadlangan siya nito.
+Dalawang sagot ang nagpapahintulot na maatasan muli ang tagasuring ito: na napakinggan ang deklarasyon at hindi ito hadlang, at na nalutas na ito. Tinatapos ng bawat isa ang hadlang na nagpoprotekta sa isang kurso. Kailangan ng una ang nakasulat na dahilan nito.
+Mag-sign in muna ulit.
+Hindi ikaw ang magpapasya niyan.
+Pumili muna ng isa.
+Isulat ang dahilan.
+Masyado itong mahaba. Pinakamaraming karakter na pinapayagan: {max}
+Hindi iyan petsa.
+Lumipas na ang araw na iyon. Pumili ng mas huli, o iwanang blangko.
+Wala na iyan sa talaan. I-load muli ang pahina.
+Wala na sa listahan ang paksang iyon. I-load muli ang pahina at pumili ng iba.
+Hindi beripikadong tagasuri ang taong ito. Beripikahin muna siya, saka ibigay ang paksa.
+Wala siyang nasuring kwalipikasyon sa paksang iyon na may bisa pa, kaya hindi ito maibibigay.
+Hindi ito naitala. I-load muli ang pahina para makita ang laman ng talaan.
+Walang makapagsasabi kung naitala iyon. I-load muli ang pahina at tingnan muna bago ipadala ulit.
+Naitala.
+Walang nabago: ganoon na ang sinasabi ng talaan.
+Magtalaga ng mga pagsusuri
+### uz
+Boshqaruv
+Taqrizchilar roʻyxati
+Kim taqriz qila oladi, har bir kishining malakasi qanday va har biri nimadan chetda turishi kerak. Kishini shu yerda tasdiqlash unga taqriz topshirish imkonini beradi, taqrizchining maʼqullashi esa kursni nashr etish imkonini beradi.
+Tekshirilishini kutayotganlar: {count}
+Tasdiqlangan taqrizchilar: {count}
+Bayonot tufayli toʻsilganlar: {count}
+Fanlar: {count}
+Hali hech kim tasdiqlangan taqrizchi emas, shuning uchun hech qanday taqrizni topshirib va hech qanday kursni nashr etib boʻlmaydi. Kishi oʻzi, oʻzining taqriz sahifasida ariza beradi; xodimlar boshqa birovni taqrizchi qila olmaydi. Soʻng ariza shu yerda tekshiriladi.
+Malakalarni platforma egasi yoki, ega chaqirib turgan paytda, ilmiy kengash tekshiradi.
+Siz baribir kishini tasdiqlashingiz va u taqriz qila oladigan fanlarni berishingiz mumkin.
+Chaqirilgan ilmiy kengash aʼzosi sifatida siz malakani tekshirishingiz mumkin. Ammo bu sahifa sizga kutayotgan malakalarni koʻrsata olmaydi: ularni faqat platforma egasi va boshqaruv xodimlari oʻqiy oladi.
+Roʻyxatni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Birozdan soʻng qayta urinib koʻring.
+Hali hech kim taqrizchi boʻlish uchun ariza bermagan. Kishi oʻzi, oʻzining taqriz sahifasida ariza beradi; xodimlar boshqa birovni taqrizchi qila olmaydi.
+Hamma
+Tasdiqlanganlar
+Toʻxtatilganlar yoki endi taqriz qilmaydiganlar
+Bu guruhda hech kim yoʻq.
+Birini tanlang
+Ismsiz taqrizchi
+Ariza beruvchi
+Tekshirilishi kutilmoqda
+Tasdiqlangan taqrizchi
+Toʻxtatib qoʻyilgan
+Endi taqriz qilmaydi
+Ariza sanasi
+Tekshirilgan
+Tekshirgan
+Hali yoʻq
+Taqriz qila oladi
+Endi roʻyxatda boʻlmagan fan
+Quyidagi bayonot, tinglanmaguncha, bu taqrizchiga topshiriq berishga toʻsiq boʻladi: har bir kurs uchun yoki bittasi uchun. Toʻsiq boʻlayotgan bayonotlar: {count}
+Uning holatini hal qiling
+Sabab. Uni toʻxtatib qoʻyish yoki taqrizchiligini tugatish uchun shart.
+Qayd eting
+Bajarilmoqda…
+Birovni tasdiqlangan taqrizchi deb qayd etish uni tekshirish demakdir. Birinchi marta uni siz tekshirganingiz va qachon tekshirganingiz qayd etiladi; keyinroq uni tiklash buni oʻzgartirmaydi. Uni toʻxtatib qoʻyish yoki taqrizchiligini tugatish uchun yozma sabab kerak. Hech kimni ariza beruvchi holatiga qaytarib boʻlmaydi.
+Malakalar: {count}
+Hali hech narsa qayd etilmagan.
+Sertifikat
+Diplom
+Ijozat
+Tajriba
+Muassasaga mansublik
+Nomsiz
+Qabul qilinmadi
+Muddati oʻtgan
+Qaror qilgan: {name}
+Amal qilish muddati: {date}
+Amal qiladigan oxirgi kun (ixtiyoriy)
+Tekshirilgan deb qayd eting
+Qabul qilinmagan deb qayd eting
+Malaka asosidagi hujjat hech qaysi ekranda koʻrsatilmaydi. Malakani tekshirish bu saytdan tashqarida saqlanadigan hujjat asosida chiqarilgan hukmdir; uni kim va qachon chiqargani qayd etiladi.
+U nimani taqriz qila oladi. Kuchda: {count}
+Hech qanday fan berilmagan. Berilmaguncha, bu taqrizchiga faqat taqriz uchun hech qanday fanni koʻrsatmaydigan kurs versiyasini topshirish mumkin.
+Hali berilmagan
+Berilgan
+Bekor qilingan
+Kuchda
+Berilgan, kuchda emas
+Kuchda emas: bu kishi hozir tasdiqlangan taqrizchi emas.
+Kuchda emas: uning bu fanda hali amal qilayotgan tekshirilgan malakasi yoʻq.
+Kuchda emas: oxirgi kuni oʻtib ketgan.
+Bergan: {name}
+Fan
+Taqriz turi
+Texnik
+Ilmiy
+Nima boʻladi
+Fanni faqat shu fanda tekshirilgan malakasi bor tasdiqlangan taqrizchiga berish mumkin. Kutayotgan yoki berilgan ruxsat oʻz joyida oʻzgartiriladi. Toʻxtatilgan yoki bekor qilingani oʻz holicha saqlanadi, qayta berish esa uning yoniga yangisini yozadi.
+Bayonotlar: {count}
+Hech narsa bayon qilinmagan.
+Uni oʻzi yozgan
+Undan foyda koʻrishi mumkin
+Qarindoshlik
+Ularga dars bergan yoki ulardan dars olgan
+Bir xil muassasa
+Shaxsiy
+Boshqa narsa
+Har bir kurs haqida
+Kursning bitta versiyasi haqida
+Bayon qilingan, baholanishi kutilmoqda
+Baholanmoqda
+Tinglandi, toʻsiq emas
+Topshiriqqa toʻsiq
+Hal qilingan
+Baholagan: {name}
+Qayd etilgan sabab: {text}
+Sabab. Bu toʻsiq emasligini yoki unga toʻsiq boʻlishini aytish uchun shart.
+Ikki javob bu taqrizchiga yana topshiriq berish imkonini beradi: bayonot tinglandi va toʻsiq emas, hamda u hal qilindi. Har biri kursni himoya qilib turgan toʻsiqni tugatadi. Birinchisi uchun yozma sabab kerak.
+Avval qayta kiring.
+Buni hal qilish sizning ishingiz emas.
+Avval birini tanlang.
+Sababini yozma ayting.
+Bu juda uzun. Ruxsat etilgan eng koʻp belgi: {max}
+Bu sana emas.
+U kun allaqachon oʻtgan. Keyingiroq kunni tanlang yoki boʻsh qoldiring.
+Bu endi roʻyxatda yoʻq. Sahifani qayta yuklang.
+Bu fan endi roʻyxatda yoʻq. Sahifani qayta yuklang va boshqasini tanlang.
+Bu kishi tasdiqlangan taqrizchi emas. Avval uni tasdiqlang, soʻng fanni bering.
+Uning oʻsha fanda hali amal qilayotgan tekshirilgan malakasi yoʻq, shuning uchun uni berib boʻlmaydi.
+Qayd etilmadi. Roʻyxatda nima borligini koʻrish uchun sahifani qayta yuklang.
+Bu qayd etilgan-etilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va qayta yuborishdan oldin qarang.
+Qayd etildi.
+Hech narsa oʻzgarmadi: roʻyxatda allaqachon shunday yozilgan edi.
+Taqrizlarni biriktirish
+### kk
+Әкімшілік
+Рецензенттер тізілімі
+Кім рецензиялай алады, әр адамның біліктілігі қандай және әрқайсысы неден шет тұруы тиіс. Адамды осы жерде растау оған рецензия тапсыруға мүмкіндік береді, ал рецензенттің мақұлдауы курсты жариялауға мүмкіндік береді.
+Тексерілуін күтіп тұрғандар: {count}
+Расталған рецензенттер: {count}
+Мәлімдемеге байланысты тосылғандар: {count}
+Пәндер: {count}
+Әзірге ешкім расталған рецензент емес, сондықтан ешбір рецензияны тапсыруға және ешбір курсты жариялауға болмайды. Адам өзі, өзінің рецензия бетінде өтінім береді; қызметкерлер басқа біреуді рецензент ете алмайды. Содан кейін өтінім осы жерде тексеріледі.
+Біліктіліктерді платформа иесі немесе, иесі шақырып тұрған кезде, ғылыми кеңес тексереді.
+Сіз бәрібір адамды растай аласыз және ол рецензиялай алатын пәндерді бере аласыз.
+Шақырылған ғылыми кеңестің мүшесі ретінде сіз біліктілікті тексере аласыз. Бірақ бұл бет сізге күтіп тұрған біліктіліктерді көрсете алмайды: оларды тек платформа иесі мен басқару қызметкерлері оқи алады.
+Тізілімді қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Сәлден соң қайталап көріңіз.
+Әзірге ешкім рецензент болуға өтінім берген жоқ. Адам өзі, өзінің рецензия бетінде өтінім береді; қызметкерлер басқа біреуді рецензент ете алмайды.
+Барлығы
+Расталғандар
+Тоқтатылғандар немесе енді рецензияламайтындар
+Бұл топта ешкім жоқ.
+Біреуін таңдаңыз
+Аты жоқ рецензент
+Өтініш беруші
+Тексеруді күтуде
+Расталған рецензент
+Тоқтатылған
+Енді рецензияламайды
+Өтініш күні
+Тексерілді
+Тексерген
+Әлі жоқ
+Рецензиялай алады
+Тізімде енді жоқ пән
+Төмендегі мәлімдеме, тыңдалғанға дейін, бұл рецензентке тапсырма беруге кедергі болады: әр курс үшін немесе біреуі үшін. Кедергі болып тұрған мәлімдемелер: {count}
+Оның мәртебесін шешіңіз
+Себеп. Оны тоқтата тұру немесе рецензенттігін аяқтау үшін міндетті.
+Тіркеу
+Орындалып жатыр…
+Біреуді расталған рецензент деп тіркеу оны тексеру деген сөз. Алғашқы рет оны сіз тексергеніңіз және қашан тексергеніңіз тіркеледі; кейін оны қалпына келтіру мұны өзгертпейді. Оны тоқтата тұру немесе рецензенттігін аяқтау үшін жазбаша себеп қажет. Ешкімді өтінім беруші күйіне қайтаруға болмайды.
+Біліктіліктер: {count}
+Әлі ештеңе тіркелмеген.
+Сертификат
+Диплом
+Ижаза
+Тәжірибе
+Мекемеге тиесілілік
+Атаусыз
+Қабылданбады
+Мерзімі өткен
+Шешім қабылдаған: {name}
+Жарамдылық мерзімі: {date}
+Жарамды болатын соңғы күн (міндетті емес)
+Тексерілген деп тіркеу
+Қабылданбаған деп тіркеу
+Біліктіліктің негізіндегі құжат ешбір экранда көрсетілмейді. Біліктілікті тексеру осы сайттан тыс сақталатын құжат негізінде шығарылған пайым; оны кім және қашан шығарғаны тіркеледі.
+Ол нені рецензиялай алады. Күшінде: {count}
+Ешбір пән берілмеген. Берілгенге дейін бұл рецензентке тек рецензиялауға ешбір пәнді көрсетпейтін курс нұсқасын тапсыруға болады.
+Әлі берілмеген
+Берілген
+Күші жойылған
+Күшінде
+Берілген, күшінде емес
+Күшінде емес: бұл адам қазір расталған рецензент емес.
+Күшінде емес: оның бұл пәнде әлі жарамды тексерілген біліктілігі жоқ.
+Күшінде емес: соңғы күні өтіп кеткен.
+Берген: {name}
+Пән
+Рецензия түрі
+Техникалық
+Ғылыми
+Не болады
+Пәнді тек сол пәнде тексерілген біліктілігі бар расталған рецензентке беруге болады. Күтіп тұрған немесе берілген рұқсат өз орнында өзгертіледі. Тоқтатылған немесе күші жойылғаны сол күйінде сақталады, ал қайта беру оның жанына жаңасын жазады.
+Мәлімдемелер: {count}
+Ештеңе мәлімделмеген.
+Оны өзі жазған
+Одан пайда көруі мүмкін
+Туыстық
+Оларға сабақ берген немесе олардан сабақ алған
+Бір мекеме
+Жеке
+Басқа нәрсе
+Әр курс туралы
+Курстың бір нұсқасы туралы
+Мәлімделді, бағалауды күтуде
+Бағалануда
+Тыңдалды, кедергі емес
+Тапсыруға кедергі
+Шешілді
+Бағалаған: {name}
+Тіркелген себеп: {text}
+Себеп. Оның кедергі емес екенін немесе оған кедергі болатынын айту үшін міндетті.
+Екі жауап бұл рецензентке қайта тапсырма беруге мүмкіндік береді: мәлімдеме тыңдалды және кедергі емес, сондай-ақ ол шешілді. Әрқайсысы курсты қорғап тұрған кедергіні аяқтайды. Біріншісіне жазбаша себеп қажет.
+Алдымен қайта кіріңіз.
+Мұны шешу сіздің құзырыңызда емес.
+Алдымен біреуін таңдаңыз.
+Себебін жазбаша айтыңыз.
+Бұл тым ұзын. Рұқсат етілген ең көп таңба: {max}
+Бұл дата емес.
+Ол күн өтіп кеткен. Кейінірек күнді таңдаңыз немесе бос қалдырыңыз.
+Бұл енді тізілімде жоқ. Бетті қайта жүктеңіз.
+Бұл пән енді тізімде жоқ. Бетті қайта жүктеп, басқасын таңдаңыз.
+Бұл адам расталған рецензент емес. Алдымен оны растаңыз, содан кейін пәнді беріңіз.
+Оның сол пәнде әлі жарамды тексерілген біліктілігі жоқ, сондықтан оны беруге болмайды.
+Тіркелмеді. Тізілімде не бар екенін көру үшін бетті қайта жүктеңіз.
+Мұның тіркелген-тіркелмегенін ешкім айта алмайды. Бетті қайта жүктеп, қайта жібермес бұрын қараңыз.
+Тіркелді.
+Ештеңе өзгерген жоқ: тізілімде бұрыннан солай жазылған.
+Рецензияларды тағайындау
+### az
+İdarəetmə
+Rəyçilər reyestri
+Kim rəy verə bilər, hər kəsin hansı ixtisası var və hər kəs nədən kənarda durmalıdır. Bir şəxsi burada təsdiqləmək ona rəy tapşırılmasına imkan verir, rəyçinin təsdiqi isə kursun dərc olunmasına imkan verir.
+Yoxlanılmasını gözləyənlər: {count}
+Təsdiqlənmiş rəyçilər: {count}
+Bəyanata görə maneə olanlar: {count}
+Fənlər: {count}
+Hələ heç kim təsdiqlənmiş rəyçi deyil, ona görə heç bir rəy tapşırıla və heç bir kurs dərc oluna bilməz. Şəxs özü, öz rəy səhifəsində müraciət edir; əməkdaşlar başqasını rəyçi edə bilməz. Sonra müraciət burada yoxlanılır.
+İxtisasları platformanın sahibi və ya, sahibi çağırdığı müddətdə, elmi şura yoxlayır.
+Siz yenə də şəxsi təsdiqləyə və onun rəy verə biləcəyi fənləri verə bilərsiniz.
+Çağırılmış elmi şuranın üzvü kimi siz ixtisası yoxlaya bilərsiniz. Lakin bu səhifə sizə gözləyən ixtisasları göstərə bilmir: onları yalnız platformanın sahibi və idarəetmə əməkdaşları oxuya bilər.
+Reyestri hazırda oxumaq mümkün olmadı. Heç nə dəyişmədi. Bir azdan yenidən cəhd edin.
+Hələ heç kim rəyçi olmaq üçün müraciət etməyib. Şəxs özü, öz rəy səhifəsində müraciət edir; əməkdaşlar başqasını rəyçi edə bilməz.
+Hamı
+Təsdiqlənmişlər
+Dayandırılanlar və ya artıq rəy verməyənlər
+Bu qrupda heç kim yoxdur.
+Birini seçin
+Adsız rəyçi
+Müraciət edən
+Yoxlanılmağı gözləyir
+Təsdiqlənmiş rəyçi
+Dayandırılıb
+Artıq rəy vermir
+Müraciət tarixi
+Yoxlanılıb
+Yoxlayan
+Hələ yox
+Rəy verə bilər
+Artıq siyahıda olmayan fənn
+Aşağıdakı bəyanat, dinlənilənə qədər, bu rəyçiyə tapşırıq verilməsinə mane olur: hər kurs üçün və ya biri üçün. Mane olan bəyanatlar: {count}
+Onun statusunu müəyyən edin
+Səbəb. Onu dayandırmaq və ya rəyçiliyinə son qoymaq üçün mütləqdir.
+Qeyd edin
+İcra olunur…
+Kimisə təsdiqlənmiş rəyçi kimi qeyd etmək onu yoxlamaq deməkdir. İlk dəfə onu sizin yoxladığınız və nə vaxt yoxladığınız qeyd olunur; sonradan onu bərpa etmək bunu dəyişmir. Onu dayandırmaq və ya rəyçiliyinə son qoymaq üçün yazılı səbəb lazımdır. Heç kim müraciət edən vəziyyətinə qaytarıla bilməz.
+İxtisaslar: {count}
+Hələ heç nə qeyd olunmayıb.
+Sertifikat
+Diplom
+İcazə
+Təcrübə
+Qurumla bağlılıq
+Adsız
+Qəbul edilmədi
+Müddəti bitib
+Qərar verən: {name}
+Etibarlılıq müddəti: {date}
+Etibarlı olduğu son gün (istəyə görə)
+Yoxlanılmış kimi qeyd edin
+Qəbul edilməmiş kimi qeyd edin
+İxtisasın əsasındakı sənəd heç bir ekranda göstərilmir. İxtisası yoxlamaq bu saytdan kənarda saxlanılan sənəd əsasında çıxarılan mühakimədir; onu kimin və nə vaxt çıxardığı qeyd olunur.
+O nəyə rəy verə bilər. Qüvvədə: {count}
+Heç bir fənn verilməyib. Verilənə qədər bu rəyçiyə yalnız rəy üçün heç bir fənn göstərməyən kurs versiyası tapşırıla bilər.
+Hələ verilməyib
+Verilib
+Ləğv edilib
+Qüvvədə
+Verilib, qüvvədə deyil
+Qüvvədə deyil: bu şəxs hazırda təsdiqlənmiş rəyçi deyil.
+Qüvvədə deyil: onun bu fəndə hələ etibarlı olan yoxlanılmış ixtisası yoxdur.
+Qüvvədə deyil: son günü keçib.
+Verən: {name}
+Fənn
+Rəyin növü
+Texniki
+Elmi
+Nə olacaq
+Fənn yalnız həmin fəndə yoxlanılmış ixtisası olan təsdiqlənmiş rəyçiyə verilə bilər. Gözləyən və ya verilmiş icazə öz yerində dəyişdirilir. Dayandırılmış və ya ləğv edilmiş icazə olduğu kimi saxlanılır, yenidən vermək isə onun yanına yenisini yazır.
+Bəyanatlar: {count}
+Heç nə bəyan edilməyib.
+Onu özü yazıb
+Ondan qazanc əldə edə bilər
+Qohumluq
+Onlara dərs deyib və ya onlardan dərs alıb
+Eyni qurum
+Şəxsi
+Başqa bir şey
+Hər kurs haqqında
+Kursun bir versiyası haqqında
+Bəyan edilib, qiymətləndirilməyi gözləyir
+Qiymətləndirilir
+Dinlənildi, maneə deyil
+Tapşırığa mane olur
+Həll olunub
+Qiymətləndirən: {name}
+Qeyd olunmuş səbəb: {text}
+Səbəb. Bunun maneə olmadığını və ya ona mane olduğunu demək üçün mütləqdir.
+İki cavab bu rəyçiyə yenidən tapşırıq verilməsinə imkan verir: bəyanat dinlənildi və maneə deyil, həmçinin o həll olundu. Hər biri kursu qoruyan maneəyə son qoyur. Birincisi üçün yazılı səbəb lazımdır.
+Əvvəlcə yenidən daxil olun.
+Buna qərar vermək sizin işiniz deyil.
+Əvvəlcə birini seçin.
+Səbəbi yazılı bildirin.
+Bu çox uzundur. İcazə verilən ən çox simvol: {max}
+Bu tarix deyil.
+Həmin gün artıq keçib. Daha sonrakı bir gün seçin və ya boş saxlayın.
+Bu artıq reyestrdə yoxdur. Səhifəni yenidən yükləyin.
+Bu fənn artıq siyahıda yoxdur. Səhifəni yenidən yükləyin və başqasını seçin.
+Bu şəxs təsdiqlənmiş rəyçi deyil. Əvvəlcə onu təsdiqləyin, sonra fənni verin.
+Onun həmin fəndə hələ etibarlı olan yoxlanılmış ixtisası yoxdur, ona görə o verilə bilməz.
+Qeyd olunmadı. Reyestrdə nə olduğunu görmək üçün səhifəni yenidən yükləyin.
+Bunun qeyd olunub-olunmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və yenidən göndərməzdən əvvəl baxın.
+Qeyd olundu.
+Heç nə dəyişmədi: reyestrdə artıq belə yazılmışdı.
+Rəyləri təyin et
+### tg
+Маъмурият
+Феҳристи бознигарон
+Кӣ метавонад бознигарӣ кунад, ҳар кас чӣ тахассус дорад ва ҳар кас аз чӣ бояд канор истад. Тасдиқи шахс дар ин ҷо имкон медиҳад, ки ба ӯ бознигарӣ супорида шавад, ва тасдиқи бознигар имкон медиҳад, ки курс нашр шавад.
+Мунтазири тафтиш: {count}
+Бознигарони тасдиқшуда: {count}
+Бо сабаби изҳорот монеъшуда: {count}
+Фанҳо: {count}
+Ҳанӯз ҳеҷ кас бознигари тасдиқшуда нест, бинобар ин ягон бознигарӣ супорида намешавад ва ягон курс нашр намешавад. Шахс худаш, дар саҳифаи бознигарии худ, ариза медиҳад; кормандон каси дигарро бознигар карда наметавонанд. Сипас ариза дар ин ҷо тафтиш мешавад.
+Тахассусҳоро соҳиби платформа ё, то вақте ки соҳиб онро даъват карда бошад, шӯрои илмӣ тафтиш мекунад.
+Шумо ба ҳар ҳол метавонед шахсро тасдиқ кунед ва фанҳоеро, ки ӯ бознигарӣ карда метавонад, диҳед.
+Ҳамчун узви шӯрои илмии даъватшуда шумо метавонед тахассусро тафтиш кунед. Аммо ин саҳифа тахассусҳои мунтазирро ба шумо нишон дода наметавонад: онҳоро танҳо соҳиби платформа ва кормандони идоракунӣ хонда метавонанд.
+Феҳристро ҳоло хондан имкон нашуд. Ҳеҷ чиз тағйир наёфт. Каме баъдтар дубора кӯшиш кунед.
+Ҳанӯз ҳеҷ кас барои бознигарӣ ариза надодааст. Шахс худаш, дар саҳифаи бознигарии худ, ариза медиҳад; кормандон каси дигарро бознигар карда наметавонанд.
+Ҳама
+Тасдиқшудагон
+Боздошташудагон ё онҳое, ки дигар бознигарӣ намекунанд
+Дар ин гурӯҳ ҳеҷ кас нест.
+Якеро интихоб кунед
+Бознигари беном
+Дархосткунанда
+Интизори тафтиш
+Бознигари тасдиқшуда
+Боздошта шуд
+Дигар бознигарӣ намекунад
+Санаи дархост
+Тафтиш шуд
+Тафтишкунанда
+Ҳанӯз не
+Метавонад бознигарӣ кунад
+Фанне, ки дигар дар рӯйхат нест
+Изҳороте дар поён, то шунида нашавад, монеи супориш додан ба ин бознигар аст: барои ҳар курс ё барои яке. Изҳороти монеъ: {count}
+Вазъи ӯро муайян кунед
+Сабаб. Барои боздоштани ӯ ё хотима додан ба бознигарии ӯ ҳатмист.
+Сабт кунед
+Кор карда истодааст…
+Сабт кардани касе ҳамчун бознигари тасдиқшуда маънои тафтиш кардани ӯро дорад. Бори аввал сабт мешавад, ки ӯро шумо тафтиш кардед ва кай; баъдтар барқарор кардани ӯ инро тағйир намедиҳад. Барои боздоштани ӯ ё хотима додан ба бознигарии ӯ сабаби хаттӣ лозим аст. Ҳеҷ касро ба ҳолати аризадиҳанда баргардондан мумкин нест.
+Тахассусҳо: {count}
+Ҳанӯз чизе сабт нашудааст.
+Шаҳодатнома
+Диплом
+Иҷоза
+Таҷриба
+Мансубият ба муассиса
+Беунвон
+Қабул нашуд
+Мӯҳлаташ гузашт
+Қароркунанда: {name}
+Эътибор дорад то: {date}
+Рӯзи охирини эътибор (ихтиёрӣ)
+Ҳамчун тафтишшуда сабт кунед
+Ҳамчун қабулнашуда сабт кунед
+Ҳуҷҷате, ки асоси тахассус аст, дар ягон экран нишон дода намешавад. Тафтиши тахассус ҳукмест, ки аз рӯи ҳуҷҷати берун аз ин сомона нигоҳдошташаванда бароварда мешавад; сабт мешавад, ки онро кӣ ва кай баровард.
+Ӯ чиро бознигарӣ карда метавонад. Дар амал: {count}
+Ягон фан дода нашудааст. То дода нашавад, ба ин бознигар танҳо версияи курсеро супоридан мумкин аст, ки барои бознигарӣ ягон фанро номбар намекунад.
+Ҳанӯз дода нашудааст
+Дода шудааст
+Бекор карда шудааст
+Дар амал
+Дода шудааст, дар амал нест
+Дар амал нест: ин шахс ҳоло бознигари тасдиқшуда нест.
+Дар амал нест: ӯ дар ин фан тахассуси тафтишшудае надорад, ки ҳанӯз эътибор дошта бошад.
+Дар амал нест: рӯзи охиринаш гузаштааст.
+Диҳанда: {name}
+Фан
+Навъи бознигарӣ
+Техникӣ
+Илмӣ
+Чӣ мешавад
+Фанро танҳо ба бознигари тасдиқшудае додан мумкин аст, ки дар он тахассуси тафтишшуда дорад. Иҷозати мунтазир ё додашуда дар ҷои худ тағйир дода мешавад. Иҷозати боздошташуда ё бекоршуда ҳамон тавр нигоҳ дошта мешавад, ва аз нав додан дар паҳлуи он иҷозати нав менависад.
+Изҳорот: {count}
+Ҳеҷ чиз изҳор нашудааст.
+Онро худаш навиштааст
+Метавонад аз он фоида бинад
+Хешовандӣ
+Ба онҳо дарс додааст ё аз онҳо дарс гирифтааст
+Ҳамон муассиса
+Шахсӣ
+Чизи дигар
+Дар бораи ҳар курс
+Дар бораи як версияи курс
+Изҳор шуд, интизори арзёбӣ
+Арзёбӣ мешавад
+Шунида шуд, монеа нест
+Монеи супориш аст
+Ҳал шуд
+Арзёбикунанда: {name}
+Сабаби сабтшуда: {text}
+Сабаб. Барои гуфтани он ки ин монеа нест ё ки монеи ӯст, ҳатмист.
+Ду ҷавоб имкон медиҳад, ки ба ин бознигар боз супориш дода шавад: изҳорот шунида шуд ва монеа нест, ва он ҳал шуд. Ҳар яке монеаеро хотима медиҳад, ки курсеро ҳифз мекард. Барои аввалӣ сабаби хаттӣ лозим аст.
+Аввал аз нав ворид шавед.
+Ин қарор аз они шумо нест.
+Аввал якеро интихоб кунед.
+Сабабро хаттӣ гӯед.
+Ин хеле дароз аст. Шумораи бештарини аломатҳо: {max}
+Ин сана нест.
+Он рӯз аллакай гузаштааст. Рӯзи дертарро интихоб кунед ё холӣ гузоред.
+Ин дигар дар феҳрист нест. Саҳифаро аз нав бор кунед.
+Ин фан дигар дар рӯйхат нест. Саҳифаро аз нав бор кунед ва дигареро интихоб кунед.
+Ин шахс бознигари тасдиқшуда нест. Аввал ӯро тасдиқ кунед, сипас фанро диҳед.
+Ӯ дар он фан тахассуси тафтишшудае надорад, ки ҳанӯз эътибор дошта бошад, бинобар ин онро додан мумкин нест.
+Сабт нашуд. Саҳифаро аз нав бор кунед, то бинед, ки дар феҳрист чӣ ҳаст.
+Ҳеҷ кас гуфта наметавонад, ки ин сабт шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз дубора фиристодан нигаред.
+Сабт шуд.
+Ҳеҷ чиз тағйир наёфт: дар феҳрист аллакай ҳамин тавр навишта шуда буд.
+Супурдани бознигариҳо
+### ky
+Башкаруу
+Рецензенттер реестри
+Ким рецензиялай алат, ар бир адамдын квалификациясы кандай жана ар бири эмнеден четте турушу керек. Адамды ушул жерде ырастоо ага рецензия тапшырууга мүмкүндүк берет, ал эми рецензенттин жактыруусу курсту жарыялоого мүмкүндүк берет.
+Текшерилишин күтүп тургандар: {count}
+Ырасталган рецензенттер: {count}
+Билдирүүдөн улам тосулгандар: {count}
+Предметтер: {count}
+Азырынча эч ким ырасталган рецензент эмес, ошондуктан эч бир рецензияны тапшырууга жана эч бир курсту жарыялоого болбойт. Адам өзү, өзүнүн рецензия бетинде арыз берет; кызматкерлер башка бирөөнү рецензент кыла албайт. Андан кийин арыз ушул жерде текшерилет.
+Квалификацияларды платформанын ээси же, ээси чакырып турган учурда, илимий кеңеш текшерет.
+Сиз баары бир адамды ырастай аласыз жана ал рецензиялай ала турган предметтерди бере аласыз.
+Чакырылган илимий кеңештин мүчөсү катары сиз квалификацияны текшере аласыз. Бирок бул бет сизге күтүп турган квалификацияларды көрсөтө албайт: аларды платформанын ээси жана башкаруу кызматкерлери гана окуй алат.
+Реестрди азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Бир аздан кийин кайра аракет кылыңыз.
+Азырынча эч ким рецензент болууга арыз берген жок. Адам өзү, өзүнүн рецензия бетинде арыз берет; кызматкерлер башка бирөөнү рецензент кыла албайт.
+Баары
+Ырасталгандар
+Токтотулгандар же мындан ары рецензиялабагандар
+Бул топто эч ким жок.
+Бирөөнү тандаңыз
+Аты жок рецензент
+Арыз берүүчү
+Текшерүүнү күтүүдө
+Ырасталган рецензент
+Токтотулган
+Мындан ары рецензиялабайт
+Арыз күнү
+Текшерилди
+Текшерген
+Азырынча жок
+Рецензиялай алат
+Тизмеде мындан ары жок предмет
+Төмөндөгү билдирүү, угулганга чейин, бул рецензентке тапшырма берүүгө тоскоол болот: ар бир курс үчүн же бирөө үчүн. Тоскоол болуп турган билдирүүлөр: {count}
+Анын статусун чечиңиз
+Себеп. Аны токтотуп туруу же рецензенттигин аяктоо үчүн милдеттүү.
+Каттоо
+Иштеп жатат…
+Бирөөнү ырасталган рецензент деп каттоо аны текшерүү дегенди билдирет. Биринчи жолу аны сиз текшергениңиз жана качан текшергениңиз катталат; кийин аны калыбына келтирүү муну өзгөртпөйт. Аны токтотуп туруу же рецензенттигин аяктоо үчүн жазуу жүзүндөгү себеп керек. Эч кимди арыз берүүчү абалына кайтарууга болбойт.
+Квалификациялар: {count}
+Азырынча эч нерсе катталган жок.
+Сертификат
+Диплом
+Ижаза
+Тажрыйба
+Мекемеге таандыктык
+Аталышы жок
+Кабыл алынган жок
+Мөөнөтү өткөн
+Чечим кабыл алган: {name}
+Жарактуулук мөөнөтү: {date}
+Жарактуу болгон акыркы күн (милдеттүү эмес)
+Текшерилген деп каттоо
+Кабыл алынган жок деп каттоо
+Квалификациянын негизиндеги документ эч бир экранда көрсөтүлбөйт. Квалификацияны текшерүү ушул сайттан тышкары сакталган документтин негизинде чыгарылган баа; аны ким жана качан чыгарганы катталат.
+Ал эмнени рецензиялай алат. Күчүндө: {count}
+Эч бир предмет берилген эмес. Берилгенге чейин бул рецензентке рецензиялоо үчүн эч бир предметти көрсөтпөгөн курс версиясын гана тапшырууга болот.
+Али берилген эмес
+Берилген
+Жокко чыгарылган
+Күчүндө
+Берилген, күчүндө эмес
+Күчүндө эмес: бул адам азыр ырасталган рецензент эмес.
+Күчүндө эмес: анын бул предметте дагы эле жарактуу текшерилген квалификациясы жок.
+Күчүндө эмес: акыркы күнү өтүп кеткен.
+Берген: {name}
+Предмет
+Рецензиянын түрү
+Техникалык
+Илимий
+Эмне болот
+Предметти ошол предметте текшерилген квалификациясы бар ырасталган рецензентке гана берүүгө болот. Күтүп турган же берилген уруксат өз ордунда өзгөртүлөт. Токтотулган же жокко чыгарылганы ошол бойдон сакталат, ал эми кайра берүү анын жанына жаңысын жазат.
+Билдирүүлөр: {count}
+Эч нерсе билдирилген эмес.
+Аны өзү жазган
+Андан пайда көрүшү мүмкүн
+Туугандык
+Аларга сабак берген же алардан сабак алган
+Бир эле мекеме
+Жеке
+Башка нерсе
+Ар бир курс жөнүндө
+Курстун бир версиясы жөнүндө
+Билдирилди, баалоону күтүүдө
+Бааланууда
+Угулду, тоскоолдук эмес
+Тапшырууга тоскоол
+Чечилди
+Баалаган: {name}
+Катталган себеп: {text}
+Себеп. Анын тоскоолдук эмес экенин же ага тоскоол болорун айтуу үчүн милдеттүү.
+Эки жооп бул рецензентке кайра тапшырма берүүгө мүмкүндүк берет: билдирүү угулду жана тоскоолдук эмес, ошондой эле ал чечилди. Ар бири курсту коргоп турган тоскоолдукту аяктайт. Биринчисине жазуу жүзүндөгү себеп керек.
+Адегенде кайра кириңиз.
+Муну чечүү сиздин ишиңиз эмес.
+Адегенде бирөөнү тандаңыз.
+Себебин жазуу жүзүндө айтыңыз.
+Бул өтө узун. Уруксат берилген эң көп белги: {max}
+Бул дата эмес.
+Ал күн өтүп кеткен. Кийинчерээк күндү тандаңыз же бош калтырыңыз.
+Бул мындан ары реестрде жок. Баракты кайра жүктөңүз.
+Бул предмет мындан ары тизмеде жок. Баракты кайра жүктөп, башкасын тандаңыз.
+Бул адам ырасталган рецензент эмес. Адегенде аны ырастаңыз, андан кийин предметти бериңиз.
+Анын ошол предметте дагы эле жарактуу текшерилген квалификациясы жок, ошондуктан аны берүүгө болбойт.
+Катталган жок. Реестрде эмне бар экенин көрүү үчүн баракты кайра жүктөңүз.
+Мунун катталганын же катталбаганын эч ким айта албайт. Баракты кайра жүктөп, кайра жөнөтөрдөн мурда караңыз.
+Катталды.
+Эч нерсе өзгөргөн жок: реестрде мурунтан эле ушундай жазылган.
+Рецензияларды дайындоо
+### tk
+Dolandyryş
+Synçylaryň sanawy
+Kim syn edip bilýär, her adamyň hünär derejesi nähili we her kim nämeden çetde durmaly. Adamy şu ýerde tassyklamak oňa syn tabşyrmaga mümkinçilik berýär, synçynyň tassyklamagy bolsa kursy çap etmäge mümkinçilik berýär.
+Barlanmagyna garaşýanlar: {count}
+Tassyklanan synçylar: {count}
+Beýannama sebäpli päsgel berlenler: {count}
+Dersler: {count}
+Entek hiç kim tassyklanan synçy däl, şonuň üçin hiç bir syny tabşyryp we hiç bir kursy çap edip bolmaýar. Adam özi, öz syn sahypasynda ýüz tutýar; işgärler başga birini synçy edip bilmeýär. Soňra ýüz tutma şu ýerde barlanýar.
+Hünär derejelerini platformanyň eýesi ýa-da, eýesi çagyran wagtynda, ylmy geňeş barlaýar.
+Siz şonda-da adamy tassyklap we onuň syn edip bilýän derslerini berip bilersiňiz.
+Çagyrylan ylmy geňeşiň agzasy hökmünde siz hünär derejesini barlap bilersiňiz. Emma bu sahypa size garaşýan hünär derejelerini görkezip bilmeýär: olary diňe platformanyň eýesi we dolandyryş işgärleri okap bilýär.
+Sanawy häzir okap bolmady. Hiç zat üýtgemedi. Biraz wagtdan gaýtadan synanyşyň.
+Entek hiç kim synçy bolmak üçin ýüz tutmady. Adam özi, öz syn sahypasynda ýüz tutýar; işgärler başga birini synçy edip bilmeýär.
+Hemmeler
+Tassyklananlar
+Togtadylanlar ýa-da indi syn etmeýänler
+Bu toparda hiç kim ýok.
+Birini saýlaň
+Atsyz synçy
+Ýüz tutan
+Barlanmagyna garaşýar
+Tassyklanan synçy
+Togtadylan
+Indi syn bermeýär
+Ýüz tutan senesi
+Barlandy
+Barlan
+Entek ýok
+Syn edip bilýär
+Indi sanawda ýok ders
+Aşakdaky beýannama, diňlenýänçä, bu synça tabşyryk bermäge päsgel berýär: her kurs üçin ýa-da biri üçin. Päsgel berýän beýannamalar: {count}
+Onuň ýagdaýyny kesgitläň
+Sebäp. Ony togtatmak ýa-da synçylygyny tamamlamak üçin hökmany.
+Ýazga geçiriň
+Işlenýär…
+Birini tassyklanan synçy diýip ýazga geçirmek ony barlamak diýmekdir. Ilkinji gezek ony siziň barlandygyňyz we haçan barlandygyňyz ýazga geçirilýär; soň ony dikeltmek muny üýtgetmeýär. Ony togtatmak ýa-da synçylygyny tamamlamak üçin ýazmaça sebäp gerek. Hiç kimi ýüz tutujy ýagdaýyna gaýtaryp bolmaýar.
+Hünär derejeleri: {count}
+Entek hiç zat ýazga geçirilmedi.
+Şahadatnama
+Diplom
+Yjaza
+Tejribe
+Edara degişlilik
+Atsyz
+Kabul edilmedi
+Möhleti geçen
+Karar beren: {name}
+Güýjüniň möhleti: {date}
+Güýjünde bolýan soňky güni (hökmany däl)
+Barlanan diýip ýazga geçiriň
+Kabul edilmedik diýip ýazga geçiriň
+Hünär derejesiniň esasyndaky resminama hiç bir ekranda görkezilmeýär. Hünär derejesini barlamak şu saýtdan daşarda saklanýan resminama esasynda çykarylan netijedir; ony kimiň we haçan çykarandygy ýazga geçirilýär.
+Ol nämä syn edip bilýär. Güýjünde: {count}
+Hiç bir ders berilmedi. Berilýänçä, bu synça diňe syn üçin hiç bir dersi görkezmeýän kurs wersiýasyny tabşyryp bolýar.
+Entek berilmedi
+Berildi
+Ýatyryldy
+Güýjünde
+Berildi, güýjünde däl
+Güýjünde däl: bu adam häzir tassyklanan synçy däl.
+Güýjünde däl: onuň bu dersde henizem güýjünde bolan barlanan hünär derejesi ýok.
+Güýjünde däl: soňky güni geçdi.
+Beren: {name}
+Ders
+Synyň görnüşi
+Tehniki
+Ylmy
+Näme bolar
+Dersi diňe şol dersde barlanan hünär derejesi bolan tassyklanan synça berip bolýar. Garaşýan ýa-da berlen rugsat öz ýerinde üýtgedilýär. Togtadylan ýa-da ýatyrylan rugsat bolşy ýaly saklanýar, täzeden bermek bolsa onuň ýanyna täzesini ýazýar.
+Beýannamalar: {count}
+Hiç zat beýan edilmedi.
+Ony özi ýazdy
+Ondan peýda görüp biler
+Garyndaşlyk
+Olara sapak berdi ýa-da olardan sapak aldy
+Şol bir edara
+Şahsy
+Başga zat
+Her kurs barada
+Kursuň bir wersiýasy barada
+Beýan edildi, baha berilmegine garaşýar
+Baha berilýär
+Diňlenildi, päsgelçilik däl
+Tabşyryga päsgel berýär
+Çözüldi
+Baha beren: {name}
+Ýazga geçirilen sebäp: {text}
+Sebäp. Onuň päsgelçilik däldigini ýa-da oňa päsgel berýändigini aýtmak üçin hökmany.
+Iki jogap bu synça täzeden tabşyryk bermäge mümkinçilik berýär: beýannama diňlenildi we päsgelçilik däl, şeýle hem ol çözüldi. Her biri kursy gorap duran päsgelçiligi tamamlaýar. Birinjisi üçin ýazmaça sebäp gerek.
+Ilki täzeden giriň.
+Muny çözmek siziň işiňiz däl.
+Ilki birini saýlaň.
+Sebäbini ýazmaça aýdyň.
+Bu örän uzyn. Rugsat berlen iň köp nyşan: {max}
+Bu sene däl.
+Ol gün eýýäm geçdi. Has soňky güni saýlaň ýa-da boş goýuň.
+Bu indi sanawda ýok. Sahypany täzeden ýükläň.
+Bu ders indi sanawda ýok. Sahypany täzeden ýükläň we başgasyny saýlaň.
+Bu adam tassyklanan synçy däl. Ilki ony tassyklaň, soňra dersi beriň.
+Onuň şol dersde henizem güýjünde bolan barlanan hünär derejesi ýok, şonuň üçin ony berip bolmaýar.
+Ýazga geçirilmedi. Sanawda näme bardygyny görmek üçin sahypany täzeden ýükläň.
+Munuň ýazga geçirilendigini ýa-da geçirilmändigini hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we täzeden ibermezden öň serediň.
+Ýazga geçirildi.
+Hiç zat üýtgemedi: sanawda eýýäm şeýle ýazylgydy.
+Synlary bellemek
+### ta
+நிர்வாகம்
+மதிப்பாய்வாளர் பதிவேடு
+யார் மதிப்பாய்வு செய்யலாம், ஒவ்வொருவருக்கும் என்ன தகுதி உள்ளது, ஒவ்வொருவரும் எதிலிருந்து விலகி நிற்க வேண்டும். ஒருவரை இங்கே சரிபார்ப்பதுதான் அவருக்கு மதிப்பாய்வை ஒதுக்க வழி செய்கிறது; மதிப்பாய்வாளரின் அங்கீகாரம்தான் பாடநெறியை வெளியிட வழி செய்கிறது.
+சரிபார்ப்புக்குக் காத்திருப்போர்: {count}
+சரிபார்க்கப்பட்ட மதிப்பாய்வாளர்கள்: {count}
+அறிவிப்பால் தடுக்கப்பட்டோர்: {count}
+பாடங்கள்: {count}
+இன்னும் யாரும் சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் இல்லை; எனவே எந்த மதிப்பாய்வையும் ஒதுக்க முடியாது, எந்தப் பாடநெறியையும் வெளியிட முடியாது. ஒவ்வொருவரும் தம் சொந்த மதிப்பாய்வுப் பக்கத்தில் தாமே விண்ணப்பிக்கிறார்; பணியாளர்கள் வேறொருவரை மதிப்பாய்வாளராக்க முடியாது. பின்னர் விண்ணப்பம் இங்கே சரிபார்க்கப்படுகிறது.
+தகுதிகளை உரிமையாளர் அல்லது, உரிமையாளர் கூட்டியிருக்கும் காலத்தில், அறிஞர் குழு சரிபார்க்கும்.
+இருந்தாலும் நீங்கள் அந்த நபரைச் சரிபார்க்கலாம், அவர் மதிப்பாய்வு செய்யக்கூடிய பாடங்களை வழங்கலாம்.
+கூட்டப்பட்ட அறிஞர் குழுவின் உறுப்பினராக நீங்கள் ஒரு தகுதியைச் சரிபார்க்கலாம். ஆனால் காத்திருக்கும் தகுதிகளை இந்தப் பக்கம் உங்களுக்குக் காட்ட முடியாது: உரிமையாளரும் ஆளுகைப் பணியாளர்களும் மட்டுமே அவற்றைப் படிக்க முடியும்.
+பதிவேட்டை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.
+இன்னும் யாரும் மதிப்பாய்வு செய்ய விண்ணப்பிக்கவில்லை. ஒவ்வொருவரும் தம் சொந்த மதிப்பாய்வுப் பக்கத்தில் தாமே விண்ணப்பிக்கிறார்; பணியாளர்கள் வேறொருவரை மதிப்பாய்வாளராக்க முடியாது.
+அனைவரும்
+சரிபார்க்கப்பட்டோர்
+இடைநிறுத்தப்பட்டோர் அல்லது இனி மதிப்பாய்வு செய்யாதோர்
+இந்தக் குழுவில் யாரும் இல்லை.
+ஒன்றைத் தேர்ந்தெடுங்கள்
+பெயரில்லாத மதிப்பாய்வாளர்
+விண்ணப்பதாரர்
+சரிபார்ப்புக்காகக் காத்திருக்கிறது
+சரிபார்க்கப்பட்ட மதிப்பாய்வாளர்
+இடைநிறுத்தப்பட்டது
+இனி மதிப்பாய்வு செய்வதில்லை
+விண்ணப்பித்த நாள்
+சரிபார்க்கப்பட்டது
+சரிபார்த்தவர்
+இன்னும் இல்லை
+மதிப்பாய்வு செய்யலாம்
+இனி பட்டியலில் இல்லாத பாடம்
+கீழே உள்ள ஓர் அறிவிப்பு, அது கேட்கப்படும் வரை, இந்த மதிப்பாய்வாளருக்குப் பணி ஒதுக்குவதைத் தடுக்கிறது: எல்லாப் பாடநெறிகளுக்கும் அல்லது ஒன்றுக்கு. தடுக்கும் அறிவிப்புகள்: {count}
+அவரது நிலையை முடிவு செய்யுங்கள்
+காரணம். அவரை இடைநிறுத்த அல்லது அவரது மதிப்பாய்வுப் பணியை முடிக்க இது கட்டாயம்.
+பதிவு செய்
+செயல்படுகிறது…
+ஒருவரைச் சரிபார்க்கப்பட்ட மதிப்பாய்வாளராகப் பதிவு செய்வதுதான் அவரைச் சரிபார்ப்பது. முதல் முறை, நீங்கள் அவரைச் சரிபார்த்தீர்கள் என்பதும் எப்போது என்பதும் பதிவாகும்; பின்னர் அவரை மீண்டும் சேர்ப்பது அதை மாற்றாது. அவரை இடைநிறுத்த அல்லது அவரது மதிப்பாய்வுப் பணியை முடிக்க எழுத்துப்பூர்வக் காரணம் தேவை. யாரையும் மீண்டும் விண்ணப்பதாரர் நிலைக்குக் கொண்டு செல்ல முடியாது.
+தகுதிகள்: {count}
+இன்னும் எதுவும் பதிவாகவில்லை.
+சான்றிதழ்
+பட்டம்
+இஜாஸா
+அனுபவம்
+நிறுவனத் தொடர்பு
+தலைப்பு இல்லை
+ஏற்கப்படவில்லை
+காலாவதியானது
+முடிவு செய்தவர்: {name}
+செல்லுபடியாகும் கடைசி நாள்: {date}
+செல்லுபடியாகும் கடைசி நாள் (விருப்பத்தேர்வு)
+சரிபார்க்கப்பட்டது எனப் பதிவு செய்
+ஏற்கப்படவில்லை எனப் பதிவு செய்
+ஒரு தகுதியின் பின்னால் உள்ள ஆவணம் எந்தத் திரையிலும் காட்டப்படாது. தகுதியைச் சரிபார்ப்பது இந்தத் தளத்திற்கு வெளியே வைக்கப்பட்டுள்ள ஆவணத்தைக் கொண்டு எடுக்கப்படும் ஒரு தீர்மானம்; அதை யார், எப்போது எடுத்தார் என்பது பதிவாகும்.
+அவர் எவற்றை மதிப்பாய்வு செய்யலாம். நடப்பில் உள்ளவை: {count}
+எந்தப் பாடமும் வழங்கப்படவில்லை. வழங்கப்படும் வரை, மதிப்பாய்வுக்கு எந்தப் பாடத்தையும் குறிப்பிடாத பாடநெறிப் பதிப்பை மட்டுமே இந்த மதிப்பாய்வாளருக்கு ஒதுக்க முடியும்.
+இன்னும் வழங்கப்படவில்லை
+வழங்கப்பட்டது
+ரத்து செய்யப்பட்டது
+நடப்பில் உள்ளது
+வழங்கப்பட்டது, நடப்பில் இல்லை
+நடப்பில் இல்லை: இந்த நபர் இப்போது சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் அல்ல.
+நடப்பில் இல்லை: இந்தப் பாடத்தில் இன்னும் செல்லுபடியாகும் சரிபார்க்கப்பட்ட தகுதி அவருக்கு இல்லை.
+நடப்பில் இல்லை: அதன் கடைசி நாள் கடந்துவிட்டது.
+வழங்கியவர்: {name}
+பாடம்
+மதிப்பாய்வின் வகை
+தொழில்நுட்பம்
+மார்க்க அறிவு
+இதற்கு என்ன ஆகும்
+அந்தப் பாடத்தில் சரிபார்க்கப்பட்ட தகுதி உள்ள சரிபார்க்கப்பட்ட மதிப்பாய்வாளருக்கு மட்டுமே பாடத்தை வழங்க முடியும். நிலுவையில் உள்ள அல்லது வழங்கப்பட்ட அனுமதி அதே இடத்தில் மாற்றப்படும். இடைநிறுத்தப்பட்ட அல்லது ரத்து செய்யப்பட்ட அனுமதி அப்படியே வைக்கப்படும்; மீண்டும் வழங்கினால் அதன் அருகில் புதியது எழுதப்படும்.
+அறிவிப்புகள்: {count}
+எதுவும் அறிவிக்கப்படவில்லை.
+அவரே இதை எழுதினார்
+இதனால் லாபம் பெறக்கூடும்
+குடும்பம்
+அவர்களுக்குக் கற்பித்தார், அல்லது அவர்களிடம் கற்றார்
+அதே நிறுவனம்
+தனிப்பட்டது
+வேறு ஏதாவது
+எல்லாப் பாடநெறிகள் பற்றி
+ஒரு பாடநெறிப் பதிப்பு பற்றி
+அறிவிக்கப்பட்டது, மதிப்பீட்டுக்காகக் காத்திருக்கிறது
+மதிப்பிடப்படுகிறது
+கேட்கப்பட்டது, தடை இல்லை
+பணி ஒதுக்குவதைத் தடுக்கிறது
+தீர்க்கப்பட்டது
+மதிப்பிட்டவர்: {name}
+பதிவான காரணம்: {text}
+காரணம். இது தடை இல்லை என்றோ, இது அவரைத் தடுக்கிறது என்றோ சொல்ல இது கட்டாயம்.
+இரண்டு பதில்கள் இந்த மதிப்பாய்வாளருக்கு மீண்டும் பணி ஒதுக்க வழி செய்கின்றன: அறிவிப்பு கேட்கப்பட்டது, தடை இல்லை என்பதும், அது தீர்க்கப்பட்டது என்பதும். ஒவ்வொன்றும் ஒரு பாடநெறியைப் பாதுகாத்து வந்த தடையை முடிக்கிறது. முதலாவதற்கு எழுத்துப்பூர்வக் காரணம் தேவை.
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+இதை முடிவு செய்வது உங்கள் பொறுப்பு அல்ல.
+முதலில் ஒன்றைத் தேர்ந்தெடுங்கள்.
+காரணத்தை எழுத்தில் சொல்லுங்கள்.
+இது மிக நீளமானது. அனுமதிக்கப்படும் அதிகபட்ச எழுத்துகள்: {max}
+அது தேதி அல்ல.
+அந்த நாள் ஏற்கெனவே கடந்துவிட்டது. பிந்தைய நாளைத் தேர்ந்தெடுங்கள், அல்லது காலியாக விடுங்கள்.
+அது இனி பதிவேட்டில் இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அந்தப் பாடம் இனி பட்டியலில் இல்லை. பக்கத்தை மீண்டும் ஏற்றி வேறொன்றைத் தேர்ந்தெடுங்கள்.
+இந்த நபர் சரிபார்க்கப்பட்ட மதிப்பாய்வாளர் அல்ல. முதலில் அவரைச் சரிபாருங்கள், பிறகு பாடத்தை வழங்குங்கள்.
+அந்தப் பாடத்தில் இன்னும் செல்லுபடியாகும் சரிபார்க்கப்பட்ட தகுதி அவருக்கு இல்லை; எனவே அதை வழங்க முடியாது.
+இது பதிவாகவில்லை. பதிவேட்டில் என்ன உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அது பதிவானதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, மீண்டும் அனுப்பும் முன் பாருங்கள்.
+பதிவானது.
+எதுவும் மாற்றப்படவில்லை: பதிவேட்டில் ஏற்கெனவே அப்படியே இருந்தது.
+மதிப்பாய்வுகளை ஒப்படைக்க
+### ne
+प्रशासन
+समीक्षकहरूको दर्ता
+कसले समीक्षा गर्न सक्छ, प्रत्येक व्यक्तिको योग्यता के हो, र प्रत्येकले केबाट अलग बस्नुपर्छ। यहाँ कुनै व्यक्तिलाई प्रमाणित गरेपछि मात्र उहाँलाई समीक्षा दिन सकिन्छ, र समीक्षकको स्वीकृतिपछि मात्र कोर्स प्रकाशित गर्न सकिन्छ।
+जाँचको प्रतीक्षामा: {count}
+प्रमाणित समीक्षकहरू: {count}
+घोषणाका कारण रोकिएका: {count}
+विषयहरू: {count}
+अहिलेसम्म कोही पनि प्रमाणित समीक्षक छैन, त्यसैले कुनै समीक्षा दिन सकिँदैन र कुनै कोर्स प्रकाशित गर्न सकिँदैन। व्यक्तिले आफ्नै समीक्षा पृष्ठबाट आफैँ आवेदन दिन्छ; कर्मचारीले अरू कसैलाई समीक्षक बनाउन सक्दैनन्। त्यसपछि आवेदन यहाँ जाँचिन्छ।
+योग्यताहरू मालिकले जाँच्छन्, वा मालिकले बोलाएको अवधिमा विद्वत् बोर्डले।
+तपाईं अझै पनि व्यक्तिलाई प्रमाणित गर्न र उहाँले समीक्षा गर्न सक्ने विषयहरू दिन सक्नुहुन्छ।
+बोलाइएको विद्वत् बोर्डको सदस्यका रूपमा तपाईं योग्यता जाँच्न सक्नुहुन्छ। तर यो पृष्ठले तपाईंलाई प्रतीक्षामा रहेका योग्यताहरू देखाउन सक्दैन: ती मालिक र सुशासन कर्मचारीले मात्र पढ्न सक्छन्।
+दर्ता अहिले पढ्न सकिएन। केही पनि परिवर्तन भएन। केही बेरमा फेरि प्रयास गर्नुहोस्।
+अहिलेसम्म कसैले समीक्षा गर्न आवेदन दिएको छैन। व्यक्तिले आफ्नै समीक्षा पृष्ठबाट आफैँ आवेदन दिन्छ; कर्मचारीले अरू कसैलाई समीक्षक बनाउन सक्दैनन्।
+सबै
+प्रमाणित
+निलम्बित वा अब समीक्षा नगर्ने
+यो समूहमा कोही छैन।
+एउटा छान्नुहोस्
+नाम नभएको समीक्षक
+आवेदक
+जाँच पर्खिरहेको
+प्रमाणित समीक्षक
+निलम्बित
+अब समीक्षा गर्नुहुन्न
+आवेदन मिति
+जाँच भयो
+जाँच गर्ने
+अझै छैन
+समीक्षा गर्न सक्छ
+अब सूचीमा नभएको विषय
+तलको एउटा घोषणाले, नसुनिएसम्म, यो समीक्षकलाई जिम्मेवारी दिन रोक्छ: हरेक कोर्सका लागि वा एउटाका लागि। रोक्ने घोषणाहरू: {count}
+उहाँको स्थिति तय गर्नुहोस्
+कारण। निलम्बन गर्न वा उहाँको समीक्षा कार्य अन्त्य गर्न अनिवार्य छ।
+दर्ता गर्नुहोस्
+काम भइरहेको छ…
+कसैलाई प्रमाणित समीक्षकका रूपमा दर्ता गर्नु नै उहाँलाई जाँच्नु हो। पहिलो पटक, तपाईंले उहाँलाई जाँच्नुभएको र कहिले भन्ने दर्ता हुन्छ; पछि उहाँलाई पुनर्बहाली गर्दा त्यो बदलिँदैन। निलम्बन गर्न वा उहाँको समीक्षा कार्य अन्त्य गर्न लिखित कारण चाहिन्छ। कसैलाई फेरि आवेदक बनाउन सकिँदैन।
+योग्यताहरू: {count}
+अझै केही दर्ता भएको छैन।
+प्रमाणपत्र
+डिग्री
+इजाजा
+अनुभव
+संस्थासँगको आबद्धता
+शीर्षक छैन
+स्वीकार भएन
+म्याद सकिएको
+निर्णय गर्ने: {name}
+यो मितिसम्म मान्य: {date}
+मान्य रहने अन्तिम दिन (ऐच्छिक)
+जाँचिएको भनी दर्ता गर्नुहोस्
+स्वीकार नगरिएको भनी दर्ता गर्नुहोस्
+योग्यताको पछाडिको कागजात कुनै पनि स्क्रिनमा देखाइँदैन। योग्यता जाँच्नु यो साइटबाहिर राखिएको कागजातका आधारमा गरिने निर्णय हो; कसले र कहिले गर्‍यो भन्ने दर्ता हुन्छ।
+उहाँले के समीक्षा गर्न सक्नुहुन्छ। लागू: {count}
+कुनै विषय दिइएको छैन। नदिइएसम्म, यो समीक्षकलाई समीक्षाका लागि कुनै विषयको नाम नलिने कोर्स संस्करण मात्र दिन सकिन्छ।
+अझै दिइएको छैन
+दिइएको
+खारेज गरिएको
+लागू
+दिइएको, लागू छैन
+लागू छैन: यो व्यक्ति अहिले प्रमाणित समीक्षक होइन।
+लागू छैन: यो विषयमा उहाँको अझै मान्य रहेको जाँचिएको योग्यता छैन।
+लागू छैन: यसको अन्तिम दिन बितिसक्यो।
+दिने: {name}
+विषय
+समीक्षाको प्रकार
+प्राविधिक
+इल्मी
+यसको के हुन्छ
+विषय त्यसमा जाँचिएको योग्यता भएको प्रमाणित समीक्षकलाई मात्र दिन सकिन्छ। विचाराधीन वा दिइएको अनुमति आफ्नै ठाउँमा बदलिन्छ। निलम्बित वा खारेज गरिएको अनुमति जस्ताको तस्तै राखिन्छ, र फेरि दिँदा त्यसको छेउमा नयाँ लेखिन्छ।
+घोषणाहरू: {count}
+केही घोषणा गरिएको छैन।
+उहाँले नै लेख्नुभएको
+यसबाट नाफा पाउन सक्नुहुन्छ
+नाता
+उहाँहरूलाई पढाउनुभएको, वा उहाँहरूबाट पढ्नुभएको
+एउटै संस्था
+व्यक्तिगत
+अरू केही
+हरेक कोर्सका बारेमा
+कोर्सको एउटा संस्करणका बारेमा
+घोषणा गरिएको, मूल्याङ्कन पर्खिरहेको
+मूल्याङ्कन हुँदै छ
+सुनियो, बाधा होइन
+जिम्मेवारी दिन रोक्छ
+समाधान भयो
+मूल्याङ्कन गर्ने: {name}
+दर्ता गरिएको कारण: {text}
+कारण। यो बाधा होइन, वा यसले उहाँलाई रोक्छ भन्न अनिवार्य छ।
+दुई जवाफले यो समीक्षकलाई फेरि जिम्मेवारी दिन सकिने बनाउँछन्: घोषणा सुनियो र बाधा होइन भन्ने, र त्यो समाधान भयो भन्ने। प्रत्येकले कुनै कोर्सको रक्षा गरिरहेको रोक अन्त्य गर्छ। पहिलोका लागि लिखित कारण चाहिन्छ।
+पहिले फेरि साइन इन गर्नुहोस्।
+यो निर्णय तपाईंको होइन।
+पहिले एउटा छान्नुहोस्।
+कारण लेखेर भन्नुहोस्।
+यो धेरै लामो भयो। बढीमा अक्षर: {max}
+त्यो मिति होइन।
+त्यो दिन बितिसक्यो। पछिको दिन छान्नुहोस्, वा खाली छोड्नुहोस्।
+त्यो अब दर्तामा छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+त्यो विषय अब सूचीमा छैन। पृष्ठ फेरि लोड गर्नुहोस् र अर्को छान्नुहोस्।
+यो व्यक्ति प्रमाणित समीक्षक होइन। पहिले उहाँलाई प्रमाणित गर्नुहोस्, त्यसपछि विषय दिनुहोस्।
+त्यो विषयमा उहाँको अझै मान्य रहेको जाँचिएको योग्यता छैन, त्यसैले त्यो दिन सकिँदैन।
+यो दर्ता भएन। दर्तामा के छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+यो दर्ता भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र फेरि पठाउनुअघि हेर्नुहोस्।
+दर्ता भयो।
+केही पनि परिवर्तन भएन: दर्तामा पहिले नै त्यस्तै थियो।
+समीक्षा जिम्मा लगाउनुहोस्

@@ -712,10 +712,15 @@ written: not a held draft, nothing.
   else, and a new course's address is its title in its own letters
   (migration 20261281166000, **not applied to the hosted project**, where
   such a course still gets a random address until the owner approves that
-  step).
+  step). Also on 2026-11-29, the staff page for the reviewer register,
+  `/admin/reviewers` (`rreg.`, 105 sentences, unreviewed; sentences about
+  a grant that is recorded and not in force, about a last day, and about
+  what a declaration bars; a person's name, a qualification's title, a
+  subject and a recorded reason stay as written).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3445 sentences shown, 5.57%, and still prints 6%; with
-  the desk for codes it was 5.74% of 3346, with
+  now counts 192 of 3550 sentences shown, 5.41%, and prints 5% where it
+  printed 6%; with the staff page for panels it was 5.57% of 3445, with
+  the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
   3223. What those readers are shown did not get
   smaller; what is counted got bigger.)* The teacher's class

@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 373 migrations and 186 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 373 migrations and 187 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -12109,3 +12109,82 @@ started: recitation correction, native apps, push notifications.
   **Not proven by it:** Auth, PostgREST, the application; no course is
   made by the job, and none has been made at such an address on the live
   site.
+
+- **`/admin/reviewers` in the reader's language (2026-11-29).** The staff
+  page for the reviewer register, the next of the staff pages:
+  `messages/rreg.ts` (105 sentences, 39 of them copies of sentences
+  `/review`, the panels page and two others already say, kept letter for
+  letter in every language by a test), `web/src/lib/reviewer-desk.ts`
+  (what the page decides for itself), the route answering by name, the
+  controls handed their words once. The catalogue is 3550 sentences; a
+  reader of a held language is now told 5% where it was 6% (192 of 3550),
+  and `scripts/companion-browser-smoke.mjs` looks for that number.
+  *What the page said that the database does not do, changed:*
+  "May review" was read from the grant's row; a grant whose reviewer is
+  suspended, whose last day is over, or whose qualification in the
+  subject has lapsed is refused by `is_authorised_reviewer()` and is now
+  shown as granted and not in force, with the reason. A register that
+  could not be read threw; it is said to be unread. A declaration
+  recorded as barring had no control and so barred for ever; the
+  database lets it be heard again and so does the page. An applicant's
+  card opened with "verified" selected, a grant with the first subject,
+  "scholarly" and "granted": nothing is chosen beforehand now. A
+  qualification that names no subject was said to name one that is no
+  longer listed. "May review: not yet" was said of somebody suspended. A
+  day typed as a last day was sent as its first moment, which the
+  database refuses for today; it is sent as its last.
+  *Found and not changed, each the owner's to settle.*
+  (1) **Somebody nobody verified can be assigned a review, and their
+  approval lets a course be published, when the course version names no
+  subject.** `validate_review_assignment()` asks about the reviewer only
+  for each subject the version requires, and
+  `enforce_publication_gate()` counts any scholarly approval. Tried on
+  the tested database on 2026-11-29: governance staff assigned an
+  applicant, the applicant approved, the version was published. No page
+  offers it (`/admin/reviews` lists verified reviewers only), but
+  `/api/admin/reviews` passes on whatever id it is sent, and it was not
+  tried as a support agent. Until it is closed, the page's first
+  paragraph ("verifying a person here is what lets a review be assigned
+  to them") and "nobody is a verified reviewer yet, so no review can be
+  assigned" are true of the pages and not of the database. Closing it is
+  a migration (the 374th: an assignment and a decision each require a
+  verified reviewer), with the suites that assign unverified people
+  rewritten, and then a hosted step.
+  (2) A member of the convened board who is not staff may decide a
+  qualification and can read none: the read policies give them verified
+  reviewers and nothing else. The page tells them so.
+  (3) A status the page has no word for is read as "applicant" by
+  `fetchReviewerRegister()` (and a qualification's as "waiting", a
+  grant's as "not yet granted", a declaration's as "declared"); the
+  database's checks allow no other word today.
+  *Checks.* `reviewer-desk.test.ts` (14: every sentence the four deciding
+  functions raise, read from the migrations, has a name);
+  `admin-reviewers-page.test.ts` (6); the database suite "reviewer desk"
+  (10: who reads what, a last day lasts the day, granted is not in force,
+  a barring declaration heard again; the 187th suite);
+  `scripts/admin-reviewers-route-smoke.mjs` in CI and, with a browser, in
+  the responsive workflow (English, Arabic, French and Tamil at 320, 390
+  and 1440 pixels and at 320 with the largest text and the dyslexia
+  font; every control in Arabic). *Undone to see the smoke fail, and it
+  did, seven of seven:* a status chosen beforehand, "May review" read
+  from the row, a board member let through for everything, no subject
+  said to be a lost one, governance handed the qualification control, a
+  day sent as its first moment, the database's sentence sent on.
+  *Found by the browser:* the Tamil heading's first word is wider than a
+  320-pixel page at the largest text with the dyslexia font; it breaks
+  now.
+  **Not done:** no speaker has read the 105 sentences; `ur`, `fa`,
+  `fa-af` and `tr` were not compared with the English line by line;
+  Firefox and WebKit; the real Auth, RLS and functions behind a hosted
+  session. Every card has its controls open, so five reviewers are
+  about 9,000 pixels at 1440 wide; the three groups shorten it, and
+  nothing else does.
+- **The responsive workflow failed on `5701f09` (2026-11-29), in the
+  companion job, in the counter part, for English.** Nothing that job
+  loads differs from `8a389aa`, where it passed an hour before, and the
+  same script passes here. Its log cannot be read from this sandbox, and
+  the annotation that should have carried the failure carried the
+  beginning of the log: GitHub keeps the first 4096 bytes of an
+  annotation and each step sent the last 5000 characters, so the error,
+  which is last, was the part cut. Each of the 43 steps sends the last
+  2500 now. Not explained; the next push runs it again.
