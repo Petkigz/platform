@@ -50,7 +50,11 @@ const GAP = '\uE000';
  * Only text arrives here. A rating with no words is counted the moment it is
  * written, because there is nothing to read — so this queue is a reading queue,
  * and its length is a function of how many learners chose to explain
- * themselves, not of how many rated a course.
+ * themselves, not of how many rated a course. The rating beside words that
+ * wait is counted as well, from the moment it is given (the owner's decision
+ * of 2026-11-29, migration `20261281170000`): what waits here is the words,
+ * and withdrawing a review takes its rating out of numbers it was already
+ * in. The page says so (`crq.rule`).
  *
  * There is no edit. Publishing or withdrawing are the only two decisions
  * available, because rewriting a learner's words and leaving their name on them

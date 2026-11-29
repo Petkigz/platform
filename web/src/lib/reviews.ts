@@ -13,6 +13,14 @@
  * decided — including whether a review is being held, which is read back
  * rather than assumed, because "thanks for your review!" over a sentence
  * nobody has approved yet is how someone concludes the site lost it.
+ *
+ * **What is counted** (the owner's decision of 2026-11-29, migration
+ * `20261281170000`): every rating that staff have not withdrawn, from the
+ * moment it is given. Words wait for staff; the rating beside them does not.
+ * `course_review_summary()` is the only place that decides it, and a
+ * database without that migration counts a rating only once its words are
+ * published: the course page then tells a learner whose words wait that
+ * their rating is counted when it is not yet.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -28,7 +36,7 @@ export type ReviewVisibility = 'visible' | 'pending' | 'withdrawn';
 export type ReviewSummary = {
   average: number;
   count: number;
-  /** Star value -> number of published reviews. Absent stars are zero. */
+  /** Star value -> number of ratings counted. Absent stars are zero. */
   distribution: Record<number, number>;
 };
 

@@ -3293,16 +3293,39 @@ of it was set aside (the publication gate tells them the same thing when they
 ask to publish); the reviewer, a learner and another reviewer of the same
 version cannot.
 
-A seventh thing is not about suspension and was not settled; it is numbered
-on so that the other documents can point at it:
+A seventh thing is not about suspension; it is numbered on so that the
+other documents can point at it. It was described here on 2026-11-29 as not
+decided, and decided by the owner the same day ("Go with your recommendation
+for item 7"):
 
-7. **A learner's rating waits with their words** *(found 2026-11-29; not
-   decided here, only described truthfully)*. A rating with no words counts
-   at once. A rating sent with words is held whole until staff publish the
-   review, and a learner who adds words to a rating that already counted
-   takes it out of the average until then. That is how the database has
-   always behaved; the course page used to say otherwise and no longer
-   does. The other choice is that the rating counts at once and only the
-   words wait: a migration to `course_review_summary()` and to what a
-   withdrawal removes, and the old sentence back. Until somebody chooses,
-   a slow queue holds ratings as well as words.
+7. **A learner's rating counts from the moment it is given; only the words
+   wait** *(decided 2026-11-29; migration 377,
+   `20261281170000_a_rating_counts_while_its_words_wait.sql`)*.
+   Until that migration a rating with no words counted at once, a rating
+   sent with words was held whole until staff published the review, and a
+   learner who added words to a rating that already counted took it out of
+   the average until then. `course_review_summary()` now counts every
+   review that is not withdrawn. The words of a review that waits are shown
+   to nobody but their writer and staff, as before. The course page tells
+   the learner "Your rating is counted" again (`cparts.revHeld`, the
+   sentence of 2026-11-25 put back in all twenty-seven languages), and the
+   staff queue says that the rating of a review waiting there is counted
+   already (`crq.rule`).
+   **Not on the hosted project until its job has run** (see
+   `docs/deploy/README.md`): until then the hosted database holds a rating
+   back with its words. `learning.reviews` is off there and no review
+   exists, so nobody is shown the sentence; the switch should stay off
+   until the job has run.
+   What was settled with it, as the smaller act, and is the owner's to
+   reverse:
+   - **Withdrawing is still the whole review.** When staff withdraw a
+     review that waits, its rating leaves numbers it was already in; before
+     the migration it had never been in them. The reason is written, the
+     learner reads it, and the decision is in the audit trail. The other
+     rule is that staff refuse the words and the rating stays: that needs a
+     fourth state and a second kind of decision, and was not built.
+   - **A learner whose review was withdrawn may write again, and the new
+     rating counts at once**, with words (which wait) or without. Without
+     words it always did.
+   - **Nothing is looked back at.** A review that waits on the day the job
+     runs begins to count that day; the job says how many.

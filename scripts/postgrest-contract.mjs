@@ -565,6 +565,14 @@ async function run() {
         // or for want of a function.
         {
           current = { pass: 'a learner’s review, read and decided', route: 'refusals here are provoked on purpose' };
+          // What a visitor is given for the course before anybody has reviewed
+          // it, and again once a review with words is waiting (below).
+          const numbersOf = async () => {
+            const reply = await call(null, 'course_review_summary', { p_course_id: id.course });
+            const row = Array.isArray(reply.body) ? reply.body[0] : reply.body;
+            return { status: reply.status, count: Number(row?.review_count), average: Number(row?.average_rating), twos: Number(row?.rating_rows?.['2'] ?? 0), heard: `${reply.status} ${JSON.stringify(reply.body).slice(0, 200)}` };
+          };
+          const numbersBefore = await numbersOf();
           const reviewId = (await db.query(
             "insert into public.course_reviews (course_id, course_version_id, learner_profile_id, written_by, rating, body, visibility_state) values ($1, $2, $3, $4, 2, 'Contract review', 'pending') returning id",
             [id.course, id.version, id.learnerProfile, id.learner],
@@ -580,6 +588,19 @@ async function run() {
             return { status: reply.status, json: await reply.json().catch(() => null) };
           };
           const heard = (reply) => `${reply.status} ${JSON.stringify(reply.json).slice(0, 200)}`;
+          // A rating counts from the moment it is given; only the words wait
+          // (migration 20261281170000, the owner's decision of 2026-11-29).
+          // Asked of the real request server as a visitor who is not signed
+          // in: the rating beside words nobody has read is in the numbers, and
+          // the words are not theirs to read. The job that applies the
+          // migration cannot show this; it asks the database, not the server.
+          const numbersHeld = await numbersOf();
+          expect(numbersBefore.status === 200 && numbersHeld.status === 200 && numbersHeld.count === numbersBefore.count + 1 && numbersHeld.twos === numbersBefore.twos + 1,
+            `a rating whose words wait is not in what a visitor is given for the course: before ${numbersBefore.heard}, with it ${numbersHeld.heard}`);
+          if (numbersBefore.count === 0) expect(numbersHeld.average === 2, `one rating of 2 does not average 2: ${numbersHeld.heard}`);
+          const visitorReads = await reads(null, `/course_reviews?select=id,body&id=eq.${reviewId}`);
+          const visitorRows = await visitorReads.json().catch(() => null);
+          expect(visitorReads.status === 200 && Array.isArray(visitorRows) && visitorRows.length === 0, `a visitor can read a review whose words wait: ${visitorReads.status} ${JSON.stringify(visitorRows).slice(0, 200)}`);
           const first = await waiting();
           expect(first.status === 200 && first.row?.body === 'Contract review' && typeof first.row?.updatedAt === 'string', `the staff queue does not hold the review with its clock: ${first.status} ${JSON.stringify(first.row).slice(0, 200)}`);
           const queuePage = (await (await fetch(`http://127.0.0.1:${port}/admin/course-reviews`, { headers: { cookie: people.owner.cookie } })).text()).replace(/<script[\s\S]*?<\/script>/g, '');

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
+import { LOCALES } from './i18n/index.ts';
+import { CATALOGUES } from './i18n/messages/catalogues.ts';
+import { en } from './i18n/messages/en.ts';
+import { HELD_FOR_REVIEW } from './i18n/messages/held.ts';
 import {
   canReviewCourse,
   fetchCourseReviews,
@@ -20,8 +25,9 @@ import {
 //   * no writer may send an actor id; identity comes from the session
 //   * whether a review is held is read back, not predicted, because the answer
 //     decides what the learner is told
-//   * the summary must agree with the list: held and withdrawn reviews are in
-//     neither the average nor the distribution
+//   * the summary is the database's and is not counted again here: which
+//     ratings are in it (all but the withdrawn, since 20261281170000) is
+//     decided in `course_review_summary()` and pinned in the database suite
 // ---------------------------------------------------------------------------
 
 type RpcCall = { fn: string; args: Record<string, unknown> };
@@ -282,4 +288,81 @@ test('an enrolment is what qualifies a review, not entitlement', async () => {
     await canReviewCourse(notEnrolled.client, { courseId: 'c-1', learnerProfileId: 'lp-1' }),
     false,
   );
+});
+
+// ---------------------------------------------------------------------------
+// What is said about a rating whose words wait, and what the database does.
+//
+// The owner decided on 2026-11-29 that a rating counts from the moment it is
+// given and only the words wait (migration 20261281170000). Two sentences say
+// so: the one a learner reads after sending words, and the one staff read
+// above the queue. A sentence and a function that disagree are found here,
+// whichever of the two was changed.
+// ---------------------------------------------------------------------------
+
+const MIGRATIONS = new URL('../../../supabase/migrations/', import.meta.url);
+
+/** The last body the migrations give `course_review_summary()`: the one the database runs. */
+function summaryInForce(): { file: string; body: string } {
+  let found: { file: string; body: string } | null = null;
+  for (const file of readdirSync(MIGRATIONS).filter((f) => f.endsWith('.sql')).sort()) {
+    const sql = readFileSync(new URL(file, MIGRATIONS), 'utf8');
+    for (const m of sql.matchAll(/create (?:or replace )?function public\.course_review_summary\(/gu)) {
+      const rest = sql.slice(m.index);
+      found = { file, body: rest.slice(0, rest.indexOf('$$;')) };
+    }
+  }
+  assert.ok(found, 'course_review_summary is in no migration');
+  return found;
+}
+
+test('a rating whose words wait is counted, and the learner and staff are told so', () => {
+  const { file, body } = summaryInForce();
+  assert.equal(file, '20261281170000_a_rating_counts_while_its_words_wait.sql');
+  // The average, the count and the one-to-five rows are taken from the same reviews.
+  const counted = [...body.matchAll(/visibility_state\s+(in\s*\([^)]*\)|=\s*'[a-z]+'|<>\s*'[a-z]+')/gu)].map((m) => m[1]!.replace(/\s+/gu, ''));
+  assert.deepEqual(counted, ["in('visible','pending')", "in('visible','pending')"]);
+  assert.doesNotMatch(body, /withdrawn/u);
+
+  // The learner, after sending words.
+  assert.equal(
+    en['cparts.revHeld'],
+    'Your rating is counted. What you wrote is waiting for a person to read it, and will appear after that.',
+  );
+  // Before sending: true before the decision and after it.
+  assert.equal(
+    en['cparts.revRule'],
+    'A rating alone is published straight away. If you add words, they wait for a person to read them first.',
+  );
+  // Staff, above the queue: what waits is the words, and withdrawing takes a rating out.
+  assert.match(en['crq.rule'], /^The rating of a review that waits here is counted already; only its words wait\. /u);
+  assert.match(en['crq.rule'], / A review you withdraw is not shown and not counted, /u);
+  assert.equal(en['crq.withdrawn'], 'Withdrawn. It is not shown and not counted, and the learner can read the reason.');
+  // Nothing in English still says that a rating waits.
+  for (const [key, value] of Object.entries(en)) {
+    if (!key.startsWith('cparts.') && !key.startsWith('crq.')) continue;
+    assert.doesNotMatch(value, /rating is not counted|not shown and your rating/u, key);
+  }
+
+  // Every language that is served has both sentences, its own, and the one
+  // staff read is the older one with a sentence before it: nothing was taken
+  // out of what they were told.
+  const languages = LOCALES.map((l) => l.code).filter((code) => code !== 'en' && !Object.hasOwn(HELD_FOR_REVIEW, code));
+  assert.equal(languages.length, 27);
+  const older = 'A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.';
+  assert.ok(en['crq.rule'].endsWith(` ${older}`));
+  const before = new Set<string>();
+  for (const code of languages) {
+    const all = CATALOGUES[code]!;
+    const held = all['cparts.revHeld'];
+    const rule = all['crq.rule'];
+    assert.ok(typeof held === 'string' && held.length > 20 && held !== en['cparts.revHeld'], `${code} cparts.revHeld`);
+    assert.ok(typeof rule === 'string' && rule !== en['crq.rule'], `${code} crq.rule`);
+    // Four sentences where there were three.
+    const ends = [...rule!.matchAll(/[.。।۔]|(?<=\S) (?=[ก-๙])/gu)].length;
+    assert.ok(code === 'th' ? ends >= 3 : ends === 4, `${code} crq.rule has ${ends} sentence ends`);
+    before.add(rule!.split(/[;；؛]/u)[0]!);
+  }
+  // The sentence put in front is written in each language, not pasted from one into the others.
+  assert.ok(before.size >= 25, `the new sentence is the same in too many languages: ${before.size} distinct of 27`);
 });

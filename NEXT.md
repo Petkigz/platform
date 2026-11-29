@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 376 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 377 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -12454,6 +12454,8 @@ started: recitation correction, native apps, push notifications.
   words wait; it is not false, and it does not say the rating waits with
   them. Whether a held review's rating *should* count at once is the
   owner's (`docs/remaining.md`, last section, item 7).
+  *(Decided the same day: it counts at once. See "A rating counts while
+  its words wait" below; the sentence of 2026-11-25 is back.)*
   (3) **More than fifty waiting looked like fifty.** The page asks for one
   more than it shows and says when there are others.
   (4) **A failed read was the page that says the site broke**, and a switch
@@ -12799,3 +12801,66 @@ started: recitation correction, native apps, push notifications.
   not updated until the page is loaded again. The two shared panels are
   English for every reader, and `refresh_review_requirements()` is still
   called once for each submitted version every time the page is read.
+- **A rating counts while its words wait (2026-11-29; the 377th
+  migration).** The owner's "Go with your recommendation for item 7"
+  settled the one thing `docs/remaining.md` listed as not decided: should a
+  learner's rating count before staff have read the words sent with it.
+  It does. `20261281170000_a_rating_counts_while_its_words_wait.sql`
+  replaces `course_review_summary()` where it stands so that it counts a
+  review that is `visible` or `pending`; the words of a review that waits
+  are still read by nobody but their writer and staff (the policy is not
+  touched), and a withdrawn review counts for nothing. No table, index,
+  policy, trigger or grant changes and no row is written.
+  *Why this way.* Before it, two learners who gave the same stars were
+  treated differently because one of them also wrote; a learner who added
+  words to a rating that already counted took their own rating out of the
+  average; and a queue nobody had read held ratings back as well as words.
+  The first reviews migration described the table as "a rating counts at
+  once, text is moderated before it appears", and the course page said
+  "Your rating is counted" until 2026-11-29, when it was corrected to say
+  what the database did. The database now does what both said.
+  *What follows from it, and was not changed.* Withdrawing is still the
+  whole review: staff who withdraw a review that waits take its rating out
+  of numbers it was already in, where before it had never been in them.
+  A learner whose review was withdrawn may write again and the new rating
+  counts at once. Publishing a review that waits moves no number. The
+  count on a course page can be larger than the number of reviews a
+  visitor can read there. Refusing the words and keeping the rating would
+  need a fourth state and a second kind of decision; it was not built.
+  *The sentences.* `cparts.revHeld` is again "Your rating is counted. What
+  you wrote is waiting for a person to read it, and will appear after
+  that." with the twenty-seven translations it had before `1d8e2c7`,
+  restored from the history and not written again. `crq.rule`, above the
+  staff queue, begins with a new sentence: the rating of a review that
+  waits there is counted already and only its words wait. Its
+  twenty-seven translations were written here and **read by no speaker**.
+  *Checks.* The database suite "course reviews" (15 tests, one new): a
+  rating with waiting words is in the mean, the count and the
+  distribution; a visitor cannot read the review; withdrawing it takes
+  it out; a learner's own change of rating moves the numbers while the
+  words wait; and one whose review was withdrawn writes again and counts. Four deliberate changes to the
+  migration each failed between two and four of them. The whole database
+  suite: 2892 passed. `web/src/lib/reviews.test.ts` (16) reads the last
+  body of the function from the migrations and requires both sentences in
+  every language. The contract walk asks the real request server, as a
+  visitor who is not signed in, for a course's numbers before and after a
+  review with words is put in, and for the words (**written, and first
+  run by CI on this push**: PostgREST cannot be fetched here). The
+  course-review queue smoke reads the new sentence in English and Arabic.
+  `npm test` 3001; lint (1133 files), TypeScript and the build pass; the
+  bundle check looks for 3594 sentences in 123 scripts and finds none.
+  *The job.* `scripts/hosted-migration-377.mjs`, with
+  `scripts/hosted-migration-377.facts.json` and its test (9 cases on an
+  embedded engine, in CI), is the one-time job; what it requires is in
+  `docs/deploy/README.md`. It was also run once by hand against a real
+  PostgreSQL 19.0 holding one review of each state: one counted before,
+  two in rehearsal and after, nothing applied the second time. Read
+  through the read-only connector, nothing written: the hosted project
+  has the 376 before it, the eight lines the job compares are those of
+  the tested database, `learning.reviews` is off and no review exists.
+  **Not done, and not seen:** the migration is **not on the hosted
+  project** until the owner approves the job's run; until then the hosted
+  database holds a rating back with its words, and `learning.reviews`
+  should stay off. No browser showed a course page with a waiting review.
+  Nothing tells a teacher or a visitor that a count includes ratings whose
+  words are unread; the page shows the number and the reviews it may show.

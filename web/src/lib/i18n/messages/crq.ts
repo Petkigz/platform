@@ -56,7 +56,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'ما كتبه المتعلّمون المسجَّلون عن دورة، محجوزًا إلى أن يقرأه أحد أفراد الطاقم. التقييم بالنجوم بلا كلام لا يُحجز وليس هنا. هذا رأي المتعلّمين في الدورة، وليس مراجعة علمية.',
     'crq.rule':
-      'التقييم الذي تنشره يظهر في صفحة الدورة ويُحتسب تقييمه بالنجوم. والتقييم الذي تسحبه لا يظهر ولا يُحتسب، ويُعرض سببك على المتعلّم. لا أحد يستطيع تغيير ما كتبه المتعلّم.',
+      'التقييم الذي ينتظر هنا تقييمه بالنجوم محتسب بالفعل؛ الكلمات وحدها تنتظر. التقييم الذي تنشره يظهر في صفحة الدورة ويُحتسب تقييمه بالنجوم. والتقييم الذي تسحبه لا يظهر ولا يُحتسب، ويُعرض سببك على المتعلّم. لا أحد يستطيع تغيير ما كتبه المتعلّم.',
     'crq.flagOff':
       'المفتاح {flag} مطفأ، فلا أحد يستطيع كتابة تقييم جديد. ما ينتظر هنا ما زال يمكن البتّ فيه.',
     'crq.unread': 'تعذّرت قراءة التقييمات الآن. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.',
@@ -99,7 +99,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'جو کچھ کورس میں داخل سیکھنے والوں نے کسی کورس کے بارے میں لکھا، اور جو عملے کے کسی فرد کے پڑھنے تک روکا گیا ہے۔ بغیر الفاظ کی ریٹنگ روکی نہیں جاتی اور یہاں نہیں ہے۔ یہ کورس کے بارے میں سیکھنے والوں کی رائے ہے، علمی جائزہ نہیں۔',
     'crq.rule':
-      'جو رائے آپ شائع کرتے ہیں وہ کورس کے صفحے پر دکھائی جاتی ہے اور اس کی ریٹنگ شمار ہوتی ہے۔ جو رائے آپ واپس لیتے ہیں وہ نہ دکھائی جاتی ہے نہ شمار ہوتی ہے، اور سیکھنے والے کو آپ کی وجہ دکھائی جاتی ہے۔ سیکھنے والے کا لکھا کوئی نہیں بدل سکتا۔',
+      'جو رائے یہاں منتظر ہے اس کی ریٹنگ پہلے ہی شمار ہو چکی ہے؛ صرف اس کے الفاظ انتظار کر رہے ہیں۔ جو رائے آپ شائع کرتے ہیں وہ کورس کے صفحے پر دکھائی جاتی ہے اور اس کی ریٹنگ شمار ہوتی ہے۔ جو رائے آپ واپس لیتے ہیں وہ نہ دکھائی جاتی ہے نہ شمار ہوتی ہے، اور سیکھنے والے کو آپ کی وجہ دکھائی جاتی ہے۔ سیکھنے والے کا لکھا کوئی نہیں بدل سکتا۔',
     'crq.flagOff':
       'سوئچ {flag} بند ہے، اس لیے کوئی نئی رائے نہیں لکھ سکتا۔ جو پہلے سے منتظر ہے اس کا فیصلہ اب بھی کیا جا سکتا ہے۔',
     'crq.unread': 'آرا ابھی پڑھی نہیں جا سکیں۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔',
@@ -146,7 +146,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'آنچه یادگیرندگانِ ثبت‌نام‌شده دربارهٔ یک دوره نوشته‌اند و تا وقتی یکی از کارکنان آن را نخوانده نگه داشته شده است. امتیازِ بدون نوشته نگه داشته نمی‌شود و اینجا نیست. این نظر یادگیرندگان دربارهٔ دوره است، نه بازبینی علمی.',
     'crq.rule':
-      'نظری که منتشر می‌کنید در صفحهٔ دوره نمایش داده می‌شود و امتیازش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به یادگیرنده نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ یادگیرنده را تغییر دهد.',
+      'امتیاز نظری که اینجا در انتظار است از همین حالا شمرده می‌شود؛ فقط نوشته‌اش منتظر می‌ماند. نظری که منتشر می‌کنید در صفحهٔ دوره نمایش داده می‌شود و امتیازش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به یادگیرنده نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ یادگیرنده را تغییر دهد.',
     'crq.flagOff':
       'کلید {flag} خاموش است، پس کسی نمی‌تواند نظر تازه‌ای بنویسد. دربارهٔ آنچه از پیش در انتظار است هنوز می‌توان تصمیم گرفت.',
     'crq.unread': 'نظرها اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.',
@@ -192,7 +192,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'آنچه شاگردانِ شامل کورس دربارهٔ یک کورس نوشته‌اند و تا وقتی یکی از کارمندان آن را نخوانده نگه داشته شده است. نمرهٔ بدون نوشته نگه داشته نمی‌شود و اینجا نیست. این نظر شاگردان دربارهٔ کورس است، نه بازنگری علمی.',
     'crq.rule':
-      'نظری که نشر می‌کنید در صفحهٔ کورس نمایش داده می‌شود و نمره‌اش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به شاگرد نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ شاگرد را تغییر دهد.',
+      'نمرهٔ نظری که اینجا در انتظار است از همین حالا شمرده می‌شود؛ فقط نوشته‌اش منتظر می‌ماند. نظری که نشر می‌کنید در صفحهٔ کورس نمایش داده می‌شود و نمره‌اش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به شاگرد نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ شاگرد را تغییر دهد.',
     'crq.flagOff':
       'کلید {flag} خاموش است، پس کسی نمی‌تواند نظر تازه‌ای بنویسد. دربارهٔ آنچه از پیش در انتظار است هنوز می‌توان تصمیم گرفت.',
     'crq.unread': 'نظرها فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.',
@@ -238,7 +238,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Kursa kayıtlı öğrencilerin bir kurs hakkında yazdıkları; bir görevli okuyana kadar bekletilir. Yazısız bir puan bekletilmez ve burada değildir. Bu, öğrencilerin kurs hakkındaki görüşüdür; ilmî bir inceleme değildir.',
     'crq.rule':
-      'Yayımladığınız değerlendirme kurs sayfasında gösterilir ve puanı sayılır. Geri çektiğiniz değerlendirme gösterilmez ve sayılmaz; gerekçeniz öğrenciye gösterilir. Öğrencinin yazdığını kimse değiştiremez.',
+      'Burada bekleyen bir değerlendirmenin puanı zaten sayılır; yalnızca yazısı bekler. Yayımladığınız değerlendirme kurs sayfasında gösterilir ve puanı sayılır. Geri çektiğiniz değerlendirme gösterilmez ve sayılmaz; gerekçeniz öğrenciye gösterilir. Öğrencinin yazdığını kimse değiştiremez.',
     'crq.flagOff':
       '{flag} anahtarı kapalı, bu yüzden kimse yeni değerlendirme yazamaz. Zaten bekleyenler hakkında yine de karar verilebilir.',
     'crq.unread':
@@ -286,7 +286,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Apa yang ditulis peserta didik terdaftar tentang sebuah kursus, ditahan sampai seorang staf membacanya. Penilaian tanpa tulisan tidak ditahan dan tidak ada di sini. Ini pendapat peserta didik tentang kursus, bukan tinjauan keilmuan.',
     'crq.rule':
-      'Ulasan yang Anda terbitkan ditampilkan di halaman kursus dan penilaiannya dihitung. Ulasan yang Anda tarik tidak ditampilkan dan tidak dihitung, dan alasan Anda diperlihatkan kepada peserta didik. Tidak seorang pun dapat mengubah tulisan peserta didik.',
+      'Penilaian dari ulasan yang menunggu di sini sudah dihitung; hanya tulisannya yang menunggu. Ulasan yang Anda terbitkan ditampilkan di halaman kursus dan penilaiannya dihitung. Ulasan yang Anda tarik tidak ditampilkan dan tidak dihitung, dan alasan Anda diperlihatkan kepada peserta didik. Tidak seorang pun dapat mengubah tulisan peserta didik.',
     'crq.flagOff':
       'Sakelar {flag} mati, jadi tidak ada yang dapat menulis ulasan baru. Yang sudah menunggu masih dapat diputuskan.',
     'crq.unread':
@@ -335,7 +335,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Apa yang ditulis oleh pelajar berdaftar tentang sesuatu kursus, ditahan sehingga seorang kakitangan membacanya. Penilaian tanpa tulisan tidak ditahan dan tiada di sini. Ini pendapat pelajar tentang kursus, bukan semakan ilmiah.',
     'crq.rule':
-      'Ulasan yang anda terbitkan dipaparkan di halaman kursus dan penilaiannya dikira. Ulasan yang anda tarik balik tidak dipaparkan dan tidak dikira, dan sebab anda ditunjukkan kepada pelajar. Tiada sesiapa boleh mengubah tulisan pelajar.',
+      'Penilaian bagi ulasan yang menunggu di sini sudah dikira; hanya tulisannya yang menunggu. Ulasan yang anda terbitkan dipaparkan di halaman kursus dan penilaiannya dikira. Ulasan yang anda tarik balik tidak dipaparkan dan tidak dikira, dan sebab anda ditunjukkan kepada pelajar. Tiada sesiapa boleh mengubah tulisan pelajar.',
     'crq.flagOff':
       'Suis {flag} dimatikan, jadi tiada sesiapa boleh menulis ulasan baharu. Yang sudah menunggu masih boleh diputuskan.',
     'crq.unread':
@@ -384,7 +384,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'কোর্সে ভর্তি শিক্ষার্থীরা কোনো কোর্স সম্পর্কে যা লিখেছেন, একজন কর্মী তা পড়া পর্যন্ত আটকে রাখা হয়েছে। লেখা ছাড়া শুধু রেটিং আটকে রাখা হয় না এবং তা এখানে নেই। এটি কোর্স সম্পর্কে শিক্ষার্থীদের মত, আলেমদের পর্যালোচনা নয়।',
     'crq.rule':
-      'আপনি যে পর্যালোচনা প্রকাশ করেন তা কোর্সের পাতায় দেখানো হয় এবং তার রেটিং গণনা করা হয়। আপনি যে পর্যালোচনা প্রত্যাহার করেন তা দেখানো হয় না, গণনাও করা হয় না, এবং আপনার কারণ শিক্ষার্থীকে দেখানো হয়। শিক্ষার্থীর লেখা কেউ বদলাতে পারে না।',
+      'এখানে অপেক্ষায় থাকা পর্যালোচনার রেটিং আগেই গণনা করা হয়েছে; শুধু তার লেখা অপেক্ষায় থাকে। আপনি যে পর্যালোচনা প্রকাশ করেন তা কোর্সের পাতায় দেখানো হয় এবং তার রেটিং গণনা করা হয়। আপনি যে পর্যালোচনা প্রত্যাহার করেন তা দেখানো হয় না, গণনাও করা হয় না, এবং আপনার কারণ শিক্ষার্থীকে দেখানো হয়। শিক্ষার্থীর লেখা কেউ বদলাতে পারে না।',
     'crq.flagOff':
       'সুইচ {flag} বন্ধ আছে, তাই কেউ নতুন পর্যালোচনা লিখতে পারবে না। যা আগে থেকে অপেক্ষায় আছে তার সিদ্ধান্ত এখনো নেওয়া যায়।',
     'crq.unread': 'পর্যালোচনাগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।',
@@ -430,7 +430,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'कोर्स में नामांकित शिक्षार्थियों ने किसी कोर्स के बारे में जो लिखा, वह तब तक रोका गया है जब तक कोई कर्मचारी उसे पढ़ न ले। बिना शब्दों की रेटिंग रोकी नहीं जाती और यहाँ नहीं है। यह कोर्स के बारे में शिक्षार्थियों की राय है, विद्वानों की समीक्षा नहीं।',
     'crq.rule':
-      'जो समीक्षा आप प्रकाशित करते हैं वह कोर्स के पेज पर दिखाई जाती है और उसकी रेटिंग गिनी जाती है। जो समीक्षा आप वापस लेते हैं वह न दिखाई जाती है न गिनी जाती है, और शिक्षार्थी को आपका कारण दिखाया जाता है। शिक्षार्थी का लिखा कोई नहीं बदल सकता।',
+      'जो समीक्षा यहाँ प्रतीक्षा में है उसकी रेटिंग पहले ही गिनी जा चुकी है; केवल उसके शब्द प्रतीक्षा करते हैं। जो समीक्षा आप प्रकाशित करते हैं वह कोर्स के पेज पर दिखाई जाती है और उसकी रेटिंग गिनी जाती है। जो समीक्षा आप वापस लेते हैं वह न दिखाई जाती है न गिनी जाती है, और शिक्षार्थी को आपका कारण दिखाया जाता है। शिक्षार्थी का लिखा कोई नहीं बदल सकता।',
     'crq.flagOff':
       'स्विच {flag} बंद है, इसलिए कोई नई समीक्षा नहीं लिख सकता। जो पहले से प्रतीक्षा में है उस पर अब भी निर्णय लिया जा सकता है।',
     'crq.unread': 'समीक्षाएँ अभी पढ़ी नहीं जा सकीं। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।',
@@ -477,7 +477,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Ce que des apprenants inscrits ont écrit sur un cours, retenu jusqu’à ce qu’un membre de l’équipe l’ait lu. Une note sans texte n’est pas retenue et n’est pas ici. C’est ce que les apprenants ont pensé d’un cours. Ce n’est pas une relecture par des savants.',
     'crq.rule':
-      'Un avis que vous publiez est affiché sur la page du cours et sa note est comptée. Un avis que vous retirez n’est ni affiché ni compté, et votre motif est montré à l’apprenant. Personne ne peut modifier ce qu’un apprenant a écrit.',
+      'La note d’un avis en attente ici est déjà comptée ; seul son texte attend. Un avis que vous publiez est affiché sur la page du cours et sa note est comptée. Un avis que vous retirez n’est ni affiché ni compté, et votre motif est montré à l’apprenant. Personne ne peut modifier ce qu’un apprenant a écrit.',
     'crq.flagOff':
       'L’interrupteur {flag} est éteint, donc personne ne peut écrire de nouvel avis. Ce qui attend déjà peut encore être décidé.',
     'crq.unread':
@@ -525,7 +525,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Lo que alumnos inscritos escribieron sobre un curso, retenido hasta que alguien del personal lo haya leído. Una valoración sin texto no se retiene y no está aquí. Es lo que los alumnos pensaron de un curso. No es una revisión de eruditos.',
     'crq.rule':
-      'Una opinión que usted publica se muestra en la página del curso y su valoración cuenta. Una opinión que usted retira no se muestra ni cuenta, y al alumno se le muestra su motivo. Nadie puede cambiar lo que escribió un alumno.',
+      'La valoración de una opinión que espera aquí ya cuenta; solo su texto espera. Una opinión que usted publica se muestra en la página del curso y su valoración cuenta. Una opinión que usted retira no se muestra ni cuenta, y al alumno se le muestra su motivo. Nadie puede cambiar lo que escribió un alumno.',
     'crq.flagOff':
       'El interruptor {flag} está apagado, así que nadie puede escribir una opinión nueva. Lo que ya espera todavía se puede decidir.',
     'crq.unread':
@@ -572,7 +572,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'O que alunos inscritos escreveram sobre um curso, retido até que alguém da equipa o tenha lido. Uma avaliação sem texto não é retida e não está aqui. É o que os alunos pensaram de um curso. Não é uma revisão de estudiosos.',
     'crq.rule':
-      'Uma opinião que publica é mostrada na página do curso e a sua avaliação conta. Uma opinião que retira não é mostrada nem conta, e o seu motivo é mostrado ao aluno. Ninguém pode alterar o que um aluno escreveu.',
+      'A avaliação de uma opinião que aguarda aqui já conta; só o texto fica à espera. Uma opinião que publica é mostrada na página do curso e a sua avaliação conta. Uma opinião que retira não é mostrada nem conta, e o seu motivo é mostrado ao aluno. Ninguém pode alterar o que um aluno escreveu.',
     'crq.flagOff':
       'O interruptor {flag} está desligado, por isso ninguém pode escrever uma opinião nova. O que já está à espera ainda pode ser decidido.',
     'crq.unread':
@@ -618,7 +618,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Yale ambayo wanafunzi waliosajiliwa wameandika kuhusu kozi, yamezuiwa hadi mfanyakazi ayasome. Tathmini isiyo na maneno haizuiwi na haipo hapa. Haya ni maoni ya wanafunzi kuhusu kozi. Si mapitio ya wanazuoni.',
     'crq.rule':
-      'Maoni unayoyachapisha huonyeshwa kwenye ukurasa wa kozi na tathmini yake huhesabiwa. Maoni unayoyaondoa hayaonyeshwi wala hayahesabiwi, na mwanafunzi huonyeshwa sababu yako. Hakuna anayeweza kubadilisha alichoandika mwanafunzi.',
+      'Tathmini ya maoni yanayosubiri hapa tayari imehesabiwa; ni maneno yake tu yanayosubiri. Maoni unayoyachapisha huonyeshwa kwenye ukurasa wa kozi na tathmini yake huhesabiwa. Maoni unayoyaondoa hayaonyeshwi wala hayahesabiwi, na mwanafunzi huonyeshwa sababu yako. Hakuna anayeweza kubadilisha alichoandika mwanafunzi.',
     'crq.flagOff':
       'Swichi {flag} imezimwa, kwa hiyo hakuna anayeweza kuandika maoni mapya. Yaliyokwisha kusubiri bado yanaweza kuamuliwa.',
     'crq.unread':
@@ -666,7 +666,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Wat ingeskrewe leerders oor ’n kursus geskryf het, teruggehou totdat ’n personeellid dit gelees het. ’n Gradering sonder woorde word nie teruggehou nie en is nie hier nie. Dit is wat leerders van ’n kursus gedink het. Dit is nie ’n beoordeling deur geleerdes nie.',
     'crq.rule':
-      '’n Resensie wat jy publiseer, word op die kursusbladsy gewys en die gradering daarvan word getel. ’n Resensie wat jy terugtrek, word nie gewys of getel nie, en jou rede word aan die leerder gewys. Niemand kan verander wat ’n leerder geskryf het nie.',
+      'Die gradering van ’n resensie wat hier wag, is reeds getel; net die woorde daarvan wag. ’n Resensie wat jy publiseer, word op die kursusbladsy gewys en die gradering daarvan word getel. ’n Resensie wat jy terugtrek, word nie gewys of getel nie, en jou rede word aan die leerder gewys. Niemand kan verander wat ’n leerder geskryf het nie.',
     'crq.flagOff':
       'Die skakelaar {flag} is af, dus kan niemand ’n nuwe resensie skryf nie. Daar kan steeds besluit word oor wat reeds wag.',
     'crq.unread':
@@ -713,7 +713,8 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.eyebrow': '管理',
     'crq.title': '等待阅读的学习者评价',
     'crq.lede': '已报名的学习者对课程写下的文字，在工作人员读过之前先保留。没有文字的评分不会保留，也不在这里。这是学习者对课程的看法，不是学者的审阅。',
-    'crq.rule': '你发布的评价会显示在课程页面上，其评分也会计入。你撤下的评价不显示也不计入，学习者会看到你的理由。谁也不能改动学习者写的文字。',
+    'crq.rule':
+      '在这里等待的评价，其评分已经计入；等待的只是文字。你发布的评价会显示在课程页面上，其评分也会计入。你撤下的评价不显示也不计入，学习者会看到你的理由。谁也不能改动学习者写的文字。',
     'crq.flagOff': '开关 {flag} 已关闭，所以没有人能写新的评价。已经在等待的仍然可以处理。',
     'crq.unread': '目前无法读取评价。没有任何更改。请稍后再试。',
     'crq.none': '没有等待阅读的内容。',
@@ -750,7 +751,8 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.eyebrow': '管理',
     'crq.title': '等待閱讀的學習者評價',
     'crq.lede': '已報名的學習者對課程寫下的文字，在工作人員讀過之前先保留。沒有文字的評分不會保留，也不在這裡。這是學習者對課程的看法，不是學者的審閱。',
-    'crq.rule': '你發布的評價會顯示在課程頁面上，其評分也會計入。你撤下的評價不顯示也不計入，學習者會看到你的理由。誰也不能改動學習者寫的文字。',
+    'crq.rule':
+      '在這裡等待的評價，其評分已經計入；等待的只是文字。你發布的評價會顯示在課程頁面上，其評分也會計入。你撤下的評價不顯示也不計入，學習者會看到你的理由。誰也不能改動學習者寫的文字。',
     'crq.flagOff': '開關 {flag} 已關閉，所以沒有人能寫新的評價。已經在等待的仍然可以處理。',
     'crq.unread': '目前無法讀取評價。沒有任何變更。請稍後再試。',
     'crq.none': '沒有等待閱讀的內容。',
@@ -789,7 +791,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Những gì người học đã ghi danh viết về một khoá học, được giữ lại cho đến khi một nhân viên đọc xong. Điểm đánh giá không kèm lời thì không bị giữ lại và không có ở đây. Đây là điều người học nghĩ về khoá học. Đây không phải là thẩm định của học giả.',
     'crq.rule':
-      'Nhận xét bạn cho đăng sẽ hiển thị trên trang khoá học và điểm đánh giá của nó được tính. Nhận xét bạn gỡ xuống thì không hiển thị và không được tính, và người học được cho xem lý do của bạn. Không ai có thể sửa lời người học đã viết.',
+      'Điểm đánh giá của một nhận xét đang chờ ở đây đã được tính rồi; chỉ có lời viết là còn chờ. Nhận xét bạn cho đăng sẽ hiển thị trên trang khoá học và điểm đánh giá của nó được tính. Nhận xét bạn gỡ xuống thì không hiển thị và không được tính, và người học được cho xem lý do của bạn. Không ai có thể sửa lời người học đã viết.',
     'crq.flagOff':
       'Công tắc {flag} đang tắt, nên không ai có thể viết nhận xét mới. Những gì đã chờ sẵn vẫn có thể được quyết định.',
     'crq.unread':
@@ -836,7 +838,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'สิ่งที่ผู้เรียนที่ลงทะเบียนเขียนเกี่ยวกับหลักสูตร ถูกพักไว้จนกว่าเจ้าหน้าที่จะอ่าน คะแนนที่ไม่มีข้อความไม่ถูกพักไว้และไม่อยู่ที่นี่ นี่คือความเห็นของผู้เรียนต่อหลักสูตร ไม่ใช่การตรวจทานโดยนักวิชาการ',
     'crq.rule':
-      'รีวิวที่คุณเผยแพร่จะแสดงในหน้าหลักสูตรและคะแนนของรีวิวจะถูกนับ รีวิวที่คุณถอนออกจะไม่แสดงและไม่ถูกนับ และผู้เรียนจะเห็นเหตุผลของคุณ ไม่มีใครแก้ไขสิ่งที่ผู้เรียนเขียนได้',
+      'คะแนนของรีวิวที่รออยู่ที่นี่ถูกนับแล้ว มีเพียงข้อความเท่านั้นที่รอ รีวิวที่คุณเผยแพร่จะแสดงในหน้าหลักสูตรและคะแนนของรีวิวจะถูกนับ รีวิวที่คุณถอนออกจะไม่แสดงและไม่ถูกนับ และผู้เรียนจะเห็นเหตุผลของคุณ ไม่มีใครแก้ไขสิ่งที่ผู้เรียนเขียนได้',
     'crq.flagOff':
       'สวิตช์ {flag} ปิดอยู่ จึงไม่มีใครเขียนรีวิวใหม่ได้ สิ่งที่รออยู่แล้วยังตัดสินได้',
     'crq.unread': 'อ่านรีวิวไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่',
@@ -881,7 +883,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Ang isinulat ng mga naka-enroll na mag-aaral tungkol sa isang kurso, na pinipigil hanggang mabasa ng isang kawani. Hindi pinipigil ang rating na walang kasamang salita at wala ito rito. Ito ang palagay ng mga mag-aaral sa kurso. Hindi ito pagsusuri ng mga iskolar.',
     'crq.rule':
-      'Ang review na inilalathala mo ay ipinapakita sa pahina ng kurso at binibilang ang rating nito. Ang review na binabawi mo ay hindi ipinapakita at hindi binibilang, at ipinapakita sa mag-aaral ang dahilan mo. Walang makapagbabago sa isinulat ng mag-aaral.',
+      'Nabilang na ang rating ng review na naghihintay dito; ang mga salita lang nito ang naghihintay. Ang review na inilalathala mo ay ipinapakita sa pahina ng kurso at binibilang ang rating nito. Ang review na binabawi mo ay hindi ipinapakita at hindi binibilang, at ipinapakita sa mag-aaral ang dahilan mo. Walang makapagbabago sa isinulat ng mag-aaral.',
     'crq.flagOff':
       'Naka-off ang switch na {flag}, kaya walang makasusulat ng bagong review. Mapagpapasyahan pa rin ang mga naghihintay na.',
     'crq.unread': 'Hindi mabasa ang mga review sa ngayon. Walang nabago. Subukan muli maya-maya.',
@@ -930,7 +932,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Kursga yozilgan oʻquvchilarning kurs haqida yozganlari; xodimlardan biri oʻqimaguncha ushlab turiladi. Soʻzsiz baho ushlab turilmaydi va bu yerda yoʻq. Bu oʻquvchilarning kurs haqidagi fikri. Bu ulamolar taqrizi emas.',
     'crq.rule':
-      'Siz nashr etgan fikr kurs sahifasida koʻrsatiladi va uning bahosi hisobga olinadi. Siz olib qoʻygan fikr koʻrsatilmaydi va hisobga olinmaydi, sababingiz esa oʻquvchiga koʻrsatiladi. Oʻquvchi yozganini hech kim oʻzgartira olmaydi.',
+      'Bu yerda kutayotgan fikrning bahosi allaqachon hisobga olingan; faqat uning matni kutadi. Siz nashr etgan fikr kurs sahifasida koʻrsatiladi va uning bahosi hisobga olinadi. Siz olib qoʻygan fikr koʻrsatilmaydi va hisobga olinmaydi, sababingiz esa oʻquvchiga koʻrsatiladi. Oʻquvchi yozganini hech kim oʻzgartira olmaydi.',
     'crq.flagOff':
       '{flag} kaliti oʻchiq, shuning uchun hech kim yangi fikr yoza olmaydi. Allaqachon kutayotganlari boʻyicha hali ham qaror qilish mumkin.',
     'crq.unread':
@@ -980,7 +982,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Курсқа тіркелген оқушылардың курс туралы жазғаны; қызметкерлердің бірі оқығанша ұсталып тұрады. Сөзсіз баға ұсталмайды және мұнда жоқ. Бұл оқушылардың курс туралы ойы. Бұл ғалымдардың сараптамасы емес.',
     'crq.rule':
-      'Сіз жариялаған пікір курс бетінде көрсетіледі және оның бағасы есепке алынады. Сіз кері алған пікір көрсетілмейді және есепке алынбайды, ал себебіңіз оқушыға көрсетіледі. Оқушының жазғанын ешкім өзгерте алмайды.',
+      'Мұнда күтіп тұрған пікірдің бағасы есепке алынып қойған; тек оның мәтіні күтеді. Сіз жариялаған пікір курс бетінде көрсетіледі және оның бағасы есепке алынады. Сіз кері алған пікір көрсетілмейді және есепке алынбайды, ал себебіңіз оқушыға көрсетіледі. Оқушының жазғанын ешкім өзгерте алмайды.',
     'crq.flagOff':
       '{flag} қосқышы өшірулі, сондықтан ешкім жаңа пікір жаза алмайды. Күтіп тұрғандары бойынша әлі де шешім қабылдауға болады.',
     'crq.unread':
@@ -1027,7 +1029,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Kursa yazılmış şagirdlərin kurs haqqında yazdıqları; əməkdaşlardan biri oxuyana qədər saxlanılır. Sözsüz qiymət saxlanılmır və burada deyil. Bu, şagirdlərin kurs haqqında fikridir. Bu, alimlərin rəyi deyil.',
     'crq.rule':
-      'Dərc etdiyiniz rəy kurs səhifəsində göstərilir və onun qiyməti sayılır. Geri götürdüyünüz rəy göstərilmir və sayılmır, səbəbiniz isə şagirdə göstərilir. Şagirdin yazdığını heç kim dəyişə bilməz.',
+      'Burada gözləyən rəyin qiyməti artıq sayılıb; yalnız onun mətni gözləyir. Dərc etdiyiniz rəy kurs səhifəsində göstərilir və onun qiyməti sayılır. Geri götürdüyünüz rəy göstərilmir və sayılmır, səbəbiniz isə şagirdə göstərilir. Şagirdin yazdığını heç kim dəyişə bilməz.',
     'crq.flagOff':
       '{flag} açarı söndürülüb, ona görə heç kim yeni rəy yaza bilməz. Artıq gözləyənlər barədə yenə də qərar vermək olar.',
     'crq.unread':
@@ -1074,7 +1076,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Он чи донишомӯзони ба курс сабти ном шуда дар бораи курс навиштаанд; то вақте ки яке аз кормандон онро нахонад, нигоҳ дошта мешавад. Баҳои бе матн нигоҳ дошта намешавад ва дар ин ҷо нест. Ин фикри донишомӯзон дар бораи курс аст. Ин баррасии уламо нест.',
     'crq.rule':
-      'Фикре, ки шумо нашр мекунед, дар саҳифаи курс нишон дода мешавад ва баҳои он ба ҳисоб гирифта мешавад. Фикре, ки шумо бозпас мегиред, нишон дода намешавад ва ба ҳисоб гирифта намешавад, ва сабаби шумо ба донишомӯз нишон дода мешавад. Навиштаи донишомӯзро ҳеҷ кас тағйир дода наметавонад.',
+      'Баҳои фикре, ки дар ин ҷо интизор аст, аллакай ба ҳисоб гирифта шудааст; танҳо матни он интизор мемонад. Фикре, ки шумо нашр мекунед, дар саҳифаи курс нишон дода мешавад ва баҳои он ба ҳисоб гирифта мешавад. Фикре, ки шумо бозпас мегиред, нишон дода намешавад ва ба ҳисоб гирифта намешавад, ва сабаби шумо ба донишомӯз нишон дода мешавад. Навиштаи донишомӯзро ҳеҷ кас тағйир дода наметавонад.',
     'crq.flagOff':
       'Калиди {flag} хомӯш аст, бинобар ин ҳеҷ кас фикри нав навишта наметавонад. Дар бораи он чи аллакай интизор аст, ҳанӯз қарор қабул кардан мумкин аст.',
     'crq.unread':
@@ -1122,7 +1124,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Курска катталган окуучулардын курс тууралуу жазгандары; кызматкерлердин бири окуганга чейин кармалып турат. Сөзсүз баа кармалбайт жана бул жерде жок. Бул окуучулардын курс тууралуу ою. Бул аалымдардын серептөөсү эмес.',
     'crq.rule':
-      'Сиз жарыялаган пикир курстун барагында көрсөтүлөт жана анын баасы эсепке алынат. Сиз кайра алган пикир көрсөтүлбөйт жана эсепке алынбайт, ал эми себебиңиз окуучуга көрсөтүлөт. Окуучунун жазганын эч ким өзгөртө албайт.',
+      'Бул жерде күтүп турган пикирдин баасы эсепке алынып калган; анын тексти гана күтөт. Сиз жарыялаган пикир курстун барагында көрсөтүлөт жана анын баасы эсепке алынат. Сиз кайра алган пикир көрсөтүлбөйт жана эсепке алынбайт, ал эми себебиңиз окуучуга көрсөтүлөт. Окуучунун жазганын эч ким өзгөртө албайт.',
     'crq.flagOff':
       '{flag} которгучу өчүк, ошондуктан эч ким жаңы пикир жаза албайт. Күтүп тургандары боюнча дагы эле чечим кабыл алууга болот.',
     'crq.unread':
@@ -1169,7 +1171,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'Kursa ýazylan okuwçylaryň kurs barada ýazanlary; işgärleriň biri okaýança saklanýar. Sözsüz baha saklanmaýar we bu ýerde ýok. Bu okuwçylaryň kurs baradaky pikiri. Bu alymlaryň syny däl.',
     'crq.rule':
-      'Siziň çap eden pikiriňiz kurs sahypasynda görkezilýär we onuň bahasy hasaba alynýar. Siziň yzyna alan pikiriňiz görkezilmeýär we hasaba alynmaýar, sebäbiňiz bolsa okuwça görkezilýär. Okuwçynyň ýazanyny hiç kim üýtgedip bilmez.',
+      'Bu ýerde garaşýan pikiriň bahasy eýýäm hasaba alnandyr; diňe onuň ýazgysy garaşýar. Siziň çap eden pikiriňiz kurs sahypasynda görkezilýär we onuň bahasy hasaba alynýar. Siziň yzyna alan pikiriňiz görkezilmeýär we hasaba alynmaýar, sebäbiňiz bolsa okuwça görkezilýär. Okuwçynyň ýazanyny hiç kim üýtgedip bilmez.',
     'crq.flagOff':
       '{flag} açary öçürilen, şonuň üçin hiç kim täze pikir ýazyp bilmez. Eýýäm garaşýanlar barada henizem karar berip bolýar.',
     'crq.unread':
@@ -1219,7 +1221,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'பாடநெறியில் சேர்க்கப்பட்ட கற்பவர்கள் ஒரு பாடநெறியைப் பற்றி எழுதியவை; பணியாளர் ஒருவர் படிக்கும் வரை நிறுத்தி வைக்கப்படுகின்றன. சொற்கள் இல்லாத மதிப்பீடு நிறுத்தி வைக்கப்படுவதில்லை; அது இங்கே இல்லை. இது பாடநெறியைப் பற்றிக் கற்பவர்கள் நினைத்தது. இது அறிஞர்களின் மீளாய்வு அல்ல.',
     'crq.rule':
-      'நீங்கள் வெளியிடும் கருத்து பாடநெறிப் பக்கத்தில் காட்டப்படும்; அதன் மதிப்பீடு கணக்கில் சேர்க்கப்படும். நீங்கள் திரும்பப் பெறும் கருத்து காட்டப்படாது, கணக்கிலும் சேர்க்கப்படாது; உங்கள் காரணம் கற்பவருக்குக் காட்டப்படும். கற்பவர் எழுதியதை யாராலும் மாற்ற முடியாது.',
+      'இங்கே காத்திருக்கும் கருத்தின் மதிப்பீடு ஏற்கெனவே கணக்கில் சேர்க்கப்பட்டுள்ளது; அதன் சொற்கள் மட்டுமே காத்திருக்கின்றன. நீங்கள் வெளியிடும் கருத்து பாடநெறிப் பக்கத்தில் காட்டப்படும்; அதன் மதிப்பீடு கணக்கில் சேர்க்கப்படும். நீங்கள் திரும்பப் பெறும் கருத்து காட்டப்படாது, கணக்கிலும் சேர்க்கப்படாது; உங்கள் காரணம் கற்பவருக்குக் காட்டப்படும். கற்பவர் எழுதியதை யாராலும் மாற்ற முடியாது.',
     'crq.flagOff':
       '{flag} சுவிட்ச் அணைக்கப்பட்டுள்ளது, எனவே யாராலும் புதிய கருத்து எழுத முடியாது. ஏற்கெனவே காத்திருப்பவை பற்றி இன்னும் முடிவு செய்யலாம்.',
     'crq.unread':
@@ -1272,7 +1274,7 @@ export const CRQ: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'crq.lede':
       'कोर्समा भर्ना भएका सिकारुहरूले कुनै कोर्सबारे लेखेको कुरा, कुनै कर्मचारीले नपढेसम्म रोकिएको छ। शब्द नभएको रेटिङ रोकिँदैन र यहाँ छैन। यो कोर्सबारे सिकारुहरूको विचार हो। यो विद्वानहरूको समीक्षा होइन।',
     'crq.rule':
-      'तपाईंले प्रकाशित गर्नुभएको समीक्षा कोर्सको पृष्ठमा देखाइन्छ र त्यसको रेटिङ गनिन्छ। तपाईंले फिर्ता लिनुभएको समीक्षा न देखाइन्छ न गनिन्छ, र सिकारुलाई तपाईंको कारण देखाइन्छ। सिकारुले लेखेको कुरा कसैले बदल्न सक्दैन।',
+      'यहाँ प्रतीक्षामा रहेको समीक्षाको रेटिङ पहिले नै गनिएको छ; त्यसका शब्दहरू मात्र प्रतीक्षामा छन्। तपाईंले प्रकाशित गर्नुभएको समीक्षा कोर्सको पृष्ठमा देखाइन्छ र त्यसको रेटिङ गनिन्छ। तपाईंले फिर्ता लिनुभएको समीक्षा न देखाइन्छ न गनिन्छ, र सिकारुलाई तपाईंको कारण देखाइन्छ। सिकारुले लेखेको कुरा कसैले बदल्न सक्दैन।',
     'crq.flagOff':
       'स्विच {flag} बन्द छ, त्यसैले कसैले नयाँ समीक्षा लेख्न सक्दैन। पहिले नै प्रतीक्षामा रहेकाबारे अझै निर्णय गर्न सकिन्छ।',
     'crq.unread':

@@ -1,0 +1,22 @@
+{
+  "before": [
+    "described|column|visibility_state|a95dc0269c8be3bfc702409506a110f1",
+    "described|function|0b07a4d2334a988c4c9303ac50065e8f",
+    "described|table|dfd358de2ba155aac314afe11ccd2091",
+    "function|course_review_summary(uuid)|definer=true|settings=search_path=public|returns=TABLE(average_rating numeric, review_count bigint, rating_rows jsonb)|arguments=p_course_id uuid|body=a92848d54b605452a5761cfd6610d198",
+    "named|course_review_summary|p_course_id uuid",
+    "policy|course_reviews|course_reviews_read|for=r|permissive=true|to=anon,authenticated|using=1086937b2c4bd9e8abaa540105c92dca|check=nothing",
+    "secured|course_reviews|rows=true|forced=false",
+    "trigger|course_reviews|course_reviews_set_updated_at|on=O|when=19|runs=set_updated_at"
+  ],
+  "after": [
+    "described|column|visibility_state|a1fc0496c030998ec3c51eb0e31b631a",
+    "described|function|e0e1477d6817aa6abc4602ac11109e2a",
+    "described|table|2d43a19aeb716d12a05565d62d4c747e",
+    "function|course_review_summary(uuid)|definer=true|settings=search_path=public|returns=TABLE(average_rating numeric, review_count bigint, rating_rows jsonb)|arguments=p_course_id uuid|body=12a8ecba1bd7eaf1893df3108fb74e55",
+    "named|course_review_summary|p_course_id uuid",
+    "policy|course_reviews|course_reviews_read|for=r|permissive=true|to=anon,authenticated|using=1086937b2c4bd9e8abaa540105c92dca|check=nothing",
+    "secured|course_reviews|rows=true|forced=false",
+    "trigger|course_reviews|course_reviews_set_updated_at|on=O|when=19|runs=set_updated_at"
+  ]
+}

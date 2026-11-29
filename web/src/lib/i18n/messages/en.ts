@@ -3355,7 +3355,7 @@ export const en = {
   'cparts.revAnon': 'A learner',
   'cparts.revMine': 'Your review',
   'cparts.revHeld':
-    'What you wrote is waiting for a person to read it. Until then it is not shown and your rating is not counted.',
+    'Your rating is counted. What you wrote is waiting for a person to read it, and will appear after that.',
   'cparts.revWithdrawn': 'Your review was withdrawn. You can write another one.',
   'cparts.revWithdrawnWhy': 'Reason given: {reason}',
   'cparts.revChoose': 'Choose a star rating first.',
@@ -4699,7 +4699,7 @@ export const en = {
   'crq.lede':
     'What enrolled learners wrote about a course, held until a member of staff has read it. A rating with no words is not held and is not here. This is what learners thought of a course. It is not a scholarly review.',
   'crq.rule':
-    'A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.',
+    'The rating of a review that waits here is counted already; only its words wait. A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.',
   'crq.flagOff':
     'The switch {flag} is off, so nobody can write a new review. What is already waiting can still be decided.',
   'crq.unread': 'The reviews could not be read just now. Nothing was changed. Try again in a moment.',

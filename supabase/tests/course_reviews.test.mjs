@@ -136,10 +136,18 @@ export async function run(ctx) {
       assert(row.visibility_state === 'pending', `state was ${row.visibility_state}`);
       assert(row.moderated_by === null && row.moderated_at === null);
 
-      // Held text is not in the number, and not on the public page.
+      // The rating is in the number at once (20261281170000); the words are
+      // not on the public page.
       let s = await summary(course);
-      assert(Number(s.review_count) === 1, 'a held review was counted');
+      assert(Number(s.review_count) === 2 && Number(s.average_rating) === 3.5,
+        `a held review's rating was not counted: ${s.average_rating} from ${s.review_count}`);
+      assert(JSON.stringify(s.rating_rows) === JSON.stringify({ 2: 1, 5: 1 }),
+        `distribution was ${JSON.stringify(s.rating_rows)}`);
       await asAnon(async () => {
+        // A visitor is given the same numbers, and not the words behind one of them.
+        const theirs = (await q('select average_rating, review_count from public.course_review_summary($1)', [course])).rows[0];
+        assert(Number(theirs.review_count) === 2 && Number(theirs.average_rating) === 3.5,
+          `a visitor was given ${theirs.average_rating} from ${theirs.review_count}`);
         const visible = await q('select count(*)::int n from public.course_reviews where course_id=$1', [course]);
         assert(visible.rows[0].n === 1, `an anonymous visitor saw ${visible.rows[0].n} of 2 reviews`);
       });
@@ -148,6 +156,7 @@ export async function run(ctx) {
         assert((await q('select count(*)::int n from public.course_reviews where id=$1', [id])).rows[0].n === 1);
       });
 
+      // Publishing shows the words. It moves no number: the rating was in already.
       await moderate(admin, id, 'visible', 'Reads as honest feedback.');
       assert((await reviewRow(id)).visibility_state === 'visible');
       s = await summary(course);
@@ -330,12 +339,98 @@ export async function run(ctx) {
 
       // The edit adds words nobody has read, so it is held again — otherwise
       // updating is a way to publish an unmoderated sentence.
+      const counted = await summary(course);
       await write(learner.userId, course, 4, 'Good, though the pacing is quick.');
       const held = await reviewRow(id);
       assert(held.visibility_state === 'pending', `state was ${held.visibility_state}`);
       assert(held.moderated_by === null && held.moderation_note === null);
-      assert(Number((await summary(course)).review_count) === 1,
-        'the edited review was still counted while held');
+      // The words are held. The rating that already counted goes on counting
+      // (20261281170000): adding a sentence does not take a learner's own
+      // rating out of the average.
+      const after = await summary(course);
+      assert(JSON.stringify(after) === JSON.stringify(counted),
+        `adding words to a rating moved the numbers: ${JSON.stringify(counted)} became ${JSON.stringify(after)}`);
+      assert(Number(after.review_count) >= 1 && Number(after.rating_rows[4]) >= 1,
+        `the rating was not among those counted: ${JSON.stringify(after)}`);
+    });
+
+    // 20261281170000: the owner's decision of 2026-11-29 on item 7 of
+    // docs/remaining.md. On a course of its own, so that every number is said.
+    await test('a rating counts from the moment it is given; only the words wait, and a withdrawn review counts for nothing', async () => {
+      const own = await publishedCourse();
+      const numbers = async () => {
+        const s = await summary(own.course);
+        return `${Number(s.average_rating)} from ${Number(s.review_count)} ${JSON.stringify(s.rating_rows)}`;
+      };
+      const readable = async () => {
+        let n;
+        await asAnon(async () => {
+          n = (await q('select count(*)::int n from public.course_reviews where course_id=$1', [own.course])).rows[0].n;
+        });
+        return n;
+      };
+      const people = [];
+      for (const name of ['Bare', 'Worded', 'Refused']) {
+        const person = await newLearner(name);
+        await enrol(person.learnerId, own.course, own.version);
+        people.push(person);
+      }
+      const [bare, worded, turned] = people;
+      assert(await numbers() === '0 from 0 {}', await numbers());
+
+      // No words: counted, as it always was.
+      await write(bare.userId, own.course, 5);
+      assert(await numbers() === '5 from 1 {"5":1}', await numbers());
+
+      // With words: the same day, the same standing. The words are not readable.
+      const held = (await write(worded.userId, own.course, 2, 'Too fast for a beginner.')).rows[0].id;
+      assert((await reviewRow(held)).visibility_state === 'pending');
+      assert(await numbers() === '3.5 from 2 {"2":1,"5":1}', await numbers());
+      assert(await readable() === 1, `a visitor could read ${await readable()} reviews while one waited`);
+
+      // The learner changes the rating while the words wait: the number follows at once.
+      await write(worded.userId, own.course, 3, 'Too fast for a beginner, but clear.');
+      assert((await reviewRow(held)).visibility_state === 'pending');
+      assert(await numbers() === '4 from 2 {"3":1,"5":1}', await numbers());
+
+      // Publishing shows the words and moves nothing.
+      await moderate(admin, held, 'visible', null);
+      assert(await numbers() === '4 from 2 {"3":1,"5":1}', await numbers());
+      assert(await readable() === 2);
+
+      // A review that waits and is withdrawn: its rating leaves the numbers it was in.
+      const gone = (await write(turned.userId, own.course, 1, 'Call this number for a better course.')).rows[0].id;
+      assert(await numbers() === '3 from 3 {"1":1,"3":1,"5":1}', await numbers());
+      await moderate(admin, gone, 'withdrawn', 'Advertises another service.');
+      assert((await reviewRow(gone)).visibility_state === 'withdrawn');
+      assert(await numbers() === '4 from 2 {"3":1,"5":1}', await numbers());
+      assert(await readable() === 2);
+
+      // The learner may write again. With words it waits, and counts.
+      const again = (await write(turned.userId, own.course, 1, 'It was not for me.')).rows[0].id;
+      assert(again === gone, 'writing again made a second review');
+      assert((await reviewRow(gone)).visibility_state === 'pending');
+      assert(await numbers() === '3 from 3 {"1":1,"3":1,"5":1}', await numbers());
+
+      // Removing one's own review takes its rating out, waiting or not.
+      await remove(turned.userId, gone);
+      assert(await numbers() === '4 from 2 {"3":1,"5":1}', await numbers());
+      await remove(bare.userId, (await q('select id from public.course_reviews where written_by=$1 and course_id=$2', [bare.userId, own.course])).rows[0].id);
+      assert(await numbers() === '3 from 1 {"3":1}', await numbers());
+
+      // Every state the table allows is one the function has an answer for:
+      // a fourth state added later is counted or not on purpose, not by default.
+      const states = (await q(
+        `select pg_get_constraintdef(c.oid) as def from pg_constraint c
+          where c.conrelid = 'public.course_reviews'::regclass and c.contype = 'c'
+            and pg_get_constraintdef(c.oid) like '%visibility_state%ANY%'`)).rows.map((r) => r.def);
+      assert(states.length === 1, `expected one list of states, found ${states.length}`);
+      const named = [...states[0].matchAll(/'([a-z_]+)'::text/g)].map((m) => m[1]).sort();
+      assert(named.join(',') === 'pending,visible,withdrawn', `the states are ${named.join(',')}`);
+      const body = (await q(`select prosrc from pg_proc where oid = 'public.course_review_summary(uuid)'::regprocedure`)).rows[0].prosrc;
+      const lists = [...body.matchAll(/visibility_state in \(([^)]*)\)/g)].map((m) => m[1].replace(/\s+/g, ''));
+      assert(lists.length === 2 && lists.every((l) => l === "'visible','pending'"),
+        `the average and the rows do not count the same states: ${JSON.stringify(lists)}`);
     });
 
     await test('a rating outside 1-5 is refused by name', async () => {

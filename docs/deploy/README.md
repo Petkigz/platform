@@ -196,7 +196,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-376 files in `supabase/migrations/`, applied in filename order — the 14-digit
+377 files in `supabase/migrations/`, applied in filename order — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists.
 
@@ -1072,6 +1072,84 @@ each name, the two triggers as they were); on both functions `anon` cannot
 execute, `authenticated` can, and nothing is granted to `public`; no
 learner's review, no seat order, and the one `default` institution, as
 before.
+
+The 377th, `20261281170000_a_rating_counts_while_its_words_wait.sql`, was
+written on 2026-11-29 on the owner's "Go with your recommendation for item 7"
+(`docs/remaining.md`, the last list, item 7). **It is not on the hosted
+project until its job has run**, and the job waits for the owner's approval.
+Until then the hosted database does what the 376 do: a learner's rating sent
+with words is in neither the average nor the count of a course until staff
+have published the words.
+
+What it does: `course_review_summary()` counts a review that is `visible` or
+`pending`, where it counted only `visible`. A rating counts from the moment
+it is given; the words beside it still wait for staff and are shown to nobody
+but their writer and staff until then, by the same policy as before. A
+withdrawn review counts for nothing, as before. The function is replaced
+where it stands (the same argument, the same answer, the same owner and the
+same callers), and three descriptions are written again (of the function, of
+the table and of the column that holds the state). It changes no table,
+column, index, policy, trigger or grant, and writes no row.
+
+What follows from it and was not changed: withdrawing is still the whole
+review, so a review that waits and is withdrawn takes its rating out of
+numbers it was already in; a learner whose review was withdrawn may write
+again, and the new rating counts at once; publishing a review that waits no
+longer moves any number; and the count on a course page can be larger than
+the number of reviews a visitor can read there, as it already could for
+ratings with no words.
+
+**The switch, and the order.** The application asks the function the same
+question before and after. What changed with it is two sentences: a learner
+whose words wait is told "Your rating is counted", and staff are told above
+the queue that the rating of a review waiting there is counted already. Both
+are true only of a database that has the migration. Read through the
+read-only connector while this was written, SELECTs only, nothing written
+(2026-11-29): `learning.reviews` is `false` on the hosted project and it
+holds no learner's review, so nobody can be shown either sentence about a
+review of their own. **Do not switch `learning.reviews` on before the job
+has run.** Any other database this application is pointed at needs all 377.
+
+Its one-time job is `scripts/hosted-migration-377.mjs`, run by the workflow
+"Apply Supabase test migration 377" on a commit that begins with that
+workflow's trigger words, behind the same environment and approval as the
+fifteen before it. Read through the read-only connector before it was
+finished (2026-11-29): PostgreSQL 17.11; 376 entries ending at
+`20261281169000`; one function named `course_review_summary`; and the eight
+lines the job compares exactly those of the database the suites run on after
+the same 376 (`scripts/hosted-migration-377.facts.json`, `before`), digests
+included: the function (whether it runs with its owner's rights, its
+settings, what it returns, its argument and a digest of its body), the one
+function of that name, the three descriptions, the one policy on
+`course_reviews` with a digest of its condition, row security on and not
+forced, and the one trigger. The query that adds up what the function counts
+was run there as well: no review, none waiting, none withdrawn, none counted.
+
+It refuses unless the hosted history is exactly the 376, those eight lines
+are as expected, and the function there counts exactly the reviews that are
+visible. Then it runs the migration on the hosted database inside one
+transaction and rolls it back, and requires of what it left: the eight lines
+of the tested database after all 377 (the new body and the three new
+descriptions; the policy, row security and the trigger as they were); every
+learner's review as it was (counts, and a mark over each id with its state,
+its rating and its clock); the function, asked there over the reviews that
+are there, counting exactly those that are not withdrawn; and `anon` and
+`authenticated` holding exactly what the tested database gives them. Only
+then the CLI's own dry run must name that one file and no other, and it
+applies. Afterwards it reads all of that again from the applied database and
+says how many ratings whose words wait began to be counted. The migration
+takes no lock on any table: a visitor who asks for a course's ratings
+meanwhile is answered by the function as it was or as it is.
+
+What the job does not prove: what the request server answers, or what a
+course page shows. No review is written and no page is read. That a visitor
+asking the real request server is given a count with the waiting rating in
+it, and cannot read the words, is asked in the contract walk
+(`scripts/postgrest-contract.mjs`), on another engine. The plan was also run
+once by hand against a real PostgreSQL (19.0, with the real driver and a
+stand-in for the CLI) holding three reviews, one of each state: it counted
+one before, two in rehearsal and two after, and a second run applied
+nothing.
 
 What it does not prove: how the two functions behave on the hosted engine, on
 PostgREST or in the application. It decides no review and records no order;

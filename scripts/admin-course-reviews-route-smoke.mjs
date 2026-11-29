@@ -156,7 +156,7 @@ try {
   has(en, [
     '<div class="container section pcon-page crq-page">', '<p class="eyebrow"><a href="/admin">Administration</a></p>', '<h1>Learner reviews waiting to be read</h1>',
     '<p class="lede">What enrolled learners wrote about a course, held until a member of staff has read it. A rating with no words is not held and is not here. This is what learners thought of a course. It is not a scholarly review.</p>',
-    '<p class="lede muted">A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.</p>',
+    '<p class="lede muted">The rating of a review that waits here is counted already; only its words wait. A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.</p>',
     '<p class="muted" data-crq-state="all">Waiting to be read: 2 The oldest is first.</p>',
     `<section class="card pcon-panel" data-crq-review="${R1}"><p class="muted panel-facts"><span><span aria-hidden="true">★★☆☆☆</span> Stars, out of 5: 2</span><span>Course: <a href="/courses/ahkam%20tajwid"><bdi>أحكام التجويد</bdi></a></span><span>Written by: ${FSI}يوسف${PDI}</span><span>Sent: Nov 20, 2026, 8:00 AM UTC</span></p>`,
     '<blockquote class="crq-words" dir="auto" aria-label="What the learner wrote">الدرس الثالث سريع جدًا.\nSecond line.</blockquote>',
@@ -189,6 +189,8 @@ try {
     '<blockquote class="crq-words" dir="auto" aria-label="ما كتبه المتعلّم">',
     `<label for="note-${R1}">السبب (لازم للسحب؛ ويقرؤه المتعلّم)</label>`, 'مثلًا: يذكر متعلّمًا آخر بالاسم، أو يروّج لخدمة أخرى',
     '<button type="button" class="btn">نشر</button><button type="button" class="btn secondary">سحب</button>',
+    // What staff are told about the rating beside words that wait (the owner's decision of 2026-11-29, migration 20261281170000).
+    '<p class="lede muted">التقييم الذي ينتظر هنا تقييمه بالنجوم محتسب بالفعل؛ الكلمات وحدها تنتظر. التقييم الذي تنشره يظهر في صفحة الدورة ويُحتسب تقييمه بالنجوم.',
     'تقييم المتعلّم لا يقرّر أبدًا هل تُنشر دورة، ولا شيء في هذه الصفحة يعتمد دورة. <a href="/admin/reviews">المراجعات العلمية</a>',
   ], 'Arabic queue');
   lacks(ar, ENGLISH, 'Arabic queue');
