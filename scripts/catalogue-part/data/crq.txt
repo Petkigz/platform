@@ -1,0 +1,972 @@
+### ar
+الإدارة
+تقييمات المتعلّمين بانتظار القراءة
+ما كتبه المتعلّمون المسجَّلون عن دورة، محجوزًا إلى أن يقرأه أحد أفراد الطاقم. التقييم بالنجوم بلا كلام لا يُحجز وليس هنا. هذا رأي المتعلّمين في الدورة، وليس مراجعة علمية.
+التقييم الذي تنشره يظهر في صفحة الدورة ويُحتسب تقييمه بالنجوم. والتقييم الذي تسحبه لا يظهر ولا يُحتسب، ويُعرض سببك على المتعلّم. لا أحد يستطيع تغيير ما كتبه المتعلّم.
+المفتاح {flag} مطفأ، فلا أحد يستطيع كتابة تقييم جديد. ما ينتظر هنا ما زال يمكن البتّ فيه.
+تعذّرت قراءة التقييمات الآن. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.
+لا شيء بانتظار القراءة.
+بانتظار القراءة: {count}
+الأقدم أولًا.
+ما ينتظر أكثر مما تعرضه هذه الصفحة. المعروض هنا، وهو الأقدم: {count}. أعد تحميل الصفحة لترى الباقي بعد البتّ في هذه.
+النجوم، من {max}: {count}
+الدورة: {title}
+تعذّرت قراءة الدورة
+كتبه: {name}
+متعلّم
+تاريخ الإرسال: {date}
+ما كتبه المتعلّم
+السبب (لازم للسحب؛ ويقرؤه المتعلّم)
+مثلًا: يذكر متعلّمًا آخر بالاسم، أو يروّج لخدمة أخرى
+نشر
+سحب
+جارٍ العمل…
+نُشر. هو الآن في صفحة الدورة وتقييمه بالنجوم محسوب.
+سُحب. لا يظهر ولا يُحتسب، ويستطيع المتعلّم قراءة السبب.
+تقييم المتعلّم لا يقرّر أبدًا هل تُنشر دورة، ولا شيء في هذه الصفحة يعتمد دورة.
+المراجعات العلمية
+سجّل الدخول من جديد، ثم اتخذ القرار.
+الطاقم وحده يقرّر ما يُنشر هنا. لم يتغيّر شيء.
+اكتب السبب أولًا. لا يُسحب تقييم بلا سبب.
+هذا السبب طويل جدًا. أقصى عدد من الأحرف: {max}
+هذا التقييم لم يعد موجودًا. ربما حذفه المتعلّم. لم يتغيّر شيء.
+شخص آخر بتّ في هذا التقييم من قبل. لم يتغيّر شيء. أعد تحميل الصفحة.
+غيّر المتعلّم هذا التقييم بعد تحميل هذه الصفحة. لم يُنشر شيء ولم يُسحب شيء. أعد تحميل الصفحة واقرأ ما فيه الآن.
+لم يُسجَّل. أعد تحميل الصفحة لترى ما ينتظر.
+لا أحد يستطيع أن يقول هل سُجّل ذلك. أعد تحميل الصفحة وانظر قبل أن تقرّر من جديد.
+### ur
+انتظامیہ
+سیکھنے والوں کی آرا جو پڑھے جانے کی منتظر ہیں
+جو کچھ کورس میں داخل سیکھنے والوں نے کسی کورس کے بارے میں لکھا، اور جو عملے کے کسی فرد کے پڑھنے تک روکا گیا ہے۔ بغیر الفاظ کی ریٹنگ روکی نہیں جاتی اور یہاں نہیں ہے۔ یہ کورس کے بارے میں سیکھنے والوں کی رائے ہے، علمی جائزہ نہیں۔
+جو رائے آپ شائع کرتے ہیں وہ کورس کے صفحے پر دکھائی جاتی ہے اور اس کی ریٹنگ شمار ہوتی ہے۔ جو رائے آپ واپس لیتے ہیں وہ نہ دکھائی جاتی ہے نہ شمار ہوتی ہے، اور سیکھنے والے کو آپ کی وجہ دکھائی جاتی ہے۔ سیکھنے والے کا لکھا کوئی نہیں بدل سکتا۔
+سوئچ {flag} بند ہے، اس لیے کوئی نئی رائے نہیں لکھ سکتا۔ جو پہلے سے منتظر ہے اس کا فیصلہ اب بھی کیا جا سکتا ہے۔
+آرا ابھی پڑھی نہیں جا سکیں۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔
+پڑھے جانے کا منتظر کچھ نہیں۔
+پڑھے جانے کے منتظر: {count}
+سب سے پرانی پہلے ہے۔
+اس صفحے پر جتنی دکھائی گئی ہیں ان سے زیادہ منتظر ہیں۔ یہاں دکھائی گئی، سب سے پرانی: {count}۔ ان کا فیصلہ ہو جانے پر باقی کے لیے صفحہ دوبارہ کھولیں۔
+ستارے، {max} میں سے: {count}
+کورس: {title}
+کورس پڑھا نہیں جا سکا
+لکھنے والا: {name}
+ایک سیکھنے والا
+بھیجی گئی: {date}
+جو سیکھنے والے نے لکھا
+وجہ (واپس لینے کے لیے لازمی؛ سیکھنے والا اسے پڑھتا ہے)
+مثلاً: اس میں کسی اور سیکھنے والے کا نام ہے، یا یہ کسی اور سروس کا اشتہار ہے
+شائع کریں
+واپس لیں
+کام جاری ہے…
+شائع ہو گئی۔ یہ کورس کے صفحے پر ہے اور اس کی ریٹنگ شمار ہو رہی ہے۔
+واپس لے لی گئی۔ یہ نہ دکھائی جاتی ہے نہ شمار ہوتی ہے، اور سیکھنے والا وجہ پڑھ سکتا ہے۔
+سیکھنے والے کی رائے کبھی یہ طے نہیں کرتی کہ کورس شائع ہو گا یا نہیں، اور اس صفحے پر کچھ بھی کسی کورس کو منظور نہیں کرتا۔
+علمی جائزے
+دوبارہ سائن ان کریں، پھر فیصلہ کریں۔
+یہاں کیا شائع ہو، اس کا فیصلہ صرف عملہ کرتا ہے۔ کچھ نہیں بدلا۔
+پہلے وجہ لکھیں۔ وجہ کے بغیر کوئی رائے واپس نہیں لی جاتی۔
+یہ وجہ بہت طویل ہے۔ زیادہ سے زیادہ حروف: {max}
+یہ رائے اب موجود نہیں۔ ہو سکتا ہے سیکھنے والے نے اسے ہٹا دیا ہو۔ کچھ نہیں بدلا۔
+کوئی اور اس رائے کا فیصلہ پہلے ہی کر چکا ہے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ کھولیں۔
+سیکھنے والے نے یہ صفحہ کھلنے کے بعد اس رائے کو بدل دیا۔ نہ کچھ شائع ہوا نہ واپس لیا گیا۔ صفحہ دوبارہ کھولیں اور پڑھیں کہ اب اس میں کیا لکھا ہے۔
+یہ درج نہیں ہوا۔ صفحہ دوبارہ کھولیں اور دیکھیں کہ کیا منتظر ہے۔
+کوئی نہیں بتا سکتا کہ یہ درج ہوا یا نہیں۔ صفحہ دوبارہ کھولیں اور دوبارہ فیصلہ کرنے سے پہلے دیکھ لیں۔
+### fa
+مدیریت
+نظرهای یادگیرندگان در انتظار خوانده شدن
+آنچه یادگیرندگانِ ثبت‌نام‌شده دربارهٔ یک دوره نوشته‌اند و تا وقتی یکی از کارکنان آن را نخوانده نگه داشته شده است. امتیازِ بدون نوشته نگه داشته نمی‌شود و اینجا نیست. این نظر یادگیرندگان دربارهٔ دوره است، نه بازبینی علمی.
+نظری که منتشر می‌کنید در صفحهٔ دوره نمایش داده می‌شود و امتیازش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به یادگیرنده نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ یادگیرنده را تغییر دهد.
+کلید {flag} خاموش است، پس کسی نمی‌تواند نظر تازه‌ای بنویسد. دربارهٔ آنچه از پیش در انتظار است هنوز می‌توان تصمیم گرفت.
+نظرها اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.
+چیزی در انتظار خوانده شدن نیست.
+در انتظار خوانده شدن: {count}
+قدیمی‌ترین اول است.
+بیش از آنچه این صفحه نشان می‌دهد در انتظار است. نشان‌داده‌شده در اینجا، قدیمی‌ترین‌ها: {count}. پس از تصمیم دربارهٔ این‌ها، برای بقیه صفحه را دوباره بار کنید.
+ستاره‌ها، از {max}: {count}
+دوره: {title}
+دوره خوانده نشد
+نویسنده: {name}
+یک یادگیرنده
+تاریخ ارسال: {date}
+آنچه یادگیرنده نوشته است
+دلیل (برای برداشتن لازم است؛ یادگیرنده آن را می‌خواند)
+برای نمونه: از یادگیرندهٔ دیگری نام می‌برد، یا خدمت دیگری را تبلیغ می‌کند
+انتشار
+برداشتن
+در حال انجام…
+منتشر شد. در صفحهٔ دوره است و امتیازش شمرده می‌شود.
+برداشته شد. نه نمایش داده می‌شود و نه شمرده می‌شود، و یادگیرنده می‌تواند دلیل را بخواند.
+نظر یادگیرنده هرگز تعیین نمی‌کند که دوره‌ای منتشر شود یا نه، و هیچ چیز در این صفحه دوره‌ای را تأیید نمی‌کند.
+بازبینی‌های علمی
+دوباره وارد شوید، سپس تصمیم بگیرید.
+فقط کارکنان تصمیم می‌گیرند که اینجا چه چیزی منتشر شود. چیزی تغییر نکرد.
+نخست دلیل را بنویسید. هیچ نظری بدون دلیل برداشته نمی‌شود.
+این دلیل بیش از حد طولانی است. بیشترین تعداد نویسه: {max}
+این نظر دیگر وجود ندارد. شاید یادگیرنده آن را حذف کرده باشد. چیزی تغییر نکرد.
+کس دیگری پیش‌تر دربارهٔ این نظر تصمیم گرفته است. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+یادگیرنده پس از بار شدن این صفحه این نظر را تغییر داد. چیزی منتشر یا برداشته نشد. صفحه را دوباره بار کنید و بخوانید اکنون چه نوشته است.
+ثبت نشد. صفحه را دوباره بار کنید تا ببینید چه چیزی در انتظار است.
+هیچ‌کس نمی‌تواند بگوید ثبت شد یا نه. صفحه را دوباره بار کنید و پیش از تصمیم دوباره نگاه کنید.
+### fa-af
+اداره
+نظرهای شاگردان در انتظار خوانده شدن
+آنچه شاگردانِ شامل کورس دربارهٔ یک کورس نوشته‌اند و تا وقتی یکی از کارمندان آن را نخوانده نگه داشته شده است. نمرهٔ بدون نوشته نگه داشته نمی‌شود و اینجا نیست. این نظر شاگردان دربارهٔ کورس است، نه بازنگری علمی.
+نظری که نشر می‌کنید در صفحهٔ کورس نمایش داده می‌شود و نمره‌اش شمرده می‌شود. نظری که برمی‌دارید نه نمایش داده می‌شود و نه شمرده می‌شود، و دلیل شما به شاگرد نشان داده می‌شود. هیچ‌کس نمی‌تواند نوشتهٔ شاگرد را تغییر دهد.
+کلید {flag} خاموش است، پس کسی نمی‌تواند نظر تازه‌ای بنویسد. دربارهٔ آنچه از پیش در انتظار است هنوز می‌توان تصمیم گرفت.
+نظرها فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.
+چیزی در انتظار خوانده شدن نیست.
+در انتظار خوانده شدن: {count}
+کهنه‌ترین اول است.
+بیشتر از آنچه این صفحه نشان می‌دهد در انتظار است. نشان‌داده‌شده در اینجا، کهنه‌ترین‌ها: {count}. پس از تصمیم دربارهٔ این‌ها، برای باقی صفحه را دوباره باز کنید.
+ستاره‌ها، از {max}: {count}
+کورس: {title}
+کورس خوانده نشد
+نویسنده: {name}
+یک شاگرد
+تاریخ فرستادن: {date}
+آنچه شاگرد نوشته است
+دلیل (برای برداشتن لازم است؛ شاگرد آن را می‌خواند)
+مثلاً: از شاگرد دیگری نام می‌برد، یا خدمت دیگری را تبلیغ می‌کند
+نشر
+برداشتن
+در حال اجرا…
+نشر شد. در صفحهٔ کورس است و نمره‌اش شمرده می‌شود.
+برداشته شد. نه نمایش داده می‌شود و نه شمرده می‌شود، و شاگرد می‌تواند دلیل را بخواند.
+نظر شاگرد هرگز تعیین نمی‌کند که کورسی نشر شود یا نه، و هیچ چیز در این صفحه کورسی را تأیید نمی‌کند.
+بازنگری‌های علمی
+دوباره داخل شوید، سپس تصمیم بگیرید.
+تنها کارمندان تصمیم می‌گیرند که اینجا چه چیزی نشر شود. چیزی تغییر نکرد.
+اول دلیل را بنویسید. هیچ نظری بدون دلیل برداشته نمی‌شود.
+این دلیل بسیار دراز است. بیشترین شمار حروف: {max}
+این نظر دیگر وجود ندارد. شاید شاگرد آن را حذف کرده باشد. چیزی تغییر نکرد.
+کس دیگری پیش‌تر دربارهٔ این نظر تصمیم گرفته است. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+شاگرد پس از باز شدن این صفحه این نظر را تغییر داد. چیزی نشر یا برداشته نشد. صفحه را دوباره باز کنید و بخوانید فعلاً چه نوشته است.
+ثبت نشد. صفحه را دوباره باز کنید تا ببینید چه چیزی در انتظار است.
+هیچ‌کس گفته نمی‌تواند که ثبت شد یا نه. صفحه را دوباره باز کنید و پیش از تصمیم دوباره نگاه کنید.
+### tr
+Yönetim
+Okunmayı bekleyen öğrenci değerlendirmeleri
+Kursa kayıtlı öğrencilerin bir kurs hakkında yazdıkları; bir görevli okuyana kadar bekletilir. Yazısız bir puan bekletilmez ve burada değildir. Bu, öğrencilerin kurs hakkındaki görüşüdür; ilmî bir inceleme değildir.
+Yayımladığınız değerlendirme kurs sayfasında gösterilir ve puanı sayılır. Geri çektiğiniz değerlendirme gösterilmez ve sayılmaz; gerekçeniz öğrenciye gösterilir. Öğrencinin yazdığını kimse değiştiremez.
+{flag} anahtarı kapalı, bu yüzden kimse yeni değerlendirme yazamaz. Zaten bekleyenler hakkında yine de karar verilebilir.
+Değerlendirmeler şu anda okunamadı. Hiçbir şey değişmedi. Biraz sonra yeniden deneyin.
+Okunmayı bekleyen bir şey yok.
+Okunmayı bekleyen: {count}
+En eskisi en başta.
+Bu sayfanın gösterdiğinden fazlası bekliyor. Burada gösterilen, en eskiler: {count}. Bunlar karara bağlanınca geri kalanı için sayfayı yeniden yükleyin.
+Yıldız, {max} üzerinden: {count}
+Kurs: {title}
+Kurs okunamadı
+Yazan: {name}
+Bir öğrenci
+Gönderilme: {date}
+Öğrencinin yazdığı
+Gerekçe (geri çekmek için gerekli; öğrenci bunu okur)
+Örneğin: başka bir öğrencinin adını veriyor ya da başka bir hizmetin reklamını yapıyor
+Yayımla
+Geri çek
+Çalışıyor…
+Yayımlandı. Kurs sayfasında ve puanı sayılıyor.
+Geri çekildi. Gösterilmiyor ve sayılmıyor; öğrenci gerekçeyi okuyabilir.
+Bir öğrencinin değerlendirmesi bir kursun yayımlanıp yayımlanmayacağını asla belirlemez ve bu sayfadaki hiçbir şey bir kursu onaylamaz.
+İlmî incelemeler
+Yeniden oturum açın, sonra karar verin.
+Burada neyin yayımlanacağına yalnızca görevliler karar verir. Hiçbir şey değişmedi.
+Önce gerekçeyi yazın. Gerekçesiz hiçbir değerlendirme geri çekilmez.
+Bu gerekçe çok uzun. İzin verilen en fazla karakter: {max}
+Bu değerlendirme artık yok. Öğrenci kaldırmış olabilir. Hiçbir şey değişmedi.
+Bu değerlendirme hakkında başka biri zaten karar verdi. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Öğrenci, bu sayfa yüklendikten sonra bu değerlendirmeyi değiştirdi. Hiçbir şey yayımlanmadı ya da geri çekilmedi. Sayfayı yeniden yükleyin ve şimdi ne yazdığını okuyun.
+Kaydedilmedi. Neyin beklediğini görmek için sayfayı yeniden yükleyin.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. Sayfayı yeniden yükleyin ve yeniden karar vermeden önce bakın.
+### id
+Administrasi
+Ulasan peserta didik yang menunggu dibaca
+Apa yang ditulis peserta didik terdaftar tentang sebuah kursus, ditahan sampai seorang staf membacanya. Penilaian tanpa tulisan tidak ditahan dan tidak ada di sini. Ini pendapat peserta didik tentang kursus, bukan tinjauan keilmuan.
+Ulasan yang Anda terbitkan ditampilkan di halaman kursus dan penilaiannya dihitung. Ulasan yang Anda tarik tidak ditampilkan dan tidak dihitung, dan alasan Anda diperlihatkan kepada peserta didik. Tidak seorang pun dapat mengubah tulisan peserta didik.
+Sakelar {flag} mati, jadi tidak ada yang dapat menulis ulasan baru. Yang sudah menunggu masih dapat diputuskan.
+Ulasan tidak dapat dibaca saat ini. Tidak ada yang berubah. Coba lagi sebentar lagi.
+Tidak ada yang menunggu dibaca.
+Menunggu dibaca: {count}
+Yang paling lama ada di urutan pertama.
+Yang menunggu lebih banyak daripada yang ditampilkan halaman ini. Ditampilkan di sini, yang paling lama: {count}. Muat ulang halaman untuk sisanya setelah semua ini diputuskan.
+Bintang, dari {max}: {count}
+Kursus: {title}
+Kursus tidak dapat dibaca
+Ditulis oleh: {name}
+Seorang peserta didik
+Dikirim: {date}
+Yang ditulis peserta didik
+Alasan (wajib untuk menarik; peserta didik membacanya)
+Misalnya: menyebut nama peserta didik lain, atau mengiklankan layanan lain
+Terbitkan
+Tarik
+Sedang diproses…
+Diterbitkan. Ulasan ada di halaman kursus dan penilaiannya dihitung.
+Ditarik. Ulasan tidak ditampilkan dan tidak dihitung, dan peserta didik dapat membaca alasannya.
+Ulasan peserta didik tidak pernah menentukan apakah sebuah kursus diterbitkan, dan tidak ada apa pun di halaman ini yang menyetujui sebuah kursus.
+Tinjauan keilmuan
+Masuk lagi, lalu putuskan.
+Hanya staf yang memutuskan apa yang diterbitkan di sini. Tidak ada yang berubah.
+Tulis alasannya terlebih dahulu. Ulasan tidak ditarik tanpa alasan.
+Alasan itu terlalu panjang. Jumlah karakter paling banyak: {max}
+Ulasan itu sudah tidak ada. Mungkin peserta didik menghapusnya. Tidak ada yang berubah.
+Orang lain sudah memutuskan ulasan ini. Tidak ada yang berubah. Muat ulang halaman.
+Peserta didik mengubah ulasan ini setelah halaman ini dimuat. Tidak ada yang diterbitkan atau ditarik. Muat ulang halaman dan baca isinya sekarang.
+Tidak dicatat. Muat ulang halaman untuk melihat apa yang menunggu.
+Tidak ada yang dapat memastikan apakah itu tercatat. Muat ulang halaman dan lihat dahulu sebelum memutuskannya lagi.
+### ms
+Pentadbiran
+Ulasan pelajar yang menunggu untuk dibaca
+Apa yang ditulis oleh pelajar berdaftar tentang sesuatu kursus, ditahan sehingga seorang kakitangan membacanya. Penilaian tanpa tulisan tidak ditahan dan tiada di sini. Ini pendapat pelajar tentang kursus, bukan semakan ilmiah.
+Ulasan yang anda terbitkan dipaparkan di halaman kursus dan penilaiannya dikira. Ulasan yang anda tarik balik tidak dipaparkan dan tidak dikira, dan sebab anda ditunjukkan kepada pelajar. Tiada sesiapa boleh mengubah tulisan pelajar.
+Suis {flag} dimatikan, jadi tiada sesiapa boleh menulis ulasan baharu. Yang sudah menunggu masih boleh diputuskan.
+Ulasan tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Cuba lagi sebentar lagi.
+Tiada apa-apa yang menunggu untuk dibaca.
+Menunggu untuk dibaca: {count}
+Yang paling lama di tempat pertama.
+Yang menunggu lebih banyak daripada yang dipaparkan di halaman ini. Dipaparkan di sini, yang paling lama: {count}. Muat semula halaman untuk selebihnya selepas semua ini diputuskan.
+Bintang, daripada {max}: {count}
+Kursus: {title}
+Kursus tidak dapat dibaca
+Ditulis oleh: {name}
+Seorang pelajar
+Dihantar: {date}
+Apa yang ditulis oleh pelajar
+Sebab (wajib untuk menarik balik; pelajar membacanya)
+Contohnya: menyebut nama pelajar lain, atau mengiklankan perkhidmatan lain
+Terbitkan
+Tarik balik
+Sedang diproses…
+Diterbitkan. Ulasan ada di halaman kursus dan penilaiannya dikira.
+Ditarik balik. Ulasan tidak dipaparkan dan tidak dikira, dan pelajar boleh membaca sebabnya.
+Ulasan pelajar tidak pernah menentukan sama ada sesuatu kursus diterbitkan, dan tiada apa-apa di halaman ini yang meluluskan sesuatu kursus.
+Semakan ilmiah
+Log masuk semula, kemudian buat keputusan.
+Hanya kakitangan yang memutuskan apa yang diterbitkan di sini. Tiada apa-apa yang berubah.
+Tulis sebabnya dahulu. Ulasan tidak ditarik balik tanpa sebab.
+Sebab itu terlalu panjang. Bilangan aksara paling banyak: {max}
+Ulasan itu sudah tiada. Mungkin pelajar telah membuangnya. Tiada apa-apa yang berubah.
+Orang lain sudah memutuskan ulasan ini. Tiada apa-apa yang berubah. Muat semula halaman.
+Pelajar mengubah ulasan ini selepas halaman ini dimuatkan. Tiada apa-apa yang diterbitkan atau ditarik balik. Muat semula halaman dan baca kandungannya sekarang.
+Tidak direkodkan. Muat semula halaman untuk melihat apa yang menunggu.
+Tiada sesiapa dapat memastikan sama ada itu direkodkan. Muat semula halaman dan lihat dahulu sebelum memutuskannya lagi.
+### bn
+প্রশাসন
+পড়ার অপেক্ষায় থাকা শিক্ষার্থীদের পর্যালোচনা
+কোর্সে ভর্তি শিক্ষার্থীরা কোনো কোর্স সম্পর্কে যা লিখেছেন, একজন কর্মী তা পড়া পর্যন্ত আটকে রাখা হয়েছে। লেখা ছাড়া শুধু রেটিং আটকে রাখা হয় না এবং তা এখানে নেই। এটি কোর্স সম্পর্কে শিক্ষার্থীদের মত, আলেমদের পর্যালোচনা নয়।
+আপনি যে পর্যালোচনা প্রকাশ করেন তা কোর্সের পাতায় দেখানো হয় এবং তার রেটিং গণনা করা হয়। আপনি যে পর্যালোচনা প্রত্যাহার করেন তা দেখানো হয় না, গণনাও করা হয় না, এবং আপনার কারণ শিক্ষার্থীকে দেখানো হয়। শিক্ষার্থীর লেখা কেউ বদলাতে পারে না।
+সুইচ {flag} বন্ধ আছে, তাই কেউ নতুন পর্যালোচনা লিখতে পারবে না। যা আগে থেকে অপেক্ষায় আছে তার সিদ্ধান্ত এখনো নেওয়া যায়।
+পর্যালোচনাগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।
+পড়ার অপেক্ষায় কিছু নেই।
+পড়ার অপেক্ষায়: {count}
+সবচেয়ে পুরোনোটি প্রথমে।
+এই পাতা যতগুলো দেখাচ্ছে তার চেয়ে বেশি অপেক্ষায় আছে। এখানে দেখানো হয়েছে, সবচেয়ে পুরোনো: {count}। এগুলোর সিদ্ধান্ত হলে বাকিগুলোর জন্য পাতাটি আবার লোড করুন।
+তারা, {max}-এর মধ্যে: {count}
+কোর্স: {title}
+কোর্সটি পড়া যায়নি
+লিখেছেন: {name}
+একজন শিক্ষার্থী
+পাঠানো হয়েছে: {date}
+শিক্ষার্থী যা লিখেছেন
+কারণ (প্রত্যাহারের জন্য আবশ্যক; শিক্ষার্থী এটি পড়েন)
+যেমন: এতে অন্য শিক্ষার্থীর নাম আছে, বা এটি অন্য কোনো সেবার বিজ্ঞাপন
+প্রকাশ করুন
+প্রত্যাহার করুন
+কাজ চলছে…
+প্রকাশিত হয়েছে। এটি কোর্সের পাতায় আছে এবং এর রেটিং গণনা করা হচ্ছে।
+প্রত্যাহার করা হয়েছে। এটি দেখানো হয় না, গণনাও করা হয় না, এবং শিক্ষার্থী কারণটি পড়তে পারেন।
+শিক্ষার্থীর পর্যালোচনা কখনো ঠিক করে না কোনো কোর্স প্রকাশিত হবে কি না, এবং এই পাতার কিছুই কোনো কোর্স অনুমোদন করে না।
+আলেমদের পর্যালোচনা
+আবার সাইন ইন করুন, তারপর সিদ্ধান্ত নিন।
+এখানে কী প্রকাশিত হবে তা শুধু কর্মীরাই ঠিক করেন। কিছুই বদলায়নি।
+আগে কারণটি লিখুন। কারণ ছাড়া কোনো পর্যালোচনা প্রত্যাহার করা হয় না।
+এই কারণটি অনেক বড়। সর্বোচ্চ অক্ষর: {max}
+এই পর্যালোচনাটি আর নেই। শিক্ষার্থী হয়তো এটি সরিয়ে ফেলেছেন। কিছুই বদলায়নি।
+অন্য কেউ আগেই এই পর্যালোচনার সিদ্ধান্ত নিয়েছেন। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এই পাতা লোড হওয়ার পর শিক্ষার্থী এই পর্যালোচনাটি বদলেছেন। কিছুই প্রকাশিত বা প্রত্যাহার করা হয়নি। পাতাটি আবার লোড করুন এবং এখন এতে কী লেখা আছে পড়ুন।
+এটি নথিভুক্ত হয়নি। কী অপেক্ষায় আছে দেখতে পাতাটি আবার লোড করুন।
+এটি নথিভুক্ত হয়েছে কি না কেউ বলতে পারে না। পাতাটি আবার লোড করুন এবং আবার সিদ্ধান্ত নেওয়ার আগে দেখে নিন।
+### hi
+प्रशासन
+पढ़े जाने की प्रतीक्षा में शिक्षार्थियों की समीक्षाएँ
+कोर्स में नामांकित शिक्षार्थियों ने किसी कोर्स के बारे में जो लिखा, वह तब तक रोका गया है जब तक कोई कर्मचारी उसे पढ़ न ले। बिना शब्दों की रेटिंग रोकी नहीं जाती और यहाँ नहीं है। यह कोर्स के बारे में शिक्षार्थियों की राय है, विद्वानों की समीक्षा नहीं।
+जो समीक्षा आप प्रकाशित करते हैं वह कोर्स के पेज पर दिखाई जाती है और उसकी रेटिंग गिनी जाती है। जो समीक्षा आप वापस लेते हैं वह न दिखाई जाती है न गिनी जाती है, और शिक्षार्थी को आपका कारण दिखाया जाता है। शिक्षार्थी का लिखा कोई नहीं बदल सकता।
+स्विच {flag} बंद है, इसलिए कोई नई समीक्षा नहीं लिख सकता। जो पहले से प्रतीक्षा में है उस पर अब भी निर्णय लिया जा सकता है।
+समीक्षाएँ अभी पढ़ी नहीं जा सकीं। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।
+पढ़े जाने की प्रतीक्षा में कुछ नहीं है।
+पढ़े जाने की प्रतीक्षा में: {count}
+सबसे पुरानी सबसे पहले है।
+यह पेज जितनी दिखाता है उससे ज़्यादा प्रतीक्षा में हैं। यहाँ दिखाई गईं, सबसे पुरानी: {count}। इन पर निर्णय हो जाने के बाद बाक़ी के लिए पेज फिर से लोड करें।
+सितारे, {max} में से: {count}
+कोर्स: {title}
+कोर्स पढ़ा नहीं जा सका
+लिखने वाला: {name}
+एक शिक्षार्थी
+भेजी गई: {date}
+शिक्षार्थी ने जो लिखा
+कारण (वापस लेने के लिए ज़रूरी; शिक्षार्थी इसे पढ़ता है)
+उदाहरण के लिए: इसमें किसी और शिक्षार्थी का नाम है, या यह किसी और सेवा का विज्ञापन है
+प्रकाशित करें
+वापस लें
+काम चल रहा है…
+प्रकाशित हो गई। यह कोर्स के पेज पर है और इसकी रेटिंग गिनी जा रही है।
+वापस ले ली गई। यह न दिखाई जाती है न गिनी जाती है, और शिक्षार्थी कारण पढ़ सकता है।
+शिक्षार्थी की समीक्षा कभी यह तय नहीं करती कि कोई कोर्स प्रकाशित होगा या नहीं, और इस पेज पर कुछ भी किसी कोर्स को स्वीकृत नहीं करता।
+विद्वानों की समीक्षाएँ
+दोबारा साइन इन करें, फिर निर्णय लें।
+यहाँ क्या प्रकाशित हो, यह केवल कर्मचारी तय करते हैं। कुछ नहीं बदला।
+पहले कारण लिखें। बिना कारण के कोई समीक्षा वापस नहीं ली जाती।
+यह कारण बहुत लंबा है। ज़्यादा से ज़्यादा अक्षर: {max}
+यह समीक्षा अब नहीं है। हो सकता है शिक्षार्थी ने इसे हटा दिया हो। कुछ नहीं बदला।
+किसी और ने इस समीक्षा पर पहले ही निर्णय ले लिया है। कुछ नहीं बदला। पेज फिर से लोड करें।
+इस पेज के लोड होने के बाद शिक्षार्थी ने यह समीक्षा बदल दी। न कुछ प्रकाशित हुआ न वापस लिया गया। पेज फिर से लोड करें और पढ़ें कि अब इसमें क्या लिखा है।
+यह दर्ज नहीं हुआ। क्या प्रतीक्षा में है यह देखने के लिए पेज फिर से लोड करें।
+कोई नहीं बता सकता कि यह दर्ज हुआ या नहीं। पेज फिर से लोड करें और दोबारा निर्णय लेने से पहले देख लें।
+### fr
+Administration
+Avis d’apprenants en attente de lecture
+Ce que des apprenants inscrits ont écrit sur un cours, retenu jusqu’à ce qu’un membre de l’équipe l’ait lu. Une note sans texte n’est pas retenue et n’est pas ici. C’est ce que les apprenants ont pensé d’un cours. Ce n’est pas une relecture par des savants.
+Un avis que vous publiez est affiché sur la page du cours et sa note est comptée. Un avis que vous retirez n’est ni affiché ni compté, et votre motif est montré à l’apprenant. Personne ne peut modifier ce qu’un apprenant a écrit.
+L’interrupteur {flag} est éteint, donc personne ne peut écrire de nouvel avis. Ce qui attend déjà peut encore être décidé.
+Les avis n’ont pas pu être lus pour l’instant. Rien n’a été modifié. Réessayez dans un instant.
+Rien n’attend d’être lu.
+En attente de lecture : {count}
+Le plus ancien est en premier.
+Il en attend plus que cette page n’en montre. Montrés ici, les plus anciens : {count}. Rechargez la page pour le reste une fois ceux-ci décidés.
+Étoiles, sur {max} : {count}
+Cours : {title}
+Le cours n’a pas pu être lu
+Écrit par : {name}
+Un apprenant
+Envoyé le : {date}
+Ce que l’apprenant a écrit
+Motif (nécessaire pour retirer ; l’apprenant le lit)
+Par exemple : il nomme un autre apprenant, ou il fait la publicité d’un autre service
+Publier
+Retirer
+En cours…
+Publié. Il est sur la page du cours et sa note est comptée.
+Retiré. Il n’est ni affiché ni compté, et l’apprenant peut lire le motif.
+L’avis d’un apprenant ne décide jamais si un cours est publié, et rien sur cette page n’approuve un cours.
+Relectures par des savants
+Reconnectez-vous, puis décidez.
+Seule l’équipe décide de ce qui est publié ici. Rien n’a été modifié.
+Écrivez d’abord le motif. Aucun avis n’est retiré sans motif.
+Ce motif est trop long. Nombre maximal de caractères : {max}
+Cet avis n’est plus là. L’apprenant l’a peut-être supprimé. Rien n’a été modifié.
+Quelqu’un d’autre a déjà décidé de cet avis. Rien n’a été modifié. Rechargez la page.
+L’apprenant a modifié cet avis après le chargement de cette page. Rien n’a été publié ni retiré. Rechargez la page et lisez ce qu’il dit maintenant.
+Rien n’a été consigné. Rechargez la page pour voir ce qui attend.
+Personne ne peut dire si cela a été consigné. Rechargez la page et regardez avant de décider à nouveau.
+### es
+Administración
+Opiniones de alumnos en espera de lectura
+Lo que alumnos inscritos escribieron sobre un curso, retenido hasta que alguien del personal lo haya leído. Una valoración sin texto no se retiene y no está aquí. Es lo que los alumnos pensaron de un curso. No es una revisión de eruditos.
+Una opinión que usted publica se muestra en la página del curso y su valoración cuenta. Una opinión que usted retira no se muestra ni cuenta, y al alumno se le muestra su motivo. Nadie puede cambiar lo que escribió un alumno.
+El interruptor {flag} está apagado, así que nadie puede escribir una opinión nueva. Lo que ya espera todavía se puede decidir.
+No se pudieron leer las opiniones en este momento. No se cambió nada. Inténtelo de nuevo en un momento.
+No hay nada esperando lectura.
+Esperando lectura: {count}
+La más antigua va primero.
+Esperan más de las que muestra esta página. Mostradas aquí, las más antiguas: {count}. Vuelva a cargar la página para ver el resto cuando estas estén decididas.
+Estrellas, de {max}: {count}
+Curso: {title}
+No se pudo leer el curso
+Escrita por: {name}
+Un alumno
+Enviada: {date}
+Lo que escribió el alumno
+Motivo (necesario para retirar; el alumno lo lee)
+Por ejemplo: nombra a otro alumno, o hace publicidad de otro servicio
+Publicar
+Retirar
+Procesando…
+Publicada. Está en la página del curso y su valoración cuenta.
+Retirada. No se muestra ni cuenta, y el alumno puede leer el motivo.
+La opinión de un alumno nunca decide si un curso se publica, y nada en esta página aprueba un curso.
+Revisiones de eruditos
+Inicie sesión de nuevo y luego decida.
+Solo el personal decide qué se publica aquí. No se cambió nada.
+Escriba primero el motivo. Ninguna opinión se retira sin motivo.
+Ese motivo es demasiado largo. Número máximo de caracteres: {max}
+Esa opinión ya no está. Puede que el alumno la haya eliminado. No se cambió nada.
+Otra persona ya decidió sobre esta opinión. No se cambió nada. Vuelva a cargar la página.
+El alumno cambió esta opinión después de que se cargara esta página. No se publicó ni se retiró nada. Vuelva a cargar la página y lea lo que dice ahora.
+No se registró. Vuelva a cargar la página para ver qué espera.
+Nadie puede decir si eso se registró. Vuelva a cargar la página y mire antes de decidir otra vez.
+### pt
+Administração
+Opiniões de alunos à espera de leitura
+O que alunos inscritos escreveram sobre um curso, retido até que alguém da equipa o tenha lido. Uma avaliação sem texto não é retida e não está aqui. É o que os alunos pensaram de um curso. Não é uma revisão de estudiosos.
+Uma opinião que publica é mostrada na página do curso e a sua avaliação conta. Uma opinião que retira não é mostrada nem conta, e o seu motivo é mostrado ao aluno. Ninguém pode alterar o que um aluno escreveu.
+O interruptor {flag} está desligado, por isso ninguém pode escrever uma opinião nova. O que já está à espera ainda pode ser decidido.
+Não foi possível ler as opiniões neste momento. Nada foi alterado. Tente de novo daqui a pouco.
+Nada está à espera de leitura.
+À espera de leitura: {count}
+A mais antiga está em primeiro lugar.
+Há mais à espera do que esta página mostra. Mostradas aqui, as mais antigas: {count}. Volte a carregar a página para ver o resto quando estas estiverem decididas.
+Estrelas, de {max}: {count}
+Curso: {title}
+Não foi possível ler o curso
+Escrita por: {name}
+Um aluno
+Enviada: {date}
+O que o aluno escreveu
+Motivo (necessário para retirar; o aluno lê-o)
+Por exemplo: nomeia outro aluno, ou faz publicidade a outro serviço
+Publicar
+Retirar
+A processar…
+Publicada. Está na página do curso e a sua avaliação conta.
+Retirada. Não é mostrada nem conta, e o aluno pode ler o motivo.
+A opinião de um aluno nunca decide se um curso é publicado, e nada nesta página aprova um curso.
+Revisões de estudiosos
+Inicie sessão de novo e depois decida.
+Só a equipa decide o que é publicado aqui. Nada foi alterado.
+Escreva primeiro o motivo. Nenhuma opinião é retirada sem motivo.
+Esse motivo é demasiado longo. Número máximo de caracteres: {max}
+Essa opinião já não está lá. O aluno pode tê-la removido. Nada foi alterado.
+Outra pessoa já decidiu sobre esta opinião. Nada foi alterado. Volte a carregar a página.
+O aluno alterou esta opinião depois de esta página ter sido carregada. Nada foi publicado nem retirado. Volte a carregar a página e leia o que diz agora.
+Não foi registado. Volte a carregar a página para ver o que está à espera.
+Ninguém pode dizer se isso foi registado. Volte a carregar a página e veja antes de decidir outra vez.
+### sw
+Usimamizi
+Maoni ya wanafunzi yanayosubiri kusomwa
+Yale ambayo wanafunzi waliosajiliwa wameandika kuhusu kozi, yamezuiwa hadi mfanyakazi ayasome. Tathmini isiyo na maneno haizuiwi na haipo hapa. Haya ni maoni ya wanafunzi kuhusu kozi. Si mapitio ya wanazuoni.
+Maoni unayoyachapisha huonyeshwa kwenye ukurasa wa kozi na tathmini yake huhesabiwa. Maoni unayoyaondoa hayaonyeshwi wala hayahesabiwi, na mwanafunzi huonyeshwa sababu yako. Hakuna anayeweza kubadilisha alichoandika mwanafunzi.
+Swichi {flag} imezimwa, kwa hiyo hakuna anayeweza kuandika maoni mapya. Yaliyokwisha kusubiri bado yanaweza kuamuliwa.
+Maoni hayakuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Jaribu tena baada ya muda mfupi.
+Hakuna kinachosubiri kusomwa.
+Yanasubiri kusomwa: {count}
+Ya zamani zaidi yako kwanza.
+Yanayosubiri ni mengi kuliko ukurasa huu unavyoonyesha. Yaliyoonyeshwa hapa, ya zamani zaidi: {count}. Pakia ukurasa upya kwa yaliyobaki baada ya haya kuamuliwa.
+Nyota, kati ya {max}: {count}
+Kozi: {title}
+Kozi haikuweza kusomwa
+Yameandikwa na: {name}
+Mwanafunzi
+Yalitumwa: {date}
+Alichoandika mwanafunzi
+Sababu (inahitajika ili kuondoa; mwanafunzi huisoma)
+Kwa mfano: yanamtaja mwanafunzi mwingine, au yanatangaza huduma nyingine
+Chapisha
+Ondoa
+Inafanya kazi…
+Yamechapishwa. Yako kwenye ukurasa wa kozi na tathmini yake inahesabiwa.
+Yameondolewa. Hayaonyeshwi wala hayahesabiwi, na mwanafunzi anaweza kusoma sababu.
+Maoni ya mwanafunzi kamwe hayaamui kama kozi itachapishwa, na hakuna chochote kwenye ukurasa huu kinachoidhinisha kozi.
+Mapitio ya wanazuoni
+Ingia tena, kisha uamue.
+Ni wafanyakazi pekee wanaoamua kinachochapishwa hapa. Hakuna kilichobadilishwa.
+Andika sababu kwanza. Maoni hayaondolewi bila sababu.
+Sababu hiyo ni ndefu mno. Idadi kubwa zaidi ya herufi: {max}
+Maoni hayo hayapo tena. Huenda mwanafunzi ameyaondoa. Hakuna kilichobadilishwa.
+Mtu mwingine ameshaamua kuhusu maoni haya. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Mwanafunzi alibadilisha maoni haya baada ya ukurasa huu kupakiwa. Hakuna kilichochapishwa wala kuondolewa. Pakia ukurasa upya na usome yanavyosema sasa.
+Halikuandikwa. Pakia ukurasa upya uone kinachosubiri.
+Hakuna anayeweza kusema kama hilo liliandikwa. Pakia ukurasa upya na uangalie kabla ya kuamua tena.
+### af
+Administrasie
+Leerders se resensies wat wag om gelees te word
+Wat ingeskrewe leerders oor ’n kursus geskryf het, teruggehou totdat ’n personeellid dit gelees het. ’n Gradering sonder woorde word nie teruggehou nie en is nie hier nie. Dit is wat leerders van ’n kursus gedink het. Dit is nie ’n beoordeling deur geleerdes nie.
+’n Resensie wat jy publiseer, word op die kursusbladsy gewys en die gradering daarvan word getel. ’n Resensie wat jy terugtrek, word nie gewys of getel nie, en jou rede word aan die leerder gewys. Niemand kan verander wat ’n leerder geskryf het nie.
+Die skakelaar {flag} is af, dus kan niemand ’n nuwe resensie skryf nie. Daar kan steeds besluit word oor wat reeds wag.
+Die resensies kon nie nou gelees word nie. Niks is verander nie. Probeer oor ’n oomblik weer.
+Niks wag om gelees te word nie.
+Wag om gelees te word: {count}
+Die oudste is eerste.
+Meer wag as wat hierdie bladsy wys. Hier gewys, die oudstes: {count}. Laai die bladsy weer vir die res sodra oor hierdie besluit is.
+Sterre, uit {max}: {count}
+Kursus: {title}
+Die kursus kon nie gelees word nie
+Geskryf deur: {name}
+’n Leerder
+Gestuur: {date}
+Wat die leerder geskryf het
+Rede (nodig om terug te trek; die leerder lees dit)
+Byvoorbeeld: dit noem ’n ander leerder by die naam, of dit adverteer ’n ander diens
+Publiseer
+Trek terug
+Besig…
+Gepubliseer. Dit is op die kursusbladsy en die gradering daarvan word getel.
+Teruggetrek. Dit word nie gewys of getel nie, en die leerder kan die rede lees.
+’n Leerder se resensie besluit nooit of ’n kursus gepubliseer word nie, en niks op hierdie bladsy keur ’n kursus goed nie.
+Beoordelings deur geleerdes
+Meld weer aan en besluit dan.
+Net personeel besluit wat hier gepubliseer word. Niks is verander nie.
+Skryf eers die rede. Geen resensie word sonder ’n rede teruggetrek nie.
+Daardie rede is te lank. Die meeste karakters wat toegelaat word: {max}
+Daardie resensie is nie meer daar nie. Die leerder het dit dalk verwyder. Niks is verander nie.
+Iemand anders het reeds oor hierdie resensie besluit. Niks is verander nie. Laai die bladsy weer.
+Die leerder het hierdie resensie verander nadat hierdie bladsy gelaai is. Niks is gepubliseer of teruggetrek nie. Laai die bladsy weer en lees wat dit nou sê.
+Dit is nie aangeteken nie. Laai die bladsy weer om te sien wat wag.
+Niemand kan sê of dit aangeteken is nie. Laai die bladsy weer en kyk voordat jy weer besluit.
+### zh-hans
+管理
+等待阅读的学习者评价
+已报名的学习者对课程写下的文字，在工作人员读过之前先保留。没有文字的评分不会保留，也不在这里。这是学习者对课程的看法，不是学者的审阅。
+你发布的评价会显示在课程页面上，其评分也会计入。你撤下的评价不显示也不计入，学习者会看到你的理由。谁也不能改动学习者写的文字。
+开关 {flag} 已关闭，所以没有人能写新的评价。已经在等待的仍然可以处理。
+目前无法读取评价。没有任何更改。请稍后再试。
+没有等待阅读的内容。
+等待阅读：{count}
+最早的排在最前。
+等待的比本页显示的多。这里显示的是最早的：{count}。这些处理完后，请重新加载页面查看其余的。
+星数，满分 {max}：{count}
+课程：{title}
+无法读取课程
+作者：{name}
+一位学习者
+提交日期：{date}
+学习者写的文字
+理由（撤下时必填；学习者会读到）
+例如：点了另一位学习者的名，或为别的服务做广告
+发布
+撤下
+处理中…
+已发布。它在课程页面上，评分已计入。
+已撤下。它不显示也不计入，学习者可以读到理由。
+学习者的评价从不决定课程是否发布，本页上也没有任何东西能批准课程。
+学者的审阅
+请重新登录，然后再决定。
+只有工作人员决定这里发布什么。没有任何更改。
+请先写理由。没有理由就不能撤下评价。
+理由太长。最多允许的字符数：{max}
+这条评价已经不在了。可能是学习者删除了它。没有任何更改。
+已经有别人处理了这条评价。没有任何更改。请重新加载页面。
+本页加载之后，学习者修改了这条评价。没有发布也没有撤下任何内容。请重新加载页面，读一读它现在写了什么。
+没有记录。请重新加载页面，查看还有什么在等待。
+无法确定是否已记录。请重新加载页面，先查看，再重新决定。
+### zh-hant
+管理
+等待閱讀的學習者評價
+已報名的學習者對課程寫下的文字，在工作人員讀過之前先保留。沒有文字的評分不會保留，也不在這裡。這是學習者對課程的看法，不是學者的審閱。
+你發布的評價會顯示在課程頁面上，其評分也會計入。你撤下的評價不顯示也不計入，學習者會看到你的理由。誰也不能改動學習者寫的文字。
+開關 {flag} 已關閉，所以沒有人能寫新的評價。已經在等待的仍然可以處理。
+目前無法讀取評價。沒有任何變更。請稍後再試。
+沒有等待閱讀的內容。
+等待閱讀：{count}
+最早的排在最前。
+等待的比本頁顯示的多。這裡顯示的是最早的：{count}。這些處理完後，請重新載入頁面查看其餘的。
+星數，滿分 {max}：{count}
+課程：{title}
+無法讀取課程
+作者：{name}
+一位學習者
+送出日期：{date}
+學習者寫的文字
+理由（撤下時必填；學習者會讀到）
+例如：點了另一位學習者的名，或為別的服務做廣告
+發布
+撤下
+處理中…
+已發布。它在課程頁面上，評分已計入。
+已撤下。它不顯示也不計入，學習者可以讀到理由。
+學習者的評價從不決定課程是否發布，本頁上也沒有任何東西能核准課程。
+學者的審閱
+請重新登入，然後再決定。
+只有工作人員決定這裡發布什麼。沒有任何變更。
+請先寫理由。沒有理由就不能撤下評價。
+理由太長。最多允許的字元數：{max}
+這則評價已經不在了。可能是學習者刪除了它。沒有任何變更。
+已經有別人處理了這則評價。沒有任何變更。請重新載入頁面。
+本頁載入之後，學習者修改了這則評價。沒有發布也沒有撤下任何內容。請重新載入頁面，讀一讀它現在寫了什麼。
+沒有記錄。請重新載入頁面，查看還有什麼在等待。
+無法確定是否已記錄。請重新載入頁面，先查看，再重新決定。
+### vi
+Quản trị
+Nhận xét của người học đang chờ được đọc
+Những gì người học đã ghi danh viết về một khoá học, được giữ lại cho đến khi một nhân viên đọc xong. Điểm đánh giá không kèm lời thì không bị giữ lại và không có ở đây. Đây là điều người học nghĩ về khoá học. Đây không phải là thẩm định của học giả.
+Nhận xét bạn cho đăng sẽ hiển thị trên trang khoá học và điểm đánh giá của nó được tính. Nhận xét bạn gỡ xuống thì không hiển thị và không được tính, và người học được cho xem lý do của bạn. Không ai có thể sửa lời người học đã viết.
+Công tắc {flag} đang tắt, nên không ai có thể viết nhận xét mới. Những gì đã chờ sẵn vẫn có thể được quyết định.
+Hiện không đọc được các nhận xét. Không có gì thay đổi. Hãy thử lại sau giây lát.
+Không có gì đang chờ được đọc.
+Đang chờ được đọc: {count}
+Cũ nhất đứng trước.
+Số đang chờ nhiều hơn số trang này hiển thị. Hiển thị ở đây, những nhận xét cũ nhất: {count}. Hãy tải lại trang để xem phần còn lại sau khi những nhận xét này đã được quyết định.
+Số sao, trên {max}: {count}
+Khoá học: {title}
+Không đọc được khoá học
+Người viết: {name}
+Một người học
+Đã gửi: {date}
+Lời người học đã viết
+Lý do (bắt buộc khi gỡ xuống; người học sẽ đọc)
+Ví dụ: nêu tên một người học khác, hoặc quảng cáo cho một dịch vụ khác
+Cho đăng
+Gỡ xuống
+Đang xử lý…
+Đã đăng. Nhận xét có trên trang khoá học và điểm đánh giá của nó được tính.
+Đã gỡ xuống. Nhận xét không hiển thị và không được tính, và người học có thể đọc lý do.
+Nhận xét của người học không bao giờ quyết định một khoá học có được xuất bản hay không, và không có gì trên trang này phê duyệt một khoá học.
+Thẩm định của học giả
+Hãy đăng nhập lại, rồi quyết định.
+Chỉ nhân viên quyết định điều gì được đăng ở đây. Không có gì thay đổi.
+Hãy viết lý do trước. Không nhận xét nào bị gỡ xuống mà không có lý do.
+Lý do đó quá dài. Số ký tự tối đa: {max}
+Nhận xét đó không còn nữa. Có thể người học đã xoá nó. Không có gì thay đổi.
+Người khác đã quyết định về nhận xét này rồi. Không có gì thay đổi. Hãy tải lại trang.
+Người học đã sửa nhận xét này sau khi trang này được tải. Không có gì được đăng hay gỡ xuống. Hãy tải lại trang và đọc xem bây giờ nó viết gì.
+Chưa được ghi nhận. Hãy tải lại trang để xem những gì đang chờ.
+Không ai có thể nói điều đó đã được ghi hay chưa. Hãy tải lại trang và xem trước khi quyết định lần nữa.
+### th
+การดูแลระบบ
+รีวิวของผู้เรียนที่รอการอ่าน
+สิ่งที่ผู้เรียนที่ลงทะเบียนเขียนเกี่ยวกับหลักสูตร ถูกพักไว้จนกว่าเจ้าหน้าที่จะอ่าน คะแนนที่ไม่มีข้อความไม่ถูกพักไว้และไม่อยู่ที่นี่ นี่คือความเห็นของผู้เรียนต่อหลักสูตร ไม่ใช่การตรวจทานโดยนักวิชาการ
+รีวิวที่คุณเผยแพร่จะแสดงในหน้าหลักสูตรและคะแนนของรีวิวจะถูกนับ รีวิวที่คุณถอนออกจะไม่แสดงและไม่ถูกนับ และผู้เรียนจะเห็นเหตุผลของคุณ ไม่มีใครแก้ไขสิ่งที่ผู้เรียนเขียนได้
+สวิตช์ {flag} ปิดอยู่ จึงไม่มีใครเขียนรีวิวใหม่ได้ สิ่งที่รออยู่แล้วยังตัดสินได้
+อ่านรีวิวไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่
+ไม่มีอะไรรอการอ่าน
+รอการอ่าน: {count}
+รายการเก่าที่สุดอยู่ก่อน
+มีรายการรออยู่มากกว่าที่หน้านี้แสดง ที่แสดงที่นี่ซึ่งเก่าที่สุด: {count} โปรดโหลดหน้านี้ใหม่เพื่อดูส่วนที่เหลือเมื่อตัดสินรายการเหล่านี้แล้ว
+ดาว จากเต็ม {max}: {count}
+หลักสูตร: {title}
+อ่านหลักสูตรไม่ได้
+เขียนโดย: {name}
+ผู้เรียนคนหนึ่ง
+ส่งเมื่อ: {date}
+สิ่งที่ผู้เรียนเขียน
+เหตุผล (จำเป็นเมื่อถอนออก ผู้เรียนจะได้อ่าน)
+เช่น เอ่ยชื่อผู้เรียนคนอื่น หรือโฆษณาบริการอื่น
+เผยแพร่
+ถอนออก
+กำลังดำเนินการ…
+เผยแพร่แล้ว รีวิวอยู่ในหน้าหลักสูตรและคะแนนถูกนับ
+ถอนออกแล้ว รีวิวไม่แสดงและไม่ถูกนับ และผู้เรียนอ่านเหตุผลได้
+รีวิวของผู้เรียนไม่เคยเป็นตัวตัดสินว่าหลักสูตรจะเผยแพร่หรือไม่ และไม่มีสิ่งใดในหน้านี้ที่อนุมัติหลักสูตร
+การตรวจทานโดยนักวิชาการ
+โปรดเข้าสู่ระบบอีกครั้ง แล้วจึงตัดสิน
+มีเพียงเจ้าหน้าที่เท่านั้นที่ตัดสินว่าจะเผยแพร่อะไรที่นี่ ไม่มีสิ่งใดเปลี่ยนแปลง
+โปรดเขียนเหตุผลก่อน รีวิวจะไม่ถูกถอนออกโดยไม่มีเหตุผล
+เหตุผลนั้นยาวเกินไป จำนวนอักขระมากที่สุด: {max}
+รีวิวนั้นไม่อยู่แล้ว ผู้เรียนอาจลบออกไป ไม่มีสิ่งใดเปลี่ยนแปลง
+มีคนอื่นตัดสินรีวิวนี้ไปแล้ว ไม่มีสิ่งใดเปลี่ยนแปลง โปรดโหลดหน้านี้ใหม่
+ผู้เรียนแก้ไขรีวิวนี้หลังจากโหลดหน้านี้ ไม่มีสิ่งใดถูกเผยแพร่หรือถอนออก โปรดโหลดหน้านี้ใหม่และอ่านว่าตอนนี้เขียนว่าอะไร
+ไม่ได้บันทึก โปรดโหลดหน้านี้ใหม่เพื่อดูว่ามีอะไรรออยู่
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกหรือไม่ โปรดโหลดหน้านี้ใหม่และดูก่อนตัดสินอีกครั้ง
+### fil
+Pangangasiwa
+Mga review ng mag-aaral na naghihintay na mabasa
+Ang isinulat ng mga naka-enroll na mag-aaral tungkol sa isang kurso, na pinipigil hanggang mabasa ng isang kawani. Hindi pinipigil ang rating na walang kasamang salita at wala ito rito. Ito ang palagay ng mga mag-aaral sa kurso. Hindi ito pagsusuri ng mga iskolar.
+Ang review na inilalathala mo ay ipinapakita sa pahina ng kurso at binibilang ang rating nito. Ang review na binabawi mo ay hindi ipinapakita at hindi binibilang, at ipinapakita sa mag-aaral ang dahilan mo. Walang makapagbabago sa isinulat ng mag-aaral.
+Naka-off ang switch na {flag}, kaya walang makasusulat ng bagong review. Mapagpapasyahan pa rin ang mga naghihintay na.
+Hindi mabasa ang mga review sa ngayon. Walang nabago. Subukan muli maya-maya.
+Walang naghihintay na mabasa.
+Naghihintay na mabasa: {count}
+Nauuna ang pinakaluma.
+Mas marami ang naghihintay kaysa ipinapakita ng pahinang ito. Ipinapakita rito, ang mga pinakaluma: {count}. I-load muli ang pahina para sa iba kapag napagpasyahan na ang mga ito.
+Mga bituin, mula sa {max}: {count}
+Kurso: {title}
+Hindi mabasa ang kurso
+Isinulat ni: {name}
+Isang mag-aaral
+Ipinadala: {date}
+Ang isinulat ng mag-aaral
+Dahilan (kailangan para bawiin; mababasa ito ng mag-aaral)
+Halimbawa: pinapangalanan nito ang ibang mag-aaral, o nag-aanunsiyo ito ng ibang serbisyo
+Ilathala
+Bawiin
+Ginagawa…
+Nailathala. Nasa pahina ito ng kurso at binibilang ang rating nito.
+Binawi. Hindi ito ipinapakita at hindi binibilang, at mababasa ng mag-aaral ang dahilan.
+Hindi kailanman pinagpapasyahan ng review ng mag-aaral kung ilalathala ang isang kurso, at walang anuman sa pahinang ito ang nag-aapruba ng kurso.
+Mga pagsusuri ng mga iskolar
+Mag-sign in ulit, saka magpasya.
+Mga kawani lang ang nagpapasya kung ano ang ilalathala rito. Walang nabago.
+Isulat muna ang dahilan. Walang review na binabawi nang walang dahilan.
+Masyadong mahaba ang dahilang iyan. Pinakamaraming karakter na pinapayagan: {max}
+Wala na ang review na iyon. Maaaring inalis ito ng mag-aaral. Walang nabago.
+May iba nang nagpasya sa review na ito. Walang nabago. I-load muli ang pahina.
+Binago ng mag-aaral ang review na ito matapos i-load ang pahinang ito. Walang nailathala o binawi. I-load muli ang pahina at basahin kung ano na ang sinasabi nito.
+Hindi ito naitala. I-load muli ang pahina para makita kung ano ang naghihintay.
+Walang makapagsasabi kung naitala iyon. I-load muli ang pahina at tingnan muna bago magpasya ulit.
+### uz
+Boshqaruv
+Oʻqilishini kutayotgan oʻquvchilar fikrlari
+Kursga yozilgan oʻquvchilarning kurs haqida yozganlari; xodimlardan biri oʻqimaguncha ushlab turiladi. Soʻzsiz baho ushlab turilmaydi va bu yerda yoʻq. Bu oʻquvchilarning kurs haqidagi fikri. Bu ulamolar taqrizi emas.
+Siz nashr etgan fikr kurs sahifasida koʻrsatiladi va uning bahosi hisobga olinadi. Siz olib qoʻygan fikr koʻrsatilmaydi va hisobga olinmaydi, sababingiz esa oʻquvchiga koʻrsatiladi. Oʻquvchi yozganini hech kim oʻzgartira olmaydi.
+{flag} kaliti oʻchiq, shuning uchun hech kim yangi fikr yoza olmaydi. Allaqachon kutayotganlari boʻyicha hali ham qaror qilish mumkin.
+Fikrlarni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Birozdan soʻng qayta urinib koʻring.
+Oʻqilishini kutayotgan hech narsa yoʻq.
+Oʻqilishini kutmoqda: {count}
+Eng eskisi birinchi.
+Bu sahifa koʻrsatganidan koʻprogʻi kutmoqda. Bu yerda koʻrsatilgan, eng eskilari: {count}. Bular boʻyicha qaror qilingach, qolganlari uchun sahifani qayta yuklang.
+Yulduzlar, {max} dan: {count}
+Kurs: {title}
+Kursni oʻqib boʻlmadi
+Yozgan: {name}
+Bir oʻquvchi
+Yuborilgan: {date}
+Oʻquvchi yozgani
+Sabab (olib qoʻyish uchun zarur; oʻquvchi uni oʻqiydi)
+Masalan: boshqa oʻquvchining ismini aytadi yoki boshqa xizmatni reklama qiladi
+Nashr etish
+Olib qoʻyish
+Bajarilmoqda…
+Nashr etildi. U kurs sahifasida va bahosi hisobga olinmoqda.
+Olib qoʻyildi. U koʻrsatilmaydi va hisobga olinmaydi, oʻquvchi esa sababni oʻqiy oladi.
+Oʻquvchining fikri kurs nashr etilish-etilmasligini hech qachon hal qilmaydi va bu sahifadagi hech narsa kursni tasdiqlamaydi.
+Ulamolar taqrizlari
+Qayta kiring, soʻng qaror qiling.
+Bu yerda nima nashr etilishini faqat xodimlar hal qiladi. Hech narsa oʻzgarmadi.
+Avval sababni yozing. Hech bir fikr sababsiz olib qoʻyilmaydi.
+Bu sabab juda uzun. Ruxsat etilgan eng koʻp belgi: {max}
+Bu fikr endi yoʻq. Uni oʻquvchi olib tashlagan boʻlishi mumkin. Hech narsa oʻzgarmadi.
+Bu fikr boʻyicha boshqa birov allaqachon qaror qilgan. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Oʻquvchi bu fikrni shu sahifa yuklanganidan keyin oʻzgartirdi. Hech narsa nashr etilmadi ham, olib qoʻyilmadi ham. Sahifani qayta yuklang va hozir unda nima yozilganini oʻqing.
+Qayd etilmadi. Nima kutayotganini koʻrish uchun sahifani qayta yuklang.
+Bu qayd etilgan-etilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va qayta qaror qilishdan oldin qarang.
+### kk
+Әкімшілік
+Оқылуын күтіп тұрған оқушылар пікірлері
+Курсқа тіркелген оқушылардың курс туралы жазғаны; қызметкерлердің бірі оқығанша ұсталып тұрады. Сөзсіз баға ұсталмайды және мұнда жоқ. Бұл оқушылардың курс туралы ойы. Бұл ғалымдардың сараптамасы емес.
+Сіз жариялаған пікір курс бетінде көрсетіледі және оның бағасы есепке алынады. Сіз кері алған пікір көрсетілмейді және есепке алынбайды, ал себебіңіз оқушыға көрсетіледі. Оқушының жазғанын ешкім өзгерте алмайды.
+{flag} қосқышы өшірулі, сондықтан ешкім жаңа пікір жаза алмайды. Күтіп тұрғандары бойынша әлі де шешім қабылдауға болады.
+Пікірлерді қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Сәлден соң қайталап көріңіз.
+Оқылуын күтіп тұрған ештеңе жоқ.
+Оқылуын күтуде: {count}
+Ең ескісі бірінші тұр.
+Осы бет көрсеткеннен көбірек пікір күтіп тұр. Мұнда көрсетілгені, ең ескілері: {count}. Осылар бойынша шешім қабылданған соң, қалғандары үшін бетті қайта жүктеңіз.
+Жұлдыздар, {max} ішінен: {count}
+Курс: {title}
+Курсты оқу мүмкін болмады
+Жазған: {name}
+Бір оқушы
+Жіберілген: {date}
+Оқушының жазғаны
+Себеп (кері алу үшін қажет; оқушы оны оқиды)
+Мысалы: басқа оқушының атын атайды немесе басқа қызметті жарнамалайды
+Жариялау
+Кері алу
+Орындалып жатыр…
+Жарияланды. Ол курс бетінде және бағасы есепке алынуда.
+Кері алынды. Ол көрсетілмейді және есепке алынбайды, ал оқушы себебін оқи алады.
+Оқушының пікірі курстың жариялану-жарияланбауын ешқашан шешпейді және осы беттегі ештеңе курсты мақұлдамайды.
+Ғалымдардың сараптамалары
+Қайта кіріңіз, содан кейін шешім қабылдаңыз.
+Мұнда не жарияланатынын тек қызметкерлер шешеді. Ештеңе өзгерген жоқ.
+Алдымен себебін жазыңыз. Ешбір пікір себепсіз кері алынбайды.
+Бұл себеп тым ұзын. Рұқсат етілген ең көп таңба: {max}
+Бұл пікір енді жоқ. Оны оқушы алып тастаған болуы мүмкін. Ештеңе өзгерген жоқ.
+Бұл пікір бойынша басқа біреу шешім қабылдап қойған. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Оқушы бұл пікірді осы бет жүктелгеннен кейін өзгертті. Ештеңе жарияланған да, кері алынған да жоқ. Бетті қайта жүктеп, қазір онда не жазылғанын оқыңыз.
+Тіркелмеді. Не күтіп тұрғанын көру үшін бетті қайта жүктеңіз.
+Мұның тіркелген-тіркелмегенін ешкім айта алмайды. Бетті қайта жүктеп, қайта шешім қабылдамас бұрын қараңыз.
+### az
+İdarəetmə
+Oxunmağı gözləyən şagird rəyləri
+Kursa yazılmış şagirdlərin kurs haqqında yazdıqları; əməkdaşlardan biri oxuyana qədər saxlanılır. Sözsüz qiymət saxlanılmır və burada deyil. Bu, şagirdlərin kurs haqqında fikridir. Bu, alimlərin rəyi deyil.
+Dərc etdiyiniz rəy kurs səhifəsində göstərilir və onun qiyməti sayılır. Geri götürdüyünüz rəy göstərilmir və sayılmır, səbəbiniz isə şagirdə göstərilir. Şagirdin yazdığını heç kim dəyişə bilməz.
+{flag} açarı söndürülüb, ona görə heç kim yeni rəy yaza bilməz. Artıq gözləyənlər barədə yenə də qərar vermək olar.
+Rəyləri hazırda oxumaq mümkün olmadı. Heç nə dəyişmədi. Bir azdan yenidən cəhd edin.
+Oxunmağı gözləyən heç nə yoxdur.
+Oxunmağı gözləyir: {count}
+Ən köhnəsi birincidir.
+Bu səhifənin göstərdiyindən çoxu gözləyir. Burada göstərilən, ən köhnələri: {count}. Bunlar barədə qərar verildikdən sonra qalanları üçün səhifəni yenidən yükləyin.
+Ulduzlar, {max} üzərindən: {count}
+Kurs: {title}
+Kursu oxumaq mümkün olmadı
+Yazan: {name}
+Bir şagird
+Göndərilib: {date}
+Şagirdin yazdığı
+Səbəb (geri götürmək üçün lazımdır; şagird onu oxuyur)
+Məsələn: başqa şagirdin adını çəkir və ya başqa xidməti reklam edir
+Dərc et
+Geri götür
+İcra olunur…
+Dərc olundu. Kurs səhifəsindədir və qiyməti sayılır.
+Geri götürüldü. Göstərilmir və sayılmır, şagird isə səbəbi oxuya bilər.
+Şagirdin rəyi kursun dərc edilib-edilməyəcəyini heç vaxt müəyyən etmir və bu səhifədəki heç nə kursu təsdiqləmir.
+Alimlərin rəyləri
+Yenidən daxil olun, sonra qərar verin.
+Burada nəyin dərc olunacağına yalnız əməkdaşlar qərar verir. Heç nə dəyişmədi.
+Əvvəlcə səbəbi yazın. Heç bir rəy səbəbsiz geri götürülmür.
+Bu səbəb çox uzundur. İcazə verilən ən çox simvol: {max}
+Bu rəy artıq yoxdur. Ola bilsin, şagird onu silib. Heç nə dəyişmədi.
+Bu rəy barədə başqası artıq qərar verib. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Şagird bu rəyi bu səhifə yükləndikdən sonra dəyişib. Heç nə dərc olunmadı və geri götürülmədi. Səhifəni yenidən yükləyin və indi orada nə yazıldığını oxuyun.
+Qeyd olunmadı. Nəyin gözlədiyini görmək üçün səhifəni yenidən yükləyin.
+Bunun qeyd olunub-olunmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və yenidən qərar verməzdən əvvəl baxın.
+### tg
+Маъмурият
+Фикрҳои донишомӯзон дар интизори хондан
+Он чи донишомӯзони ба курс сабти ном шуда дар бораи курс навиштаанд; то вақте ки яке аз кормандон онро нахонад, нигоҳ дошта мешавад. Баҳои бе матн нигоҳ дошта намешавад ва дар ин ҷо нест. Ин фикри донишомӯзон дар бораи курс аст. Ин баррасии уламо нест.
+Фикре, ки шумо нашр мекунед, дар саҳифаи курс нишон дода мешавад ва баҳои он ба ҳисоб гирифта мешавад. Фикре, ки шумо бозпас мегиред, нишон дода намешавад ва ба ҳисоб гирифта намешавад, ва сабаби шумо ба донишомӯз нишон дода мешавад. Навиштаи донишомӯзро ҳеҷ кас тағйир дода наметавонад.
+Калиди {flag} хомӯш аст, бинобар ин ҳеҷ кас фикри нав навишта наметавонад. Дар бораи он чи аллакай интизор аст, ҳанӯз қарор қабул кардан мумкин аст.
+Фикрҳоро ҳоло хондан имкон нашуд. Ҳеҷ чиз тағйир наёфт. Каме баъдтар дубора кӯшиш кунед.
+Ҳеҷ чиз дар интизори хондан нест.
+Дар интизори хондан: {count}
+Кӯҳнатарин аввал аст.
+Аз он чи ин саҳифа нишон медиҳад, бештар интизор аст. Дар ин ҷо нишон дода шудааст, кӯҳнатаринҳо: {count}. Пас аз қарор дар бораи инҳо, барои боқимонда саҳифаро аз нав бор кунед.
+Ситораҳо, аз {max}: {count}
+Курс: {title}
+Курсро хондан имкон нашуд
+Навишт: {name}
+Як донишомӯз
+Фиристода шуд: {date}
+Он чи донишомӯз навиштааст
+Сабаб (барои бозпас гирифтан лозим аст; донишомӯз онро мехонад)
+Масалан: номи донишомӯзи дигарро мебарад ё хидмати дигарро таблиғ мекунад
+Нашр кардан
+Бозпас гирифтан
+Кор карда истодааст…
+Нашр шуд. Он дар саҳифаи курс аст ва баҳояш ба ҳисоб гирифта мешавад.
+Бозпас гирифта шуд. Он нишон дода намешавад ва ба ҳисоб гирифта намешавад, ва донишомӯз сабабро хонда метавонад.
+Фикри донишомӯз ҳеҷ гоҳ муайян намекунад, ки курс нашр мешавад ё не, ва ҳеҷ чиз дар ин саҳифа курсро тасдиқ намекунад.
+Баррасиҳои уламо
+Аз нав ворид шавед, баъд қарор қабул кунед.
+Дар ин ҷо чӣ нашр мешавад, танҳо кормандон қарор медиҳанд. Ҳеҷ чиз тағйир наёфт.
+Аввал сабабро нависед. Ҳеҷ як фикр бе сабаб бозпас гирифта намешавад.
+Ин сабаб хеле дароз аст. Шумораи бештарини аломатҳо: {max}
+Ин фикр дигар нест. Шояд донишомӯз онро нест карда бошад. Ҳеҷ чиз тағйир наёфт.
+Каси дигар аллакай дар бораи ин фикр қарор қабул кардааст. Ҳеҷ чиз тағйир наёфт. Саҳифаро аз нав бор кунед.
+Донишомӯз ин фикрро пас аз бор шудани ин саҳифа тағйир дод. Ҳеҷ чиз нашр ё бозпас гирифта нашуд. Саҳифаро аз нав бор кунед ва хонед, ки ҳоло дар он чӣ навишта шудааст.
+Сабт нашуд. Саҳифаро аз нав бор кунед, то бинед, ки чӣ интизор аст.
+Ҳеҷ кас гуфта наметавонад, ки ин сабт шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз дубора қарор қабул кардан нигаред.
+### ky
+Башкаруу
+Окулушун күтүп турган окуучулардын пикирлери
+Курска катталган окуучулардын курс тууралуу жазгандары; кызматкерлердин бири окуганга чейин кармалып турат. Сөзсүз баа кармалбайт жана бул жерде жок. Бул окуучулардын курс тууралуу ою. Бул аалымдардын серептөөсү эмес.
+Сиз жарыялаган пикир курстун барагында көрсөтүлөт жана анын баасы эсепке алынат. Сиз кайра алган пикир көрсөтүлбөйт жана эсепке алынбайт, ал эми себебиңиз окуучуга көрсөтүлөт. Окуучунун жазганын эч ким өзгөртө албайт.
+{flag} которгучу өчүк, ошондуктан эч ким жаңы пикир жаза албайт. Күтүп тургандары боюнча дагы эле чечим кабыл алууга болот.
+Пикирлерди азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Бир аздан кийин кайра аракет кылыңыз.
+Окулушун күтүп турган эч нерсе жок.
+Окулушун күтүүдө: {count}
+Эң эскиси биринчи турат.
+Бул барак көрсөткөндөн көбүрөөк пикир күтүп турат. Бул жерде көрсөтүлгөнү, эң эскилери: {count}. Булар боюнча чечим кабыл алынгандан кийин, калгандары үчүн баракты кайра жүктөңүз.
+Жылдыздар, {max} ичинен: {count}
+Курс: {title}
+Курсту окуу мүмкүн болгон жок
+Жазган: {name}
+Бир окуучу
+Жиберилген: {date}
+Окуучунун жазганы
+Себеп (кайра алуу үчүн керек; окуучу аны окуйт)
+Мисалы: башка окуучунун атын атайт же башка кызматты жарнамалайт
+Жарыялоо
+Кайра алуу
+Иштеп жатат…
+Жарыяланды. Ал курстун барагында жана баасы эсепке алынууда.
+Кайра алынды. Ал көрсөтүлбөйт жана эсепке алынбайт, ал эми окуучу себебин окуй алат.
+Окуучунун пикири курстун жарыяланар-жарыяланбасын эч качан чечпейт жана бул барактагы эч нерсе курсту жактырбайт.
+Аалымдардын серептөөлөрү
+Кайра кириңиз, андан кийин чечим кабыл алыңыз.
+Бул жерде эмне жарыяланарын кызматкерлер гана чечет. Эч нерсе өзгөргөн жок.
+Адегенде себебин жазыңыз. Эч бир пикир себепсиз кайра алынбайт.
+Бул себеп өтө узун. Уруксат берилген эң көп белги: {max}
+Бул пикир эми жок. Аны окуучу алып салган болушу мүмкүн. Эч нерсе өзгөргөн жок.
+Бул пикир боюнча башка бирөө чечим кабыл алып койгон. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Окуучу бул пикирди ушул барак жүктөлгөндөн кийин өзгөрттү. Эч нерсе жарыяланган да, кайра алынган да жок. Баракты кайра жүктөп, азыр анда эмне жазылганын окуңуз.
+Катталган жок. Эмне күтүп турганын көрүү үчүн баракты кайра жүктөңүз.
+Мунун катталганын же катталбаганын эч ким айта албайт. Баракты кайра жүктөп, кайра чечим кабыл алардан мурда караңыз.
+### tk
+Dolandyryş
+Okalmagyna garaşýan okuwçy pikirleri
+Kursa ýazylan okuwçylaryň kurs barada ýazanlary; işgärleriň biri okaýança saklanýar. Sözsüz baha saklanmaýar we bu ýerde ýok. Bu okuwçylaryň kurs baradaky pikiri. Bu alymlaryň syny däl.
+Siziň çap eden pikiriňiz kurs sahypasynda görkezilýär we onuň bahasy hasaba alynýar. Siziň yzyna alan pikiriňiz görkezilmeýär we hasaba alynmaýar, sebäbiňiz bolsa okuwça görkezilýär. Okuwçynyň ýazanyny hiç kim üýtgedip bilmez.
+{flag} açary öçürilen, şonuň üçin hiç kim täze pikir ýazyp bilmez. Eýýäm garaşýanlar barada henizem karar berip bolýar.
+Pikirleri häzir okap bolmady. Hiç zat üýtgemedi. Biraz wagtdan gaýtadan synanyşyň.
+Okalmagyna garaşýan zat ýok.
+Okalmagyna garaşýar: {count}
+Iň könesi birinji.
+Bu sahypanyň görkezýäninden köpüsi garaşýar. Bu ýerde görkezilen, iň köneleri: {count}. Bular barada karar berlenden soň, galanlary üçin sahypany täzeden ýükläň.
+Ýyldyzlar, {max} içinden: {count}
+Kurs: {title}
+Kursy okap bolmady
+Ýazan: {name}
+Bir okuwçy
+Iberilen: {date}
+Okuwçynyň ýazany
+Sebäp (yzyna almak üçin zerur; okuwçy ony okaýar)
+Mysal üçin: başga okuwçynyň adyny tutýar ýa-da başga hyzmaty mahabatlandyrýar
+Çap etmek
+Yzyna almak
+Işlenýär…
+Çap edildi. Ol kurs sahypasynda we bahasy hasaba alynýar.
+Yzyna alyndy. Ol görkezilmeýär we hasaba alynmaýar, okuwçy bolsa sebäbini okap bilýär.
+Okuwçynyň pikiri kursuň çap ediljekdigini ýa-da edilmejekdigini hiç haçan kesgitlemeýär we bu sahypadaky hiç zat kursy tassyklamaýar.
+Alymlaryň synlary
+Täzeden giriň, soň karar beriň.
+Bu ýerde nämäniň çap ediljegini diňe işgärler kesgitleýär. Hiç zat üýtgemedi.
+Ilki sebäbini ýazyň. Hiç bir pikir sebäpsiz yzyna alynmaýar.
+Bu sebäp örän uzyn. Rugsat berlen iň köp nyşan: {max}
+Bu pikir indi ýok. Ony okuwçy aýran bolmagy mümkin. Hiç zat üýtgemedi.
+Bu pikir barada başga biri eýýäm karar berdi. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Okuwçy bu pikiri şu sahypa ýüklenenden soň üýtgetdi. Hiç zat çap edilmedi we yzyna alynmady. Sahypany täzeden ýükläň we häzir onda näme ýazylandygyny okaň.
+Ýazga geçirilmedi. Nämäniň garaşýandygyny görmek üçin sahypany täzeden ýükläň.
+Munuň ýazga geçirilendigini ýa-da geçirilmändigini hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we täzeden karar bermezden öň serediň.
+### ta
+நிர்வாகம்
+படிக்கக் காத்திருக்கும் கற்பவர் கருத்துகள்
+பாடநெறியில் சேர்க்கப்பட்ட கற்பவர்கள் ஒரு பாடநெறியைப் பற்றி எழுதியவை; பணியாளர் ஒருவர் படிக்கும் வரை நிறுத்தி வைக்கப்படுகின்றன. சொற்கள் இல்லாத மதிப்பீடு நிறுத்தி வைக்கப்படுவதில்லை; அது இங்கே இல்லை. இது பாடநெறியைப் பற்றிக் கற்பவர்கள் நினைத்தது. இது அறிஞர்களின் மீளாய்வு அல்ல.
+நீங்கள் வெளியிடும் கருத்து பாடநெறிப் பக்கத்தில் காட்டப்படும்; அதன் மதிப்பீடு கணக்கில் சேர்க்கப்படும். நீங்கள் திரும்பப் பெறும் கருத்து காட்டப்படாது, கணக்கிலும் சேர்க்கப்படாது; உங்கள் காரணம் கற்பவருக்குக் காட்டப்படும். கற்பவர் எழுதியதை யாராலும் மாற்ற முடியாது.
+{flag} சுவிட்ச் அணைக்கப்பட்டுள்ளது, எனவே யாராலும் புதிய கருத்து எழுத முடியாது. ஏற்கெனவே காத்திருப்பவை பற்றி இன்னும் முடிவு செய்யலாம்.
+கருத்துகளை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.
+படிக்கக் காத்திருப்பது எதுவும் இல்லை.
+படிக்கக் காத்திருப்பவை: {count}
+மிகப் பழையது முதலில் உள்ளது.
+இந்தப் பக்கம் காட்டுவதை விட அதிகமானவை காத்திருக்கின்றன. இங்கே காட்டப்படுபவை, மிகப் பழையவை: {count}. இவை பற்றி முடிவு செய்த பின், மீதமுள்ளவற்றுக்குப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+நட்சத்திரங்கள், {max}-இல்: {count}
+பாடநெறி: {title}
+பாடநெறியைப் படிக்க முடியவில்லை
+எழுதியவர்: {name}
+ஒரு கற்பவர்
+அனுப்பப்பட்டது: {date}
+கற்பவர் எழுதியது
+காரணம் (திரும்பப் பெறத் தேவை; கற்பவர் இதைப் படிப்பார்)
+எடுத்துக்காட்டாக: வேறொரு கற்பவரின் பெயரைக் குறிப்பிடுகிறது, அல்லது வேறொரு சேவையை விளம்பரப்படுத்துகிறது
+வெளியிடு
+திரும்பப் பெறு
+செயல்படுகிறது…
+வெளியிடப்பட்டது. இது பாடநெறிப் பக்கத்தில் உள்ளது; இதன் மதிப்பீடு கணக்கில் சேர்க்கப்படுகிறது.
+திரும்பப் பெறப்பட்டது. இது காட்டப்படாது, கணக்கிலும் சேர்க்கப்படாது; கற்பவர் காரணத்தைப் படிக்கலாம்.
+ஒரு பாடநெறி வெளியிடப்படுமா என்பதைக் கற்பவரின் கருத்து ஒருபோதும் தீர்மானிப்பதில்லை; இந்தப் பக்கத்தில் உள்ள எதுவும் ஒரு பாடநெறியை அங்கீகரிப்பதில்லை.
+அறிஞர்களின் மீளாய்வுகள்
+மீண்டும் உள்நுழைந்து, பிறகு முடிவு செய்யுங்கள்.
+இங்கே எது வெளியிடப்படும் என்பதைப் பணியாளர்கள் மட்டுமே முடிவு செய்கிறார்கள். எதுவும் மாற்றப்படவில்லை.
+முதலில் காரணத்தை எழுதுங்கள். காரணம் இல்லாமல் எந்தக் கருத்தும் திரும்பப் பெறப்படாது.
+இந்தக் காரணம் மிக நீளமானது. அனுமதிக்கப்படும் அதிகபட்ச எழுத்துகள்: {max}
+அந்தக் கருத்து இனி இல்லை. கற்பவர் அதை நீக்கியிருக்கலாம். எதுவும் மாற்றப்படவில்லை.
+இந்தக் கருத்து பற்றி வேறொருவர் ஏற்கெனவே முடிவு செய்துவிட்டார். எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பக்கம் ஏற்றப்பட்ட பிறகு கற்பவர் இந்தக் கருத்தை மாற்றினார். எதுவும் வெளியிடப்படவில்லை, திரும்பப் பெறப்படவும் இல்லை. பக்கத்தை மீண்டும் ஏற்றி, இப்போது அதில் என்ன எழுதப்பட்டுள்ளது என்று படியுங்கள்.
+இது பதிவாகவில்லை. என்ன காத்திருக்கிறது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அது பதிவானதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, மீண்டும் முடிவு செய்யும் முன் பாருங்கள்.
+### ne
+प्रशासन
+पढिने प्रतीक्षामा रहेका सिकारुका समीक्षाहरू
+कोर्समा भर्ना भएका सिकारुहरूले कुनै कोर्सबारे लेखेको कुरा, कुनै कर्मचारीले नपढेसम्म रोकिएको छ। शब्द नभएको रेटिङ रोकिँदैन र यहाँ छैन। यो कोर्सबारे सिकारुहरूको विचार हो। यो विद्वानहरूको समीक्षा होइन।
+तपाईंले प्रकाशित गर्नुभएको समीक्षा कोर्सको पृष्ठमा देखाइन्छ र त्यसको रेटिङ गनिन्छ। तपाईंले फिर्ता लिनुभएको समीक्षा न देखाइन्छ न गनिन्छ, र सिकारुलाई तपाईंको कारण देखाइन्छ। सिकारुले लेखेको कुरा कसैले बदल्न सक्दैन।
+स्विच {flag} बन्द छ, त्यसैले कसैले नयाँ समीक्षा लेख्न सक्दैन। पहिले नै प्रतीक्षामा रहेकाबारे अझै निर्णय गर्न सकिन्छ।
+समीक्षाहरू अहिले पढ्न सकिएन। केही पनि परिवर्तन भएन। केही बेरमा फेरि प्रयास गर्नुहोस्।
+पढिने प्रतीक्षामा केही छैन।
+पढिने प्रतीक्षामा: {count}
+सबैभन्दा पुरानो पहिले छ।
+यो पृष्ठले देखाएभन्दा बढी प्रतीक्षामा छन्। यहाँ देखाइएका, सबैभन्दा पुराना: {count}। यिनको निर्णय भएपछि बाँकीका लागि पृष्ठ फेरि लोड गर्नुहोस्।
+तारा, {max} मध्ये: {count}
+कोर्स: {title}
+कोर्स पढ्न सकिएन
+लेख्ने: {name}
+एक जना सिकारु
+पठाइएको: {date}
+सिकारुले लेखेको कुरा
+कारण (फिर्ता लिन आवश्यक; सिकारुले यो पढ्छ)
+उदाहरणका लागि: यसमा अर्को सिकारुको नाम छ, वा यसले अर्को सेवाको विज्ञापन गर्छ
+प्रकाशित गर्नुहोस्
+फिर्ता लिनुहोस्
+काम भइरहेको छ…
+प्रकाशित भयो। यो कोर्सको पृष्ठमा छ र यसको रेटिङ गनिँदै छ।
+फिर्ता लिइयो। यो न देखाइन्छ न गनिन्छ, र सिकारुले कारण पढ्न सक्छ।
+सिकारुको समीक्षाले कुनै कोर्स प्रकाशित हुने कि नहुने भनेर कहिल्यै निर्णय गर्दैन, र यो पृष्ठको कुनै पनि कुराले कोर्स स्वीकृत गर्दैन।
+विद्वानहरूको समीक्षा
+फेरि साइन इन गर्नुहोस्, अनि निर्णय गर्नुहोस्।
+यहाँ के प्रकाशित हुने भन्ने कर्मचारीले मात्र निर्णय गर्छन्। केही पनि परिवर्तन भएन।
+पहिले कारण लेख्नुहोस्। कारण बिना कुनै समीक्षा फिर्ता लिइँदैन।
+यो कारण धेरै लामो भयो। बढीमा अक्षर: {max}
+त्यो समीक्षा अब छैन। सिकारुले हटाएको हुन सक्छ। केही पनि परिवर्तन भएन।
+अरू कसैले यो समीक्षाबारे पहिले नै निर्णय गरिसकेको छ। केही पनि परिवर्तन भएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो पृष्ठ लोड भएपछि सिकारुले यो समीक्षा बदल्यो। केही पनि प्रकाशित वा फिर्ता भएन। पृष्ठ फेरि लोड गर्नुहोस् र अहिले यसमा के लेखिएको छ पढ्नुहोस्।
+यो दर्ता भएन। के प्रतीक्षामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+यो दर्ता भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र फेरि निर्णय गर्नुअघि हेर्नुहोस्।

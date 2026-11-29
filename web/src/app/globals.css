@@ -2924,6 +2924,16 @@ p.support-small { margin: 0; }
    text with the dyslexia font. It breaks rather than widen the page. */
 .rreg-page > h1 { overflow-wrap: anywhere; }
 
+/* The staff queue of learner reviews (`/admin/course-reviews`, 2026-11-29).
+   What a learner wrote keeps its line breaks and may break anywhere rather
+   than widen the page; the bar beside it is at the start of the line
+   whichever way the line reads. */
+.crq-page > h1 { overflow-wrap: anywhere; }
+.crq-words { margin: 0; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
+.crq-decide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; min-width: 0; }
+.crq-decide > * { margin: 0; min-width: 0; }
+.crq-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
 /* --------------------------------------------------------------------------
    The review queue and a reviewer's place on the register (`/review`),
    2026-11-27. These were inline styles while the page was English only.

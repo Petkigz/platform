@@ -204,6 +204,9 @@ jobs:
       - name: Staff page for the reviewer register synthetic HTTP regression
         run: node scripts/admin-reviewers-route-smoke.mjs
 
+      - name: Staff queue of learner reviews synthetic HTTP regression
+        run: node scripts/admin-course-reviews-route-smoke.mjs
+
       - name: Teaching application synthetic HTTP regression
         run: node scripts/teach-apply-route-smoke.mjs
 

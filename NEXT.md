@@ -12418,3 +12418,75 @@ started: recitation correction, native apps, push notifications.
   `authenticated` through its policy and writable by nobody signed in; no
   reviewer, review, decision or course version, so no rule has yet been
   exercised there. The workflow is marked SPENT.
+- **The staff queue of learner reviews, in the reader's language
+  (2026-11-29).** `/admin/course-reviews`, its form and its route
+  (`crq.`, 35 sentences in twenty-seven languages, **read by no speaker**;
+  the catalogue is 3588). What a learner wrote, a learner's name and a
+  course's title stay as written, each in its own direction; counts are in
+  the reader's digits and the moment a review was sent carries its zone.
+  *Four things the page got wrong, found while reading it.*
+  (1) **A review could be published unread.** A learner may change a
+  review while it waits; the row stays `pending` and keeps its place. Staff
+  who had the page open read one text, pressed Publish, and published
+  another. And two members of staff could decide one review twice, the
+  second undoing the first and its reason without a word. A decision now
+  carries the row's `updated_at` as the page read it, and the route looks
+  at the row again before it asks: a different clock is refused, `edited`
+  while the review still waits and `decided` once it does not
+  (`decideHeldReview()` in `web/src/lib/reviews.ts`).
+  **This narrows the gap and does not close it.** The look and the decision
+  are two statements; between them, milliseconds rather than however long
+  the page stood open, the same can still happen. Closing it means handing
+  `moderate_course_review()` the clock and comparing under the row's lock:
+  a migration (it would be the 376th) and a hosted job. Not written. A unit
+  test fails the day the function compares `updated_at`, to say the second
+  look can go.
+  (2) **The learner was told something false.** A review with words is
+  `pending`, and `course_review_summary()` counts only `visible`: the
+  rating is not in the average until staff publish it, and the database
+  suite says so ("a held review was counted" is its failure message). The
+  course page said "Your rating is counted." It now says the words wait
+  and that until then the review is not shown and the rating is not
+  counted (`cparts.revHeld`, rewritten in English and the twenty-seven
+  languages, by hand in `messages/course-parts.ts`, unread by a speaker).
+  The sentence before sending (`cparts.revRule`) still says only that the
+  words wait; it is not false, and it does not say the rating waits with
+  them. Whether a held review's rating *should* count at once is the
+  owner's (`docs/remaining.md`, last section, item 7).
+  (3) **More than fifty waiting looked like fifty.** The page asks for one
+  more than it shows and says when there are others.
+  (4) **A failed read was the page that says the site broke**, and a switch
+  that could not be read was said to be off. The queue is now said to be
+  unread; an unread switch is said nothing about.
+  Also: the route's refusals travel by name (`code`) and the database's
+  sentence is no longer sent to the browser or printed; an answer with no
+  state is a 502 named `unsure`; the buttons are disabled while a decision
+  is on its way (a double press sent two before); once recorded, what was
+  done stays where the form was (the page used to reload and take the
+  sentence with the card).
+  *Checks.* `web/src/lib/review-queue.test.ts` (13 tests; one reads the
+  migration and fails if a refusal's sentence is reworded);
+  `scripts/admin-course-reviews-route-smoke.mjs` in CI, the real page and
+  route against a stand-in, HTTP only. Twenty-three changes to the two
+  library files and nine to the page and route were each made to see a
+  test fail; all thirty-two did (two of the first lot did not at first,
+  and a test was added for each). `npm test` 2984; lint, TypeScript and the
+  build pass; 253 workflow step names.
+  *One thing a stand-in cannot say:* whether the request server writes
+  one moment the same way in the queue and in the look. If it did not,
+  every decision would be refused as changed. So the PostgREST contract
+  walk (`scripts/postgrest-contract.mjs`, its own workflow, on every push)
+  now puts a held review in, reads the queue as the owner, changes the
+  review, has the first clock refused as `edited`, publishes with the
+  second, and has a second decision from the old page refused as
+  `decided`. **Written and not run here:** the request server cannot be
+  fetched into this sandbox. Its database half was rehearsed on PostgreSQL
+  19.0 with all 375 migrations, as the owner and as a stranger under
+  row-level security: the clock is one 32-character string both times, a
+  change moves it, the stranger is refused with `42501`, the owner's
+  decision is recorded. The first run of that workflow after this push is
+  the first time the route has met the real request server.
+  **Not done:** no browser pressed either button, so that a refusal
+  appears beside the form, and that the page fits at 320 pixels, were not
+  seen; nobody who speaks any of the twenty-seven languages has read a
+  sentence.

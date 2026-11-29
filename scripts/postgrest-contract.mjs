@@ -550,6 +550,53 @@ async function run() {
           const kept = await db.query('select revision_number, body_text, score_earned, feedback from public.assignment_submission_revisions where submission_id = $1', [submissionId]);
           expect(kept.rowCount === 1 && kept.rows[0].body_text === 'Contract answer' && Number(kept.rows[0].score_earned) === 8 && kept.rows[0].feedback === 'Contract feedback', `the marked version was not kept as it was marked: ${JSON.stringify(kept.rows)}`);
         }
+
+        // A learner's review, read by staff and decided. The staff queue sends
+        // back the row's clock as it read it, and the route refuses a review
+        // whose clock has moved. Every other check of that answers from a
+        // stand-in, which cannot say whether the request server writes one
+        // moment the same way twice: if it did not, every decision would be
+        // refused as "changed since it was read".
+        {
+          current = { pass: 'a learner’s review, read and decided', route: 'refusals here are provoked on purpose' };
+          const reviewId = (await db.query(
+            "insert into public.course_reviews (course_id, course_version_id, learner_profile_id, written_by, rating, body, visibility_state) values ($1, $2, $3, $4, 2, 'Contract review', 'pending') returning id",
+            [id.course, id.version, id.learnerProfile, id.learner],
+          )).rows[0].id;
+          const reviewNow = async () => (await db.query('select visibility_state, body, moderated_by from public.course_reviews where id = $1', [reviewId])).rows[0];
+          const waiting = async () => {
+            const reply = await fetch(`http://127.0.0.1:${port}/api/admin/course-reviews`, { headers: { cookie: people.owner.cookie }, signal: AbortSignal.timeout(120000) });
+            const json = await reply.json().catch(() => null);
+            return { status: reply.status, row: (json?.queue ?? []).find((r) => r.id === reviewId) ?? null };
+          };
+          const decide = async (payload) => {
+            const reply = await fetch(`http://127.0.0.1:${port}/api/admin/course-reviews`, { method: 'POST', headers: { cookie: people.owner.cookie, 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(120000) });
+            return { status: reply.status, json: await reply.json().catch(() => null) };
+          };
+          const heard = (reply) => `${reply.status} ${JSON.stringify(reply.json).slice(0, 200)}`;
+          const first = await waiting();
+          expect(first.status === 200 && first.row?.body === 'Contract review' && typeof first.row?.updatedAt === 'string', `the staff queue does not hold the review with its clock: ${first.status} ${JSON.stringify(first.row).slice(0, 200)}`);
+          const queuePage = (await (await fetch(`http://127.0.0.1:${port}/admin/course-reviews`, { headers: { cookie: people.owner.cookie } })).text()).replace(/<script[\s\S]*?<\/script>/g, '');
+          expect(queuePage.includes('Contract review') && queuePage.includes('Contract course') && queuePage.includes('Contract learner'), 'the staff queue page does not show the review, its course and who wrote it');
+          if (first.row?.updatedAt) {
+            // The learner changes it while it waits. What staff read is no longer what is there.
+            await db.query("update public.course_reviews set body = 'Contract review, changed' where id = $1", [reviewId]);
+            const stale = await decide({ reviewId, state: 'visible', read: first.row.updatedAt });
+            expect(stale.status === 409 && stale.json?.code === 'edited', `publishing a review changed since it was read should be refused as "edited"; got ${heard(stale)}`);
+            expect((await reviewNow()).visibility_state === 'pending', 'a review changed since it was read was decided all the same');
+            const second = await waiting();
+            expect(second.row?.body === 'Contract review, changed' && second.row?.updatedAt !== first.row.updatedAt, 'the queue does not show the changed review with a later clock');
+            // The clock as the queue gave it, sent straight back: the request server must write it the same way to the look.
+            const published = await decide({ reviewId, state: 'visible', read: second.row?.updatedAt });
+            expect(published.status === 200 && published.json?.ok === true, `publishing a review that is as it was read was refused: ${heard(published)}`);
+            const now = await reviewNow();
+            expect(now.visibility_state === 'visible' && now.moderated_by === id.owner && now.body === 'Contract review, changed', `the review was not published as it was read: ${JSON.stringify(now)}`);
+            const twice = await decide({ reviewId, state: 'withdrawn', note: 'Contract reason', read: second.row?.updatedAt });
+            expect(twice.status === 409 && twice.json?.code === 'decided', `deciding a review a second time from an old page should be refused as "decided"; got ${heard(twice)}`);
+            expect((await reviewNow()).visibility_state === 'visible', 'a decided review was decided again from an old page');
+            expect((await waiting()).row === null, 'a published review is still in the queue');
+          }
+        }
       }
       publish('Contract walk', [
         `${server}; ${pages.length} page loads, ${forwarded} requests forwarded to the request server, ${refusals.length} refused; ${switched.rowCount} switches turned on for the later passes.`,

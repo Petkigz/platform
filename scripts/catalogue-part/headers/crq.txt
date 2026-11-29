@@ -1,0 +1,51 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The staff queue of learner reviews, `/admin/course-reviews`: what the queue
+ * is and is not, what publishing and withdrawing do, how many wait, the
+ * facts beside each review, the field for a reason and the two decisions,
+ * what came of a decision, and a sentence for each way one is refused.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the other
+ * staff pages (`staff.`, `console.`, `pcon.`, `rreg.`). **Written by the
+ * people who built the site and read by no speaker.** Several of these
+ * sentences say what a member of staff can rely on: that a rating with no
+ * words is not here, that publishing counts a rating and withdrawing takes
+ * it out of the count, that the learner is shown the reason, that a review
+ * the learner changed after the page was loaded is not published, and that
+ * nothing here approves a course. A wrong one misdescribes a rule. Nothing
+ * here enforces one: the database and the route decide, whatever the
+ * sentence says.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}` and `{max}` arrive in the reader's digits and
+ * `{date}` as the reader's calendar writes a moment, with its zone; `{name}`
+ * and `{title}` are what somebody typed. `{flag}` is the name of a switch,
+ * which stays in Latin letters.
+ *
+ * A learner's "review", a "rating" and "withdrawn" are said as the course
+ * page says them to the learner (`cparts.rev…`), since the two pages
+ * describe one thing from its two sides. "Scholarly review", "staff", "the
+ * switch" and "load the page again" are said as `rreg.` and `switch.` say
+ * them. French puts a no-break space before `:` and `;`. Uzbek writes oʻ
+ * and gʻ with U+02BB. Thai has no full stops. Dari is the Persian with the
+ * words the older parts use in Afghanistan.
+ *
+ * Three sentences are copies, letter for letter, of what older parts say in
+ * every one of the languages: the eyebrow, "A learner" and "Working…". Two
+ * more are copies wherever the older sentence still agrees with the word
+ * for a review: "Waiting to be read" in all of them, and "Sent" in all but
+ * French, Hindi and Swahili, where the older one agreed with an
+ * application. They are copied rather than borrowed so that this part is
+ * whole on its own.
+ *
+ * Not here: what a learner wrote, a learner's name, a course's title and
+ * the reason a member of staff types are somebody's own words, in whatever
+ * language they were typed. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `crq.e…`
+ * sentences or not at all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/crq.txt`.
+ */

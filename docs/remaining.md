@@ -718,9 +718,14 @@ written: not a held draft, nothing.
   a grant that is recorded and not in force, about a last day, and about
   what a declaration bars; a person's name, a qualification's title, a
   subject and a recorded reason stay as written).
+  The same day, the staff queue of learner reviews,
+  `/admin/course-reviews` (`crq.`, 35 sentences, unreviewed; sentences
+  about what publishing and withdrawing do to a rating, and about a review
+  changed after it was read), and one sentence on the course page
+  rewritten in all twenty-seven because it was false (`cparts.revHeld`).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3553 sentences shown, 5.40%, and prints 5% where it
-  printed 6% (3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 3588 sentences shown, 5.35%, and prints 5% where it
+  printed 6% (3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
@@ -3227,3 +3232,14 @@ Also decided, and smaller: the author of a version can read that an approval
 of it was set aside (the publication gate tells them the same thing when they
 ask to publish); the reviewer, a learner and another reviewer of the same
 version cannot.
+
+7. **A learner's rating waits with their words** *(found 2026-11-29; not
+   decided here, only described truthfully)*. A rating with no words counts
+   at once. A rating sent with words is held whole until staff publish the
+   review, and a learner who adds words to a rating that already counted
+   takes it out of the average until then. That is how the database has
+   always behaved; the course page used to say otherwise and no longer
+   does. The other choice is that the rating counts at once and only the
+   words wait: a migration to `course_review_summary()` and to what a
+   withdrawal removes, and the old sentence back. Until somebody chooses,
+   a slow queue holds ratings as well as words.

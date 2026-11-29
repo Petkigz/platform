@@ -3355,7 +3355,7 @@ export const en = {
   'cparts.revAnon': 'A learner',
   'cparts.revMine': 'Your review',
   'cparts.revHeld':
-    'Your rating is counted. What you wrote is waiting for a person to read it, and will appear after that.',
+    'What you wrote is waiting for a person to read it. Until then it is not shown and your rating is not counted.',
   'cparts.revWithdrawn': 'Your review was withdrawn. You can write another one.',
   'cparts.revWithdrawnWhy': 'Reason given: {reason}',
   'cparts.revChoose': 'Choose a star rating first.',
@@ -4694,6 +4694,48 @@ export const en = {
   'rreg.done': 'Recorded.',
   'rreg.same': 'Nothing was changed: the register already said that.',
   'rreg.toReviews': 'Assign reviews',
+  'crq.eyebrow': 'Administration',
+  'crq.title': 'Learner reviews waiting to be read',
+  'crq.lede':
+    'What enrolled learners wrote about a course, held until a member of staff has read it. A rating with no words is not held and is not here. This is what learners thought of a course. It is not a scholarly review.',
+  'crq.rule':
+    'A review you publish is shown on the course page and its rating is counted. A review you withdraw is not shown and not counted, and the learner is shown your reason. Nobody can change what a learner wrote.',
+  'crq.flagOff':
+    'The switch {flag} is off, so nobody can write a new review. What is already waiting can still be decided.',
+  'crq.unread': 'The reviews could not be read just now. Nothing was changed. Try again in a moment.',
+  'crq.none': 'Nothing is waiting to be read.',
+  'crq.waiting': 'Waiting to be read: {count}',
+  'crq.order': 'The oldest is first.',
+  'crq.more':
+    'More are waiting than this page shows. Shown here, the oldest: {count}. Load the page again for the rest once these are decided.',
+  'crq.stars': 'Stars, out of {max}: {count}',
+  'crq.course': 'Course: {title}',
+  'crq.noCourse': 'The course could not be read',
+  'crq.by': 'Written by: {name}',
+  'crq.anon': 'A learner',
+  'crq.when': 'Sent: {date}',
+  'crq.words': 'What the learner wrote',
+  'crq.reasonLabel': 'Reason (needed to withdraw; the learner reads it)',
+  'crq.reasonHint': 'For example: it names another learner, or it advertises another service',
+  'crq.publish': 'Publish',
+  'crq.withdraw': 'Withdraw',
+  'crq.working': 'Working…',
+  'crq.published': 'Published. It is on the course page and its rating is counted.',
+  'crq.withdrawn': 'Withdrawn. It is not shown and not counted, and the learner can read the reason.',
+  'crq.foot':
+    'A learner’s review never decides whether a course is published, and nothing on this page approves a course.',
+  'crq.footLink': 'Scholarly reviews',
+  'crq.eSignedOut': 'Sign in again, then decide.',
+  'crq.eNotYours': 'Only staff decide what is published here. Nothing was changed.',
+  'crq.eReason': 'Write the reason first. A review is not withdrawn without one.',
+  'crq.eLong': 'That reason is too long. Longest allowed, in characters: {max}',
+  'crq.eGone': 'That review is no longer there. The learner may have removed it. Nothing was changed.',
+  'crq.eDecided': 'Somebody else has already decided this review. Nothing was changed. Load the page again.',
+  'crq.eEdited':
+    'The learner changed this review after this page was loaded. Nothing was published or withdrawn. Load the page again and read what it says now.',
+  'crq.eRefused': 'It was not recorded. Load the page again to see what is waiting.',
+  'crq.eUnsure':
+    'Nobody can say whether that was recorded. Load the page again and look before deciding it again.',
 } as const;
 
 export type MessageKey = keyof typeof en;

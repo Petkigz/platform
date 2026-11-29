@@ -17,6 +17,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { one, type Embedded } from './embed.ts';
+import { queueRefusalOf, type QueueDecision, type QueueFailure } from './review-queue.ts';
 
 export const REVIEW_BODY_MAX = 2000;
 export const RATING_MIN = 1;
@@ -46,7 +47,7 @@ export type CourseReview = {
 
 export type ReviewOutcome<T = undefined> =
   | { ok: true; value: T }
-  | { ok: false; status: number; error: string };
+  | { ok: false; status: number; error: string; state?: string | null };
 
 type SummaryRow = {
   average_rating: string | number;
@@ -64,6 +65,7 @@ type ReviewRow = {
   written_by: string;
   withdrawn_reason: string | null;
   created_at: string;
+  updated_at?: string | null;
   reviewer?: Embedded<{ display_name: string | null }>;
   courses?: Embedded<{ title: string; slug: string | null }>;
 };
@@ -97,19 +99,27 @@ export function validateReviewInput(input: { rating?: unknown; body?: unknown })
   return { ok: true, rating, body: body.length > 0 ? body : null };
 }
 
-/** Turn a database refusal into a status and a sentence a person can act on. */
+/**
+ * Turn a database refusal into a status and a sentence a person can act on.
+ *
+ * `state` is the five characters the database answered with (`42501`,
+ * `P0002`, `23514`), or null when the answer carried none: a gateway's page,
+ * a connection that went. A caller that says a refusal by name reads that,
+ * never the sentence (`queueRefusalOf()` in `review-queue.ts`).
+ */
 export function mapReviewError(error: { message: string; code?: string }): ReviewOutcome<never> {
   const message = error.message;
+  const state = typeof error.code === 'string' && error.code.length > 0 ? error.code : null;
   if (error.code === 'P0002' || /not found/i.test(message)) {
-    return { ok: false, status: 404, error: message };
+    return { ok: false, status: 404, error: message, state };
   }
   if (
     error.code === 'insufficient_privilege' ||
     /only review a course you are enrolled in|cannot review a course you wrote|only staff|sign in|learner profile/i.test(message)
   ) {
-    return { ok: false, status: 403, error: message };
+    return { ok: false, status: 403, error: message, state };
   }
-  return { ok: false, status: 409, error: message };
+  return { ok: false, status: 409, error: message, state };
 }
 
 export async function fetchReviewSummary(
@@ -281,7 +291,48 @@ export async function moderateReview(
   return { ok: true, value: undefined };
 }
 
-export type QueueReview = CourseReview & { courseTitle: string; courseSlug: string | null };
+/**
+ * Decide one held review, if it is still what was read.
+ *
+ * The row is looked at first. That it is not there is `gone` (the learner
+ * removed it, or it is not this reader's to see). That its clock is not the
+ * one sent is `decided` or `edited`. A look that failed is `refused`: nothing
+ * was asked for, so nothing changed.
+ */
+export async function decideHeldReview(
+  supabase: SupabaseClient,
+  decision: QueueDecision,
+): Promise<{ ok: true } | QueueFailure> {
+  const { data, error } = await supabase
+    .from('course_reviews')
+    .select('visibility_state, updated_at')
+    .eq('id', decision.reviewId)
+    .limit(1);
+  if (error) return { ok: false, code: 'refused' };
+  const row = ((data ?? []) as unknown as { visibility_state?: unknown; updated_at?: unknown }[])[0];
+  if (!row) return { ok: false, code: 'gone' };
+  if (row.updated_at !== decision.read) {
+    return { ok: false, code: row.visibility_state === 'pending' ? 'edited' : 'decided' };
+  }
+
+  const outcome = await moderateReview(supabase, {
+    reviewId: decision.reviewId,
+    state: decision.state,
+    note: decision.note,
+  });
+  if (outcome.ok) return { ok: true };
+  // No `state` at all is the library's own check: nothing was sent.
+  if (outcome.state === undefined) return { ok: false, code: 'refused' };
+  return queueRefusalOf({ message: outcome.error, state: outcome.state });
+}
+
+/**
+ * `updatedAt` is the row's own clock as it was read, to the microsecond and
+ * as text. It goes back with a decision so that a review the learner changed
+ * after staff read it is not published unread. `courseTitle` is null when the
+ * course could not be read; the page says so in the reader's language.
+ */
+export type QueueReview = CourseReview & { courseTitle: string | null; courseSlug: string | null; updatedAt: string | null };
 
 /** Held reviews, oldest first — the queue is worked in the order it arrived. */
 export async function fetchReviewQueue(
@@ -292,7 +343,7 @@ export async function fetchReviewQueue(
     .from('course_reviews')
     .select(
       'id, course_id, course_version_id, rating, body, visibility_state, ' +
-        'written_by, withdrawn_reason, created_at, ' +
+        'written_by, withdrawn_reason, created_at, updated_at, ' +
         'reviewer:learner_profiles!course_reviews_learner_profile_id_fkey(display_name), ' +
         'courses!course_reviews_course_id_fkey(title, slug)',
     )
@@ -313,7 +364,8 @@ export async function fetchReviewQueue(
     isMine: false,
     withdrawnReason: r.withdrawn_reason,
     createdAt: r.created_at,
-    courseTitle: one(r.courses)?.title ?? 'Unknown course',
+    courseTitle: one(r.courses)?.title ?? null,
     courseSlug: one(r.courses)?.slug ?? null,
+    updatedAt: typeof r.updated_at === 'string' ? r.updated_at : null,
   }));
 }

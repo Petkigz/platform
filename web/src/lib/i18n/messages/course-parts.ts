@@ -106,7 +106,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revSignIn': 'سجّل الدخول وسجّل في الدورة لتقييمها.',
     'cparts.revAnon': 'متعلّم',
     'cparts.revMine': 'تقييمك',
-    'cparts.revHeld': 'تقييمك بالنجوم محسوب. ما كتبته ينتظر أن يقرأه شخص، وسيظهر بعد ذلك.',
+    'cparts.revHeld': 'ما كتبته ينتظر أن يقرأه شخص. إلى ذلك الحين لا يظهر، ولا يُحتسب تقييمك بالنجوم.',
     'cparts.revWithdrawn': 'سُحب تقييمك. يمكنك كتابة تقييم آخر.',
     'cparts.revWithdrawnWhy': 'السبب المذكور: {reason}',
     'cparts.revChoose': 'اختر عدد النجوم أولًا.',
@@ -206,7 +206,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'ایک سیکھنے والا',
     'cparts.revMine': 'آپ کی رائے',
     'cparts.revHeld':
-      'آپ کی ریٹنگ شمار ہو چکی ہے۔ جو آپ نے لکھا وہ کسی شخص کے پڑھنے کا انتظار کر رہا ہے، اور اس کے بعد ظاہر ہو گا۔',
+      'جو آپ نے لکھا وہ کسی شخص کے پڑھنے کا انتظار کر رہا ہے۔ تب تک وہ ظاہر نہیں ہو گا اور آپ کی ریٹنگ شمار نہیں ہو گی۔',
     'cparts.revWithdrawn': 'آپ کی رائے واپس لے لی گئی۔ آپ دوسری رائے لکھ سکتے ہیں۔',
     'cparts.revWithdrawnWhy': 'بتائی گئی وجہ: {reason}',
     'cparts.revChoose': 'پہلے ستاروں کی ریٹنگ چنیں۔',
@@ -307,7 +307,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'یک یادگیرنده',
     'cparts.revMine': 'نظر شما',
     'cparts.revHeld':
-      'امتیاز شما شمرده شده است. آنچه نوشته‌اید منتظر است تا یک نفر آن را بخواند، و پس از آن نمایش داده می‌شود.',
+      'آنچه نوشته‌اید منتظر است تا یک نفر آن را بخواند. تا آن زمان نمایش داده نمی‌شود و امتیاز شما شمرده نمی‌شود.',
     'cparts.revWithdrawn': 'نظر شما برداشته شد. می‌توانید نظر دیگری بنویسید.',
     'cparts.revWithdrawnWhy': 'دلیل گفته‌شده: {reason}',
     'cparts.revChoose': 'نخست امتیاز ستاره‌ای را انتخاب کنید.',
@@ -407,7 +407,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'یک شاگرد',
     'cparts.revMine': 'نظر شما',
     'cparts.revHeld':
-      'نمرهٔ شما شمرده شده است. آنچه نوشته‌اید منتظر است تا یک نفر آن را بخواند، و پس از آن نمایش داده می‌شود.',
+      'آنچه نوشته‌اید منتظر است تا یک نفر آن را بخواند. تا آن زمان نمایش داده نمی‌شود و نمرهٔ شما شمرده نمی‌شود.',
     'cparts.revWithdrawn': 'نظر شما برداشته شد. می‌توانید نظر دیگری بنویسید.',
     'cparts.revWithdrawnWhy': 'دلیل گفته‌شده: {reason}',
     'cparts.revChoose': 'نخست نمرهٔ ستاره‌ای را انتخاب کنید.',
@@ -507,7 +507,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Bir öğrenci',
     'cparts.revMine': 'Sizin değerlendirmeniz',
     'cparts.revHeld':
-      'Puanınız sayıldı. Yazdıklarınız bir kişinin okumasını bekliyor ve ondan sonra görünecek.',
+      'Yazdıklarınız bir kişinin okumasını bekliyor. O zamana kadar görünmez ve puanınız sayılmaz.',
     'cparts.revWithdrawn': 'Değerlendirmeniz geri çekildi. Yeni bir değerlendirme yazabilirsiniz.',
     'cparts.revWithdrawnWhy': 'Belirtilen neden: {reason}',
     'cparts.revChoose': 'Önce yıldızlı bir puan seçin.',
@@ -608,7 +608,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Seorang peserta didik',
     'cparts.revMine': 'Ulasan Anda',
     'cparts.revHeld':
-      'Penilaian Anda sudah dihitung. Tulisan Anda menunggu dibaca seseorang, dan akan tampil setelah itu.',
+      'Tulisan Anda menunggu dibaca seseorang. Sampai saat itu tulisan tidak tampil dan penilaian Anda belum dihitung.',
     'cparts.revWithdrawn': 'Ulasan Anda ditarik. Anda dapat menulis ulasan lain.',
     'cparts.revWithdrawnWhy': 'Alasan yang diberikan: {reason}',
     'cparts.revChoose': 'Pilih penilaian bintang lebih dahulu.',
@@ -710,7 +710,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Seorang pelajar',
     'cparts.revMine': 'Ulasan anda',
     'cparts.revHeld':
-      'Penilaian anda telah dikira. Tulisan anda sedang menunggu dibaca oleh seseorang, dan akan dipaparkan selepas itu.',
+      'Tulisan anda sedang menunggu dibaca oleh seseorang. Sehingga itu, tulisan tidak dipaparkan dan penilaian anda belum dikira.',
     'cparts.revWithdrawn': 'Ulasan anda telah ditarik balik. Anda boleh menulis ulasan lain.',
     'cparts.revWithdrawnWhy': 'Sebab yang diberikan: {reason}',
     'cparts.revChoose': 'Pilih penilaian bintang dahulu.',
@@ -811,7 +811,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'একজন শিক্ষার্থী',
     'cparts.revMine': 'আপনার পর্যালোচনা',
     'cparts.revHeld':
-      'আপনার রেটিং গণনা করা হয়েছে। আপনার লেখা একজন মানুষের পড়ার অপেক্ষায় আছে, এবং তারপর প্রকাশিত হবে।',
+      'আপনার লেখা একজন মানুষের পড়ার অপেক্ষায় আছে। ততক্ষণ তা দেখানো হবে না এবং আপনার রেটিং গণনা করা হবে না।',
     'cparts.revWithdrawn': 'আপনার পর্যালোচনা প্রত্যাহার করা হয়েছে। আপনি আরেকটি লিখতে পারেন।',
     'cparts.revWithdrawnWhy': 'উল্লিখিত কারণ: {reason}',
     'cparts.revChoose': 'আগে তারকা রেটিং বেছে নিন।',
@@ -912,7 +912,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'एक शिक्षार्थी',
     'cparts.revMine': 'आपकी समीक्षा',
     'cparts.revHeld':
-      'आपकी रेटिंग गिन ली गई है। आपने जो लिखा है वह किसी व्यक्ति के पढ़ने की प्रतीक्षा में है, और उसके बाद दिखेगा।',
+      'आपने जो लिखा है वह किसी व्यक्ति के पढ़ने की प्रतीक्षा में है। तब तक वह नहीं दिखेगा और आपकी रेटिंग नहीं गिनी जाएगी।',
     'cparts.revWithdrawn': 'आपकी समीक्षा वापस ले ली गई। आप दूसरी समीक्षा लिख सकते हैं।',
     'cparts.revWithdrawnWhy': 'बताया गया कारण: {reason}',
     'cparts.revChoose': 'पहले सितारों वाली रेटिंग चुनें।',
@@ -1015,7 +1015,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Un apprenant',
     'cparts.revMine': 'Votre avis',
     'cparts.revHeld':
-      'Votre note est comptée. Ce que vous avez écrit attend qu’une personne le lise, et apparaîtra ensuite.',
+      'Ce que vous avez écrit attend qu’une personne le lise. D’ici là, il n’apparaît pas et votre note n’est pas comptée.',
     'cparts.revWithdrawn': 'Votre avis a été retiré. Vous pouvez en écrire un autre.',
     'cparts.revWithdrawnWhy': 'Raison indiquée : {reason}',
     'cparts.revChoose': 'Choisissez d’abord une note en étoiles.',
@@ -1118,7 +1118,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Un alumno',
     'cparts.revMine': 'Tu opinión',
     'cparts.revHeld':
-      'Tu valoración ya cuenta. Lo que escribiste espera a que una persona lo lea, y aparecerá después.',
+      'Lo que escribiste espera a que una persona lo lea. Hasta entonces no aparece y tu valoración no cuenta.',
     'cparts.revWithdrawn': 'Tu opinión fue retirada. Puedes escribir otra.',
     'cparts.revWithdrawnWhy': 'Motivo indicado: {reason}',
     'cparts.revChoose': 'Elige primero una valoración con estrellas.',
@@ -1220,7 +1220,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Um aluno',
     'cparts.revMine': 'A sua opinião',
     'cparts.revHeld':
-      'A sua avaliação já conta. O que escreveu está à espera de que uma pessoa o leia, e aparecerá depois disso.',
+      'O que escreveu está à espera de que uma pessoa o leia. Até lá, não aparece e a sua avaliação não conta.',
     'cparts.revWithdrawn': 'A sua opinião foi retirada. Pode escrever outra.',
     'cparts.revWithdrawnWhy': 'Motivo indicado: {reason}',
     'cparts.revChoose': 'Escolha primeiro uma avaliação em estrelas.',
@@ -1322,7 +1322,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Mwanafunzi',
     'cparts.revMine': 'Maoni yako',
     'cparts.revHeld':
-      'Tathmini yako imehesabiwa. Ulichoandika kinasubiri mtu akisome, na kitaonekana baada ya hapo.',
+      'Ulichoandika kinasubiri mtu akisome. Hadi hapo hakionekani na tathmini yako haihesabiwi.',
     'cparts.revWithdrawn': 'Maoni yako yameondolewa kwenye ukurasa. Unaweza kuandika mengine.',
     'cparts.revWithdrawnWhy': 'Sababu iliyotolewa: {reason}',
     'cparts.revChoose': 'Chagua kwanza tathmini ya nyota.',
@@ -1425,7 +1425,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': '’n Leerder',
     'cparts.revMine': 'Jou resensie',
     'cparts.revHeld':
-      'Jou gradering is getel. Wat jy geskryf het, wag dat ’n mens dit lees, en sal daarna verskyn.',
+      'Wat jy geskryf het, wag dat ’n mens dit lees. Tot dan verskyn dit nie en word jou gradering nie getel nie.',
     'cparts.revWithdrawn': 'Jou resensie is teruggetrek. Jy kan ’n ander een skryf.',
     'cparts.revWithdrawnWhy': 'Rede gegee: {reason}',
     'cparts.revChoose': 'Kies eers ’n stergradering.',
@@ -1515,7 +1515,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revSignIn': '登录并报名后即可为这门课程评分。',
     'cparts.revAnon': '一位学习者',
     'cparts.revMine': '你的评价',
-    'cparts.revHeld': '你的评分已计入。你写的文字正在等人阅读，之后才会显示。',
+    'cparts.revHeld': '你写的文字正在等人阅读。在那之前，它不会显示，你的评分也不计入。',
     'cparts.revWithdrawn': '你的评价已被撤下。你可以再写一条。',
     'cparts.revWithdrawnWhy': '给出的原因：{reason}',
     'cparts.revChoose': '请先选择星级评分。',
@@ -1603,7 +1603,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revSignIn': '登入並報名後即可為這門課程評分。',
     'cparts.revAnon': '一位學習者',
     'cparts.revMine': '你的評價',
-    'cparts.revHeld': '你的評分已計入。你寫的文字正在等人閱讀，之後才會顯示。',
+    'cparts.revHeld': '你寫的文字正在等人閱讀。在那之前，它不會顯示，你的評分也不計入。',
     'cparts.revWithdrawn': '你的評價已被撤下。你可以再寫一則。',
     'cparts.revWithdrawnWhy': '給出的原因：{reason}',
     'cparts.revChoose': '請先選擇星級評分。',
@@ -1703,7 +1703,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Một người học',
     'cparts.revMine': 'Nhận xét của bạn',
     'cparts.revHeld':
-      'Điểm đánh giá của bạn đã được tính. Lời bạn viết đang chờ một người đọc, và sẽ hiển thị sau đó.',
+      'Lời bạn viết đang chờ một người đọc. Cho đến lúc đó, nó chưa hiển thị và điểm đánh giá của bạn chưa được tính.',
     'cparts.revWithdrawn': 'Nhận xét của bạn đã bị gỡ xuống. Bạn có thể viết nhận xét khác.',
     'cparts.revWithdrawnWhy': 'Lý do được nêu: {reason}',
     'cparts.revChoose': 'Hãy chọn số sao trước.',
@@ -1801,7 +1801,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'ผู้เรียนคนหนึ่ง',
     'cparts.revMine': 'รีวิวของคุณ',
     'cparts.revHeld':
-      'คะแนนของคุณถูกนับแล้ว ข้อความที่คุณเขียนกำลังรอให้มีคนอ่าน และจะแสดงหลังจากนั้น',
+      'ข้อความที่คุณเขียนกำลังรอให้มีคนอ่าน จนกว่าจะถึงตอนนั้น ข้อความจะยังไม่แสดงและคะแนนของคุณจะยังไม่ถูกนับ',
     'cparts.revWithdrawn': 'รีวิวของคุณถูกถอนออก คุณเขียนรีวิวใหม่ได้',
     'cparts.revWithdrawnWhy': 'เหตุผลที่แจ้ง: {reason}',
     'cparts.revChoose': 'โปรดเลือกคะแนนดาวก่อน',
@@ -1904,7 +1904,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Isang mag-aaral',
     'cparts.revMine': 'Ang review mo',
     'cparts.revHeld':
-      'Nabilang na ang rating mo. Hinihintay pang mabasa ng isang tao ang isinulat mo, at lalabas ito pagkatapos niyon.',
+      'Hinihintay pang mabasa ng isang tao ang isinulat mo. Hanggang doon, hindi pa ito lalabas at hindi pa bibilangin ang rating mo.',
     'cparts.revWithdrawn': 'Binawi ang review mo. Puwede kang sumulat ng isa pa.',
     'cparts.revWithdrawnWhy': 'Ibinigay na dahilan: {reason}',
     'cparts.revChoose': 'Pumili muna ng rating na bituin.',
@@ -2007,7 +2007,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Bir oʻquvchi',
     'cparts.revMine': 'Sizning fikringiz',
     'cparts.revHeld':
-      'Bahoyingiz hisobga olindi. Yozganlaringiz bir kishi oʻqishini kutmoqda va shundan keyin koʻrinadi.',
+      'Yozganlaringiz bir kishi oʻqishini kutmoqda. Ungacha ular koʻrinmaydi va bahoyingiz hisobga olinmaydi.',
     'cparts.revWithdrawn': 'Fikringiz olib qoʻyildi. Boshqasini yozishingiz mumkin.',
     'cparts.revWithdrawnWhy': 'Koʻrsatilgan sabab: {reason}',
     'cparts.revChoose': 'Avval yulduzli bahoni tanlang.',
@@ -2109,7 +2109,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Бір оқушы',
     'cparts.revMine': 'Сіздің пікіріңіз',
     'cparts.revHeld':
-      'Бағаңыз есепке алынды. Жазғаныңыз бір адамның оқуын күтіп тұр, содан кейін көрсетіледі.',
+      'Жазғаныңыз бір адамның оқуын күтіп тұр. Оған дейін ол көрсетілмейді және бағаңыз есепке алынбайды.',
     'cparts.revWithdrawn': 'Пікіріңіз кері алынды. Басқасын жаза аласыз.',
     'cparts.revWithdrawnWhy': 'Көрсетілген себеп: {reason}',
     'cparts.revChoose': 'Алдымен жұлдызды бағаны таңдаңыз.',
@@ -2210,7 +2210,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Bir şagird',
     'cparts.revMine': 'Sizin rəyiniz',
     'cparts.revHeld':
-      'Qiymətiniz sayılıb. Yazdıqlarınız bir insanın oxumasını gözləyir və ondan sonra görünəcək.',
+      'Yazdıqlarınız bir insanın oxumasını gözləyir. O vaxta qədər onlar görünmür və qiymətiniz sayılmır.',
     'cparts.revWithdrawn': 'Rəyiniz geri götürülüb. Başqasını yaza bilərsiniz.',
     'cparts.revWithdrawnWhy': 'Göstərilən səbəb: {reason}',
     'cparts.revChoose': 'Əvvəlcə ulduzlu qiymət seçin.',
@@ -2312,7 +2312,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Як донишомӯз',
     'cparts.revMine': 'Фикри шумо',
     'cparts.revHeld':
-      'Баҳои шумо ба ҳисоб гирифта шуд. Навиштаи шумо интизори он аст, ки як нафар онро хонад, ва пас аз он намоён мешавад.',
+      'Навиштаи шумо интизори он аст, ки як нафар онро хонад. То он вақт он намоён намешавад ва баҳои шумо ба ҳисоб гирифта намешавад.',
     'cparts.revWithdrawn': 'Фикри шумо бозпас гирифта шуд. Шумо метавонед фикри дигар нависед.',
     'cparts.revWithdrawnWhy': 'Сабаби зикршуда: {reason}',
     'cparts.revChoose': 'Аввал баҳои ситорадорро интихоб кунед.',
@@ -2415,7 +2415,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Бир окуучу',
     'cparts.revMine': 'Сиздин пикириңиз',
     'cparts.revHeld':
-      'Бааңыз эсепке алынды. Жазганыңыз бир адамдын окуусун күтүп турат, андан кийин көрсөтүлөт.',
+      'Жазганыңыз бир адамдын окуусун күтүп турат. Ага чейин ал көрсөтүлбөйт жана бааңыз эсепке алынбайт.',
     'cparts.revWithdrawn': 'Пикириңиз кайра алынды. Башкасын жаза аласыз.',
     'cparts.revWithdrawnWhy': 'Көрсөтүлгөн себеп: {reason}',
     'cparts.revChoose': 'Адегенде жылдыздуу бааны тандаңыз.',
@@ -2517,7 +2517,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'Bir okuwçy',
     'cparts.revMine': 'Siziň pikiriňiz',
     'cparts.revHeld':
-      'Bahaňyz hasaba alyndy. Ýazanlaryňyz bir adamyň okamagyna garaşýar we şondan soň görkeziler.',
+      'Ýazanlaryňyz bir adamyň okamagyna garaşýar. Şoňa çenli olar görkezilmeýär we bahaňyz hasaba alynmaýar.',
     'cparts.revWithdrawn': 'Pikiriňiz yzyna alyndy. Başgasyny ýazyp bilersiňiz.',
     'cparts.revWithdrawnWhy': 'Görkezilen sebäp: {reason}',
     'cparts.revChoose': 'Ilki ýyldyzly bahany saýlaň.',
@@ -2622,7 +2622,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'ஒரு கற்பவர்',
     'cparts.revMine': 'உங்கள் கருத்து',
     'cparts.revHeld':
-      'உங்கள் மதிப்பீடு கணக்கில் சேர்க்கப்பட்டது. நீங்கள் எழுதியது ஒருவர் படிப்பதற்காகக் காத்திருக்கிறது; அதன் பின் தோன்றும்.',
+      'நீங்கள் எழுதியது ஒருவர் படிப்பதற்காகக் காத்திருக்கிறது. அதுவரை அது தோன்றாது; உங்கள் மதிப்பீடும் கணக்கில் சேர்க்கப்படாது.',
     'cparts.revWithdrawn': 'உங்கள் கருத்து திரும்பப் பெறப்பட்டது. நீங்கள் இன்னொன்றை எழுதலாம்.',
     'cparts.revWithdrawnWhy': 'கூறப்பட்ட காரணம்: {reason}',
     'cparts.revChoose': 'முதலில் நட்சத்திர மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.',
@@ -2725,7 +2725,7 @@ export const COURSE_PARTS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'cparts.revAnon': 'एक जना सिकारु',
     'cparts.revMine': 'तपाईंको समीक्षा',
     'cparts.revHeld':
-      'तपाईंको रेटिङ गनिएको छ। तपाईंले लेखेको कुरा एक जना मानिसले पढ्ने प्रतीक्षामा छ, र त्यसपछि देखिनेछ।',
+      'तपाईंले लेखेको कुरा एक जना मानिसले पढ्ने प्रतीक्षामा छ। त्यतिबेलासम्म त्यो देखिँदैन र तपाईंको रेटिङ गनिँदैन।',
     'cparts.revWithdrawn': 'तपाईंको समीक्षा फिर्ता लिइयो। तपाईं अर्को लेख्न सक्नुहुन्छ।',
     'cparts.revWithdrawnWhy': 'दिइएको कारण: {reason}',
     'cparts.revChoose': 'पहिले तारा रेटिङ छान्नुहोस्।',
