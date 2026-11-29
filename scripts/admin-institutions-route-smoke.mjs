@@ -466,41 +466,20 @@ try {
   named(await post(order), 502, 'unconfirmed', 'another number came back');
   state.answer = null;
 
-  // A database that does not have the migration yet. The request server says it has no such function, and the
-  // order is recorded as it was before: the list read, the count compared here, then the old question asked.
+  // A database that does not have the migration: the request server says it has no such function. The list is
+  // not read, the order is not asked for without the count, and nothing is said about falling back, because
+  // nothing falls back. The answer is the one for any answer this route cannot read: nobody is told it was recorded.
   state.database = 'old';
-  reply = await post(order);
-  assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, seats: 30 });
-  assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 2 });
-  assert.equal(asked('record_institution_seat_order').at(-2).payload.p_seen, 2);
-  assert.deepEqual(asked('record_institution_seat_order').at(-1).payload, { p_institution: I1, p_course: C1, p_seats: 30, p_invoice_reference: 'BR-2026-0041', p_reason: 'Paid by transfer on the 28th.', p_unit_price_minor: '50000', p_currency: 'UGX', p_note: 'For class 4.' });
-  assert.ok(logs.includes('migration 20261281169000 is not on this database'), 'falling back to two statements was not said in the log');
-  reply = await post({ ...order, institutionId: I2, seen: 0 });
-  assert.equal(reply.status, 200, reply.text);
-  // An order was recorded since the page was read: looked at, and not written.
-  for (const [label, over] of [['one fewer than there are', { seen: 1 }], ['one more than there are', { seen: 3 }], ['none where there are two', { seen: 0 }], ['one where there are none', { institutionId: I2, seen: 1 }]]) {
+  for (const over of [{}, { institutionId: I2, seen: 0 }, { seen: 1 }]) {
     reply = await post({ ...order, ...over });
-    named(reply, 409, 'changed', `old database: ${label}`); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 }, label);
-    assert.ok('p_seen' in asked('record_institution_seat_order').at(-1).payload, `${label}: the order was asked for without the count`);
+    named(reply, 502, 'unconfirmed', 'a database without the function');
+    assert.deepEqual(reply.did, { record_institution_seat_order: 1 }, 'the list was read, or the order asked for twice');
+    assert.ok('p_seen' in asked('record_institution_seat_order').at(-1).payload, 'the one question did not carry the count');
+    assert.ok(!reply.text.includes('schema cache') && !reply.text.includes('PGRST'), reply.text);
   }
-  // A look that was refused, or that could not be made, writes nothing.
-  for (const [look, status, code] of [['notAllowed', 403, 'not_allowed'], ['broken', 500, 'refused']]) {
-    state.seats = look;
-    reply = await post(order);
-    named(reply, status, code, `old database, the look: ${look}`); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 }, look);
-  }
-  state.seats = { enabled: true };
-  reply = await post(order);
-  named(reply, 500, 'refused', 'old database: a look that came back without the list'); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 });
-  state.seats = seats();
-  for (const [write, status, code] of [['closed', 409, 'closed'], ['notPublished', 409, 'not_published'], ['noInstitution', 404, 'institution_not_found'], ['notAllowed', 403, 'not_allowed'], ['other', 500, 'refused'], ['gateway', 502, 'unconfirmed']]) {
-    state.write = write;
-    reply = await post(order);
-    // An answer nobody could read is not "no such function": the order may have been written, and is not asked for again.
-    named(reply, status, code, `old database, recording: ${write}`); assert.equal(reply.did.record_institution_seat_order, write === 'gateway' ? 1 : 2, write);
-  }
-  state.write = 'ok'; state.database = 'new';
-  console.log('Institutions route: signed out refused with nothing asked; opening, deciding a claim, changing an administrator and recording an order each asked with exactly what was typed, the account taken from the address and never from the request; every field refused by name before the database is asked; a price in shillings sent as it was typed, in cents for a dollar, and as nothing when there is none; an order asked for once, with the number of orders the page saw, and refused by name when the database says the number has moved; a database without the migration looked at first and then asked as before; every refusal the database gave and a gateway’s page answered by name with none of the database’s words; an answer that does not say what was recorded is not reported as done.');
+  assert.ok(!logs.includes('is not on this database'), 'the route said it fell back to two statements');
+  state.database = 'new';
+  console.log('Institutions route: signed out refused with nothing asked; opening, deciding a claim, changing an administrator and recording an order each asked with exactly what was typed, the account taken from the address and never from the request; every field refused by name before the database is asked; a price in shillings sent as it was typed, in cents for a dollar, and as nothing when there is none; an order asked for once, with the number of orders the page saw, and refused by name when the database says the number has moved; a database without the function for it asked once and never the old way; every refusal the database gave and a gateway’s page answered by name with none of the database’s words; an answer that does not say what was recorded is not reported as done.');
 
   console.log('Institutions HTTP smoke passed. Not real Auth, RLS or any of the seven functions; nothing was opened, decided or recorded, no button was pressed in a browser, that the database compares the count under a lock is shown by its own tests and not here, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }

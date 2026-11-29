@@ -561,8 +561,8 @@ async function run() {
         // from a stand-in, which cannot say whether the request server writes
         // one moment the same way twice, takes the clock back as text for a
         // `timestamptz`, or finds the function by its four names: if it did
-        // not, every decision would be refused as "changed since it was
-        // read", or made by the older two statements without anybody knowing.
+        // not, every decision would be refused, as "changed since it was read"
+        // or for want of a function.
         {
           current = { pass: 'a learner’s review, read and decided', route: 'refusals here are provoked on purpose' };
           const reviewId = (await db.query(
@@ -592,7 +592,7 @@ async function run() {
             expect((await reviewNow()).visibility_state === 'pending', 'a review changed since it was read was decided all the same');
             const second = await waiting();
             expect(second.row?.body === 'Contract review, changed' && second.row?.updatedAt !== first.row.updatedAt, 'the queue does not show the changed review with a later clock');
-            // The clock as the queue gave it, sent straight back: the request server must write it the same way to the look.
+            // The clock as the queue gave it, sent straight back: the request server must hand the database the same moment.
             const published = await decide({ reviewId, state: 'visible', read: second.row?.updatedAt });
             expect(published.status === 200 && published.json?.ok === true, `publishing a review that is as it was read was refused: ${heard(published)}`);
             const now = await reviewNow();
@@ -641,10 +641,6 @@ async function run() {
           expect(mine.length === 1 && mine[0].code === '55000' && mine[0].message === 'institution:orders_changed' && mine[0].path.startsWith('/rpc/record_institution_seat_order'), `the one refusal was not the database’s: ${JSON.stringify(mine.map((r) => [r.path, r.status, r.code, r.message]))}`);
         }
 
-        // Neither route fell back to looking first and then writing: that is
-        // what it does when the request server says no function takes the
-        // arguments, which here would mean the names it sends are wrong.
-        expect(!logs.includes('is not on this database'), 'a route looked first and then wrote, as if migration 20261281169000 were not here');
       }
       publish('Contract walk', [
         `${server}; ${pages.length} page loads, ${forwarded} requests forwarded to the request server, ${refusals.length} refused; ${switched.rowCount} switches turned on for the later passes.`,

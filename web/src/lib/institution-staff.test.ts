@@ -17,8 +17,6 @@ import {
   SEATS_MAX,
   STAFF_ENGLISH,
   STAFF_OUTCOMES,
-  NO_SUCH_FUNCTION,
-  OLD_DATABASE_NOTE,
   STAFF_RAISED,
   STAFF_REASON_MAX,
   STAFF_REFUSAL_KEY,
@@ -153,7 +151,7 @@ test('who may do which is as the page draws it', () => {
   assert.match(page, /\{owner && \(\s*<section className="card pcon-open" data-idir-card="open">[\s\S]*?<OpenInstitution /u);
   assert.match(page, /\{owner && <AdminChange /u);
   assert.match(page, /\{owner && seats\.enabled && \(\s*<div className="idir-order">[\s\S]*?<RecordOrder\s/u);
-  // Nothing in the database stops an order being written twice, which is why the route looks first.
+  // Nothing unique in the database stops an order being written twice, which is why the count is sent and compared.
   assert.doesNotMatch(sql.record_institution_seat_order!, /invoice_reference\s*=|on conflict|for update/u);
 });
 
@@ -350,30 +348,17 @@ test('the route answers staff by name, and an order carries how many the page sa
   assert.match(block, /p_unit_price_minor: price\.price === null \? null : price\.price\.minor,\s*p_currency: price\.price === null \? null : price\.price\.currency,/u);
   // Every field is refused here before the database is asked anything.
   const record = block.slice(block.indexOf("if (action === 'recordSeats')"));
-  const firstAsk = record.search(/askStaff(?:OrMissing)?\(/u);
+  const firstAsk = record.indexOf('askStaff(');
   for (const fault of ['institution_not_found', 'not_published', 'seats', 'invoice', 'note', 'reason']) {
     const where = record.indexOf(`refuseStaff('${fault}')`);
     assert.ok(where !== -1 && where < firstAsk, fault);
   }
-  // The database is asked first, with the count, and compares it under its lock (20261281169000).
-  const asked = record.indexOf("askStaffOrMissing('record_institution_seat_order', { ...order, p_seen: seen })");
-  assert.ok(asked !== -1 && asked === firstAsk, 'the first thing asked is the order, with what the page saw');
-  // Only the request server saying it has no such function is taken for a database without the migration.
-  assert.match(block, /if \(asked\.error\?\.code === NO_SUCH_FUNCTION\) return \{ missing: true as const \};/u);
-  assert.equal(NO_SUCH_FUNCTION, 'PGRST202');
-  // Then, and only then, as before: the look, the comparison, the write, and a line in the log.
-  const old = record.indexOf('if (compared.missing) {');
-  const said = record.indexOf('console.warn(`institution: ${OLD_DATABASE_NOTE}`);');
-  const look = record.indexOf("askStaff('institution_seat_directory')");
-  const compare = record.indexOf("if (now !== seen) return refuseStaff('changed');");
-  const write = record.indexOf("askStaff('record_institution_seat_order', order)");
-  const otherwise = record.indexOf('} else {', write);
-  assert.ok(asked < old && old < said && said < look && look < compare && compare < write && write < otherwise, 'asked; if missing: said, look, compare, write');
-  assert.match(OLD_DATABASE_NOTE, /20261281169000 is not on this database/u);
-  // The order without the count is the same order.
-  assert.doesNotMatch(record.slice(record.indexOf('const order = {'), record.indexOf('};', record.indexOf('const order = {'))), /p_seen/u);
-  // An institution with no order is not in the list: that is none, not unknown.
-  assert.match(record, /const now = row === undefined \? 0 : row\.orders;/u);
+  // One request, with the count: the database compares it under its lock (20261281169000).
+  const asks = [...record.matchAll(/askStaff\('([a-z_]+)'/gu)].map((m) => m[1]);
+  assert.deepEqual(asks, ['record_institution_seat_order'], 'recording an order asks the database once, and looks at nothing first');
+  assert.match(record, /askStaff\('record_institution_seat_order', \{[^}]*p_note: note\.note,\s+p_seen: seen,\s+\}\)/u);
+  // Nothing here compares the count itself, reads the list, or has another way of asking.
+  assert.doesNotMatch(block, /institution_seat_directory|now !== seen|PGRST202|askStaffOrMissing/u);
   // The address is resolved here, and the id is never taken from the browser.
   assert.doesNotMatch(block, /body\.userId|body\.adminUserId/u);
   assert.match(block, /askStaff\('institution_admin_candidate', \{ p_email: email \}\)/u);

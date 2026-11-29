@@ -12584,7 +12584,8 @@ started: recitation correction, native apps, push notifications.
   asked again. The older application, which sends no such argument, is
   answered by the new functions through the default. The look-first half
   and its tests are to be removed once the migration is on every database
-  this is deployed against (`docs/remaining.md`).
+  this is deployed against (`docs/remaining.md`). *(Removed the same day,
+  after the hosted run: see "The 376th is on the hosted project" below.)*
   *Found on the way.* The request server answers HTTP 500 to the whole of
   SQLSTATE class 55 (PostgREST 16.6, `Error.hs`, read from its source; it
   does the same for P0002, which this repository raises in hundreds of
@@ -12630,7 +12631,8 @@ started: recitation correction, native apps, push notifications.
   `.github/workflows/supabase-test-376.yml`, the same kind as the fourteen
   before: the environment's approval, a pinned tree with exactly 376
   migrations, the CLI's dry run naming that one file, then the apply.
-  **Written, not run: it waits for the owner's approval.**
+  **Written, not run: it waits for the owner's approval.** *(Approved and
+  run the same day: see "The 376th is on the hosted project" below.)*
   *What is its own.* The migration replaces two functions by dropping
   them and making two with one more argument each. So the step compares
   eight lines with the database the suites run on: for each of the four
@@ -12678,3 +12680,62 @@ started: recitation correction, native apps, push notifications.
   **Not proved by it, then or later:** how the two functions behave on
   the hosted engine, on PostgREST or in the application. It decides no
   review and records no order.
+- **The 376th is on the hosted project, and the older half is out of the
+  application (2026-11-29).** The owner approved the environment ("done").
+  Run `46298259163`, "Apply Supabase test migration 376", every step
+  green: trigger commit `ffbe6c6` (empty), workflow commit `9ace1ff`, the
+  tree it checked out pinned at `986929b`. **The job is spent**: the
+  workflow's header says so, and its trigger words are never pushed again.
+  *Read afterwards* (connector, one SELECT, nothing written): PostgreSQL
+  17.11; 376 entries, 376 distinct, ending at `20261281169000`; the eight
+  lines exactly the facts file's `after`, digests included; on both
+  functions `anon` cannot execute, `authenticated` can, nothing granted to
+  `public`; no learner's review, no seat order, one institution, as
+  before. A second SELECT: the project has the two event triggers that
+  tell the request server to read the schema again (`pgrst_ddl_watch`,
+  `pgrst_drop_watch`, both enabled).
+  *Taken out, as the entries above said it would be.* With every database
+  this is deployed against holding the migration, the look-first half
+  went: `decideAfterLooking()` and `moderateReview()` in
+  `web/src/lib/reviews.ts`, the `PGRST202` branch of `decideHeldReview()`,
+  `askStaffOrMissing()` and the second way of recording in
+  `web/src/app/api/institution/route.ts`, and `NO_SUCH_FUNCTION` /
+  `OLD_DATABASE_NOTE` in both libraries. There is one way to decide a
+  review and one to record an order, each one request that says what was
+  read. **What that costs:** on a database without the migration the
+  request is refused (a decision 422 `refused`, an order 502
+  `unconfirmed`) and nothing is written; before, it went through the older
+  two statements. A database set up from this tree has all 376, and the
+  hosted one now does.
+  *Checks.* `review-queue.test.ts` (10 tests, seven about the older
+  database replaced by one: a missing function is a refusal, the row is
+  not looked at, nothing is asked twice, nothing is logged, and the
+  library's source has exactly one call of the function, with the clock);
+  `institution-staff.test.ts` (12; recording asks the database once and
+  the route reads no list first); `reviews.test.ts` (15; the three tests of
+  `moderateReview()` went with it: what they held, a reason trimmed, none
+  sent for publishing, and a missing or overlong reason never reaching
+  the database, is held by the queue's own tests and the smoke).
+  `npm test` 2990, nine fewer. Both smokes now play a database
+  without the function and require the refusal, one question, and no line
+  in the log; with the four removed files put back as they were, both
+  smokes failed (200 where a refusal was required) and so did two unit
+  tests. The contract walk no longer looks for the fallback's line in the
+  logs: nothing can write it.
+  *Three sentences in these notes checked, late.* "Five of the nine
+  changes to the migration were seen by only one of the suites and the
+  races": run again, both ways. The suites missed four (each lock
+  removed, `for update` in place of `for no key update`, the count
+  narrowed to the caller's own orders) and the races one (`<>` made `>`):
+  five, as written, and the migration was byte for byte the same
+  afterwards. "A price sent as text for a `bigint`": the route sends
+  `minor` as a string, and the walk reads `50000` back from the row.
+  "Twelve wrong migrations" in the job's test: counted, twelve.
+  **Not done:** neither function has been called on the hosted project,
+  by the application or by anybody: the job compared them with the tested
+  database and stopped there; `commerce.institutions` was off at the last
+  read; no browser has pressed either button. That the hosted request
+  server has read the new argument lists is inferred from its event
+  triggers, not seen. The suites alone do not see the count narrowed to
+  the caller's own orders (they record every order as one person); the
+  races do.

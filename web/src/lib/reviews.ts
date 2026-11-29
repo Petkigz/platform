@@ -17,7 +17,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { one, type Embedded } from './embed.ts';
-import { NO_SUCH_FUNCTION, OLD_DATABASE_NOTE, queueRefusalOf, type QueueDecision, type QueueFailure } from './review-queue.ts';
+import { queueRefusalOf, type QueueDecision, type QueueFailure } from './review-queue.ts';
 
 export const REVIEW_BODY_MAX = 2000;
 export const RATING_MIN = 1;
@@ -266,41 +266,20 @@ export async function canReviewCourse(
 }
 
 export type ModerationState = 'visible' | 'withdrawn';
-export async function moderateReview(
-  supabase: SupabaseClient,
-  args: { reviewId: string; state: ModerationState; note?: string },
-): Promise<ReviewOutcome> {
-  if (!args.reviewId) return { ok: false, status: 400, error: 'A review id is required.' };
-
-  const note = typeof args.note === 'string' ? args.note.trim() : '';
-  // Withdrawing removes a published opinion from the aggregate. Saying why is
-  // not paperwork; it is the sentence the author reads.
-  if (args.state === 'withdrawn' && !note) {
-    return { ok: false, status: 400, error: 'Withdrawing a review needs a written reason.' };
-  }
-  if (note.length > REVIEW_BODY_MAX) {
-    return { ok: false, status: 400, error: `Please keep the note under ${REVIEW_BODY_MAX} characters.` };
-  }
-
-  const { error } = await supabase.rpc('moderate_course_review', {
-    p_review_id: args.reviewId,
-    p_state: args.state,
-    p_note: note || null,
-  });
-  if (error) return mapReviewError(error);
-  return { ok: true, value: undefined };
-}
 
 /**
  * Decide one held review, if it is still what was read.
  *
- * The database is handed the row's clock as the page read it and compares it
- * under the row's lock (`20261281169000`): a review the learner changed is
- * `edited`, one somebody decided is `decided`, and neither is written.
+ * One request. The database is handed the row's clock as the page read it
+ * and compares it under the row's lock (`20261281169000`): a review the
+ * learner changed is `edited`, one somebody decided is `decided`, and neither
+ * is written. Nothing is looked at first and nothing is asked twice: until
+ * that migration was on the hosted project (2026-11-29) this looked and then
+ * wrote, two statements with the time between them left open, and there is
+ * no way of deciding a review here that does not say what was read.
  *
- * A database that does not have that migration yet is told by the request
- * server's own answer, before anything ran, and is then asked the way it was
- * before: `decideAfterLooking()`.
+ * A database without the migration has no function that takes the clock; the
+ * request server says so and the answer is `refused`. Nothing was changed.
  */
 export async function decideHeldReview(
   supabase: SupabaseClient,
@@ -314,48 +293,7 @@ export async function decideHeldReview(
     p_read: decision.read,
   });
   if (!error) return { ok: true };
-  if (error.code === NO_SUCH_FUNCTION) {
-    console.warn(`course reviews: ${OLD_DATABASE_NOTE}`);
-    return decideAfterLooking(supabase, decision);
-  }
   return queueRefusalOf({ message: error.message, state: error.code });
-}
-
-/**
- * The decision as it was made before `20261281169000`: look, then write.
- *
- * The row is looked at first. That it is not there is `gone` (the learner
- * removed it, or it is not this reader's to see). That its clock is not the
- * one sent is `decided` or `edited`. A look that failed is `refused`: nothing
- * was asked for, so nothing changed. Two statements: between them the review
- * can still change. To be removed once the migration is on every database
- * this is deployed against.
- */
-async function decideAfterLooking(
-  supabase: SupabaseClient,
-  decision: QueueDecision,
-): Promise<{ ok: true } | QueueFailure> {
-  const { data, error } = await supabase
-    .from('course_reviews')
-    .select('visibility_state, updated_at')
-    .eq('id', decision.reviewId)
-    .limit(1);
-  if (error) return { ok: false, code: 'refused' };
-  const row = ((data ?? []) as unknown as { visibility_state?: unknown; updated_at?: unknown }[])[0];
-  if (!row) return { ok: false, code: 'gone' };
-  if (row.updated_at !== decision.read) {
-    return { ok: false, code: row.visibility_state === 'pending' ? 'edited' : 'decided' };
-  }
-
-  const outcome = await moderateReview(supabase, {
-    reviewId: decision.reviewId,
-    state: decision.state,
-    note: decision.note,
-  });
-  if (outcome.ok) return { ok: true };
-  // No `state` at all is the library's own check: nothing was sent.
-  if (outcome.state === undefined) return { ok: false, code: 'refused' };
-  return queueRefusalOf({ message: outcome.error, state: outcome.state });
 }
 
 /**

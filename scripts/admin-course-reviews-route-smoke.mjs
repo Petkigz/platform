@@ -38,7 +38,6 @@ const uuid = (n) => `aaaaaaaa-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const R1 = uuid(1); const R2 = uuid(2);
 const READ1 = '2026-11-20T08:00:00.123456+00:00';
 const READ2 = '2026-11-21T09:30:00.654321+00:00';
-const LATER = '2026-11-29T10:05:00.000001+00:00';
 const row = (n, over = {}) => ({
   id: uuid(n), course_id: 'c-1', course_version_id: 'v-1', rating: 4, body: `Synthetic review ${n}`, visibility_state: 'pending',
   written_by: 'u-1', withdrawn_reason: null, created_at: '2026-11-20T08:00:00Z', updated_at: READ1,
@@ -86,7 +85,9 @@ const fake = createServer(async (req, res) => {
   if (path === '/rest/v1/rpc/setting_bool' && payload?.p_key === 'learning.reviews') return state.flag === 'broken' ? broken() : send(state.flag);
   if (path === '/rest/v1/course_reviews') {
     // The look before a decision asks for two columns of one row; the queue asks for the rest.
-    if (query.select === 'visibility_state,updated_at') return state.look === 'broken' ? broken() : send(state.look);
+    // Nothing should look at one row before deciding it any more. If something does, it is answered as a row that
+    // still waits, so that the old two statements would go through and be counted.
+    if (query.select === 'visibility_state,updated_at') return send(state.look);
     return state.queue === 'broken' ? broken() : send(state.queue.slice(0, Number(query.limit ?? 1000)));
   }
   if (path === '/rest/v1/rpc/moderate_course_review') {
@@ -290,37 +291,19 @@ try {
   }
   state.rpc = 'ok';
 
-  // A database that does not have the migration yet. The request server says it has no such function, and the
-  // decision is made as it was before: the row looked at, then the old question asked.
+  // A database that does not have the migration: the request server says it has no such function. That is a
+  // refusal. The row is not looked at, the decision is not asked for the old way, and nothing is said about
+  // falling back, because nothing falls back: the only way to decide a review says what was read.
   state.database = 'old';
-  reply = await post(good);
-  assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, state: 'visible' });
-  assert.equal(reply.looked, 1); assert.equal(reply.asked, 2);
-  assert.deepEqual(looks().at(-1).query, { select: 'visibility_state,updated_at', id: `eq.${R1}`, limit: '1' });
-  assert.deepEqual(decided().at(-2).payload, { p_review_id: R1, p_state: 'visible', p_note: null, p_read: READ1 });
-  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'visible', p_note: null });
-  assert.ok(logs.includes('migration 20261281169000 is not on this database'), 'falling back to two statements was not said in the log');
-  // The learner changed it after it was read; somebody else decided it; it is not there.
-  state.look = [{ visibility_state: 'pending', updated_at: LATER }];
-  reply = await post(good);
-  named(reply, 409, 'edited', 'old database: changed since it was read'); assert.equal(reply.looked, 1); assert.equal(reply.asked, 1);
-  state.look = [{ visibility_state: 'withdrawn', updated_at: LATER }];
-  reply = await post(good);
-  named(reply, 409, 'decided', 'old database: decided by somebody else'); assert.equal(reply.asked, 1);
-  state.look = [];
-  reply = await post(good);
-  named(reply, 404, 'gone', 'old database: no longer there'); assert.equal(reply.asked, 1);
-  state.look = 'broken';
-  reply = await post(good);
-  named(reply, 422, 'refused', 'old database: a look that failed'); assert.equal(reply.asked, 1);
-  state.look = [{ visibility_state: 'pending', updated_at: READ1 }];
-  for (const [rpc, status, code] of [['notStaff', 403, 'notYours'], ['gone', 404, 'gone'], ['reason', 422, 'reason'], ['other', 422, 'refused'], ['gateway', 502, 'unsure']]) {
-    state.rpc = rpc;
-    reply = await post(good);
-    // An answer nobody could read is not "no such function": the decision may have been made, and is not asked for again.
-    named(reply, status, code, `old database: ${rpc}`); assert.equal(reply.asked, rpc === 'gateway' ? 1 : 2, rpc);
+  for (const sent of [good, { ...good, state: 'withdrawn', note: 'Advertises another service.' }]) {
+    reply = await post(sent);
+    named(reply, 422, 'refused', `a database without the function: ${sent.state}`);
+    assert.equal(reply.looked, 0, 'the row was looked at: two statements again'); assert.equal(reply.asked, 1, 'asked a second time');
+    assert.ok('p_read' in decided().at(-1).payload, 'the one question did not carry the clock');
+    assert.ok(!reply.text.includes('schema cache') && !reply.text.includes('PGRST'), reply.text);
   }
-  state.rpc = 'ok'; state.database = 'new';
+  assert.ok(!logs.includes('is not on this database'), 'the route said it fell back to two statements');
+  state.database = 'new';
 
   // Reading the queue through the route.
   response = await request('/api/admin/course-reviews');
@@ -335,7 +318,7 @@ try {
   const unread = await response.text();
   assert.equal(JSON.parse(unread).code, 'unsure'); assert.ok(!unread.includes('SYNTHETIC'), unread);
   state.queue = two();
-  console.log('Queue route: signed out and not staff refused by name with the database not asked; a decision is one question carrying the clock that was read, with exactly what was sent, and a database without the migration is looked at first and then asked as before; no reason, a reason too long and a malformed request refused without asking; a review changed since it was read and one already decided each refused by name as the database found them, and on the older database with no decision asked for; four database refusals and a gateway’s page each answered by name with none of the database’s words; a queue that could not be read is a 502, not an empty list.');
+  console.log('Queue route: signed out and not staff refused by name with the database not asked; a decision is one question carrying the clock that was read, with exactly what was sent, and a database without the function for it is a refusal with the row not looked at and nothing asked twice; no reason, a reason too long and a malformed request refused without asking; a review changed since it was read and one already decided each refused by name as the database found them; four database refusals and a gateway’s page each answered by name with none of the database’s words; a queue that could not be read is a 502, not an empty list.');
 
   console.log('Course review queue HTTP smoke passed. Not real Auth, RLS or `moderate_course_review()`; nothing was published or withdrawn, no button was pressed in a browser, that the database compares the clock under a lock is shown by its own tests and not here, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }

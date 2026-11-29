@@ -12,15 +12,18 @@
 # database, the triggers as they were, and every learner's review, institution
 # and seat order as it was.
 #
-# Asked for by the owner on 2026-11-29 ("do the migration"), under the standing
-# "write the job .and continue". It starts only on a commit whose message
-# begins with the words in the `if` below; the environment then still requires
-# the owner's approval before the job, and so before any secret, is released.
-# One-time: once it has run, never push those words again.
+# SPENT: run 46298259163 applied it on 2026-11-29 (trigger commit ffbe6c6,
+# approved by the owner). Never run it again and never push its trigger words
+# again. Asked for by the owner on 2026-11-29 ("do the migration"), under the
+# standing "write the job .and continue". It starts only on a commit whose
+# message begins with the words in the `if` below; the environment then still
+# requires the owner's approval before the job, and so before any secret, is
+# released. One-time: once it has run, never push those words again.
 #
-# Like the steps before it, this one does not refuse a project that holds
-# accounts: the site is deployed. The application may be deployed before or
-# after it: it asks a database without the migration the old way.
+# Like the steps before it, this one did not refuse a project that holds
+# accounts: the site is deployed. When it ran, the application asked a
+# database without the migration the old way, so either could come first;
+# that older way has since been taken out of the application.
 #
 # The job checks out the commit this step was reviewed at (986929b,
 # which holds exactly the 376) and runs that tree's script, test and

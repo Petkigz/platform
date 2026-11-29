@@ -1229,27 +1229,27 @@ written: not a held draft, nothing.
   and `institution_seats.test.mjs`); any button in a browser; the page at
   320 pixels; a record looked up in real DNS (a person does that, and
   types what they found).
-  **Closed in the tree, not yet on the hosted project:** *an order written
+  **Closed, and on the hosted project since 2026-11-29:** *an order written
   down twice is twice the codes.* The form sends how many orders the
-  institution had, and since the 376th migration
-  (`20261281169000_compare_what_was_read_under_the_lock.sql`, written
-  2026-11-29 on the owner's "do the migration") the database compares that
-  count under the institution's lock: two presses that arrive together are
-  judged one after the other and the second is refused. Nothing in the
-  database is unique on an invoice reference, and rightly (one invoice can
-  pay for two courses). The same migration closes the same gap in the
-  staff queue of learner reviews. Its hosted job is written and waits for
-  the owner's approval (`docs/deploy/README.md`). **Until that job has
-  run**, the route finds the hosted database without the new argument,
-  looks first and then writes as it did before (two statements, with a line
-  in the log each time), and an order recorded twice in that window is put
-  right by hand; there is no page that removes an order. What the migration
-  does not stop: the same order recorded twice on purpose, from a page read
-  again in between. **To remove afterwards:** the look-first half of
-  `recordSeats` in `web/src/app/api/institution/route.ts` and
-  `decideAfterLooking()` in `web/src/lib/reviews.ts`, with their tests,
-  once the migration is on every database the application is deployed
-  against.
+  institution had, and the 376th migration
+  (`20261281169000_compare_what_was_read_under_the_lock.sql`, on the
+  owner's "do the migration") has the database compare that count under
+  the institution's lock: two presses that arrive together are judged one
+  after the other and the second is refused. Nothing in the database is
+  unique on an invoice reference, and rightly (one invoice can pay for two
+  courses). The same migration closes the same gap in the staff queue of
+  learner reviews. Its hosted job ran once, approved by the owner (run
+  `46298259163`; `docs/deploy/README.md`), and the look-first half the
+  application kept for a database without the migration was taken out the
+  same day: `recordSeats` and `decideHeldReview()` ask once, and a
+  database that has no function for the argument is a refusal, never the
+  older two statements. What the migration does not stop: the same order
+  recorded twice on purpose, from a page read again in between; there is
+  no page that removes an order. **Not seen:** either function called on
+  the hosted project. The job put them there and compared them line for
+  line with the tested database; it decided no review and recorded no
+  order, `commerce.institutions` is off there, and no browser has pressed
+  either button.
   **Not built:** no page shows a recorded price to anybody. The owner
   types it, the database keeps it, and neither this page nor the school's
   desk prints it (`seatPriceSentence()` is English and is called by no

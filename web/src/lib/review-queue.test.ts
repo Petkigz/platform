@@ -5,8 +5,6 @@ import test from 'node:test';
 import { en } from './i18n/messages/en.ts';
 import { CRQ } from './i18n/messages/crq.ts';
 import {
-  NO_SUCH_FUNCTION,
-  OLD_DATABASE_NOTE,
   QUEUE_REASON_MAX,
   QUEUE_REFUSALS,
   QUEUE_REFUSAL_KEY,
@@ -25,32 +23,29 @@ import { REVIEW_BODY_MAX, decideHeldReview, fetchReviewQueue, mapReviewError } f
 //   * a decision carries the clock that was read, and the database compares
 //     it under the row's lock (20261281169000): a review the learner changed
 //     is not published, and one somebody else decided is not decided again
-//   * a database without that migration is asked as before: looked at first,
-//     and not asked to decide what has changed
+//   * the decision is one request: nothing is looked at first, and nothing
+//     is asked a second time, whatever the answer
 //   * a refusal is a name, chosen from what the database really says
 //   * an answer nobody could read is never called a refusal, and never done
 //
-// None of this is the database: `supabase/tests/course_reviews.test.mjs` is.
-// And the look before the decision is a second statement, so two decisions
-// milliseconds apart can still both go through; nothing here shows otherwise.
+// None of this is the database: `supabase/tests/course_reviews.test.mjs` is,
+// and two decisions arriving together are
+// `supabase/tests/stale_read_lock_protocol.postgres.mjs`.
 // ---------------------------------------------------------------------------
 
 const ID = '0ca318e2-8b44-4a64-9b58-2af31ab941c7';
 const READ = '2026-11-29T10:00:00.123456+00:00';
-const LATER = '2026-11-29T10:05:00.654321+00:00';
 
 type Row = { visibility_state: string; updated_at: string | null };
 
 /**
- * A client that answers looks at `course_reviews` and calls, and records both.
- * `old` is a database without 20261281169000: a call that carries `p_read` is
- * answered as the request server answers for a function it does not have.
+ * A client that answers calls and records them, and records any look at a
+ * table: a decision that looks first is two statements again.
  */
 function desk(options: {
   rows?: Row[];
   readError?: { message: string; code?: string } | null;
   rpcError?: { message: string; code?: string } | null;
-  old?: boolean;
 }) {
   const seen: { table: string; select: string; filters: Record<string, unknown>; limit: number | null }[] = [];
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
@@ -68,9 +63,6 @@ function desk(options: {
     },
     rpc: async (fn: string, args: Record<string, unknown>) => {
       calls.push({ fn, args });
-      if (options.old && 'p_read' in args) {
-        return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.moderate_course_review(p_note, p_read, p_review_id, p_state) in the schema cache' } };
-      }
       return { data: null, error: options.rpcError ?? null };
     },
   } as any;
@@ -109,99 +101,35 @@ test('what the database found under the lock is said by name, and nothing is ask
   // The state alone is not enough to call it changed: only the two names are.
   assert.deepEqual(await answer({ message: 'something else in that state', code: '55000' }), { ok: false, code: 'refused' });
   assert.deepEqual(await answer({ message: 'JWT expired', code: 'PGRST301' }), { ok: false, code: 'signedOut' });
-  // No answer is not "no such function": nobody knows, and nothing is tried again.
+  // No answer at all: nobody knows, and nothing is tried again.
   assert.deepEqual(await answer({ message: 'TypeError: fetch failed' }), { ok: false, code: 'unsure' });
   assert.deepEqual(await answer({ message: '<html>Bad gateway</html>', code: '' }), { ok: false, code: 'unsure' });
   assert.deepEqual(await answer({ message: 'connection failure', code: '08006' }), { ok: false, code: 'unsure' });
-  // Another of the request server's refusals is not taken for a missing function either.
+  // The request server's own refusals of the request are refusals: nothing ran.
   assert.deepEqual(await answer({ message: 'Could not choose the best candidate function', code: 'PGRST203' }), { ok: false, code: 'refused' });
 });
 
-test('only the request server saying it has no such function sends the decision the old way, and the log says so', async () => {
-  const warned: string[] = [];
-  const warn = console.warn;
-  console.warn = (...parts: unknown[]) => { warned.push(parts.join(' ')); };
+test('a database that has no function for the clock is a refusal: nothing is looked at, nothing is asked the old way, and nothing is said in the log', async () => {
+  const missing = { code: 'PGRST202', message: 'Could not find the function public.moderate_course_review(p_note, p_read, p_review_id, p_state) in the schema cache' };
+  const logged: string[] = [];
+  const kept = { warn: console.warn, error: console.error };
+  console.warn = (...parts: unknown[]) => { logged.push(parts.join(' ')); };
+  console.error = (...parts: unknown[]) => { logged.push(parts.join(' ')); };
   try {
-    const old = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: READ }] });
-    assert.deepEqual(await decideHeldReview(old.client, decision()), { ok: true });
-    assert.equal(old.seen.length, 1); assert.equal(old.calls.length, 2);
-    assert.deepEqual(warned, [`course reviews: ${OLD_DATABASE_NOTE}`]);
-    const now = desk({});
-    assert.deepEqual(await decideHeldReview(now.client, decision()), { ok: true });
-    assert.equal(warned.length, 1, 'a database that compares the clock was logged as one that does not');
-  } finally { console.warn = warn; }
-  assert.equal(NO_SUCH_FUNCTION, 'PGRST202');
-  assert.match(OLD_DATABASE_NOTE, /20261281169000 is not on this database/u);
-});
-
-test('before the migration: a review that is still what was read is decided, after a look', async () => {
-  const { client, seen, calls } = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: READ }] });
-  assert.deepEqual(await decideHeldReview(client, decision()), { ok: true });
-  assert.equal(seen.length, 1);
-  assert.equal(seen[0]!.table, 'course_reviews');
-  assert.equal(seen[0]!.select, 'visibility_state, updated_at');
-  assert.deepEqual(seen[0]!.filters, { id: ID });
-  // Asked with the clock, told there is no such function, and asked as before.
-  assert.deepEqual(calls, [
-    { fn: 'moderate_course_review', args: { p_review_id: ID, p_state: 'visible', p_note: null, p_read: READ } },
-    { fn: 'moderate_course_review', args: { p_review_id: ID, p_state: 'visible', p_note: null } },
-  ]);
-
-  const withdrawn = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: READ }] });
-  assert.deepEqual(await decideHeldReview(withdrawn.client, decision({ state: 'withdrawn', note: 'Names another learner.' })), { ok: true });
-  assert.deepEqual(withdrawn.calls[1]!.args, { p_review_id: ID, p_state: 'withdrawn', p_note: 'Names another learner.' });
-});
-
-test('before the migration: a review the learner changed after it was read is not published, and the database is not asked to', async () => {
-  const { client, calls } = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: LATER }] });
-  assert.deepEqual(await decideHeldReview(client, decision()), { ok: false, code: 'edited' });
-  assert.equal(calls.length, 1); assert.ok('p_read' in calls[0]!.args);
-  // Nor is it withdrawn for a reason written about the words it used to hold.
-  const second = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: LATER }] });
-  assert.deepEqual(await decideHeldReview(second.client, decision({ state: 'withdrawn', note: 'Advertises.' })), { ok: false, code: 'edited' });
-  assert.equal(second.calls.length, 1);
-});
-
-test('before the migration: a review somebody else has decided is not decided again', async () => {
-  for (const state of ['visible', 'withdrawn']) {
-    const { client, calls } = desk({ old: true, rows: [{ visibility_state: state, updated_at: LATER }] });
-    assert.deepEqual(await decideHeldReview(client, decision()), { ok: false, code: 'decided' }, state);
-    assert.equal(calls.length, 1, state);
-  }
-});
-
-test('before the migration: the clock is compared as it was written, to the microsecond, and a row without one is never taken to agree', async () => {
-  // The same millisecond, another microsecond: a `Date` would call them equal.
-  const near = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: '2026-11-29T10:00:00.123457+00:00' }] });
-  assert.deepEqual(await decideHeldReview(near.client, decision()), { ok: false, code: 'edited' });
-  assert.equal(near.calls.length, 1);
-  const none = desk({ old: true, rows: [{ visibility_state: 'pending', updated_at: null }] });
-  assert.deepEqual(await decideHeldReview(none.client, decision()), { ok: false, code: 'edited' });
-  assert.equal(none.calls.length, 1);
-});
-
-test('before the migration: a review that is not there is gone, and a look that failed changes nothing', async () => {
-  const gone = desk({ old: true, rows: [] });
-  assert.deepEqual(await decideHeldReview(gone.client, decision()), { ok: false, code: 'gone' });
-  assert.equal(gone.calls.length, 1);
-  const broken = desk({ old: true, readError: { message: 'SYNTHETIC failure', code: 'XX000' } });
-  assert.deepEqual(await decideHeldReview(broken.client, decision()), { ok: false, code: 'refused' });
-  assert.equal(broken.calls.length, 1);
-});
-
-test('before the migration: what the database answers to the decision is said by name', async () => {
-  const rows = [{ visibility_state: 'pending', updated_at: READ }];
-  const answer = async (rpcError: { message: string; code?: string }) =>
-    decideHeldReview(desk({ old: true, rows, rpcError }).client, decision());
-  assert.deepEqual(await answer({ message: 'only staff may moderate a review', code: '42501' }), { ok: false, code: 'notYours' });
-  assert.deepEqual(await answer({ message: 'review not found', code: 'P0002' }), { ok: false, code: 'gone' });
-  assert.deepEqual(await answer({ message: 'withdrawing a review needs a written reason', code: '23514' }), { ok: false, code: 'reason' });
-  assert.deepEqual(await answer({ message: 'a review is published or withdrawn, not hidden', code: '23514' }), { ok: false, code: 'refused' });
-  assert.deepEqual(await answer({ message: 'JWT expired', code: 'PGRST301' }), { ok: false, code: 'signedOut' });
-  // No state at all: a gateway's page, a connection that went. Nobody knows.
-  assert.deepEqual(await answer({ message: 'TypeError: fetch failed' }), { ok: false, code: 'unsure' });
-  assert.deepEqual(await answer({ message: '<html>Bad gateway</html>', code: '' }), { ok: false, code: 'unsure' });
-  assert.deepEqual(await answer({ message: 'connection failure', code: '08006' }), { ok: false, code: 'unsure' });
+    for (const over of [{}, { state: 'withdrawn' as const, note: 'Names another learner.' }]) {
+      const { client, seen, calls } = desk({ rpcError: missing, rows: [{ visibility_state: 'pending', updated_at: READ }] });
+      assert.deepEqual(await decideHeldReview(client, decision(over)), { ok: false, code: 'refused' });
+      assert.equal(seen.length, 0, 'the row was looked at: the two statements are back');
+      assert.equal(calls.length, 1, 'the decision was asked for a second time, without the clock');
+      assert.ok('p_read' in calls[0]!.args);
+    }
+  } finally { console.warn = kept.warn; console.error = kept.error; }
+  assert.deepEqual(logged, []);
+  // The library has one way of deciding a review, and it says what was read.
+  const source = readFileSync(new URL('./reviews.ts', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//gu, '');
+  assert.equal([...source.matchAll(/\.rpc\('moderate_course_review'/gu)].length, 1);
+  assert.match(source, /\.rpc\('moderate_course_review', \{\s+p_review_id: decision\.reviewId,\s+p_state: decision\.state,\s+p_note: note \|\| null,\s+p_read: decision\.read,\s+\}\)/u);
+  assert.doesNotMatch(source, /PGRST202|decideAfterLooking|moderateReview/u);
 });
 
 test('the names are chosen from sentences the migration really has', () => {

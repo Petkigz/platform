@@ -15,10 +15,10 @@
  * Nothing in the database stops one invoice being written down twice: two
  * orders are two lots of codes. So a reply that cannot be trusted is never
  * called a failure, and a purchase carries how many orders the institution
- * had when the page was read (`seen`); the route looks again before it
- * writes and refuses when the number has moved (`changed`). The look and the
- * write are two statements, so this narrows the gap to the time between
- * them and does not close it.
+ * had when the page was read (`seen`); the database compares that under
+ * the institution's lock (migration `20261281169000`) and refuses when the
+ * number has moved (`changed`). One request: two presses that arrive
+ * together are judged one after the other.
  *
  * Kept free of queries and of the catalogue, so the forms in the browser can
  * import it.
@@ -110,11 +110,6 @@ const RAISED: Readonly<Record<string, StaffOutcome>> = {
   'institution:orders_changed': 'changed',
 };
 export const STAFF_RAISED: readonly string[] = Object.keys(RAISED);
-
-/** The request server's name for "no function takes those arguments": the database has not been given `20261281169000` yet. */
-export const NO_SUCH_FUNCTION = 'PGRST202';
-/** What the log says when an order fell back to looking first: the database does not compare the count yet. */
-export const OLD_DATABASE_NOTE = 'migration 20261281169000 is not on this database: looked first and then wrote, two statements';
 
 /** The index that keeps one short name to one institution that has not been removed. */
 export const CODE_INDEX = 'institutions_code_active_key';

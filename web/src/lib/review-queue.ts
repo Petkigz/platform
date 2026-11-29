@@ -21,25 +21,12 @@ import type { ModerationState } from './reviews.ts';
  * Publish, and published another that nobody had read. And two members of
  * staff with the same page open could decide one review twice, the second
  * silently undoing the first, its reason with it. A decision now carries the
- * row's `updated_at` as the page read it, and `decideHeldReview()` looks at
- * the row again first: a different clock is a refusal, `edited` while the
- * review still waits and `decided` once it does not.
- *
- * That look and the decision were two statements, not one, and between them
- * the same thing could still happen. Migration `20261281169000` closes it:
- * `moderate_course_review()` takes the clock and compares it under the row's
- * lock, and says `course_review:edited` or `course_review:decided`.
- * `decideHeldReview()` asks that way first. **Until that migration is on the
- * database being asked**, the request server answers that it has no such
- * function (`PGRST202`), and the look and the decision are made as before,
- * with a line in the log (`OLD_DATABASE_NOTE`). Once it is there, the look
- * and this paragraph's second half can go.
+ * row's `updated_at` as the page read it, and the database compares it under
+ * the row's lock (migration `20261281169000`): a different clock is a
+ * refusal, `course_review:edited` while the review still waits and
+ * `course_review:decided` once it does not. `decideHeldReview()` asks once
+ * and looks at nothing first.
  */
-
-/** The request server's name for "no function takes those arguments". */
-export const NO_SUCH_FUNCTION = 'PGRST202';
-/** What the log says when a write fell back to looking first: the database does not compare what was read yet. */
-export const OLD_DATABASE_NOTE = 'migration 20261281169000 is not on this database: looked first and then wrote, two statements';
 
 export const QUEUE_REFUSALS = [
   'signedOut', 'notYours', 'reason', 'long', 'gone', 'decided', 'edited', 'refused', 'unsure',

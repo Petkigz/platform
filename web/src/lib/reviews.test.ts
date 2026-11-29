@@ -7,7 +7,6 @@ import {
   fetchReviewQueue,
   fetchReviewSummary,
   mapReviewError,
-  moderateReview,
   REVIEW_BODY_MAX,
   validateReviewInput,
   writeReview,
@@ -254,38 +253,6 @@ test('the moderation queue asks only for held reviews, oldest first', async () =
   assert.equal(queue[0]?.courseTitle, 'Qur’an foundations');
   assert.equal(queue[0]?.courseSlug, 'quran-foundations');
   assert.equal(queue[0]?.isMine, false, 'a queue row must not claim to be the moderator’s own');
-});
-
-// ---------------------------------------------------------------------------
-// Moderating
-// ---------------------------------------------------------------------------
-
-test('withdrawing without a reason never reaches the database', async () => {
-  const { client, calls } = stubRpc({});
-  const result = await moderateReview(client, { reviewId: 'r1', state: 'withdrawn', note: '   ' });
-  assert.equal(result.ok, false);
-  assert.equal(calls.length, 0);
-});
-
-test('publishing sends no note and withdrawing trims its reason', async () => {
-  const { client, calls } = stubRpc({});
-  await moderateReview(client, { reviewId: 'r1', state: 'visible' });
-  await moderateReview(client, { reviewId: 'r2', state: 'withdrawn', note: '  Advertises another service.  ' });
-
-  assert.equal(calls[0]?.args.p_note, null);
-  assert.equal(calls[1]?.args.p_note, 'Advertises another service.');
-  assert.equal(calls[1]?.args.p_state, 'withdrawn');
-});
-
-test('an overlong moderation note is refused', async () => {
-  const { client, calls } = stubRpc({});
-  const result = await moderateReview(client, {
-    reviewId: 'r1',
-    state: 'withdrawn',
-    note: 'x'.repeat(REVIEW_BODY_MAX + 1),
-  });
-  assert.equal(result.ok, false);
-  assert.equal(calls.length, 0);
 });
 
 // ---------------------------------------------------------------------------

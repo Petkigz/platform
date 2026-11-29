@@ -33,8 +33,8 @@ export const dynamic = 'force-dynamic';
  * page had it). A review the learner changed since, or one somebody else has
  * decided since, is refused (`edited`, `decided`) instead of being published
  * unread or decided twice. The database compares it under the row's lock
- * since migration `20261281169000`; a database without that migration is
- * looked at first and then asked, two statements (`review-queue.ts`).
+ * (migration `20261281169000`), in the one request that decides; a database
+ * without that migration is a refusal (`review-queue.ts`).
  */
 
 const SAID: Record<QueueRefusal, string> = {
