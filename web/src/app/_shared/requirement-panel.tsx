@@ -31,6 +31,7 @@ export function RequirementPanel({
   requirements,
   subjects,
   blockedBecause,
+  approvalsSetAside = null,
   recountError,
   canRequire,
   canWaive,
@@ -39,6 +40,8 @@ export function RequirementPanel({
   requirements: ReviewRequirement[];
   subjects: SubjectAreaOption[];
   blockedBecause: string | null;
+  /** Approvals set aside by a suspension that this reader may see; see `VersionReviewState`. */
+  approvalsSetAside?: number | null;
   recountError: string | null;
   canRequire: boolean;
   canWaive: boolean;
@@ -128,6 +131,16 @@ export function RequirementPanel({
       )}
 
       {blockedBecause && <div className="notice warn">{blockedBecause}.</div>}
+
+      {approvalsSetAside !== null && approvalsSetAside > 0 && (
+        <div className="notice warn" data-approvals-set-aside={approvalsSetAside}>
+          {approvalsSetAside === 1
+            ? 'One approval of this version was set aside because the reviewer who gave it was suspended.'
+            : `${approvalsSetAside} approvals of this version were set aside because the reviewers who gave them were suspended.`}
+          {' '}What was set aside is not counted towards publishing, and stays set aside if
+          the reviewer is reinstated: the version needs a fresh review by another reviewer.
+        </div>
+      )}
 
       {requirements.length === 0 ? (
         <p className="empty">

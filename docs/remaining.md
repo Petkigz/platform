@@ -719,8 +719,9 @@ written: not a held draft, nothing.
   what a declaration bars; a person's name, a qualification's title, a
   subject and a recorded reason stay as written).
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3551 sentences shown, 5.41%, and prints 5% where it
-  printed 6% (3550 before the one sentence added to `ra.` that day); with the staff page for panels it was 5.57% of 3445, with
+  now counts 192 of 3553 sentences shown, 5.40%, and prints 5% where it
+  printed 6% (3550 before the one sentence added to `ra.` that day, 3551
+  before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
   3223. What those readers are shown did not get

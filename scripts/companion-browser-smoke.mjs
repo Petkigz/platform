@@ -514,7 +514,8 @@ try {
     // before a push when the number here is not the number it works out.)
     // (2026-11-29: 192 of 3550, which is 5% (5.41%), with the staff page for
     // the reviewer register. Nothing a Hausa reader is shown got smaller.
-    // 3551 later that day, one sentence more in `ra.`: still 5.41%.)
+    // 3551 later that day, one sentence more in `ra.`: still 5.41%; then
+    // 3553, two more for what a suspension does: 5.40%.)
     assert.ok(settings.includes('5%'), 'the language page does not show the lower number');
     assert.ok(!settings.includes('5% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
     assert.deepEqual(reader.pageErrors, []);

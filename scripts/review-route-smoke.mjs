@@ -166,7 +166,7 @@ try {
     '<p class="muted">If you sit on a scholarly panel, the cases waiting for your vote are on <a href="/panel">your panel page</a>.</p>',
     '<h3>Your place on the register</h3><span class="badge neutral">Waiting to be checked</span>',
     `<dt>Applied</dt><dd>${dayIn('en', '2026-11-01T09:00:00Z')}</dd>`, '<dt>Checked</dt><dd>Not yet. You cannot be assigned anything until a governance admin checks you.</dd>',
-    '<p class="meta">Until you are a verified reviewer, no course can be assigned to you, and no approval you give would let anything be published.</p>',
+    '<p class="meta" data-register-standing="not-active">Until you are a verified reviewer, no course can be assigned to you, and no approval you give would let anything be published.</p>',
     '<h3>What you are qualified for</h3><span class="badge neutral">2</span>',
     `<span class="register-facts"><span>Ijazah</span><bdi>إجازة في رواية حفص</bdi><bdi>Institute ${LONG}</bdi><bdi>Tajwid</bdi></span><span class="badge ok">Checked</span>`,
     // A kind with no word here is given none; a qualification with no title says so.
@@ -178,12 +178,13 @@ try {
     '<summary class="register-summary">Declare a conflict</summary>', '<option value="teacher_student">I taught them, or they taught me</option>',
     'placeholder="What the conflict is, in your own words" aria-label="Describe the conflict"',
     '<div class="n">2</div><div class="l">Awaiting you</div>', '<div class="n">1</div><div class="l">Closed</div>',
-    `<div class="card" data-review-assignment="offered"><div class="badges"><span class="badge neutral">Scholarly</span><span class="badge ">Offered</span></div><h3 dir="auto">أحكام الطهارة</h3><p class="meta">Assigned: ${dayIn('en', '2026-11-20T08:00:00Z')}</p><p class="meta">Due: ${momentIn('en', '2026-12-01T21:00:00Z')}</p><a class="btn secondary" href="/review/a1">View offer</a></div>`,
-    `<span class="badge neutral">Technical</span><span class="badge neutral">Completed</span></div><h3 dir="auto">Reading fluently ${LONG}</h3>`, '<p class="meta">Your decision: Revisions requested</p><a class="btn secondary" href="/review/a2">Open review</a>',
+    `<div class="card" data-review-assignment="offered"><div class="badges"><span class="badge neutral">Scholarly</span><span class="badge ">Offered</span></div><h3 dir="auto">أحكام الطهارة</h3><p class="meta">Assigned: ${dayIn('en', '2026-11-20T08:00:00Z')}</p><p class="meta">Due: ${momentIn('en', '2026-12-01T21:00:00Z')}</p></div>`,
+    `<span class="badge neutral">Technical</span><span class="badge neutral">Completed</span></div><h3 dir="auto">Reading fluently ${LONG}</h3>`, '<p class="meta">Your decision: Revisions requested</p></div>',
     '<span class="badge neutral">In progress</span></div><h3>Untitled</h3>',
     '<a href="/learn">Back to my learning</a>',
   ], 'English review page');
-  lacks(en, ['data-review-state', 'data-register="apply"', ...DATABASE_WORDS], 'English review page');
+  // Somebody not yet verified is given nothing to open: the database would show them nothing behind it (migration 375).
+  lacks(en, ['data-review-state', 'data-register="apply"', 'href="/review/a', 'View offer', 'Open review', ...DATABASE_WORDS], 'English review page');
   assert.match(htmlRoot(full), /lang="en"/);
   assert.ok(full.includes('<title>Review queue'), 'the tab is not named');
   // The deadline carries its zone: a server does not know the reader's clock.
@@ -204,7 +205,7 @@ try {
     '<summary class="register-summary">أفصح عن تعارض</summary>', '<option value="authorship" selected="">أنا كتبته</option><option value="financial">قد أربح منه</option>',
     `<div class="n">${digitIn('ar', 2)}</div><div class="l">بانتظارك</div>`, `<div class="n">${digitIn('ar', 1)}</div><div class="l">مغلقة</div>`,
     '<span class="badge neutral">علمية</span><span class="badge ">معروضة</span></div><h3 dir="auto">أحكام الطهارة</h3>', `<p class="meta">تاريخ التكليف: ${dayIn('ar', '2026-11-20T08:00:00Z')}</p>`, `<p class="meta">موعد التسليم: ${momentIn('ar', '2026-12-01T21:00:00Z')}</p>`,
-    '<a class="btn secondary" href="/review/a1">اطّلع على العرض</a>', '<p class="meta">قرارك: طُلبت تعديلات</p><a class="btn secondary" href="/review/a2">افتح المراجعة</a>',
+    '<p class="meta">قرارك: طُلبت تعديلات</p></div>',
     '<span class="badge neutral">قيد التنفيذ</span></div><h3>بلا عنوان</h3>', '<a href="/learn">العودة إلى تعلّمي</a>',
   ], 'Arabic review page');
   lacks(ar, [...ENGLISH, ...DATABASE_WORDS], 'Arabic review page');
@@ -220,6 +221,38 @@ try {
   has(uz, ['<h1>Taqriz navbati</h1>', '<h3>Roʻyxatdagi oʻrningiz</h3>', 'ishlar <a href="/panel">kengashingiz sahifasida</a> turibdi.', '<option value="other">Boshqa narsa</option>'], 'Uzbek review page');
 
   has(inner(await page('/review', { cookie, 'accept-language': 'ha' })), ['<div class="container section review-page" lang="en" dir="ltr">', '<h1>Review queue</h1>'], 'held-language review page');
+
+  // ------------------------------------ verified, and suspended (migration 375)
+  // A verified reviewer is the one reader who is given something to open.
+  Object.assign(state.rows.profile, { reviewer_status: 'active', verified_at: '2026-11-06T09:00:00Z', verified_by: STAFF });
+  let verified = inner(await page('/review', { cookie, 'accept-language': 'en' }));
+  has(verified, [
+    '<h3>Your place on the register</h3><span class="badge ok">Verified reviewer</span>',
+    `</p><a class="btn secondary" href="/review/a1">View offer</a></div>`,
+    '<p class="meta">Your decision: Revisions requested</p><a class="btn secondary" href="/review/a2">Open review</a>',
+  ], 'verified reviewer');
+  lacks(verified, ['data-register-standing', 'Until you are a verified reviewer', 'You are suspended'], 'verified reviewer');
+  verified = inner(await page('/review', { cookie, 'accept-language': 'ar' }));
+  has(verified, ['<a class="btn secondary" href="/review/a1">اطّلع على العرض</a>', '<p class="meta">قرارك: طُلبت تعديلات</p><a class="btn secondary" href="/review/a2">افتح المراجعة</a>'], 'verified reviewer in Arabic');
+
+  // Suspended: told what the suspension did, in their language, and given the list with nothing behind it.
+  state.rows.profile.reviewer_status = 'suspended';
+  const SUSPENDED = 'You are suspended as a reviewer. The reviews you had open were cancelled, the courses assigned to you are closed to you, and the approvals you gave do not count until another reviewer has reviewed those courses again.';
+  let suspended = inner(await page('/review', { cookie, 'accept-language': 'en' }));
+  has(suspended, ['<span class="badge neutral">Suspended</span>', `<p class="meta" data-register-standing="suspended">${SUSPENDED}</p>`, 'data-review-assignment="offered"', '<div class="n">2</div><div class="l">Awaiting you</div>'], 'suspended reviewer');
+  lacks(suspended, ['Until you are a verified reviewer', 'href="/review/a', 'View offer', 'Open review', ...DATABASE_WORDS], 'suspended reviewer');
+  suspended = inner(await page('/review', { cookie, 'accept-language': 'ar' }));
+  has(suspended, ['<p class="meta" data-register-standing="suspended">أنت موقوف عن المراجعة. أُلغيت المراجعات التي كانت مفتوحة لديك، وأُغلقت أمامك الدورات التي كُلِّفت بها، ولا تُحتسب الموافقات التي أعطيتها حتى يراجع مراجع آخر تلك الدورات من جديد.</p>'], 'suspended reviewer in Arabic');
+  lacks(suspended, ['href="/review/a', SUSPENDED, ...ENGLISH], 'suspended reviewer in Arabic');
+  suspended = inner(await page('/review', { cookie, 'accept-language': 'th' }));
+  has(suspended, ['data-register-standing="suspended">คุณถูกระงับจากการเป็นผู้ตรวจทาน '], 'suspended reviewer in Thai');
+  // No longer reviewing is the older sentence, and nothing to open either.
+  state.rows.profile.reviewer_status = 'inactive';
+  const stopped = inner(await page('/review', { cookie, 'accept-language': 'en' }));
+  has(stopped, ['<p class="meta" data-register-standing="not-active">Until you are a verified reviewer, no course can be assigned to you, and no approval you give would let anything be published.</p>'], 'no longer reviewing');
+  lacks(stopped, ['href="/review/a', 'You are suspended'], 'no longer reviewing');
+  state.rows = fresh();
+  console.log('Review page standing: a verified reviewer is given the link to each review; somebody waiting to be checked, suspended or no longer reviewing is given the list and no link (each had one, to a page the database now shows them nothing on); a suspended reviewer is told what the suspension did in English, Arabic and Thai.');
 
   // ------------------------------------------------- not on the register
   state.register = 'off';

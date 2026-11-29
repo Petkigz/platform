@@ -215,6 +215,34 @@ export async function fetchAssignment(
   };
 }
 
+/**
+ * Where the register holds the reader, when the assignment is theirs.
+ *
+ * `null` is an assignment given to somebody else (staff and the author can
+ * open the page too). Since 20261281168000 a reviewer the register does not
+ * hold as active reads nothing of the version or its review records, so the
+ * page has to know this before it describes a course it was not given as one
+ * that could not be read.
+ */
+export async function fetchMyStandingOn(
+  supabase: SupabaseClient,
+  userId: string,
+  assignmentId: string,
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('content_review_assignments')
+    .select('id, reviewer_profiles!inner ( user_id, reviewer_status )')
+    .eq('id', assignmentId)
+    .eq('reviewer_profiles.user_id', userId)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+  const profile = one((data as unknown as { reviewer_profiles: Embedded<{ reviewer_status: string }> }).reviewer_profiles);
+  // An assignment that is theirs with a status that could not be read is not "active".
+  return typeof profile?.reviewer_status === 'string' ? profile.reviewer_status : 'unknown';
+}
+
 export type ReviewOutcome<T> =
   | { ok: true; value: T }
   | { ok: false; code: 'rejected' | 'forbidden'; message: string; state?: string | null };
@@ -437,6 +465,63 @@ export async function fetchPendingVersions(
     courseSlug: one(r.courses)?.slug ?? '',
     submittedBy: r.created_by,
   }));
+}
+
+/**
+ * A version whose approval was set aside when its reviewer was suspended, and
+ * which is now short of what publication asks for (20261281168000).
+ */
+export type AwaitingReReview = {
+  id: string;
+  versionNumber: number;
+  courseTitle: string;
+  courseSlug: string;
+  /** `submitted`, `approved` or `published`: a published one is still published. */
+  status: string;
+  approvalsStanding: number;
+  approvalsSetAside: number;
+  approvalsRequired: number;
+  openRequirements: number;
+  /** Reviews offered, accepted or in progress: somebody has been asked already. */
+  openReviews: number;
+  /** Decisions that returned or rejected it. Nothing moves an approved or published version by itself. */
+  decisionsAgainst: number;
+  setAsideAt: string | null;
+};
+
+/** What `versions_awaiting_re_review()` answered, read without trusting its shape. */
+export function awaitingReReviewOf(data: unknown): AwaitingReReview[] {
+  if (!Array.isArray(data)) return [];
+  const count = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0);
+  const rows: AwaitingReReview[] = [];
+  for (const item of data) {
+    if (typeof item !== 'object' || item === null) continue;
+    const r = item as Record<string, unknown>;
+    if (typeof r.courseVersionId !== 'string' || r.courseVersionId === '') continue;
+    rows.push({
+      id: r.courseVersionId,
+      versionNumber: count(r.versionNumber),
+      courseTitle: typeof r.courseTitle === 'string' ? r.courseTitle : '',
+      courseSlug: typeof r.courseSlug === 'string' ? r.courseSlug : '',
+      status: typeof r.versionStatus === 'string' ? r.versionStatus : '',
+      approvalsStanding: count(r.approvalsStanding),
+      approvalsSetAside: count(r.approvalsSetAside),
+      approvalsRequired: count(r.approvalsRequired),
+      openRequirements: count(r.openRequirements),
+      openReviews: count(r.openReviews),
+      decisionsAgainst: count(r.decisionsAgainst),
+      setAsideAt: typeof r.setAsideAt === 'string' ? r.setAsideAt : null,
+    });
+  }
+  return rows;
+}
+
+/** For staff. A read that failed throws: an empty list would say nothing needs a fresh review. */
+export async function fetchAwaitingReReview(supabase: SupabaseClient): Promise<AwaitingReReview[]> {
+  const { data, error } = await supabase.rpc('versions_awaiting_re_review');
+  if (error) throw new Error(error.message);
+  if (!Array.isArray(data)) throw new Error('versions_awaiting_re_review() did not answer with a list');
+  return awaitingReReviewOf(data);
 }
 
 export async function assignReviewer(

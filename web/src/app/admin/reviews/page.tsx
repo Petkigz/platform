@@ -4,8 +4,10 @@ import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import {
   fetchAssignableReviewers,
+  fetchAwaitingReReview,
   fetchPendingVersions,
   fetchSubjectOptions,
+  type AwaitingReReview,
 } from '@/lib/review';
 import { fetchVersionReviewState } from '@/lib/review-requirements';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
@@ -28,6 +30,13 @@ export const dynamic = 'force-dynamic';
  * and the dropdown below does not say who is. Governance staff may also waive a
  * requirement here, which is the only way a version whose subject has no authorised
  * reviewer ever publishes — and it needs the reason in writing.
+ *
+ * Since 20261281168000 a second list sits above the first: versions whose
+ * approval was set aside when its reviewer was suspended. An approved or a
+ * published version is not "submitted", so without this list nobody could give
+ * it to another reviewer, and nothing would say that a course people are
+ * learning from is waiting for a fresh review. A published version stays
+ * published throughout; taking it down is a decision for a person.
  */
 export default async function AdminReviewsPage() {
   if (!isSupabaseConfigured()) redirect('/');
@@ -62,6 +71,18 @@ export default async function AdminReviewsPage() {
     versions.map((v) => fetchVersionReviewState(supabase, v.id)),
   );
 
+  // Read on its own: a list that could not be read is said to be unread, not
+  // shown as "nothing is waiting for a fresh review".
+  let awaiting: AwaitingReReview[] | null = null;
+  try {
+    awaiting = await fetchAwaitingReReview(supabase);
+  } catch (error) {
+    console.error(`admin reviews: the versions awaiting a fresh review could not be read: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  const setAside = new Map((awaiting ?? []).map((row) => [row.id, row]));
+  // A submitted version is in the list below, with its own form; the rest have nowhere else to be assigned from.
+  const elsewhere = (awaiting ?? []).filter((row) => row.status !== 'submitted');
+
   return (
     <div className="container section">
       <p className="eyebrow">
@@ -95,6 +116,49 @@ export default async function AdminReviewsPage() {
         </div>
       )}
 
+      {awaiting === null && (
+        <div className="notice error" role="alert" style={{ marginTop: '1.5rem' }} data-rereview="unread">
+          Whether any course is waiting for a fresh review could not be read. Load the page again before
+          treating the list below as complete.
+        </div>
+      )}
+
+      {awaiting !== null && awaiting.length > 0 && (
+        <section data-rereview="list">
+          <div className="outline-h" style={{ marginTop: '1.75rem' }}>
+            <h3>Waiting for a fresh review</h3>
+            <span className="badge warn">{awaiting.length}</span>
+          </div>
+          <p className="muted">
+            A reviewer who approved these was suspended afterwards, so that approval was set aside and no
+            longer counts. Each needs a review by another verified reviewer. A course that is already
+            published stays published in the meantime; retiring it is your decision, not something a
+            review does.
+          </p>
+          {elsewhere.map((row) => (
+            <div className="card" key={row.id} style={{ marginBottom: '1rem' }} data-rereview-version={row.status}>
+              <div className="outline-h" style={{ marginTop: 0 }}>
+                <h3 style={{ margin: 0 }} dir="auto">{row.courseTitle || 'A course whose title could not be read'}</h3>
+                <span className="badge neutral">Version {row.versionNumber}</span>
+                <span className={`badge ${row.status === 'published' ? 'warn' : 'neutral'}`}>
+                  {row.status === 'published' ? 'Published, and still published' : 'Approved, not published'}
+                </span>
+              </div>
+              {row.courseSlug ? <p className="meta" style={{ marginTop: '0.5rem' }}>/{row.courseSlug}</p> : null}
+              <ReReviewFacts row={row} />
+              <AssignForm versionId={row.id} courseTitle={row.courseTitle} reviewers={reviewers} />
+            </div>
+          ))}
+          {elsewhere.length < awaiting.length && (
+            <p className="muted" data-rereview="below">
+              {awaiting.length - elsewhere.length === 1
+                ? 'One more is a submitted version, marked in the list below.'
+                : `${awaiting.length - elsewhere.length} more are submitted versions, marked in the list below.`}
+            </p>
+          )}
+        </section>
+      )}
+
       <div className="outline-h" style={{ marginTop: '1.75rem' }}>
         <h3>Submitted for review</h3>
       </div>
@@ -118,6 +182,7 @@ export default async function AdminReviewsPage() {
             <p className="meta" style={{ marginTop: '0.5rem' }}>
               /{v.courseSlug}
             </p>
+            {setAside.has(v.id) ? <ReReviewFacts row={setAside.get(v.id)!} /> : null}
             <AssignForm
               versionId={v.id}
               courseTitle={v.courseTitle}
@@ -140,6 +205,7 @@ export default async function AdminReviewsPage() {
                     requirements={states[i].requirements}
                     subjects={subjectOptions}
                     blockedBecause={states[i].blockedBecause}
+                    approvalsSetAside={states[i].approvalsSetAside}
                     recountError={states[i].recountError}
                     canRequire={isGovernance}
                     canWaive={isGovernance}
@@ -168,5 +234,39 @@ export default async function AdminReviewsPage() {
         <Link href="/admin">Back to feature flags</Link>
       </p>
     </div>
+  );
+}
+
+/** Where a version with an approval set aside stands, in numbers the database gave. */
+function ReReviewFacts({ row }: { row: AwaitingReReview }) {
+  return (
+    <ul className="muted" style={{ margin: '0.5rem 0 0.75rem', paddingInlineStart: '1.25rem' }} data-rereview-facts>
+      <li>
+        {row.approvalsSetAside === 1 ? '1 approval was set aside' : `${row.approvalsSetAside} approvals were set aside`} because
+        the reviewer was suspended. {row.approvalsStanding} of the {row.approvalsRequired} needed still{' '}
+        {row.approvalsStanding === 1 ? 'stands' : 'stand'}.
+      </li>
+      {row.openRequirements > 0 && (
+        <li>
+          {row.openRequirements === 1 ? '1 review requirement is' : `${row.openRequirements} review requirements are`} open
+          again, and {row.openRequirements === 1 ? 'needs' : 'need'} a reviewer authorised for the subject.
+        </li>
+      )}
+      {row.openReviews > 0 ? (
+        <li data-rereview-open>
+          {row.openReviews === 1 ? 'A fresh review has been given and is still open.' : `${row.openReviews} fresh reviews have been given and are still open.`}
+        </li>
+      ) : (
+        <li data-rereview-open="none">Nobody has been given a fresh review yet.</li>
+      )}
+      {row.decisionsAgainst > 0 && (
+        <li data-rereview-against>
+          <strong>
+            {row.decisionsAgainst === 1 ? 'A reviewer has returned or rejected this version.' : `${row.decisionsAgainst} reviewers have returned or rejected this version.`}
+          </strong>{' '}
+          {row.status === 'published' ? 'It is still published: nothing takes it down but you.' : 'It has not been moved.'}
+        </li>
+      )}
+    </ul>
   );
 }

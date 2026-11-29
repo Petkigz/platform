@@ -127,6 +127,10 @@ export default async function ReviewPage() {
   }
 
   const { assignments, entry, subjects } = read;
+  // Somebody the register does not hold as active reads neither the courses
+  // they were given nor their review records (20261281168000), so there is
+  // nothing behind a card to open. The list itself is still theirs to see.
+  const mayOpen = entry?.reviewer.status === 'active';
   const pending = assignments.filter((a) => a.status === 'offered' || a.status === 'accepted' || a.status === 'in_progress');
   const day = (value: string | null | undefined) => formatDay(shown.code, value) || '—';
 
@@ -134,7 +138,7 @@ export default async function ReviewPage() {
     applyHead: t('review.applyHead'), notOn: t('review.notOn'), applyWhy: t('review.applyWhy'), bioLabel: t('review.bioLabel'),
     apply: t('review.apply'), working: t('review.working'),
     placeHead: t('review.placeHead'), applied: t('review.applied'), checked: t('review.checked'), checkedBy: t('review.checkedBy'),
-    notChecked: t('review.notChecked'), notActive: t('review.notActive'),
+    notChecked: t('review.notChecked'), notActive: t('review.notActive'), suspended: t('review.suspended'),
     qualHead: t('review.qualHead'), qualNone: t('review.qualNone'), untitled: t('review.untitled'), qualRule: t('review.qualRule'),
     qualRecord: t('review.qualRecord'), qualKind: t('review.qualKind'), qualSubject: t('review.qualSubject'), noSubjects: t('review.noSubjects'),
     qualTitle: t('review.qualTitle'), qualTitleHint: t('review.qualTitleHint'), qualBy: t('review.qualBy'), qualByHint: t('review.qualByHint'),
@@ -198,9 +202,11 @@ export default async function ReviewPage() {
                   {due ? <p className="meta">{t('review.due', { date: due })}</p> : null}
                   {decision ? <p className="meta">{t('review.yourDecision', { decision: t(decision) })}</p> : null}
 
-                  <Link href={`/review/${a.id}`} className="btn secondary">
-                    {a.status === 'offered' ? t('review.viewOffer') : t('review.open')}
-                  </Link>
+                  {mayOpen ? (
+                    <Link href={`/review/${a.id}`} className="btn secondary">
+                      {a.status === 'offered' ? t('review.viewOffer') : t('review.open')}
+                    </Link>
+                  ) : null}
                 </div>
               );
             })}

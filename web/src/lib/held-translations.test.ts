@@ -543,8 +543,9 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // (Fifty-nine more on 2026-11-28: the desk an institution's administrators make and withdraw codes at (`/institution/seats`).)
   // (Ninety-nine more on 2026-11-29: the staff page for scholarly panels (`/admin/panels`).)
   // (One hundred and five more on 2026-11-29: the staff page for the reviewer register.)
-  assert.equal(unwrittenKeys.length, 3279);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('rreg.')).length, 105);
+  // (Two more that day, for what a suspension does: one in `rreg.`, one in `review.`.)
+  assert.equal(unwrittenKeys.length, 3281);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('rreg.')).length, 106);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('pcon.')).length, 99);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('seat.')).length, 59);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('iadm.')).length, 64);
@@ -553,7 +554,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('console.')).length, 44);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('staff.')).length, 89);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('ra.')).length, 54);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('review.')).length, 96);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('review.')).length, 97);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('panel.')).length, 45);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tpub.')).length, 7);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('ask.')).length, 29);
@@ -758,7 +759,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 3551 sentences, which is 5%. Nothing holds a floor under
+  // 192 of 3553 sentences, which is 5%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -838,7 +839,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 3551);
+    assert.equal(coverageOf(code).total, 3553);
     assert.equal(coverageOf(code).percent, 5, code);
   }
   // The browser check of the language page types this number, and twice

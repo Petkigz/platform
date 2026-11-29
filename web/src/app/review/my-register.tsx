@@ -193,7 +193,10 @@ export function MyRegister({
           ) : null}
         </dl>
 
-        {reviewer.status !== 'active' && <p className="meta">{words.notActive}</p>}
+        {/* Suspended is not "not yet verified": it cancelled their reviews and set their approvals aside (20261281168000). */}
+        {reviewer.status === 'suspended'
+          ? <p className="meta" data-register-standing="suspended">{words.suspended}</p>
+          : reviewer.status !== 'active' && <p className="meta" data-register-standing="not-active">{words.notActive}</p>}
       </div>
 
       <div className="card" data-register="qualifications">

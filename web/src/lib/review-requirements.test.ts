@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -394,6 +395,41 @@ test('the panel shows the recount, not a second opinion', async () => {
   assert.match(state.blockedBecause ?? '', /no reviewer authorised for that subject/);
 
   assert.equal(stub.rpcCalls[0]?.fn, 'refresh_review_requirements');
+});
+
+test('approvals set aside by a suspension are counted for the version asked about, and a failed read is not a zero', async () => {
+  // Migration 375: staff and the version's author may read the record.
+  const two = stubState({ ...STATE_SPECS, review_approvals_set_aside: { data: [{ decision_id: 'd-1' }, { decision_id: 'd-2' }] } });
+  assert.equal((await fetchVersionReviewState(two.client, VERSION)).approvalsSetAside, 2);
+  const asked = two.tables.find((call) => call.table === 'review_approvals_set_aside');
+  assert.ok(asked, 'the record was not asked for');
+  assert.equal(asked.select, 'decision_id');
+  assert.deepEqual(asked.filters, [{ kind: 'eq', column: 'course_version_id', value: VERSION }]);
+
+  // Nothing readable is none that this reader may see.
+  assert.equal((await fetchVersionReviewState(stubState(STATE_SPECS).client, VERSION)).approvalsSetAside, 0);
+
+  // A read that failed is unknown, and the rest of the panel still stands.
+  const broken = stubState({ ...STATE_SPECS, review_approvals_set_aside: { data: null, error: { message: 'SYNTHETIC failure' } } });
+  const state = await fetchVersionReviewState(broken.client, VERSION);
+  assert.equal(state.approvalsSetAside, null);
+  assert.equal(state.requirements.length, 3);
+});
+
+test('the panel says an approval was set aside only when there is one, and says what that means', () => {
+  const panel = readFileSync(new URL('../app/_shared/requirement-panel.tsx', import.meta.url), 'utf8');
+  assert.match(panel, /approvalsSetAside !== null && approvalsSetAside > 0 && \(\s*<div className="notice warn" data-approvals-set-aside=\{approvalsSetAside\}>/u);
+  assert.match(panel, /One approval of this version was set aside because the reviewer who gave it was suspended\./u);
+  assert.match(panel, /stays set aside if\s+the reviewer is reinstated: the version needs a fresh review by another reviewer\./u);
+  // Each page that shows the panel hands it the count.
+  for (const [path, from] of [
+    ['../app/admin/reviews/page.tsx', 'states[i]'],
+    ['../app/review/[assignmentId]/page.tsx', 'reviewState'],
+    ['../app/teach/[courseId]/page.tsx', 'reviewState'],
+  ] as const) {
+    const page = readFileSync(new URL(path, import.meta.url), 'utf8');
+    assert.ok(page.includes(`approvalsSetAside={${from}.approvalsSetAside}`), path);
+  }
 });
 
 test('checks are listed latest per kind, with the history kept', async () => {

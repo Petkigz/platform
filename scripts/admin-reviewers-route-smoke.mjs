@@ -261,6 +261,8 @@ try {
     // Counts follow a colon. One person is barred, by two declarations.
     '<div class="notice" data-rreg-state="read"><p class="panel-facts"><strong>Waiting to be checked: 2</strong><span>Verified reviewers: 1</span><span>Barred by a declaration: 1</span><span>Subjects: 2</span></p></div>',
     '<ul class="muted pcon-small rreg-rules"><li>Recording somebody as a verified reviewer is what checking them means.',
+    // What a suspension does is said before anybody chooses it (migration 375).
+    '<li data-rreg-rule="suspends">Suspending somebody cancels the reviews they have open, closes the courses they were assigned, and sets aside every approval they gave: those courses need a fresh review by another reviewer before they can be published. A course already published stays published. Reinstating them later does not bring any of this back.</li>',
     '<li>The document behind a qualification is not shown on any screen.', '<li>A subject can be granted only to a verified reviewer who has a checked qualification in it.', '<li>Two answers let this reviewer be assigned again:',
     '<nav class="rreg-groups" aria-label="Reviewer register"><a class="btn tiny " aria-current="page" data-rreg-group="all" href="/admin/reviewers">Everybody</a><a class="btn tiny ghost" data-rreg-group="waiting" href="/admin/reviewers?show=waiting">Waiting to be checked</a><a class="btn tiny ghost" data-rreg-group="verified" href="/admin/reviewers?show=verified">Verified</a><a class="btn tiny ghost" data-rreg-group="closed" href="/admin/reviewers?show=closed">Suspended or no longer reviewing</a></nav>',
     '<p class="panel-facts pcon-foot"><a href="/admin/reviews">Assign reviews</a><a href="/admin">Administration</a></p>',
@@ -376,6 +378,7 @@ try {
     '<option value="under_assessment">قيد التقييم</option><option value="accepted">سُمع، وليس مانعًا</option><option value="resolved">تم الحل</option></select>',
     '<h2 dir="auto">مراجع بلا اسم</h2>', '<strong data-rreg-status="true">متقدّم</strong>', '<dt>تم التحقق</dt><dd>ليس بعد</dd>', '<h3>الإفصاحات: 0</h3><p class="muted">لم يُفصَح عن شيء.</p>',
     '<a href="/admin/reviews">إسناد المراجعات</a><a href="/admin">الإدارة</a>',
+    '<li data-rreg-rule="suspends">إيقاف شخص يُلغي المراجعات المفتوحة لديه، ويُغلق أمامه الدورات التي كُلِّف بها، ويُنحّي كل موافقة أعطاها: تحتاج تلك الدورات إلى مراجعة جديدة من مراجع آخر قبل أن تُنشر. الدورة المنشورة من قبل تبقى منشورة. وإعادته لاحقًا لا تُرجع شيئًا من ذلك.</li>',
   ], 'Arabic register');
   lacks(text(ar), [...ENGLISH, ...DATABASE_WORDS], 'the text of the Arabic register');
 

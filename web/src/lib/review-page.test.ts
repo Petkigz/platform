@@ -60,7 +60,7 @@ const SUBJECT = '11111111-1111-4111-8111-111111111111';
 const SAME_WORD = new Set(['es review.ctPersonal', 'fil review.ctPersonal', 'vi review.qtIjazah', 'fil review.qtIjazah']);
 
 test('review. is written in every language the dashboard is', () => {
-  assert.equal(KEYS.length, 96);
+  assert.equal(KEYS.length, 97);
   assert.deepEqual(Object.keys(REVIEW).sort(), [...LANGUAGES].sort());
   for (const code of LANGUAGES) {
     const own = REVIEW[code];

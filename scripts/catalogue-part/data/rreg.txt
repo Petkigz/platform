@@ -35,6 +35,7 @@
 سجّله
 جارٍ العمل…
 تسجيل شخص مراجعًا موثَّقًا هو معنى التحقق منه. في المرة الأولى يُسجَّل أنك تحققت منه ومتى؛ وإعادته لاحقًا لا تغيّر ذلك. إيقافه أو إنهاء مراجعته يحتاج إلى سبب مكتوب. ولا يمكن إرجاع أحد إلى حالة المتقدّم.
+إيقاف شخص يُلغي المراجعات المفتوحة لديه، ويُغلق أمامه الدورات التي كُلِّف بها، ويُنحّي كل موافقة أعطاها: تحتاج تلك الدورات إلى مراجعة جديدة من مراجع آخر قبل أن تُنشر. الدورة المنشورة من قبل تبقى منشورة. وإعادته لاحقًا لا تُرجع شيئًا من ذلك.
 المؤهلات: {count}
 لم يُسجَّل شيء بعد.
 شهادة
@@ -141,6 +142,7 @@
 درج کریں
 کام جاری ہے…
 کسی کو تصدیق شدہ جائزہ لینے والا درج کرنا ہی اس کی جانچ ہے۔ پہلی بار یہ درج ہوتا ہے کہ آپ نے اس کی جانچ کی اور کب؛ بعد میں بحال کرنے سے یہ نہیں بدلتا۔ معطل کرنے یا اس کا جائزہ لینا ختم کرنے کے لیے تحریری وجہ لازم ہے۔ کسی کو واپس درخواست گزار نہیں بنایا جا سکتا۔
+کسی کو معطل کرنے سے اس کے کھلے جائزے منسوخ ہو جاتے ہیں، اسے سونپے گئے کورس اس کے لیے بند ہو جاتے ہیں، اور اس کی دی ہوئی ہر منظوری الگ رکھ دی جاتی ہے: شائع ہونے سے پہلے ان کورسوں کا کسی دوسرے جائزہ لینے والے سے نیا جائزہ لازم ہے۔ جو کورس پہلے سے شائع ہے وہ شائع رہتا ہے۔ بعد میں بحال کرنے سے ان میں سے کچھ واپس نہیں آتا۔
 اہلیتیں: {count}
 ابھی کچھ درج نہیں۔
 سرٹیفکیٹ
@@ -247,6 +249,7 @@
 ثبت کنید
 در حال انجام…
 ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.
+تعلیق یک نفر بازبینی‌های باز او را لغو می‌کند، دوره‌هایی را که به او واگذار شده بود به روی او می‌بندد، و هر تأییدی را که داده کنار می‌گذارد: آن دوره‌ها پیش از انتشار به بازبینی تازه‌ای از سوی بازبین دیگری نیاز دارند. دوره‌ای که پیش‌تر منتشر شده منتشر می‌ماند. بازگرداندن او در آینده هیچ‌یک از این‌ها را برنمی‌گرداند.
 صلاحیت‌ها: {count}
 هنوز چیزی ثبت نشده است.
 گواهی
@@ -353,6 +356,7 @@
 ثبت کنید
 در حال اجرا…
 ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.
+تعلیق یک نفر بازبینی‌های باز او را لغو می‌کند، کورس‌هایی را که به او سپرده شده بود به روی او می‌بندد، و هر تأییدی را که داده کنار می‌گذارد: آن کورس‌ها پیش از نشر به بازبینی تازه‌ای از سوی بازبین دیگری نیاز دارند. کورسی که پیش‌تر نشر شده نشرشده می‌ماند. بازگرداندن او در آینده هیچ‌یک از این‌ها را برنمی‌گرداند.
 صلاحیت‌ها: {count}
 هنوز چیزی ثبت نشده است.
 تصدیق‌نامه
@@ -459,6 +463,7 @@ Neden. Askıya almak ya da değerlendiriciliğine son vermek için gereklidir.
 Kaydet
 Çalışıyor…
 Birini doğrulanmış değerlendirici olarak kaydetmek, onu kontrol etmek demektir. İlk seferde onu sizin kontrol ettiğiniz ve ne zaman ettiğiniz kaydedilir; sonradan yeniden göreve almak bunu değiştirmez. Askıya almak ya da değerlendiriciliğine son vermek yazılı bir neden ister. Kimse başvuran durumuna geri alınamaz.
+Birini askıya almak açık değerlendirmelerini iptal eder, ona verilen kursları ona kapatır ve verdiği her onayı bir kenara ayırır: o kursların yayımlanabilmesi için başka bir değerlendiricinin yeni bir değerlendirmesi gerekir. Daha önce yayımlanmış bir kurs yayımda kalır. Onu sonradan yeniden göreve almak bunların hiçbirini geri getirmez.
 Yeterlilikler: {count}
 Henüz bir şey kaydedilmedi.
 Sertifika
@@ -565,6 +570,7 @@ Alasan. Wajib untuk menangguhkannya atau mengakhiri tugasnya meninjau.
 Catat
 Sedang diproses…
 Mencatat seseorang sebagai peninjau terverifikasi itulah arti memeriksanya. Pada kali pertama, tercatat bahwa Anda yang memeriksanya dan kapan; mengaktifkannya kembali kelak tidak mengubah hal itu. Menangguhkannya atau mengakhiri tugasnya meninjau memerlukan alasan tertulis. Tidak seorang pun dapat dikembalikan menjadi pendaftar.
+Menangguhkan seseorang membatalkan tinjauannya yang masih terbuka, menutup baginya kursus yang ditugaskan kepadanya, dan mengesampingkan setiap persetujuan yang ia berikan: kursus-kursus itu memerlukan tinjauan baru dari peninjau lain sebelum dapat diterbitkan. Kursus yang sudah terbit tetap terbit. Mengaktifkannya kembali kelak tidak mengembalikan satu pun dari hal itu.
 Kualifikasi: {count}
 Belum ada yang dicatat.
 Sertifikat
@@ -671,6 +677,7 @@ Sebab. Wajib untuk menggantungnya atau menamatkan tugasnya menyemak.
 Rekodkan
 Sedang diproses…
 Merekodkan seseorang sebagai penyemak disahkan itulah maksud menyemaknya. Pada kali pertama, direkodkan bahawa anda yang menyemaknya dan bila; mengembalikannya kemudian tidak mengubah hal itu. Menggantungnya atau menamatkan tugasnya menyemak memerlukan sebab bertulis. Tiada sesiapa boleh dikembalikan menjadi pemohon.
+Menggantung seseorang membatalkan semakannya yang masih terbuka, menutup kepadanya kursus yang ditugaskan kepadanya, dan mengetepikan setiap kelulusan yang diberikannya: kursus-kursus itu memerlukan semakan baharu daripada penyemak lain sebelum boleh diterbitkan. Kursus yang sudah diterbitkan kekal diterbitkan. Mengembalikannya kemudian tidak memulihkan satu pun daripada hal itu.
 Kelayakan: {count}
 Belum ada yang direkodkan.
 Sijil
@@ -777,6 +784,7 @@ Tugaskan semakan
 নথিভুক্ত করুন
 কাজ চলছে…
 কাউকে যাচাইকৃত পর্যালোচক হিসেবে নথিভুক্ত করাই তাঁকে যাচাই করা। প্রথমবার নথিভুক্ত হয় যে আপনি তাঁকে যাচাই করেছেন এবং কখন; পরে তাঁকে ফিরিয়ে আনলে তা বদলায় না। স্থগিত করতে বা তাঁর পর্যালোচনা শেষ করতে লিখিত কারণ লাগে। কাউকে আবার আবেদনকারী করা যায় না।
+কাউকে স্থগিত করলে তাঁর খোলা পর্যালোচনাগুলো বাতিল হয়, তাঁকে দেওয়া কোর্সগুলো তাঁর জন্য বন্ধ হয়, এবং তাঁর দেওয়া প্রতিটি অনুমোদন সরিয়ে রাখা হয়: প্রকাশের আগে ওই কোর্সগুলোর অন্য কোনো পর্যালোচকের নতুন পর্যালোচনা লাগে। আগে থেকেই প্রকাশিত কোর্স প্রকাশিতই থাকে। পরে তাঁকে ফিরিয়ে আনলে এর কিছুই ফেরে না।
 যোগ্যতা: {count}
 এখনো কিছু নথিভুক্ত হয়নি।
 সনদ
@@ -883,6 +891,7 @@ Tugaskan semakan
 दर्ज करें
 काम चल रहा है…
 किसी को सत्यापित समीक्षक दर्ज करना ही उसकी जाँच है। पहली बार यह दर्ज होता है कि आपने उसकी जाँच की और कब; बाद में बहाल करने से यह नहीं बदलता। निलंबित करने या उसका समीक्षा करना समाप्त करने के लिए लिखित कारण चाहिए। किसी को वापस आवेदक नहीं बनाया जा सकता।
+किसी को निलंबित करने से उसकी खुली समीक्षाएँ रद्द हो जाती हैं, उसे सौंपे गए कोर्स उसके लिए बंद हो जाते हैं, और उसकी दी हुई हर मंज़ूरी अलग रख दी जाती है: प्रकाशित होने से पहले उन कोर्सों को किसी दूसरे समीक्षक की नई समीक्षा चाहिए। जो कोर्स पहले से प्रकाशित है वह प्रकाशित रहता है। बाद में बहाल करने से इनमें से कुछ वापस नहीं आता।
 योग्यताएँ: {count}
 अभी कुछ दर्ज नहीं है।
 प्रमाणपत्र
@@ -989,6 +998,7 @@ Motif. Obligatoire pour le suspendre ou pour mettre fin à ses relectures.
 Consigner
 En cours…
 Consigner quelqu’un comme relecteur vérifié, c’est cela, le vérifier. La première fois, il est consigné que vous l’avez vérifié et quand ; le rétablir plus tard n’y change rien. Le suspendre ou mettre fin à ses relectures exige un motif écrit. Personne ne peut être ramené à l’état de candidat.
+Suspendre quelqu’un annule ses relectures en cours, lui ferme les cours qui lui étaient attribués et met de côté chaque approbation qu’il a donnée : ces cours ont besoin d’une nouvelle relecture par un autre relecteur avant de pouvoir être publiés. Un cours déjà publié le reste. Le rétablir plus tard ne ramène rien de tout cela.
 Qualifications : {count}
 Rien n’est encore consigné.
 Certificat
@@ -1095,6 +1105,7 @@ Motivo. Obligatorio para suspenderlo o para poner fin a su labor de revisión.
 Registrar
 Procesando…
 Registrar a alguien como revisor verificado es lo que significa comprobarlo. La primera vez queda registrado que usted lo comprobó y cuándo; restituirlo más adelante no cambia eso. Suspenderlo o poner fin a su labor de revisión exige un motivo por escrito. Nadie puede volver a ser solicitante.
+Suspender a alguien cancela sus revisiones abiertas, le cierra los cursos que se le asignaron y deja a un lado cada aprobación que dio: esos cursos necesitan una nueva revisión de otro revisor antes de poder publicarse. Un curso ya publicado sigue publicado. Restituirlo más adelante no devuelve nada de esto.
 Cualificaciones: {count}
 Todavía no hay nada registrado.
 Certificado
@@ -1201,6 +1212,7 @@ Motivo. Obrigatório para o suspender ou para pôr fim ao seu trabalho de revis�
 Registar
 A processar…
 Registar alguém como revisor verificado é o que significa verificá-lo. Da primeira vez, fica registado que foi o utilizador quem o verificou e quando; reintegrá-lo mais tarde não altera isso. Suspendê-lo ou pôr fim ao seu trabalho de revisão exige um motivo por escrito. Ninguém pode voltar a ser candidato.
+Suspender alguém cancela as suas revisões em aberto, fecha-lhe os cursos que lhe foram atribuídos e põe de parte cada aprovação que deu: esses cursos precisam de uma nova revisão por outro revisor antes de poderem ser publicados. Um curso já publicado continua publicado. Reintegrá-lo mais tarde não traz nada disto de volta.
 Qualificações: {count}
 Ainda não há nada registado.
 Certificado
@@ -1307,6 +1319,7 @@ Sababu. Inahitajika ili kumsimamisha au kukomesha ukaguzi wake.
 Andika
 Inafanya kazi…
 Kumwandika mtu kuwa mkaguzi aliyethibitishwa ndiyo maana ya kumkagua. Mara ya kwanza, huandikwa kwamba wewe ndiye uliyemkagua na lini; kumrejesha baadaye hakubadilishi hilo. Kumsimamisha au kukomesha ukaguzi wake kunahitaji sababu iliyoandikwa. Hakuna anayeweza kurudishwa kuwa mwombaji.
+Kumsimamisha mtu hughairi kaguzi zake zilizo wazi, humfungia kozi alizopangiwa, na huweka kando kila idhini aliyotoa: kozi hizo zinahitaji ukaguzi mpya wa mkaguzi mwingine kabla ya kuchapishwa. Kozi iliyokwisha chapishwa hubaki imechapishwa. Kumrejesha baadaye hakurudishi lolote kati ya hayo.
 Sifa: {count}
 Hakuna kilichoandikwa bado.
 Cheti
@@ -1413,6 +1426,7 @@ Rede. Verpligtend om hom op te skort of om sy beoordelingswerk te beëindig.
 Teken aan
 Besig…
 Om iemand as ’n geverifieerde beoordelaar aan te teken is wat dit beteken om hom na te gaan. Die eerste keer word aangeteken dat jy hom nagegaan het en wanneer; om hom later te herstel verander dit nie. Om hom op te skort of sy beoordelingswerk te beëindig vereis ’n geskrewe rede. Niemand kan weer aansoeker gemaak word nie.
+Om iemand op te skort kanselleer sy oop beoordelings, sluit die kursusse wat aan hom toegewys is vir hom, en sit elke goedkeuring wat hy gegee het opsy: daardie kursusse het ’n nuwe beoordeling deur ’n ander beoordelaar nodig voordat hulle gepubliseer kan word. ’n Kursus wat reeds gepubliseer is, bly gepubliseer. Om hom later te herstel bring niks hiervan terug nie.
 Kwalifikasies: {count}
 Nog niks aangeteken nie.
 Sertifikaat
@@ -1519,6 +1533,7 @@ Ken beoordelings toe
 登记
 处理中…
 把某人登记为已核实的审阅者，就是对他的核实。第一次登记时，会记下是你核实的以及核实时间；以后恢复其资格不会改变这一点。暂停或终止其审阅工作需要书面原因。任何人都不能退回申请人状态。
+暂停某人会取消其尚未完成的审阅，对其关闭分派给他的课程，并搁置他给出的每一条通过意见：这些课程在发布之前需要由另一位审阅者重新审阅。已经发布的课程保持发布。以后恢复其资格不会让这些恢复原状。
 资历：{count}
 尚无记录。
 证书
@@ -1625,6 +1640,7 @@ Ken beoordelings toe
 登記
 處理中…
 把某人登記為已核實的審閱者，就是對他的核實。第一次登記時，會記下是你核實的以及核實時間；以後恢復其資格不會改變這一點。暫停或終止其審閱工作需要書面原因。任何人都不能退回申請人狀態。
+暫停某人會取消其尚未完成的審閱，對其關閉分派給他的課程，並擱置他給出的每一條通過意見：這些課程在發布之前需要由另一位審閱者重新審閱。已經發布的課程保持發布。以後恢復其資格不會讓這些恢復原狀。
 資歷：{count}
 尚無記錄。
 證書
@@ -1731,6 +1747,7 @@ Lý do. Bắt buộc khi tạm ngưng họ hoặc chấm dứt việc duyệt c�
 Ghi nhận
 Đang xử lý…
 Ghi nhận ai đó là người duyệt đã xác minh chính là kiểm tra họ. Lần đầu tiên, sổ ghi rằng bạn đã kiểm tra họ và vào lúc nào; sau này phục hồi họ không làm thay đổi điều đó. Tạm ngưng họ hoặc chấm dứt việc duyệt của họ cần lý do bằng văn bản. Không ai có thể bị đưa trở lại thành người đăng ký.
+Tạm ngưng một người sẽ hủy các lượt duyệt còn mở của họ, đóng với họ các khóa học đã giao cho họ, và gác lại mọi chấp thuận họ đã đưa ra: các khóa học đó cần một lượt duyệt mới của người duyệt khác trước khi có thể xuất bản. Khóa học đã xuất bản thì vẫn được xuất bản. Sau này phục hồi họ không đưa lại điều nào trong số đó.
 Trình độ: {count}
 Chưa ghi nhận gì.
 Chứng chỉ
@@ -1837,6 +1854,7 @@ Giao việc duyệt
 บันทึก
 กำลังดำเนินการ…
 การบันทึกว่าใครเป็นผู้ตรวจทานที่ยืนยันแล้วคือการตรวจสอบเขา ครั้งแรกจะบันทึกว่าคุณเป็นผู้ตรวจสอบเขาและเมื่อใด การคืนสถานะให้เขาในภายหลังไม่เปลี่ยนสิ่งนั้น การระงับเขาหรือยุติการตรวจทานของเขาต้องมีเหตุผลเป็นลายลักษณ์อักษร ไม่มีใครถูกตั้งกลับเป็นผู้สมัครได้
+การระงับใครจะยกเลิกการตรวจทานที่เขายังเปิดค้างอยู่ ปิดคอร์สที่มอบหมายให้เขา และพักการอนุมัติทุกรายการที่เขาให้ไว้ คอร์สเหล่านั้นต้องได้รับการตรวจทานใหม่จากผู้ตรวจทานอีกคนก่อนจึงจะเผยแพร่ได้ คอร์สที่เผยแพร่แล้วยังคงเผยแพร่อยู่ การคืนสถานะให้เขาในภายหลังไม่ทำให้สิ่งเหล่านี้กลับคืนมา
 คุณวุฒิ: {count}
 ยังไม่มีการบันทึก
 ใบรับรอง
@@ -1943,6 +1961,7 @@ Dahilan. Kailangan para suspindihin siya o tapusin ang pagsusuri niya.
 Itala
 Ginagawa…
 Ang pagtatala sa isang tao bilang beripikadong tagasuri ang mismong pagsusuri sa kanya. Sa unang pagkakataon, itinatala na ikaw ang nagsuri sa kanya at kung kailan; hindi iyon nababago ng pagbabalik sa kanya sa hinaharap. Kailangan ng nakasulat na dahilan para suspindihin siya o tapusin ang pagsusuri niya. Walang maibabalik sa pagiging aplikante.
+Ang pagsuspinde sa isang tao ay nagkakansela ng mga bukas niyang pagsusuri, nagsasara sa kanya ng mga kursong iniatas sa kanya, at nagsasantabi ng bawat pag-aprubang ibinigay niya: kailangan ng mga kursong iyon ng bagong pagsusuri mula sa ibang tagasuri bago mailathala. Ang kursong nailathala na ay nananatiling nakalathala. Hindi ibinabalik ng pagbabalik sa kanya sa hinaharap ang alinman dito.
 Mga kwalipikasyon: {count}
 Wala pang naitala.
 Sertipiko
@@ -2049,6 +2068,7 @@ Sabab. Uni toʻxtatib qoʻyish yoki taqrizchiligini tugatish uchun shart.
 Qayd eting
 Bajarilmoqda…
 Birovni tasdiqlangan taqrizchi deb qayd etish uni tekshirish demakdir. Birinchi marta uni siz tekshirganingiz va qachon tekshirganingiz qayd etiladi; keyinroq uni tiklash buni oʻzgartirmaydi. Uni toʻxtatib qoʻyish yoki taqrizchiligini tugatish uchun yozma sabab kerak. Hech kimni ariza beruvchi holatiga qaytarib boʻlmaydi.
+Birovni toʻxtatib qoʻyish uning ochiq taqrizlarini bekor qiladi, unga topshirilgan kurslarni uning uchun yopadi va bergan har bir maʼqullashini chetga qoʻyadi: oʻsha kurslar nashr etilishidan oldin boshqa taqrizchining yangi taqrizi kerak. Allaqachon nashr etilgan kurs nashr etilganicha qoladi. Keyinroq uni tiklash bularning hech birini qaytarmaydi.
 Malakalar: {count}
 Hali hech narsa qayd etilmagan.
 Sertifikat
@@ -2155,6 +2175,7 @@ Taqrizlarni biriktirish
 Тіркеу
 Орындалып жатыр…
 Біреуді расталған рецензент деп тіркеу оны тексеру деген сөз. Алғашқы рет оны сіз тексергеніңіз және қашан тексергеніңіз тіркеледі; кейін оны қалпына келтіру мұны өзгертпейді. Оны тоқтата тұру немесе рецензенттігін аяқтау үшін жазбаша себеп қажет. Ешкімді өтінім беруші күйіне қайтаруға болмайды.
+Біреуді тоқтата тұру оның ашық рецензияларын тоқтатады, оған тапсырылған курстарды ол үшін жабады және ол берген әрбір мақұлдауды шетке қояды: сол курстар жарияланбас бұрын басқа рецензенттің жаңа рецензиясын қажет етеді. Бұрыннан жарияланған курс жарияланған күйінде қалады. Кейін оны қалпына келтіру бұлардың ешқайсысын қайтармайды.
 Біліктіліктер: {count}
 Әлі ештеңе тіркелмеген.
 Сертификат
@@ -2261,6 +2282,7 @@ Səbəb. Onu dayandırmaq və ya rəyçiliyinə son qoymaq üçün mütləqdir.
 Qeyd edin
 İcra olunur…
 Kimisə təsdiqlənmiş rəyçi kimi qeyd etmək onu yoxlamaq deməkdir. İlk dəfə onu sizin yoxladığınız və nə vaxt yoxladığınız qeyd olunur; sonradan onu bərpa etmək bunu dəyişmir. Onu dayandırmaq və ya rəyçiliyinə son qoymaq üçün yazılı səbəb lazımdır. Heç kim müraciət edən vəziyyətinə qaytarıla bilməz.
+Kimisə dayandırmaq onun açıq rəylərini ləğv edir, ona tapşırılan kursları onun üçün bağlayır və verdiyi hər təsdiqi kənara qoyur: həmin kurslar dərc olunmazdan əvvəl başqa bir rəyçinin yeni rəyinə ehtiyac duyur. Artıq dərc olunmuş kurs dərc olunmuş qalır. Sonradan onu bərpa etmək bunların heç birini geri qaytarmır.
 İxtisaslar: {count}
 Hələ heç nə qeyd olunmayıb.
 Sertifikat
@@ -2367,6 +2389,7 @@ Rəyləri təyin et
 Сабт кунед
 Кор карда истодааст…
 Сабт кардани касе ҳамчун бознигари тасдиқшуда маънои тафтиш кардани ӯро дорад. Бори аввал сабт мешавад, ки ӯро шумо тафтиш кардед ва кай; баъдтар барқарор кардани ӯ инро тағйир намедиҳад. Барои боздоштани ӯ ё хотима додан ба бознигарии ӯ сабаби хаттӣ лозим аст. Ҳеҷ касро ба ҳолати аризадиҳанда баргардондан мумкин нест.
+Боздоштани касе бознигариҳои кушодаи ӯро бекор мекунад, курсҳои ба ӯ супоридашударо барои ӯ мебандад ва ҳар тасдиқи додаи ӯро як сӯ мегузорад: он курсҳо пеш аз нашр ба бознигарии нави бознигари дигар ниёз доранд. Курсе, ки аллакай нашр шудааст, нашршуда мемонад. Баъдтар барқарор кардани ӯ ҳеҷ яке аз инҳоро барнамегардонад.
 Тахассусҳо: {count}
 Ҳанӯз чизе сабт нашудааст.
 Шаҳодатнома
@@ -2473,6 +2496,7 @@ Rəyləri təyin et
 Каттоо
 Иштеп жатат…
 Бирөөнү ырасталган рецензент деп каттоо аны текшерүү дегенди билдирет. Биринчи жолу аны сиз текшергениңиз жана качан текшергениңиз катталат; кийин аны калыбына келтирүү муну өзгөртпөйт. Аны токтотуп туруу же рецензенттигин аяктоо үчүн жазуу жүзүндөгү себеп керек. Эч кимди арыз берүүчү абалына кайтарууга болбойт.
+Бирөөнү токтотуп туруу анын ачык рецензияларын жокко чыгарат, ага тапшырылган курстарды ал үчүн жабат жана ал берген ар бир жактырууну четке коёт: ошол курстар жарыяланардан мурун башка рецензенттин жаңы рецензиясына муктаж. Мурунтан жарыяланган курс жарыяланган бойдон калат. Кийин аны калыбына келтирүү булардын эч бирин кайтарбайт.
 Квалификациялар: {count}
 Азырынча эч нерсе катталган жок.
 Сертификат
@@ -2579,6 +2603,7 @@ Sebäp. Ony togtatmak ýa-da synçylygyny tamamlamak üçin hökmany.
 Ýazga geçiriň
 Işlenýär…
 Birini tassyklanan synçy diýip ýazga geçirmek ony barlamak diýmekdir. Ilkinji gezek ony siziň barlandygyňyz we haçan barlandygyňyz ýazga geçirilýär; soň ony dikeltmek muny üýtgetmeýär. Ony togtatmak ýa-da synçylygyny tamamlamak üçin ýazmaça sebäp gerek. Hiç kimi ýüz tutujy ýagdaýyna gaýtaryp bolmaýar.
+Birini togtatmak onuň açyk synlaryny ýatyrýar, oňa tabşyrylan kurslary onuň üçin ýapýar we beren her bir tassyklamasyny bir gyra goýýar: şol kurslar çap edilmezden öň başga bir synçynyň täze synyna mätäç. Eýýäm çap edilen kurs çap edilen ýagdaýynda galýar. Soň ony dikeltmek bularyň hiç birini yzyna getirmeýär.
 Hünär derejeleri: {count}
 Entek hiç zat ýazga geçirilmedi.
 Şahadatnama
@@ -2685,6 +2710,7 @@ Synlary bellemek
 பதிவு செய்
 செயல்படுகிறது…
 ஒருவரைச் சரிபார்க்கப்பட்ட மதிப்பாய்வாளராகப் பதிவு செய்வதுதான் அவரைச் சரிபார்ப்பது. முதல் முறை, நீங்கள் அவரைச் சரிபார்த்தீர்கள் என்பதும் எப்போது என்பதும் பதிவாகும்; பின்னர் அவரை மீண்டும் சேர்ப்பது அதை மாற்றாது. அவரை இடைநிறுத்த அல்லது அவரது மதிப்பாய்வுப் பணியை முடிக்க எழுத்துப்பூர்வக் காரணம் தேவை. யாரையும் மீண்டும் விண்ணப்பதாரர் நிலைக்குக் கொண்டு செல்ல முடியாது.
+ஒருவரை இடைநிறுத்தினால் அவரது திறந்த மதிப்பாய்வுகள் ரத்தாகும், அவருக்கு ஒதுக்கப்பட்ட பாடநெறிகள் அவருக்கு மூடப்படும், அவர் தந்த ஒவ்வோர் அங்கீகாரமும் ஒதுக்கி வைக்கப்படும்: அந்தப் பாடநெறிகள் வெளியிடப்படுவதற்கு முன் வேறொரு மதிப்பாய்வாளரின் புதிய மதிப்பாய்வு தேவை. ஏற்கெனவே வெளியிடப்பட்ட பாடநெறி வெளியிடப்பட்டதாகவே இருக்கும். பின்னர் அவரை மீண்டும் சேர்ப்பது இவற்றில் எதையும் திரும்பக் கொண்டுவராது.
 தகுதிகள்: {count}
 இன்னும் எதுவும் பதிவாகவில்லை.
 சான்றிதழ்
@@ -2791,6 +2817,7 @@ Synlary bellemek
 दर्ता गर्नुहोस्
 काम भइरहेको छ…
 कसैलाई प्रमाणित समीक्षकका रूपमा दर्ता गर्नु नै उहाँलाई जाँच्नु हो। पहिलो पटक, तपाईंले उहाँलाई जाँच्नुभएको र कहिले भन्ने दर्ता हुन्छ; पछि उहाँलाई पुनर्बहाली गर्दा त्यो बदलिँदैन। निलम्बन गर्न वा उहाँको समीक्षा कार्य अन्त्य गर्न लिखित कारण चाहिन्छ। कसैलाई फेरि आवेदक बनाउन सकिँदैन।
+कसैलाई निलम्बन गर्दा उहाँका खुला समीक्षाहरू रद्द हुन्छन्, उहाँलाई दिइएका कोर्सहरू उहाँका लागि बन्द हुन्छन्, र उहाँले दिएको हरेक स्वीकृति पन्छाइन्छ: प्रकाशित हुनुअघि ती कोर्सहरूलाई अर्को समीक्षकको नयाँ समीक्षा चाहिन्छ। पहिले नै प्रकाशित कोर्स प्रकाशित नै रहन्छ। पछि उहाँलाई पुनर्बहाली गर्दा यीमध्ये केही फर्किँदैन।
 योग्यताहरू: {count}
 अझै केही दर्ता भएको छैन।
 प्रमाणपत्र

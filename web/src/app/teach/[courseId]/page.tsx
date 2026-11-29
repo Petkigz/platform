@@ -213,6 +213,7 @@ export default async function TeachCoursePage({
                 requirements={reviewState.requirements}
                 subjects={subjectOptions}
                 blockedBecause={reviewState.blockedBecause}
+                approvalsSetAside={reviewState.approvalsSetAside}
                 recountError={reviewState.recountError}
                 canRequire
                 canWaive={false}

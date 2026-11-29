@@ -102,6 +102,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'جارٍ العمل…',
     'rreg.stRule':
       'تسجيل شخص مراجعًا موثَّقًا هو معنى التحقق منه. في المرة الأولى يُسجَّل أنك تحققت منه ومتى؛ وإعادته لاحقًا لا تغيّر ذلك. إيقافه أو إنهاء مراجعته يحتاج إلى سبب مكتوب. ولا يمكن إرجاع أحد إلى حالة المتقدّم.',
+    'rreg.stSuspends':
+      'إيقاف شخص يُلغي المراجعات المفتوحة لديه، ويُغلق أمامه الدورات التي كُلِّف بها، ويُنحّي كل موافقة أعطاها: تحتاج تلك الدورات إلى مراجعة جديدة من مراجع آخر قبل أن تُنشر. الدورة المنشورة من قبل تبقى منشورة. وإعادته لاحقًا لا تُرجع شيئًا من ذلك.',
     'rreg.qHead': 'المؤهلات: {count}',
     'rreg.qNone': 'لم يُسجَّل شيء بعد.',
     'rreg.qtCertificate': 'شهادة',
@@ -221,6 +223,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'کام جاری ہے…',
     'rreg.stRule':
       'کسی کو تصدیق شدہ جائزہ لینے والا درج کرنا ہی اس کی جانچ ہے۔ پہلی بار یہ درج ہوتا ہے کہ آپ نے اس کی جانچ کی اور کب؛ بعد میں بحال کرنے سے یہ نہیں بدلتا۔ معطل کرنے یا اس کا جائزہ لینا ختم کرنے کے لیے تحریری وجہ لازم ہے۔ کسی کو واپس درخواست گزار نہیں بنایا جا سکتا۔',
+    'rreg.stSuspends':
+      'کسی کو معطل کرنے سے اس کے کھلے جائزے منسوخ ہو جاتے ہیں، اسے سونپے گئے کورس اس کے لیے بند ہو جاتے ہیں، اور اس کی دی ہوئی ہر منظوری الگ رکھ دی جاتی ہے: شائع ہونے سے پہلے ان کورسوں کا کسی دوسرے جائزہ لینے والے سے نیا جائزہ لازم ہے۔ جو کورس پہلے سے شائع ہے وہ شائع رہتا ہے۔ بعد میں بحال کرنے سے ان میں سے کچھ واپس نہیں آتا۔',
     'rreg.qHead': 'اہلیتیں: {count}',
     'rreg.qNone': 'ابھی کچھ درج نہیں۔',
     'rreg.qtCertificate': 'سرٹیفکیٹ',
@@ -344,6 +348,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'در حال انجام…',
     'rreg.stRule':
       'ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.',
+    'rreg.stSuspends':
+      'تعلیق یک نفر بازبینی‌های باز او را لغو می‌کند، دوره‌هایی را که به او واگذار شده بود به روی او می‌بندد، و هر تأییدی را که داده کنار می‌گذارد: آن دوره‌ها پیش از انتشار به بازبینی تازه‌ای از سوی بازبین دیگری نیاز دارند. دوره‌ای که پیش‌تر منتشر شده منتشر می‌ماند. بازگرداندن او در آینده هیچ‌یک از این‌ها را برنمی‌گرداند.',
     'rreg.qHead': 'صلاحیت‌ها: {count}',
     'rreg.qNone': 'هنوز چیزی ثبت نشده است.',
     'rreg.qtCertificate': 'گواهی',
@@ -467,6 +473,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'در حال اجرا…',
     'rreg.stRule':
       'ثبت کسی به‌عنوان بازبین تأییدشده همان بررسی اوست. بار نخست ثبت می‌شود که شما او را بررسی کردید و چه زمانی؛ بازگرداندن او در آینده این را تغییر نمی‌دهد. تعلیق او یا پایان دادن به بازبینی‌اش به دلیل کتبی نیاز دارد. هیچ‌کس را نمی‌توان به وضعیت متقاضی برگرداند.',
+    'rreg.stSuspends':
+      'تعلیق یک نفر بازبینی‌های باز او را لغو می‌کند، کورس‌هایی را که به او سپرده شده بود به روی او می‌بندد، و هر تأییدی را که داده کنار می‌گذارد: آن کورس‌ها پیش از نشر به بازبینی تازه‌ای از سوی بازبین دیگری نیاز دارند. کورسی که پیش‌تر نشر شده نشرشده می‌ماند. بازگرداندن او در آینده هیچ‌یک از این‌ها را برنمی‌گرداند.',
     'rreg.qHead': 'صلاحیت‌ها: {count}',
     'rreg.qNone': 'هنوز چیزی ثبت نشده است.',
     'rreg.qtCertificate': 'تصدیق‌نامه',
@@ -590,6 +598,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Çalışıyor…',
     'rreg.stRule':
       'Birini doğrulanmış değerlendirici olarak kaydetmek, onu kontrol etmek demektir. İlk seferde onu sizin kontrol ettiğiniz ve ne zaman ettiğiniz kaydedilir; sonradan yeniden göreve almak bunu değiştirmez. Askıya almak ya da değerlendiriciliğine son vermek yazılı bir neden ister. Kimse başvuran durumuna geri alınamaz.',
+    'rreg.stSuspends':
+      'Birini askıya almak açık değerlendirmelerini iptal eder, ona verilen kursları ona kapatır ve verdiği her onayı bir kenara ayırır: o kursların yayımlanabilmesi için başka bir değerlendiricinin yeni bir değerlendirmesi gerekir. Daha önce yayımlanmış bir kurs yayımda kalır. Onu sonradan yeniden göreve almak bunların hiçbirini geri getirmez.',
     'rreg.qHead': 'Yeterlilikler: {count}',
     'rreg.qNone': 'Henüz bir şey kaydedilmedi.',
     'rreg.qtCertificate': 'Sertifika',
@@ -715,6 +725,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Sedang diproses…',
     'rreg.stRule':
       'Mencatat seseorang sebagai peninjau terverifikasi itulah arti memeriksanya. Pada kali pertama, tercatat bahwa Anda yang memeriksanya dan kapan; mengaktifkannya kembali kelak tidak mengubah hal itu. Menangguhkannya atau mengakhiri tugasnya meninjau memerlukan alasan tertulis. Tidak seorang pun dapat dikembalikan menjadi pendaftar.',
+    'rreg.stSuspends':
+      'Menangguhkan seseorang membatalkan tinjauannya yang masih terbuka, menutup baginya kursus yang ditugaskan kepadanya, dan mengesampingkan setiap persetujuan yang ia berikan: kursus-kursus itu memerlukan tinjauan baru dari peninjau lain sebelum dapat diterbitkan. Kursus yang sudah terbit tetap terbit. Mengaktifkannya kembali kelak tidak mengembalikan satu pun dari hal itu.',
     'rreg.qHead': 'Kualifikasi: {count}',
     'rreg.qNone': 'Belum ada yang dicatat.',
     'rreg.qtCertificate': 'Sertifikat',
@@ -841,6 +853,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Sedang diproses…',
     'rreg.stRule':
       'Merekodkan seseorang sebagai penyemak disahkan itulah maksud menyemaknya. Pada kali pertama, direkodkan bahawa anda yang menyemaknya dan bila; mengembalikannya kemudian tidak mengubah hal itu. Menggantungnya atau menamatkan tugasnya menyemak memerlukan sebab bertulis. Tiada sesiapa boleh dikembalikan menjadi pemohon.',
+    'rreg.stSuspends':
+      'Menggantung seseorang membatalkan semakannya yang masih terbuka, menutup kepadanya kursus yang ditugaskan kepadanya, dan mengetepikan setiap kelulusan yang diberikannya: kursus-kursus itu memerlukan semakan baharu daripada penyemak lain sebelum boleh diterbitkan. Kursus yang sudah diterbitkan kekal diterbitkan. Mengembalikannya kemudian tidak memulihkan satu pun daripada hal itu.',
     'rreg.qHead': 'Kelayakan: {count}',
     'rreg.qNone': 'Belum ada yang direkodkan.',
     'rreg.qtCertificate': 'Sijil',
@@ -966,6 +980,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'কাজ চলছে…',
     'rreg.stRule':
       'কাউকে যাচাইকৃত পর্যালোচক হিসেবে নথিভুক্ত করাই তাঁকে যাচাই করা। প্রথমবার নথিভুক্ত হয় যে আপনি তাঁকে যাচাই করেছেন এবং কখন; পরে তাঁকে ফিরিয়ে আনলে তা বদলায় না। স্থগিত করতে বা তাঁর পর্যালোচনা শেষ করতে লিখিত কারণ লাগে। কাউকে আবার আবেদনকারী করা যায় না।',
+    'rreg.stSuspends':
+      'কাউকে স্থগিত করলে তাঁর খোলা পর্যালোচনাগুলো বাতিল হয়, তাঁকে দেওয়া কোর্সগুলো তাঁর জন্য বন্ধ হয়, এবং তাঁর দেওয়া প্রতিটি অনুমোদন সরিয়ে রাখা হয়: প্রকাশের আগে ওই কোর্সগুলোর অন্য কোনো পর্যালোচকের নতুন পর্যালোচনা লাগে। আগে থেকেই প্রকাশিত কোর্স প্রকাশিতই থাকে। পরে তাঁকে ফিরিয়ে আনলে এর কিছুই ফেরে না।',
     'rreg.qHead': 'যোগ্যতা: {count}',
     'rreg.qNone': 'এখনো কিছু নথিভুক্ত হয়নি।',
     'rreg.qtCertificate': 'সনদ',
@@ -1089,6 +1105,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'काम चल रहा है…',
     'rreg.stRule':
       'किसी को सत्यापित समीक्षक दर्ज करना ही उसकी जाँच है। पहली बार यह दर्ज होता है कि आपने उसकी जाँच की और कब; बाद में बहाल करने से यह नहीं बदलता। निलंबित करने या उसका समीक्षा करना समाप्त करने के लिए लिखित कारण चाहिए। किसी को वापस आवेदक नहीं बनाया जा सकता।',
+    'rreg.stSuspends':
+      'किसी को निलंबित करने से उसकी खुली समीक्षाएँ रद्द हो जाती हैं, उसे सौंपे गए कोर्स उसके लिए बंद हो जाते हैं, और उसकी दी हुई हर मंज़ूरी अलग रख दी जाती है: प्रकाशित होने से पहले उन कोर्सों को किसी दूसरे समीक्षक की नई समीक्षा चाहिए। जो कोर्स पहले से प्रकाशित है वह प्रकाशित रहता है। बाद में बहाल करने से इनमें से कुछ वापस नहीं आता।',
     'rreg.qHead': 'योग्यताएँ: {count}',
     'rreg.qNone': 'अभी कुछ दर्ज नहीं है।',
     'rreg.qtCertificate': 'प्रमाणपत्र',
@@ -1213,6 +1231,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'En cours…',
     'rreg.stRule':
       'Consigner quelqu’un comme relecteur vérifié, c’est cela, le vérifier. La première fois, il est consigné que vous l’avez vérifié et quand ; le rétablir plus tard n’y change rien. Le suspendre ou mettre fin à ses relectures exige un motif écrit. Personne ne peut être ramené à l’état de candidat.',
+    'rreg.stSuspends':
+      'Suspendre quelqu’un annule ses relectures en cours, lui ferme les cours qui lui étaient attribués et met de côté chaque approbation qu’il a donnée : ces cours ont besoin d’une nouvelle relecture par un autre relecteur avant de pouvoir être publiés. Un cours déjà publié le reste. Le rétablir plus tard ne ramène rien de tout cela.',
     'rreg.qHead': 'Qualifications : {count}',
     'rreg.qNone': 'Rien n’est encore consigné.',
     'rreg.qtCertificate': 'Certificat',
@@ -1339,6 +1359,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Procesando…',
     'rreg.stRule':
       'Registrar a alguien como revisor verificado es lo que significa comprobarlo. La primera vez queda registrado que usted lo comprobó y cuándo; restituirlo más adelante no cambia eso. Suspenderlo o poner fin a su labor de revisión exige un motivo por escrito. Nadie puede volver a ser solicitante.',
+    'rreg.stSuspends':
+      'Suspender a alguien cancela sus revisiones abiertas, le cierra los cursos que se le asignaron y deja a un lado cada aprobación que dio: esos cursos necesitan una nueva revisión de otro revisor antes de poder publicarse. Un curso ya publicado sigue publicado. Restituirlo más adelante no devuelve nada de esto.',
     'rreg.qHead': 'Cualificaciones: {count}',
     'rreg.qNone': 'Todavía no hay nada registrado.',
     'rreg.qtCertificate': 'Certificado',
@@ -1466,6 +1488,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'A processar…',
     'rreg.stRule':
       'Registar alguém como revisor verificado é o que significa verificá-lo. Da primeira vez, fica registado que foi o utilizador quem o verificou e quando; reintegrá-lo mais tarde não altera isso. Suspendê-lo ou pôr fim ao seu trabalho de revisão exige um motivo por escrito. Ninguém pode voltar a ser candidato.',
+    'rreg.stSuspends':
+      'Suspender alguém cancela as suas revisões em aberto, fecha-lhe os cursos que lhe foram atribuídos e põe de parte cada aprovação que deu: esses cursos precisam de uma nova revisão por outro revisor antes de poderem ser publicados. Um curso já publicado continua publicado. Reintegrá-lo mais tarde não traz nada disto de volta.',
     'rreg.qHead': 'Qualificações: {count}',
     'rreg.qNone': 'Ainda não há nada registado.',
     'rreg.qtCertificate': 'Certificado',
@@ -1591,6 +1615,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Inafanya kazi…',
     'rreg.stRule':
       'Kumwandika mtu kuwa mkaguzi aliyethibitishwa ndiyo maana ya kumkagua. Mara ya kwanza, huandikwa kwamba wewe ndiye uliyemkagua na lini; kumrejesha baadaye hakubadilishi hilo. Kumsimamisha au kukomesha ukaguzi wake kunahitaji sababu iliyoandikwa. Hakuna anayeweza kurudishwa kuwa mwombaji.',
+    'rreg.stSuspends':
+      'Kumsimamisha mtu hughairi kaguzi zake zilizo wazi, humfungia kozi alizopangiwa, na huweka kando kila idhini aliyotoa: kozi hizo zinahitaji ukaguzi mpya wa mkaguzi mwingine kabla ya kuchapishwa. Kozi iliyokwisha chapishwa hubaki imechapishwa. Kumrejesha baadaye hakurudishi lolote kati ya hayo.',
     'rreg.qHead': 'Sifa: {count}',
     'rreg.qNone': 'Hakuna kilichoandikwa bado.',
     'rreg.qtCertificate': 'Cheti',
@@ -1715,6 +1741,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Besig…',
     'rreg.stRule':
       'Om iemand as ’n geverifieerde beoordelaar aan te teken is wat dit beteken om hom na te gaan. Die eerste keer word aangeteken dat jy hom nagegaan het en wanneer; om hom later te herstel verander dit nie. Om hom op te skort of sy beoordelingswerk te beëindig vereis ’n geskrewe rede. Niemand kan weer aansoeker gemaak word nie.',
+    'rreg.stSuspends':
+      'Om iemand op te skort kanselleer sy oop beoordelings, sluit die kursusse wat aan hom toegewys is vir hom, en sit elke goedkeuring wat hy gegee het opsy: daardie kursusse het ’n nuwe beoordeling deur ’n ander beoordelaar nodig voordat hulle gepubliseer kan word. ’n Kursus wat reeds gepubliseer is, bly gepubliseer. Om hom later te herstel bring niks hiervan terug nie.',
     'rreg.qHead': 'Kwalifikasies: {count}',
     'rreg.qNone': 'Nog niks aangeteken nie.',
     'rreg.qtCertificate': 'Sertifikaat',
@@ -1836,6 +1864,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': '处理中…',
     'rreg.stRule':
       '把某人登记为已核实的审阅者，就是对他的核实。第一次登记时，会记下是你核实的以及核实时间；以后恢复其资格不会改变这一点。暂停或终止其审阅工作需要书面原因。任何人都不能退回申请人状态。',
+    'rreg.stSuspends':
+      '暂停某人会取消其尚未完成的审阅，对其关闭分派给他的课程，并搁置他给出的每一条通过意见：这些课程在发布之前需要由另一位审阅者重新审阅。已经发布的课程保持发布。以后恢复其资格不会让这些恢复原状。',
     'rreg.qHead': '资历：{count}',
     'rreg.qNone': '尚无记录。',
     'rreg.qtCertificate': '证书',
@@ -1945,6 +1975,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': '處理中…',
     'rreg.stRule':
       '把某人登記為已核實的審閱者，就是對他的核實。第一次登記時，會記下是你核實的以及核實時間；以後恢復其資格不會改變這一點。暫停或終止其審閱工作需要書面原因。任何人都不能退回申請人狀態。',
+    'rreg.stSuspends':
+      '暫停某人會取消其尚未完成的審閱，對其關閉分派給他的課程，並擱置他給出的每一條通過意見：這些課程在發布之前需要由另一位審閱者重新審閱。已經發布的課程保持發布。以後恢復其資格不會讓這些恢復原狀。',
     'rreg.qHead': '資歷：{count}',
     'rreg.qNone': '尚無記錄。',
     'rreg.qtCertificate': '證書',
@@ -2059,6 +2091,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Đang xử lý…',
     'rreg.stRule':
       'Ghi nhận ai đó là người duyệt đã xác minh chính là kiểm tra họ. Lần đầu tiên, sổ ghi rằng bạn đã kiểm tra họ và vào lúc nào; sau này phục hồi họ không làm thay đổi điều đó. Tạm ngưng họ hoặc chấm dứt việc duyệt của họ cần lý do bằng văn bản. Không ai có thể bị đưa trở lại thành người đăng ký.',
+    'rreg.stSuspends':
+      'Tạm ngưng một người sẽ hủy các lượt duyệt còn mở của họ, đóng với họ các khóa học đã giao cho họ, và gác lại mọi chấp thuận họ đã đưa ra: các khóa học đó cần một lượt duyệt mới của người duyệt khác trước khi có thể xuất bản. Khóa học đã xuất bản thì vẫn được xuất bản. Sau này phục hồi họ không đưa lại điều nào trong số đó.',
     'rreg.qHead': 'Trình độ: {count}',
     'rreg.qNone': 'Chưa ghi nhận gì.',
     'rreg.qtCertificate': 'Chứng chỉ',
@@ -2181,6 +2215,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'กำลังดำเนินการ…',
     'rreg.stRule':
       'การบันทึกว่าใครเป็นผู้ตรวจทานที่ยืนยันแล้วคือการตรวจสอบเขา ครั้งแรกจะบันทึกว่าคุณเป็นผู้ตรวจสอบเขาและเมื่อใด การคืนสถานะให้เขาในภายหลังไม่เปลี่ยนสิ่งนั้น การระงับเขาหรือยุติการตรวจทานของเขาต้องมีเหตุผลเป็นลายลักษณ์อักษร ไม่มีใครถูกตั้งกลับเป็นผู้สมัครได้',
+    'rreg.stSuspends':
+      'การระงับใครจะยกเลิกการตรวจทานที่เขายังเปิดค้างอยู่ ปิดคอร์สที่มอบหมายให้เขา และพักการอนุมัติทุกรายการที่เขาให้ไว้ คอร์สเหล่านั้นต้องได้รับการตรวจทานใหม่จากผู้ตรวจทานอีกคนก่อนจึงจะเผยแพร่ได้ คอร์สที่เผยแพร่แล้วยังคงเผยแพร่อยู่ การคืนสถานะให้เขาในภายหลังไม่ทำให้สิ่งเหล่านี้กลับคืนมา',
     'rreg.qHead': 'คุณวุฒิ: {count}',
     'rreg.qNone': 'ยังไม่มีการบันทึก',
     'rreg.qtCertificate': 'ใบรับรอง',
@@ -2302,6 +2338,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Ginagawa…',
     'rreg.stRule':
       'Ang pagtatala sa isang tao bilang beripikadong tagasuri ang mismong pagsusuri sa kanya. Sa unang pagkakataon, itinatala na ikaw ang nagsuri sa kanya at kung kailan; hindi iyon nababago ng pagbabalik sa kanya sa hinaharap. Kailangan ng nakasulat na dahilan para suspindihin siya o tapusin ang pagsusuri niya. Walang maibabalik sa pagiging aplikante.',
+    'rreg.stSuspends':
+      'Ang pagsuspinde sa isang tao ay nagkakansela ng mga bukas niyang pagsusuri, nagsasara sa kanya ng mga kursong iniatas sa kanya, at nagsasantabi ng bawat pag-aprubang ibinigay niya: kailangan ng mga kursong iyon ng bagong pagsusuri mula sa ibang tagasuri bago mailathala. Ang kursong nailathala na ay nananatiling nakalathala. Hindi ibinabalik ng pagbabalik sa kanya sa hinaharap ang alinman dito.',
     'rreg.qHead': 'Mga kwalipikasyon: {count}',
     'rreg.qNone': 'Wala pang naitala.',
     'rreg.qtCertificate': 'Sertipiko',
@@ -2428,6 +2466,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Bajarilmoqda…',
     'rreg.stRule':
       'Birovni tasdiqlangan taqrizchi deb qayd etish uni tekshirish demakdir. Birinchi marta uni siz tekshirganingiz va qachon tekshirganingiz qayd etiladi; keyinroq uni tiklash buni oʻzgartirmaydi. Uni toʻxtatib qoʻyish yoki taqrizchiligini tugatish uchun yozma sabab kerak. Hech kimni ariza beruvchi holatiga qaytarib boʻlmaydi.',
+    'rreg.stSuspends':
+      'Birovni toʻxtatib qoʻyish uning ochiq taqrizlarini bekor qiladi, unga topshirilgan kurslarni uning uchun yopadi va bergan har bir maʼqullashini chetga qoʻyadi: oʻsha kurslar nashr etilishidan oldin boshqa taqrizchining yangi taqrizi kerak. Allaqachon nashr etilgan kurs nashr etilganicha qoladi. Keyinroq uni tiklash bularning hech birini qaytarmaydi.',
     'rreg.qHead': 'Malakalar: {count}',
     'rreg.qNone': 'Hali hech narsa qayd etilmagan.',
     'rreg.qtCertificate': 'Sertifikat',
@@ -2554,6 +2594,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Орындалып жатыр…',
     'rreg.stRule':
       'Біреуді расталған рецензент деп тіркеу оны тексеру деген сөз. Алғашқы рет оны сіз тексергеніңіз және қашан тексергеніңіз тіркеледі; кейін оны қалпына келтіру мұны өзгертпейді. Оны тоқтата тұру немесе рецензенттігін аяқтау үшін жазбаша себеп қажет. Ешкімді өтінім беруші күйіне қайтаруға болмайды.',
+    'rreg.stSuspends':
+      'Біреуді тоқтата тұру оның ашық рецензияларын тоқтатады, оған тапсырылған курстарды ол үшін жабады және ол берген әрбір мақұлдауды шетке қояды: сол курстар жарияланбас бұрын басқа рецензенттің жаңа рецензиясын қажет етеді. Бұрыннан жарияланған курс жарияланған күйінде қалады. Кейін оны қалпына келтіру бұлардың ешқайсысын қайтармайды.',
     'rreg.qHead': 'Біліктіліктер: {count}',
     'rreg.qNone': 'Әлі ештеңе тіркелмеген.',
     'rreg.qtCertificate': 'Сертификат',
@@ -2679,6 +2721,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'İcra olunur…',
     'rreg.stRule':
       'Kimisə təsdiqlənmiş rəyçi kimi qeyd etmək onu yoxlamaq deməkdir. İlk dəfə onu sizin yoxladığınız və nə vaxt yoxladığınız qeyd olunur; sonradan onu bərpa etmək bunu dəyişmir. Onu dayandırmaq və ya rəyçiliyinə son qoymaq üçün yazılı səbəb lazımdır. Heç kim müraciət edən vəziyyətinə qaytarıla bilməz.',
+    'rreg.stSuspends':
+      'Kimisə dayandırmaq onun açıq rəylərini ləğv edir, ona tapşırılan kursları onun üçün bağlayır və verdiyi hər təsdiqi kənara qoyur: həmin kurslar dərc olunmazdan əvvəl başqa bir rəyçinin yeni rəyinə ehtiyac duyur. Artıq dərc olunmuş kurs dərc olunmuş qalır. Sonradan onu bərpa etmək bunların heç birini geri qaytarmır.',
     'rreg.qHead': 'İxtisaslar: {count}',
     'rreg.qNone': 'Hələ heç nə qeyd olunmayıb.',
     'rreg.qtCertificate': 'Sertifikat',
@@ -2804,6 +2848,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Кор карда истодааст…',
     'rreg.stRule':
       'Сабт кардани касе ҳамчун бознигари тасдиқшуда маънои тафтиш кардани ӯро дорад. Бори аввал сабт мешавад, ки ӯро шумо тафтиш кардед ва кай; баъдтар барқарор кардани ӯ инро тағйир намедиҳад. Барои боздоштани ӯ ё хотима додан ба бознигарии ӯ сабаби хаттӣ лозим аст. Ҳеҷ касро ба ҳолати аризадиҳанда баргардондан мумкин нест.',
+    'rreg.stSuspends':
+      'Боздоштани касе бознигариҳои кушодаи ӯро бекор мекунад, курсҳои ба ӯ супоридашударо барои ӯ мебандад ва ҳар тасдиқи додаи ӯро як сӯ мегузорад: он курсҳо пеш аз нашр ба бознигарии нави бознигари дигар ниёз доранд. Курсе, ки аллакай нашр шудааст, нашршуда мемонад. Баъдтар барқарор кардани ӯ ҳеҷ яке аз инҳоро барнамегардонад.',
     'rreg.qHead': 'Тахассусҳо: {count}',
     'rreg.qNone': 'Ҳанӯз чизе сабт нашудааст.',
     'rreg.qtCertificate': 'Шаҳодатнома',
@@ -2929,6 +2975,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Иштеп жатат…',
     'rreg.stRule':
       'Бирөөнү ырасталган рецензент деп каттоо аны текшерүү дегенди билдирет. Биринчи жолу аны сиз текшергениңиз жана качан текшергениңиз катталат; кийин аны калыбына келтирүү муну өзгөртпөйт. Аны токтотуп туруу же рецензенттигин аяктоо үчүн жазуу жүзүндөгү себеп керек. Эч кимди арыз берүүчү абалына кайтарууга болбойт.',
+    'rreg.stSuspends':
+      'Бирөөнү токтотуп туруу анын ачык рецензияларын жокко чыгарат, ага тапшырылган курстарды ал үчүн жабат жана ал берген ар бир жактырууну четке коёт: ошол курстар жарыяланардан мурун башка рецензенттин жаңы рецензиясына муктаж. Мурунтан жарыяланган курс жарыяланган бойдон калат. Кийин аны калыбына келтирүү булардын эч бирин кайтарбайт.',
     'rreg.qHead': 'Квалификациялар: {count}',
     'rreg.qNone': 'Азырынча эч нерсе катталган жок.',
     'rreg.qtCertificate': 'Сертификат',
@@ -3054,6 +3102,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'Işlenýär…',
     'rreg.stRule':
       'Birini tassyklanan synçy diýip ýazga geçirmek ony barlamak diýmekdir. Ilkinji gezek ony siziň barlandygyňyz we haçan barlandygyňyz ýazga geçirilýär; soň ony dikeltmek muny üýtgetmeýär. Ony togtatmak ýa-da synçylygyny tamamlamak üçin ýazmaça sebäp gerek. Hiç kimi ýüz tutujy ýagdaýyna gaýtaryp bolmaýar.',
+    'rreg.stSuspends':
+      'Birini togtatmak onuň açyk synlaryny ýatyrýar, oňa tabşyrylan kurslary onuň üçin ýapýar we beren her bir tassyklamasyny bir gyra goýýar: şol kurslar çap edilmezden öň başga bir synçynyň täze synyna mätäç. Eýýäm çap edilen kurs çap edilen ýagdaýynda galýar. Soň ony dikeltmek bularyň hiç birini yzyna getirmeýär.',
     'rreg.qHead': 'Hünär derejeleri: {count}',
     'rreg.qNone': 'Entek hiç zat ýazga geçirilmedi.',
     'rreg.qtCertificate': 'Şahadatnama',
@@ -3179,6 +3229,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'செயல்படுகிறது…',
     'rreg.stRule':
       'ஒருவரைச் சரிபார்க்கப்பட்ட மதிப்பாய்வாளராகப் பதிவு செய்வதுதான் அவரைச் சரிபார்ப்பது. முதல் முறை, நீங்கள் அவரைச் சரிபார்த்தீர்கள் என்பதும் எப்போது என்பதும் பதிவாகும்; பின்னர் அவரை மீண்டும் சேர்ப்பது அதை மாற்றாது. அவரை இடைநிறுத்த அல்லது அவரது மதிப்பாய்வுப் பணியை முடிக்க எழுத்துப்பூர்வக் காரணம் தேவை. யாரையும் மீண்டும் விண்ணப்பதாரர் நிலைக்குக் கொண்டு செல்ல முடியாது.',
+    'rreg.stSuspends':
+      'ஒருவரை இடைநிறுத்தினால் அவரது திறந்த மதிப்பாய்வுகள் ரத்தாகும், அவருக்கு ஒதுக்கப்பட்ட பாடநெறிகள் அவருக்கு மூடப்படும், அவர் தந்த ஒவ்வோர் அங்கீகாரமும் ஒதுக்கி வைக்கப்படும்: அந்தப் பாடநெறிகள் வெளியிடப்படுவதற்கு முன் வேறொரு மதிப்பாய்வாளரின் புதிய மதிப்பாய்வு தேவை. ஏற்கெனவே வெளியிடப்பட்ட பாடநெறி வெளியிடப்பட்டதாகவே இருக்கும். பின்னர் அவரை மீண்டும் சேர்ப்பது இவற்றில் எதையும் திரும்பக் கொண்டுவராது.',
     'rreg.qHead': 'தகுதிகள்: {count}',
     'rreg.qNone': 'இன்னும் எதுவும் பதிவாகவில்லை.',
     'rreg.qtCertificate': 'சான்றிதழ்',
@@ -3305,6 +3357,8 @@ export const RREG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rreg.working': 'काम भइरहेको छ…',
     'rreg.stRule':
       'कसैलाई प्रमाणित समीक्षकका रूपमा दर्ता गर्नु नै उहाँलाई जाँच्नु हो। पहिलो पटक, तपाईंले उहाँलाई जाँच्नुभएको र कहिले भन्ने दर्ता हुन्छ; पछि उहाँलाई पुनर्बहाली गर्दा त्यो बदलिँदैन। निलम्बन गर्न वा उहाँको समीक्षा कार्य अन्त्य गर्न लिखित कारण चाहिन्छ। कसैलाई फेरि आवेदक बनाउन सकिँदैन।',
+    'rreg.stSuspends':
+      'कसैलाई निलम्बन गर्दा उहाँका खुला समीक्षाहरू रद्द हुन्छन्, उहाँलाई दिइएका कोर्सहरू उहाँका लागि बन्द हुन्छन्, र उहाँले दिएको हरेक स्वीकृति पन्छाइन्छ: प्रकाशित हुनुअघि ती कोर्सहरूलाई अर्को समीक्षकको नयाँ समीक्षा चाहिन्छ। पहिले नै प्रकाशित कोर्स प्रकाशित नै रहन्छ। पछि उहाँलाई पुनर्बहाली गर्दा यीमध्ये केही फर्किँदैन।',
     'rreg.qHead': 'योग्यताहरू: {count}',
     'rreg.qNone': 'अझै केही दर्ता भएको छैन।',
     'rreg.qtCertificate': 'प्रमाणपत्र',

@@ -73,12 +73,15 @@ const REFUSALS = {
 const state = {
   // The assignment row: 'ok', 'none' (not this reader's) or 'broken'.
   assignment: 'ok', status: 'accepted', decisions: [], course: true, scope: 'scholarly',
+  // Where the register holds the reader (migration 375): a status, 'staff'
+  // (the assignment is somebody else's: staff and the author open the page too) or 'broken'.
+  standing: 'active',
   // Each further read: 'ok' or 'broken'. `sections` may also be 'none'.
   version: 'ok', sections: 'ok', needs: 'ok', flag: 'ok', transcripts: 'ok', media: 'ok', delivery: 'ok',
   // Each write: 'ok', a key of REFUSALS, 'gateway', or (for the answer to an offer) 'nobody'.
   respond: 'ok', decide: 'ok', move: 'ok', versionStatus: 'in_review', declare: 'ok',
 };
-const reset = (over = {}) => Object.assign(state, { assignment: 'ok', status: 'accepted', decisions: [], course: true, scope: 'scholarly', version: 'ok', sections: 'ok', needs: 'ok', flag: 'ok', transcripts: 'ok', media: 'ok', delivery: 'ok', respond: 'ok', decide: 'ok', move: 'ok', versionStatus: 'in_review', declare: 'ok' }, over);
+const reset = (over = {}) => Object.assign(state, { assignment: 'ok', status: 'accepted', decisions: [], course: true, scope: 'scholarly', standing: 'active', version: 'ok', sections: 'ok', needs: 'ok', flag: 'ok', transcripts: 'ok', media: 'ok', delivery: 'ok', respond: 'ok', decide: 'ok', move: 'ok', versionStatus: 'in_review', declare: 'ok' }, over);
 const calls = [];
 const fake = createServer(async (req, res) => {
   res.setHeader('content-type', 'application/json');
@@ -113,6 +116,14 @@ const fake = createServer(async (req, res) => {
     }
     if (state.assignment === 'broken') return broken();
     if (state.assignment === 'none' || !url.search.includes(ASSIGNMENT)) return one([]);
+    // The second read of this table: the reader's own place on the register, through an inner join on their profile.
+    if (select.includes('reviewer_profiles')) {
+      assert.equal(select, 'id,reviewer_profiles!inner(user_id,reviewer_status)');
+      assert.equal(url.searchParams.get('reviewer_profiles.user_id'), `eq.${user.id}`, 'the standing asked about is not the reader’s own');
+      if (state.standing === 'broken') return broken();
+      if (state.standing === 'staff') return one([]);
+      return one([{ id: ASSIGNMENT, reviewer_profiles: { user_id: user.id, reviewer_status: state.standing } }]);
+    }
     return one([{
       id: ASSIGNMENT, course_version_id: VERSION, review_scope: state.scope, assignment_status: state.status, assigned_at: '2026-11-20T08:00:00Z', due_at: null,
       course_versions: state.course ? { course_id: COURSE, courses: { title: 'أحكام الطهارة', slug: 'ahkam' } } : null,
@@ -298,6 +309,51 @@ try {
   has(html, ['<h1>بلا عنوان</h1>', 'data-assign-next="2"'], 'unreadable course');
   lacks(html, ['Untitled', 'href="/teach/'], 'unreadable course');
   console.log('Assignment seats: an offer has two buttons and nothing to play; a decision already made is shown with its day and its reason and no form; a declined, a cancelled and a completed review each say they are closed and offer no form (each was offered one before); a course that cannot be read is “untitled” in the reader’s language.');
+
+  // ------------------------------ a reviewer the register does not hold as active
+  // Migration 375 closes the course and its review records to them. Before the
+  // page asked, it printed "Untitled", dashes for the counts and "some of this
+  // page could not be read", and under them the form for a decision.
+  const CLOSED_TO_YOU = 'You are not a verified reviewer at the moment, so no decision can be recorded on this review.';
+  for (const [standing, status] of [['suspended', 'cancelled'], ['suspended', 'completed'], ['inactive', 'accepted'], ['inactive', 'offered'], ['applicant', 'accepted'], ['unknown', 'accepted']]) {
+    // What the database leaves such a reader: the assignment's own row, no course, no decisions, and every further read empty or refused.
+    reset({ standing, status, course: false, version: 'broken', needs: 'broken', transcripts: 'broken', media: 'broken' });
+    calls.length = 0;
+    html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
+    has(html, [
+      `<div class="container section review-page assignment-page" data-assign-state="${status}" data-assign-seat="closed" data-assign-standing="not-active"><p class="eyebrow"><a href="/review">Review queue</a></p><h1>Untitled</h1>`,
+      `<div class="notice warn" role="status">${CLOSED_TO_YOU}</div><p class="review-foot"><a href="/review">Back to the queue</a></p>`,
+    ], `${standing} reviewer, ${status} review`);
+    lacks(html, ['role="alert"', 'data-assign-unread', 'data-assign-outline', 'Sections', 'Record your decision', 'id="rationale"', 'Accept this review', 'data-assign-conflict', 'data-assign-closed', 'Untitled course', ...DATABASE_WORDS], `${standing} reviewer, ${status} review`);
+    // And nothing of the course was asked for.
+    for (const table of ['course_versions', 'course_sections', 'lessons', 'content_review_requirements', 'lesson_transcripts', 'media_renditions']) {
+      assert.equal(asked(table).length, 0, `${table} was read for a reviewer who is ${standing}`);
+    }
+    assert.equal(asked('content_review_assignments').length, 2, 'the assignment and the standing are one read each');
+  }
+  reset({ standing: 'suspended', status: 'cancelled', course: false });
+  full = await page(PATH, { cookie, 'accept-language': 'ar' });
+  html = inner(full);
+  assert.match(htmlRoot(full), /dir="rtl"/);
+  has(html, ['data-assign-standing="not-active"', '<h1>بلا عنوان</h1>', '<span class="badge neutral">ملغاة</span>', '<div class="notice warn" role="status">لستَ مراجعًا موثَّقًا في الوقت الحالي، فلا يمكن تسجيل قرار في هذه المراجعة.</div>'], 'suspended reviewer in Arabic');
+  lacks(html, ['Untitled', CLOSED_TO_YOU, 'role="alert"'], 'suspended reviewer in Arabic');
+  // A course that is published can still be named: anybody may read its title.
+  reset({ standing: 'suspended', status: 'completed' });
+  html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
+  has(html, ['data-assign-standing="not-active"', '<h1 dir="auto">أحكام الطهارة</h1>', CLOSED_TO_YOU], 'suspended reviewer, published course');
+  // Staff and the author open this page too. The assignment is not theirs, the register is not asked about them, and they get the whole page.
+  reset({ standing: 'staff' });
+  html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
+  has(html, ['data-assign-state="accepted" data-assign-seat="decide"', '<div class="n">3</div><div class="l">Sections</div>', '<h3>Outline</h3>'], 'somebody else’s assignment');
+  lacks(html, ['data-assign-standing', CLOSED_TO_YOU], 'somebody else’s assignment');
+  // The standing could not be read: not "active", and not "suspended" either.
+  reset({ standing: 'broken' });
+  calls.length = 0;
+  html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
+  has(html, ['<div class="notice error" role="alert" data-assign-state="unread">This review could not be read just now. Try again in a moment.</div>'], 'unread standing');
+  lacks(html, ['Record your decision', 'data-assign-standing', '<h3>Outline</h3>'], 'unread standing');
+  assert.equal(asked('course_sections').length, 0, 'the course was read before the reader’s standing was known');
+  console.log('Assignment standing: a suspended reviewer, one no longer reviewing, an applicant and a status that could not be told are each given the review’s name and state and one sentence, in their language, with no form and no “could not be read” (before, the form was under a page of dashes), and nothing of the course is asked for; a published course is still named; somebody else’s assignment (staff, the author) is the whole page; a standing that could not be read is said to be unread.');
 
   // ------------------------------------------------- reads that failed
   reset({ assignment: 'broken' });

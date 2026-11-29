@@ -26,7 +26,7 @@ type Key = keyof typeof en;
 const SAME_AS_ENGLISH = ['fr rreg.eyebrow', 'es rreg.ctPersonal', 'fil rreg.ctPersonal', 'vi rreg.qtIjazah', 'fil rreg.qtIjazah'];
 
 test('rreg. is written in every language the dashboard is', () => {
-  assert.equal(KEYS.length, 105);
+  assert.equal(KEYS.length, 106);
   assert.deepEqual(Object.keys(RREG).sort(), [...LANGUAGES].sort());
   for (const code of LANGUAGES) {
     const own = RREG[code];

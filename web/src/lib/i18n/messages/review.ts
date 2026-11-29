@@ -74,6 +74,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'review.notChecked': 'ليس بعد. لا يمكن تكليفك بشيء حتى يتحقق منك أحد مشرفي الحوكمة.',
     'review.notActive':
       'ما لم تكن مراجعًا موثَّقًا، لا يمكن تكليفك بأي دورة، ولا تسمح أي موافقة منك بنشر شيء.',
+    'review.suspended':
+      'أنت موقوف عن المراجعة. أُلغيت المراجعات التي كانت مفتوحة لديك، وأُغلقت أمامك الدورات التي كُلِّفت بها، ولا تُحتسب الموافقات التي أعطيتها حتى يراجع مراجع آخر تلك الدورات من جديد.',
     'review.qualHead': 'ما أنت مؤهَّل له',
     'review.qualNone': 'لم يُسجَّل شيء بعد.',
     'review.qtCertificate': 'شهادة',
@@ -182,6 +184,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'ابھی نہیں۔ جب تک گورننس کا کوئی منتظم آپ کو جانچ نہ لے، آپ کو کچھ نہیں سونپا جا سکتا۔',
     'review.notActive':
       'جب تک آپ تصدیق شدہ جائزہ لینے والے نہیں ہیں، آپ کو کوئی کورس نہیں سونپا جا سکتا، اور آپ کی دی ہوئی کسی منظوری سے کچھ شائع نہیں ہو سکتا۔',
+    'review.suspended':
+      'آپ بطور جائزہ لینے والے معطل ہیں۔ آپ کے کھلے جائزے منسوخ کر دیے گئے ہیں، آپ کو سونپے گئے کورس آپ کے لیے بند ہیں، اور آپ کی دی ہوئی منظوریاں اس وقت تک شمار نہیں ہوں گی جب تک کوئی دوسرا جائزہ لینے والا ان کورسوں کا دوبارہ جائزہ نہ لے لے۔',
     'review.qualHead': 'آپ کس چیز کے اہل ہیں',
     'review.qualNone': 'ابھی کچھ درج نہیں۔',
     'review.qtCertificate': 'سرٹیفکیٹ',
@@ -292,6 +296,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'هنوز نه. تا زمانی که یکی از مدیران حاکمیت شما را بررسی نکند، چیزی نمی‌تواند به شما واگذار شود.',
     'review.notActive':
       'تا زمانی که بازبین تأییدشده نباشید، هیچ دوره‌ای نمی‌تواند به شما واگذار شود، و هیچ تأییدی از شما اجازهٔ انتشار چیزی را نمی‌دهد.',
+    'review.suspended':
+      'شما به‌عنوان بازبین تعلیق شده‌اید. بازبینی‌های باز شما لغو شده‌اند، دوره‌هایی که به شما واگذار شده بود به روی شما بسته است، و تأییدهایی که داده‌اید تا زمانی که بازبین دیگری آن دوره‌ها را دوباره بازبینی نکند به حساب نمی‌آیند.',
     'review.qualHead': 'صلاحیت‌های شما',
     'review.qualNone': 'هنوز چیزی ثبت نشده است.',
     'review.qtCertificate': 'گواهی',
@@ -401,6 +407,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'هنوز نه. تا وقتی که یکی از مدیران حکومتداری شما را بررسی نکند، چیزی به شما سپرده شده نمی‌تواند.',
     'review.notActive':
       'تا وقتی که بازبین تأییدشده نباشید، هیچ کورسی به شما سپرده شده نمی‌تواند، و هیچ تأییدی از شما اجازهٔ نشر چیزی را نمی‌دهد.',
+    'review.suspended':
+      'شما به‌عنوان بازبین تعلیق شده‌اید. بازبینی‌های باز شما لغو شده‌اند، کورس‌هایی که به شما سپرده شده بود به روی شما بسته است، و تأییدهایی که داده‌اید تا وقتی که بازبین دیگری آن کورس‌ها را دوباره بازبینی نکند حساب نمی‌شوند.',
     'review.qualHead': 'صلاحیت‌های شما',
     'review.qualNone': 'هنوز چیزی ثبت نشده است.',
     'review.qtCertificate': 'تصدیق‌نامه',
@@ -511,6 +519,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Henüz değil. Bir yönetişim yöneticisi sizi kontrol edene kadar size bir şey verilemez.',
     'review.notActive':
       'Doğrulanmış değerlendirici olana kadar size hiçbir kurs verilemez ve verdiğiniz hiçbir onay bir şeyin yayımlanmasını sağlamaz.',
+    'review.suspended':
+      'Değerlendirici olarak askıya alındınız. Açık değerlendirmeleriniz iptal edildi, size verilen kurslar size kapatıldı ve verdiğiniz onaylar, başka bir değerlendirici o kursları yeniden değerlendirene kadar sayılmaz.',
     'review.qualHead': 'Yeterlilikleriniz',
     'review.qualNone': 'Henüz bir şey kaydedilmedi.',
     'review.qtCertificate': 'Sertifika',
@@ -623,6 +633,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Belum. Tidak ada yang dapat ditugaskan kepada Anda sampai admin tata kelola memeriksa Anda.',
     'review.notActive':
       'Sebelum Anda menjadi peninjau terverifikasi, tidak ada kursus yang dapat ditugaskan kepada Anda, dan persetujuan apa pun dari Anda tidak akan membuat sesuatu diterbitkan.',
+    'review.suspended':
+      'Anda ditangguhkan sebagai peninjau. Tinjauan Anda yang masih terbuka telah dibatalkan, kursus yang ditugaskan kepada Anda tertutup bagi Anda, dan persetujuan yang Anda berikan tidak dihitung sampai peninjau lain meninjau ulang kursus-kursus itu.',
     'review.qualHead': 'Kualifikasi Anda',
     'review.qualNone': 'Belum ada yang dicatat.',
     'review.qtCertificate': 'Sertifikat',
@@ -735,6 +747,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Belum. Tiada apa-apa boleh ditugaskan kepada anda sehingga pentadbir tadbir urus menyemak anda.',
     'review.notActive':
       'Selagi anda belum menjadi penyemak disahkan, tiada kursus boleh ditugaskan kepada anda, dan apa-apa kelulusan daripada anda tidak akan membolehkan sesuatu diterbitkan.',
+    'review.suspended':
+      'Anda digantung sebagai penyemak. Semakan anda yang masih terbuka telah dibatalkan, kursus yang ditugaskan kepada anda ditutup kepada anda, dan kelulusan yang anda berikan tidak dikira sehingga penyemak lain menyemak semula kursus-kursus itu.',
     'review.qualHead': 'Kelayakan anda',
     'review.qualNone': 'Belum ada yang direkodkan.',
     'review.qtCertificate': 'Sijil',
@@ -848,6 +862,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'এখনো নয়। পরিচালনার একজন অ্যাডমিন আপনাকে যাচাই না করা পর্যন্ত আপনাকে কিছু দেওয়া যাবে না।',
     'review.notActive':
       'আপনি যাচাইকৃত পর্যালোচক না হওয়া পর্যন্ত আপনাকে কোনো কোর্স দেওয়া যাবে না, এবং আপনার দেওয়া কোনো অনুমোদনে কিছু প্রকাশিত হবে না।',
+    'review.suspended':
+      'পর্যালোচক হিসেবে আপনাকে স্থগিত করা হয়েছে। আপনার খোলা পর্যালোচনাগুলো বাতিল করা হয়েছে, আপনাকে দেওয়া কোর্সগুলো আপনার জন্য বন্ধ, এবং অন্য কোনো পর্যালোচক ওই কোর্সগুলো আবার পর্যালোচনা না করা পর্যন্ত আপনার দেওয়া অনুমোদনগুলো গণ্য হবে না।',
     'review.qualHead': 'আপনার যোগ্যতা',
     'review.qualNone': 'এখনো কিছু নথিভুক্ত হয়নি।',
     'review.qtCertificate': 'সনদ',
@@ -957,6 +973,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'अभी नहीं। जब तक गवर्नेंस का कोई एडमिन आपको जाँच न ले, आपको कुछ नहीं सौंपा जा सकता।',
     'review.notActive':
       'जब तक आप सत्यापित समीक्षक नहीं हैं, आपको कोई कोर्स नहीं सौंपा जा सकता, और आपकी दी किसी मंज़ूरी से कुछ प्रकाशित नहीं हो सकता।',
+    'review.suspended':
+      'आप समीक्षक के रूप में निलंबित हैं। आपकी खुली समीक्षाएँ रद्द कर दी गई हैं, आपको सौंपे गए कोर्स आपके लिए बंद हैं, और आपकी दी हुई मंज़ूरियाँ तब तक नहीं गिनी जाएँगी जब तक कोई दूसरा समीक्षक उन कोर्सों की दोबारा समीक्षा न कर ले।',
     'review.qualHead': 'आप किसके योग्य हैं',
     'review.qualNone': 'अभी कुछ दर्ज नहीं है।',
     'review.qtCertificate': 'प्रमाणपत्र',
@@ -1068,6 +1086,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Pas encore. Rien ne peut vous être attribué tant qu’un administrateur de la gouvernance ne vous a pas vérifié.',
     'review.notActive':
       'Tant que vous n’êtes pas relecteur vérifié, aucun cours ne peut vous être attribué, et aucune approbation de votre part ne permettrait de publier quoi que ce soit.',
+    'review.suspended':
+      'Vous êtes suspendu en tant que relecteur. Vos relectures en cours ont été annulées, les cours qui vous étaient attribués vous sont fermés, et les approbations que vous avez données ne comptent plus tant qu’un autre relecteur n’a pas relu ces cours.',
     'review.qualHead': 'Vos qualifications',
     'review.qualNone': 'Rien n’est encore consigné.',
     'review.qtCertificate': 'Certificat',
@@ -1183,6 +1203,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Todavía no. No se le puede asignar nada hasta que un administrador de gobernanza le compruebe.',
     'review.notActive':
       'Mientras no sea revisor verificado, no se le puede asignar ningún curso, y ninguna aprobación suya permitiría publicar nada.',
+    'review.suspended':
+      'Está suspendido como revisor. Sus revisiones abiertas se han cancelado, los cursos que se le asignaron están cerrados para usted, y las aprobaciones que dio no cuentan hasta que otro revisor vuelva a revisar esos cursos.',
     'review.qualHead': 'Sus cualificaciones',
     'review.qualNone': 'Todavía no hay nada registrado.',
     'review.qtCertificate': 'Certificado',
@@ -1296,6 +1318,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Ainda não. Nada lhe pode ser atribuído até que um administrador de governação o verifique.',
     'review.notActive':
       'Enquanto não for revisor verificado, nenhum curso lhe pode ser atribuído, e nenhuma aprovação sua permitiria publicar o que quer que fosse.',
+    'review.suspended':
+      'Está suspenso como revisor. As suas revisões em aberto foram canceladas, os cursos que lhe foram atribuídos estão-lhe fechados, e as aprovações que deu não contam até que outro revisor volte a rever esses cursos.',
     'review.qualHead': 'As suas qualificações',
     'review.qualNone': 'Ainda não há nada registado.',
     'review.qtCertificate': 'Certificado',
@@ -1407,6 +1431,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'review.notChecked': 'Bado. Huwezi kupangiwa chochote mpaka msimamizi wa utawala akukague.',
     'review.notActive':
       'Mpaka uwe mkaguzi aliyethibitishwa, hakuna kozi inayoweza kupangwa kwako, na hakuna idhini yako itakayoruhusu chochote kuchapishwa.',
+    'review.suspended':
+      'Umesimamishwa kama mkaguzi. Kaguzi zako zilizokuwa wazi zimeghairiwa, kozi ulizopangiwa zimefungwa kwako, na idhini ulizotoa hazihesabiwi mpaka mkaguzi mwingine akague kozi hizo upya.',
     'review.qualHead': 'Sifa ulizo nazo',
     'review.qualNone': 'Hakuna kilichoandikwa bado.',
     'review.qtCertificate': 'Cheti',
@@ -1517,6 +1543,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Nog nie. Niks kan aan jou toegewys word totdat ’n bestuursadministrateur jou nagaan nie.',
     'review.notActive':
       'Totdat jy ’n geverifieerde beoordelaar is, kan geen kursus aan jou toegewys word nie, en geen goedkeuring van jou sou enigiets laat publiseer nie.',
+    'review.suspended':
+      'Jy is as beoordelaar opgeskort. Jou oop beoordelings is gekanselleer, die kursusse wat aan jou toegewys is, is vir jou gesluit, en die goedkeurings wat jy gegee het, tel nie totdat ’n ander beoordelaar daardie kursusse weer beoordeel het nie.',
     'review.qualHead': 'Waarvoor jy gekwalifiseer is',
     'review.qualNone': 'Nog niks aangeteken nie.',
     'review.qtCertificate': 'Sertifikaat',
@@ -1625,6 +1653,7 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'review.checkedBy': '核实人',
     'review.notChecked': '还没有。在治理管理员核实你之前，无法给你分派任何任务。',
     'review.notActive': '在成为已核实的审阅者之前，无法给你分派任何课程，你给出的任何通过意见也不能让任何内容发布。',
+    'review.suspended': '你的审阅者资格已被暂停。你尚未完成的审阅已取消，分派给你的课程已对你关闭，你给出的通过意见在另一位审阅者重新审阅这些课程之前不再计入。',
     'review.qualHead': '你具备的资历',
     'review.qualNone': '尚无记录。',
     'review.qtCertificate': '证书',
@@ -1726,6 +1755,7 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'review.checkedBy': '核實人',
     'review.notChecked': '還沒有。在治理管理員核實你之前，無法給你分派任何任務。',
     'review.notActive': '在成為已核實的審閱者之前，無法給你分派任何課程，你給出的任何通過意見也不能讓任何內容發布。',
+    'review.suspended': '你的審閱者資格已被暫停。你尚未完成的審閱已取消，分派給你的課程已對你關閉，你給出的通過意見在另一位審閱者重新審閱這些課程之前不再計入。',
     'review.qualHead': '你具備的資歷',
     'review.qualNone': '尚無記錄。',
     'review.qtCertificate': '證書',
@@ -1832,6 +1862,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Chưa. Không thể giao gì cho bạn cho đến khi một quản trị viên quản trị kiểm tra bạn.',
     'review.notActive':
       'Cho đến khi bạn là người duyệt đã xác minh, không khóa học nào có thể được giao cho bạn, và không sự chấp thuận nào của bạn cho phép xuất bản điều gì.',
+    'review.suspended':
+      'Bạn đang bị tạm ngưng tư cách người duyệt. Các lượt duyệt còn mở của bạn đã bị hủy, các khóa học được giao cho bạn đã đóng với bạn, và những chấp thuận bạn đã đưa ra không được tính cho đến khi một người duyệt khác duyệt lại các khóa học đó.',
     'review.qualHead': 'Trình độ của bạn',
     'review.qualNone': 'Chưa ghi nhận gì.',
     'review.qtCertificate': 'Chứng chỉ',
@@ -1941,6 +1973,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'review.notChecked': 'ยัง จะมอบหมายอะไรให้คุณไม่ได้จนกว่าผู้ดูแลฝ่ายกำกับดูแลจะตรวจสอบคุณ',
     'review.notActive':
       'จนกว่าคุณจะเป็นผู้ตรวจทานที่ยืนยันแล้ว จะมอบหมายคอร์สใดให้คุณไม่ได้ และการอนุมัติใดของคุณก็ไม่ทำให้สิ่งใดได้เผยแพร่',
+    'review.suspended':
+      'คุณถูกระงับจากการเป็นผู้ตรวจทาน การตรวจทานที่คุณยังเปิดค้างอยู่ถูกยกเลิกแล้ว คอร์สที่มอบหมายให้คุณถูกปิดสำหรับคุณ และการอนุมัติที่คุณให้ไว้จะไม่ถูกนับจนกว่าผู้ตรวจทานอีกคนจะตรวจทานคอร์สเหล่านั้นอีกครั้ง',
     'review.qualHead': 'คุณวุฒิของคุณ',
     'review.qualNone': 'ยังไม่มีการบันทึก',
     'review.qtCertificate': 'ใบรับรอง',
@@ -2050,6 +2084,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hindi pa. Walang maiaatas sa iyo hangga’t hindi ka nasusuri ng isang admin ng pamamahala.',
     'review.notActive':
       'Hangga’t hindi ka beripikadong tagasuri, walang kursong maiaatas sa iyo, at walang pag-apruba mo ang magpapalathala ng anuman.',
+    'review.suspended':
+      'Suspendido ka bilang tagasuri. Kinansela ang mga bukas mong pagsusuri, sarado sa iyo ang mga kursong iniatas sa iyo, at hindi binibilang ang mga pag-aprubang ibinigay mo hangga’t hindi muling nasusuri ng ibang tagasuri ang mga kursong iyon.',
     'review.qualHead': 'Kung saan ka kwalipikado',
     'review.qualNone': 'Wala pang naitala.',
     'review.qtCertificate': 'Sertipiko',
@@ -2161,6 +2197,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hali yoʻq. Boshqaruv administratori sizni tekshirmaguncha sizga hech narsa topshirib boʻlmaydi.',
     'review.notActive':
       'Tasdiqlangan taqrizchi boʻlmaguningizcha sizga hech qanday kurs topshirib boʻlmaydi va bergan hech bir maʼqullashingiz biror narsani nashr ettirmaydi.',
+    'review.suspended':
+      'Siz taqrizchi sifatida toʻxtatib qoʻyilgansiz. Ochiq taqrizlaringiz bekor qilindi, sizga topshirilgan kurslar siz uchun yopildi va bergan maʼqullashlaringiz boshqa taqrizchi oʻsha kurslarni qayta koʻrib chiqmaguncha hisobga olinmaydi.',
     'review.qualHead': 'Malakalaringiz',
     'review.qualNone': 'Hali hech narsa qayd etilmagan.',
     'review.qtCertificate': 'Sertifikat',
@@ -2275,6 +2313,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Әлі жоқ. Басқару әкімшісі сізді тексермейінше сізге ештеңе тапсыруға болмайды.',
     'review.notActive':
       'Расталған рецензент болмайынша сізге ешбір курс тапсырылмайды және сіз берген ешбір мақұлдау ештеңені жариялатпайды.',
+    'review.suspended':
+      'Сіз рецензент ретінде уақытша тоқтатылдыңыз. Ашық рецензияларыңыз тоқтатылды, сізге тапсырылған курстар сіз үшін жабылды және сіз берген мақұлдаулар басқа рецензент сол курстарды қайта қарап шыққанша есепке алынбайды.',
     'review.qualHead': 'Біліктіліктеріңіз',
     'review.qualNone': 'Әлі ештеңе тіркелмеген.',
     'review.qtCertificate': 'Сертификат',
@@ -2385,6 +2425,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hələ yox. İdarəetmə administratoru sizi yoxlayana qədər sizə heç nə tapşırıla bilməz.',
     'review.notActive':
       'Təsdiqlənmiş rəyçi olana qədər sizə heç bir kurs tapşırıla bilməz və verdiyiniz heç bir təsdiq nəyinsə dərc olunmasına imkan verməz.',
+    'review.suspended':
+      'Siz rəyçi kimi dayandırılmısınız. Açıq rəyləriniz ləğv edilib, sizə tapşırılan kurslar sizin üçün bağlanıb və verdiyiniz təsdiqlər başqa bir rəyçi həmin kurslara yenidən baxana qədər sayılmır.',
     'review.qualHead': 'İxtisaslarınız',
     'review.qualNone': 'Hələ heç nə qeyd olunmayıb.',
     'review.qtCertificate': 'Sertifikat',
@@ -2499,6 +2541,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Ҳанӯз не. То маъмури идоракунӣ шуморо тафтиш накунад, ба шумо чизе супорида намешавад.',
     'review.notActive':
       'То вақте ки бознигари тасдиқшуда нестед, ба шумо ягон курс супорида намешавад ва ягон тасдиқи шумо чизеро нашр намекунонад.',
+    'review.suspended':
+      'Шумо ҳамчун бознигар боздошта шудаед. Бознигариҳои кушодаи шумо бекор шуданд, курсҳое, ки ба шумо супорида шуда буданд, барои шумо баста шуданд ва тасдиқҳое, ки додаед, то вақте ки бознигари дигар он курсҳоро аз нав бознигарӣ накунад, ба ҳисоб гирифта намешаванд.',
     'review.qualHead': 'Тахассусҳои шумо',
     'review.qualNone': 'Ҳанӯз чизе сабт нашудааст.',
     'review.qtCertificate': 'Шаҳодатнома',
@@ -2612,6 +2656,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Азырынча жок. Башкаруу администратору сизди текшермейинче сизге эч нерсе тапшырууга болбойт.',
     'review.notActive':
       'Ырасталган рецензент болмоюнча сизге эч бир курс тапшырылбайт жана сиз берген эч бир жактыруу эч нерсени жарыялатпайт.',
+    'review.suspended':
+      'Сиз рецензент катары убактылуу токтотулдуңуз. Ачык рецензияларыңыз жокко чыгарылды, сизге тапшырылган курстар сиз үчүн жабылды жана сиз берген жактыруулар башка рецензент ошол курстарды кайра карап чыкмайынча эсепке алынбайт.',
     'review.qualHead': 'Квалификацияларыңыз',
     'review.qualNone': 'Азырынча эч нерсе катталган жок.',
     'review.qtCertificate': 'Сертификат',
@@ -2723,6 +2769,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Entek ýok. Dolandyryş administratory sizi barlaýança size hiç zat tabşyryp bolmaýar.',
     'review.notActive':
       'Tassyklanan synçy bolýançaňyz size hiç bir kurs tabşyrylmaýar we beren hiç bir tassyklamaňyz hiç zady çap etdirmeýär.',
+    'review.suspended':
+      'Siz synçy hökmünde togtadyldyňyz. Açyk synlaryňyz ýatyryldy, size tabşyrylan kurslar siziň üçin ýapyldy we beren tassyklamalaryňyz başga bir synçy şol kurslary täzeden gözden geçirýänçä hasaba alynmaýar.',
     'review.qualHead': 'Hünär derejeleriňiz',
     'review.qualNone': 'Entek hiç zat ýazga geçirilmedi.',
     'review.qtCertificate': 'Şahadatnama',
@@ -2837,6 +2885,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'இன்னும் இல்லை. ஆளுகை நிர்வாகி ஒருவர் உங்களைச் சரிபார்க்கும் வரை உங்களுக்கு எதையும் ஒதுக்க முடியாது.',
     'review.notActive':
       'நீங்கள் சரிபார்க்கப்பட்ட மதிப்பாய்வாளராகும் வரை எந்தப் பாடநெறியையும் உங்களுக்கு ஒதுக்க முடியாது, நீங்கள் தரும் எந்த அங்கீகாரமும் எதையும் வெளியிட வைக்காது.',
+    'review.suspended':
+      'மதிப்பாய்வாளராக நீங்கள் இடைநிறுத்தப்பட்டுள்ளீர்கள். உங்கள் திறந்த மதிப்பாய்வுகள் ரத்து செய்யப்பட்டன, உங்களுக்கு ஒதுக்கப்பட்ட பாடநெறிகள் உங்களுக்கு மூடப்பட்டுள்ளன, வேறொரு மதிப்பாய்வாளர் அந்தப் பாடநெறிகளை மீண்டும் மதிப்பாய்வு செய்யும் வரை நீங்கள் தந்த அங்கீகாரங்கள் கணக்கில் கொள்ளப்படாது.',
     'review.qualHead': 'உங்கள் தகுதிகள்',
     'review.qualNone': 'இன்னும் எதுவும் பதிவாகவில்லை.',
     'review.qtCertificate': 'சான்றிதழ்',
@@ -2950,6 +3000,8 @@ export const REVIEW: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'अझै होइन। सुशासनका एडमिनले तपाईंलाई नजाँचेसम्म तपाईंलाई केही दिन सकिँदैन।',
     'review.notActive':
       'तपाईं प्रमाणित समीक्षक नभएसम्म तपाईंलाई कुनै कोर्स दिन सकिँदैन, र तपाईंले दिएको कुनै स्वीकृतिले केही प्रकाशित हुन दिँदैन।',
+    'review.suspended':
+      'तपाईं समीक्षकका रूपमा निलम्बित हुनुहुन्छ। तपाईंका खुला समीक्षाहरू रद्द गरिएका छन्, तपाईंलाई दिइएका कोर्सहरू तपाईंका लागि बन्द छन्, र अर्को समीक्षकले ती कोर्सहरू फेरि समीक्षा नगरेसम्म तपाईंले दिएका स्वीकृतिहरू गनिँदैनन्।',
     'review.qualHead': 'तपाईंका योग्यताहरू',
     'review.qualNone': 'अझै केही दर्ता भएको छैन।',
     'review.qtCertificate': 'प्रमाणपत्र',

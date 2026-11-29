@@ -11,7 +11,7 @@ import { I18nProvider } from '@/lib/i18n/client';
 import type { MessageKey } from '@/lib/i18n/messages/en';
 import { SEVERITY, rehearsalBadgeOf, type RehearsalLesson } from '@/lib/lesson-preview';
 import { fetchPlayableRenditions, groupByAsset, posterFor, type PlayableRendition } from '@/lib/playback';
-import { CONFLICT_DESCRIPTION_MAX, fetchAssignment, isAssignmentWatchable, type ReviewAssignment } from '@/lib/review';
+import { CONFLICT_DESCRIPTION_MAX, fetchAssignment, fetchMyStandingOn, isAssignmentWatchable, type ReviewAssignment } from '@/lib/review';
 import {
   ASSIGNMENT_REFUSAL_KEY,
   BADGE_KEY,
@@ -161,6 +161,38 @@ export default async function ReviewAssignmentPage({
   }
   if (!found.value) notFound();
   const assignment: ReviewAssignment = found.value;
+
+  // A reviewer the register does not hold as active (suspended, no longer
+  // reviewing) reads nothing of the course or its review records since
+  // 20261281168000. Said once, plainly: everything below would otherwise be
+  // reported as a read that failed, which it is not. Staff and the author
+  // open this page too; for them the assignment is not theirs and this is null.
+  const standing = await attempt('where the register holds the reader', () => fetchMyStandingOn(supabase, user.id, assignmentId));
+  if (!standing) {
+    return (
+      <div className="container section review-page assignment-page" {...frame}>
+        {queueLink}
+        <div className="notice error" role="alert" data-assign-state="unread">{t('ra.unread')}</div>
+        {foot}
+      </div>
+    );
+  }
+  if (standing.value !== null && standing.value !== 'active') {
+    return (
+      <div className="container section review-page assignment-page" data-assign-state={assignment.status} data-assign-seat="closed" data-assign-standing="not-active" {...frame}>
+        {queueLink}
+        {assignment.courseSlug === ''
+          ? <h1>{t('review.untitled')}</h1>
+          : <h1 dir="auto">{assignment.courseTitle}</h1>}
+        <div className="badges">
+          {SCOPE_KEY[assignment.scope] ? <span className="badge neutral">{t(SCOPE_KEY[assignment.scope])}</span> : null}
+          {ASSIGNMENT_STATUS_KEY[assignment.status] ? <span className="badge neutral">{t(ASSIGNMENT_STATUS_KEY[assignment.status])}</span> : null}
+        </div>
+        <div className="notice warn" role="status">{t('ra.eNotActive')}</div>
+        {foot}
+      </div>
+    );
+  }
 
   // Each of these can fail on its own. What failed is named here and said on
   // the page; nothing that was not read is described as if it had been.
@@ -418,6 +450,7 @@ export default async function ReviewAssignmentPage({
               requirements={reviewState.requirements}
               subjects={[]}
               blockedBecause={reviewState.blockedBecause}
+              approvalsSetAside={reviewState.approvalsSetAside}
               recountError={reviewState.recountError}
               canRequire={false}
               canWaive={false}

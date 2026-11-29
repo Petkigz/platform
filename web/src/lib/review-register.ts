@@ -212,7 +212,7 @@ export function checkConflict(input: {
 /** Every sentence the register says, handed over by the page; it reads no catalogue itself. */
 export type RegisterWords = {
   applyHead: string; notOn: string; applyWhy: string; bioLabel: string; apply: string; working: string;
-  placeHead: string; applied: string; checked: string; checkedBy: string; notChecked: string; notActive: string;
+  placeHead: string; applied: string; checked: string; checkedBy: string; notChecked: string; notActive: string; suspended: string;
   qualHead: string; qualNone: string; untitled: string; qualRule: string; qualRecord: string; qualKind: string;
   qualSubject: string; noSubjects: string; qualTitle: string; qualTitleHint: string; qualBy: string; qualByHint: string; qualSave: string;
   standHead: string; standNone: string; assessedBy: string; declare: string; declareWhy: string; conflictKind: string;

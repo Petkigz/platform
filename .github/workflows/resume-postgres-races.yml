@@ -29,6 +29,7 @@ jobs:
           fi
           createdb -h /var/run/postgresql ayahspring_resume_lock_test
           createdb -h /var/run/postgresql ayahspring_assessment_lock_test
+          createdb -h /var/run/postgresql ayahspring_review_lock_test
       - name: Run selected real PostgreSQL interleavings
         env:
           RESUME_LOCK_TEST: '1'
@@ -41,3 +42,9 @@ jobs:
           PGHOST: /var/run/postgresql
           PGDATABASE: ayahspring_assessment_lock_test
         run: node supabase/tests/assessment_answer_lock_protocol.postgres.mjs
+      - name: A review decision and a suspension arriving together
+        env:
+          REVIEW_LOCK_TEST: '1'
+          PGHOST: /var/run/postgresql
+          PGDATABASE: ayahspring_review_lock_test
+        run: node supabase/tests/review_suspension_lock_protocol.postgres.mjs

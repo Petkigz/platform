@@ -230,6 +230,7 @@ export default async function AdminReviewersPage({ searchParams }: { searchParam
 
       <ul className="muted pcon-small rreg-rules">
         {runsRegister && <li>{t('rreg.stRule')}</li>}
+        {runsRegister && <li data-rreg-rule="suspends">{t('rreg.stSuspends')}</li>}
         <li>{t('rreg.qRule')}</li>
         {runsRegister && <li>{t('rreg.gRule')}</li>}
         {runsRegister && <li>{t('rreg.cRule')}</li>}

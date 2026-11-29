@@ -206,7 +206,7 @@ export async function run(ctx) {
   // -------------------------------------------------------------------
   // Who may decide one
   // -------------------------------------------------------------------
-  await test('a reviewer suspended after accepting a review cannot decide it; reinstated, they can', () => scene(async () => {
+  await test('a reviewer suspended after accepting a review cannot decide it; reinstated, they decide a review given afresh', () => scene(async () => {
     const version = await submitted();
     const assignment = (await as(governance, ...assign(version, rp))).rows[0].id;
     await as(reviewer, ...answer(assignment, 'accepted'));
@@ -218,12 +218,18 @@ export async function run(ctx) {
     // The server's own key is not believed about this either.
     await rejects(() => server(...decide(assignment, version, reviewer)), NOT_ACTIVE);
     assert((await q('select count(*)::int n from public.content_review_decisions where course_version_id = $1', [version])).rows[0].n === 0, 'a decision was written');
-    assert((await q('select assignment_status s from public.content_review_assignments where id = $1', [assignment])).rows[0].s === 'accepted', 'the assignment changed');
+    // Since 20261281168000 the suspension itself cancels the review (see the
+    // suite `suspension sets approvals aside`); before it, the review stayed
+    // accepted and a reinstated reviewer picked it up again.
+    assert((await q('select assignment_status s from public.content_review_assignments where id = $1', [assignment])).rows[0].s === 'cancelled', 'the suspension left the review open');
 
     await hold(rp, 'active');
-    const made = await as(reviewer, ...decide(assignment, version, reviewer));
+    await rejects(() => as(reviewer, ...decide(assignment, version, reviewer)), /accepted and is still open; this one is cancelled/);
+    const fresh = (await as(governance, ...assign(version, rp))).rows[0].id;
+    await as(reviewer, ...answer(fresh, 'accepted'));
+    const made = await as(reviewer, ...decide(fresh, version, reviewer));
     assert(made.rows.length === 1, 'a reinstated reviewer could not decide');
-    assert((await q('select assignment_status s from public.content_review_assignments where id = $1', [assignment])).rows[0].s === 'completed', 'the decision did not complete the review');
+    assert((await q('select assignment_status s from public.content_review_assignments where id = $1', [fresh])).rows[0].s === 'completed', 'the decision did not complete the review');
   }));
 
   await test('no state of the register but active decides a review already given', () => scene(async () => {
@@ -250,15 +256,18 @@ export async function run(ctx) {
     await rejects(() => server(...decide(assignment, version, second)), /recorded by the assigned reviewer/);
   }));
 
-  await test('an approval given while active still counts after the reviewer is suspended', () => scene(async () => {
+  // 20261281167000 left this the other way round: the approval still counted.
+  // The owner decided on 2026-11-29 that it needs a fresh review, and
+  // 20261281168000 does that; its own suite holds the rest.
+  await test('an approval given while active no longer publishes a course once the reviewer is suspended', () => scene(async () => {
     const version = await submitted();
     const assignment = (await as(governance, ...assign(version, rp))).rows[0].id;
     await as(reviewer, ...answer(assignment, 'accepted'));
     await as(reviewer, ...decide(assignment, version, reviewer));
     await as(reviewer, ...move(version, 'approved', reviewer));
     await hold(rp, 'suspended');
-    const published = await as(owner, ...move(version, 'published', owner));
-    assert(published.rows[0].version_status === 'published', 'the version was not published');
+    await rejects(() => as(owner, ...move(version, 'published', owner)), /0 scholarly approval\(s\); 1 required \(1 more set aside because the reviewer was suspended/);
+    assert((await q('select version_status s from public.course_versions where id = $1', [version])).rows[0].s === 'approved', 'the version was published');
   }));
 
   // -------------------------------------------------------------------
@@ -287,7 +296,10 @@ export async function run(ctx) {
     await q('alter table public.content_review_decisions disable trigger crd_validate');
     const oldAssignment = (await as(governance, ...assign(old, rpHopeful))).rows[0].id;
     await as(hopeful, ...answer(oldAssignment, 'accepted'));
-    const oldDecision = (await as(hopeful, ...decide(oldAssignment, old, hopeful))).rows[0].id;
+    // With nobody signed in: since 20261281168000 somebody who is not an active
+    // reviewer does not read the review records, so a session of theirs
+    // cannot be handed the row back.
+    const oldDecision = (await server(...decide(oldAssignment, old, hopeful))).rows[0].id;
     await q('alter table public.content_review_assignments enable trigger cra_validate');
     await q('alter table public.content_review_decisions enable trigger crd_validate');
 

@@ -147,6 +147,15 @@ export type VersionReviewState = {
   openRequirements: number;
   /** Why this version cannot publish yet, in one sentence, or null if it can. */
   blockedBecause: string | null;
+  /**
+   * Approvals of this version that no longer count because the reviewer who gave
+   * them was suspended (migration 375). Platform staff and the version's author
+   * can read that record; for anybody else the database answers with no rows, so
+   * 0 here means "none that this reader may see", and the panel says something
+   * only when it is above 0.
+   * Null when the record could not be read.
+   */
+  approvalsSetAside: number | null;
   /** Set when the recount itself failed, so the panel says so rather than guessing. */
   recountError: string | null;
 };
@@ -272,7 +281,7 @@ export async function fetchVersionReviewState(
   supabase: SupabaseClient,
   courseVersionId: string,
 ): Promise<VersionReviewState> {
-  const [recount, requirements, checks, assessments] = await Promise.all([
+  const [recount, requirements, checks, assessments, setAside] = await Promise.all([
     supabase.rpc('refresh_review_requirements', { p_course_version_id: courseVersionId }),
     supabase.from('content_review_requirements')
       .select('id, subject_area_id, review_scope, required_approval_count, '
@@ -288,6 +297,9 @@ export async function fetchVersionReviewState(
         + 'assessed_at, from_version_id')
       .eq('course_version_id', courseVersionId)
       .order('assessed_at', { ascending: false }),
+    supabase.from('review_approvals_set_aside')
+      .select('decision_id')
+      .eq('course_version_id', courseVersionId),
   ]);
 
   for (const result of [requirements, checks, assessments]) {
@@ -406,6 +418,8 @@ export async function fetchVersionReviewState(
           + 'authorised for that subject — nobody can close it, so it has to be waived or '
           + 'somebody has to be granted the subject'
         : `${open.length} review requirement${open.length === 1 ? '' : 's'} still open`,
+    // Not one of the reads that fail the page: the panel stands without it.
+    approvalsSetAside: setAside.error ? null : ((setAside.data ?? []) as unknown[]).length,
     recountError,
   };
 }

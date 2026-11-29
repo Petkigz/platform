@@ -3807,6 +3807,8 @@ export const en = {
     'Not yet. You cannot be assigned anything until a governance admin checks you.',
   'review.notActive':
     'Until you are a verified reviewer, no course can be assigned to you, and no approval you give would let anything be published.',
+  'review.suspended':
+    'You are suspended as a reviewer. The reviews you had open were cancelled, the courses assigned to you are closed to you, and the approvals you gave do not count until another reviewer has reviewed those courses again.',
   'review.qualHead': 'What you are qualified for',
   'review.qualNone': 'Nothing recorded yet.',
   'review.qtCertificate': 'Certificate',
@@ -4612,6 +4614,8 @@ export const en = {
   'rreg.working': 'Working…',
   'rreg.stRule':
     'Recording somebody as a verified reviewer is what checking them means. The first time, it records that you checked them and when; reinstating them later does not change that. Suspending them or ending their reviewing needs a reason in writing. Nobody can be set back to applicant.',
+  'rreg.stSuspends':
+    'Suspending somebody cancels the reviews they have open, closes the courses they were assigned, and sets aside every approval they gave: those courses need a fresh review by another reviewer before they can be published. A course already published stays published. Reinstating them later does not bring any of this back.',
   'rreg.qHead': 'Qualifications: {count}',
   'rreg.qNone': 'Nothing recorded yet.',
   'rreg.qtCertificate': 'Certificate',
