@@ -17,6 +17,8 @@ import {
   SEATS_MAX,
   STAFF_ENGLISH,
   STAFF_OUTCOMES,
+  NO_SUCH_FUNCTION,
+  OLD_DATABASE_NOTE,
   STAFF_RAISED,
   STAFF_REASON_MAX,
   STAFF_REFUSAL_KEY,
@@ -63,6 +65,9 @@ const ROUTE = read('../app/api/institution/route.ts');
 const PAGE = read('../app/admin/institutions/page.tsx');
 const DESK = read('../app/admin/institutions/institutions-desk.tsx');
 
+/** The migration that made `record_institution_seat_order()` again, to compare a count under a lock. */
+const REWRITTEN = '20261281169000_compare_what_was_read_under_the_lock.sql';
+
 /** The seven functions the page and its four actions call. */
 const FUNCTIONS = [
   'create_institution',
@@ -79,18 +84,22 @@ function bodies(): Record<string, string> {
   for (const file of readdirSync(MIGRATIONS).filter((name) => name.endsWith('.sql')).sort()) {
     const sql = readFileSync(new URL(file, MIGRATIONS), 'utf8');
     for (const name of FUNCTIONS) {
-      const at = sql.indexOf(`create or replace function public.${name}(`);
-      if (at === -1) continue;
+      const made = new RegExp(`^create (?:or replace )?function public\\.${name}\\(`, 'mu').exec(sql);
+      if (!made) continue;
+      const at = made.index;
       const end = sql.indexOf('\n$$;', at);
       assert.ok(end > at, `${name} in ${file} has no end`);
       (found[name] ??= []).push(sql.slice(at, end));
+      if (found[name]!.length > 1) assert.equal(file, REWRITTEN, `${name} is written again in ${file}`);
     }
   }
   return Object.fromEntries(
     FUNCTIONS.map((name) => {
-      // Written once and never replaced: what is read here is what is in force.
-      assert.equal(found[name]?.length, 1, `${name} is written in ${String(found[name]?.length ?? 0)} migrations`);
-      return [name, found[name]![0]!];
+      // Written once and never replaced, but for the one 20261281169000
+      // dropped and made again with a count to compare: what is read here is
+      // what is in force.
+      assert.equal(found[name]?.length, name === 'record_institution_seat_order' ? 2 : 1, `${name} is written in ${String(found[name]?.length ?? 0)} migrations`);
+      return [name, found[name]!.at(-1)!];
     }),
   );
 }
@@ -163,6 +172,7 @@ test('a database error becomes a name, and an answer nobody got is never a refus
     'institution:not_found': 'institution_not_found',
     'institution:not_published': 'not_published',
     'institution:money_incomplete': 'currency',
+    'institution:orders_changed': 'changed',
   };
   assert.deepEqual(Object.keys(raised).sort(), [...STAFF_RAISED].sort());
   for (const [sentence, name] of Object.entries(raised)) {
@@ -322,7 +332,7 @@ test('a price is a whole number of the currency’s own smallest unit, read from
   assert.equal(priced('0000000000015', 'USD'), '1500 USD');
 });
 
-test('the route answers staff by name, and looks before it writes an order down', () => {
+test('the route answers staff by name, and an order carries how many the page saw', () => {
   const at = ROUTE.indexOf('const refuseStaff');
   const end = ROUTE.indexOf('const refuseSeat');
   assert.ok(at !== -1 && end > at);
@@ -340,16 +350,28 @@ test('the route answers staff by name, and looks before it writes an order down'
   assert.match(block, /p_unit_price_minor: price\.price === null \? null : price\.price\.minor,\s*p_currency: price\.price === null \? null : price\.price\.currency,/u);
   // Every field is refused here before the database is asked anything.
   const record = block.slice(block.indexOf("if (action === 'recordSeats')"));
-  const firstAsk = record.indexOf('askStaff(');
+  const firstAsk = record.search(/askStaff(?:OrMissing)?\(/u);
   for (const fault of ['institution_not_found', 'not_published', 'seats', 'invoice', 'note', 'reason']) {
     const where = record.indexOf(`refuseStaff('${fault}')`);
     assert.ok(where !== -1 && where < firstAsk, fault);
   }
-  // The look, then the comparison, then the write.
+  // The database is asked first, with the count, and compares it under its lock (20261281169000).
+  const asked = record.indexOf("askStaffOrMissing('record_institution_seat_order', { ...order, p_seen: seen })");
+  assert.ok(asked !== -1 && asked === firstAsk, 'the first thing asked is the order, with what the page saw');
+  // Only the request server saying it has no such function is taken for a database without the migration.
+  assert.match(block, /if \(asked\.error\?\.code === NO_SUCH_FUNCTION\) return \{ missing: true as const \};/u);
+  assert.equal(NO_SUCH_FUNCTION, 'PGRST202');
+  // Then, and only then, as before: the look, the comparison, the write, and a line in the log.
+  const old = record.indexOf('if (compared.missing) {');
+  const said = record.indexOf('console.warn(`institution: ${OLD_DATABASE_NOTE}`);');
   const look = record.indexOf("askStaff('institution_seat_directory')");
   const compare = record.indexOf("if (now !== seen) return refuseStaff('changed');");
-  const write = record.indexOf("askStaff('record_institution_seat_order'");
-  assert.ok(look !== -1 && look < compare && compare < write, 'look, compare, write');
+  const write = record.indexOf("askStaff('record_institution_seat_order', order)");
+  const otherwise = record.indexOf('} else {', write);
+  assert.ok(asked < old && old < said && said < look && look < compare && compare < write && write < otherwise, 'asked; if missing: said, look, compare, write');
+  assert.match(OLD_DATABASE_NOTE, /20261281169000 is not on this database/u);
+  // The order without the count is the same order.
+  assert.doesNotMatch(record.slice(record.indexOf('const order = {'), record.indexOf('};', record.indexOf('const order = {'))), /p_seen/u);
   // An institution with no order is not in the list: that is none, not unknown.
   assert.match(record, /const now = row === undefined \? 0 : row\.orders;/u);
   // The address is resolved here, and the id is never taken from the browser.

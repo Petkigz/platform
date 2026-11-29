@@ -196,7 +196,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-375 files in `supabase/migrations/`, applied in filename order — the 14-digit
+376 files in `supabase/migrations/`, applied in filename order — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists.
 
@@ -977,6 +977,94 @@ again from the applied database. Writes to `reviewer_profiles` and
 What it does not prove: how the rules behave on the hosted engine, on Auth,
 on PostgREST or in the application. It suspends nobody and gives no review;
 that the same functions are in place is what it shows.
+
+The 376th, `20261281169000_compare_what_was_read_under_the_lock.sql`, was
+written on 2026-11-29 on the owner's "do the migration". **It is not on the
+hosted project yet**: its job (below) is written and waits for the owner's
+approval. Until it has run, the hosted database does what the 375 do: staff
+who decide a learner's review, or write down an order for seats, are answered
+on what is in the database at that moment, whatever the page they pressed
+showed. The application narrows that by looking first; the look and the write
+are two statements, and a learner's change or a second press can arrive
+between them.
+
+The migration closes that in the database. Two functions take one more
+argument, which may be left out: `moderate_course_review(..., p_read)` the
+review's `updated_at` as staff read it, and
+`record_institution_seat_order(..., p_seen)` how many orders the page showed
+for the institution. Each takes a lock first (`for no key update`, on the
+review's row or the institution's), so two callers wait for one another, and
+then compares: a different clock is refused as `course_review:edited` while
+the review still waits and `course_review:decided` once it does not; a
+different count as `institution:orders_changed`. All three carry SQLSTATE
+55000, to which the request server answers HTTP 500 (PostgREST 16.6 answers
+500 to the whole class, as it does to P0002); the application reads the code
+and the words, never the status, and answers the browser 409. A changed
+argument list is a new function to PostgreSQL, so the migration drops the two
+as they were and makes two in their place, and grants them again by name. It
+changes no table, index, policy or trigger and writes no row. Suites:
+`supabase/tests/course_reviews.test.mjs` and `institution_seats.test.mjs`
+(one engine, one connection, so they show the comparison and not the
+waiting), and on real PostgreSQL the nine races in
+`supabase/tests/stale_read_lock_protocol.postgres.mjs`. Neither is enough
+alone: nine deliberate changes to the migration were each seen by one of the
+two, and five of them by only one.
+
+**The order of the migration and the application does not matter.** The
+application that sends the new argument is told by the request server, before
+anything runs, when the database has no function that takes it (`PGRST202`);
+it then looks first and writes as before, and says so in its log
+("migration 20261281169000 is not on this database"). An application that
+does not send the argument is answered by the new functions as it was by the
+old ones, because the argument has a default. Once the migration is on every
+database the application is deployed against, the look-first half
+(`decideAfterLooking()` in `web/src/lib/reviews.ts`, and the same in
+`recordSeats` of `web/src/app/api/institution/route.ts`) is to be removed.
+
+What it does not do: it does not make the comparison compulsory (a caller
+that leaves the argument out is answered as before, apart from the lock); it
+does not stop an order being recorded twice on purpose, from a page read
+again in between; and it does not notice a change that leaves `updated_at`
+as it was, which would take two changes beginning in the same microsecond.
+
+Its one-time job is `scripts/hosted-migration-376.mjs`, run by the workflow
+"Apply Supabase test migration 376" on a commit that begins with that
+workflow's trigger words, behind the same environment and approval as the
+fourteen before it. Read through the read-only connector before it was
+finished, one SELECT, nothing written (2026-11-29): PostgreSQL 17.11; 375
+entries, 375 distinct, ending at `20261281168000`; the two functions the
+migration replaces line for line those of the database the suites run on
+(whether each runs with its owner's rights, its settings, what it returns,
+its arguments with their defaults, and a digest of its body), no other
+function of either name, neither of the two it makes, and the two triggers on
+the three tables; no learner's review, no seat order, and one institution,
+the `default` one the migrations make.
+
+It refuses unless the hosted history is exactly the 375 and those eight lines
+are what the tested database holds after the same 375
+(`scripts/hosted-migration-376.facts.json`, which the test rebuilds from the
+migrations). Then it runs the migration on the hosted database inside one
+transaction and rolls it back, and requires of what it left: the eight lines
+of the tested database after all 376 (the two old argument lists gone, the
+two new ones there with their defaults and bodies, one function of each name,
+the triggers as they were); every learner's review, institution and seat
+order as it was (counts, and a mark over each id with what the two functions
+compare or change); and `anon` and `authenticated` holding exactly what the
+tested database gives them. Only then the CLI's own dry run must name that
+one file and no other, and it applies. Afterwards it reads all of that again
+from the applied database. The migration takes no lock on any table: a
+decision or an order that arrives meanwhile is answered by the function as it
+was or as it is. The request server reads the new argument lists a moment
+after the migration commits; until it has, the application is told there is
+no such function and asks the old way.
+
+What it does not prove: how the two functions behave on the hosted engine, on
+PostgREST or in the application. It decides no review and records no order;
+that the same functions are in place is what it shows. The contract walk
+(`scripts/postgrest-contract.mjs`, in CI) is what puts the two routes in
+front of a real request server: a review changed since it was read, one
+decided twice, and an order pressed twice, each refused by the database
+itself with its SQLSTATE and neither route falling back.
 
 The 374th by itself does not look back either. Whether an approval by
 somebody unverified was ever recorded is a

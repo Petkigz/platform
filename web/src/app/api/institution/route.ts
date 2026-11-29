@@ -22,6 +22,8 @@ import {
 } from '@/lib/institution-outcome';
 import {
   FINDING_MAX,
+  NO_SUCH_FUNCTION,
+  OLD_DATABASE_NOTE,
   STAFF_ENGLISH,
   STAFF_REASON_MAX,
   codeOf,
@@ -195,11 +197,15 @@ export async function POST(request: Request) {
   const refuseStaff = (code: StaffOutcome) =>
     NextResponse.json({ ok: false, code, message: STAFF_ENGLISH[code] }, { status: staffStatusOf(code) });
 
-  /** One of the staff's functions, asked; a request that could not be made is an error with no SQLSTATE. */
-  const askStaff = async (fn: string, args?: Record<string, unknown>) => {
-    const asked = await supabase
+  /** A function asked for; a request that could not be made is an error with no SQLSTATE. */
+  const rpcOf = (fn: string, args?: Record<string, unknown>) =>
+    supabase
       .rpc(fn, args)
       .then((r) => r, () => ({ data: null, error: { code: '', message: 'the request could not be made' } }));
+  type Asked = Awaited<ReturnType<typeof rpcOf>>;
+
+  /** What came back, as what it holds or as the refusal to send. */
+  const answerOf = (fn: string, asked: Asked) => {
     if (!asked.error) {
       const data = asked.data && typeof asked.data === 'object' && !Array.isArray(asked.data) ? asked.data : {};
       return { data: data as Record<string, unknown>, refusal: null };
@@ -209,6 +215,20 @@ export async function POST(request: Request) {
       console.error(`institution: ${action} (${fn}) was ${code}:`, asked.error.message);
     }
     return { data: null, refusal: refuseStaff(code) };
+  };
+
+  /** One of the staff's functions, asked. */
+  const askStaff = async (fn: string, args?: Record<string, unknown>) => answerOf(fn, await rpcOf(fn, args));
+
+  /**
+   * The same, for arguments the database may not take yet: `missing` is the
+   * request server saying no function takes them, before anything ran. To
+   * `askStaff()` that answer is one nobody can read.
+   */
+  const askStaffOrMissing = async (fn: string, args: Record<string, unknown>) => {
+    const asked = await rpcOf(fn, args);
+    if (asked.error?.code === NO_SUCH_FUNCTION) return { missing: true as const };
+    return { missing: false as const, answer: answerOf(fn, asked) };
   };
 
   /**
@@ -304,11 +324,16 @@ export async function POST(request: Request) {
   // name like the three above. `issueSeats` and `voidSeat` are the school's
   // half (`seat-desk.ts`).
   //
-  // **An order written down twice is twice the codes**, and nothing in the
-  // database stops it: one invoice can honestly pay for two courses. So the
-  // form sends how many orders the institution had when the page was read,
-  // and this looks again before it writes. The look and the write are two
-  // statements; what is left is the time between them.
+  // **An order written down twice is twice the codes**, and nothing unique
+  // stops it: one invoice can honestly pay for two courses. So the form
+  // sends how many orders the institution had when the page was read, and
+  // the database compares that under the institution's lock
+  // (`20261281169000`): a different count is `changed` and nothing is
+  // written. A database that does not have that migration yet is told by the
+  // request server's own answer, before anything ran; this then looks and
+  // writes as it did before, two statements with the time between them left
+  // open, and says so in the log. That half goes once the migration is on
+  // every database this is deployed against.
 
   if (action === 'recordSeats') {
     if (!isRowId(body.institutionId)) return refuseStaff('institution_not_found');
@@ -329,21 +354,7 @@ export async function POST(request: Request) {
     const seen = seenOf(body.seen);
     if (seen === null) return refuseStaff('refused');
 
-    const looked = await askStaff('institution_seat_directory');
-    if (looked.refusal) return looked.refusal;
-    const rows = Array.isArray(looked.data.institutions) ? looked.data.institutions : null;
-    if (rows === null) {
-      console.error('institution: recordSeats could not read how many orders there are');
-      return refuseStaff('refused');
-    }
-    const row = rows.find(
-      (entry) => entry && typeof entry === 'object' && (entry as { institutionId?: unknown }).institutionId === body.institutionId,
-    ) as { orders?: unknown } | undefined;
-    // An institution that has bought nothing is not in the list.
-    const now = row === undefined ? 0 : row.orders;
-    if (now !== seen) return refuseStaff('changed');
-
-    const { data, refusal } = await askStaff('record_institution_seat_order', {
+    const order = {
       p_institution: body.institutionId,
       p_course: body.courseId,
       p_seats: seats,
@@ -352,7 +363,29 @@ export async function POST(request: Request) {
       p_unit_price_minor: price.price === null ? null : price.price.minor,
       p_currency: price.price === null ? null : price.price.currency,
       p_note: note.note,
-    });
+    };
+    const compared = await askStaffOrMissing('record_institution_seat_order', { ...order, p_seen: seen });
+    let recorded;
+    if (compared.missing) {
+      console.warn(`institution: ${OLD_DATABASE_NOTE}`);
+      const looked = await askStaff('institution_seat_directory');
+      if (looked.refusal) return looked.refusal;
+      const rows = Array.isArray(looked.data.institutions) ? looked.data.institutions : null;
+      if (rows === null) {
+        console.error('institution: recordSeats could not read how many orders there are');
+        return refuseStaff('refused');
+      }
+      const row = rows.find(
+        (entry) => entry && typeof entry === 'object' && (entry as { institutionId?: unknown }).institutionId === body.institutionId,
+      ) as { orders?: unknown } | undefined;
+      // An institution that has bought nothing is not in the list.
+      const now = row === undefined ? 0 : row.orders;
+      if (now !== seen) return refuseStaff('changed');
+      recorded = await askStaff('record_institution_seat_order', order);
+    } else {
+      recorded = compared.answer;
+    }
+    const { data, refusal } = recorded;
     if (refusal) return refusal;
     if (data.seats !== seats) {
       console.error('institution: recordSeats answered without the number it recorded');

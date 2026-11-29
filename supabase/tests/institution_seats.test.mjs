@@ -390,6 +390,70 @@ export async function run(ctx) {
         () => call(otherAdmin, 'void_institution_seat_code($1,$2)', [codeId, 'Not mine']),
         /institution:not_an_admin/);
     });
+
+    // 20261281169000: how many orders the page showed is how many there are, or nothing is written.
+    await test('an order carries how many the page showed: one recorded since is refused, and nothing is written', async () => {
+      const twice = (await q(
+        `insert into public.institutions (code, name, institution_type)
+         values ('seats-twice', 'A school that pressed twice', 'school') returning id`)).rows[0].id;
+      const orders = async () => (await q(
+        'select count(*)::int n, coalesce(sum(seats), 0)::int seats from public.institution_seat_orders where institution_id = $1', [twice])).rows[0];
+      const events = async () => (await q(
+        `select count(*)::int n from public.governance_audit_events where action = 'institution.seats_recorded' and target_id = $1`, [twice])).rows[0].n;
+      const SEEN = 'record_institution_seat_order($1,$2,$3,$4,$5, p_seen => $6)';
+      const record = (seen, invoice = 'BR-2026-0077') => call(admin, SEEN, [twice, course, 10, invoice, 'Bank transfer received', seen]);
+      /** The refusal itself, so that its SQLSTATE can be read as well as its words. */
+      async function refusal(fn) {
+        let caught;
+        try { await fn(); } catch (e) { caught = e; }
+        assert(caught, 'expected a refusal');
+        return caught;
+      }
+
+      // The page showed none, and there are none.
+      for (const wrong of [1, -1, 30]) {
+        const caught = await refusal(() => record(wrong));
+        assert(/^institution:orders_changed$/.test(String(caught.message)), `refused, but as: ${caught.message}`);
+        assert(caught.code === '55000', `SQLSTATE was ${caught.code}`);
+      }
+      eq((await orders()).n, 0, 'nothing written by a refused order');
+      eq(await events(), 0, 'nothing in the audit log either');
+
+      const first = await record(0);
+      assert(first.orderId, 'an order came back');
+      eq((await orders()).n, 1, 'one order');
+
+      // The same press again, from the page that still shows none: refused, and ten seats stay ten.
+      const again = await refusal(() => record(0));
+      assert(/^institution:orders_changed$/.test(String(again.message)), `refused, but as: ${again.message}`);
+      eq((await orders()).seats, 10, 'an order was written down twice');
+      eq(await events(), 1, 'and the audit log holds one');
+
+      // Read again, a second real order on another invoice is recorded.
+      await record(1, 'BR-2026-0078');
+      eq((await orders()).n, 2, 'two orders');
+      // The count is the one the staff list gives for the institution.
+      const listed = (await call(admin, 'institution_seat_directory()')).institutions.find((row) => row.institutionId === twice);
+      eq(listed.orders, 2, 'the list and the function count the same thing');
+      await record(listed.orders, 'BR-2026-0079');
+      eq((await orders()).n, 3, 'three orders');
+
+      // What is wrong with the request is said before what is wrong with the count.
+      await rejects(() => call(admin, SEEN, [twice, course, 10, '  ', 'Bank transfer received', 0]), /institution:invoice_required/);
+      await rejects(() => call(schoolAdmin, SEEN, [twice, course, 10, 'BR-2026-0080', 'Bank transfer received', 3]), /institution:not_allowed/);
+      // A caller that sends no count is answered as before this migration.
+      await call(admin, 'record_institution_seat_order($1,$2,$3,$4,$5)', [twice, course, 10, 'BR-2026-0081', 'Bank transfer received']);
+      eq((await orders()).n, 4, 'four orders');
+      // An institution that has been removed is not found, whatever count comes with it.
+      await q('update public.institutions set deleted_at = now() where id = $1', [twice]);
+      await rejects(() => record(4, 'BR-2026-0082'), /institution:not_found/);
+      await q('update public.institutions set deleted_at = null where id = $1', [twice]);
+
+      // One function of that name: two would be an ambiguity to the request server.
+      const named = (await q(`select pg_get_function_identity_arguments(p.oid) as args from pg_proc p
+                               where p.pronamespace = 'public'::regnamespace and p.proname = 'record_institution_seat_order'`)).rows;
+      assert(named.length === 1 && /p_seen integer$/.test(named[0].args), `found: ${JSON.stringify(named)}`);
+    });
   } finally {
     await flag(false);
   }

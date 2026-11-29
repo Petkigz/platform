@@ -87,9 +87,10 @@ export function staffStatusOf(reason: StaffOutcome): number {
 
 /**
  * What the seven functions behind the page raise on purpose
- * (`20261281001200_institutions.sql`, `20261281002600_institution_seats.sql`),
- * and the name for each. `institution-staff.test.ts` reads the two migrations
- * and fails when one of them raises something this does not hold.
+ * (`20261281001200_institutions.sql`, `20261281002600_institution_seats.sql`,
+ * and `record_institution_seat_order()` as `20261281169000` wrote it again),
+ * and the name for each. `institution-staff.test.ts` reads the three
+ * migrations and fails when one of them raises something this does not hold.
  */
 const RAISED: Readonly<Record<string, StaffOutcome>> = {
   'institution:not_allowed': 'not_allowed',
@@ -105,8 +106,15 @@ const RAISED: Readonly<Record<string, StaffOutcome>> = {
   'institution:not_found': 'institution_not_found',
   'institution:not_published': 'not_published',
   'institution:money_incomplete': 'currency',
+  // 20261281169000: an order was recorded since the page was read.
+  'institution:orders_changed': 'changed',
 };
 export const STAFF_RAISED: readonly string[] = Object.keys(RAISED);
+
+/** The request server's name for "no function takes those arguments": the database has not been given `20261281169000` yet. */
+export const NO_SUCH_FUNCTION = 'PGRST202';
+/** What the log says when an order fell back to looking first: the database does not compare the count yet. */
+export const OLD_DATABASE_NOTE = 'migration 20261281169000 is not on this database: looked first and then wrote, two statements';
 
 /** The index that keeps one short name to one institution that has not been removed. */
 export const CODE_INDEX = 'institutions_code_active_key';

@@ -50,12 +50,16 @@ const two = () => [
   row(2, { rating: 5, body: 'Clear and patient <b>teaching</b>.', created_at: '2026-11-21T09:30:00Z', updated_at: READ2, reviewer: null, courses: null }),
 ];
 
-const state = { staff: true, flag: true, queue: two(), look: [{ visibility_state: 'pending', updated_at: READ1 }], rpc: 'ok' };
+const state = { staff: true, flag: true, queue: two(), look: [{ visibility_state: 'pending', updated_at: READ1 }], rpc: 'ok', database: 'new' };
 const REFUSALS = {
   notStaff: [403, { code: '42501', message: 'only staff may moderate a review' }],
   gone: [404, { code: 'P0002', message: 'review not found' }],
   reason: [400, { code: '23514', message: 'withdrawing a review needs a written reason' }],
   other: [400, { code: '23514', message: 'SYNTHETIC a review is published or withdrawn, not hidden' }],
+  // What 20261281169000 raises when the clock that was read is not the row's.
+  // The request server answers 500 to SQLSTATE class 55 (PostgREST 16.6, Error.hs): the name is in the code and the words, never the status.
+  edited: [500, { code: '55000', message: 'course_review:edited' }],
+  decided: [500, { code: '55000', message: 'course_review:decided' }],
 };
 const calls = [];
 const fake = createServer(async (req, res) => {
@@ -87,6 +91,11 @@ const fake = createServer(async (req, res) => {
   }
   if (path === '/rest/v1/rpc/moderate_course_review') {
     if (state.rpc === 'gateway') { res.writeHead(502, { 'content-type': 'text/html' }); return res.end('<html>SYNTHETIC gateway</html>'); }
+    // A database without 20261281169000 has no function that takes `p_read`, and the request server says so before anything runs.
+    if (state.database === 'old' && payload && 'p_read' in payload) {
+      res.writeHead(404);
+      return send({ code: 'PGRST202', details: 'SYNTHETIC searched for the function with those parameters', hint: null, message: 'Could not find the function public.moderate_course_review(p_note, p_read, p_review_id, p_state) in the schema cache' });
+    }
     if (state.rpc !== 'ok') { const [status, error] = REFUSALS[state.rpc]; res.writeHead(status); return send({ ...error, details: null, hint: null }); }
     res.writeHead(204); return res.end();
   }
@@ -253,14 +262,14 @@ try {
   named(reply, 403, 'notYours', 'not staff'); assert.equal(reply.looked + reply.asked, 0);
   state.staff = true;
 
+  // A decision is one question, which carries the clock the page read: the database compares it under the row's lock.
   reply = await post(good);
   assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, state: 'visible' });
-  assert.equal(reply.looked, 1); assert.equal(reply.asked, 1);
-  assert.deepEqual(looks().at(-1).query, { select: 'visibility_state,updated_at', id: `eq.${R1}`, limit: '1' });
-  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'visible', p_note: null });
+  assert.equal(reply.looked, 0, 'the row was looked at before the decision: two statements again'); assert.equal(reply.asked, 1);
+  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'visible', p_note: null, p_read: READ1 });
   reply = await post({ ...good, state: 'withdrawn', note: '  Names another learner.  ' });
   assert.deepEqual(reply.json, { ok: true, state: 'withdrawn' });
-  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'withdrawn', p_note: 'Names another learner.' });
+  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'withdrawn', p_note: 'Names another learner.', p_read: READ1 });
 
   // What the route can refuse for itself, it does not ask about.
   reply = await post({ ...good, state: 'withdrawn', note: '   ' });
@@ -272,28 +281,46 @@ try {
     named(reply, 400, 'refused', label); assert.equal(reply.looked + reply.asked, 0, label);
   }
 
+  // What the database answers, by name and without its words: the two it found under the lock first.
+  for (const [rpc, status, code] of [['edited', 409, 'edited'], ['decided', 409, 'decided'], ['notStaff', 403, 'notYours'], ['gone', 404, 'gone'], ['reason', 422, 'reason'], ['other', 422, 'refused'], ['gateway', 502, 'unsure']]) {
+    state.rpc = rpc;
+    reply = await post(good);
+    named(reply, status, code, `database: ${rpc}`); assert.equal(reply.asked, 1, rpc); assert.equal(reply.looked, 0, rpc);
+    assert.ok(!reply.text.includes('course_review:'), `${rpc}: the database’s name for it was sent on: ${reply.text}`);
+  }
+  state.rpc = 'ok';
+
+  // A database that does not have the migration yet. The request server says it has no such function, and the
+  // decision is made as it was before: the row looked at, then the old question asked.
+  state.database = 'old';
+  reply = await post(good);
+  assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, state: 'visible' });
+  assert.equal(reply.looked, 1); assert.equal(reply.asked, 2);
+  assert.deepEqual(looks().at(-1).query, { select: 'visibility_state,updated_at', id: `eq.${R1}`, limit: '1' });
+  assert.deepEqual(decided().at(-2).payload, { p_review_id: R1, p_state: 'visible', p_note: null, p_read: READ1 });
+  assert.deepEqual(decided().at(-1).payload, { p_review_id: R1, p_state: 'visible', p_note: null });
+  assert.ok(logs.includes('migration 20261281169000 is not on this database'), 'falling back to two statements was not said in the log');
   // The learner changed it after it was read; somebody else decided it; it is not there.
   state.look = [{ visibility_state: 'pending', updated_at: LATER }];
   reply = await post(good);
-  named(reply, 409, 'edited', 'changed since it was read'); assert.equal(reply.looked, 1); assert.equal(reply.asked, 0);
+  named(reply, 409, 'edited', 'old database: changed since it was read'); assert.equal(reply.looked, 1); assert.equal(reply.asked, 1);
   state.look = [{ visibility_state: 'withdrawn', updated_at: LATER }];
   reply = await post(good);
-  named(reply, 409, 'decided', 'decided by somebody else'); assert.equal(reply.asked, 0);
+  named(reply, 409, 'decided', 'old database: decided by somebody else'); assert.equal(reply.asked, 1);
   state.look = [];
   reply = await post(good);
-  named(reply, 404, 'gone', 'no longer there'); assert.equal(reply.asked, 0);
+  named(reply, 404, 'gone', 'old database: no longer there'); assert.equal(reply.asked, 1);
   state.look = 'broken';
   reply = await post(good);
-  named(reply, 422, 'refused', 'a look that failed'); assert.equal(reply.asked, 0);
+  named(reply, 422, 'refused', 'old database: a look that failed'); assert.equal(reply.asked, 1);
   state.look = [{ visibility_state: 'pending', updated_at: READ1 }];
-
-  // What the database answers, by name and without its words.
   for (const [rpc, status, code] of [['notStaff', 403, 'notYours'], ['gone', 404, 'gone'], ['reason', 422, 'reason'], ['other', 422, 'refused'], ['gateway', 502, 'unsure']]) {
     state.rpc = rpc;
     reply = await post(good);
-    named(reply, status, code, `database: ${rpc}`); assert.equal(reply.asked, 1, rpc);
+    // An answer nobody could read is not "no such function": the decision may have been made, and is not asked for again.
+    named(reply, status, code, `old database: ${rpc}`); assert.equal(reply.asked, rpc === 'gateway' ? 1 : 2, rpc);
   }
-  state.rpc = 'ok';
+  state.rpc = 'ok'; state.database = 'new';
 
   // Reading the queue through the route.
   response = await request('/api/admin/course-reviews');
@@ -308,9 +335,9 @@ try {
   const unread = await response.text();
   assert.equal(JSON.parse(unread).code, 'unsure'); assert.ok(!unread.includes('SYNTHETIC'), unread);
   state.queue = two();
-  console.log('Queue route: signed out and not staff refused by name with the database not asked; a decision looks at the row, then asks, with exactly what was sent; no reason, a reason too long and a malformed request refused without asking; a review changed since it was read, one already decided and one no longer there each refused by name with no decision asked for; four database refusals and a gateway’s page each answered by name with none of the database’s words; a queue that could not be read is a 502, not an empty list.');
+  console.log('Queue route: signed out and not staff refused by name with the database not asked; a decision is one question carrying the clock that was read, with exactly what was sent, and a database without the migration is looked at first and then asked as before; no reason, a reason too long and a malformed request refused without asking; a review changed since it was read and one already decided each refused by name as the database found them, and on the older database with no decision asked for; four database refusals and a gateway’s page each answered by name with none of the database’s words; a queue that could not be read is a 502, not an empty list.');
 
-  console.log('Course review queue HTTP smoke passed. Not real Auth, RLS or `moderate_course_review()`; nothing was published or withdrawn, no button was pressed in a browser, the look and the decision are still two statements, and no speaker has read the translations.');
+  console.log('Course review queue HTTP smoke passed. Not real Auth, RLS or `moderate_course_review()`; nothing was published or withdrawn, no button was pressed in a browser, that the database compares the clock under a lock is shown by its own tests and not here, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }
 finally {
   try { process.kill(-next.pid, 'SIGTERM'); } catch { /* already exited */ }

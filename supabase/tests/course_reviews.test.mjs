@@ -187,6 +187,93 @@ export async function run(ctx) {
       });
     });
 
+    // 20261281169000: what staff read is what is decided, or nothing is.
+    await test('a decision carries what staff read: a review changed or decided since is refused, and nothing is written', async () => {
+      const clock = async (id) => (await q('select updated_at::text as at from public.course_reviews where id=$1', [id])).rows[0].at;
+      const events = async (id) => (await q(
+        `select count(*)::int n from public.governance_audit_events
+          where target_type = 'course_review' and target_id = $1 and action in ('course_review.published', 'course_review.withdrawn')`, [id])).rows[0].n;
+      const SQL = 'select public.moderate_course_review($1,$2,$3,$4::timestamptz)';
+      /** The refusal itself, so that its SQLSTATE can be read as well as its words. */
+      async function refusal(who, params) {
+        await q('begin');
+        await q("select set_config('request.jwt.claims',$1,true)", [JSON.stringify({ sub: who, role: 'authenticated' })]);
+        await q('set local role authenticated');
+        let caught;
+        try { await q(SQL, params); } catch (e) { caught = e; }
+        await q('rollback');
+        assert(caught, 'expected a refusal');
+        return caught;
+      }
+
+      const fourth = await newLearner('Changed');
+      await enrol(fourth.learnerId, course, version);
+      const id = (await write(fourth.userId, course, 4, 'First words.')).rows[0].id;
+      const read = await clock(id);
+      assert((await reviewRow(id)).visibility_state === 'pending');
+
+      // The learner changes it while the page is open: it still waits, with another clock.
+      await q('select pg_sleep(0.01)');
+      await write(fourth.userId, course, 1, 'Other words, which nobody on staff has read.');
+      assert((await reviewRow(id)).visibility_state === 'pending');
+      const changed = await clock(id);
+      assert(changed !== read, 'a change did not move the clock, so nothing could tell it from no change');
+
+      let caught = await refusal(admin, [id, 'visible', null, read]);
+      assert(/^course_review:edited$/.test(String(caught.message)), `refused, but as: ${caught.message}`);
+      assert(caught.code === '55000', `SQLSTATE was ${caught.code}`);
+      caught = await refusal(admin, [id, 'withdrawn', 'Advertises.', read]);
+      assert(/^course_review:edited$/.test(String(caught.message)), `refused, but as: ${caught.message}`);
+      let row = await reviewRow(id);
+      assert(row.visibility_state === 'pending' && row.moderated_by === null && row.body.startsWith('Other words'),
+        'a review nobody had read was decided');
+      assert(await events(id) === 0, 'a refused decision was written to the audit log');
+      // Somebody who may not decide is told that, and not what became of the review.
+      caught = await refusal(fourth.userId, [id, 'visible', null, read]);
+      assert(/only staff may moderate/i.test(String(caught.message)), `refused, but as: ${caught.message}`);
+      // What is wrong with the request is said before what is wrong with the clock.
+      caught = await refusal(admin, [id, 'withdrawn', '  ', read]);
+      assert(/written reason/i.test(String(caught.message)), `refused, but as: ${caught.message}`);
+
+      // Read again, and decided as read.
+      await q('select pg_sleep(0.01)');
+      await asActor(admin, SQL, [id, 'visible', null, changed]);
+      row = await reviewRow(id);
+      assert(row.visibility_state === 'visible' && row.moderated_by === admin, 'a decision with the right clock was not recorded');
+      assert(await events(id) === 1);
+
+      // A second member of staff, whose page still shows it waiting: neither clock they could hold decides it again.
+      for (const old of [read, changed]) {
+        caught = await refusal(admin, [id, 'withdrawn', 'Advertises.', old]);
+        assert(/^course_review:decided$/.test(String(caught.message)), `refused, but as: ${caught.message}`);
+        assert(caught.code === '55000', `SQLSTATE was ${caught.code}`);
+      }
+      row = await reviewRow(id);
+      assert(row.visibility_state === 'visible' && row.withdrawn_reason === null, 'a decision was undone from a page that had not seen it');
+      assert(await events(id) === 1);
+
+      // With the clock of the decision itself, a published review is withdrawn: that is a second reading, not a stale one.
+      await q('select pg_sleep(0.01)');
+      await asActor(admin, SQL, [id, 'withdrawn', 'Names another learner.', await clock(id)]);
+      assert((await reviewRow(id)).visibility_state === 'withdrawn');
+
+      // A caller that sends no clock is answered as before this migration.
+      await q('select pg_sleep(0.01)');
+      await moderate(admin, id, 'visible', null);
+      assert((await reviewRow(id)).visibility_state === 'visible');
+      await asActor(admin, SQL, [id, 'withdrawn', 'Names another learner.', null]);
+      assert((await reviewRow(id)).visibility_state === 'withdrawn');
+
+      // A review that is not there is not there, whatever clock comes with it.
+      caught = await refusal(admin, ['00000000-0000-4000-8000-00000000dead', 'visible', null, read]);
+      assert(/^review not found$/.test(String(caught.message)) && caught.code === 'P0002', `refused, but as: ${caught.message}`);
+
+      // One function of that name: two would be an ambiguity to the request server.
+      const named = (await q(`select pg_get_function_identity_arguments(p.oid) as args from pg_proc p
+                               where p.pronamespace = 'public'::regnamespace and p.proname = 'moderate_course_review'`)).rows;
+      assert(named.length === 1 && /p_read timestamp with time zone$/.test(named[0].args), `found: ${JSON.stringify(named)}`);
+    });
+
     await test('only a learner enrolled in the course may review it', async () => {
       const passerby = await newLearner('Passerby');
       await refused(passerby.userId, SQL_WRITE, [course, 5, null],

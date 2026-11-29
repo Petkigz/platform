@@ -170,7 +170,10 @@ function classify(status, body) {
   // an attempt with a question unanswered, an attempt already handed in. Read
   // by status alone those were counted as the page's fault, and nothing had
   // provoked one until the walk sat a quiz.
-  if (/^(23|P0|AS|[A-Z]{2}\d{3})/.test(code) || status === 409) return 'refused by a rule';
+  // Class 55 is "not in the state this needs": an invitation already taken, a
+  // review changed since staff read it. The request server answers 500 to it
+  // (as it does to P0002), and it is the database's refusal all the same.
+  if (/^(23|55|P0|AS|[A-Z]{2}\d{3})/.test(code) || status === 409) return 'refused by a rule';
   if (status === 400 || status === 404) return 'malformed';
   return status >= 500 ? 'server error' : 'other';
 }
@@ -552,11 +555,14 @@ async function run() {
         }
 
         // A learner's review, read by staff and decided. The staff queue sends
-        // back the row's clock as it read it, and the route refuses a review
-        // whose clock has moved. Every other check of that answers from a
-        // stand-in, which cannot say whether the request server writes one
-        // moment the same way twice: if it did not, every decision would be
-        // refused as "changed since it was read".
+        // back the row's clock as it read it, and the database refuses a
+        // review whose clock has moved, comparing under the row's lock
+        // (migration 20261281169000). Every other check of the route answers
+        // from a stand-in, which cannot say whether the request server writes
+        // one moment the same way twice, takes the clock back as text for a
+        // `timestamptz`, or finds the function by its four names: if it did
+        // not, every decision would be refused as "changed since it was
+        // read", or made by the older two statements without anybody knowing.
         {
           current = { pass: 'a learner’s review, read and decided', route: 'refusals here are provoked on purpose' };
           const reviewId = (await db.query(
@@ -595,8 +601,50 @@ async function run() {
             expect(twice.status === 409 && twice.json?.code === 'decided', `deciding a review a second time from an old page should be refused as "decided"; got ${heard(twice)}`);
             expect((await reviewNow()).visibility_state === 'visible', 'a decided review was decided again from an old page');
             expect((await waiting()).row === null, 'a published review is still in the queue');
+            // The refusals were the database's own: one request each, refused with its SQLSTATE.
+            const mine = refusals.filter((r) => r.pass === current.pass && r.path.startsWith('/rpc/moderate_course_review'));
+            expect(mine.length === 2 && mine.every((r) => r.code === '55000') && mine[0].message === 'course_review:edited' && mine[1].message === 'course_review:decided', `the two refusals were not the database’s: ${JSON.stringify(mine.map((r) => [r.status, r.code, r.message]))}`);
           }
         }
+
+        // An order for seats, written down by the owner. The form sends how
+        // many orders the institution had when the page was read, and the
+        // database compares that under the institution's lock (the same
+        // migration). Here it is the request server that has to find the
+        // function by nine names, one of them new, and take a price that is
+        // sent as text for a `bigint`.
+        {
+          current = { pass: 'an order for seats, written down twice', route: 'refusals here are provoked on purpose' };
+          // The switch needs a deploy on the platform; this database is thrown away.
+          await db.query("update public.platform_settings set value_text = 'true' where key = 'commerce.institutions'");
+          const school = (await db.query("insert into public.institutions (code, name, institution_type) values ('contract-school', 'Contract school', 'school') returning id")).rows[0].id;
+          const orders = async () => (await db.query('select seats, unit_price_minor::text as price, currency_code, recorded_by from public.institution_seat_orders where institution_id = $1 order by created_at', [school])).rows;
+          const record = async (seen) => {
+            const reply = await fetch(`http://127.0.0.1:${port}/api/institution`, { method: 'POST', headers: { cookie: people.owner.cookie, 'content-type': 'application/json' }, body: JSON.stringify({ action: 'recordSeats', institutionId: school, courseId: id.course, seats: '3', invoiceReference: 'CONTRACT-1', unitPrice: '50000', currency: 'ugx', note: '', reason: 'Contract order', seen }), signal: AbortSignal.timeout(120000) });
+            return { status: reply.status, json: await reply.json().catch(() => null) };
+          };
+          const heard = (reply) => `${reply.status} ${JSON.stringify(reply.json).slice(0, 200)}`;
+          const firstOrder = await record(0);
+          expect(firstOrder.status === 200 && firstOrder.json?.ok === true && firstOrder.json?.seats === 3, `recording an order from a page that saw none was refused: ${heard(firstOrder)}`);
+          let now = await orders();
+          expect(now.length === 1 && now[0]?.seats === 3 && now[0]?.price === '50000' && now[0]?.currency_code === 'UGX' && now[0]?.recorded_by === id.owner, `the order was not written as it was typed: ${JSON.stringify(now)}`);
+          // The same press again, from the page that still shows none.
+          const again = await record(0);
+          expect(again.status === 409 && again.json?.code === 'changed', `the same order from the same page should be refused as "changed"; got ${heard(again)}`);
+          expect((await orders()).length === 1, 'an order was written down twice from one page');
+          // Read again, and a second order on purpose is the owner's to make.
+          const second = await record(1);
+          expect(second.status === 200 && second.json?.ok === true, `a second order from a page that saw the first was refused: ${heard(second)}`);
+          now = await orders();
+          expect(now.length === 2, `two orders were made on purpose and ${now.length} are there`);
+          const mine = refusals.filter((r) => r.pass === current.pass);
+          expect(mine.length === 1 && mine[0].code === '55000' && mine[0].message === 'institution:orders_changed' && mine[0].path.startsWith('/rpc/record_institution_seat_order'), `the one refusal was not the database’s: ${JSON.stringify(mine.map((r) => [r.path, r.status, r.code, r.message]))}`);
+        }
+
+        // Neither route fell back to looking first and then writing: that is
+        // what it does when the request server says no function takes the
+        // arguments, which here would mean the names it sends are wrong.
+        expect(!logs.includes('is not on this database'), 'a route looked first and then wrote, as if migration 20261281169000 were not here');
       }
       publish('Contract walk', [
         `${server}; ${pages.length} page loads, ${forwarded} requests forwarded to the request server, ${refusals.length} refused; ${switched.rowCount} switches turned on for the later passes.`,

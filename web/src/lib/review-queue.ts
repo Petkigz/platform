@@ -25,12 +25,21 @@ import type { ModerationState } from './reviews.ts';
  * the row again first: a different clock is a refusal, `edited` while the
  * review still waits and `decided` once it does not.
  *
- * That look and the decision are two statements, not one. Between them, a few
- * milliseconds rather than however long the page stood open, the same thing
- * can still happen: closing that is the database's to do
- * (`moderate_course_review()` would have to be handed the clock and compare
- * it under the row's lock), and it has not been done.
+ * That look and the decision were two statements, not one, and between them
+ * the same thing could still happen. Migration `20261281169000` closes it:
+ * `moderate_course_review()` takes the clock and compares it under the row's
+ * lock, and says `course_review:edited` or `course_review:decided`.
+ * `decideHeldReview()` asks that way first. **Until that migration is on the
+ * database being asked**, the request server answers that it has no such
+ * function (`PGRST202`), and the look and the decision are made as before,
+ * with a line in the log (`OLD_DATABASE_NOTE`). Once it is there, the look
+ * and this paragraph's second half can go.
  */
+
+/** The request server's name for "no function takes those arguments". */
+export const NO_SUCH_FUNCTION = 'PGRST202';
+/** What the log says when a write fell back to looking first: the database does not compare what was read yet. */
+export const OLD_DATABASE_NOTE = 'migration 20261281169000 is not on this database: looked first and then wrote, two statements';
 
 export const QUEUE_REFUSALS = [
   'signedOut', 'notYours', 'reason', 'long', 'gone', 'decided', 'edited', 'refused', 'unsure',
@@ -94,8 +103,9 @@ export function checkModeration(raw: unknown): QueueCheck {
 
 /**
  * What the database said, as a name. The sentences are those of
- * `20261128000100_course_reviews.sql`; a test reads that file and fails if
- * one of these patterns no longer matches anything there.
+ * `moderate_course_review()` as `20261281169000` wrote it (four of them as
+ * `20261128000100_course_reviews.sql` did); a test reads both files and
+ * fails if one of these patterns no longer matches anything there.
  */
 export function queueRefusalOf(error: { message?: string | null; state?: string | null } | null | undefined): QueueFailure {
   const state = String(error?.state ?? '');
@@ -104,6 +114,9 @@ export function queueRefusalOf(error: { message?: string | null; state?: string 
   // PostgREST's own refusals of a session: the token ran out or was not read.
   if (/^PGRST30\d$/u.test(state)) return { ok: false, code: 'signedOut' };
   const text = String(error?.message ?? '');
+  // 20261281169000: what was read is not what is there.
+  if (text === 'course_review:edited') return { ok: false, code: 'edited' };
+  if (text === 'course_review:decided') return { ok: false, code: 'decided' };
   if (/^only staff may moderate a review$/u.test(text) || state === '42501') return { ok: false, code: 'notYours' };
   if (/^review not found$/u.test(text) || state === 'P0002') return { ok: false, code: 'gone' };
   if (/^withdrawing a review needs a written reason$/u.test(text)) return { ok: false, code: 'reason' };

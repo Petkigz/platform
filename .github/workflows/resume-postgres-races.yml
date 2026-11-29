@@ -30,6 +30,7 @@ jobs:
           createdb -h /var/run/postgresql ayahspring_resume_lock_test
           createdb -h /var/run/postgresql ayahspring_assessment_lock_test
           createdb -h /var/run/postgresql ayahspring_review_lock_test
+          createdb -h /var/run/postgresql ayahspring_stale_read_lock_test
       - name: Run selected real PostgreSQL interleavings
         env:
           RESUME_LOCK_TEST: '1'
@@ -48,3 +49,9 @@ jobs:
           PGHOST: /var/run/postgresql
           PGDATABASE: ayahspring_review_lock_test
         run: node supabase/tests/review_suspension_lock_protocol.postgres.mjs
+      - name: A decision or an order arriving with what was read gone stale
+        env:
+          STALE_READ_LOCK_TEST: '1'
+          PGHOST: /var/run/postgresql
+          PGDATABASE: ayahspring_stale_read_lock_test
+        run: node supabase/tests/stale_read_lock_protocol.postgres.mjs

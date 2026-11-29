@@ -703,7 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 375 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
+Verification: **The current tree has 376 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
 its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
 `check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
 and storage behavior remain unverified.**
@@ -12440,7 +12440,8 @@ started: recitation correction, native apps, push notifications.
   `moderate_course_review()` the clock and comparing under the row's lock:
   a migration (it would be the 376th) and a hosted job. Not written. A unit
   test fails the day the function compares `updated_at`, to say the second
-  look can go.
+  look can go. *(Written the same day: see "The 376th migration" below.
+  That unit test now pins the comparison instead.)*
   (2) **The learner was told something false.** A review with words is
   `pending`, and `course_review_summary()` counts only `visible`: the
   rating is not in the average until staff publish it, and the database
@@ -12528,6 +12529,7 @@ started: recitation correction, native apps, push notifications.
   count is refused as `changed`. **This narrows the gap and does not close
   it**: two statements, as with the review queue; closing it is a
   migration and a hosted job, not written (`docs/remaining.md`).
+  *(Written the same day: see "The 376th migration" below.)*
   *Checks.* `web/src/lib/institution-staff.test.ts` (12 tests; one reads
   the two migrations and fails if a function raises something the route
   has no name for); `scripts/admin-institutions-route-smoke.mjs` in CI,
@@ -12548,3 +12550,131 @@ started: recitation correction, native apps, push notifications.
   route has not met the real request server; nobody who speaks any of the
   twenty-seven languages has read a sentence, and the Dari was made from
   the Persian by substituting words.
+- **The 376th migration: what staff read is compared under a lock
+  (2026-11-29).** The owner: "do the migration".
+  `supabase/migrations/20261281169000_compare_what_was_read_under_the_lock.sql`.
+  It closes, in the database, the two gaps the two units above narrowed
+  and said they had not closed: a learner's review published unread or
+  decided twice, and an order for seats written down twice by two presses
+  arriving together.
+  *What it does.* `moderate_course_review()` takes the review's
+  `updated_at` as staff read it (`p_read`), and
+  `record_institution_seat_order()` how many orders the page showed for
+  the institution (`p_seen`). Each locks first (the review's row, the
+  institution's row; `for no key update`, the first use of it here: two of
+  these calls wait for one another, a learner's edit and a decision wait
+  for one another, and a row that only refers to the institution by its
+  key does not wait), then compares. A different clock is refused as
+  `course_review:edited` while the review still waits and
+  `course_review:decided` once it does not; a different count as
+  `institution:orders_changed`. SQLSTATE 55000 for all three. Either
+  argument may be left out, and the caller is then answered as before
+  apart from the lock. The migration drops the two functions and makes two
+  (a changed argument list is a new function, and two of one name are an
+  ambiguity to the request server), grants them again by name, changes no
+  table, index, policy or trigger and writes no row.
+  *The application.* `decideHeldReview()` and `recordSeats` ask once, with
+  what was read; the look before the write is gone from that path.
+  **Either may be deployed first.** A database without the migration has
+  no function that takes the argument, and the request server says so
+  before anything runs (`PGRST202`, and only that code): the application
+  then looks first and writes as before, and writes
+  "migration 20261281169000 is not on this database" in its log. An
+  answer nobody could read (a gateway's page) is not that, and is never
+  asked again. The older application, which sends no such argument, is
+  answered by the new functions through the default. The look-first half
+  and its tests are to be removed once the migration is on every database
+  this is deployed against (`docs/remaining.md`).
+  *Found on the way.* The request server answers HTTP 500 to the whole of
+  SQLSTATE class 55 (PostgREST 16.6, `Error.hs`, read from its source; it
+  does the same for P0002, which this repository raises in hundreds of
+  places). The routes read the code and the words and never the status,
+  and answer the browser 409, so nothing changes for a reader; but the
+  contract walk counted any 500 as a server's failure, and now reads
+  class 55 by its code as the database refusing by a rule. The stand-ins
+  in the two smokes answer 500 for these, as the real one does.
+  *Checks.* One new test in each of
+  `supabase/tests/course_reviews.test.mjs` and
+  `institution_seats.test.mjs` (the whole database suite: 2891 passed).
+  `supabase/tests/stale_read_lock_protocol.postgres.mjs`, nine races on
+  two connections of a real PostgreSQL (19.0 here; a new step in the
+  races workflow): an edit in flight and the decision waits, then is
+  refused; the edit rolled back and the decision stands; a decision in
+  flight and the edit waits, and the review waits for staff again with the
+  new words; two decisions, the second refused; the first rolled back and
+  the second stands; two presses, the second refused; the first rolled
+  back and the second is the one order; an order that sends no count
+  holds the same lock; a new membership does not wait. Nine deliberate
+  changes to the migration: each seen by the suites or the races, five by
+  only one of the two (one connection cannot see a missing lock; the
+  races do not send a count higher than the real one), so both stay in
+  CI. `review-queue.test.ts` (16) and `institution-staff.test.ts` (12);
+  the two smokes play a database with the migration and one without;
+  seventeen deliberate changes to the two libraries and routes, each seen
+  by the unit test and, separately, by the smoke. The contract walk now
+  puts both routes in front of the real request server: a review changed
+  since it was read, one decided from an old page, an order pressed twice
+  and one recorded on purpose after reading again, a price sent as text
+  for a `bigint`, each refusal required to be the database's own with its
+  SQLSTATE, and neither route allowed to fall back.
+  `npm test` 2999; lint (1130 files), TypeScript and the build pass; 261
+  workflow step names.
+  **Not done:** the contract walk could not be run here (the request
+  server's binary cannot be fetched from this machine), so those new
+  lines are first run by CI on the push; the races ran on PostgreSQL 19
+  here and run on the runner's version in CI; no browser pressed either
+  button; a clock that is not a moment at all is refused by the database
+  as a 422 `refused`, not checked before it is sent.
+- **The job for the 376th (2026-11-29).**
+  `scripts/hosted-migration-376.mjs` and
+  `.github/workflows/supabase-test-376.yml`, the same kind as the fourteen
+  before: the environment's approval, a pinned tree with exactly 376
+  migrations, the CLI's dry run naming that one file, then the apply.
+  **Written, not run: it waits for the owner's approval.**
+  *What is its own.* The migration replaces two functions by dropping
+  them and making two with one more argument each. So the step compares
+  eight lines with the database the suites run on: for each of the four
+  argument lists whether a function has it and, if so, whether it runs
+  with its owner's rights, its settings, what it returns, its arguments
+  with their defaults as the database prints them and a digest of its
+  body; every function in `public` of either name (one left beside the
+  new one would be seen); and the triggers on `course_reviews`,
+  `institutions` and `institution_seat_orders`, of which the one on
+  `course_reviews` is what moves the clock that is compared. Before it
+  starts the lines must be those of the tested database after 375; in a
+  rehearsal on the hosted database, rolled back, and again after the
+  apply, those after 376 (`scripts/hosted-migration-376.facts.json`,
+  which the test builds again from the migrations). Every learner's
+  review, institution and seat order must be as before (counts, and a
+  mark over each id with its state, its clock, its seats), and `anon` and
+  `authenticated` must hold exactly the tested database's privileges.
+  A difference is printed whole: two argument lists that differ in a
+  default at the end looked the same when cut at 400 characters, which
+  the test found.
+  *Read from the hosted project first* (connector, one SELECT, nothing
+  written): PostgreSQL 17.11; 375 entries, 375 distinct, ending at
+  `20261281168000`; all eight lines exactly those the tested database
+  gives after 375, digests included; no learner's review, no seat order,
+  and one institution, the `default` one the migrations make.
+  *Checks.* `scripts/hosted-migration-376.test.mjs` (8 tests, the real
+  migrations in PGlite with a stand-in for the CLI): the whole step and a
+  second run that applies nothing; a project with a review waiting and a
+  school with an order, left as it was, and the comparison then in force
+  on it (a stale clock and a stale count refused, the true ones and none
+  at all accepted); twelve migrations wrong in one way each (fails
+  outright; a function not the one reviewed; the old function left
+  beside the new; the comparison made compulsory; a trigger left off;
+  five that write a row; a grant too many, and one too few) and each
+  stopped before the CLI is called; a dry run that names another file,
+  two, or none; the database changing between the rehearsal and the
+  apply, and a review written meanwhile said and not refused; a history
+  one short or one long; the migration applied by hand with no history
+  row; a failure while applying said without the CLI's words. Fourteen
+  deliberate changes to the job: each failed the test. The plan was also
+  run here once from start to finish, and a second time to see it apply
+  nothing, against a real PostgreSQL (19.0) through the real driver, with
+  a stand-in for the CLI: the eight lines and the 1479 privileges came out
+  the same as from the engine the test uses.
+  **Not proved by it, then or later:** how the two functions behave on
+  the hosted engine, on PostgREST or in the application. It decides no
+  review and records no order.

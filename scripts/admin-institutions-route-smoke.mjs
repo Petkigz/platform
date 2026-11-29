@@ -50,7 +50,7 @@ const directory = () => ({
 const seats = () => ({ enabled: true, institutions: [{ institutionId: I1, name: 'مدرسة النور', code: 'alnoor-madrasah', orders: 2, seats: 45, claimed: 7 }] });
 const courses = () => [{ id: C1, title: 'أحكام التجويد' }, { id: C2, title: 'Arabic <i>one</i>' }];
 
-const state = { platform: true, governance: false, directory: directory(), seats: seats(), courses: courses(), candidate: 'ok', write: 'ok', answer: null };
+const state = { platform: true, governance: false, directory: directory(), seats: seats(), courses: courses(), candidate: 'ok', write: 'ok', answer: null, database: 'new' };
 const REFUSALS = {
   notAllowed: [403, { code: '42501', message: 'institution:not_allowed' }],
   noAccount: [404, { code: 'P0002', message: 'institution:admin_not_found' }],
@@ -64,6 +64,8 @@ const REFUSALS = {
   taken: [409, { code: '23505', message: 'duplicate key value violates unique constraint "institutions_code_active_key"' }],
   other: [400, { code: '23514', message: 'SYNTHETIC new row violates a check' }],
   expired: [401, { code: 'PGRST301', message: 'SYNTHETIC JWT expired' }],
+  // What 20261281169000 raises when the count the page saw is not the count there is. The request server answers 500 to SQLSTATE class 55 (PostgREST 16.6, Error.hs).
+  changed: [500, { code: '55000', message: 'institution:orders_changed' }],
 };
 const WRITES = ['create_institution', 'verify_institution_domain', 'set_institution_admin', 'record_institution_seat_order'];
 const calls = [];
@@ -96,6 +98,18 @@ const fake = createServer(async (req, res) => {
   if (fn === 'institution_admin_candidate') return state.candidate === 'ok' ? send({ userId: HEAD, name: 'Synthetic head' }) : refuse(state.candidate);
   if (fn && WRITES.includes(fn)) {
     if (state.write === 'gateway') { res.writeHead(502, { 'content-type': 'text/html' }); return res.end('<html>SYNTHETIC gateway</html>'); }
+    if (fn === 'record_institution_seat_order' && payload && 'p_seen' in payload) {
+      // A database without 20261281169000 has no function that takes `p_seen`, and the request server says so before anything runs.
+      if (state.database === 'old') {
+        res.writeHead(404);
+        return send({ code: 'PGRST202', details: 'SYNTHETIC searched for the function with those parameters', hint: null, message: 'Could not find the function public.record_institution_seat_order(p_course, p_institution, p_seen) in the schema cache' });
+      }
+      // One that has it compares, after everything else it refuses: how many orders the institution has, none if it is not listed.
+      if (state.write === 'ok') {
+        const listed = Array.isArray(state.seats?.institutions) ? state.seats.institutions.find((row) => row.institutionId === payload.p_institution) : undefined;
+        if (payload.p_seen !== (listed?.orders ?? 0)) return refuse('changed');
+      }
+    }
     if (state.write !== 'ok') return refuse(state.write);
     if (state.answer !== null) return send(state.answer);
     if (fn === 'create_institution') return send({ institutionId: uuid(99) });
@@ -406,13 +420,14 @@ try {
   named(await post(change), 502, 'unconfirmed', 'the other role came back');
   state.answer = null;
 
-  // Recording an order: every field refused here, then the look, then the write.
+  // Recording an order: every field refused here, then one question, which carries how many orders the page saw.
+  // The database compares that under the institution's lock (20261281169000); the stand-in compares it the same way.
   const order = { action: 'recordSeats', institutionId: I1, courseId: C1, seats: '30', invoiceReference: ' BR-2026-0041 ', unitPrice: '50000', currency: 'ugx', note: ' For class 4. ', reason: ' Paid by transfer on the 28th. ', seen: 2 };
   reply = await post(order);
   assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, seats: 30 });
-  assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 });
+  assert.deepEqual(reply.did, { record_institution_seat_order: 1 }, 'the list was read before the order: two statements again');
   // A shilling has nothing smaller: fifty thousand is fifty thousand, as text, and was five million until 2026-11-29.
-  assert.deepEqual(asked('record_institution_seat_order').at(-1).payload, { p_institution: I1, p_course: C1, p_seats: 30, p_invoice_reference: 'BR-2026-0041', p_reason: 'Paid by transfer on the 28th.', p_unit_price_minor: '50000', p_currency: 'UGX', p_note: 'For class 4.' });
+  assert.deepEqual(asked('record_institution_seat_order').at(-1).payload, { p_institution: I1, p_course: C1, p_seats: 30, p_invoice_reference: 'BR-2026-0041', p_reason: 'Paid by transfer on the 28th.', p_unit_price_minor: '50000', p_currency: 'UGX', p_note: 'For class 4.', p_seen: 2 });
   reply = await post({ ...order, unitPrice: '15.50', currency: 'USD', seats: '٣٠' });
   assert.deepEqual(reply.json, { ok: true, seats: 30 });
   assert.equal(asked('record_institution_seat_order').at(-1).payload.p_unit_price_minor, '1550');
@@ -422,7 +437,7 @@ try {
   assert.equal(free.p_unit_price_minor, null); assert.equal(free.p_currency, null); assert.equal(free.p_note, null);
   // An institution with no order yet is not in the list: none, and the page saw none.
   reply = await post({ ...order, institutionId: I2, seen: 0 });
-  assert.equal(reply.status, 200, reply.text);
+  assert.equal(reply.status, 200, reply.text); assert.equal(asked('record_institution_seat_order').at(-1).payload.p_seen, 0);
   for (const [label, over, status, code] of [
     ['an institution that is not an id', { institutionId: 'i1' }, 404, 'institution_not_found'], ['a course that is not an id', { courseId: 'c1' }, 409, 'not_published'],
     ['no learners', { seats: '0' }, 422, 'seats'], ['501 learners', { seats: '501' }, 422, 'seats'], ['one and a half learners', { seats: '1.5' }, 422, 'seats'],
@@ -435,35 +450,59 @@ try {
     reply = await post({ ...order, ...over });
     named(reply, status, code, label); nothingAsked(reply, label);
   }
-  // An order was recorded since the page was read: looked at, and not written a second time.
-  for (const [label, seen] of [['one fewer than there are', 1], ['one more than there are', 3], ['none where there are two', 0]]) {
-    reply = await post({ ...order, seen });
-    named(reply, 409, 'changed', label); assert.deepEqual(reply.did, { institution_seat_directory: 1 }, label);
+  // An order was recorded since the page was read: the database's answer, by name and without its words, and asked once.
+  for (const [label, over] of [['one fewer than there are', { seen: 1 }], ['one more than there are', { seen: 3 }], ['none where there are two', { seen: 0 }], ['one where there are none', { institutionId: I2, seen: 1 }]]) {
+    reply = await post({ ...order, ...over });
+    named(reply, 409, 'changed', label); assert.deepEqual(reply.did, { record_institution_seat_order: 1 }, label);
+    assert.ok(!reply.text.includes('orders_changed'), `${label}: the database’s name for it was sent on: ${reply.text}`);
   }
-  reply = await post({ ...order, institutionId: I2, seen: 1 });
-  named(reply, 409, 'changed', 'one where there are none'); assert.deepEqual(reply.did, { institution_seat_directory: 1 });
-  // A look that was refused, or that could not be made, writes nothing.
-  for (const [look, status, code] of [['notAllowed', 403, 'not_allowed'], ['broken', 500, 'refused']]) {
-    state.seats = look;
-    reply = await post(order);
-    named(reply, status, code, `the look: ${look}`); assert.deepEqual(reply.did, { institution_seat_directory: 1 }, look);
-  }
-  state.seats = { enabled: true };
-  reply = await post(order);
-  named(reply, 500, 'refused', 'a look that came back without the list'); assert.deepEqual(reply.did, { institution_seat_directory: 1 });
-  state.seats = seats();
-  for (const [write, status, code] of [['closed', 409, 'closed'], ['notPublished', 409, 'not_published'], ['noInstitution', 404, 'institution_not_found'], ['notAllowed', 403, 'not_allowed'], ['other', 500, 'refused'], ['gateway', 502, 'unconfirmed']]) {
+  for (const [write, status, code] of [['changed', 409, 'changed'], ['closed', 409, 'closed'], ['notPublished', 409, 'not_published'], ['noInstitution', 404, 'institution_not_found'], ['notAllowed', 403, 'not_allowed'], ['other', 500, 'refused'], ['gateway', 502, 'unconfirmed']]) {
     state.write = write;
     reply = await post(order);
-    named(reply, status, code, `recording, database: ${write}`); assert.equal(reply.did.record_institution_seat_order, 1, write);
+    named(reply, status, code, `recording, database: ${write}`); assert.deepEqual(reply.did, { record_institution_seat_order: 1 }, write);
   }
   state.write = 'ok';
   state.answer = { orderId: uuid(98), seats: 3 };
   named(await post(order), 502, 'unconfirmed', 'another number came back');
   state.answer = null;
-  console.log('Institutions route: signed out refused with nothing asked; opening, deciding a claim, changing an administrator and recording an order each asked with exactly what was typed, the account taken from the address and never from the request; every field refused by name before the database is asked; a price in shillings sent as it was typed, in cents for a dollar, and as nothing when there is none; an order looked for before it is written and refused when the number has moved; every refusal the database gave and a gateway’s page answered by name with none of the database’s words; an answer that does not say what was recorded is not reported as done.');
 
-  console.log('Institutions HTTP smoke passed. Not real Auth, RLS or any of the seven functions; nothing was opened, decided or recorded, no button was pressed in a browser, the look and the order are still two statements, and no speaker has read the translations.');
+  // A database that does not have the migration yet. The request server says it has no such function, and the
+  // order is recorded as it was before: the list read, the count compared here, then the old question asked.
+  state.database = 'old';
+  reply = await post(order);
+  assert.equal(reply.status, 200, reply.text); assert.deepEqual(reply.json, { ok: true, seats: 30 });
+  assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 2 });
+  assert.equal(asked('record_institution_seat_order').at(-2).payload.p_seen, 2);
+  assert.deepEqual(asked('record_institution_seat_order').at(-1).payload, { p_institution: I1, p_course: C1, p_seats: 30, p_invoice_reference: 'BR-2026-0041', p_reason: 'Paid by transfer on the 28th.', p_unit_price_minor: '50000', p_currency: 'UGX', p_note: 'For class 4.' });
+  assert.ok(logs.includes('migration 20261281169000 is not on this database'), 'falling back to two statements was not said in the log');
+  reply = await post({ ...order, institutionId: I2, seen: 0 });
+  assert.equal(reply.status, 200, reply.text);
+  // An order was recorded since the page was read: looked at, and not written.
+  for (const [label, over] of [['one fewer than there are', { seen: 1 }], ['one more than there are', { seen: 3 }], ['none where there are two', { seen: 0 }], ['one where there are none', { institutionId: I2, seen: 1 }]]) {
+    reply = await post({ ...order, ...over });
+    named(reply, 409, 'changed', `old database: ${label}`); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 }, label);
+    assert.ok('p_seen' in asked('record_institution_seat_order').at(-1).payload, `${label}: the order was asked for without the count`);
+  }
+  // A look that was refused, or that could not be made, writes nothing.
+  for (const [look, status, code] of [['notAllowed', 403, 'not_allowed'], ['broken', 500, 'refused']]) {
+    state.seats = look;
+    reply = await post(order);
+    named(reply, status, code, `old database, the look: ${look}`); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 }, look);
+  }
+  state.seats = { enabled: true };
+  reply = await post(order);
+  named(reply, 500, 'refused', 'old database: a look that came back without the list'); assert.deepEqual(reply.did, { institution_seat_directory: 1, record_institution_seat_order: 1 });
+  state.seats = seats();
+  for (const [write, status, code] of [['closed', 409, 'closed'], ['notPublished', 409, 'not_published'], ['noInstitution', 404, 'institution_not_found'], ['notAllowed', 403, 'not_allowed'], ['other', 500, 'refused'], ['gateway', 502, 'unconfirmed']]) {
+    state.write = write;
+    reply = await post(order);
+    // An answer nobody could read is not "no such function": the order may have been written, and is not asked for again.
+    named(reply, status, code, `old database, recording: ${write}`); assert.equal(reply.did.record_institution_seat_order, write === 'gateway' ? 1 : 2, write);
+  }
+  state.write = 'ok'; state.database = 'new';
+  console.log('Institutions route: signed out refused with nothing asked; opening, deciding a claim, changing an administrator and recording an order each asked with exactly what was typed, the account taken from the address and never from the request; every field refused by name before the database is asked; a price in shillings sent as it was typed, in cents for a dollar, and as nothing when there is none; an order asked for once, with the number of orders the page saw, and refused by name when the database says the number has moved; a database without the migration looked at first and then asked as before; every refusal the database gave and a gateway’s page answered by name with none of the database’s words; an answer that does not say what was recorded is not reported as done.');
+
+  console.log('Institutions HTTP smoke passed. Not real Auth, RLS or any of the seven functions; nothing was opened, decided or recorded, no button was pressed in a browser, that the database compares the count under a lock is shown by its own tests and not here, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }
 finally {
   try { process.kill(-next.pid, 'SIGTERM'); } catch { /* already exited */ }

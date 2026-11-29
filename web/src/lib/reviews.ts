@@ -17,7 +17,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { one, type Embedded } from './embed.ts';
-import { queueRefusalOf, type QueueDecision, type QueueFailure } from './review-queue.ts';
+import { NO_SUCH_FUNCTION, OLD_DATABASE_NOTE, queueRefusalOf, type QueueDecision, type QueueFailure } from './review-queue.ts';
 
 export const REVIEW_BODY_MAX = 2000;
 export const RATING_MIN = 1;
@@ -294,12 +294,44 @@ export async function moderateReview(
 /**
  * Decide one held review, if it is still what was read.
  *
+ * The database is handed the row's clock as the page read it and compares it
+ * under the row's lock (`20261281169000`): a review the learner changed is
+ * `edited`, one somebody decided is `decided`, and neither is written.
+ *
+ * A database that does not have that migration yet is told by the request
+ * server's own answer, before anything ran, and is then asked the way it was
+ * before: `decideAfterLooking()`.
+ */
+export async function decideHeldReview(
+  supabase: SupabaseClient,
+  decision: QueueDecision,
+): Promise<{ ok: true } | QueueFailure> {
+  const note = decision.note.trim();
+  const { error } = await supabase.rpc('moderate_course_review', {
+    p_review_id: decision.reviewId,
+    p_state: decision.state,
+    p_note: note || null,
+    p_read: decision.read,
+  });
+  if (!error) return { ok: true };
+  if (error.code === NO_SUCH_FUNCTION) {
+    console.warn(`course reviews: ${OLD_DATABASE_NOTE}`);
+    return decideAfterLooking(supabase, decision);
+  }
+  return queueRefusalOf({ message: error.message, state: error.code });
+}
+
+/**
+ * The decision as it was made before `20261281169000`: look, then write.
+ *
  * The row is looked at first. That it is not there is `gone` (the learner
  * removed it, or it is not this reader's to see). That its clock is not the
  * one sent is `decided` or `edited`. A look that failed is `refused`: nothing
- * was asked for, so nothing changed.
+ * was asked for, so nothing changed. Two statements: between them the review
+ * can still change. To be removed once the migration is on every database
+ * this is deployed against.
  */
-export async function decideHeldReview(
+async function decideAfterLooking(
   supabase: SupabaseClient,
   decision: QueueDecision,
 ): Promise<{ ok: true } | QueueFailure> {
