@@ -845,17 +845,46 @@ does not by itself cancel subscriptions or resolve existing commitments.
 
 
 The 373rd, `20261281166000_course_address_in_its_own_letters.sql`, was written
-on 2026-11-29 and is **not applied to the hosted project**: there is no job
-for it yet, and one is not started without the owner's word. It replaces one
-check, on `courses.slug`, so that a course's address can be written in the
-letters of its title (the owner's decision of that day), and changes no row,
-function, policy or privilege; every address the old check took, the new one
-takes. Until it is applied the hosted database refuses an address in other
-letters, and the application then makes the course at an address nobody
-chose (`course-3f9a2c1b0d`), which is what it did before: nothing fails on
-the live site in the meantime, and nothing changes there either. Its job
-will be the same kind as the twelve before it, on a commit after the one that
-holds the migration.
+on 2026-11-29. It replaces one check, on `courses.slug`, so that a course's
+address can be written in the letters of its title (the owner's decision of
+that day), and changes no row, function, policy or privilege; every address
+the old check took, the new one takes. Until it is applied the hosted
+database refuses an address in other letters, and the application then makes
+the course at an address nobody chose (`course-3f9a2c1b0d`), which is what it
+did before: nothing fails on the live site in the meantime, and nothing
+changes there either.
+
+Its one-time job is `scripts/hosted-migration-373.mjs`, run by the workflow
+"Apply Supabase test migration 373" on a commit that begins with that
+workflow's trigger words, behind the same environment and approval as the
+twelve before it. The owner asked for it on 2026-11-29 ("write the job .and
+continue"). Read through the read-only connector before it was written to
+the end, one SELECT: PostgreSQL 17.11; 372 entries ending at
+`20261281165000`; the check on `courses.slug` exactly as the first migration
+wrote it and the only check on that column; the Latin pattern in three other
+checks; no course.
+
+It refuses unless the hosted history is exactly the 372 and the check is the
+old one. It does not only read the check's text: it takes the check's own
+expression from the catalogue and asks it about thirty-eight addresses (four
+plain, nine in other letters, twenty-five that must never be an address: an
+empty one, hyphens out of place, a capital, a space, and characters that
+cannot be seen). Nothing is inserted to ask. Then it runs the migration on
+the hosted database inside one transaction and rolls it back, and requires
+of what it left: the new check, answering "taken" to the plain addresses and
+to the ones in other letters and "refused" to all twenty-five; still one
+check on the column; the three other checks unchanged; the same number of
+courses with the same mark over every id, address and title; and `anon` and
+`authenticated` holding exactly what the tested database gives them. Only
+then the CLI's own dry run must name that one file and no other, and it
+applies. Afterwards it reads all of that again from the applied database.
+`courses` is locked for a second or two, twice.
+
+What it does not prove: Auth, PostgREST or the application. It makes no
+course, so no course has been made at such an address on the hosted project
+by anybody. Taking it back by hand (the old check restored, the history
+entry removed) is possible only while no course has an address in other
+letters; after the first one the old check would refuse to be added.
 
 ## 2. Check that it landed
 

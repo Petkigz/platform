@@ -12069,3 +12069,43 @@ started: recitation correction, native apps, push notifications.
   links (the stand-in answers "nothing" for teacher, classes and
   ratings); renaming a course or changing its address, which no screen
   offers; the audit, mentioned before, of other links built from an id.
+- **The job for the 373rd (2026-11-29).** The owner: "write the job .and
+  continue". `scripts/hosted-migration-373.mjs` and
+  `.github/workflows/supabase-test-373.yml`, the same kind as the twelve
+  before: the environment's approval, a pinned tree with exactly 373
+  migrations, the CLI's dry run naming that one file, then the apply.
+  *What is its own.* The migration changes one check, so the step asks the
+  check: it reads the check's expression from the catalogue and evaluates
+  it on thirty-eight addresses (four plain, nine in other letters,
+  twenty-five that must never be one), each sent in plain ASCII so that
+  nothing between the runner and the database can change a character;
+  nothing is inserted. Before: plain taken, the rest refused. In a
+  rehearsal on the hosted database, rolled back, and again after the
+  apply: plain and other letters taken, the twenty-five refused; one
+  check on the column; the three other slug checks unchanged; every
+  course's id, address and title as before (a count and a mark); `anon`
+  and `authenticated` with exactly the tested database's privileges.
+  *Read from the hosted project first* (connector, one SELECT, nothing
+  written): PostgreSQL 17.11, 372 entries ending at `20261281165000`, the
+  old check and the only one on that column, three others with the Latin
+  pattern, no course.
+  *Checks.* `scripts/hosted-migration-373.test.mjs` (7 tests, the real
+  migrations in PGlite 17.5 with a stand-in for the CLI): the whole
+  step, a second run that applies nothing, a project with courses, nine
+  migrations that are wrong in one way each (fails outright; an existing
+  course would fail it; changes nothing; takes anything that is not
+  empty; forgets the hyphens; adds a second check; widens another
+  table's address too; moves a course to another address; changes a
+  privilege) and each stopped before the CLI is called, a dry run that
+  names anything but the one file, a history that is not the 372, a
+  check changed by hand, an expression that cannot be asked, and a
+  failure during the apply. *Undone to see
+  the test fail, and it did:* the comparison of courses in rehearsal,
+  the "one check, three others" rule, the start state, the guard on
+  what expression is run, the comparison of the dry run's names. *Undone
+  and nothing failed:* the requirement that the twenty-five are refused,
+  because the text of the new check is compared first and catches the
+  same migrations; both are kept.
+  **Not proven by it:** Auth, PostgREST, the application; no course is
+  made by the job, and none has been made at such an address on the live
+  site.
