@@ -900,8 +900,18 @@ letters; after the first one the old check would refuse to be added.
 
 The 374th, `20261281167000_review_by_a_verified_reviewer.sql`, and the 375th,
 `20261281168000_suspension_sets_approvals_aside.sql`, were written on
-2026-11-29 and **are not on the hosted project** until the owner approves
-their one job (below). Until then, the hosted database does what the 373 do: a
+2026-11-29 and **applied to the hosted project the same day** by their one
+job (below): owner-approved run `46268574747`, every step a success. Read
+back through the read-only connector afterwards, one SELECT, separately from
+the job: 375 entries, 375 distinct, ending at `20261281168000`; the twelve
+functions, the sixteen triggers on the four tables and the new table with
+its columns, constraints, indexes and policy, all 44 lines exactly those of
+the tested database; `anon` cannot read the table or ask for the list,
+`authenticated` can read (through the policy) and cannot write, and nobody
+signed in can ask the rule directly; no reviewer, review, decision or course
+version, and no approval recorded as set aside. The workflow is marked SPENT:
+never run it again, never push its trigger words again. Before that run, the
+hosted database did what the 373 do: a
 governance administrator can give a review to somebody the register holds as
 an applicant (the page offers only verified reviewers; the route behind it and
 the table take any profile id), and on a course version that names no subject

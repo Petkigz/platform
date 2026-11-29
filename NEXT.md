@@ -12408,3 +12408,13 @@ started: recitation correction, native apps, push notifications.
   **What it does not show:** how the rules behave on the hosted engine, on
   Auth, on PostgREST or in the application. It suspends nobody and gives
   no review. Its log cannot be read from this sandbox.
+  **Applied 2026-11-29.** Pushed in two steps so that nobody could approve
+  it on a red tree: `87f2492` first (CI green, the whole database suite as
+  one run, the browser smokes, and the six races on the workflow's own
+  PostgreSQL), then the empty trigger commit `a19a0dd`. Run `46268574747`,
+  approved by `Petkigz`, every step a success. Read back afterwards through
+  the connector, one SELECT: 375 entries ending at `20261281168000`; all 44
+  lines those of the tested database; the table readable by
+  `authenticated` through its policy and writable by nobody signed in; no
+  reviewer, review, decision or course version, so no rule has yet been
+  exercised there. The workflow is marked SPENT.

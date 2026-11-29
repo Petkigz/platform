@@ -12,7 +12,9 @@
 # back, leaves the functions, triggers and table of the tested database and
 # every reviewer, review, decision, requirement and course version as it was.
 #
-# Asked for by the owner on 2026-11-29 ("write the job .and continue"), with
+# SPENT: run 46268574747 applied them on 2026-11-29 (trigger commit a19a0dd,
+# approved by the owner). Never run it again and never push its trigger words
+# again. Asked for by the owner on 2026-11-29 ("write the job .and continue"), with
 # the owner's answer of the same day about suspended reviewers. It starts only
 # on a commit whose message begins with the words in the `if` below; the
 # environment then still requires the owner's approval before the job, and so
