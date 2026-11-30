@@ -1,49 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {
-  addLessonResource, createCourseVersionFrom, fetchSubjects, fetchVersionSubjects,
-  moveCourseContent, setLessonPreview, validateAddResource,
-} from './authoring.ts';
+import { fetchSubjects, fetchVersionSubjects } from './authoring.ts';
 
 // ---------------------------------------------------------------------------
 // Subject tagging is what makes a course findable. The catalogue filter and the
 // subject badges both read course_version_subjects, so a course with no tags is
 // invisible under every subject however good it is.
 //
-// The rules under test:
-//
-//   * an empty list is refused before the RPC, because a course with no subject
-//     can never be found
-//   * the codes go through as an array, not joined into a string
-//   * the D5 lock is reported as "published and locked" rather than as a
-//     generic failure, because the remedy is different: cut a new version
-//   * an unknown code is reported by name
+// What is read here: the register of subjects, split into top level and
+// subdivisions, and the codes a version is filed under. What is written is
+// tested where it is written (`course-settings.test.ts`,
+// `curriculum-edit.test.ts`).
 // ---------------------------------------------------------------------------
-
-type RpcCall = { fn: string; args: Record<string, unknown> };
-
-/** Indexing with noUncheckedIndexedAccess on: fail loudly, not with a cast. */
-function one<T>(rows: T[], label: string): T {
-  const row = rows[0];
-  if (!row) throw new Error(`expected at least one ${label}, got none`);
-  return row;
-}
-
-function stubRpc(
-  result: { data?: unknown; error?: { message: string } } = { data: 2 },
-) {
-  const calls: RpcCall[] = [];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const client = {
-    rpc: async (fn: string, args: Record<string, unknown>) => {
-      calls.push({ fn, args });
-      return result;
-    },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } as any;
-  return { client, calls };
-}
 
 /** A stub for the chained queries, in the order each function issues them. */
 function stubChain(queries: { rows: unknown[]; error?: { message: string } | null }[]) {
@@ -156,104 +125,3 @@ test('a version with no tags reads back as an empty list, not an error', async (
 // ---------------------------------------------------------------------------
 // Preview access
 // ---------------------------------------------------------------------------
-
-test('preview settings use the audited database writer', async () => {
-  const { client, calls } = stubRpc({ data: true });
-  const result = await setLessonPreview(client, { lessonId: 'lesson-1', isPreview: true });
-  assert.equal(result.ok, true);
-  assert.deepEqual(one(calls, 'preview rpc').args, {
-    p_lesson_id: 'lesson-1',
-    p_is_preview: true,
-  });
-});
-
-test('a locked preview update is reported as a new-version action', async () => {
-  const { client } = stubRpc({ error: { message: 'preview settings are locked with the course version (D5)' } });
-  const result = await setLessonPreview(client, { lessonId: 'lesson-1', isPreview: false });
-  assert.equal(result.ok, false);
-  if (!result.ok) assert.match(result.message, /new version/i);
-});
-
-test('public preview resource access is passed through explicitly', async () => {
-  const { client, calls } = stubRpc({ data: 'resource-1' });
-  const result = await addLessonResource(client, {
-    lessonId: 'lesson-1',
-    resourceType: 'video',
-    url: 'https://cdn.example.com/sample.mp4',
-    name: 'Sample',
-    access: 'public_preview',
-  });
-  assert.equal(result.ok, true);
-  assert.equal(one(calls, 'resource rpc').args.p_access, 'public_preview');
-});
-
-test('resource validation rejects unsupported access classes', () => {
-  const result = validateAddResource({
-    lessonId: 'lesson-1',
-    resourceType: 'video',
-    url: 'https://cdn.example.com/sample.mp4',
-    name: 'Sample',
-    access: 'restricted' as never,
-  });
-  assert.equal(result.ok, false);
-  if (!result.ok) assert.match(result.message, /enrolled access or public preview/i);
-});
-
-test('version copy calls the audited server-side writer', async () => {
-  const { client, calls } = stubRpc({
-    data: [{ version_id: 'version-2', version_number: 2 }],
-  });
-  const result = await createCourseVersionFrom(client, 'version-1');
-  assert.equal(result.ok, true);
-  assert.deepEqual(one(calls, 'version-copy rpc').args, {
-    p_source_version_id: 'version-1',
-  });
-  if (result.ok) assert.deepEqual(result.value, { versionId: 'version-2', versionNumber: 2 });
-});
-
-test('version copy reports an in-progress draft rather than creating a duplicate', async () => {
-  const { client } = stubRpc({
-    error: { message: 'this course already has a draft or a version in review' },
-  });
-  const result = await createCourseVersionFrom(client, 'version-1');
-  assert.equal(result.ok, false);
-  if (!result.ok) assert.match(result.message, /finish or withdraw/i);
-});
-
-test('reordering sends item type, id and direction to the atomic writer', async () => {
-  const { client, calls } = stubRpc({ data: 2 });
-  const result = await moveCourseContent(client, {
-    contentType: 'lesson', contentId: 'lesson-1', direction: 'up',
-  });
-  assert.equal(result.ok, true);
-  assert.deepEqual(one(calls, 'reorder rpc'), {
-    fn: 'move_course_content',
-    args: { p_content_type: 'lesson', p_content_id: 'lesson-1', p_direction: 'up' },
-  });
-  if (result.ok) assert.equal(result.value.position, 2);
-});
-
-test('reordering explains the list edge and preserves the returned locked state', async () => {
-  const edge = stubRpc({ error: { message: 'content is already at the start of its list' } });
-  const edgeResult = await moveCourseContent(edge.client, {
-    contentType: 'section', contentId: 'section-1', direction: 'up',
-  });
-  assert.equal(edgeResult.ok, false);
-  if (!edgeResult.ok) assert.match(edgeResult.message, /edge of its list/i);
-
-  const locked = stubRpc({ error: { message: 'only draft course content can be reordered' } });
-  const lockedResult = await moveCourseContent(locked.client, {
-    contentType: 'resource', contentId: 'resource-1', direction: 'down',
-  });
-  assert.equal(lockedResult.ok, false);
-  if (!lockedResult.ok) assert.equal(lockedResult.code, 'locked');
-});
-
-test('an empty item id is refused before the reorder RPC', async () => {
-  const { client, calls } = stubRpc();
-  const result = await moveCourseContent(client, {
-    contentType: 'section', contentId: '', direction: 'down',
-  });
-  assert.equal(result.ok, false);
-  assert.equal(calls.length, 0);
-});

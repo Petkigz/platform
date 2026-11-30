@@ -411,6 +411,17 @@ for (const [file, key] of [
   ['tcrs.ts', 'tcrs.english'],
   ['tcrs.ts', 'tcrs.rejLede'],
   ['tcrs.ts', 'tcrs.versionsUnread'],
+  // The curriculum builder on that page (2026-11-30). It is one script and
+  // is handed the reader's words as a property: what a new draft copies,
+  // why a published version is frozen, who reads a transcript, what a
+  // source is for, and two of what it answers must be in the page of one
+  // language and in no script.
+  ['tcur.ts', 'tcur.newDraftNote'],
+  ['tcur.ts', 'tcur.lockedPublished'],
+  ['tcur.ts', 'tcur.trHint'],
+  ['tcur.ts', 'tcur.srcLede'],
+  ['tcur.ts', 'tcur.nPreviewOff'],
+  ['tcur.ts', 'tcur.eLocked'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

@@ -134,13 +134,13 @@ test('a broken lesson still renders: these are notes, not blocks', () => {
 test('every lesson in the editor has a door to its preview', () => {
   // `courseId` was not a prop of the editor before this; the link needs it.
   assert.match(curriculum, /courseId: string;/);
-  assert.match(curriculum, /href=\{`\/teach\/\$\{courseId\}\/preview\/\$\{l\.id\}`\}/);
+  assert.match(curriculum, /href=\{`\/teach\/\$\{courseId\}\/preview\/\$\{lesson\.id\}`\}/);
   assert.match(teachPage, /<Curriculum\s*\n?\s*courseId=\{row\.id\}/);
 
   // The link is outside `editable`, unlike every control in that list: a
   // published version is frozen, and "what does a learner see" is exactly the
   // question you cannot answer from inside it.
-  const link = curriculum.indexOf('/teach/${courseId}/preview/${l.id}');
+  const link = curriculum.indexOf('/teach/${courseId}/preview/${lesson.id}');
   assert.ok(link > 0);
   const before = curriculum.slice(0, link);
   const lastEditable = before.lastIndexOf('{editable && (');
@@ -200,7 +200,7 @@ test('the rehearsal is a list in reading order, not a gate', () => {
 
 test('both preview screens are reachable from the editor', () => {
   // One lesson at a time from every row, the whole version from the top.
-  assert.match(curriculum, /href=\{`\/teach\/\$\{courseId\}\/preview\/\$\{l\.id\}`\}/);
+  assert.match(curriculum, /href=\{`\/teach\/\$\{courseId\}\/preview\/\$\{lesson\.id\}`\}/);
   assert.match(teachPage, /href=\{`\/teach\/\$\{row\.id\}\/preview`\}/);
   // The link's words are the catalogue's since the page was put into the reader's language.
   assert.match(teachPage, /<Link className="btn" href=\{`\/teach\/\$\{row\.id\}\/preview`\}>\{t\('tcrs\.rehearse'\)\}<\/Link>/);

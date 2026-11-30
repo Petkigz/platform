@@ -7,7 +7,7 @@
 لا يوجد إصدار مسودة. إنشاء واحد هو طريقتك لإجراء التغييرات دون المساس بما يدرسه المتعلّمون الآن.
 جرّب الإصدار كله
 كل درس كما يلقاه المتعلّم: ما هو فارغ، وما ليس فيه شيء يُشغَّل. هذه ملاحظات لا حاجز؛ والإرسال ما زال يتم من هذه الصفحة.
-المنهج والاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.
+الاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.
 تعذّرت قراءة المنهج والتقييمات الآن، فلا تُعرض. لم يتغيّر شيء. حمّل الصفحة من جديد.
 قبل أن يُنشر هذا
 تعذّرت الآن قراءة ما يحتاجه هذا الإصدار قبل أن يُنشر. حمّل الصفحة من جديد.
@@ -102,7 +102,7 @@
 کوئی مسودہ نسخہ موجود نہیں۔ ایک نیا بنانا ہی وہ طریقہ ہے جس سے آپ اس چیز کو چھیڑے بغیر تبدیلیاں کرتے ہیں جو سیکھنے والے پہلے سے پڑھ رہے ہیں۔
 پورے نسخے کی مشق کریں
 ہر سبق ویسا جیسا سیکھنے والے کو ملتا ہے: کیا خالی ہے، اور کس میں چلانے کو کچھ نہیں۔ یہ نوٹس ہیں، رکاوٹ نہیں؛ جمع کرانا اب بھی اسی صفحے سے ہوتا ہے۔
-نیچے نصاب، درآمد، کوئز کے مسودے اور جائزے ابھی صرف انگریزی میں لکھے ہیں۔
+نیچے درآمد، کوئز کے مسودے اور جائزے ابھی صرف انگریزی میں لکھے ہیں۔
 نصاب اور جائزے ابھی پڑھے نہیں جا سکے، اس لیے نہیں دکھائے جا رہے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
 اس کے شائع ہونے سے پہلے
 شائع ہونے سے پہلے اس نسخے کو کیا درکار ہے، یہ ابھی پڑھا نہیں جا سکا۔ صفحہ دوبارہ لوڈ کریں۔
@@ -197,7 +197,7 @@
 نسخهٔ پیش‌نویسی وجود ندارد. ساختن یکی راهی است که با آن تغییر می‌دهید بی‌آنکه به آنچه آموزندگان هم‌اکنون می‌خوانند دست بزنید.
 تمرین کل نسخه
 هر درس، همان‌گونه که آموزنده با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ ارسال همچنان در همین صفحه انجام می‌شود.
-برنامهٔ درسی، درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.
+درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.
 برنامهٔ درسی و آزمون‌ها اکنون خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
 پیش از آنکه این منتشر شود
 آنچه این نسخه پیش از انتشار نیاز دارد اکنون خوانده نشد. صفحه را دوباره بار کنید.
@@ -292,7 +292,7 @@
 نسخهٔ پیش‌نویسی وجود ندارد. ساختن یکی راهی است که با آن تغییر می‌آورید بی‌آنکه به آنچه شاگردان همین حالا می‌خوانند دست بزنید.
 تمرین تمام نسخه
 هر درس، همان‌طور که شاگرد با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ فرستادن هنوز هم در همین صفحه انجام می‌شود.
-نصاب درسی، وارد کردن، پیش‌نویس آزمونک‌ها و ارزیابی‌های زیر هنوز تنها به انگلیسی نوشته شده‌اند.
+وارد کردن، پیش‌نویس آزمونک‌ها و ارزیابی‌های زیر هنوز تنها به انگلیسی نوشته شده‌اند.
 نصاب درسی و ارزیابی‌ها حالا خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
 پیش از آنکه این نشر شود
 آنچه این نسخه پیش از نشر ضرورت دارد حالا خوانده نشد. صفحه را دوباره باز کنید.
@@ -387,7 +387,7 @@ Bu kursun henüz bir sürümü yok, bu yüzden içerik koyacak bir yeri de yok.
 Taslak sürüm yok. Bir taslak oluşturmak, öğrencilerin şu anda çalıştığı şeye dokunmadan değişiklik yapmanın yoludur.
 Sürümün tamamını prova edin
 Her ders, öğrencinin karşılaştığı hâliyle: neyin boş olduğu ve nede oynatılacak bir şey bulunmadığı. Bunlar nottur, engel değil; gönderme yine bu sayfadan yapılır.
-Aşağıdaki müfredat, içe aktarma, kısa sınav taslakları ve değerlendirmeler hâlâ yalnızca İngilizce yazılıdır.
+Aşağıdaki içe aktarma, kısa sınav taslakları ve değerlendirmeler hâlâ yalnızca İngilizce yazılıdır.
 Müfredat ve değerlendirmeler şu anda okunamadı, bu yüzden gösterilmiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
 Bu yayımlanmadan önce
 Bu sürümün yayımlanmadan önce neye ihtiyacı olduğu şu anda okunamadı. Sayfayı yeniden yükleyin.
@@ -482,7 +482,7 @@ Kursus ini belum punya versi, jadi belum ada tempat untuk menampung isi.
 Tidak ada versi draf. Membuat satu adalah cara Anda mengubah sesuatu tanpa menyentuh apa yang sedang dipelajari para pelajar.
 Geladi seluruh versi
 Setiap pelajaran, sebagaimana pelajar menjumpainya: apa yang kosong, dan apa yang tidak punya apa pun untuk diputar. Ini catatan, bukan gerbang; pengajuan tetap dilakukan di halaman ini.
-Kurikulum, impor, draf kuis, dan penilaian di bawah ini masih ditulis dalam bahasa Inggris saja.
+Impor, draf kuis, dan penilaian di bawah ini masih ditulis dalam bahasa Inggris saja.
 Kurikulum dan penilaian belum dapat dibaca saat ini, jadi tidak ditampilkan. Tidak ada yang berubah. Muat ulang halaman ini.
 Sebelum ini dapat diterbitkan
 Apa yang dibutuhkan versi ini sebelum dapat diterbitkan belum dapat dibaca saat ini. Muat ulang halaman ini.
@@ -577,7 +577,7 @@ Kursus ini belum mempunyai versi, jadi ia tiada tempat untuk menyimpan kandungan
 Tiada versi draf. Mencipta satu ialah cara anda membuat perubahan tanpa menyentuh apa yang sedang dipelajari oleh pelajar.
 Raptai seluruh versi
 Setiap pelajaran, sebagaimana pelajar menemuinya: apa yang kosong, dan apa yang tiada apa-apa untuk dimainkan. Ini catatan, bukan sekatan; penghantaran masih dibuat di halaman ini.
-Kurikulum, import, draf kuiz dan penilaian di bawah masih ditulis dalam bahasa Inggeris sahaja.
+Import, draf kuiz dan penilaian di bawah masih ditulis dalam bahasa Inggeris sahaja.
 Kurikulum dan penilaian tidak dapat dibaca sekarang, jadi ia tidak dipaparkan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
 Sebelum ini boleh diterbitkan
 Apa yang diperlukan oleh versi ini sebelum boleh diterbitkan tidak dapat dibaca sekarang. Muatkan halaman ini semula.
@@ -672,7 +672,7 @@ Kembali ke kursus saya
 কোনো খসড়া সংস্করণ নেই। একটি তৈরি করাই হলো শিক্ষার্থীরা এখন যা পড়ছে তা না ছুঁয়ে পরিবর্তন করার উপায়।
 পুরো সংস্করণটি মহড়া দিন
 প্রতিটি পাঠ, শিক্ষার্থী যেভাবে তা পায়: কোনটি ফাঁকা, আর কোনটিতে চালানোর মতো কিছু নেই। এগুলো টীকা, বাধা নয়; জমা দেওয়া এখনো এই পাতা থেকেই হয়।
-নিচের পাঠ্যক্রম, আমদানি, কুইজের খসড়া ও মূল্যায়ন এখনো শুধু ইংরেজিতে লেখা।
+নিচের আমদানি, কুইজের খসড়া ও মূল্যায়ন এখনো শুধু ইংরেজিতে লেখা।
 পাঠ্যক্রম ও মূল্যায়ন এখন পড়া যায়নি, তাই দেখানো হচ্ছে না। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
 এটি প্রকাশের আগে
 প্রকাশের আগে এই সংস্করণের কী দরকার তা এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
@@ -767,7 +767,7 @@ Kembali ke kursus saya
 कोई ड्राफ़्ट संस्करण नहीं है। एक बनाना ही वह तरीका है जिससे आप उस चीज़ को छुए बिना बदलाव करते हैं जो शिक्षार्थी अभी पढ़ रहे हैं।
 पूरे संस्करण का पूर्वाभ्यास करें
 हर पाठ, जैसा शिक्षार्थी को मिलता है: क्या खाली है, और किसमें चलाने को कुछ नहीं है। ये टिप्पणियाँ हैं, रोक नहीं; जमा करना अब भी इसी पृष्ठ से होता है।
-नीचे का पाठ्यक्रम, आयात, क्विज़ के ड्राफ़्ट और मूल्यांकन अभी केवल अंग्रेज़ी में लिखे हैं।
+नीचे के आयात, क्विज़ के ड्राफ़्ट और मूल्यांकन अभी केवल अंग्रेज़ी में लिखे हैं।
 पाठ्यक्रम और मूल्यांकन अभी पढ़े नहीं जा सके, इसलिए नहीं दिखाए जा रहे। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
 इसके प्रकाशित होने से पहले
 प्रकाशित होने से पहले इस संस्करण को क्या चाहिए, यह अभी पढ़ा नहीं जा सका। पृष्ठ फिर से लोड करें।
@@ -862,7 +862,7 @@ Ce cours n’a pas encore de version ; il n’a donc nulle part où accueillir 
 Il n’y a pas de version brouillon. En créer une, c’est la façon de faire des changements sans toucher à ce que les apprenants étudient déjà.
 Répéter toute la version
 Chaque leçon, telle qu’un apprenant la découvre : ce qui est vide, et ce qui n’a rien à lire. Ce sont des notes et non une barrière ; l’envoi se fait toujours depuis cette page.
-Le programme, l’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.
+L’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.
 Le programme et les évaluations n’ont pas pu être lus pour l’instant ; ils ne sont donc pas affichés. Rien n’a été modifié. Rechargez la page.
 Avant que ceci puisse être publié
 Ce dont cette version a besoin avant de pouvoir être publiée n’a pas pu être lu pour l’instant. Rechargez la page.
@@ -957,7 +957,7 @@ Este curso aún no tiene ninguna versión, así que no tiene dónde guardar cont
 No hay ninguna versión en borrador. Crear una es la manera de hacer cambios sin tocar lo que los estudiantes ya están estudiando.
 Ensayar toda la versión
 Cada lección, tal como la encuentra un estudiante: lo que está vacío y lo que no tiene nada que reproducir. Son notas y no una barrera; el envío se sigue haciendo desde esta página.
-El plan de estudios, la importación, los borradores de cuestionarios y las evaluaciones de abajo siguen escritos solo en inglés.
+La importación, los borradores de cuestionarios y las evaluaciones de abajo siguen escritos solo en inglés.
 El plan de estudios y las evaluaciones no se han podido leer ahora, así que no se muestran. No se cambió nada. Vuelva a cargar la página.
 Antes de que esto pueda publicarse
 Lo que esta versión necesita antes de poder publicarse no se ha podido leer ahora. Vuelva a cargar la página.
@@ -1052,7 +1052,7 @@ Este curso ainda não tem nenhuma versão, pelo que não tem onde guardar conte�
 Não há nenhuma versão em rascunho. Criar uma é a forma de fazer alterações sem tocar no que os alunos já estão a estudar.
 Ensaiar a versão inteira
 Cada lição, tal como um aluno a encontra: o que está vazio e o que não tem nada para reproduzir. São notas e não uma barreira; o envio continua a fazer-se nesta página.
-O currículo, a importação, os rascunhos de questionários e as avaliações abaixo ainda estão escritos apenas em inglês.
+A importação, os rascunhos de questionários e as avaliações abaixo ainda estão escritos apenas em inglês.
 Não foi possível ler o currículo e as avaliações agora, pelo que não são mostrados. Nada foi alterado. Volte a carregar a página.
 Antes de isto poder ser publicado
 Não foi possível ler agora aquilo de que esta versão precisa antes de poder ser publicada. Volte a carregar a página.
@@ -1147,7 +1147,7 @@ Kozi hii bado haina toleo, kwa hiyo haina mahali pa kuweka maudhui.
 Hakuna toleo la rasimu. Kuunda moja ndiyo njia ya kufanya mabadiliko bila kugusa kile ambacho wanafunzi tayari wanasoma.
 Fanya mazoezi ya toleo zima
 Kila somo, jinsi mwanafunzi anavyolikuta: kilicho tupu, na kisicho na chochote cha kucheza. Haya ni maelezo, si kizuizi; kuwasilisha bado hufanyika kwenye ukurasa huu.
-Mtaala, uingizaji, rasimu za majaribio na tathmini zilizo hapa chini bado zimeandikwa kwa Kiingereza pekee.
+Uingizaji, rasimu za majaribio na tathmini zilizo hapa chini bado zimeandikwa kwa Kiingereza pekee.
 Mtaala na tathmini havikuweza kusomwa sasa hivi, kwa hiyo havionyeshwi. Hakuna kilichobadilishwa. Pakia ukurasa upya.
 Kabla hili halijachapishwa
 Kile ambacho toleo hili linahitaji kabla ya kuchapishwa hakikuweza kusomwa sasa hivi. Pakia ukurasa upya.
@@ -1242,7 +1242,7 @@ Hierdie kursus het nog geen weergawe nie, dus het dit nêrens om inhoud te hou n
 Daar is geen konsepweergawe nie. Om een te skep is hoe jy veranderinge maak sonder om aan te raak wat leerders reeds bestudeer.
 Oefen die hele weergawe
 Elke les, soos ’n leerder dit teëkom: wat leeg is, en wat niks het om te speel nie. Dit is notas en nie ’n hek nie; indiening word steeds op hierdie bladsy gedoen.
-Die kurrikulum, die invoer, die vasvrakonsepte en die assesserings hieronder is nog net in Engels geskryf.
+Die invoer, die vasvrakonsepte en die assesserings hieronder is nog net in Engels geskryf.
 Die kurrikulum en die assesserings kon nie nou gelees word nie, dus word hulle nie gewys nie. Niks is verander nie. Laai die bladsy weer.
 Voordat dit gepubliseer kan word
 Wat hierdie weergawe nodig het voordat dit gepubliseer kan word, kon nie nou gelees word nie. Laai die bladsy weer.
@@ -1337,7 +1337,7 @@ Terug na my kursusse
 没有草稿版本。创建一个草稿，就可以在不影响学习者正在学习的内容的情况下进行修改。
 预演整个版本
 每一课时，按学习者看到的样子呈现：哪些是空的，哪些没有可播放的内容。这些是提示，不是关卡；提交仍在本页进行。
-下面的课程大纲、导入、小测验草稿和测评仍然只有英文。
+下面的导入、小测验草稿和测评仍然只有英文。
 现在无法读取课程大纲和测评，因此不予显示。没有任何更改。请重新加载页面。
 发布之前
 现在无法读取这个版本在发布前还需要什么。请重新加载页面。
@@ -1432,7 +1432,7 @@ Terug na my kursusse
 沒有草稿版本。建立一個草稿，就可以在不影響學習者正在學習的內容的情況下進行修改。
 預演整個版本
 每一課堂，按學習者看到的樣子呈現：哪些是空的，哪些沒有可播放的內容。這些是提示，不是關卡；提交仍在本頁進行。
-下面的課程大綱、匯入、小測驗草稿和測驗仍然只有英文。
+下面的匯入、小測驗草稿和測驗仍然只有英文。
 現在無法讀取課程大綱和測驗，因此不予顯示。沒有任何變更。請重新載入頁面。
 發布之前
 現在無法讀取這個版本在發布前還需要什麼。請重新載入頁面。
@@ -1527,7 +1527,7 @@ Khoá học này chưa có phiên bản nào, nên chưa có chỗ để chứa 
 Không có phiên bản nháp. Tạo một bản nháp là cách để bạn thay đổi mà không đụng tới những gì học viên đang học.
 Diễn tập toàn bộ phiên bản
 Từng bài học, đúng như học viên gặp: cái gì còn trống, và cái gì không có gì để phát. Đây là ghi chú, không phải rào chắn; việc gửi duyệt vẫn thực hiện ở trang này.
-Chương trình học, phần nhập, các bản nháp bài kiểm tra ngắn và bài đánh giá bên dưới hiện vẫn chỉ được viết bằng tiếng Anh.
+Phần nhập, các bản nháp bài kiểm tra ngắn và bài đánh giá bên dưới hiện vẫn chỉ được viết bằng tiếng Anh.
 Hiện chưa đọc được chương trình học và bài đánh giá, nên chúng không được hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
 Trước khi có thể xuất bản
 Hiện chưa đọc được phiên bản này cần gì trước khi có thể xuất bản. Hãy tải lại trang.
@@ -1622,7 +1622,7 @@ Quay lại khoá học của tôi
 ไม่มีฉบับร่าง การสร้างฉบับร่างคือวิธีแก้ไขโดยไม่แตะสิ่งที่ผู้เรียนกำลังเรียนอยู่
 ซ้อมทั้งฉบับ
 ทุกบทเรียนตามที่ผู้เรียนจะได้พบ: อะไรว่างอยู่ และอะไรไม่มีสิ่งให้เล่น สิ่งเหล่านี้เป็นหมายเหตุ ไม่ใช่ด่านกั้น การส่งยังคงทำที่หน้านี้
-เนื้อหาหลักสูตร การนำเข้า ฉบับร่างแบบทดสอบ และแบบประเมินด้านล่างยังเขียนเป็นภาษาอังกฤษเท่านั้น
+การนำเข้า ฉบับร่างแบบทดสอบ และแบบประเมินด้านล่างยังเขียนเป็นภาษาอังกฤษเท่านั้น
 ตอนนี้ยังอ่านเนื้อหาหลักสูตรและแบบประเมินไม่ได้ จึงไม่แสดง ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
 ก่อนที่ฉบับนี้จะเผยแพร่ได้
 ตอนนี้ยังอ่านไม่ได้ว่าฉบับนี้ต้องมีอะไรก่อนจะเผยแพร่ได้ โปรดโหลดหน้านี้ใหม่
@@ -1717,7 +1717,7 @@ Wala pang bersyon ang kursong ito, kaya wala itong mapaglalagyan ng nilalaman.
 Walang draft na bersyon. Ang paggawa ng isa ang paraan para makapagbago ka nang hindi ginagalaw ang pinag-aaralan na ng mga mag-aaral.
 I-ensayo ang buong bersyon
 Bawat aralin, gaya ng pagdating dito ng mag-aaral: kung ano ang walang laman, at kung ano ang walang mapapatugtog. Mga tala ito at hindi harang; sa pahinang ito pa rin ginagawa ang pagsusumite.
-Ang kurikulum, ang pag-import, ang mga draft ng maikling pagsusulit, at ang mga pagtatasa sa ibaba ay nakasulat pa rin sa Ingles lamang.
+Ang pag-import, ang mga draft ng maikling pagsusulit, at ang mga pagtatasa sa ibaba ay nakasulat pa rin sa Ingles lamang.
 Hindi mabasa ang kurikulum at ang mga pagtatasa ngayon, kaya hindi ipinapakita ang mga ito. Walang nabago. I-load muli ang pahina.
 Bago ito mailathala
 Hindi mabasa ngayon kung ano ang kailangan ng bersyong ito bago ito mailathala. I-load muli ang pahina.
@@ -1812,7 +1812,7 @@ Bu kursning hali versiyasi yoʻq, shuning uchun mazmunni joylaydigan joyi ham yo
 Qoralama versiya yoʻq. Uni yaratish — oʻquvchilar hozir oʻrganayotgan narsaga tegmasdan oʻzgartirish kiritish yoʻlidir.
 Butun versiyani mashq qilib koʻrish
 Har bir dars, oʻquvchi uni qanday uchratsa, shunday: nima boʻsh va nimada ijro etiladigan narsa yoʻq. Bular toʻsiq emas, eslatmalar; yuborish hali ham shu sahifada bajariladi.
-Quyidagi oʻquv dasturi, import, qisqa test qoralamalari va baholashlar hozircha faqat ingliz tilida yozilgan.
+Quyidagi import, qisqa test qoralamalari va baholashlar hozircha faqat ingliz tilida yozilgan.
 Oʻquv dasturi va baholashlarni hozir oʻqib boʻlmadi, shuning uchun ular koʻrsatilmayapti. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
 Bu nashr etilishidan oldin
 Bu versiyaga nashr etilishidan oldin nima kerakligini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
@@ -1907,7 +1907,7 @@ Kurslarimga qaytish
 Жоба нұсқа жоқ. Оны жасау — оқушылар қазір оқып жатқан нәрсеге тимей өзгеріс енгізудің жолы.
 Бүкіл нұсқаны сынап көру
 Әр сабақ оқушы оны қалай кездестірсе, солай: не бос және неде ойнатылатын ештеңе жоқ. Бұлар кедергі емес, ескертпелер; жіберу әлі де осы бетте жасалады.
-Төмендегі оқу бағдарламасы, импорт, қысқа тест жобалары мен бағалаулар әзірге тек ағылшын тілінде жазылған.
+Төмендегі импорт, қысқа тест жобалары мен бағалаулар әзірге тек ағылшын тілінде жазылған.
 Оқу бағдарламасы мен бағалауларды қазір оқу мүмкін болмады, сондықтан олар көрсетілмейді. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
 Бұл жарияланғанға дейін
 Бұл нұсқаға жарияланғанға дейін не қажет екенін қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
@@ -2002,7 +2002,7 @@ Bu kursun hələ versiyası yoxdur, ona görə məzmunu saxlamağa yeri də yoxd
 Qaralama versiya yoxdur. Onu yaratmaq öyrənənlərin hazırda oxuduğuna toxunmadan dəyişiklik etməyin yoludur.
 Bütün versiyanı məşq et
 Hər dərs, öyrənənin onunla rastlaşdığı kimi: nəyin boş olduğu və nədə oxudulacaq bir şey olmadığı. Bunlar maneə deyil, qeydlərdir; göndərmə yenə bu səhifədə edilir.
-Aşağıdakı tədris proqramı, idxal, qısa test qaralamaları və qiymətləndirmələr hələ yalnız ingilis dilində yazılıb.
+Aşağıdakı idxal, qısa test qaralamaları və qiymətləndirmələr hələ yalnız ingilis dilində yazılıb.
 Tədris proqramını və qiymətləndirmələri indi oxumaq mümkün olmadı, ona görə onlar göstərilmir. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
 Bu dərc olunmazdan əvvəl
 Bu versiyaya dərc olunmazdan əvvəl nə lazım olduğunu indi oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
@@ -2097,7 +2097,7 @@ Kurslarıma qayıt
 Нусхаи сиёҳнавис нест. Сохтани он роҳи ворид кардани тағйирот аст, бе он ки ба чизе ки хонандагон ҳозир меомӯзанд, даст расонед.
 Тамоми нусхаро машқ кардан
 Ҳар дарс, чунон ки хонанда онро мебинад: чӣ холӣ аст ва дар чӣ чизе барои пахш нест. Инҳо қайданд, на монеа; ирсол ҳамоно дар ҳамин саҳифа анҷом меёбад.
-Барномаи таълимӣ, воридот, сиёҳнависҳои санҷиши кӯтоҳ ва арзёбиҳои поён ҳанӯз танҳо ба забони англисӣ навишта шудаанд.
+Воридот, сиёҳнависҳои санҷиши кӯтоҳ ва арзёбиҳои поён ҳанӯз танҳо ба забони англисӣ навишта шудаанд.
 Барномаи таълимӣ ва арзёбиҳоро ҳозир хондан муяссар нашуд, бинобар ин онҳо нишон дода намешаванд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
 Пеш аз он ки ин нашр шавад
 Ҳозир хондан муяссар нашуд, ки ин нусха пеш аз нашр ба чӣ ниёз дорад. Саҳифаро аз нав бор кунед.
@@ -2192,7 +2192,7 @@ Kurslarıma qayıt
 Каралама версия жок. Аны түзүү — окуучулар азыр окуп жаткан нерсеге тийбестен өзгөртүү киргизүүнүн жолу.
 Бүт версияны машыгып көрүү
 Ар бир сабак окуучу аны кандай жолуктурса, ошондой: эмне бош жана эмнеде ойнотула турган эч нерсе жок. Булар тоскоолдук эмес, эскертмелер; жөнөтүү дагы эле ушул баракта жасалат.
-Төмөндөгү окуу программасы, импорт, кыска тест караламалары жана баалоолор азырынча англис тилинде гана жазылган.
+Төмөндөгү импорт, кыска тест караламалары жана баалоолор азырынча англис тилинде гана жазылган.
 Окуу программасын жана баалоолорду азыр окуу мүмкүн болгон жок, ошондуктан алар көрсөтүлбөйт. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
 Бул жарыяланганга чейин
 Бул версияга жарыяланганга чейин эмне керек экенин азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
@@ -2287,7 +2287,7 @@ Bu kursuň entek wersiýasy ýok, şonuň üçin mazmuny saklara ýeri hem ýok.
 Garalama wersiýa ýok. Ony döretmek okuwçylaryň häzir okaýan zadyna degmän üýtgeşme girizmegiň ýoludyr.
 Tutuş wersiýany türgenleşip görmek
 Her sapak, okuwçynyň ony nähili görşi ýaly: näme boş we nämede oýnadyljak zat ýok. Bular böwet däl-de, bellikdir; ibermek henizem şu sahypada edilýär.
-Aşakdaky okuw meýilnamasy, import, gysga synag garalamalary we bahalandyrmalar entek diňe iňlis dilinde ýazylan.
+Aşakdaky import, gysga synag garalamalary we bahalandyrmalar entek diňe iňlis dilinde ýazylan.
 Okuw meýilnamasyny we bahalandyrmalary häzir okap bolmady, şonuň üçin olar görkezilmeýär. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
 Bu çap edilmezden öň
 Bu wersiýa çap edilmezden öň näme gerekdigini häzir okap bolmady. Sahypany täzeden ýükläň.
@@ -2382,7 +2382,7 @@ Kurslaryma dolanmak
 வரைவுப் பதிப்பு இல்லை. ஒன்றை உருவாக்குவதே, கற்பவர்கள் இப்போது படித்துக்கொண்டிருப்பதைத் தொடாமல் மாற்றங்கள் செய்யும் வழி.
 முழுப் பதிப்பையும் ஒத்திகை பாருங்கள்
 ஒவ்வொரு பாடமும், கற்பவர் அதைக் காணும் விதத்தில்: எது காலியாக உள்ளது, எதில் இயக்க எதுவும் இல்லை. இவை குறிப்புகளே, தடை அல்ல; சமர்ப்பித்தல் இன்னும் இந்தப் பக்கத்திலேயே நடக்கும்.
-கீழே உள்ள பாடத்திட்டம், இறக்குமதி, வினாடி வினா வரைவுகள், மதிப்பீடுகள் ஆகியவை இன்னும் ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளன.
+கீழே உள்ள இறக்குமதி, வினாடி வினா வரைவுகள், மதிப்பீடுகள் ஆகியவை இன்னும் ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளன.
 பாடத்திட்டத்தையும் மதிப்பீடுகளையும் இப்போது படிக்க முடியவில்லை, எனவே அவை காட்டப்படவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
 இது வெளியிடப்படும் முன்
 வெளியிடப்படும் முன் இந்தப் பதிப்புக்கு என்ன தேவை என்பதை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
@@ -2477,7 +2477,7 @@ Kurslaryma dolanmak
 कुनै मस्यौदा संस्करण छैन। एउटा बनाउनु नै सिकारुहरूले अहिले पढिरहेको कुरा नछोई परिवर्तन गर्ने तरिका हो।
 पूरै संस्करणको पूर्वाभ्यास गर्नुहोस्
 हरेक पाठ, सिकारुले जसरी भेट्छन् त्यसरी नै: के खाली छ, र केमा बजाउने कुरा केही छैन। यी टिप्पणी हुन्, अवरोध होइनन्; पेस गर्ने काम अझै यही पृष्ठबाट हुन्छ।
-तलका पाठ्यक्रम, आयात, क्विजका मस्यौदा र मूल्याङ्कनहरू अझै अङ्ग्रेजीमा मात्र लेखिएका छन्।
+तलका आयात, क्विजका मस्यौदा र मूल्याङ्कनहरू अझै अङ्ग्रेजीमा मात्र लेखिएका छन्।
 पाठ्यक्रम र मूल्याङ्कनहरू अहिले पढ्न सकिएन, त्यसैले ती देखाइएका छैनन्। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
 यो प्रकाशित हुनुअघि
 प्रकाशित हुनुअघि यस संस्करणलाई के चाहिन्छ भन्ने अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।

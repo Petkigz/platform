@@ -47,9 +47,10 @@ import type { Messages } from './en.ts';
  * its own words is here either: a refusal reaches the reader as one of the
  * `tcrs.e…` sentences or not at all. The sentence the route sends beside a
  * refusal's name is English and is for whoever reads the network log; the
- * page does not show it. The curriculum, the import, the quiz drafts and the
- * assessments lower on the same page are still English only, and
- * `tcrs.english` says so above them.
+ * page does not show it. The curriculum on the same page is its own part
+ * (`tcur.ts`). The import, the quiz drafts and the assessments lower on the
+ * page are still English only, and `tcrs.english` says so above them (it
+ * named the curriculum too until the curriculum was written, the same day).
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tcrs.txt`.
@@ -67,8 +68,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearse': 'جرّب الإصدار كله',
     'tcrs.rehearseNote':
       'كل درس كما يلقاه المتعلّم: ما هو فارغ، وما ليس فيه شيء يُشغَّل. هذه ملاحظات لا حاجز؛ والإرسال ما زال يتم من هذه الصفحة.',
-    'tcrs.english':
-      'المنهج والاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.',
+    'tcrs.english': 'الاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.',
     'tcrs.editorUnread':
       'تعذّرت قراءة المنهج والتقييمات الآن، فلا تُعرض. لم يتغيّر شيء. حمّل الصفحة من جديد.',
     'tcrs.beforeTitle': 'قبل أن يُنشر هذا',
@@ -185,7 +185,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearse': 'پورے نسخے کی مشق کریں',
     'tcrs.rehearseNote':
       'ہر سبق ویسا جیسا سیکھنے والے کو ملتا ہے: کیا خالی ہے، اور کس میں چلانے کو کچھ نہیں۔ یہ نوٹس ہیں، رکاوٹ نہیں؛ جمع کرانا اب بھی اسی صفحے سے ہوتا ہے۔',
-    'tcrs.english': 'نیچے نصاب، درآمد، کوئز کے مسودے اور جائزے ابھی صرف انگریزی میں لکھے ہیں۔',
+    'tcrs.english': 'نیچے درآمد، کوئز کے مسودے اور جائزے ابھی صرف انگریزی میں لکھے ہیں۔',
     'tcrs.editorUnread':
       'نصاب اور جائزے ابھی پڑھے نہیں جا سکے، اس لیے نہیں دکھائے جا رہے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔',
     'tcrs.beforeTitle': 'اس کے شائع ہونے سے پہلے',
@@ -311,7 +311,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'هر درس، همان‌گونه که آموزنده با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ ارسال همچنان در همین صفحه انجام می‌شود.',
     'tcrs.english':
-      'برنامهٔ درسی، درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.',
+      'درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.',
     'tcrs.editorUnread':
       'برنامهٔ درسی و آزمون‌ها اکنون خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره بار کنید.',
     'tcrs.beforeTitle': 'پیش از آنکه این منتشر شود',
@@ -433,7 +433,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'هر درس، همان‌طور که شاگرد با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ فرستادن هنوز هم در همین صفحه انجام می‌شود.',
     'tcrs.english':
-      'نصاب درسی، وارد کردن، پیش‌نویس آزمونک‌ها و ارزیابی‌های زیر هنوز تنها به انگلیسی نوشته شده‌اند.',
+      'وارد کردن، پیش‌نویس آزمونک‌ها و ارزیابی‌های زیر هنوز تنها به انگلیسی نوشته شده‌اند.',
     'tcrs.editorUnread':
       'نصاب درسی و ارزیابی‌ها حالا خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.',
     'tcrs.beforeTitle': 'پیش از آنکه این نشر شود',
@@ -557,7 +557,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Her ders, öğrencinin karşılaştığı hâliyle: neyin boş olduğu ve nede oynatılacak bir şey bulunmadığı. Bunlar nottur, engel değil; gönderme yine bu sayfadan yapılır.',
     'tcrs.english':
-      'Aşağıdaki müfredat, içe aktarma, kısa sınav taslakları ve değerlendirmeler hâlâ yalnızca İngilizce yazılıdır.',
+      'Aşağıdaki içe aktarma, kısa sınav taslakları ve değerlendirmeler hâlâ yalnızca İngilizce yazılıdır.',
     'tcrs.editorUnread':
       'Müfredat ve değerlendirmeler şu anda okunamadı, bu yüzden gösterilmiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.',
     'tcrs.beforeTitle': 'Bu yayımlanmadan önce',
@@ -684,7 +684,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Setiap pelajaran, sebagaimana pelajar menjumpainya: apa yang kosong, dan apa yang tidak punya apa pun untuk diputar. Ini catatan, bukan gerbang; pengajuan tetap dilakukan di halaman ini.',
     'tcrs.english':
-      'Kurikulum, impor, draf kuis, dan penilaian di bawah ini masih ditulis dalam bahasa Inggris saja.',
+      'Impor, draf kuis, dan penilaian di bawah ini masih ditulis dalam bahasa Inggris saja.',
     'tcrs.editorUnread':
       'Kurikulum dan penilaian belum dapat dibaca saat ini, jadi tidak ditampilkan. Tidak ada yang berubah. Muat ulang halaman ini.',
     'tcrs.beforeTitle': 'Sebelum ini dapat diterbitkan',
@@ -812,7 +812,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Setiap pelajaran, sebagaimana pelajar menemuinya: apa yang kosong, dan apa yang tiada apa-apa untuk dimainkan. Ini catatan, bukan sekatan; penghantaran masih dibuat di halaman ini.',
     'tcrs.english':
-      'Kurikulum, import, draf kuiz dan penilaian di bawah masih ditulis dalam bahasa Inggeris sahaja.',
+      'Import, draf kuiz dan penilaian di bawah masih ditulis dalam bahasa Inggeris sahaja.',
     'tcrs.editorUnread':
       'Kurikulum dan penilaian tidak dapat dibaca sekarang, jadi ia tidak dipaparkan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.',
     'tcrs.beforeTitle': 'Sebelum ini boleh diterbitkan',
@@ -942,7 +942,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearse': 'পুরো সংস্করণটি মহড়া দিন',
     'tcrs.rehearseNote':
       'প্রতিটি পাঠ, শিক্ষার্থী যেভাবে তা পায়: কোনটি ফাঁকা, আর কোনটিতে চালানোর মতো কিছু নেই। এগুলো টীকা, বাধা নয়; জমা দেওয়া এখনো এই পাতা থেকেই হয়।',
-    'tcrs.english': 'নিচের পাঠ্যক্রম, আমদানি, কুইজের খসড়া ও মূল্যায়ন এখনো শুধু ইংরেজিতে লেখা।',
+    'tcrs.english': 'নিচের আমদানি, কুইজের খসড়া ও মূল্যায়ন এখনো শুধু ইংরেজিতে লেখা।',
     'tcrs.editorUnread':
       'পাঠ্যক্রম ও মূল্যায়ন এখন পড়া যায়নি, তাই দেখানো হচ্ছে না। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।',
     'tcrs.beforeTitle': 'এটি প্রকাশের আগে',
@@ -1068,7 +1068,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'हर पाठ, जैसा शिक्षार्थी को मिलता है: क्या खाली है, और किसमें चलाने को कुछ नहीं है। ये टिप्पणियाँ हैं, रोक नहीं; जमा करना अब भी इसी पृष्ठ से होता है।',
     'tcrs.english':
-      'नीचे का पाठ्यक्रम, आयात, क्विज़ के ड्राफ़्ट और मूल्यांकन अभी केवल अंग्रेज़ी में लिखे हैं।',
+      'नीचे के आयात, क्विज़ के ड्राफ़्ट और मूल्यांकन अभी केवल अंग्रेज़ी में लिखे हैं।',
     'tcrs.editorUnread':
       'पाठ्यक्रम और मूल्यांकन अभी पढ़े नहीं जा सके, इसलिए नहीं दिखाए जा रहे। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।',
     'tcrs.beforeTitle': 'इसके प्रकाशित होने से पहले',
@@ -1198,7 +1198,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Chaque leçon, telle qu’un apprenant la découvre : ce qui est vide, et ce qui n’a rien à lire. Ce sont des notes et non une barrière ; l’envoi se fait toujours depuis cette page.',
     'tcrs.english':
-      'Le programme, l’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.',
+      'L’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.',
     'tcrs.editorUnread':
       'Le programme et les évaluations n’ont pas pu être lus pour l’instant ; ils ne sont donc pas affichés. Rien n’a été modifié. Rechargez la page.',
     'tcrs.beforeTitle': 'Avant que ceci puisse être publié',
@@ -1331,7 +1331,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Cada lección, tal como la encuentra un estudiante: lo que está vacío y lo que no tiene nada que reproducir. Son notas y no una barrera; el envío se sigue haciendo desde esta página.',
     'tcrs.english':
-      'El plan de estudios, la importación, los borradores de cuestionarios y las evaluaciones de abajo siguen escritos solo en inglés.',
+      'La importación, los borradores de cuestionarios y las evaluaciones de abajo siguen escritos solo en inglés.',
     'tcrs.editorUnread':
       'El plan de estudios y las evaluaciones no se han podido leer ahora, así que no se muestran. No se cambió nada. Vuelva a cargar la página.',
     'tcrs.beforeTitle': 'Antes de que esto pueda publicarse',
@@ -1463,7 +1463,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Cada lição, tal como um aluno a encontra: o que está vazio e o que não tem nada para reproduzir. São notas e não uma barreira; o envio continua a fazer-se nesta página.',
     'tcrs.english':
-      'O currículo, a importação, os rascunhos de questionários e as avaliações abaixo ainda estão escritos apenas em inglês.',
+      'A importação, os rascunhos de questionários e as avaliações abaixo ainda estão escritos apenas em inglês.',
     'tcrs.editorUnread':
       'Não foi possível ler o currículo e as avaliações agora, pelo que não são mostrados. Nada foi alterado. Volte a carregar a página.',
     'tcrs.beforeTitle': 'Antes de isto poder ser publicado',
@@ -1592,7 +1592,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Kila somo, jinsi mwanafunzi anavyolikuta: kilicho tupu, na kisicho na chochote cha kucheza. Haya ni maelezo, si kizuizi; kuwasilisha bado hufanyika kwenye ukurasa huu.',
     'tcrs.english':
-      'Mtaala, uingizaji, rasimu za majaribio na tathmini zilizo hapa chini bado zimeandikwa kwa Kiingereza pekee.',
+      'Uingizaji, rasimu za majaribio na tathmini zilizo hapa chini bado zimeandikwa kwa Kiingereza pekee.',
     'tcrs.editorUnread':
       'Mtaala na tathmini havikuweza kusomwa sasa hivi, kwa hiyo havionyeshwi. Hakuna kilichobadilishwa. Pakia ukurasa upya.',
     'tcrs.beforeTitle': 'Kabla hili halijachapishwa',
@@ -1721,7 +1721,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Elke les, soos ’n leerder dit teëkom: wat leeg is, en wat niks het om te speel nie. Dit is notas en nie ’n hek nie; indiening word steeds op hierdie bladsy gedoen.',
     'tcrs.english':
-      'Die kurrikulum, die invoer, die vasvrakonsepte en die assesserings hieronder is nog net in Engels geskryf.',
+      'Die invoer, die vasvrakonsepte en die assesserings hieronder is nog net in Engels geskryf.',
     'tcrs.editorUnread':
       'Die kurrikulum en die assesserings kon nie nou gelees word nie, dus word hulle nie gewys nie. Niks is verander nie. Laai die bladsy weer.',
     'tcrs.beforeTitle': 'Voordat dit gepubliseer kan word',
@@ -1846,7 +1846,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.noDraft': '没有草稿版本。创建一个草稿，就可以在不影响学习者正在学习的内容的情况下进行修改。',
     'tcrs.rehearse': '预演整个版本',
     'tcrs.rehearseNote': '每一课时，按学习者看到的样子呈现：哪些是空的，哪些没有可播放的内容。这些是提示，不是关卡；提交仍在本页进行。',
-    'tcrs.english': '下面的课程大纲、导入、小测验草稿和测评仍然只有英文。',
+    'tcrs.english': '下面的导入、小测验草稿和测评仍然只有英文。',
     'tcrs.editorUnread': '现在无法读取课程大纲和测评，因此不予显示。没有任何更改。请重新加载页面。',
     'tcrs.beforeTitle': '发布之前',
     'tcrs.beforeUnread': '现在无法读取这个版本在发布前还需要什么。请重新加载页面。',
@@ -1942,7 +1942,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.noDraft': '沒有草稿版本。建立一個草稿，就可以在不影響學習者正在學習的內容的情況下進行修改。',
     'tcrs.rehearse': '預演整個版本',
     'tcrs.rehearseNote': '每一課堂，按學習者看到的樣子呈現：哪些是空的，哪些沒有可播放的內容。這些是提示，不是關卡；提交仍在本頁進行。',
-    'tcrs.english': '下面的課程大綱、匯入、小測驗草稿和測驗仍然只有英文。',
+    'tcrs.english': '下面的匯入、小測驗草稿和測驗仍然只有英文。',
     'tcrs.editorUnread': '現在無法讀取課程大綱和測驗，因此不予顯示。沒有任何變更。請重新載入頁面。',
     'tcrs.beforeTitle': '發布之前',
     'tcrs.beforeUnread': '現在無法讀取這個版本在發布前還需要什麼。請重新載入頁面。',
@@ -2042,7 +2042,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Từng bài học, đúng như học viên gặp: cái gì còn trống, và cái gì không có gì để phát. Đây là ghi chú, không phải rào chắn; việc gửi duyệt vẫn thực hiện ở trang này.',
     'tcrs.english':
-      'Chương trình học, phần nhập, các bản nháp bài kiểm tra ngắn và bài đánh giá bên dưới hiện vẫn chỉ được viết bằng tiếng Anh.',
+      'Phần nhập, các bản nháp bài kiểm tra ngắn và bài đánh giá bên dưới hiện vẫn chỉ được viết bằng tiếng Anh.',
     'tcrs.editorUnread':
       'Hiện chưa đọc được chương trình học và bài đánh giá, nên chúng không được hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.',
     'tcrs.beforeTitle': 'Trước khi có thể xuất bản',
@@ -2167,7 +2167,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'ทุกบทเรียนตามที่ผู้เรียนจะได้พบ: อะไรว่างอยู่ และอะไรไม่มีสิ่งให้เล่น สิ่งเหล่านี้เป็นหมายเหตุ ไม่ใช่ด่านกั้น การส่งยังคงทำที่หน้านี้',
     'tcrs.english':
-      'เนื้อหาหลักสูตร การนำเข้า ฉบับร่างแบบทดสอบ และแบบประเมินด้านล่างยังเขียนเป็นภาษาอังกฤษเท่านั้น',
+      'การนำเข้า ฉบับร่างแบบทดสอบ และแบบประเมินด้านล่างยังเขียนเป็นภาษาอังกฤษเท่านั้น',
     'tcrs.editorUnread':
       'ตอนนี้ยังอ่านเนื้อหาหลักสูตรและแบบประเมินไม่ได้ จึงไม่แสดง ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่',
     'tcrs.beforeTitle': 'ก่อนที่ฉบับนี้จะเผยแพร่ได้',
@@ -2291,7 +2291,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Bawat aralin, gaya ng pagdating dito ng mag-aaral: kung ano ang walang laman, at kung ano ang walang mapapatugtog. Mga tala ito at hindi harang; sa pahinang ito pa rin ginagawa ang pagsusumite.',
     'tcrs.english':
-      'Ang kurikulum, ang pag-import, ang mga draft ng maikling pagsusulit, at ang mga pagtatasa sa ibaba ay nakasulat pa rin sa Ingles lamang.',
+      'Ang pag-import, ang mga draft ng maikling pagsusulit, at ang mga pagtatasa sa ibaba ay nakasulat pa rin sa Ingles lamang.',
     'tcrs.editorUnread':
       'Hindi mabasa ang kurikulum at ang mga pagtatasa ngayon, kaya hindi ipinapakita ang mga ito. Walang nabago. I-load muli ang pahina.',
     'tcrs.beforeTitle': 'Bago ito mailathala',
@@ -2423,7 +2423,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Har bir dars, oʻquvchi uni qanday uchratsa, shunday: nima boʻsh va nimada ijro etiladigan narsa yoʻq. Bular toʻsiq emas, eslatmalar; yuborish hali ham shu sahifada bajariladi.',
     'tcrs.english':
-      'Quyidagi oʻquv dasturi, import, qisqa test qoralamalari va baholashlar hozircha faqat ingliz tilida yozilgan.',
+      'Quyidagi import, qisqa test qoralamalari va baholashlar hozircha faqat ingliz tilida yozilgan.',
     'tcrs.editorUnread':
       'Oʻquv dasturi va baholashlarni hozir oʻqib boʻlmadi, shuning uchun ular koʻrsatilmayapti. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.',
     'tcrs.beforeTitle': 'Bu nashr etilishidan oldin',
@@ -2553,7 +2553,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Әр сабақ оқушы оны қалай кездестірсе, солай: не бос және неде ойнатылатын ештеңе жоқ. Бұлар кедергі емес, ескертпелер; жіберу әлі де осы бетте жасалады.',
     'tcrs.english':
-      'Төмендегі оқу бағдарламасы, импорт, қысқа тест жобалары мен бағалаулар әзірге тек ағылшын тілінде жазылған.',
+      'Төмендегі импорт, қысқа тест жобалары мен бағалаулар әзірге тек ағылшын тілінде жазылған.',
     'tcrs.editorUnread':
       'Оқу бағдарламасы мен бағалауларды қазір оқу мүмкін болмады, сондықтан олар көрсетілмейді. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.',
     'tcrs.beforeTitle': 'Бұл жарияланғанға дейін',
@@ -2681,7 +2681,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Hər dərs, öyrənənin onunla rastlaşdığı kimi: nəyin boş olduğu və nədə oxudulacaq bir şey olmadığı. Bunlar maneə deyil, qeydlərdir; göndərmə yenə bu səhifədə edilir.',
     'tcrs.english':
-      'Aşağıdakı tədris proqramı, idxal, qısa test qaralamaları və qiymətləndirmələr hələ yalnız ingilis dilində yazılıb.',
+      'Aşağıdakı idxal, qısa test qaralamaları və qiymətləndirmələr hələ yalnız ingilis dilində yazılıb.',
     'tcrs.editorUnread':
       'Tədris proqramını və qiymətləndirmələri indi oxumaq mümkün olmadı, ona görə onlar göstərilmir. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.',
     'tcrs.beforeTitle': 'Bu dərc olunmazdan əvvəl',
@@ -2809,7 +2809,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Ҳар дарс, чунон ки хонанда онро мебинад: чӣ холӣ аст ва дар чӣ чизе барои пахш нест. Инҳо қайданд, на монеа; ирсол ҳамоно дар ҳамин саҳифа анҷом меёбад.',
     'tcrs.english':
-      'Барномаи таълимӣ, воридот, сиёҳнависҳои санҷиши кӯтоҳ ва арзёбиҳои поён ҳанӯз танҳо ба забони англисӣ навишта шудаанд.',
+      'Воридот, сиёҳнависҳои санҷиши кӯтоҳ ва арзёбиҳои поён ҳанӯз танҳо ба забони англисӣ навишта шудаанд.',
     'tcrs.editorUnread':
       'Барномаи таълимӣ ва арзёбиҳоро ҳозир хондан муяссар нашуд, бинобар ин онҳо нишон дода намешаванд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.',
     'tcrs.beforeTitle': 'Пеш аз он ки ин нашр шавад',
@@ -2941,7 +2941,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Ар бир сабак окуучу аны кандай жолуктурса, ошондой: эмне бош жана эмнеде ойнотула турган эч нерсе жок. Булар тоскоолдук эмес, эскертмелер; жөнөтүү дагы эле ушул баракта жасалат.',
     'tcrs.english':
-      'Төмөндөгү окуу программасы, импорт, кыска тест караламалары жана баалоолор азырынча англис тилинде гана жазылган.',
+      'Төмөндөгү импорт, кыска тест караламалары жана баалоолор азырынча англис тилинде гана жазылган.',
     'tcrs.editorUnread':
       'Окуу программасын жана баалоолорду азыр окуу мүмкүн болгон жок, ошондуктан алар көрсөтүлбөйт. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.',
     'tcrs.beforeTitle': 'Бул жарыяланганга чейин',
@@ -3070,7 +3070,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'Her sapak, okuwçynyň ony nähili görşi ýaly: näme boş we nämede oýnadyljak zat ýok. Bular böwet däl-de, bellikdir; ibermek henizem şu sahypada edilýär.',
     'tcrs.english':
-      'Aşakdaky okuw meýilnamasy, import, gysga synag garalamalary we bahalandyrmalar entek diňe iňlis dilinde ýazylan.',
+      'Aşakdaky import, gysga synag garalamalary we bahalandyrmalar entek diňe iňlis dilinde ýazylan.',
     'tcrs.editorUnread':
       'Okuw meýilnamasyny we bahalandyrmalary häzir okap bolmady, şonuň üçin olar görkezilmeýär. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.',
     'tcrs.beforeTitle': 'Bu çap edilmezden öň',
@@ -3198,7 +3198,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearseNote':
       'ஒவ்வொரு பாடமும், கற்பவர் அதைக் காணும் விதத்தில்: எது காலியாக உள்ளது, எதில் இயக்க எதுவும் இல்லை. இவை குறிப்புகளே, தடை அல்ல; சமர்ப்பித்தல் இன்னும் இந்தப் பக்கத்திலேயே நடக்கும்.',
     'tcrs.english':
-      'கீழே உள்ள பாடத்திட்டம், இறக்குமதி, வினாடி வினா வரைவுகள், மதிப்பீடுகள் ஆகியவை இன்னும் ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளன.',
+      'கீழே உள்ள இறக்குமதி, வினாடி வினா வரைவுகள், மதிப்பீடுகள் ஆகியவை இன்னும் ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளன.',
     'tcrs.editorUnread':
       'பாடத்திட்டத்தையும் மதிப்பீடுகளையும் இப்போது படிக்க முடியவில்லை, எனவே அவை காட்டப்படவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.',
     'tcrs.beforeTitle': 'இது வெளியிடப்படும் முன்',
@@ -3330,8 +3330,7 @@ export const TCRS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcrs.rehearse': 'पूरै संस्करणको पूर्वाभ्यास गर्नुहोस्',
     'tcrs.rehearseNote':
       'हरेक पाठ, सिकारुले जसरी भेट्छन् त्यसरी नै: के खाली छ, र केमा बजाउने कुरा केही छैन। यी टिप्पणी हुन्, अवरोध होइनन्; पेस गर्ने काम अझै यही पृष्ठबाट हुन्छ।',
-    'tcrs.english':
-      'तलका पाठ्यक्रम, आयात, क्विजका मस्यौदा र मूल्याङ्कनहरू अझै अङ्ग्रेजीमा मात्र लेखिएका छन्।',
+    'tcrs.english': 'तलका आयात, क्विजका मस्यौदा र मूल्याङ्कनहरू अझै अङ्ग्रेजीमा मात्र लेखिएका छन्।',
     'tcrs.editorUnread':
       'पाठ्यक्रम र मूल्याङ्कनहरू अहिले पढ्न सकिएन, त्यसैले ती देखाइएका छैनन्। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।',
     'tcrs.beforeTitle': 'यो प्रकाशित हुनुअघि',

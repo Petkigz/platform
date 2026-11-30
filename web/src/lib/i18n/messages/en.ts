@@ -5286,7 +5286,7 @@ export const en = {
   'tcrs.rehearse': 'Rehearse the whole version',
   'tcrs.rehearseNote':
     'Every lesson, the way a learner meets it: what is empty, and what has nothing to play. These are notes and not a gate; submitting is still done on this page.',
-  'tcrs.english': 'The curriculum, the import, the quiz drafts and the assessments below are still written in English only.',
+  'tcrs.english': 'The import, the quiz drafts and the assessments below are still written in English only.',
   'tcrs.editorUnread':
     'The curriculum and the assessments could not be read just now, so they are not shown. Nothing was changed. Load the page again.',
   'tcrs.beforeTitle': 'Before this can publish',
@@ -5383,6 +5383,112 @@ export const en = {
   'tcrs.toLive': 'Live classes',
   'tcrs.toReports': 'Reports',
   'tcrs.back': 'Back to my courses',
+  // The curriculum on a teacher's course page (`/teach/[courseId]`): the
+  // sections, the lessons in them and what a lesson holds, the order of all
+  // three, a lesson's transcript and its sources, and the three things that
+  // move a version (send it for review, return a rejected one to draft, start
+  // a new draft). A refusal is one of the `tcur.e…` sentences and never the
+  // database's own. A section's title, a lesson's, a content's name, a
+  // transcript and everything about a source are the teacher's words and are
+  // not translated. A sentence that ends in a title, a count or a number ends
+  // with it in every language; the scheme a link has to begin with
+  // (`{scheme}`) is the code's and is in no sentence. What already has a name
+  // is not named again here: the kinds of content and of source and the word
+  // for a transcript are the lesson page's (`lesson.type…`, `lesson.source…`,
+  // `lesson.transcript`) and a version's six states are `pcon.v…`, asked for
+  // from there, so that one thing is read under one word. The three parts below
+  // the curriculum are still English, and `tcrs.english` says so above them.
+  'tcur.title': 'Curriculum',
+  'tcur.version': 'Version: {number}',
+  'tcur.saving': 'Saving…',
+  'tcur.newDraft': 'Start a new draft from this version',
+  'tcur.newDraftNote':
+    'Everything in this version is copied into a new draft, and its prices come with it. Learners already studying stay on the version they are on.',
+  'tcur.submit': 'Send for review',
+  'tcur.reopen': 'Return to draft',
+  'tcur.lockedSubmitted':
+    'This version has been sent for review and cannot be changed while it is there. If it is rejected, it can be returned to draft here.',
+  'tcur.lockedApproved': 'This version is approved and waiting to be published. It cannot be changed.',
+  'tcur.lockedPublished':
+    'This version is published and frozen, because changing it would change what learners already have. Changes go into a new draft.',
+  'tcur.lockedRetired': 'This version is retired and cannot be changed.',
+  'tcur.lockedRejected': 'This version was rejected. Return it to draft to change it and send it again.',
+  'tcur.previewsOff':
+    'Free previews are switched off on this site just now. A lesson can still be marked as one; nobody is shown it until they are switched on.',
+  'tcur.noSections': 'No sections yet.',
+  'tcur.noLessons': 'No lessons in this section yet.',
+  'tcur.moveUp': 'Move up: {title}',
+  'tcur.moveDown': 'Move down: {title}',
+  'tcur.freePreview': 'Free preview',
+  'tcur.contents': 'Contents: {count}',
+  'tcur.noContent': 'No content yet',
+  'tcur.see': 'See it as a learner',
+  'tcur.openToAll': 'Open to everyone',
+  'tcur.addContent': 'Add content',
+  'tcur.cKind': 'Kind of content',
+  'tcur.cName': 'Name learners see',
+  'tcur.cLink': 'Link to it',
+  'tcur.cLinkHint': 'Files cannot be uploaded here yet, so this takes a link. It has to begin with {scheme}.',
+  'tcur.cWho': 'Who can open it',
+  'tcur.cEnrolled': 'Enrolled learners only',
+  'tcur.cPublic': 'Everyone, while free previews are switched on',
+  'tcur.cancel': 'Cancel',
+  'tcur.lField': 'Title of a new lesson',
+  'tcur.lAdd': 'Add the lesson',
+  'tcur.sField': 'Title of a new section',
+  'tcur.sAdd': 'Add the section',
+  'tcur.trAdd': 'Add a transcript',
+  'tcur.trHint':
+    'Paste text you have checked and have the right to use. Saving it empty removes it. Learners with access to the lesson can read it; somebody looking at a free preview cannot.',
+  'tcur.trSave': 'Save the transcript',
+  'tcur.srcCount': 'Sources: {count}',
+  'tcur.srcLede':
+    'Name the edition and the exact place, so that a learner can check it. Once a version is no longer a draft its sources are fixed, and a correction goes into a new draft.',
+  'tcur.srcKind': 'Kind of source',
+  'tcur.srcName': 'Title of the source',
+  'tcur.srcAuthor': 'Author or compiler',
+  'tcur.srcEdition': 'Edition or version',
+  'tcur.srcPlace': 'Exact place: surah and ayah, hadith number, or page',
+  'tcur.srcUsed': 'Where the lesson uses it: paragraph or minute',
+  'tcur.srcLink': 'Link to the source, if there is one',
+  'tcur.srcNotes': 'Notes on context or translation, if any',
+  'tcur.srcAdd': 'Add the source',
+  'tcur.srcRemove': 'Remove',
+  'tcur.srcSure': 'Remove this source from the draft?',
+  'tcur.nSection': 'The section is added.',
+  'tcur.nLesson': 'The lesson is added.',
+  'tcur.nPreviewOn': 'This lesson is now a free preview.',
+  'tcur.nPreviewOff':
+    'This lesson is no longer a free preview. Anything in it that was open to everyone is now for enrolled learners only.',
+  'tcur.nSame': 'Nothing changed: it already said this.',
+  'tcur.nContent': 'The content is added.',
+  'tcur.nMoved': 'Moved.',
+  'tcur.nSubmitted': 'Sent for review. The version cannot be changed while it is there.',
+  'tcur.nReopened': 'The version is a draft again and can be changed.',
+  'tcur.nNewDraft': 'A new draft is started. Its number: {number}',
+  'tcur.nTranscript': 'The transcript is saved.',
+  'tcur.nTranscriptGone': 'The transcript is removed.',
+  'tcur.nSource': 'The source is added.',
+  'tcur.nSourceGone': 'The source is removed.',
+  'tcur.eSignedOut': 'Sign in again first.',
+  'tcur.eNotYours': 'Only the author of this course can do that. Nothing was changed.',
+  'tcur.eGone': 'That is no longer there. Load the page again.',
+  'tcur.eLocked':
+    'This version is not a draft any more, so it cannot be changed. Nothing was changed. Load the page again to see where it stands.',
+  'tcur.eMoved': 'This version is no longer where this page shows it. Nothing was changed. Load the page again.',
+  'tcur.eTitle': 'Give it a title, in no more than {max} characters.',
+  'tcur.eName': 'Give it the name learners will see, in no more than {max} characters.',
+  'tcur.eLink': 'Give the link to it. A link has to begin with {scheme}.',
+  'tcur.eSourceTitle': 'Give the source its title, in no more than {max} characters.',
+  'tcur.eSourceLink': 'A link to a source has to begin with {scheme}. Leave it empty if there is none.',
+  'tcur.eTranscript': 'A transcript holds no more than {max} characters. Nothing was saved.',
+  'tcur.eEdge': 'It is already first or last where it is. Load the page again.',
+  'tcur.eEmpty': 'A version needs at least one lesson before it can be sent for review.',
+  'tcur.eDraftOpen': 'This course already has a draft or a version in review. Load the page again to see it.',
+  'tcur.eRetired': 'This course is retired and cannot be given a new version.',
+  'tcur.eRefused': 'That was not recorded. Nothing was changed.',
+  'tcur.eUnsure':
+    'Nobody can say whether that was saved. Load the page again and look at what it shows before you do it a second time.',
 } as const;
 
 export type MessageKey = keyof typeof en;

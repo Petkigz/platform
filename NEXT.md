@@ -13202,3 +13202,113 @@ started: recitation correction, native apps, push notifications.
   database's check allows only the six it has words for. In the smoke the
   five functions were a stand-in's, so real Auth, RLS and the functions
   themselves were not in it.
+- **The curriculum builder, in the reader's language and on a phone
+  (2026-11-30).** The builder on `/teach/[courseId]`: sections, lessons,
+  what a lesson holds, moving each up and down, the tick for a free
+  preview, a lesson's transcript and its sources, and the three buttons
+  that move a version. One new route, `/api/teach/curriculum`. The import
+  of an outline, the quiz drafts and the assessments on the same page are
+  **not** part of this and are still English; the sentence above them
+  now names those three.
+  *What was wrong.* It was English for every reader. It printed whatever
+  sentence its route sent, and for a refusal nobody had written one for,
+  the database's own. It threw inside the handler when a reply could not
+  be read, took a second press while the first was on its way, asked
+  "remove this source?" in a box of the browser's, in English, and threw
+  for a version in a state it had no word for. A lesson's row did not
+  wrap, which is what made the page 729 pixels wide on a phone of 320.
+  **It had a "Withdraw" button for a version in review that the database
+  has always refused** (an author may move a version from draft to
+  submitted and from rejected to draft, and nothing else), **and no
+  button for the one move a teacher does have after a rejection.** Eight
+  of what it did were actions of `/api/teach` and two were
+  `/api/teach/provenance`.
+  *What it does now.* `tcur.` is 82 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tcur.txt`): 70 written for it
+  and 12 that older parts already say, held equal by a test. Twenty-four
+  more words are not copied but asked for where they already are: the
+  six states of a version (`pcon.v…`), the seven kinds of content and the
+  ten kinds of source (`lesson.type…`, `lesson.source…`) and the word
+  for a transcript, so a teacher and a learner read one word for one
+  thing. The builder carries no sentence of its own: the page hands it
+  the reader's words, and the bundle check holds six of its sentences out
+  of every script. **A refusal is one of seventeen names and what was
+  done one of fourteen** (`web/src/lib/curriculum-edit.ts`); the route
+  answers the name, with its own English beside it for somebody reading
+  the reply by hand, and never the database's words (401 signed out, 403
+  not the author, 404 gone, 409 for a version that is not a draft, one
+  that is not where the page showed it, something already first or last,
+  a version with no lesson, a draft already open and a retired course,
+  422 for a field or a refusal nobody named, 502 for an answer nobody
+  could read, 400 for a request the page could not have sent). Every
+  sentence the eight database functions and the three lock triggers raise
+  is mapped to a name by a test that reads them from the migrations and
+  fails if a migration adds one. Two sections or lessons added in the
+  same moment are given the same place and the database keeps one: the
+  other is asked once more before anybody is told anything. What was done
+  and what was refused are said under the place where the button was
+  pressed, once, and the page is read again so that what it shows is what
+  was saved. A version that is not a draft is drawn to be read, with a
+  sentence that says why, and nothing greyed out. "Withdraw" is gone;
+  **"Return to draft" is offered for a rejected version.** Removing a
+  source is asked about in the page. The arrows are drawn and not typed
+  (see below), and each is 44 pixels square. The old eight actions of
+  `/api/teach`, `/api/teach/provenance` and the two components that used
+  it are removed; `/api/teach` keeps making a course, the import and the
+  assessments.
+  *Checks.* `web/src/lib/curriculum-edit.test.ts` (14 tests). `npm test`
+  3029 (fewer than before: the tests of the old writers went with them);
+  lint (1143 files), TypeScript and the build pass; the bundle check
+  looks for 4089 sentences (six of `tcur.` in each language among them)
+  in 122 scripts and finds none.
+  `scripts/teach-curriculum-route-smoke.mjs` is new, in both workflows:
+  the builder over HTTP in English, Arabic, Persian and French and in
+  English for a language held for review, for a draft, a draft with
+  nothing in it and each of the five other states; the route's eleven
+  actions done, with what each sends to the database; thirty-six
+  requests that end before anything is written; thirty-seven answers of the
+  database each by name with none of its words in the reply; and, for
+  each of the ten writers, a sentence nobody has a name for, a gateway's
+  page and an answer in no shape. With a browser it measures the builder
+  at 320 pixels in Arabic and English with titles, names, a source and a
+  transcript that have nowhere to break, in Latin letters and in Arabic
+  ones, with every fold and form open and a refusal showing, for a
+  published version, and at 768 and 1280; then it does everything the
+  builder can do, in Arabic, and checks what was sent, what was said and
+  what the page shows afterwards. **That part was run here in a real
+  browser** (Chromium with no Arabic font: widths were measured, and no
+  Arabic letter was looked at). The width check was seen to fail, naming
+  the four titles, with the rule that lets a title's box shrink taken
+  out. **Looking at the picture found what no check had:** the two arrows
+  were the characters ↑ and ↓ in a button with no border, and in a
+  browser whose fonts have neither they were two empty squares. They are
+  drawings now, in a button with a border, and the smoke checks that
+  something is drawn in each. `scripts/teach-course-route-smoke.mjs` and
+  `scripts/teach-route-smoke.mjs` were changed for what moved.
+  For a language with something held, `/language` now counts 192 of 4204
+  sentences, 4.57%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 1890 lines
+  written here (70 in each language; the other 12 are copies). The seven
+  a speaker should read first are `tcur.newDraftNote`, `lockedPublished`,
+  `previewsOff`, `trHint`, `nPreviewOff`, `srcLede` and `eLocked`. In
+  Arabic the badge for a retired version is the older word مسحوبة and the
+  sentence under it says متقاعد; a version is الإصدار here and النسخة in
+  the two panels below. Because the kinds and the states are borrowed, a
+  hold on `lesson.` or `pcon.` for a language would put those words back
+  into English inside a builder that is otherwise in that language. The
+  rule that a version with no lesson is not sent for review is the
+  route's and not the database's, which asks for a lesson only when a
+  version is published: somebody who calls the database directly is not
+  asked it. The tick for a free preview shows what is saved and not what
+  was pressed, so it changes a moment after the answer, when the page has
+  been read again. A content still takes a link and not a file, and
+  nothing here edits or deletes a section, a lesson or a content once it
+  is made: the database has no function for it and the old builder had
+  none either. A number in a refusal is printed with its grouping mark
+  ("100,000"). The import, the quiz drafts and the assessments are still
+  English; with the builder out of that block it is no wider than a
+  phone of 320 with no assessment in it, and it was not measured with
+  one. Every page under this one (`assignments`, `cohorts`, `live`,
+  `reports`, `preview`) is still English. In the smoke the eight
+  functions and the lock triggers were a stand-in's, so real Auth, RLS
+  and the functions themselves were not in it.

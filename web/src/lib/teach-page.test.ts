@@ -228,8 +228,12 @@ test('the form is a script that holds no sentence', () => {
 test('the route answers a new course with a reason and the right status', () => {
   const route = strip(ROUTE);
   const start = route.indexOf("if (b.action === 'create_course') {");
-  const block = route.slice(start, route.indexOf("if (b.action === 'create_version') {"));
-  assert.ok(start > 0);
+  // (The actions that built a curriculum stood between these two until
+  // 2026-11-30; they are `/api/teach/curriculum` now.)
+  const end = route.indexOf("if (b.action === 'mark_manual_response') {");
+  const block = route.slice(start, end);
+  assert.ok(start > 0 && end > start);
+  assert.doesNotMatch(route, /create_version|add_section|add_lesson|transition/u);
   assert.match(block, /outcome\.code === 'duplicate' \? 409 : outcome\.code === 'unsure' \? 502 : 400/u);
   assert.doesNotMatch(block, /message:/u);
 });

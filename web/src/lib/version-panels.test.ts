@@ -434,7 +434,7 @@ test('the three pages hand the panels their words, and none says they are Englis
     ['../app/teach/[courseId]/page.tsx', /versionPanelWords\(panel\.code, translator\(panel\.code\), \(value\) => formatNumber\(panel\.code, value\)\)/u],
   ] as const) {
     const whole = strip(read(path));
-    // The teacher's page still has a block that is English (the curriculum and the assessments), marked as
+    // The teacher's page still has a block that is English (the import, the quiz drafts and the assessments), marked as
     // English and announced by `tcrs.english`. The panels are below it and not inside it.
     const teacher = path === '../app/teach/[courseId]/page.tsx';
     const page = teacher ? whole.slice(whole.indexOf('<section className="tcrs-section" data-tcrs-section="before">')) : whole;

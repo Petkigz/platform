@@ -102,6 +102,7 @@ import { VPAN } from './vpan.ts';
 import { TMON } from './tmon.ts';
 import { APAY } from './apay.ts';
 import { TCRS } from './tcrs.ts';
+import { TCUR } from './tcur.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -993,6 +994,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   APAY,
   // A teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection, on the same rule.
   TCRS,
+  // The curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review, on the same rule.
+  TCUR,
 );
 
 /**

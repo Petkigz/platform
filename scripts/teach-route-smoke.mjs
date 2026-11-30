@@ -415,8 +415,11 @@ try {
   // The route's other actions answer as before.
   answer = await send({ action: 'SYNTHETIC-ACTION' });
   assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'rejected', message: 'Unknown action.' });
-  answer = await send({ action: 'create_version' });
-  assert.equal(answer.status, 400); assert.deepEqual(answer.json, { ok: false, code: 'rejected', message: 'Choose a published version to copy.' });
+  // What built a curriculum left this route on 2026-11-30 for `/api/teach/curriculum`: it is no action here.
+  for (const gone of ['create_version', 'add_section', 'add_lesson', 'add_resource', 'transition', 'move_content', 'set_lesson_preview']) {
+    answer = await send({ action: gone, versionId: 'c0000000-0000-4000-8000-000000000002', sourceVersionId: 'c0000000-0000-4000-8000-000000000002', title: 'Synthetic' });
+    assert.equal(answer.status, 400, gone); assert.deepEqual(answer.json, { ok: false, code: 'rejected', message: 'Unknown action.' }, gone);
+  }
   console.log('Teach route, a new course: made with the title trimmed and its first version; a title in Arabic made with itself as its address, and a half-Latin one with both halves; against a database that still refuses those letters, each made at the second attempt with an address nobody chose and a plain one asked for once; five empty titles named at 400 without asking the database; a taken name 409; a refusal 400 with the database’s sentence under its own name and no version asked for; a gateway’s page, a lost connection and a course left without its version 502 "unsure"; signed out reaches no writer; other actions as before.');
 
   // ----------------------------------------------------------- in a browser

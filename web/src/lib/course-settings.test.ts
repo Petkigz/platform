@@ -129,7 +129,8 @@ test('the thirteen sentences an older part already says are said as that part sa
   }
   // And no other sentence of the part is an older part's in English: it would have been copied too.
   const twins = new Set(TWINS.map(([mine]) => mine));
-  const older = new Set((Object.keys(en) as Key[]).filter((key) => !key.startsWith('tcrs.')).map((key) => en[key]));
+  // (The curriculum's part, `tcur.`, was written after this one and copies from it: it is not an older part.)
+  const older = new Set((Object.keys(en) as Key[]).filter((key) => !key.startsWith('tcrs.') && !key.startsWith('tcur.')).map((key) => en[key]));
   const missed = KEYS.filter((key) => !twins.has(key) && older.has(en[key]));
   assert.deepEqual(missed, []);
 });
@@ -826,10 +827,18 @@ test('the page is in the reader\'s language, and says so when it could not read'
   const end = page.indexOf('<section className="tcrs-section" data-tcrs-section="before">');
   assert.ok(start > 0 && end > start);
   const outside = page.slice(page.indexOf('export default async function TeachCoursePage'), start) + page.slice(end);
-  for (const component of ['<Curriculum', '<ImportOutline', '<LocalQuiz', '<AssessmentManager']) {
+  for (const component of ['<ImportOutline', '<LocalQuiz', '<AssessmentManager']) {
     assert.ok(page.slice(start, end).includes(component), component);
     assert.ok(!outside.includes(component), component);
   }
+  // The curriculum left that block on 2026-11-30: it has a part of the catalogue of its own (`tcur.`),
+  // is handed its words, and is framed in the language that part is shown in when it differs.
+  assert.ok(!page.slice(start, end).includes('<Curriculum'));
+  assert.ok(page.indexOf('<Curriculum') > 0 && page.indexOf('<Curriculum') < start);
+  assert.match(page, /const built = languageShownFor\(locale, 'tcur'\);/u);
+  assert.match(page, /const builderFrame = built\.code !== shown\.code \? \{ lang: built\.code, dir: built\.dir \} : \{\};/u);
+  assert.match(page, /<div \{\.\.\.builderFrame\}>\s*<Curriculum[^>]*words=\{builderWords\}/u);
+  assert.equal(en['tcrs.english'], 'The import, the quiz drafts and the assessments below are still written in English only.');
   assert.match(page, /\{shown\.code !== 'en' && <div className="notice" data-tcrs-english-note>\{t\('tcrs\.english'\)\}<\/div>\}/u);
   // Outside it, no text between tags and no quoted sentence but the log's.
   assert.deepEqual(proseIn(outside), []);

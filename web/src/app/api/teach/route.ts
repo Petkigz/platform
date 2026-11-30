@@ -6,12 +6,7 @@ import {
   markManualAssessmentResponse,
   type AssessmentType, type QuestionType,
 } from '@/lib/assessment';
-import {
-  addLesson, addLessonResource, addSection, createCourse, createCourseVersionFrom,
-  importOutline, moveCourseContent, setLessonPreview,
-  type MoveDirection, type ReorderableContentType,
-  transitionVersion, validateAddResource, type AddResourceAccess, type ResourceType,
-} from '@/lib/authoring';
+import { createCourse, importOutline } from '@/lib/authoring';
 import {
   importErrorMessage, importSentence, outlineCounts, outlinePayload, parseOutline,
   summariseOutline,
@@ -27,6 +22,10 @@ import {
  * Who a course is for, its language, a version's subjects and what finishing
  * it earns were four actions here until 2026-11-30. They are
  * `/api/teach/settings` now, which answers by name and not with a sentence.
+ * So are the curriculum's eight (a section, a lesson, a free preview, a
+ * content, a move, a transcript, sending a version for review, a new draft),
+ * since the same day: `/api/teach/curriculum`. What is left here is creating
+ * a course, the import of an outline, and the assessments.
  */
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
@@ -49,16 +48,9 @@ export async function POST(request: Request) {
   const b = body as {
     action?: unknown;
     courseId?: unknown;
-    audience?: unknown;
-    ageBands?: unknown;
-    languageCode?: unknown;
     title?: unknown;
     type?: unknown;
     versionId?: unknown;
-    sourceVersionId?: unknown;
-    contentType?: unknown;
-    contentId?: unknown;
-    direction?: unknown;
     assessmentId?: unknown;
     responseId?: unknown;
     score?: unknown;
@@ -73,18 +65,7 @@ export async function POST(request: Request) {
     answerId?: unknown;
     answerIds?: unknown;
     gradingMethod?: unknown;
-    sectionId?: unknown;
-    isPreview?: unknown;
-    to?: unknown;
-    codes?: unknown;
-    resourceType?: unknown;
-    url?: unknown;
-    name?: unknown;
-    access?: unknown;
     csv?: unknown;
-    enabled?: unknown;
-    templateVersion?: unknown;
-    transcript?: unknown;
   };
 
   const uuid = /^[0-9a-f-]{36}$/i;
@@ -103,17 +84,6 @@ export async function POST(request: Request) {
   const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
   const isUuid = (v: unknown): v is string => typeof v === 'string' && uuid.test(v);
 
-  if (b.action === 'save_transcript') {
-    if (!isUuid(b.lessonId) || typeof b.transcript !== 'string' || b.transcript.length > 100000) {
-      return NextResponse.json({ ok: false, message: 'Choose a lesson and provide up to 100,000 characters.' }, { status: 400 });
-    }
-    const { error } = await supabase.rpc('save_lesson_transcript', {
-      p_lesson_id: b.lessonId, p_body: b.transcript,
-    });
-    if (error) return NextResponse.json({ ok: false, message: error.message }, { status: 400 });
-    return NextResponse.json({ ok: true });
-  }
-
   // ---------------------------------------------------------------------
   if (b.action === 'create_course') {
     // A reason, never a sentence: `/teach` is written in the reader's language
@@ -126,17 +96,6 @@ export async function POST(request: Request) {
     if (outcome.ok) return NextResponse.json(outcome, { status: 200 });
     const status = outcome.code === 'duplicate' ? 409 : outcome.code === 'unsure' ? 502 : 400;
     return NextResponse.json(outcome, { status });
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'create_version') {
-    if (!isUuid(b.sourceVersionId)) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'Choose a published version to copy.' },
-        { status: 400 },
-      );
-    }
-    return json(await createCourseVersionFrom(supabase, b.sourceVersionId));
   }
 
   // ---------------------------------------------------------------------
@@ -241,25 +200,6 @@ export async function POST(request: Request) {
   }
 
   // ---------------------------------------------------------------------
-  if (b.action === 'move_content') {
-    if (
-      !isUuid(b.contentId) ||
-      (b.contentType !== 'section' && b.contentType !== 'lesson' && b.contentType !== 'resource') ||
-      (b.direction !== 'up' && b.direction !== 'down')
-    ) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'Choose a section, lesson or content item and move it up or down.' },
-        { status: 400 },
-      );
-    }
-    return json(await moveCourseContent(supabase, {
-      contentType: b.contentType as ReorderableContentType,
-      contentId: b.contentId,
-      direction: b.direction as MoveDirection,
-    }));
-  }
-
-  // ---------------------------------------------------------------------
   // Importing an outline. Two actions over one parser: `import_preview` reads the
   // file and writes nothing, `import_apply` reads the *same* text again and only
   // writes when it is clean. The browser cannot send a prepared structure, so the
@@ -335,137 +275,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, value: outcome.value }, { status: 200 });
   }
 
-  // ---------------------------------------------------------------------
-  if (b.action === 'add_section') {
-    if (!isUuid(b.versionId) || str(b.title).length === 0) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'A version and a title are required.' },
-        { status: 400 },
-      );
-    }
-    return json(await addSection(supabase, { versionId: b.versionId, title: str(b.title) }));
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'add_lesson') {
-    if (!isUuid(b.sectionId) || str(b.title).length === 0) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'A section and a title are required.' },
-        { status: 400 },
-      );
-    }
-    const created = await addLesson(supabase, {
-      sectionId: b.sectionId,
-      title: str(b.title),
-      // Preview status is set by the audited RPC below, not by a direct insert.
-      isPreview: false,
-    });
-    if (!created.ok || b.isPreview !== true) return json(created);
-    const preview = await setLessonPreview(supabase, {
-      lessonId: created.value.lessonId,
-      isPreview: true,
-    });
-    return preview.ok ? json(created) : json(preview);
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'set_preview') {
-    if (!isUuid(b.lessonId) || typeof b.isPreview !== 'boolean') {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'A lesson and preview setting are required.' },
-        { status: 400 },
-      );
-    }
-    return json(await setLessonPreview(supabase, {
-      lessonId: b.lessonId,
-      isPreview: b.isPreview,
-    }));
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'transition') {
-    if (!isUuid(b.versionId) || (b.to !== 'submitted' && b.to !== 'draft')) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'A version and a target status are required.' },
-        { status: 400 },
-      );
-    }
-    // The actor is the session, never the request body. Letting a caller name
-    // the actor would make the transition table decorative.
-    return json(
-      await transitionVersion(supabase, {
-        versionId: b.versionId,
-        to: b.to,
-        actorId: user.id,
-      }),
-    );
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'add_resource') {
-    // A lesson with no resource is an empty page. Until now nothing could add
-    // one, so every lesson published on this platform was blank.
-    if (
-      !isUuid(b.lessonId) ||
-      typeof b.resourceType !== 'string' ||
-      typeof b.url !== 'string' ||
-      typeof b.name !== 'string'
-    ) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'rejected',
-          message: 'A lesson, a content type, a URL and a name are required.',
-        },
-        { status: 400 },
-      );
-    }
-
-    if (b.access !== undefined && b.access !== 'enrolled' && b.access !== 'public_preview') {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'Choose enrolled access or public preview.' },
-        { status: 400 },
-      );
-    }
-
-    // Validated here so the teacher reads a sentence rather than the CHECK
-    // constraint name — the column requires ^https://.
-    const check = validateAddResource({
-      lessonId: b.lessonId,
-      resourceType: b.resourceType as ResourceType,
-      url: b.url,
-      name: b.name,
-      access: b.access as AddResourceAccess | undefined,
-    });
-    if (!check.ok) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: check.message },
-        { status: 400 },
-      );
-    }
-
-    return json(
-      await addLessonResource(supabase, {
-        lessonId: b.lessonId,
-        resourceType: b.resourceType as ResourceType,
-        url: b.url,
-        name: b.name,
-      }),
-    );
-  }
-
   return NextResponse.json(
     { ok: false, code: 'rejected', message: 'Unknown action.' },
     { status: 400 },
   );
-}
-
-function json(outcome: { ok: boolean; code?: string; message?: string }) {
-  if (outcome.ok) return NextResponse.json(outcome, { status: 200 });
-  const status =
-    outcome.code === 'duplicate' ? 409
-    : outcome.code === 'locked' ? 409
-    : outcome.code === 'not_author' ? 403
-    : 400;
-  return NextResponse.json(outcome, { status });
 }

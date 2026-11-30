@@ -47,9 +47,10 @@ import type { Messages } from './en.ts';
  * its own words is here either: a refusal reaches the reader as one of the
  * `tcrs.e…` sentences or not at all. The sentence the route sends beside a
  * refusal's name is English and is for whoever reads the network log; the
- * page does not show it. The curriculum, the import, the quiz drafts and the
- * assessments lower on the same page are still English only, and
- * `tcrs.english` says so above them.
+ * page does not show it. The curriculum on the same page is its own part
+ * (`tcur.ts`). The import, the quiz drafts and the assessments lower on the
+ * page are still English only, and `tcrs.english` says so above them (it
+ * named the curriculum too until the curriculum was written, the same day).
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tcrs.txt`.

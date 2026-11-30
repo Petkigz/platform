@@ -3159,10 +3159,11 @@ p.support-small { margin: 0; }
 .tcrs-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 .tcrs-field > p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .tcrs-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-/* The curriculum, the import, the quiz drafts and the assessments are not yet
-   laid out for a phone: a lesson's row does not wrap. Until they are, what is
-   too wide scrolls inside this box and does not widen the page, which in a
-   page read from right to left would put it where nobody can scroll to. */
+/* The import, the quiz drafts and the assessments are not yet laid out for a
+   phone. Until they are, what is too wide scrolls inside this box and does
+   not widen the page, which in a page read from right to left would put it
+   where nobody can scroll to. The curriculum was in this box until
+   2026-11-30 and is laid out below. */
 .tcrs-page [data-tcrs-english] { overflow-x: auto; max-width: 100%; }
 .tcrs-section { margin-top: 1.5rem; }
 .tcrs-section > h2 { margin-top: 0; }
@@ -3170,6 +3171,55 @@ p.support-small { margin: 0; }
 .tcrs-rejections { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
 .tcrs-rejections > li > p { margin: 0; }
 .tcrs-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* The curriculum on a teacher's course page, in the reader's language since
+   2026-11-30. A lesson was one row that did not wrap: its title, two arrows,
+   a tick box, two badges, a link and a box for its transcript, 729 pixels of
+   it on a 320-pixel phone. Now a name takes the line it needs and what
+   follows it wraps under it; every field of a form is on its own line under
+   its own label; and a title somebody typed without a space breaks where it
+   must (`scripts/teach-curriculum-route-smoke.mjs` draws it at 320 pixels in
+   Arabic and in English with such titles, and fails if the page is wider
+   than the phone). */
+.tcur { overflow-wrap: anywhere; }
+.tcur > .notice, .tcur > .empty, .tcur > .tcur-note { max-width: 48rem; margin-bottom: 1rem; }
+.tcur-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.tcur-head > p { margin: 0; min-width: 0; }
+.tcur-version { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; }
+.tcur .tcur-note { margin-top: 0; font-size: 0.85rem; }
+.tcur .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+.tcur .badge { max-width: 100%; white-space: normal; }
+.tcur-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tcur-section { margin-bottom: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.tcur-section > * { margin: 0; min-width: 0; }
+.tcur-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-row > .tcur-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tcur-no { color: var(--muted); }
+.tcur-arrows { display: inline-flex; gap: 0.25rem; flex: none; }
+.tcur-arrows > .btn { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem; display: inline-flex; align-items: center; justify-content: center; }
+.tcur-arrows svg { flex: none; }
+.tcur-facts { font-size: 0.85rem; margin-top: 0.35rem; }
+.tcur-tick { display: inline-flex; gap: 0.35rem; align-items: baseline; margin: 0; font-weight: 400; min-width: 0; }
+.tcur-tick > input { width: auto; padding: 0; margin: 0; flex: none; }
+.tcur-warn { border-color: #b58a2a; }
+.tcur-see { min-width: 0; text-underline-offset: 0.15em; }
+.tcur-lessons { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.tcur-lessons > li { border-top: 1px solid var(--border); padding-top: 0.75rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tcur-lessons > li > * { margin: 0; min-width: 0; }
+.tcur-contents, .tcur-sources { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-size: 0.9rem; }
+.tcur-sources > li { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-sources > li > .tcur-name { flex: 1 1 10rem; min-width: 0; }
+.tcur-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 40rem; margin-top: 0.5rem; }
+.tcur-form > * { margin: 0; min-width: 0; max-width: 100%; }
+.tcur-form > label { font-size: 0.85rem; }
+.tcur-form > p { font-size: 0.85rem; }
+.tcur-form > .tcur-acts { margin-top: 0.35rem; }
+.tcur-add { border-top: 1px dashed var(--border); padding-top: 0.75rem; }
+.tcur > .tcur-add { border-top: 0; padding-top: 0; margin-top: 1rem; }
+.tcur-fold > summary { cursor: pointer; color: var(--green-700); font-size: 0.9rem; }
+.tcur-fold > :not(summary) { margin-top: 0.5rem; }
+.tcur-written { white-space: pre-wrap; }
+.tcur-open { justify-self: start; }
 
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because

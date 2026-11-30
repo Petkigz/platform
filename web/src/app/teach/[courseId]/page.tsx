@@ -17,6 +17,7 @@ import { parseLanguages } from '@/lib/language';
 import { isFlagEnabled } from '@/lib/flags';
 import { versionPanelWords } from '@/lib/version-panels';
 import { readCourse, settingWords } from '@/lib/course-settings';
+import { curriculumWords } from '@/lib/curriculum-edit';
 import { coursePath } from '@/lib/course-address';
 import { LOCALE_COOKIE, chooseLocale, formatDay, formatNumber, languageShownFor, translator } from '@/lib/i18n';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
@@ -71,9 +72,10 @@ const SCOPE_KEY = { technical: 'tcrs.scopeTechnical', scholarly: 'tcrs.scopeScho
  * **In the reader's language** since 2026-11-30 (`messages/tcrs.ts`): the
  * frame of the page, the five small forms (who it is for, the language, the
  * subjects, what finishing earns, the appeal) and, now that the page around
- * them is, the two panels under "Before this can publish". **The curriculum,
- * the import, the quiz drafts and the assessments are not yet**: they are
- * drawn as English, marked as English, under a sentence that says so.
+ * them is, the two panels under "Before this can publish"; and the
+ * curriculum itself (`messages/tcur.ts`, `curriculum.tsx`). **The import,
+ * the quiz drafts and the assessments are not yet**: they are drawn as
+ * English, marked as English, under a sentence that says so.
  *
  * **Each read stands on its own.** Until then any one of nine failing threw,
  * and the teacher got the page that says the site broke; and two more (the
@@ -136,6 +138,11 @@ export default async function TeachCoursePage({
   const panel = languageShownFor(locale, 'vpan');
   const panelWords = versionPanelWords(panel.code, translator(panel.code), (value) => formatNumber(panel.code, value));
   const panelFrame = panel.code !== shown.code ? { lang: panel.code, dir: panel.dir } : {};
+  // The curriculum has its own part too, and is framed in the language it is shown in.
+  const built = languageShownFor(locale, 'tcur');
+  const builtT = translator(built.code);
+  const builderWords = curriculumWords(built.code, builtT, (value) => formatNumber(built.code, value));
+  const builderFrame = built.code !== shown.code ? { lang: built.code, dir: built.dir } : {};
 
   const [versions, rejections, languages] = await Promise.all([
     readOrNull('the versions', () => fetchVersions(supabase, row.id)),
@@ -176,7 +183,7 @@ export default async function TeachCoursePage({
       // here; waiving one is a governance decision and lives on /admin/reviews.
       readOrNull('what the version needs', () => fetchVersionReviewState(supabase, current.id)),
       readOrNull('the subjects a requirement can name', () => fetchSubjectOptions(supabase)),
-      // What the four English parts are drawn from: one of them unread and none is drawn.
+      // What the curriculum and the three English parts are drawn from: one of them unread and none is drawn.
       readOrNull('the curriculum and the assessments', async () => {
         const [transcripts, sourcesByLesson, assessments, manualResponses, previewsEnabled, quizDraftingEnabled] = await Promise.all([
           fetchTranscripts(supabase, current.sections.flatMap((s) => s.lessons.map((l) => l.id))),
@@ -233,10 +240,7 @@ export default async function TeachCoursePage({
             <div className="notice warn" role="alert" data-tcrs-unread="editor">{t('tcrs.editorUnread')}</div>
           ) : (
             <>
-              {shown.code !== 'en' && <div className="notice" data-tcrs-english-note>{t('tcrs.english')}</div>}
-              {/* Still English for every reader, and marked as English so that a
-                  browser reads, hyphenates and lays it out as such. */}
-              <div lang="en" dir="ltr" data-tcrs-english>
+              <div {...builderFrame}>
                 <Curriculum
                   courseId={row.id}
                   version={current}
@@ -244,7 +248,13 @@ export default async function TeachCoursePage({
                   transcriptsByLesson={editor.transcripts}
                   previewsEnabled={editor.previewsEnabled}
                   copyFromVersionId={!draft && current.status === 'published' ? current.id : null}
+                  words={builderWords}
                 />
+              </div>
+              {shown.code !== 'en' && <div className="notice" data-tcrs-english-note>{t('tcrs.english')}</div>}
+              {/* Still English for every reader, and marked as English so that a
+                  browser reads, hyphenates and lays it out as such. */}
+              <div lang="en" dir="ltr" data-tcrs-english>
                 {/* Only on a draft. A published version is frozen, and offering an
                     import into one would be offering a button that can only fail:
                     the database refuses it, and the teacher would have spent a

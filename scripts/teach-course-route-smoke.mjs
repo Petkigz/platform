@@ -231,7 +231,8 @@ try {
   // What is left of a page when everything that is a name or was typed by somebody is taken out: the course's
   // title, a subject's name, a language's own name, an address, a day, a reviewer's words and a setting's name.
   const words = (html) => {
-    const said = [...html.matchAll(/(?:aria-label|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(' ');
+    // An arrow in the builder is named for what it moves, which is a title somebody typed; a link's field shows how a link begins.
+    const said = [...html.matchAll(/(?:aria-label|placeholder)="([^"]*)"/g)].map((m) => m[1]).filter((value) => value !== 'https://').join(' ').replaceAll('Synthetic section', ' ').replaceAll('Synthetic lesson', ' ');
     return `${html.replace(/<bdi[^>]*>[\s\S]*?<\/bdi>/g, ' ').replace(/<h1 dir="auto">[\s\S]*?<\/h1>/g, ' ').replace(/<span[^>]* dir="auto"[^>]*>[\s\S]*?<\/span>/g, ' ').replace(/<option[^>]* lang="[^"]*"[^>]*>[\s\S]*?<\/option>/g, ' ').replace(/<option value="c0000000-[^>]*>Synthetic [^<]*<\/option>/g, ' ').replace(/<code dir="ltr">[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ')} ${said}`;
   };
   // A page in a script that is not Latin has, outside those, no word in Latin letters at all.
@@ -302,8 +303,10 @@ try {
       '>Language</label>', '<option value="en" dir="auto" lang="en" selected="">English</option><option value="ar" dir="auto" lang="ar">Arabic — العربية</option><option value="sw" dir="auto" lang="sw">Swahili — Kiswahili</option></select><div><button type="button" class="btn" data-tcrs-save="true" disabled="">Save the language</button></div></div>',
       '<div class="card tcrs-card" data-tcrs-card="subjects"><h2 class="eyebrow">Subjects</h2><p class="muted">This is how learners find the course. Pick at least one: a course with no subject never appears under any.</p><fieldset class="tcrs-set"><div class="tcrs-boxes"><label class="tcrs-box"><input type="checkbox" value="arabic"/><span dir="auto">Synthetic Arabic</span></label><label class="tcrs-box"><input type="checkbox" checked="" value="quran"/><span dir="auto">Synthetic Quran</span></label></div></fieldset><fieldset class="tcrs-set"><legend class="eyebrow">Subdivisions</legend><div class="tcrs-boxes"><label class="tcrs-box"><input type="checkbox" value="quran.tajweed"/><span dir="auto">Synthetic Tajweed & recitation</span></label></div></fieldset><div><button type="button" class="btn" data-tcrs-save="true" disabled="">Save the subjects</button></div></div>',
       '<div class="card tcrs-card tcrs-narrow" data-tcrs-card="certificate"><h2 class="eyebrow">What finishing this means</h2><p class="muted">Version: 3</p><p class="muted">A certificate is a record that a named learner finished this version of this course. It is issued by staff once, cannot be edited afterwards, and anyone holding its number can check it without signing in.</p><label class="tcrs-box"><input type="checkbox"/><span>Learners who finish this version earn a certificate</span></label><div><button type="button" class="btn" data-tcrs-save="true" disabled="">Save what it promises</button></div></div>',
+      // The builder is the reader's with the rest of the page (teach-curriculum-route-smoke.mjs is the one that reads it).
+      '<div><section class="tcrs-section tcur" data-tcur="builder" data-tcur-status="draft"><h2>Curriculum</h2><div class="tcur-head"><p class="tcur-version"><strong>Version: 3</strong> <span class="badge neutral">Draft</span></p>',
       // The part that is English for everybody, marked as English; in English nobody is told so.
-      '</div><div lang="en" dir="ltr" data-tcrs-english="true"><div><div class="outline-h"><h3>Version 3 <span class="badge neutral">Draft</span></h3>',
+      '</section></div><div lang="en" dir="ltr" data-tcrs-english="true"><section class="card" style="margin-bottom:1.5rem"><h2 style="margin-top:0">Import an outline from a spreadsheet</h2>',
       '<section class="tcrs-section" data-tcrs-section="before"><h2>Before this can publish</h2><div><div class="card" data-vpan="needs">', '<h3 style="margin:0">What this version needs before it can publish</h3>', '<div class="tcrs-checks"><div class="stack" data-vpan="checks">',
       '<section class="tcrs-section" data-tcrs-section="rejected"><h2>Rejected versions</h2><p class="muted">A rejection is not final. If the review missed something, appeal it: someone other than the reviewer who rejected it will decide.</p>',
       `<ul class="tcrs-rejections"><li data-tcrs-rejection="${id(301)}"><p><strong>Version: 1</strong></p><ul class="muted tcrs-facts"><li>Kind of review: Scholarly</li><li>Decided on: <bdi>Nov 20, 2026</bdi></li><li>What the reviewer wrote: <bdi>${RATIONALE}</bdi></li></ul><div class="tcrs-appeal" data-tcrs-card="appeal"><button type="button" class="btn ghost" data-tcrs-open="true">Appeal this rejection</button></div></li>`,
@@ -342,8 +345,11 @@ try {
       '>Design it is printed on</label>', 'disabled="" aria-describedby=', 'value="synthetic-design-1"/>',
       '>A name, kept with the certificate. It says which design was used, so a change of design later does not rewrite certificates already given.</p></div>',
       '<p class="muted" data-tcrs-why-frozen="true">This version is published and frozen. A new version is how you change what a course promises.</p></div>',
-      '<h3>Version 2 <span class="badge neutral">Published</span></h3>',
+      // The builder says which version this is and offers the one thing that can be done to it; an import into it is not offered.
+      '<section class="tcrs-section tcur" data-tcur="builder" data-tcur-status="published"><h2>Curriculum</h2><div class="tcur-head"><p class="tcur-version"><strong>Version: 2</strong> <span class="badge neutral">Published</span></p>',
+      '</section></div><div lang="en" dir="ltr" data-tcrs-english="true"><section class="card" style="padding:1.25rem;margin-top:1rem"><h2>Draft quiz questions</h2>',
     ], 'a course with no draft');
+    lacks(frozen, ['Import an outline'], 'a course with no draft');
     clean(frozen, 'a course with no draft');
     // Who it is for and the language are the course's and not a version's: they can still be changed.
     assert.equal(count(frozen, 'data-tcrs-save="true"'), 2, 'a frozen version offers a save for its subjects or for what it promises');
@@ -449,11 +455,11 @@ try {
       else lacks(html, ['data-vpan-recount="failed"'], `the page with ${name} unanswered`);
       // A list that could not be read is not drawn as an empty one, and a button that could only be refused is not offered.
       if (unread.includes('rejections')) lacks(html, ['data-tcrs-section="rejected"', 'data-tcrs-open', 'data-tcrs-appealed'], `the page with ${name} unanswered`);
-      if (unread.includes('languages')) lacks(html, ['<select id=', 'Save the language'], `the page with ${name} unanswered`);
+      if (unread.includes('languages')) lacks(html, ['<option value="en" dir="auto" lang="en"', 'Save the language'], `the page with ${name} unanswered`);
       if (unread.includes('subjects')) lacks(html, ['Save the subjects', 'data-tcrs-fixed', 'Subdivisions'], `the page with ${name} unanswered`);
       if (unread.includes('certificate')) lacks(html, ['Save what it promises', 'Learners who finish this version earn a certificate'], `the page with ${name} unanswered`);
       if (unread.includes('before')) lacks(html, ['data-vpan='], `the page with ${name} unanswered`);
-      if (unread.includes('editor')) lacks(html, ['data-tcrs-english', 'outline-h"><h3>Version'], `the page with ${name} unanswered`);
+      if (unread.includes('editor')) lacks(html, ['data-tcrs-english', 'data-tcur', 'Import an outline'], `the page with ${name} unanswered`);
       if (unread.includes('versions')) lacks(html, ['data-tcrs-versions', 'data-tcrs-state', 'data-tcrs-card', 'data-tcrs-section'], `the page with ${name} unanswered`);
 
       const ar = await page(PAGE, 'ar');
@@ -491,7 +497,8 @@ try {
       '<h2 class="eyebrow">ماذا يعني إتمام هذا</h2><p class="muted">الإصدار: 3</p><p class="muted">الشهادة سجلّ بأن متعلّمًا مسمًّى أتمّ هذا الإصدار من هذه الدورة. يصدرها فريق العمل مرة واحدة، ولا تُعدَّل بعدها، ويستطيع كل من يحمل رقمها أن يتحقق منها دون تسجيل الدخول.</p>',
       '<span>المتعلّمون الذين يتمّون هذا الإصدار ينالون شهادة</span>', 'disabled="">احفظ ما يعد به</button>',
       // What is still English is said to be, in the reader's language, and marked as English for the browser.
-      '<div class="notice" data-tcrs-english-note="true">المنهج والاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.</div><div lang="en" dir="ltr" data-tcrs-english="true">',
+      '<section class="tcrs-section tcur" data-tcur="builder" data-tcur-status="draft"><h2>المنهج</h2>',
+      '</section></div><div class="notice" data-tcrs-english-note="true">الاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.</div><div lang="en" dir="ltr" data-tcrs-english="true">',
       // The two panels have their own part of the catalogue, which Arabic has: they are in Arabic with the page.
       '<section class="tcrs-section" data-tcrs-section="before"><h2>قبل أن يُنشر هذا</h2><div><div class="card" data-vpan="needs">', '<h3 style="margin:0">ما تحتاج إليه هذه النسخة قبل أن تُنشر</h3>', '<h3 style="margin:0">الفحوص على هذه النسخة</h3>',
       '<section class="tcrs-section" data-tcrs-section="rejected"><h2>الإصدارات المرفوضة</h2><p class="muted">الرفض ليس نهائيًا. إن فات المراجعة شيء فتظلّم منه: سيقرّر شخص غير المراجع الذي رفضه.</p>',
@@ -503,7 +510,9 @@ try {
     clean(ar, 'the page in Arabic');
     // The English part is there, whole, and is the only thing marked as English.
     assert.equal(count(ar, 'lang="en" dir="ltr"'), 1);
-    has(englishPart(ar), ['<h3>Version 3 <span class="badge neutral">Draft</span></h3>', 'Create assessment'], 'the English part of the page in Arabic');
+    has(englishPart(ar), ['Import an outline from a spreadsheet', 'Create assessment'], 'the English part of the page in Arabic');
+    // The builder is not in it any more.
+    lacks(englishPart(ar), ['data-tcur', 'Curriculum'], 'the English part of the page in Arabic');
     assert.equal(/[\u0600-\u06FF]/.test(englishPart(ar).replace(/<option[^>]*>[^<]*<\/option>/g, '')), false, 'the part marked as English has Arabic in it');
 
     // The other states, in Arabic: none of them falls back to English.
@@ -537,7 +546,7 @@ try {
     has(fa, [
       '<p class="eyebrow"><a href="/teach">تدریس</a></p>', '<li data-tcrs-versions="3">شمار نسخه‌ها: ۳</li>', '<p class="muted">نسخه: ۳</p>',
       '<h2>نسخه‌های ردشده</h2>', '<p><strong>نسخه: ۱</strong></p><ul class="muted tcrs-facts"><li>نوع بازبینی: علمی</li><li>تاریخ تصمیم: <bdi>۲۹ آبان ۱۴۰۵</bdi></li>', '<li>نوع بازبینی: فنی</li><li>تاریخ تصمیم: <bdi>۳۰ آبان ۱۴۰۵</bdi></li>',
-      '<div class="notice" data-tcrs-english-note="true">برنامهٔ درسی، درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.</div>',
+      '<div class="notice" data-tcrs-english-note="true">درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.</div>',
       '<li><a href="/teach">بازگشت به دوره‌های من</a></li>',
     ], 'the page in Persian');
     noEnglish(fa, 'the page in Persian');
@@ -551,7 +560,7 @@ try {
     has(fr, [
       '<p class="eyebrow"><a href="/teach">Enseignement</a></p>', '<li data-tcrs-versions="3">Nombre de versions\u00a0: 3</li>', '<p class="muted">Version\u00a0: 3</p>',
       '<li>Type de relecture\u00a0: Savante</li><li>Décidé le\u00a0: <bdi>20 nov. 2026</bdi></li>', 'data-tcrs-open="true">Former un recours contre ce rejet</button>',
-      '<div class="notice" data-tcrs-english-note="true">Le programme, l’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.</div>',
+      '<div class="notice" data-tcrs-english-note="true">L’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.</div>',
       'disabled="">Enregistrer ce qu’elle promet</button>',
     ], 'the page in French');
     lacks(translatedPart(fr), [' : ', 'Versions: 3', 'Rejected versions', 'Who this is for', '\''], 'the page in French');

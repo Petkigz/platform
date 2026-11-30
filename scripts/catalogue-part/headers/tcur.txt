@@ -1,0 +1,68 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The curriculum builder on a teacher's page for one course,
+ * `/teach/[courseId]`: a version's sections, lessons and what a lesson
+ * holds, moving them, marking a lesson as a free preview, a lesson's
+ * transcript and its sources, sending a version for review, returning a
+ * rejected one to draft, and starting a new draft from a version. Every
+ * refusal of one of those is said by name.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the rest of
+ * the teacher's side (`teach.ts`, `tcrs.ts`). **Written by the people who
+ * built the site and read by no speaker.** Several sentences say what a
+ * teacher can rely on: that a version which is no longer a draft cannot be
+ * changed, that learners already studying stay on the version they are on,
+ * that a new draft takes its prices with it, that a transcript is read by
+ * learners with access to the lesson and not by somebody looking at a free
+ * preview, that a lesson marked as a free preview is shown to nobody while
+ * previews are switched off, that sources are fixed once a version is not a
+ * draft, and what to do when nobody can say whether something was saved. A
+ * wrong one of those has a teacher waiting for something that will not
+ * happen, or publishing to people they did not mean to. Nothing here
+ * enforces any of it: the database decides, whatever the sentence says.
+ * `tcur.newDraftNote`, `tcur.lockedPublished`, `tcur.previewsOff`,
+ * `tcur.trHint`, `tcur.nPreviewOff`, `tcur.srcLede` and `tcur.eLocked` are
+ * the ones a speaker should read first.
+ *
+ * Twelve of the eighty-two sentences say in English exactly what an older
+ * sentence says (the version's number, "Saving…", "Free preview", "See it
+ * as a learner", "Cancel", "Remove", and six of the notes and refusals), and
+ * are that sentence's translation copied, so that one thing keeps one name
+ * across the pages. The other seventy were written here, with the words the
+ * older pages use: `teach.ts` and `tcrs.ts` for a section, a lesson, a draft
+ * and a version, `vpan.ts` for a review, the lesson page for a transcript, a
+ * source and a link, the course page for a free preview, and the verb of
+ * `assign.fileRemove` for removing a source or a transcript.
+ *
+ * What already has a name is not named again here. The seven kinds of
+ * content, the ten kinds of source and the word "Transcript" are the lesson
+ * page's (`lesson.type…`, `lesson.source…`, `lesson.transcript`), and a
+ * version's six states are `pcon.v…`; the builder asks for them from there.
+ * A teacher and a learner read one word for one thing, and a speaker who
+ * corrects it corrects it once. The other side of that: a hold put on
+ * `lesson.` or `pcon.` for a language would leave those words English inside
+ * a builder that is otherwise in that language.
+ *
+ * A sentence that ends in a title, a count or a number ends with it in every
+ * language, so that no language needs it in the middle of a clause whose
+ * grammar depends on it. The four length limits (`tcur.eTitle`,
+ * `tcur.eName`, `tcur.eSourceTitle`, `tcur.eTranscript`) are the
+ * exceptions: a number that the code fixes and that does not change with
+ * what is counted. The scheme a link has to begin with is a gap too
+ * (`{scheme}`), so that it is typed by the code and by no translator.
+ *
+ * Not here: the title of a section or a lesson, the name of a piece of
+ * content, a transcript, and what is written about a source, which are the
+ * teacher's own words in whatever language they were typed. Nothing the
+ * database says in its own words is here either: a refusal reaches the
+ * reader as one of the `tcur.e…` sentences or not at all. The sentence the
+ * route sends beside a refusal's name is English and is for whoever reads
+ * the network log; the page does not show it. The import, the quiz drafts
+ * and the assessments lower on the same page are still English only, and
+ * `tcrs.english` says so above them.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tcur.txt`.
+ */

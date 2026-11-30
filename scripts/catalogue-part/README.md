@@ -31,3 +31,25 @@ Two more, for choosing words before any of that (run from `web/` with
 
 `headers/` holds the comment at the top of a part (the `<header.txt>`
 that `gen.py` is given).
+
+## Before a key is written
+
+Learned from the curriculum builder (`tcur.`, 2026-11-30), which began
+with 107 keys and was wired with 82:
+
+- **A name that already has a key is asked for there, not copied.** A
+  kind of content, a kind of source, a state of a version: the builder
+  asks `lesson.type…`, `lesson.source…` and `pcon.v…`. A copy that is
+  the English word in some language ("Video", "Fatwa") is a second
+  finding of the translation audit for the same word, and the audit's
+  ceiling is not raised for it. The cost is written in the part's
+  header: a hold on the part borrowed from shows those words in English.
+- **A sentence that older parts already say, whole, may be a copy**
+  (`same.mts` finds them), and a test then holds the two equal.
+- **Nothing in Latin letters is typed into a sentence.** `https://` in a
+  sentence is a finding in every language that is not written in Latin
+  letters; it is a gap (`{scheme}`) that the code fills.
+- `wire.py` has run once by then. Keys taken out afterwards are taken
+  out of `en.ts` and `data/<part>.txt`, the part is made again with
+  `gen.py`, and the counts `wire.py` wrote are changed by hand in the
+  tests that hold them; `wire.py` is not run again.

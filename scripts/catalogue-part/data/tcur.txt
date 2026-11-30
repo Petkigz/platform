@@ -1,0 +1,2241 @@
+### ar
+المنهج
+الإصدار: {number}
+جارٍ الحفظ…
+ابدأ مسودة جديدة من هذا الإصدار
+يُنسخ كل ما في هذا الإصدار إلى مسودة جديدة، وتنتقل معه أسعاره. المتعلّمون الذين يدرسون الآن يبقون على الإصدار الذي هم عليه.
+أرسل للمراجعة
+أعِده إلى مسودة
+أُرسل هذا الإصدار للمراجعة ولا يمكن تغييره ما دام هناك. إذا رُفض أمكن إعادته إلى مسودة من هنا.
+هذا الإصدار معتمَد وينتظر النشر. لا يمكن تغييره.
+هذا الإصدار منشور ومجمَّد، لأن تغييره يغيّر ما هو عند المتعلّمين الآن. التغييرات تذهب إلى مسودة جديدة.
+هذا الإصدار متقاعد ولا يمكن تغييره.
+رُفض هذا الإصدار. أعِده إلى مسودة لتغيّره وترسله من جديد.
+المعاينات المجانية متوقفة في هذا الموقع الآن. يمكن مع ذلك تعليم درس على أنه معاينة مجانية، ولن يُعرض على أحد حتى تُشغَّل.
+لا أقسام بعد.
+لا دروس في هذا القسم بعد.
+انقل إلى الأعلى: {title}
+انقل إلى الأسفل: {title}
+معاينة مجانية
+المحتويات: {count}
+لا محتوى بعد
+شاهده كما يراه المتعلّم
+مفتوح للجميع
+أضف محتوى
+نوع المحتوى
+الاسم الذي يراه المتعلّمون
+رابطه
+لا يمكن رفع الملفات هنا بعد، فيؤخذ هنا رابط. يجب أن يبدأ بـ {scheme}.
+من يستطيع فتحه
+المتعلّمون المسجَّلون فقط
+الجميع، ما دامت المعاينات المجانية مشغَّلة
+إلغاء
+عنوان درس جديد
+أضف الدرس
+عنوان قسم جديد
+أضف القسم
+أضف نصًّا مكتوبًا
+الصق نصًّا راجعته ولك حق استعماله. حفظه فارغًا يزيله. يقرؤه المتعلّمون الذين لهم وصول إلى الدرس، ولا يقرؤه من ينظر إلى معاينة مجانية.
+احفظ النص المكتوب
+المصادر: {count}
+اذكر الطبعة والموضع بدقة ليتمكن المتعلّم من التحقق. إذا لم يعد الإصدار مسودة ثبتت مصادره، والتصحيح يذهب إلى مسودة جديدة.
+نوع المصدر
+عنوان المصدر
+المؤلف أو الجامع
+الطبعة أو الإصدار
+الموضع بدقة: السورة والآية، أو رقم الحديث، أو الصفحة
+أين يستعمله الدرس: الفقرة أو الدقيقة
+رابط المصدر، إن وُجد
+ملاحظات عن السياق أو الترجمة، إن وُجدت
+أضف المصدر
+إزالة
+أتزيل هذا المصدر من المسودة؟
+أُضيف القسم.
+أُضيف الدرس.
+هذا الدرس صار معاينة مجانية.
+هذا الدرس لم يعد معاينة مجانية. كل ما كان فيه مفتوحًا للجميع صار للمتعلّمين المسجَّلين فقط.
+لم يتغيّر شيء: كان يقول هذا من قبل.
+أُضيف المحتوى.
+نُقل.
+أُرسل للمراجعة. لا يمكن تغيير الإصدار ما دام هناك.
+عاد الإصدار مسودة ويمكن تغييره.
+بدأت مسودة جديدة. رقمها: {number}
+حُفظ النص المكتوب.
+أُزيل النص المكتوب.
+أُضيف المصدر.
+أُزيل المصدر.
+سجّل الدخول من جديد أولًا.
+لا يستطيع فعل ذلك إلا مؤلف هذه الدورة. لم يتغيّر شيء.
+ذلك لم يعد موجودًا. حمّل الصفحة من جديد.
+هذا الإصدار لم يعد مسودة، فلا يمكن تغييره. لم يتغيّر شيء. حمّل الصفحة من جديد لترى أين وصل.
+هذا الإصدار لم يعد حيث تُظهره هذه الصفحة. لم يتغيّر شيء. حمّل الصفحة من جديد.
+اكتب له عنوانًا، بما لا يزيد على {max} حرفًا.
+اكتب الاسم الذي سيراه المتعلّمون، بما لا يزيد على {max} حرفًا.
+اكتب رابطه. يجب أن يبدأ الرابط بـ {scheme}.
+اكتب عنوان المصدر، بما لا يزيد على {max} حرفًا.
+رابط المصدر يجب أن يبدأ بـ {scheme}. اتركه فارغًا إن لم يكن له رابط.
+النص المكتوب لا يزيد على {max} حرفًا. لم يُحفظ شيء.
+هو أصلًا الأول أو الأخير في مكانه. حمّل الصفحة من جديد.
+يحتاج الإصدار إلى درس واحد على الأقل قبل إرساله للمراجعة.
+لهذه الدورة مسودة أو إصدار قيد المراجعة أصلًا. حمّل الصفحة من جديد لتراه.
+هذه الدورة متقاعدة ولا يمكن أن يُعطى لها إصدار جديد.
+لم يُسجَّل ذلك. لم يتغيّر شيء.
+لا أحد يستطيع أن يقول هل حُفظ ذلك. حمّل الصفحة من جديد وانظر ما تعرضه قبل أن تفعله مرة ثانية.
+### ur
+نصاب
+نسخہ: {number}
+محفوظ ہو رہا ہے…
+اس نسخے سے نیا مسودہ شروع کریں
+اس نسخے کی ہر چیز ایک نئے مسودے میں نقل ہو جاتی ہے، اور اس کی قیمتیں ساتھ آتی ہیں۔ جو سیکھنے والے پہلے سے پڑھ رہے ہیں وہ اسی نسخے پر رہتے ہیں جس پر وہ ہیں۔
+جائزے کے لیے بھیجیں
+مسودے میں واپس لائیں
+یہ نسخہ جائزے کے لیے بھیجا جا چکا ہے اور جب تک وہاں ہے بدلا نہیں جا سکتا۔ اگر مسترد ہو جائے تو اسے یہیں سے مسودے میں واپس لایا جا سکتا ہے۔
+یہ نسخہ منظور ہو چکا ہے اور شائع ہونے کا منتظر ہے۔ اسے بدلا نہیں جا سکتا۔
+یہ نسخہ شائع شدہ اور منجمد ہے، کیونکہ اسے بدلنے سے وہ چیز بدل جائے گی جو سیکھنے والوں کے پاس پہلے سے ہے۔ تبدیلیاں ایک نئے مسودے میں جاتی ہیں۔
+یہ نسخہ ریٹائر ہو چکا ہے اور بدلا نہیں جا سکتا۔
+یہ نسخہ مسترد ہو گیا۔ اسے بدلنے اور دوبارہ بھیجنے کے لیے مسودے میں واپس لائیں۔
+اس سائٹ پر مفت پیش نظارے ابھی بند ہیں۔ پھر بھی کسی سبق کو مفت پیش نظارہ قرار دیا جا سکتا ہے؛ جب تک وہ چالو نہ ہوں وہ کسی کو نہیں دکھایا جاتا۔
+ابھی کوئی حصہ نہیں۔
+اس حصے میں ابھی کوئی سبق نہیں۔
+اوپر لے جائیں: {title}
+نیچے لے جائیں: {title}
+مفت پیش نظارہ
+مواد: {count}
+ابھی کوئی مواد نہیں
+اسے متعلم کی طرح دیکھیں
+سب کے لیے کھلا
+مواد شامل کریں
+مواد کی قسم
+وہ نام جو سیکھنے والے دیکھتے ہیں
+اس کا لنک
+یہاں ابھی فائلیں اپ لوڈ نہیں ہو سکتیں، اس لیے یہاں لنک دیا جاتا ہے۔ اسے {scheme} سے شروع ہونا چاہیے۔
+اسے کون کھول سکتا ہے
+صرف اندراج شدہ سیکھنے والے
+ہر کوئی، جب تک مفت پیش نظارے چالو ہیں
+منسوخ
+نئے سبق کا عنوان
+سبق شامل کریں
+نئے حصے کا عنوان
+حصہ شامل کریں
+تحریری متن شامل کریں
+وہ متن چسپاں کریں جو آپ نے جانچ لیا ہے اور جسے استعمال کرنے کا آپ کو حق ہے۔ اسے خالی محفوظ کرنے سے وہ ہٹ جاتا ہے۔ جن سیکھنے والوں کو سبق تک رسائی ہے وہ اسے پڑھ سکتے ہیں؛ مفت پیش نظارہ دیکھنے والا نہیں پڑھ سکتا۔
+تحریری متن محفوظ کریں
+مآخذ: {count}
+ایڈیشن اور ٹھیک مقام لکھیں تاکہ سیکھنے والا اسے جانچ سکے۔ جب نسخہ مسودہ نہیں رہتا تو اس کے مآخذ طے ہو جاتے ہیں، اور تصحیح ایک نئے مسودے میں جاتی ہے۔
+ماخذ کی قسم
+ماخذ کا عنوان
+مصنف یا مرتب
+ایڈیشن یا نسخہ
+ٹھیک مقام: سورت اور آیت، حدیث نمبر، یا صفحہ
+سبق اسے کہاں استعمال کرتا ہے: پیراگراف یا منٹ
+ماخذ کا لنک، اگر ہو
+سیاق یا ترجمے پر نوٹ، اگر ہوں
+ماخذ شامل کریں
+ہٹائیں
+یہ ماخذ مسودے سے ہٹا دیں؟
+حصہ شامل ہو گیا۔
+سبق شامل ہو گیا۔
+یہ سبق اب مفت پیش نظارہ ہے۔
+یہ سبق اب مفت پیش نظارہ نہیں رہا۔ اس میں جو کچھ سب کے لیے کھلا تھا وہ اب صرف اندراج شدہ سیکھنے والوں کے لیے ہے۔
+کچھ نہیں بدلا: یہ پہلے ہی یہی کہتا تھا۔
+مواد شامل ہو گیا۔
+منتقل ہو گیا۔
+جائزے کے لیے بھیج دیا گیا۔ جب تک نسخہ وہاں ہے بدلا نہیں جا سکتا۔
+نسخہ دوبارہ مسودہ ہے اور بدلا جا سکتا ہے۔
+نیا مسودہ شروع ہو گیا۔ اس کا نمبر: {number}
+تحریری متن محفوظ ہو گیا۔
+تحریری متن ہٹا دیا گیا۔
+ماخذ شامل ہو گیا۔
+ماخذ ہٹا دیا گیا۔
+پہلے دوبارہ سائن ان کریں۔
+یہ صرف اس کورس کا مصنف کر سکتا ہے۔ کچھ نہیں بدلا۔
+وہ اب موجود نہیں۔ صفحہ دوبارہ لوڈ کریں۔
+یہ نسخہ اب مسودہ نہیں رہا، اس لیے بدلا نہیں جا سکتا۔ کچھ نہیں بدلا۔ یہ دیکھنے کے لیے کہ وہ کہاں کھڑا ہے صفحہ دوبارہ لوڈ کریں۔
+یہ نسخہ اب وہاں نہیں جہاں یہ صفحہ اسے دکھاتا ہے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اسے ایک عنوان دیں، زیادہ سے زیادہ {max} حروف میں۔
+وہ نام لکھیں جو سیکھنے والے دیکھیں گے، زیادہ سے زیادہ {max} حروف میں۔
+اس کا لنک دیں۔ لنک کو {scheme} سے شروع ہونا چاہیے۔
+ماخذ کا عنوان لکھیں، زیادہ سے زیادہ {max} حروف میں۔
+ماخذ کے لنک کو {scheme} سے شروع ہونا چاہیے۔ اگر کوئی لنک نہیں تو اسے خالی چھوڑ دیں۔
+تحریری متن میں زیادہ سے زیادہ {max} حروف آتے ہیں۔ کچھ محفوظ نہیں ہوا۔
+یہ اپنی جگہ پہلے ہی سب سے پہلا یا سب سے آخری ہے۔ صفحہ دوبارہ لوڈ کریں۔
+جائزے کے لیے بھیجے جانے سے پہلے نسخے میں کم از کم ایک سبق ہونا ضروری ہے۔
+اس کورس کا پہلے سے ایک مسودہ یا جائزے میں ایک نسخہ موجود ہے۔ اسے دیکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔
+یہ کورس ریٹائر ہو چکا ہے اور اسے نیا نسخہ نہیں دیا جا سکتا۔
+یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔
+کوئی نہیں کہہ سکتا کہ وہ محفوظ ہوا یا نہیں۔ دوسری بار کرنے سے پہلے صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ وہ کیا دکھاتا ہے۔
+### fa
+برنامهٔ درسی
+نسخه: {number}
+در حال ذخیره…
+از این نسخه پیش‌نویس تازه‌ای آغاز کنید
+هرچه در این نسخه هست در پیش‌نویسی تازه رونوشت می‌شود و قیمت‌هایش هم با آن می‌آید. آموزندگانی که هم‌اکنون می‌خوانند روی همان نسخه‌ای که هستند می‌مانند.
+فرستادن برای بازبینی
+بازگرداندن به پیش‌نویس
+این نسخه برای بازبینی فرستاده شده است و تا آنجاست نمی‌توان تغییرش داد. اگر رد شود، می‌توان از همین‌جا آن را به پیش‌نویس بازگرداند.
+این نسخه تأیید شده و در انتظار انتشار است. نمی‌توان تغییرش داد.
+این نسخه منتشرشده و ثابت است، چون تغییر دادنش آنچه را آموزندگان هم‌اکنون دارند تغییر می‌دهد. تغییرها به پیش‌نویسی تازه می‌روند.
+این نسخه بازنشسته شده است و نمی‌توان تغییرش داد.
+این نسخه رد شد. برای تغییر دادن و دوباره فرستادنش آن را به پیش‌نویس بازگردانید.
+پیش‌نمایش‌های رایگان هم‌اکنون در این سایت خاموش‌اند. همچنان می‌توان درسی را پیش‌نمایش رایگان نشان‌گذاری کرد؛ تا روشن نشوند به کسی نشان داده نمی‌شود.
+هنوز بخشی نیست.
+هنوز درسی در این بخش نیست.
+بردن به بالا: {title}
+بردن به پایین: {title}
+پیش‌نمایش رایگان
+محتواها: {count}
+هنوز محتوایی نیست
+آن را مثل یادگیرنده ببینید
+باز برای همه
+افزودن محتوا
+نوع محتوا
+نامی که آموزندگان می‌بینند
+پیوند آن
+هنوز نمی‌توان اینجا پرونده بارگذاری کرد، پس اینجا پیوند گرفته می‌شود. باید با {scheme} آغاز شود.
+چه کسی می‌تواند بازش کند
+فقط آموزندگان ثبت‌نام‌شده
+همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند
+لغو
+عنوان درس تازه
+افزودن درس
+عنوان بخش تازه
+افزودن بخش
+افزودن متن نوشتاری
+متنی را بچسبانید که بررسی کرده‌اید و حق استفاده از آن را دارید. ذخیره کردنِ خالیِ آن حذفش می‌کند. آموزندگانی که به درس دسترسی دارند می‌توانند آن را بخوانند؛ کسی که پیش‌نمایش رایگان را می‌بیند نمی‌تواند.
+ذخیرهٔ متن نوشتاری
+منابع: {count}
+چاپ و جای دقیق را بنویسید تا آموزنده بتواند آن را بررسی کند. وقتی نسخه دیگر پیش‌نویس نباشد منابعش ثابت می‌شوند و اصلاح به پیش‌نویسی تازه می‌رود.
+نوع منبع
+عنوان منبع
+نویسنده یا گردآورنده
+چاپ یا نسخه
+جای دقیق: سوره و آیه، شمارهٔ حدیث، یا صفحه
+جایی که درس از آن استفاده می‌کند: بند یا دقیقه
+پیوند منبع، اگر هست
+یادداشت دربارهٔ زمینه یا ترجمه، اگر هست
+افزودن منبع
+حذف
+این منبع از پیش‌نویس حذف شود؟
+بخش افزوده شد.
+درس افزوده شد.
+این درس اکنون پیش‌نمایش رایگان است.
+این درس دیگر پیش‌نمایش رایگان نیست. هرچه در آن برای همه باز بود اکنون فقط برای آموزندگان ثبت‌نام‌شده است.
+چیزی تغییر نکرد: پیش‌تر هم همین را می‌گفت.
+محتوا افزوده شد.
+جابه‌جا شد.
+برای بازبینی فرستاده شد. تا نسخه آنجاست نمی‌توان تغییرش داد.
+نسخه دوباره پیش‌نویس است و می‌توان تغییرش داد.
+پیش‌نویس تازه‌ای آغاز شد. شمارهٔ آن: {number}
+متن نوشتاری ذخیره شد.
+متن نوشتاری حذف شد.
+منبع افزوده شد.
+منبع حذف شد.
+نخست دوباره وارد شوید.
+فقط نویسندهٔ این دوره می‌تواند این کار را بکند. چیزی تغییر نکرد.
+آن دیگر وجود ندارد. صفحه را دوباره بار کنید.
+این نسخه دیگر پیش‌نویس نیست، پس نمی‌توان تغییرش داد. چیزی تغییر نکرد. صفحه را دوباره بار کنید تا ببینید در چه وضعی است.
+این نسخه دیگر آنجا نیست که این صفحه نشان می‌دهد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+عنوانی برایش بنویسید، در حداکثر {max} نویسه.
+نامی را که آموزندگان خواهند دید بنویسید، در حداکثر {max} نویسه.
+پیوند آن را بدهید. پیوند باید با {scheme} آغاز شود.
+عنوان منبع را بنویسید، در حداکثر {max} نویسه.
+پیوند منبع باید با {scheme} آغاز شود. اگر پیوندی نیست خالی‌اش بگذارید.
+متن نوشتاری بیش از {max} نویسه جا ندارد. چیزی ذخیره نشد.
+همین حالا در جای خود اول یا آخر است. صفحه را دوباره بار کنید.
+نسخه پیش از فرستاده شدن برای بازبینی دست‌کم یک درس می‌خواهد.
+این دوره از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره بار کنید.
+این دوره بازنشسته شده است و نمی‌توان نسخهٔ تازه‌ای به آن داد.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس نمی‌تواند بگوید آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره بار کنید و ببینید چه نشان می‌دهد.
+### fa-af
+نصاب درسی
+نسخه: {number}
+در حال ذخیره…
+از این نسخه پیش‌نویس نوی آغاز کنید
+هرچه در این نسخه است در پیش‌نویسی نو رونوشت می‌شود و قیمت‌هایش هم با آن می‌آید. شاگردانی که همین حالا می‌خوانند روی همان نسخه‌ای که هستند می‌مانند.
+فرستادن برای بازبینی
+برگرداندن به پیش‌نویس
+این نسخه برای بازبینی فرستاده شده است و تا آنجاست نمی‌توان تغییرش داد. اگر رد شود، می‌توان از همین‌جا آن را به پیش‌نویس برگرداند.
+این نسخه تأیید شده و در انتظار نشر است. نمی‌توان تغییرش داد.
+این نسخه نشرشده و ثابت است، چون تغییر دادنش آنچه را شاگردان همین حالا دارند تغییر می‌دهد. تغییرها به پیش‌نویسی نو می‌روند.
+این نسخه بازنشسته شده است و نمی‌توان تغییرش داد.
+این نسخه رد شد. برای تغییر دادن و دوباره فرستادنش آن را به پیش‌نویس برگردانید.
+پیش‌نمایش‌های رایگان همین حالا در این سایت خاموش‌اند. بازهم می‌توان درسی را پیش‌نمایش رایگان نشانی کرد؛ تا روشن نشوند به کسی نشان داده نمی‌شود.
+هنوز بخشی نیست.
+هنوز درسی در این بخش نیست.
+بردن به بالا: {title}
+بردن به پایین: {title}
+پیش‌نمایش رایگان
+محتواها: {count}
+هنوز محتوایی نیست
+آن را مانند یادگیرنده ببینید
+باز برای همه
+افزودن محتوا
+نوع محتوا
+نامی که شاگردان می‌بینند
+لینک آن
+هنوز نمی‌توان اینجا فایل بارگذاری کرد، پس اینجا لینک گرفته می‌شود. باید با {scheme} آغاز شود.
+چه کسی می‌تواند بازش کند
+تنها شاگردان ثبت‌نام‌شده
+همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند
+لغو
+عنوان درس نو
+افزودن درس
+عنوان بخش نو
+افزودن بخش
+افزودن متن نوشتاری
+متنی را بچسپانید که بررسی کرده‌اید و حق استفاده از آن را دارید. ذخیره کردنِ خالیِ آن حذفش می‌کند. شاگردانی که به درس دسترسی دارند می‌توانند آن را بخوانند؛ کسی که پیش‌نمایش رایگان را می‌بیند نمی‌تواند.
+ذخیرهٔ متن نوشتاری
+منابع: {count}
+چاپ و جای دقیق را بنویسید تا شاگرد بتواند آن را بررسی کند. وقتی نسخه دیگر پیش‌نویس نباشد منابعش ثابت می‌شوند و اصلاح به پیش‌نویسی نو می‌رود.
+نوع منبع
+عنوان منبع
+نویسنده یا گردآورنده
+چاپ یا نسخه
+جای دقیق: سوره و آیه، شمارهٔ حدیث، یا صفحه
+جایی که درس از آن استفاده می‌کند: بند یا دقیقه
+لینک منبع، اگر است
+یادداشت دربارهٔ زمینه یا ترجمه، اگر است
+افزودن منبع
+حذف
+این منبع از پیش‌نویس حذف شود؟
+بخش افزوده شد.
+درس افزوده شد.
+این درس حالا پیش‌نمایش رایگان است.
+این درس دیگر پیش‌نمایش رایگان نیست. هرچه در آن برای همه باز بود حالا تنها برای شاگردان ثبت‌نام‌شده است.
+چیزی تغییر نکرد: پیش‌تر هم همین را می‌گفت.
+محتوا افزوده شد.
+جابه‌جا شد.
+برای بازبینی فرستاده شد. تا نسخه آنجاست نمی‌توان تغییرش داد.
+نسخه دوباره پیش‌نویس است و می‌توان تغییرش داد.
+پیش‌نویس نوی آغاز شد. شمارهٔ آن: {number}
+متن نوشتاری ذخیره شد.
+متن نوشتاری حذف شد.
+منبع افزوده شد.
+منبع حذف شد.
+اول دوباره داخل شوید.
+تنها نویسندهٔ این کورس می‌تواند این کار را بکند. چیزی تغییر نکرد.
+آن دیگر وجود ندارد. صفحه را دوباره باز کنید.
+این نسخه دیگر پیش‌نویس نیست، پس نمی‌توان تغییرش داد. چیزی تغییر نکرد. صفحه را دوباره باز کنید تا ببینید در چه حال است.
+این نسخه دیگر آنجا نیست که این صفحه نشان می‌دهد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+عنوانی برایش بنویسید، در حداکثر {max} حرف.
+نامی را که شاگردان خواهند دید بنویسید، در حداکثر {max} حرف.
+لینک آن را بدهید. لینک باید با {scheme} آغاز شود.
+عنوان منبع را بنویسید، در حداکثر {max} حرف.
+لینک منبع باید با {scheme} آغاز شود. اگر لینکی نیست خالی‌اش بگذارید.
+متن نوشتاری بیش از {max} حرف جا ندارد. چیزی ذخیره نشد.
+همین حالا در جای خود اول یا آخر است. صفحه را دوباره باز کنید.
+نسخه پیش از فرستاده شدن برای بازبینی دست‌کم یک درس می‌خواهد.
+این کورس از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره باز کنید.
+این کورس بازنشسته شده است و نمی‌توان نسخهٔ نوی به آن داد.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس گفته نمی‌تواند که آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره باز کنید و ببینید چه نشان می‌دهد.
+### tr
+Müfredat
+Sürüm: {number}
+Kaydediliyor…
+Bu sürümden yeni bir taslak başlat
+Bu sürümdeki her şey yeni bir taslağa kopyalanır ve fiyatları da onunla gelir. Hâlen çalışan öğrenciler bulundukları sürümde kalır.
+Değerlendirmeye gönder
+Taslağa geri al
+Bu sürüm değerlendirmeye gönderildi ve orada olduğu sürece değiştirilemez. Reddedilirse buradan taslağa geri alınabilir.
+Bu sürüm onaylandı ve yayımlanmayı bekliyor. Değiştirilemez.
+Bu sürüm yayımlandı ve donduruldu, çünkü onu değiştirmek öğrencilerin elindekini değiştirirdi. Değişiklikler yeni bir taslağa girer.
+Bu sürüm kullanımdan kaldırıldı ve değiştirilemez.
+Bu sürüm reddedildi. Değiştirip yeniden göndermek için taslağa geri alın.
+Ücretsiz önizlemeler şu anda bu sitede kapalı. Bir ders yine de ücretsiz önizleme olarak işaretlenebilir; açılana kadar kimseye gösterilmez.
+Henüz bölüm yok.
+Bu bölümde henüz ders yok.
+Yukarı taşı: {title}
+Aşağı taşı: {title}
+Ücretsiz önizleme
+İçerikler: {count}
+Henüz içerik yok
+Öğrenen gibi gör
+Herkese açık
+İçerik ekle
+İçeriğin türü
+Öğrencilerin gördüğü ad
+Bağlantısı
+Buraya henüz dosya yüklenemiyor, bu yüzden bağlantı alınır. {scheme} ile başlamalıdır.
+Kimler açabilir
+Yalnızca kayıtlı öğrenciler
+Herkes, ücretsiz önizlemeler açık olduğu sürece
+İptal
+Yeni dersin başlığı
+Dersi ekle
+Yeni bölümün başlığı
+Bölümü ekle
+Yazılı metin ekle
+Kontrol ettiğiniz ve kullanma hakkınız olan metni yapıştırın. Boş kaydetmek onu kaldırır. Derse erişimi olan öğrenciler okuyabilir; ücretsiz önizlemeye bakan biri okuyamaz.
+Yazılı metni kaydet
+Kaynaklar: {count}
+Öğrencinin kontrol edebilmesi için baskıyı ve tam yeri yazın. Sürüm artık taslak değilse kaynakları sabitlenir ve düzeltme yeni bir taslağa girer.
+Kaynağın türü
+Kaynağın başlığı
+Yazar veya derleyen
+Baskı veya sürüm
+Tam yer: sure ve ayet, hadis numarası veya sayfa
+Dersin onu kullandığı yer: paragraf veya dakika
+Kaynağın bağlantısı, varsa
+Bağlam veya çeviri üzerine notlar, varsa
+Kaynağı ekle
+Kaldır
+Bu kaynak taslaktan kaldırılsın mı?
+Bölüm eklendi.
+Ders eklendi.
+Bu ders artık ücretsiz önizleme.
+Bu ders artık ücretsiz önizleme değil. İçinde herkese açık olan her şey artık yalnızca kayıtlı öğrenciler içindir.
+Hiçbir şey değişmedi: zaten bunu söylüyordu.
+İçerik eklendi.
+Taşındı.
+Değerlendirmeye gönderildi. Sürüm orada olduğu sürece değiştirilemez.
+Sürüm yeniden taslak ve değiştirilebilir.
+Yeni bir taslak başlatıldı. Numarası: {number}
+Yazılı metin kaydedildi.
+Yazılı metin kaldırıldı.
+Kaynak eklendi.
+Kaynak kaldırıldı.
+Önce yeniden oturum açın.
+Bunu yalnızca bu kursun yazarı yapabilir. Hiçbir şey değişmedi.
+O artık yok. Sayfayı yeniden yükleyin.
+Bu sürüm artık taslak değil, bu yüzden değiştirilemez. Hiçbir şey değişmedi. Ne durumda olduğunu görmek için sayfayı yeniden yükleyin.
+Bu sürüm artık bu sayfanın gösterdiği yerde değil. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Ona en fazla {max} karakterle bir başlık verin.
+Öğrencilerin göreceği adı en fazla {max} karakterle yazın.
+Bağlantısını verin. Bağlantı {scheme} ile başlamalıdır.
+Kaynağın başlığını en fazla {max} karakterle yazın.
+Bir kaynağın bağlantısı {scheme} ile başlamalıdır. Yoksa boş bırakın.
+Yazılı metin en fazla {max} karakter alır. Hiçbir şey kaydedilmedi.
+Bulunduğu yerde zaten ilk veya son. Sayfayı yeniden yükleyin.
+Bir sürümün değerlendirmeye gönderilebilmesi için en az bir dersi olmalıdır.
+Bu kursun zaten bir taslağı veya değerlendirmede bir sürümü var. Görmek için sayfayı yeniden yükleyin.
+Bu kurs kullanımdan kaldırıldı ve ona yeni bir sürüm verilemez.
+Kaydedilmedi. Hiçbir şey değişmedi.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. İkinci kez yapmadan önce sayfayı yeniden yükleyin ve ne gösterdiğine bakın.
+### id
+Kurikulum
+Versi: {number}
+Menyimpan…
+Mulai draf baru dari versi ini
+Semua yang ada di versi ini disalin ke draf baru, dan harganya ikut serta. Pelajar yang sedang belajar tetap di versi tempat mereka berada.
+Kirim untuk ditinjau
+Kembalikan ke draf
+Versi ini telah dikirim untuk ditinjau dan tidak dapat diubah selama berada di sana. Jika ditolak, versi ini dapat dikembalikan ke draf di sini.
+Versi ini sudah disetujui dan menunggu diterbitkan. Tidak dapat diubah.
+Versi ini sudah diterbitkan dan dibekukan, karena mengubahnya akan mengubah apa yang sudah dimiliki para pelajar. Perubahan masuk ke draf baru.
+Versi ini sudah dipensiunkan dan tidak dapat diubah.
+Versi ini ditolak. Kembalikan ke draf untuk mengubahnya dan mengirimnya lagi.
+Pratinjau gratis sedang dimatikan di situs ini. Sebuah pelajaran tetap dapat ditandai sebagai pratinjau gratis; tidak ditampilkan kepada siapa pun sampai dinyalakan.
+Belum ada bagian.
+Belum ada pelajaran di bagian ini.
+Pindahkan ke atas: {title}
+Pindahkan ke bawah: {title}
+Pratinjau gratis
+Isi: {count}
+Belum ada isi
+Lihat sebagai pelajar
+Terbuka untuk semua orang
+Tambahkan isi
+Jenis isi
+Nama yang dilihat pelajar
+Tautannya
+Berkas belum dapat diunggah di sini, jadi yang diminta adalah tautan. Tautan harus diawali {scheme}.
+Siapa yang dapat membukanya
+Hanya pelajar yang terdaftar
+Semua orang, selama pratinjau gratis dinyalakan
+Batal
+Judul pelajaran baru
+Tambahkan pelajaran
+Judul bagian baru
+Tambahkan bagian
+Tambahkan transkrip
+Tempelkan teks yang sudah Anda periksa dan berhak Anda gunakan. Menyimpannya kosong akan menghapusnya. Pelajar yang memiliki akses ke pelajaran dapat membacanya; orang yang melihat pratinjau gratis tidak dapat.
+Simpan transkrip
+Sumber: {count}
+Sebutkan edisi dan tempat persisnya, agar pelajar dapat memeriksanya. Setelah versi bukan lagi draf, sumbernya tetap, dan perbaikan masuk ke draf baru.
+Jenis sumber
+Judul sumber
+Penulis atau penyusun
+Edisi atau versi
+Tempat persisnya: surah dan ayat, nomor hadis, atau halaman
+Di mana pelajaran memakainya: paragraf atau menit
+Tautan ke sumber, jika ada
+Catatan tentang konteks atau terjemahan, jika ada
+Tambahkan sumber
+Hapus
+Hapus sumber ini dari draf?
+Bagian ditambahkan.
+Pelajaran ditambahkan.
+Pelajaran ini sekarang pratinjau gratis.
+Pelajaran ini bukan lagi pratinjau gratis. Apa pun di dalamnya yang terbuka untuk semua orang kini hanya untuk pelajar yang terdaftar.
+Tidak ada yang berubah: isinya sudah begitu.
+Isi ditambahkan.
+Dipindahkan.
+Dikirim untuk ditinjau. Versi tidak dapat diubah selama berada di sana.
+Versi ini kembali menjadi draf dan dapat diubah.
+Draf baru dimulai. Nomornya: {number}
+Transkrip disimpan.
+Transkrip dihapus.
+Sumber ditambahkan.
+Sumber dihapus.
+Masuk lagi terlebih dahulu.
+Hanya penulis kursus ini yang dapat melakukan itu. Tidak ada yang berubah.
+Itu sudah tidak ada. Muat ulang halaman ini.
+Versi ini bukan lagi draf, jadi tidak dapat diubah. Tidak ada yang berubah. Muat ulang halaman ini untuk melihat keadaannya.
+Versi ini tidak lagi berada di tempat yang ditunjukkan halaman ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Beri judul, paling banyak {max} karakter.
+Tuliskan nama yang akan dilihat pelajar, paling banyak {max} karakter.
+Berikan tautannya. Tautan harus diawali {scheme}.
+Tuliskan judul sumber, paling banyak {max} karakter.
+Tautan ke sumber harus diawali {scheme}. Kosongkan jika tidak ada.
+Transkrip memuat paling banyak {max} karakter. Tidak ada yang disimpan.
+Ini sudah yang pertama atau terakhir di tempatnya. Muat ulang halaman ini.
+Sebuah versi memerlukan setidaknya satu pelajaran sebelum dapat dikirim untuk ditinjau.
+Kursus ini sudah mempunyai draf atau versi yang sedang ditinjau. Muat ulang halaman ini untuk melihatnya.
+Kursus ini sudah dipensiunkan dan tidak dapat diberi versi baru.
+Tidak tercatat. Tidak ada yang berubah.
+Tidak ada yang dapat mengatakan apakah itu tersimpan. Muat ulang halaman ini dan lihat apa yang ditampilkannya sebelum Anda melakukannya untuk kedua kali.
+### ms
+Kurikulum
+Versi: {number}
+Menyimpan…
+Mulakan draf baharu daripada versi ini
+Semua yang ada dalam versi ini disalin ke draf baharu, dan harganya turut dibawa. Pelajar yang sedang belajar kekal pada versi yang mereka gunakan.
+Hantar untuk semakan
+Kembalikan kepada draf
+Versi ini telah dihantar untuk semakan dan tidak boleh diubah selagi ia di sana. Jika ditolak, ia boleh dikembalikan kepada draf di sini.
+Versi ini telah diluluskan dan menunggu untuk diterbitkan. Ia tidak boleh diubah.
+Versi ini telah diterbitkan dan dibekukan, kerana mengubahnya akan mengubah apa yang sudah ada pada pelajar. Perubahan masuk ke draf baharu.
+Versi ini telah dibersarakan dan tidak boleh diubah.
+Versi ini ditolak. Kembalikan kepada draf untuk mengubahnya dan menghantarnya semula.
+Pratonton percuma dimatikan di laman ini buat masa ini. Sesuatu pelajaran masih boleh ditanda sebagai pratonton percuma; ia tidak ditunjukkan kepada sesiapa sehingga dihidupkan.
+Belum ada bahagian.
+Belum ada pelajaran dalam bahagian ini.
+Alih ke atas: {title}
+Alih ke bawah: {title}
+Pratonton percuma
+Kandungan: {count}
+Belum ada kandungan
+Lihat sebagai pelajar
+Terbuka kepada semua
+Tambah kandungan
+Jenis kandungan
+Nama yang dilihat pelajar
+Pautannya
+Fail belum boleh dimuat naik di sini, jadi pautan yang diminta. Ia mesti bermula dengan {scheme}.
+Siapa yang boleh membukanya
+Pelajar berdaftar sahaja
+Semua orang, selagi pratonton percuma dihidupkan
+Batal
+Tajuk pelajaran baharu
+Tambah pelajaran
+Tajuk bahagian baharu
+Tambah bahagian
+Tambah transkrip
+Tampal teks yang telah anda semak dan berhak anda gunakan. Menyimpannya kosong akan membuangnya. Pelajar yang mempunyai akses kepada pelajaran boleh membacanya; orang yang melihat pratonton percuma tidak boleh.
+Simpan transkrip
+Sumber: {count}
+Nyatakan edisi dan tempat yang tepat, supaya pelajar boleh menyemaknya. Apabila versi bukan lagi draf, sumbernya tetap, dan pembetulan masuk ke draf baharu.
+Jenis sumber
+Tajuk sumber
+Pengarang atau penyusun
+Edisi atau versi
+Tempat yang tepat: surah dan ayat, nombor hadis, atau halaman
+Di mana pelajaran menggunakannya: perenggan atau minit
+Pautan ke sumber, jika ada
+Catatan tentang konteks atau terjemahan, jika ada
+Tambah sumber
+Buang
+Buang sumber ini daripada draf?
+Bahagian ditambah.
+Pelajaran ditambah.
+Pelajaran ini kini pratonton percuma.
+Pelajaran ini bukan lagi pratonton percuma. Apa-apa di dalamnya yang terbuka kepada semua kini untuk pelajar berdaftar sahaja.
+Tiada apa-apa yang berubah: ia sudah pun menyatakan ini.
+Kandungan ditambah.
+Dialihkan.
+Dihantar untuk semakan. Versi tidak boleh diubah selagi ia di sana.
+Versi ini kembali menjadi draf dan boleh diubah.
+Draf baharu dimulakan. Nombornya: {number}
+Transkrip disimpan.
+Transkrip dibuang.
+Sumber ditambah.
+Sumber dibuang.
+Log masuk semula dahulu.
+Hanya pengarang kursus ini boleh berbuat demikian. Tiada apa-apa yang berubah.
+Itu sudah tiada. Muatkan halaman ini semula.
+Versi ini bukan lagi draf, jadi ia tidak boleh diubah. Tiada apa-apa yang berubah. Muatkan halaman ini semula untuk melihat kedudukannya.
+Versi ini tidak lagi berada di tempat yang ditunjukkan halaman ini. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Berikan tajuk, tidak lebih daripada {max} aksara.
+Tuliskan nama yang akan dilihat pelajar, tidak lebih daripada {max} aksara.
+Berikan pautannya. Pautan mesti bermula dengan {scheme}.
+Tuliskan tajuk sumber, tidak lebih daripada {max} aksara.
+Pautan ke sumber mesti bermula dengan {scheme}. Biarkan kosong jika tiada.
+Transkrip memuatkan tidak lebih daripada {max} aksara. Tiada apa-apa yang disimpan.
+Ia sudah yang pertama atau terakhir di tempatnya. Muatkan halaman ini semula.
+Sesuatu versi memerlukan sekurang-kurangnya satu pelajaran sebelum boleh dihantar untuk semakan.
+Kursus ini sudah mempunyai draf atau versi dalam semakan. Muatkan halaman ini semula untuk melihatnya.
+Kursus ini telah dibersarakan dan tidak boleh diberi versi baharu.
+Itu tidak direkodkan. Tiada apa-apa yang berubah.
+Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini semula dan lihat apa yang dipaparkannya sebelum anda melakukannya kali kedua.
+### bn
+পাঠ্যক্রম
+সংস্করণ: {number}
+সংরক্ষণ করা হচ্ছে…
+এই সংস্করণ থেকে নতুন খসড়া শুরু করুন
+এই সংস্করণের সবকিছু একটি নতুন খসড়ায় নকল হয়, আর এর দামও সঙ্গে আসে। যে শিক্ষার্থীরা এখন পড়ছে তারা যে সংস্করণে আছে সেখানেই থাকে।
+পর্যালোচনার জন্য পাঠান
+খসড়ায় ফিরিয়ে আনুন
+এই সংস্করণ পর্যালোচনার জন্য পাঠানো হয়েছে এবং সেখানে থাকা অবস্থায় বদলানো যায় না। প্রত্যাখ্যাত হলে এখান থেকেই এটি খসড়ায় ফিরিয়ে আনা যাবে।
+এই সংস্করণ অনুমোদিত এবং প্রকাশের অপেক্ষায় আছে। এটি বদলানো যায় না।
+এই সংস্করণ প্রকাশিত এবং স্থির, কারণ এটি বদলালে শিক্ষার্থীদের কাছে এখন যা আছে তা বদলে যাবে। পরিবর্তন একটি নতুন খসড়ায় যায়।
+এই সংস্করণ অবসরে গেছে এবং বদলানো যায় না।
+এই সংস্করণ প্রত্যাখ্যাত হয়েছে। বদলে আবার পাঠাতে এটি খসড়ায় ফিরিয়ে আনুন।
+এই সাইটে বিনামূল্যের প্রিভিউ এখন বন্ধ আছে। তবু কোনো পাঠকে বিনামূল্যের প্রিভিউ হিসেবে চিহ্নিত করা যায়; চালু না হওয়া পর্যন্ত তা কাউকে দেখানো হয় না।
+এখনো কোনো অংশ নেই।
+এই অংশে এখনো কোনো পাঠ নেই।
+ওপরে সরান: {title}
+নিচে সরান: {title}
+বিনামূল্যের প্রিভিউ
+বিষয়বস্তু: {count}
+এখনো কোনো বিষয়বস্তু নেই
+শিক্ষার্থীর মতো করে দেখুন
+সবার জন্য খোলা
+বিষয়বস্তু যোগ করুন
+বিষয়বস্তুর ধরন
+শিক্ষার্থীরা যে নাম দেখে
+এর লিংক
+এখানে এখনো ফাইল আপলোড করা যায় না, তাই এখানে লিংক নেওয়া হয়। এটি {scheme} দিয়ে শুরু হতে হবে।
+কে এটি খুলতে পারে
+শুধু ভর্তি হওয়া শিক্ষার্থীরা
+সবাই, যতক্ষণ বিনামূল্যের প্রিভিউ চালু থাকে
+বাতিল
+নতুন পাঠের শিরোনাম
+পাঠটি যোগ করুন
+নতুন অংশের শিরোনাম
+অংশটি যোগ করুন
+লিখিত প্রতিলিপি যোগ করুন
+এমন লেখা পেস্ট করুন যা আপনি যাচাই করেছেন এবং ব্যবহারের অধিকার আপনার আছে। ফাঁকা রেখে সংরক্ষণ করলে এটি সরে যায়। যে শিক্ষার্থীদের পাঠে প্রবেশাধিকার আছে তারা এটি পড়তে পারে; যে বিনামূল্যের প্রিভিউ দেখছে সে পারে না।
+লিখিত প্রতিলিপি সংরক্ষণ করুন
+উৎস: {count}
+মুদ্রণ ও সঠিক স্থান লিখুন, যাতে শিক্ষার্থী তা যাচাই করতে পারে। সংস্করণটি আর খসড়া না থাকলে এর উৎসগুলো স্থির হয়ে যায়, আর সংশোধন একটি নতুন খসড়ায় যায়।
+উৎসের ধরন
+উৎসের শিরোনাম
+লেখক বা সংকলক
+মুদ্রণ বা সংস্করণ
+সঠিক স্থান: সূরা ও আয়াত, হাদিস নম্বর, বা পৃষ্ঠা
+পাঠ এটি কোথায় ব্যবহার করে: অনুচ্ছেদ বা মিনিট
+উৎসের লিংক, যদি থাকে
+প্রসঙ্গ বা অনুবাদ নিয়ে টীকা, যদি থাকে
+উৎসটি যোগ করুন
+সরান
+এই উৎসটি খসড়া থেকে সরাবেন?
+অংশটি যোগ হয়েছে।
+পাঠটি যোগ হয়েছে।
+এই পাঠ এখন বিনামূল্যের প্রিভিউ।
+এই পাঠ আর বিনামূল্যের প্রিভিউ নয়। এতে যা কিছু সবার জন্য খোলা ছিল তা এখন শুধু ভর্তি হওয়া শিক্ষার্থীদের জন্য।
+কিছুই বদলায়নি: এটি আগে থেকেই এ কথা বলছিল।
+বিষয়বস্তু যোগ হয়েছে।
+সরানো হয়েছে।
+পর্যালোচনার জন্য পাঠানো হয়েছে। সংস্করণটি সেখানে থাকা অবস্থায় বদলানো যায় না।
+সংস্করণটি আবার খসড়া এবং বদলানো যায়।
+একটি নতুন খসড়া শুরু হয়েছে। এর নম্বর: {number}
+লিখিত প্রতিলিপি সংরক্ষিত হয়েছে।
+লিখিত প্রতিলিপি সরানো হয়েছে।
+উৎসটি যোগ হয়েছে।
+উৎসটি সরানো হয়েছে।
+আগে আবার সাইন ইন করুন।
+এটি কেবল এই কোর্সের লেখকই করতে পারেন। কিছুই বদলায়নি।
+ওটি আর নেই। পাতাটি আবার লোড করুন।
+এই সংস্করণ আর খসড়া নয়, তাই এটি বদলানো যায় না। কিছুই বদলায়নি। এটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।
+এই পাতা যেখানে দেখাচ্ছে এই সংস্করণ আর সেখানে নেই। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এর একটি শিরোনাম দিন, সর্বোচ্চ {max} অক্ষরে।
+শিক্ষার্থীরা যে নাম দেখবে তা লিখুন, সর্বোচ্চ {max} অক্ষরে।
+এর লিংক দিন। লিংক {scheme} দিয়ে শুরু হতে হবে।
+উৎসের শিরোনাম লিখুন, সর্বোচ্চ {max} অক্ষরে।
+উৎসের লিংক {scheme} দিয়ে শুরু হতে হবে। না থাকলে ফাঁকা রাখুন।
+লিখিত প্রতিলিপিতে সর্বোচ্চ {max} অক্ষর ধরে। কিছুই সংরক্ষিত হয়নি।
+এটি নিজের জায়গায় আগে থেকেই প্রথম বা শেষ। পাতাটি আবার লোড করুন।
+পর্যালোচনার জন্য পাঠানোর আগে একটি সংস্করণে অন্তত একটি পাঠ থাকা দরকার।
+এই কোর্সের আগে থেকেই একটি খসড়া বা পর্যালোচনাধীন একটি সংস্করণ আছে। সেটি দেখতে পাতাটি আবার লোড করুন।
+এই কোর্স অবসরে গেছে এবং একে নতুন সংস্করণ দেওয়া যায় না।
+এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।
+ওটি সংরক্ষিত হয়েছে কি না কেউ বলতে পারে না। দ্বিতীয়বার করার আগে পাতাটি আবার লোড করুন এবং এটি কী দেখায় তা দেখুন।
+### hi
+पाठ्यक्रम
+संस्करण: {number}
+सहेजा जा रहा है…
+इस संस्करण से नया ड्राफ़्ट शुरू करें
+इस संस्करण की हर चीज़ एक नए ड्राफ़्ट में कॉपी होती है, और इसकी कीमतें साथ आती हैं। जो शिक्षार्थी अभी पढ़ रहे हैं वे उसी संस्करण पर रहते हैं जिस पर वे हैं।
+समीक्षा के लिए भेजें
+ड्राफ़्ट में वापस लाएँ
+यह संस्करण समीक्षा के लिए भेजा जा चुका है और जब तक वहाँ है बदला नहीं जा सकता। नामंज़ूर होने पर इसे यहीं से ड्राफ़्ट में वापस लाया जा सकता है।
+यह संस्करण स्वीकृत है और प्रकाशित होने की प्रतीक्षा में है। इसे बदला नहीं जा सकता।
+यह संस्करण प्रकाशित और स्थिर है, क्योंकि इसे बदलने से वह बदल जाएगा जो शिक्षार्थियों के पास पहले से है। बदलाव एक नए ड्राफ़्ट में जाते हैं।
+यह संस्करण सेवानिवृत्त है और बदला नहीं जा सकता।
+यह संस्करण नामंज़ूर हुआ। इसे बदलने और फिर से भेजने के लिए ड्राफ़्ट में वापस लाएँ।
+इस साइट पर निःशुल्क पूर्वावलोकन अभी बंद हैं। फिर भी किसी पाठ को निःशुल्क पूर्वावलोकन के रूप में चिह्नित किया जा सकता है; जब तक वे चालू न हों वह किसी को नहीं दिखाया जाता।
+अभी कोई खंड नहीं है।
+इस खंड में अभी कोई पाठ नहीं है।
+ऊपर ले जाएँ: {title}
+नीचे ले जाएँ: {title}
+निःशुल्क पूर्वावलोकन
+सामग्री: {count}
+अभी कोई सामग्री नहीं
+इसे सीखने वाले की तरह देखें
+सबके लिए खुला
+सामग्री जोड़ें
+सामग्री का प्रकार
+वह नाम जो शिक्षार्थी देखते हैं
+इसका लिंक
+यहाँ अभी फ़ाइलें अपलोड नहीं हो सकतीं, इसलिए यहाँ लिंक लिया जाता है। उसे {scheme} से शुरू होना चाहिए।
+इसे कौन खोल सकता है
+केवल नामांकित शिक्षार्थी
+हर कोई, जब तक निःशुल्क पूर्वावलोकन चालू हैं
+रद्द करें
+नए पाठ का शीर्षक
+पाठ जोड़ें
+नए खंड का शीर्षक
+खंड जोड़ें
+लिखित पाठ जोड़ें
+वह पाठ्य चिपकाएँ जिसे आपने जाँच लिया है और जिसे इस्तेमाल करने का आपको अधिकार है। खाली सहेजने से वह हट जाता है। जिन शिक्षार्थियों की पाठ तक पहुँच है वे इसे पढ़ सकते हैं; निःशुल्क पूर्वावलोकन देखने वाला नहीं पढ़ सकता।
+लिखित पाठ सहेजें
+स्रोत: {count}
+मुद्रण और सटीक स्थान लिखें, ताकि शिक्षार्थी उसे जाँच सके। जब संस्करण ड्राफ़्ट नहीं रहता तो उसके स्रोत तय हो जाते हैं, और सुधार एक नए ड्राफ़्ट में जाता है।
+स्रोत का प्रकार
+स्रोत का शीर्षक
+लेखक या संकलक
+मुद्रण या संस्करण
+सटीक स्थान: सूरह और आयत, हदीस संख्या, या पृष्ठ
+पाठ इसे कहाँ इस्तेमाल करता है: अनुच्छेद या मिनट
+स्रोत का लिंक, यदि हो
+संदर्भ या अनुवाद पर टिप्पणियाँ, यदि हों
+स्रोत जोड़ें
+हटाएँ
+यह स्रोत ड्राफ़्ट से हटाएँ?
+खंड जुड़ गया।
+पाठ जुड़ गया।
+यह पाठ अब निःशुल्क पूर्वावलोकन है।
+यह पाठ अब निःशुल्क पूर्वावलोकन नहीं है। इसमें जो कुछ सबके लिए खुला था वह अब केवल नामांकित शिक्षार्थियों के लिए है।
+कुछ नहीं बदला: यह पहले से यही कहता था।
+सामग्री जुड़ गई।
+स्थान बदल गया।
+समीक्षा के लिए भेज दिया गया। जब तक संस्करण वहाँ है बदला नहीं जा सकता।
+संस्करण फिर से ड्राफ़्ट है और बदला जा सकता है।
+नया ड्राफ़्ट शुरू हो गया। उसकी संख्या: {number}
+लिखित पाठ सहेज लिया गया।
+लिखित पाठ हटा दिया गया।
+स्रोत जुड़ गया।
+स्रोत हटा दिया गया।
+पहले दोबारा साइन इन करें।
+यह केवल इस कोर्स का लेखक कर सकता है। कुछ नहीं बदला।
+वह अब नहीं है। पृष्ठ फिर से लोड करें।
+यह संस्करण अब ड्राफ़्ट नहीं है, इसलिए बदला नहीं जा सकता। कुछ नहीं बदला। वह किस स्थिति में है यह देखने के लिए पृष्ठ फिर से लोड करें।
+यह संस्करण अब वहाँ नहीं है जहाँ यह पृष्ठ उसे दिखाता है। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इसे एक शीर्षक दें, अधिकतम {max} अक्षरों में।
+वह नाम लिखें जो शिक्षार्थी देखेंगे, अधिकतम {max} अक्षरों में।
+इसका लिंक दें। लिंक को {scheme} से शुरू होना चाहिए।
+स्रोत का शीर्षक लिखें, अधिकतम {max} अक्षरों में।
+स्रोत के लिंक को {scheme} से शुरू होना चाहिए। यदि कोई नहीं है तो खाली छोड़ दें।
+लिखित पाठ में अधिकतम {max} अक्षर आते हैं। कुछ नहीं सहेजा गया।
+यह अपनी जगह पहले से ही सबसे पहला या सबसे आख़िरी है। पृष्ठ फिर से लोड करें।
+समीक्षा के लिए भेजे जाने से पहले संस्करण में कम से कम एक पाठ होना चाहिए।
+इस कोर्स का पहले से एक ड्राफ़्ट या समीक्षा में एक संस्करण है। उसे देखने के लिए पृष्ठ फिर से लोड करें।
+यह कोर्स सेवानिवृत्त है और इसे नया संस्करण नहीं दिया जा सकता।
+यह दर्ज नहीं हुआ। कुछ नहीं बदला।
+कोई नहीं कह सकता कि वह सहेजा गया या नहीं। दूसरी बार करने से पहले पृष्ठ फिर से लोड करें और देखें कि वह क्या दिखाता है।
+### fr
+Programme
+Version : {number}
+Enregistrement…
+Commencer un nouveau brouillon à partir de cette version
+Tout ce que contient cette version est copié dans un nouveau brouillon, et ses prix suivent. Les apprenants qui étudient déjà restent sur la version où ils sont.
+Envoyer en relecture
+Remettre en brouillon
+Cette version a été envoyée en relecture et ne peut pas être modifiée tant qu’elle y est. Si elle est rejetée, elle peut être remise en brouillon ici.
+Cette version est approuvée et attend d’être publiée. Elle ne peut pas être modifiée.
+Cette version est publiée et figée, car la modifier changerait ce que les apprenants ont déjà. Les changements vont dans un nouveau brouillon.
+Cette version est retirée et ne peut pas être modifiée.
+Cette version a été rejetée. Remettez-la en brouillon pour la modifier et l’envoyer de nouveau.
+Les aperçus gratuits sont désactivés sur ce site en ce moment. Une leçon peut tout de même être marquée comme aperçu gratuit ; elle n’est montrée à personne tant qu’ils ne sont pas activés.
+Pas encore de section.
+Pas encore de leçon dans cette section.
+Monter : {title}
+Descendre : {title}
+Aperçu gratuit
+Contenus : {count}
+Pas encore de contenu
+La voir comme un apprenant
+Ouvert à tous
+Ajouter un contenu
+Type de contenu
+Nom que voient les apprenants
+Son lien
+Il n’est pas encore possible de téléverser des fichiers ici, on indique donc un lien. Il doit commencer par {scheme}.
+Qui peut l’ouvrir
+Apprenants inscrits uniquement
+Tout le monde, tant que les aperçus gratuits sont activés
+Annuler
+Titre d’une nouvelle leçon
+Ajouter la leçon
+Titre d’une nouvelle section
+Ajouter la section
+Ajouter une transcription
+Collez un texte que vous avez vérifié et que vous avez le droit d’utiliser. L’enregistrer vide la retire. Les apprenants qui ont accès à la leçon peuvent la lire ; quelqu’un qui regarde un aperçu gratuit ne le peut pas.
+Enregistrer la transcription
+Sources : {count}
+Indiquez l’édition et l’endroit exact, pour qu’un apprenant puisse vérifier. Dès qu’une version n’est plus un brouillon, ses sources sont fixées, et une correction va dans un nouveau brouillon.
+Type de source
+Titre de la source
+Auteur ou compilateur
+Édition ou version
+Endroit exact : sourate et verset, numéro du hadith, ou page
+Où la leçon s’en sert : paragraphe ou minute
+Lien vers la source, s’il y en a un
+Notes sur le contexte ou la traduction, s’il y en a
+Ajouter la source
+Retirer
+Retirer cette source du brouillon ?
+La section est ajoutée.
+La leçon est ajoutée.
+Cette leçon est maintenant un aperçu gratuit.
+Cette leçon n’est plus un aperçu gratuit. Tout ce qui y était ouvert à tous est désormais réservé aux apprenants inscrits.
+Rien n’a changé : cela disait déjà la même chose.
+Le contenu est ajouté.
+Déplacé.
+Envoyée en relecture. La version ne peut pas être modifiée tant qu’elle y est.
+La version est de nouveau un brouillon et peut être modifiée.
+Un nouveau brouillon est commencé. Son numéro : {number}
+La transcription est enregistrée.
+La transcription est retirée.
+La source est ajoutée.
+La source est retirée.
+Reconnectez-vous d’abord.
+Seul l’auteur de ce cours peut faire cela. Rien n’a été modifié.
+Cela n’existe plus. Rechargez la page.
+Cette version n’est plus un brouillon, elle ne peut donc pas être modifiée. Rien n’a été modifié. Rechargez la page pour voir où elle en est.
+Cette version n’est plus là où cette page la montre. Rien n’a été modifié. Rechargez la page.
+Donnez-lui un titre, en {max} caractères au plus.
+Donnez le nom que verront les apprenants, en {max} caractères au plus.
+Donnez son lien. Un lien doit commencer par {scheme}.
+Donnez à la source son titre, en {max} caractères au plus.
+Le lien d’une source doit commencer par {scheme}. Laissez-le vide s’il n’y en a pas.
+Une transcription contient {max} caractères au plus. Rien n’a été enregistré.
+C’est déjà le premier ou le dernier là où il est. Rechargez la page.
+Une version a besoin d’au moins une leçon avant de pouvoir être envoyée en relecture.
+Ce cours a déjà un brouillon ou une version en relecture. Rechargez la page pour le voir.
+Ce cours est retiré et ne peut pas recevoir de nouvelle version.
+Cela n’a pas été enregistré. Rien n’a été modifié.
+Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez ce qu’elle affiche avant de le faire une seconde fois.
+### es
+Plan de estudios
+Versión: {number}
+Guardando…
+Empezar un borrador nuevo a partir de esta versión
+Todo lo que hay en esta versión se copia a un borrador nuevo, y sus precios van con él. Los estudiantes que ya están estudiando siguen en la versión en la que están.
+Enviar a revisión
+Devolver a borrador
+Esta versión se ha enviado a revisión y no puede cambiarse mientras esté allí. Si se rechaza, puede devolverse a borrador aquí.
+Esta versión está aprobada y a la espera de publicarse. No puede cambiarse.
+Esta versión está publicada y congelada, porque cambiarla cambiaría lo que los estudiantes ya tienen. Los cambios van a un borrador nuevo.
+Esta versión está retirada y no puede cambiarse.
+Esta versión fue rechazada. Devuélvala a borrador para cambiarla y enviarla de nuevo.
+Las vistas previas gratuitas están desactivadas en este sitio ahora mismo. Aun así, una lección puede marcarse como vista previa gratuita; no se muestra a nadie hasta que se activen.
+Todavía no hay secciones.
+Todavía no hay lecciones en esta sección.
+Subir: {title}
+Bajar: {title}
+Vista previa gratuita
+Contenidos: {count}
+Todavía sin contenido
+Verla como un estudiante
+Abierto a todos
+Añadir contenido
+Tipo de contenido
+Nombre que ven los estudiantes
+Su enlace
+Aquí todavía no se pueden subir archivos, así que se pide un enlace. Tiene que empezar por {scheme}.
+Quién puede abrirlo
+Solo estudiantes inscritos
+Todos, mientras las vistas previas gratuitas estén activadas
+Cancelar
+Título de una lección nueva
+Añadir la lección
+Título de una sección nueva
+Añadir la sección
+Añadir una transcripción
+Pegue un texto que haya comprobado y que tenga derecho a usar. Guardarla vacía la quita. Los estudiantes con acceso a la lección pueden leerla; quien mira una vista previa gratuita no puede.
+Guardar la transcripción
+Fuentes: {count}
+Indique la edición y el lugar exacto, para que un estudiante pueda comprobarlo. Cuando una versión deja de ser un borrador sus fuentes quedan fijadas, y una corrección va a un borrador nuevo.
+Tipo de fuente
+Título de la fuente
+Autor o compilador
+Edición o versión
+Lugar exacto: sura y aleya, número del hadiz, o página
+Dónde la usa la lección: párrafo o minuto
+Enlace a la fuente, si lo hay
+Notas sobre el contexto o la traducción, si las hay
+Añadir la fuente
+Quitar
+¿Quitar esta fuente del borrador?
+La sección está añadida.
+La lección está añadida.
+Esta lección es ahora una vista previa gratuita.
+Esta lección ya no es una vista previa gratuita. Todo lo que en ella estaba abierto a todos es ahora solo para estudiantes inscritos.
+No cambió nada: ya decía esto.
+El contenido está añadido.
+Movido.
+Enviada a revisión. La versión no puede cambiarse mientras esté allí.
+La versión vuelve a ser un borrador y puede cambiarse.
+Se ha empezado un borrador nuevo. Su número: {number}
+La transcripción está guardada.
+La transcripción está quitada.
+La fuente está añadida.
+La fuente está quitada.
+Inicie sesión de nuevo primero.
+Solo el autor de este curso puede hacer eso. No se cambió nada.
+Eso ya no existe. Vuelva a cargar la página.
+Esta versión ya no es un borrador, así que no puede cambiarse. No se cambió nada. Vuelva a cargar la página para ver en qué estado está.
+Esta versión ya no está donde esta página la muestra. No se cambió nada. Vuelva a cargar la página.
+Póngale un título, con un máximo de {max} caracteres.
+Indique el nombre que verán los estudiantes, con un máximo de {max} caracteres.
+Indique su enlace. Un enlace tiene que empezar por {scheme}.
+Indique el título de la fuente, con un máximo de {max} caracteres.
+El enlace a una fuente tiene que empezar por {scheme}. Déjelo vacío si no hay ninguno.
+Una transcripción admite un máximo de {max} caracteres. No se guardó nada.
+Ya es el primero o el último donde está. Vuelva a cargar la página.
+Una versión necesita al menos una lección antes de poder enviarse a revisión.
+Este curso ya tiene un borrador o una versión en revisión. Vuelva a cargar la página para verlo.
+Este curso está retirado y no puede recibir una versión nueva.
+No se registró. No se cambió nada.
+Nadie puede decir si eso se guardó. Vuelva a cargar la página y mire lo que muestra antes de hacerlo por segunda vez.
+### pt
+Currículo
+Versão: {number}
+A guardar…
+Iniciar um novo rascunho a partir desta versão
+Tudo o que está nesta versão é copiado para um novo rascunho, e os preços vão com ele. Os alunos que já estão a estudar ficam na versão em que estão.
+Enviar para revisão
+Devolver a rascunho
+Esta versão foi enviada para revisão e não pode ser alterada enquanto lá estiver. Se for rejeitada, pode ser devolvida a rascunho aqui.
+Esta versão está aprovada e à espera de ser publicada. Não pode ser alterada.
+Esta versão está publicada e congelada, porque alterá-la alteraria o que os alunos já têm. As alterações vão para um novo rascunho.
+Esta versão está retirada e não pode ser alterada.
+Esta versão foi rejeitada. Devolva-a a rascunho para a alterar e enviar de novo.
+As pré-visualizações gratuitas estão desligadas neste site neste momento. Uma lição pode, ainda assim, ser marcada como pré-visualização gratuita; não é mostrada a ninguém até serem ligadas.
+Ainda não há secções.
+Ainda não há lições nesta secção.
+Mover para cima: {title}
+Mover para baixo: {title}
+Pré-visualização gratuita
+Conteúdos: {count}
+Ainda sem conteúdo
+Ver como um aluno
+Aberto a todos
+Adicionar conteúdo
+Tipo de conteúdo
+Nome que os alunos veem
+A ligação
+Ainda não é possível carregar ficheiros aqui, por isso pede-se uma ligação. Tem de começar por {scheme}.
+Quem o pode abrir
+Apenas alunos inscritos
+Todos, enquanto as pré-visualizações gratuitas estiverem ligadas
+Cancelar
+Título de uma nova lição
+Adicionar a lição
+Título de uma nova secção
+Adicionar a secção
+Adicionar uma transcrição
+Cole um texto que verificou e que tem o direito de usar. Guardá-la vazia remove-a. Os alunos com acesso à lição podem lê-la; quem está a ver uma pré-visualização gratuita não pode.
+Guardar a transcrição
+Fontes: {count}
+Indique a edição e o local exato, para que um aluno possa verificar. Quando uma versão deixa de ser um rascunho, as suas fontes ficam fixas, e uma correção vai para um novo rascunho.
+Tipo de fonte
+Título da fonte
+Autor ou compilador
+Edição ou versão
+Local exato: sura e versículo, número do hadith, ou página
+Onde a lição a usa: parágrafo ou minuto
+Ligação para a fonte, se houver
+Notas sobre o contexto ou a tradução, se houver
+Adicionar a fonte
+Remover
+Remover esta fonte do rascunho?
+A secção foi adicionada.
+A lição foi adicionada.
+Esta lição é agora uma pré-visualização gratuita.
+Esta lição já não é uma pré-visualização gratuita. Tudo o que nela estava aberto a todos é agora apenas para alunos inscritos.
+Nada mudou: já dizia isto.
+O conteúdo foi adicionado.
+Movido.
+Enviada para revisão. A versão não pode ser alterada enquanto lá estiver.
+A versão é de novo um rascunho e pode ser alterada.
+Foi iniciado um novo rascunho. O seu número: {number}
+A transcrição foi guardada.
+A transcrição foi removida.
+A fonte foi adicionada.
+A fonte foi removida.
+Inicie sessão de novo primeiro.
+Só o autor deste curso pode fazer isso. Nada foi alterado.
+Isso já não existe. Volte a carregar a página.
+Esta versão já não é um rascunho, por isso não pode ser alterada. Nada foi alterado. Volte a carregar a página para ver em que ponto está.
+Esta versão já não está onde esta página a mostra. Nada foi alterado. Volte a carregar a página.
+Dê-lhe um título, com {max} caracteres no máximo.
+Indique o nome que os alunos vão ver, com {max} caracteres no máximo.
+Indique a ligação. Uma ligação tem de começar por {scheme}.
+Indique o título da fonte, com {max} caracteres no máximo.
+A ligação para uma fonte tem de começar por {scheme}. Deixe-a vazia se não houver.
+Uma transcrição tem {max} caracteres no máximo. Nada foi guardado.
+Já é o primeiro ou o último onde está. Volte a carregar a página.
+Uma versão precisa de pelo menos uma lição antes de poder ser enviada para revisão.
+Este curso já tem um rascunho ou uma versão em revisão. Volte a carregar a página para o ver.
+Este curso está retirado e não pode receber uma nova versão.
+Não foi registado. Nada foi alterado.
+Ninguém pode dizer se isso foi guardado. Volte a carregar a página e veja o que ela mostra antes de o fazer uma segunda vez.
+### sw
+Mtaala
+Toleo: {number}
+Inahifadhi…
+Anza rasimu mpya kutoka toleo hili
+Kila kilichomo katika toleo hili kinanakiliwa kwenye rasimu mpya, na bei zake zinakuja nacho. Wanafunzi ambao tayari wanasoma wanabaki kwenye toleo walilomo.
+Tuma kwa ukaguzi
+Rudisha kuwa rasimu
+Toleo hili limetumwa kwa ukaguzi na haliwezi kubadilishwa likiwa huko. Likikataliwa, linaweza kurudishwa kuwa rasimu hapa.
+Toleo hili limeidhinishwa na linasubiri kuchapishwa. Haliwezi kubadilishwa.
+Toleo hili limechapishwa na limefungwa, kwa sababu kulibadilisha kungebadilisha kile ambacho wanafunzi tayari wanacho. Mabadiliko yanaingia kwenye rasimu mpya.
+Toleo hili limestaafishwa na haliwezi kubadilishwa.
+Toleo hili lilikataliwa. Lirudishe kuwa rasimu ili ulibadilishe na ulitume tena.
+Maonyesho ya bure yamezimwa kwenye tovuti hii kwa sasa. Somo bado linaweza kuwekwa alama kuwa onyesho la bure; halionyeshwi kwa yeyote hadi yawashwe.
+Bado hakuna sehemu.
+Bado hakuna somo katika sehemu hii.
+Sogeza juu: {title}
+Sogeza chini: {title}
+Onyesho la bure
+Maudhui: {count}
+Bado hakuna maudhui
+Litazame kama mwanafunzi
+Wazi kwa kila mtu
+Ongeza maudhui
+Aina ya maudhui
+Jina ambalo wanafunzi wanaliona
+Kiungo chake
+Faili haziwezi kupakiwa hapa bado, kwa hiyo hapa kinatakiwa kiungo. Lazima kianze na {scheme}.
+Nani anaweza kuyafungua
+Wanafunzi waliojiandikisha pekee
+Kila mtu, maadamu maonyesho ya bure yamewashwa
+Ghairi
+Kichwa cha somo jipya
+Ongeza somo
+Kichwa cha sehemu mpya
+Ongeza sehemu
+Ongeza nakala ya maandishi
+Bandika maandishi uliyoyakagua na ambayo una haki ya kuyatumia. Kuihifadhi ikiwa tupu kunaiondoa. Wanafunzi wenye ufikiaji wa somo wanaweza kuisoma; mtu anayeangalia onyesho la bure hawezi.
+Hifadhi nakala ya maandishi
+Vyanzo: {count}
+Taja chapa na mahali hasa, ili mwanafunzi aweze kukihakiki. Toleo likiacha kuwa rasimu vyanzo vyake havibadiliki, na sahihisho linaingia kwenye rasimu mpya.
+Aina ya chanzo
+Kichwa cha chanzo
+Mwandishi au mkusanyaji
+Chapa au toleo
+Mahali hasa: sura na aya, namba ya hadithi, au ukurasa
+Mahali somo linapokitumia: kifungu au dakika
+Kiungo cha chanzo, kama kipo
+Maelezo kuhusu muktadha au tafsiri, kama yapo
+Ongeza chanzo
+Ondoa
+Ondoa chanzo hiki kwenye rasimu?
+Sehemu imeongezwa.
+Somo limeongezwa.
+Somo hili sasa ni onyesho la bure.
+Somo hili si onyesho la bure tena. Chochote ndani yake kilichokuwa wazi kwa kila mtu sasa ni kwa wanafunzi waliojiandikisha pekee.
+Hakuna kilichobadilika: tayari ilisema hivi.
+Maudhui yameongezwa.
+Imesogezwa.
+Limetumwa kwa ukaguzi. Toleo haliwezi kubadilishwa likiwa huko.
+Toleo ni rasimu tena na linaweza kubadilishwa.
+Rasimu mpya imeanzishwa. Namba yake: {number}
+Nakala ya maandishi imehifadhiwa.
+Nakala ya maandishi imeondolewa.
+Chanzo kimeongezwa.
+Chanzo kimeondolewa.
+Ingia tena kwanza.
+Ni mwandishi wa kozi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.
+Hicho hakipo tena. Pakia ukurasa upya.
+Toleo hili si rasimu tena, kwa hiyo haliwezi kubadilishwa. Hakuna kilichobadilishwa. Pakia ukurasa upya uone lilipofikia.
+Toleo hili haliko tena pale ukurasa huu unapolionyesha. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Andika kichwa, kwa herufi zisizozidi {max}.
+Andika jina ambalo wanafunzi wataliona, kwa herufi zisizozidi {max}.
+Toa kiungo chake. Kiungo lazima kianze na {scheme}.
+Andika kichwa cha chanzo, kwa herufi zisizozidi {max}.
+Kiungo cha chanzo lazima kianze na {scheme}. Kiache tupu kama hakipo.
+Nakala ya maandishi inabeba herufi zisizozidi {max}. Hakuna kilichohifadhiwa.
+Tayari ni cha kwanza au cha mwisho mahali kilipo. Pakia ukurasa upya.
+Toleo linahitaji angalau somo moja kabla ya kutumwa kwa ukaguzi.
+Kozi hii tayari ina rasimu au toleo lililo katika ukaguzi. Pakia ukurasa upya ulione.
+Kozi hii imestaafishwa na haiwezi kupewa toleo jipya.
+Hilo halikurekodiwa. Hakuna kilichobadilishwa.
+Hakuna anayeweza kusema kama hilo lilihifadhiwa. Pakia ukurasa upya uangalie unachoonyesha kabla ya kulifanya mara ya pili.
+### af
+Kurrikulum
+Weergawe: {number}
+Stoor tans…
+Begin ’n nuwe konsep uit hierdie weergawe
+Alles in hierdie weergawe word na ’n nuwe konsep gekopieer, en die pryse kom saam. Leerders wat reeds studeer, bly op die weergawe waarop hulle is.
+Stuur vir beoordeling
+Maak weer ’n konsep
+Hierdie weergawe is vir beoordeling gestuur en kan nie verander word terwyl dit daar is nie. As dit verwerp word, kan dit hier weer ’n konsep gemaak word.
+Hierdie weergawe is goedgekeur en wag om gepubliseer te word. Dit kan nie verander word nie.
+Hierdie weergawe is gepubliseer en gevries, omdat ’n verandering daaraan sou verander wat leerders reeds het. Veranderinge gaan in ’n nuwe konsep.
+Hierdie weergawe is afgetree en kan nie verander word nie.
+Hierdie weergawe is verwerp. Maak dit weer ’n konsep om dit te verander en weer te stuur.
+Gratis voorskoue is tans op hierdie werf afgeskakel. ’n Les kan steeds as gratis voorskou gemerk word; dit word aan niemand gewys totdat hulle aangeskakel is nie.
+Nog geen afdelings nie.
+Nog geen lesse in hierdie afdeling nie.
+Skuif op: {title}
+Skuif af: {title}
+Gratis voorskou
+Inhoud: {count}
+Nog geen inhoud nie
+Sien dit soos ’n leerder
+Oop vir almal
+Voeg inhoud by
+Soort inhoud
+Naam wat leerders sien
+Skakel daarheen
+Lêers kan nog nie hier opgelaai word nie, dus word ’n skakel gevra. Dit moet met {scheme} begin.
+Wie dit kan oopmaak
+Slegs ingeskrewe leerders
+Almal, solank gratis voorskoue aangeskakel is
+Kanselleer
+Titel van ’n nuwe les
+Voeg die les by
+Titel van ’n nuwe afdeling
+Voeg die afdeling by
+Voeg ’n transkripsie by
+Plak teks wat jy nagegaan het en mag gebruik. As dit leeg gestoor word, word dit verwyder. Leerders met toegang tot die les kan dit lees; iemand wat na ’n gratis voorskou kyk, kan nie.
+Stoor die transkripsie
+Bronne: {count}
+Noem die uitgawe en die presiese plek, sodat ’n leerder dit kan nagaan. Sodra ’n weergawe nie meer ’n konsep is nie, is sy bronne vas, en ’n regstelling gaan in ’n nuwe konsep.
+Soort bron
+Titel van die bron
+Outeur of samesteller
+Uitgawe of weergawe
+Presiese plek: soera en aja, hadithnommer, of bladsy
+Waar die les dit gebruik: paragraaf of minuut
+Skakel na die bron, as daar een is
+Notas oor konteks of vertaling, indien enige
+Voeg die bron by
+Verwyder
+Verwyder hierdie bron uit die konsep?
+Die afdeling is bygevoeg.
+Die les is bygevoeg.
+Hierdie les is nou ’n gratis voorskou.
+Hierdie les is nie meer ’n gratis voorskou nie. Alles daarin wat vir almal oop was, is nou net vir ingeskrewe leerders.
+Niks het verander nie: dit het dit reeds gesê.
+Die inhoud is bygevoeg.
+Geskuif.
+Vir beoordeling gestuur. Die weergawe kan nie verander word terwyl dit daar is nie.
+Die weergawe is weer ’n konsep en kan verander word.
+’n Nuwe konsep is begin. Sy nommer: {number}
+Die transkripsie is gestoor.
+Die transkripsie is verwyder.
+Die bron is bygevoeg.
+Die bron is verwyder.
+Meld eers weer aan.
+Net die outeur van hierdie kursus kan dit doen. Niks is verander nie.
+Dit bestaan nie meer nie. Laai die bladsy weer.
+Hierdie weergawe is nie meer ’n konsep nie, dus kan dit nie verander word nie. Niks is verander nie. Laai die bladsy weer om te sien waar dit staan.
+Hierdie weergawe is nie meer waar hierdie bladsy dit wys nie. Niks is verander nie. Laai die bladsy weer.
+Gee dit ’n titel, in hoogstens {max} karakters.
+Gee die naam wat leerders sal sien, in hoogstens {max} karakters.
+Gee die skakel daarheen. ’n Skakel moet met {scheme} begin.
+Gee die bron sy titel, in hoogstens {max} karakters.
+’n Skakel na ’n bron moet met {scheme} begin. Los dit leeg as daar nie een is nie.
+’n Transkripsie hou hoogstens {max} karakters. Niks is gestoor nie.
+Dit is reeds eerste of laaste waar dit is. Laai die bladsy weer.
+’n Weergawe het minstens een les nodig voordat dit vir beoordeling gestuur kan word.
+Hierdie kursus het reeds ’n konsep of ’n weergawe in beoordeling. Laai die bladsy weer om dit te sien.
+Hierdie kursus is afgetree en kan nie ’n nuwe weergawe kry nie.
+Dit is nie aangeteken nie. Niks is verander nie.
+Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys voordat jy dit ’n tweede keer doen.
+### zh-hans
+课程大纲
+版本：{number}
+正在保存…
+从这个版本开始新草稿
+这个版本里的所有内容都会复制到新草稿，价格也随之带过去。正在学习的学习者留在他们所在的版本。
+送交审阅
+退回草稿
+这个版本已送交审阅，在审阅期间不能更改。如果被否决，可以在这里把它退回草稿。
+这个版本已获批准，正在等待发布。不能更改。
+这个版本已发布并冻结，因为更改它会改变学习者已经拥有的内容。更改要放进新草稿。
+这个版本已停用，不能更改。
+这个版本已被否决。把它退回草稿，就可以修改并再次送交。
+本站目前关闭了免费试看。课时仍然可以标记为免费试看；在开启之前不会向任何人展示。
+还没有章节。
+这个章节还没有课时。
+上移：{title}
+下移：{title}
+免费试看
+内容数：{count}
+还没有内容
+以学习者的视角查看
+对所有人开放
+添加内容
+内容类型
+学习者看到的名称
+它的链接
+这里还不能上传文件，所以要填写链接。链接必须以 {scheme} 开头。
+谁可以打开
+仅限已报名的学习者
+所有人（在免费试看开启期间）
+取消
+新课时的标题
+添加课时
+新章节的标题
+添加章节
+添加文字稿
+请粘贴已经核对过并且有权使用的文字。保存为空会将其移除。有权访问该课时的学习者可以阅读；只看免费试看的人不能阅读。
+保存文字稿
+来源数：{count}
+请写明版次和确切位置，方便学习者核对。版本不再是草稿后，来源即固定，更正要放进新草稿。
+来源类型
+来源标题
+作者或编纂者
+版次或版本
+确切位置：古兰经章节、圣训编号或页码
+课时在哪里用到它：段落或分钟
+来源链接（如有）
+关于背景或翻译的备注（如有）
+添加来源
+移除
+要从草稿中移除这个来源吗？
+章节已添加。
+课时已添加。
+这个课时现在是免费试看。
+这个课时不再是免费试看。其中原本对所有人开放的内容，现在仅限已报名的学习者。
+没有任何变化：原本就是这样。
+内容已添加。
+已移动。
+已送交审阅。在审阅期间不能更改这个版本。
+这个版本重新成为草稿，可以更改。
+已开始新草稿。它的编号：{number}
+文字稿已保存。
+文字稿已移除。
+来源已添加。
+来源已移除。
+请先重新登录。
+只有这门课程的作者才能这样做。没有任何更改。
+它已不存在。请重新加载页面。
+这个版本不再是草稿，所以不能更改。没有任何更改。请重新加载页面查看它的状态。
+这个版本已不在本页显示的状态。没有任何更改。请重新加载页面。
+请填写标题，最多 {max} 个字符。
+请填写学习者将看到的名称，最多 {max} 个字符。
+请填写它的链接。链接必须以 {scheme} 开头。
+请填写来源的标题，最多 {max} 个字符。
+来源的链接必须以 {scheme} 开头。没有的话请留空。
+文字稿最多 {max} 个字符。没有保存任何内容。
+它在所在位置已经是第一个或最后一个。请重新加载页面。
+版本至少要有一个课时才能送交审阅。
+这门课程已经有一个草稿或一个正在审阅的版本。请重新加载页面查看。
+这门课程已停用，不能再有新版本。
+未记录。没有任何更改。
+没有人能确定那是否已保存。请重新加载页面，先看它显示什么，再做第二次。
+### zh-hant
+課程大綱
+版本：{number}
+正在儲存…
+從這個版本開始新草稿
+這個版本裡的所有內容都會複製到新草稿，價格也隨之帶過去。正在學習的學習者留在他們所在的版本。
+送交審閱
+退回草稿
+這個版本已送交審閱，在審閱期間不能變更。如果被否決，可以在這裡把它退回草稿。
+這個版本已獲核准，正在等待發布。不能變更。
+這個版本已發布並凍結，因為變更它會改變學習者已經擁有的內容。變更要放進新草稿。
+這個版本已停用，不能變更。
+這個版本已被否決。把它退回草稿，就可以修改並再次送交。
+本站目前關閉了免費試看。課堂仍然可以標記為免費試看；在開啟之前不會向任何人顯示。
+還沒有章節。
+這個章節還沒有課堂。
+上移：{title}
+下移：{title}
+免費試看
+內容數：{count}
+還沒有內容
+以學習者的視角查看
+對所有人開放
+新增內容
+內容類型
+學習者看到的名稱
+它的連結
+這裡還不能上傳檔案，所以要填寫連結。連結必須以 {scheme} 開頭。
+誰可以開啟
+僅限已報名的學習者
+所有人（在免費試看開啟期間）
+取消
+新課堂的標題
+新增課堂
+新章節的標題
+新增章節
+新增文字稿
+請貼上已經核對過並且有權使用的文字。儲存為空會將其移除。有權存取該課堂的學習者可以閱讀；只看免費試看的人不能閱讀。
+儲存文字稿
+來源數：{count}
+請寫明版次和確切位置，方便學習者核對。版本不再是草稿後，來源即固定，更正要放進新草稿。
+來源類型
+來源標題
+作者或編纂者
+版次或版本
+確切位置：古蘭經章節、聖訓編號或頁碼
+課堂在哪裡用到它：段落或分鐘
+來源連結（如有）
+關於背景或翻譯的備註（如有）
+新增來源
+移除
+要從草稿中移除這個來源嗎？
+章節已新增。
+課堂已新增。
+這個課堂現在是免費試看。
+這個課堂不再是免費試看。其中原本對所有人開放的內容，現在僅限已報名的學習者。
+沒有任何變化：原本就是這樣。
+內容已新增。
+已移動。
+已送交審閱。在審閱期間不能變更這個版本。
+這個版本重新成為草稿，可以變更。
+已開始新草稿。它的編號：{number}
+文字稿已儲存。
+文字稿已移除。
+來源已新增。
+來源已移除。
+請先重新登入。
+只有這門課程的作者才能這樣做。沒有任何變更。
+它已不存在。請重新載入頁面。
+這個版本不再是草稿，所以不能變更。沒有任何變更。請重新載入頁面查看它的狀態。
+這個版本已不在本頁顯示的狀態。沒有任何變更。請重新載入頁面。
+請填寫標題，最多 {max} 個字元。
+請填寫學習者將看到的名稱，最多 {max} 個字元。
+請填寫它的連結。連結必須以 {scheme} 開頭。
+請填寫來源的標題，最多 {max} 個字元。
+來源的連結必須以 {scheme} 開頭。沒有的話請留空。
+文字稿最多 {max} 個字元。沒有儲存任何內容。
+它在所在位置已經是第一個或最後一個。請重新載入頁面。
+版本至少要有一個課堂才能送交審閱。
+這門課程已經有一個草稿或一個正在審閱的版本。請重新載入頁面查看。
+這門課程已停用，不能再有新版本。
+未記錄。沒有任何變更。
+沒有人能確定那是否已儲存。請重新載入頁面，先看它顯示什麼，再做第二次。
+### vi
+Chương trình học
+Phiên bản: {number}
+Đang lưu…
+Bắt đầu bản nháp mới từ phiên bản này
+Mọi thứ trong phiên bản này được sao chép sang một bản nháp mới, và giá của nó cũng đi theo. Học viên đang học vẫn ở lại phiên bản họ đang dùng.
+Gửi đi duyệt
+Đưa về bản nháp
+Phiên bản này đã được gửi đi duyệt và không thể thay đổi khi còn ở đó. Nếu bị bác bỏ, có thể đưa nó về bản nháp tại đây.
+Phiên bản này đã được chấp thuận và đang chờ xuất bản. Không thể thay đổi.
+Phiên bản này đã xuất bản và bị đóng băng, vì thay đổi nó sẽ làm thay đổi những gì học viên đã có. Các thay đổi được đưa vào một bản nháp mới.
+Phiên bản này đã ngừng sử dụng và không thể thay đổi.
+Phiên bản này đã bị bác bỏ. Hãy đưa nó về bản nháp để thay đổi và gửi lại.
+Xem thử miễn phí hiện đang tắt trên trang này. Vẫn có thể đánh dấu một bài học là xem thử miễn phí; không ai được xem cho đến khi tính năng được bật.
+Chưa có phần nào.
+Chưa có bài học nào trong phần này.
+Chuyển lên: {title}
+Chuyển xuống: {title}
+Xem thử miễn phí
+Số nội dung: {count}
+Chưa có nội dung
+Xem như người học
+Mở cho mọi người
+Thêm nội dung
+Loại nội dung
+Tên mà học viên nhìn thấy
+Liên kết tới nội dung
+Chưa thể tải tệp lên ở đây, nên cần một liên kết. Liên kết phải bắt đầu bằng {scheme}.
+Ai có thể mở
+Chỉ học viên đã ghi danh
+Mọi người, khi xem thử miễn phí đang bật
+Huỷ
+Tiêu đề bài học mới
+Thêm bài học
+Tiêu đề phần mới
+Thêm phần
+Thêm bản ghi lời
+Hãy dán văn bản bạn đã kiểm tra và có quyền sử dụng. Lưu ở trạng thái trống sẽ gỡ bỏ nó. Học viên có quyền truy cập bài học có thể đọc; người đang xem thử miễn phí thì không.
+Lưu bản ghi lời
+Số nguồn: {count}
+Hãy ghi rõ ấn bản và vị trí chính xác để học viên có thể kiểm tra. Khi phiên bản không còn là bản nháp, các nguồn của nó được cố định, và phần sửa được đưa vào một bản nháp mới.
+Loại nguồn
+Tiêu đề của nguồn
+Tác giả hoặc người biên soạn
+Ấn bản hoặc phiên bản
+Vị trí chính xác: surah và ayah, số hadith, hoặc trang
+Bài học dùng nó ở đâu: đoạn văn hoặc phút
+Liên kết tới nguồn, nếu có
+Ghi chú về ngữ cảnh hoặc bản dịch, nếu có
+Thêm nguồn
+Gỡ bỏ
+Gỡ bỏ nguồn này khỏi bản nháp?
+Đã thêm phần.
+Đã thêm bài học.
+Bài học này giờ là xem thử miễn phí.
+Bài học này không còn là xem thử miễn phí. Mọi thứ trong đó từng mở cho mọi người giờ chỉ dành cho học viên đã ghi danh.
+Không có gì thay đổi: nó vốn đã như vậy.
+Đã thêm nội dung.
+Đã chuyển.
+Đã gửi đi duyệt. Không thể thay đổi phiên bản khi còn ở đó.
+Phiên bản đã trở lại là bản nháp và có thể thay đổi.
+Đã bắt đầu một bản nháp mới. Số của nó: {number}
+Đã lưu bản ghi lời.
+Đã gỡ bỏ bản ghi lời.
+Đã thêm nguồn.
+Đã gỡ bỏ nguồn.
+Hãy đăng nhập lại trước.
+Chỉ tác giả của khoá học này mới làm được việc đó. Không có gì bị thay đổi.
+Mục đó không còn nữa. Hãy tải lại trang.
+Phiên bản này không còn là bản nháp, nên không thể thay đổi. Không có gì bị thay đổi. Hãy tải lại trang để xem nó đang ở trạng thái nào.
+Phiên bản này không còn ở trạng thái mà trang này hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
+Hãy đặt tiêu đề, tối đa {max} ký tự.
+Hãy ghi tên mà học viên sẽ nhìn thấy, tối đa {max} ký tự.
+Hãy ghi liên kết tới nội dung. Liên kết phải bắt đầu bằng {scheme}.
+Hãy ghi tiêu đề của nguồn, tối đa {max} ký tự.
+Liên kết tới nguồn phải bắt đầu bằng {scheme}. Hãy để trống nếu không có.
+Bản ghi lời chứa tối đa {max} ký tự. Không có gì được lưu.
+Nó đã ở vị trí đầu hoặc cuối tại chỗ của nó. Hãy tải lại trang.
+Một phiên bản cần ít nhất một bài học trước khi có thể gửi đi duyệt.
+Khoá học này đã có một bản nháp hoặc một phiên bản đang được duyệt. Hãy tải lại trang để xem.
+Khoá học này đã ngừng sử dụng và không thể nhận phiên bản mới.
+Việc đó chưa được ghi lại. Không có gì bị thay đổi.
+Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải lại trang và xem nó hiển thị gì trước khi làm lần thứ hai.
+### th
+เนื้อหาหลักสูตร
+ฉบับที่: {number}
+กำลังบันทึก…
+เริ่มฉบับร่างใหม่จากฉบับนี้
+ทุกอย่างในฉบับนี้จะถูกคัดลอกไปยังฉบับร่างใหม่ และราคาก็ตามไปด้วย ผู้เรียนที่กำลังเรียนอยู่จะยังอยู่ในฉบับที่ตนใช้อยู่
+ส่งไปตรวจทาน
+นำกลับเป็นฉบับร่าง
+ฉบับนี้ถูกส่งไปตรวจทานแล้ว และเปลี่ยนไม่ได้ตราบที่ยังอยู่ที่นั่น หากไม่อนุมัติ สามารถนำกลับเป็นฉบับร่างได้ที่นี่
+ฉบับนี้ได้รับอนุมัติแล้วและกำลังรอเผยแพร่ เปลี่ยนไม่ได้
+ฉบับนี้เผยแพร่แล้วและถูกตรึงไว้ เพราะการเปลี่ยนจะทำให้สิ่งที่ผู้เรียนมีอยู่แล้วเปลี่ยนไป การเปลี่ยนแปลงให้ทำในฉบับร่างใหม่
+ฉบับนี้ถูกปลดระวางแล้วและเปลี่ยนไม่ได้
+ฉบับนี้ไม่ได้รับอนุมัติ นำกลับเป็นฉบับร่างเพื่อแก้ไขและส่งอีกครั้ง
+ตัวอย่างฟรีถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ ยังทำเครื่องหมายบทเรียนเป็นตัวอย่างฟรีได้ แต่จะไม่แสดงให้ใครเห็นจนกว่าจะเปิดใช้
+ยังไม่มีส่วน
+ยังไม่มีบทเรียนในส่วนนี้
+เลื่อนขึ้น: {title}
+เลื่อนลง: {title}
+ตัวอย่างฟรี
+จำนวนเนื้อหา: {count}
+ยังไม่มีเนื้อหา
+ดูแบบที่ผู้เรียนเห็น
+เปิดให้ทุกคน
+เพิ่มเนื้อหา
+ประเภทเนื้อหา
+ชื่อที่ผู้เรียนเห็น
+ลิงก์ของเนื้อหา
+ยังอัปโหลดไฟล์ที่นี่ไม่ได้ จึงต้องใส่ลิงก์ ลิงก์ต้องขึ้นต้นด้วย {scheme}
+ใครเปิดได้
+เฉพาะผู้เรียนที่ลงทะเบียนแล้ว
+ทุกคน ตราบที่เปิดใช้ตัวอย่างฟรีอยู่
+ยกเลิก
+ชื่อบทเรียนใหม่
+เพิ่มบทเรียน
+ชื่อส่วนใหม่
+เพิ่มส่วน
+เพิ่มบทถอดความ
+วางข้อความที่ตรวจแล้วและมีสิทธิ์ใช้ การบันทึกแบบเว้นว่างจะนำบทถอดความออก ผู้เรียนที่เข้าถึงบทเรียนได้จะอ่านได้ ส่วนผู้ที่ดูตัวอย่างฟรีจะอ่านไม่ได้
+บันทึกบทถอดความ
+จำนวนแหล่งที่มา: {count}
+โปรดระบุฉบับพิมพ์และตำแหน่งที่แน่ชัด เพื่อให้ผู้เรียนตรวจสอบได้ เมื่อฉบับไม่ใช่ฉบับร่างอีกต่อไป แหล่งที่มาจะคงที่ และการแก้ไขให้ทำในฉบับร่างใหม่
+ประเภทแหล่งที่มา
+ชื่อแหล่งที่มา
+ผู้เขียนหรือผู้รวบรวม
+ฉบับพิมพ์หรือเวอร์ชัน
+ตำแหน่งที่แน่ชัด: ซูเราะฮ์และอายะฮ์ หมายเลขหะดีษ หรือหน้า
+บทเรียนใช้ตรงไหน: ย่อหน้าหรือนาที
+ลิงก์ไปยังแหล่งที่มา ถ้ามี
+หมายเหตุเกี่ยวกับบริบทหรือคำแปล ถ้ามี
+เพิ่มแหล่งที่มา
+นำออก
+นำแหล่งที่มานี้ออกจากฉบับร่างใช่ไหม
+เพิ่มส่วนแล้ว
+เพิ่มบทเรียนแล้ว
+บทเรียนนี้เป็นตัวอย่างฟรีแล้ว
+บทเรียนนี้ไม่ใช่ตัวอย่างฟรีอีกต่อไป สิ่งใดในบทเรียนที่เคยเปิดให้ทุกคน ตอนนี้ให้เฉพาะผู้เรียนที่ลงทะเบียนแล้ว
+ไม่มีอะไรเปลี่ยน: เป็นเช่นนี้อยู่แล้ว
+เพิ่มเนื้อหาแล้ว
+เลื่อนแล้ว
+ส่งไปตรวจทานแล้ว ฉบับนี้เปลี่ยนไม่ได้ตราบที่ยังอยู่ที่นั่น
+ฉบับนี้กลับเป็นฉบับร่างแล้วและเปลี่ยนได้
+เริ่มฉบับร่างใหม่แล้ว หมายเลข: {number}
+บันทึกบทถอดความแล้ว
+นำบทถอดความออกแล้ว
+เพิ่มแหล่งที่มาแล้ว
+นำแหล่งที่มาออกแล้ว
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+มีเพียงผู้เขียนหลักสูตรนี้เท่านั้นที่ทำเช่นนั้นได้ ไม่มีอะไรถูกเปลี่ยน
+สิ่งนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่
+ฉบับนี้ไม่ใช่ฉบับร่างอีกต่อไป จึงเปลี่ยนไม่ได้ ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่เพื่อดูว่าฉบับนี้อยู่ในสถานะใด
+ฉบับนี้ไม่ได้อยู่ในสถานะที่หน้านี้แสดงอีกต่อไป ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+โปรดตั้งชื่อ ไม่เกิน {max} อักขระ
+โปรดระบุชื่อที่ผู้เรียนจะเห็น ไม่เกิน {max} อักขระ
+โปรดใส่ลิงก์ของเนื้อหา ลิงก์ต้องขึ้นต้นด้วย {scheme}
+โปรดระบุชื่อแหล่งที่มา ไม่เกิน {max} อักขระ
+ลิงก์ไปยังแหล่งที่มาต้องขึ้นต้นด้วย {scheme} หากไม่มีให้เว้นว่างไว้
+บทถอดความมีได้ไม่เกิน {max} อักขระ ไม่มีอะไรถูกบันทึก
+รายการนี้อยู่ลำดับแรกหรือลำดับสุดท้ายอยู่แล้ว โปรดโหลดหน้านี้ใหม่
+ฉบับต้องมีบทเรียนอย่างน้อยหนึ่งบทก่อนจะส่งไปตรวจทานได้
+หลักสูตรนี้มีฉบับร่างหรือฉบับที่กำลังตรวจทานอยู่แล้ว โปรดโหลดหน้านี้ใหม่เพื่อดู
+หลักสูตรนี้ถูกปลดระวางแล้วและรับฉบับใหม่ไม่ได้
+ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าหน้านี้แสดงอะไรก่อนทำเป็นครั้งที่สอง
+### fil
+Kurikulum
+Bersyon: {number}
+Sine-save…
+Magsimula ng bagong draft mula sa bersyong ito
+Lahat ng nasa bersyong ito ay kinokopya sa isang bagong draft, at kasama nito ang mga presyo. Ang mga mag-aaral na nag-aaral na ay nananatili sa bersyong kinaroroonan nila.
+Ipadala para sa pagsusuri
+Ibalik sa draft
+Naipadala na ang bersyong ito para sa pagsusuri at hindi ito mababago habang naroon. Kapag hindi inaprubahan, maibabalik ito sa draft dito.
+Aprubado na ang bersyong ito at naghihintay na mailathala. Hindi ito mababago.
+Nailathala na at naka-freeze ang bersyong ito, dahil ang pagbabago rito ay magbabago sa hawak na ng mga mag-aaral. Sa bagong draft napupunta ang mga pagbabago.
+Retirado na ang bersyong ito at hindi na mababago.
+Hindi inaprubahan ang bersyong ito. Ibalik ito sa draft para mabago at maipadala muli.
+Naka-off ngayon ang mga libreng preview sa site na ito. Maaari pa ring markahan ang isang aralin bilang libreng preview; hindi ito ipinapakita kaninuman hangga’t hindi naka-on ang mga ito.
+Wala pang bahagi.
+Wala pang aralin sa bahaging ito.
+Iakyat: {title}
+Ibaba: {title}
+Libreng preview
+Mga nilalaman: {count}
+Wala pang nilalaman
+Tingnan gaya ng mag-aaral
+Bukas sa lahat
+Magdagdag ng nilalaman
+Uri ng nilalaman
+Pangalang nakikita ng mga mag-aaral
+Link nito
+Hindi pa maaaring mag-upload ng file dito, kaya link ang hinihingi. Dapat itong magsimula sa {scheme}.
+Sino ang makakapagbukas nito
+Mga naka-enroll na mag-aaral lamang
+Lahat, habang naka-on ang mga libreng preview
+Kanselahin
+Pamagat ng bagong aralin
+Idagdag ang aralin
+Pamagat ng bagong bahagi
+Idagdag ang bahagi
+Magdagdag ng transcript
+I-paste ang tekstong nasuri mo na at may karapatan kang gamitin. Kapag sinave nang walang laman, aalisin ito. Mababasa ito ng mga mag-aaral na may access sa aralin; hindi ito mababasa ng tumitingin sa libreng preview.
+I-save ang transcript
+Mga pinagmulan: {count}
+Banggitin ang edisyon at ang eksaktong lugar, para masuri ito ng mag-aaral. Kapag hindi na draft ang bersyon, nakapirmi na ang mga pinagmulan nito, at sa bagong draft napupunta ang pagtutuwid.
+Uri ng pinagmulan
+Pamagat ng pinagmulan
+May-akda o tagatipon
+Edisyon o bersyon
+Eksaktong lugar: surah at ayah, bilang ng hadith, o pahina
+Kung saan ito ginagamit ng aralin: talata o minuto
+Link sa pinagmulan, kung mayroon
+Mga tala tungkol sa konteksto o salin, kung mayroon
+Idagdag ang pinagmulan
+Alisin
+Alisin ang pinagmulang ito sa draft?
+Naidagdag ang bahagi.
+Naidagdag ang aralin.
+Libreng preview na ngayon ang araling ito.
+Hindi na libreng preview ang araling ito. Anumang nasa loob nito na bukas sa lahat ay para na lamang sa mga naka-enroll na mag-aaral.
+Walang nagbago: ganito na ang sinasabi nito.
+Naidagdag ang nilalaman.
+Nailipat.
+Naipadala para sa pagsusuri. Hindi mababago ang bersyon habang naroon.
+Draft na muli ang bersyon at maaari nang baguhin.
+Nasimulan ang bagong draft. Ang bilang nito: {number}
+Na-save ang transcript.
+Naalis ang transcript.
+Naidagdag ang pinagmulan.
+Naalis ang pinagmulan.
+Mag-sign in muna ulit.
+Ang may-akda lamang ng kursong ito ang makagagawa niyan. Walang nabago.
+Wala na iyon. I-load muli ang pahina.
+Hindi na draft ang bersyong ito, kaya hindi na ito mababago. Walang nabago. I-load muli ang pahina para makita kung nasaan na ito.
+Wala na ang bersyong ito sa kalagayang ipinapakita ng pahinang ito. Walang nabago. I-load muli ang pahina.
+Bigyan ito ng pamagat, sa hindi hihigit sa {max} character.
+Ibigay ang pangalang makikita ng mga mag-aaral, sa hindi hihigit sa {max} character.
+Ibigay ang link nito. Dapat magsimula ang link sa {scheme}.
+Ibigay ang pamagat ng pinagmulan, sa hindi hihigit sa {max} character.
+Dapat magsimula sa {scheme} ang link sa isang pinagmulan. Iwanang walang laman kung wala.
+Hanggang {max} character lamang ang kasya sa transcript. Walang na-save.
+Una o huli na ito sa kinalalagyan nito. I-load muli ang pahina.
+Kailangan ng bersyon ng kahit isang aralin bago ito maipadala para sa pagsusuri.
+May draft na o bersyong sinusuri na ang kursong ito. I-load muli ang pahina para makita ito.
+Retirado na ang kursong ito at hindi na mabibigyan ng bagong bersyon.
+Hindi iyon naitala. Walang nabago.
+Walang makapagsasabi kung na-save iyon. I-load muli ang pahina at tingnan kung ano ang ipinapakita nito bago mo gawin sa ikalawang pagkakataon.
+### uz
+Oʻquv dasturi
+Versiya: {number}
+Saqlanmoqda…
+Shu versiyadan yangi qoralama boshlash
+Bu versiyadagi hamma narsa yangi qoralamaga nusxalanadi, narxlari ham u bilan birga oʻtadi. Oʻqiyotgan oʻquvchilar oʻzlari turgan versiyada qoladi.
+Taqrizga yuborish
+Qoralamaga qaytarish
+Bu versiya taqrizga yuborilgan va u yerda turgan paytda uni oʻzgartirib boʻlmaydi. Agar rad etilsa, uni shu yerda qoralamaga qaytarish mumkin.
+Bu versiya maʼqullangan va nashr etilishini kutmoqda. Uni oʻzgartirib boʻlmaydi.
+Bu versiya nashr etilgan va muzlatilgan, chunki uni oʻzgartirish oʻquvchilarda bor narsani oʻzgartirib yuboradi. Oʻzgarishlar yangi qoralamaga kiritiladi.
+Bu versiya isteʼmoldan chiqarilgan va uni oʻzgartirib boʻlmaydi.
+Bu versiya rad etildi. Oʻzgartirib, qayta yuborish uchun uni qoralamaga qaytaring.
+Bepul koʻrib chiqish hozir bu saytda oʻchirilgan. Darsni baribir bepul koʻrib chiqish deb belgilash mumkin; yoqilmaguncha u hech kimga koʻrsatilmaydi.
+Hali boʻlimlar yoʻq.
+Bu boʻlimda hali darslar yoʻq.
+Yuqoriga koʻchirish: {title}
+Pastga koʻchirish: {title}
+Bepul koʻrib chiqish
+Mazmun soni: {count}
+Hali mazmun yoʻq
+Oʻquvchi koʻzi bilan koʻrish
+Hammaga ochiq
+Mazmun qoʻshish
+Mazmun turi
+Oʻquvchilar koʻradigan nom
+Uning havolasi
+Bu yerga hozircha fayl yuklab boʻlmaydi, shuning uchun havola kerak. U {scheme} bilan boshlanishi shart.
+Kim ocha oladi
+Faqat kursga yozilgan oʻquvchilar
+Hamma, bepul koʻrib chiqish yoqilgan paytda
+Bekor qilish
+Yangi dars sarlavhasi
+Darsni qoʻshish
+Yangi boʻlim sarlavhasi
+Boʻlimni qoʻshish
+Yozma matn qoʻshish
+Oʻzingiz tekshirgan va foydalanishga haqqingiz bor matnni joylang. Boʻsh holda saqlash uni olib tashlaydi. Darsga kirish huquqi bor oʻquvchilar uni oʻqiy oladi; bepul koʻrib chiqishni koʻrayotgan kishi oʻqiy olmaydi.
+Yozma matnni saqlash
+Manbalar soni: {count}
+Oʻquvchi tekshira olishi uchun nashrni va aniq joyni koʻrsating. Versiya qoralama boʻlmay qolgach, uning manbalari qatʼiy belgilanadi va tuzatish yangi qoralamaga kiritiladi.
+Manba turi
+Manba sarlavhasi
+Muallif yoki tuzuvchi
+Nashr yoki versiya
+Aniq joy: sura va oyat, hadis raqami yoki sahifa
+Dars undan qayerda foydalanadi: xatboshi yoki daqiqa
+Manba havolasi, agar boʻlsa
+Kontekst yoki tarjima haqida izohlar, agar boʻlsa
+Manbani qoʻshish
+Olib tashlash
+Bu manba qoralamadan olib tashlansinmi?
+Boʻlim qoʻshildi.
+Dars qoʻshildi.
+Bu dars endi bepul koʻrib chiqish.
+Bu dars endi bepul koʻrib chiqish emas. Undagi hammaga ochiq boʻlgan narsalar endi faqat kursga yozilgan oʻquvchilar uchun.
+Hech narsa oʻzgarmadi: u avvaldan shunday edi.
+Mazmun qoʻshildi.
+Koʻchirildi.
+Taqrizga yuborildi. Versiya u yerda turgan paytda uni oʻzgartirib boʻlmaydi.
+Versiya yana qoralama boʻldi va uni oʻzgartirish mumkin.
+Yangi qoralama boshlandi. Uning raqami: {number}
+Yozma matn saqlandi.
+Yozma matn olib tashlandi.
+Manba qoʻshildi.
+Manba olib tashlandi.
+Avval qayta kiring.
+Buni faqat shu kursning muallifi qila oladi. Hech narsa oʻzgarmadi.
+U endi mavjud emas. Sahifani qayta yuklang.
+Bu versiya endi qoralama emas, shuning uchun uni oʻzgartirib boʻlmaydi. Hech narsa oʻzgarmadi. Uning holatini koʻrish uchun sahifani qayta yuklang.
+Bu versiya endi bu sahifa koʻrsatayotgan holatda emas. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Unga koʻpi bilan {max} ta belgidan iborat sarlavha bering.
+Oʻquvchilar koʻradigan nomni koʻpi bilan {max} ta belgi bilan yozing.
+Uning havolasini kiriting. Havola {scheme} bilan boshlanishi shart.
+Manba sarlavhasini koʻpi bilan {max} ta belgi bilan yozing.
+Manba havolasi {scheme} bilan boshlanishi shart. Agar yoʻq boʻlsa, boʻsh qoldiring.
+Yozma matnga koʻpi bilan {max} ta belgi sigʻadi. Hech narsa saqlanmadi.
+U oʻz joyida allaqachon birinchi yoki oxirgi. Sahifani qayta yuklang.
+Versiyani taqrizga yuborishdan oldin unda kamida bitta dars boʻlishi kerak.
+Bu kursda allaqachon qoralama yoki taqrizdagi versiya bor. Uni koʻrish uchun sahifani qayta yuklang.
+Bu kurs isteʼmoldan chiqarilgan va unga yangi versiya berib boʻlmaydi.
+Bu qayd etilmadi. Hech narsa oʻzgarmadi.
+Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin u nimani koʻrsatayotganiga qarang.
+### kk
+Оқу бағдарламасы
+Нұсқа: {number}
+Сақталуда…
+Осы нұсқадан жаңа жоба бастау
+Бұл нұсқадағы барлық нәрсе жаңа жобаға көшіріледі, бағалары да бірге өтеді. Оқып жатқан оқушылар өздері отырған нұсқада қалады.
+Рецензияға жіберу
+Жобаға қайтару
+Бұл нұсқа рецензияға жіберілген және сонда тұрғанда оны өзгерту мүмкін емес. Егер қабылданбаса, оны осы жерде жобаға қайтаруға болады.
+Бұл нұсқа мақұлданған және жариялануын күтіп тұр. Оны өзгерту мүмкін емес.
+Бұл нұсқа жарияланған және қатырылған, өйткені оны өзгерту оқушыларда бар нәрсені өзгертіп жібереді. Өзгерістер жаңа жобаға енгізіледі.
+Бұл нұсқа қолданыстан шығарылған және оны өзгерту мүмкін емес.
+Бұл нұсқа қабылданбады. Өзгертіп, қайта жіберу үшін оны жобаға қайтарыңыз.
+Тегін алдын ала қарау қазір бұл сайтта өшірулі. Сабақты бәрібір тегін алдын ала қарау деп белгілеуге болады; қосылғанша ол ешкімге көрсетілмейді.
+Әзірге бөлімдер жоқ.
+Бұл бөлімде әзірге сабақтар жоқ.
+Жоғары жылжыту: {title}
+Төмен жылжыту: {title}
+Тегін алдын ала қарау
+Мазмұн саны: {count}
+Әзірге мазмұн жоқ
+Оқушы көзімен қарау
+Барлығына ашық
+Мазмұн қосу
+Мазмұн түрі
+Оқушылар көретін атау
+Оның сілтемесі
+Мұнда әзірге файл жүктеу мүмкін емес, сондықтан сілтеме қажет. Ол {scheme} деп басталуы тиіс.
+Кім аша алады
+Тек курсқа тіркелген оқушылар
+Барлығы, тегін алдын ала қарау қосулы кезде
+Болдырмау
+Жаңа сабақтың тақырыбы
+Сабақты қосу
+Жаңа бөлімнің тақырыбы
+Бөлімді қосу
+Жазбаша мәтін қосу
+Өзіңіз тексерген және пайдалануға құқығыңыз бар мәтінді қойыңыз. Бос күйінде сақтау оны алып тастайды. Сабаққа қол жеткізе алатын оқушылар оны оқи алады; тегін алдын ала қарауды көріп отырған адам оқи алмайды.
+Жазбаша мәтінді сақтау
+Дереккөздер саны: {count}
+Оқушы тексере алуы үшін басылымды және нақты орнын көрсетіңіз. Нұсқа жоба болудан қалған соң оның дереккөздері бекітіледі, ал түзету жаңа жобаға енгізіледі.
+Дереккөз түрі
+Дереккөздің атауы
+Автор немесе құрастырушы
+Басылым немесе нұсқа
+Нақты орны: сүре мен аят, хадис нөмірі немесе бет
+Сабақ оны қай жерде қолданады: абзац немесе минут
+Дереккөзге сілтеме, егер бар болса
+Контекст немесе аударма туралы ескертпелер, егер бар болса
+Дереккөзді қосу
+Алып тастау
+Бұл дереккөзді жобадан алып тастау керек пе?
+Бөлім қосылды.
+Сабақ қосылды.
+Бұл сабақ енді тегін алдын ала қарау.
+Бұл сабақ енді тегін алдын ала қарау емес. Ондағы барлығына ашық болған нәрселер енді тек курсқа тіркелген оқушыларға арналған.
+Ештеңе өзгерген жоқ: ол бұрыннан осылай еді.
+Мазмұн қосылды.
+Жылжытылды.
+Рецензияға жіберілді. Нұсқа сонда тұрғанда оны өзгерту мүмкін емес.
+Нұсқа қайтадан жоба болды және оны өзгертуге болады.
+Жаңа жоба басталды. Оның нөмірі: {number}
+Жазбаша мәтін сақталды.
+Жазбаша мәтін алып тасталды.
+Дереккөз қосылды.
+Дереккөз алып тасталды.
+Алдымен қайта кіріңіз.
+Мұны тек осы курстың авторы ғана істей алады. Ештеңе өзгерген жоқ.
+Ол енді жоқ. Бетті қайта жүктеңіз.
+Бұл нұсқа енді жоба емес, сондықтан оны өзгерту мүмкін емес. Ештеңе өзгерген жоқ. Оның қандай күйде екенін көру үшін бетті қайта жүктеңіз.
+Бұл нұсқа енді осы бет көрсетіп тұрған күйде емес. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Оған ең көбі {max} таңбадан тұратын тақырып беріңіз.
+Оқушылар көретін атауды ең көбі {max} таңбамен жазыңыз.
+Оның сілтемесін енгізіңіз. Сілтеме {scheme} деп басталуы тиіс.
+Дереккөздің атауын ең көбі {max} таңбамен жазыңыз.
+Дереккөзге сілтеме {scheme} деп басталуы тиіс. Егер жоқ болса, бос қалдырыңыз.
+Жазбаша мәтінге ең көбі {max} таңба сыяды. Ештеңе сақталған жоқ.
+Ол өз орнында онсыз да бірінші немесе соңғы. Бетті қайта жүктеңіз.
+Нұсқаны рецензияға жіберу үшін онда кемінде бір сабақ болуы керек.
+Бұл курста жоба немесе рецензиядағы нұсқа бар. Оны көру үшін бетті қайта жүктеңіз.
+Бұл курс қолданыстан шығарылған және оған жаңа нұсқа беру мүмкін емес.
+Бұл жазылмады. Ештеңе өзгерген жоқ.
+Мұның сақталған-сақталмағанын ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын оның не көрсетіп тұрғанын қараңыз.
+### az
+Tədris proqramı
+Versiya: {number}
+Yadda saxlanılır…
+Bu versiyadan yeni qaralama başlat
+Bu versiyadakı hər şey yeni qaralamaya köçürülür, qiymətləri də onunla birlikdə keçir. Artıq oxuyan öyrənənlər olduqları versiyada qalır.
+Rəyə göndər
+Qaralamaya qaytar
+Bu versiya rəyə göndərilib və orada olduğu müddətdə onu dəyişmək olmur. Rədd edilsə, onu burada qaralamaya qaytarmaq olar.
+Bu versiya təsdiqlənib və dərc olunmağı gözləyir. Onu dəyişmək olmur.
+Bu versiya dərc olunub və dondurulub, çünki onu dəyişmək öyrənənlərdə artıq olanı dəyişərdi. Dəyişikliklər yeni qaralamaya daxil edilir.
+Bu versiya istifadədən çıxarılıb və onu dəyişmək olmur.
+Bu versiya rədd edildi. Dəyişib yenidən göndərmək üçün onu qaralamaya qaytarın.
+Pulsuz baxış hazırda bu saytda söndürülüb. Dərsi yenə də pulsuz baxış kimi işarələmək olar; yandırılana qədər o heç kimə göstərilmir.
+Hələ bölmə yoxdur.
+Bu bölmədə hələ dərs yoxdur.
+Yuxarı apar: {title}
+Aşağı apar: {title}
+Pulsuz baxış
+Məzmun sayı: {count}
+Hələ məzmun yoxdur
+Öyrənən kimi bax
+Hamıya açıq
+Məzmun əlavə et
+Məzmunun növü
+Öyrənənlərin gördüyü ad
+Onun keçidi
+Bura hələ fayl yükləmək olmur, ona görə keçid lazımdır. O, {scheme} ilə başlamalıdır.
+Kim aça bilər
+Yalnız kursa yazılmış öyrənənlər
+Hamı, pulsuz baxış yandırılmış olduqda
+Ləğv et
+Yeni dərsin başlığı
+Dərsi əlavə et
+Yeni bölmənin başlığı
+Bölməni əlavə et
+Yazılı mətn əlavə et
+Yoxladığınız və istifadə etməyə hüququnuz olan mətni yapışdırın. Boş saxlamaq onu silir. Dərsə girişi olan öyrənənlər onu oxuya bilər; pulsuz baxışa baxan şəxs oxuya bilməz.
+Yazılı mətni yadda saxla
+Mənbələrin sayı: {count}
+Öyrənənin yoxlaya bilməsi üçün nəşri və dəqiq yeri göstərin. Versiya qaralama olmaqdan çıxdıqdan sonra onun mənbələri sabit qalır və düzəliş yeni qaralamaya daxil edilir.
+Mənbənin növü
+Mənbənin başlığı
+Müəllif və ya tərtibçi
+Nəşr və ya versiya
+Dəqiq yer: surə və ayə, hədis nömrəsi və ya səhifə
+Dərs ondan harada istifadə edir: abzas və ya dəqiqə
+Mənbəyə keçid, əgər varsa
+Kontekst və ya tərcümə haqqında qeydlər, əgər varsa
+Mənbəni əlavə et
+Sil
+Bu mənbə qaralamadan silinsin?
+Bölmə əlavə edildi.
+Dərs əlavə edildi.
+Bu dərs indi pulsuz baxışdır.
+Bu dərs artıq pulsuz baxış deyil. Onun içində hamıya açıq olan hər şey indi yalnız kursa yazılmış öyrənənlər üçündür.
+Heç nə dəyişmədi: o artıq belə idi.
+Məzmun əlavə edildi.
+Yeri dəyişdirildi.
+Rəyə göndərildi. Versiya orada olduğu müddətdə onu dəyişmək olmur.
+Versiya yenidən qaralamadır və onu dəyişmək olar.
+Yeni qaralama başladıldı. Onun nömrəsi: {number}
+Yazılı mətn yadda saxlanıldı.
+Yazılı mətn silindi.
+Mənbə əlavə edildi.
+Mənbə silindi.
+Əvvəlcə yenidən daxil olun.
+Bunu yalnız bu kursun müəllifi edə bilər. Heç nə dəyişmədi.
+O artıq yoxdur. Səhifəni yenidən yükləyin.
+Bu versiya artıq qaralama deyil, ona görə onu dəyişmək olmur. Heç nə dəyişmədi. Onun hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.
+Bu versiya artıq bu səhifənin göstərdiyi vəziyyətdə deyil. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Ona ən çoxu {max} simvoldan ibarət başlıq verin.
+Öyrənənlərin görəcəyi adı ən çoxu {max} simvolla yazın.
+Onun keçidini daxil edin. Keçid {scheme} ilə başlamalıdır.
+Mənbənin başlığını ən çoxu {max} simvolla yazın.
+Mənbəyə keçid {scheme} ilə başlamalıdır. Əgər yoxdursa, boş saxlayın.
+Yazılı mətnə ən çoxu {max} simvol sığır. Heç nə yadda saxlanılmadı.
+O, olduğu yerdə artıq birinci və ya sonuncudur. Səhifəni yenidən yükləyin.
+Versiyanı rəyə göndərməzdən əvvəl onda ən azı bir dərs olmalıdır.
+Bu kursun artıq qaralaması və ya rəydə olan versiyası var. Onu görmək üçün səhifəni yenidən yükləyin.
+Bu kurs istifadədən çıxarılıb və ona yeni versiya vermək olmur.
+Bu qeydə alınmadı. Heç nə dəyişmədi.
+Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl onun nə göstərdiyinə baxın.
+### tg
+Барномаи таълимӣ
+Нусха: {number}
+Нигоҳ дошта мешавад…
+Оғози сиёҳнависи нав аз ин нусха
+Ҳама чизи ин нусха ба сиёҳнависи нав нусхабардорӣ мешавад ва нархҳояш низ ҳамроҳаш мегузаранд. Хонандагоне, ки аллакай меомӯзанд, дар нусхаи худ мемонанд.
+Фиристодан барои бознигарӣ
+Баргардондан ба сиёҳнавис
+Ин нусха барои бознигарӣ фиристода шудааст ва то он ҷо аст, онро тағйир додан мумкин нест. Агар рад шавад, онро дар ин ҷо ба сиёҳнавис баргардондан мумкин аст.
+Ин нусха тасдиқ шудааст ва мунтазири нашр аст. Онро тағйир додан мумкин нест.
+Ин нусха нашр шудааст ва собит карда шудааст, зеро тағйир додани он чизеро, ки хонандагон аллакай доранд, тағйир медиҳад. Тағйирот ба сиёҳнависи нав ворид мешавад.
+Ин нусха аз истифода бароварда шудааст ва онро тағйир додан мумкин нест.
+Ин нусха рад шуд. Барои тағйир додан ва дубора фиристодан онро ба сиёҳнавис баргардонед.
+Пешнамоиши ройгон ҳоло дар ин сомона хомӯш аст. Дарсро ба ҳар ҳол ҳамчун пешнамоиши ройгон қайд кардан мумкин аст; то фаъол нашавад, он ба ҳеҷ кас нишон дода намешавад.
+Ҳанӯз боб нест.
+Дар ин боб ҳанӯз дарс нест.
+Ба боло бурдан: {title}
+Ба поён бурдан: {title}
+Пешнамоиши ройгон
+Шумораи мӯҳтаво: {count}
+Ҳанӯз мӯҳтаво нест
+Чун омӯзанда дидан
+Барои ҳама кушода
+Илова кардани мӯҳтаво
+Навъи мӯҳтаво
+Номе, ки хонандагон мебинанд
+Пайванди он
+Дар ин ҷо ҳанӯз файл бор кардан мумкин нест, бинобар ин пайванд лозим аст. Он бояд бо {scheme} оғоз шавад.
+Кӣ кушода метавонад
+Танҳо хонандагони ба курс сабти ном шуда
+Ҳама, то пешнамоиши ройгон фаъол аст
+Бекор кардан
+Унвони дарси нав
+Илова кардани дарс
+Унвони боби нав
+Илова кардани боб
+Илова кардани матни хаттӣ
+Матнеро гузоред, ки онро санҷидаед ва ҳаққи истифодаашро доред. Холӣ нигоҳ доштан онро хориҷ мекунад. Хонандагоне, ки ба дарс дастрасӣ доранд, онро хонда метавонанд; касе, ки пешнамоиши ройгонро мебинад, хонда наметавонад.
+Нигоҳ доштани матни хаттӣ
+Шумораи манбаъҳо: {count}
+Нашр ва ҷойи дақиқро нишон диҳед, то хонанда онро санҷида тавонад. Вақте ки нусха дигар сиёҳнавис нест, манбаъҳои он собит мешаванд ва ислоҳ ба сиёҳнависи нав ворид мешавад.
+Навъи манбаъ
+Унвони манбаъ
+Муаллиф ё мураттиб
+Нашр ё нусха
+Ҷойи дақиқ: сура ва оят, рақами ҳадис ё саҳифа
+Дарс онро дар куҷо истифода мебарад: сарсатр ё дақиқа
+Пайванд ба манбаъ, агар бошад
+Қайдҳо дар бораи замина ё тарҷума, агар бошанд
+Илова кардани манбаъ
+Хориҷ кардан
+Ин манбаъ аз сиёҳнавис хориҷ карда шавад?
+Боб илова шуд.
+Дарс илова шуд.
+Ин дарс акнун пешнамоиши ройгон аст.
+Ин дарс дигар пешнамоиши ройгон нест. Ҳар чизе дар он, ки барои ҳама кушода буд, акнун танҳо барои хонандагони ба курс сабти ном шуда аст.
+Чизе тағйир наёфт: он аллакай ҳамин тавр буд.
+Мӯҳтаво илова шуд.
+Ҷояш иваз шуд.
+Барои бознигарӣ фиристода шуд. То нусха он ҷо аст, онро тағйир додан мумкин нест.
+Нусха боз сиёҳнавис шуд ва онро тағйир додан мумкин аст.
+Сиёҳнависи нав оғоз шуд. Рақами он: {number}
+Матни хаттӣ нигоҳ дошта шуд.
+Матни хаттӣ хориҷ карда шуд.
+Манбаъ илова шуд.
+Манбаъ хориҷ карда шуд.
+Аввал аз нав ворид шавед.
+Инро танҳо муаллифи ҳамин курс карда метавонад. Чизе тағйир наёфт.
+Он дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.
+Ин нусха дигар сиёҳнавис нест, бинобар ин онро тағйир додан мумкин нест. Чизе тағйир наёфт. Барои дидани ҳолати он саҳифаро аз нав бор кунед.
+Ин нусха дигар дар ҳолате нест, ки ин саҳифа нишон медиҳад. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Ба он унвоне диҳед, ки на бештар аз {max} аломат дошта бошад.
+Номеро, ки хонандагон мебинанд, на бештар аз {max} аломат нависед.
+Пайванди онро ворид кунед. Пайванд бояд бо {scheme} оғоз шавад.
+Унвони манбаъро на бештар аз {max} аломат нависед.
+Пайванд ба манбаъ бояд бо {scheme} оғоз шавад. Агар набошад, холӣ гузоред.
+Матни хаттӣ на бештар аз {max} аломат мегунҷонад. Чизе нигоҳ дошта нашуд.
+Он дар ҷойи худ аллакай якум ё охирин аст. Саҳифаро аз нав бор кунед.
+Нусха пеш аз фиристодан барои бознигарӣ бояд ҳадди ақал як дарс дошта бошад.
+Ин курс аллакай сиёҳнавис ё нусхаи дар бознигарӣ дорад. Барои дидани он саҳифаро аз нав бор кунед.
+Ин курс аз истифода бароварда шудааст ва ба он нусхаи нав додан мумкин нест.
+Ин сабт нашуд. Чизе тағйир наёфт.
+Ҳеҷ кас гуфта наметавонад, ки ин нигоҳ дошта шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм иҷро кардан бинед, ки он чӣ нишон медиҳад.
+### ky
+Окуу программасы
+Версия: {number}
+Сакталууда…
+Ушул версиядан жаңы каралама баштоо
+Бул версиядагы бардык нерсе жаңы караламага көчүрүлөт, баалары да аны менен кошо өтөт. Окуп жаткан окуучулар өздөрү турган версияда калат.
+Рецензияга жөнөтүү
+Караламага кайтаруу
+Бул версия рецензияга жөнөтүлгөн жана ал жакта турганда аны өзгөртүүгө болбойт. Эгер четке кагылса, аны ушул жерден караламага кайтарса болот.
+Бул версия жактырылган жана жарыяланышын күтүп турат. Аны өзгөртүүгө болбойт.
+Бул версия жарыяланган жана тоңдурулган, анткени аны өзгөртүү окуучуларда бар нерсени өзгөртүп коймок. Өзгөртүүлөр жаңы караламага киргизилет.
+Бул версия колдонуудан чыгарылган жана аны өзгөртүүгө болбойт.
+Бул версия четке кагылды. Өзгөртүп, кайра жөнөтүү үчүн аны караламага кайтарыңыз.
+Акысыз алдын ала көрүү азыр бул сайтта өчүрүлгөн. Сабакты баары бир акысыз алдын ала көрүү деп белгилесе болот; күйгүзүлмөйүнчө ал эч кимге көрсөтүлбөйт.
+Азырынча бөлүмдөр жок.
+Бул бөлүмдө азырынча сабактар жок.
+Өйдө жылдыруу: {title}
+Ылдый жылдыруу: {title}
+Акысыз алдын ала көрүү
+Мазмундун саны: {count}
+Азырынча мазмун жок
+Окуучунун көзү менен көрүү
+Баарына ачык
+Мазмун кошуу
+Мазмундун түрү
+Окуучулар көрө турган аталыш
+Анын шилтемеси
+Бул жерге азырынча файл жүктөөгө болбойт, ошондуктан шилтеме керек. Ал {scheme} менен башталышы керек.
+Ким ача алат
+Курска катталган окуучулар гана
+Баары, акысыз алдын ала көрүү күйгүзүлүп турганда
+Жокко чыгаруу
+Жаңы сабактын аталышы
+Сабакты кошуу
+Жаңы бөлүмдүн аталышы
+Бөлүмдү кошуу
+Жазуу түрүндөгү текст кошуу
+Өзүңүз текшерген жана колдонууга укугуңуз бар текстти коюңуз. Бош бойдон сактоо аны алып салат. Сабакка кире алган окуучулар аны окуй алат; акысыз алдын ала көрүүнү карап жаткан адам окуй албайт.
+Жазуу түрүндөгү текстти сактоо
+Булактардын саны: {count}
+Окуучу текшере алышы үчүн басылышын жана так ордун көрсөтүңүз. Версия каралама болбой калгандан кийин анын булактары бекитилет, ал эми оңдоо жаңы караламага киргизилет.
+Булактын түрү
+Булактын аталышы
+Автор же түзүүчү
+Басылыш же версия
+Так орду: сүрө жана аят, хадистин номери же бет
+Сабак аны кайсы жерде колдонот: абзац же мүнөт
+Булакка шилтеме, эгер бар болсо
+Контекст же котормо жөнүндө эскертүүлөр, эгер бар болсо
+Булакты кошуу
+Алып салуу
+Бул булак караламадан алып салынсынбы?
+Бөлүм кошулду.
+Сабак кошулду.
+Бул сабак эми акысыз алдын ала көрүү.
+Бул сабак эми акысыз алдын ала көрүү эмес. Андагы баарына ачык болгон нерселер эми курска катталган окуучулар үчүн гана.
+Эч нерсе өзгөргөн жок: ал мурдатан эле ушундай болчу.
+Мазмун кошулду.
+Жылдырылды.
+Рецензияга жөнөтүлдү. Версия ал жакта турганда аны өзгөртүүгө болбойт.
+Версия кайрадан каралама болду жана аны өзгөртсө болот.
+Жаңы каралама башталды. Анын номери: {number}
+Жазуу түрүндөгү текст сакталды.
+Жазуу түрүндөгү текст алып салынды.
+Булак кошулду.
+Булак алып салынды.
+Адегенде кайра кириңиз.
+Муну ушул курстун автору гана жасай алат. Эч нерсе өзгөргөн жок.
+Ал эми жок. Баракты кайра жүктөңүз.
+Бул версия эми каралама эмес, ошондуктан аны өзгөртүүгө болбойт. Эч нерсе өзгөргөн жок. Анын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.
+Бул версия эми бул барак көрсөтүп турган абалда эмес. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Ага эң көп дегенде {max} белгиден турган аталыш бериңиз.
+Окуучулар көрө турган аталышты эң көп дегенде {max} белги менен жазыңыз.
+Анын шилтемесин киргизиңиз. Шилтеме {scheme} менен башталышы керек.
+Булактын аталышын эң көп дегенде {max} белги менен жазыңыз.
+Булакка шилтеме {scheme} менен башталышы керек. Эгер жок болсо, бош калтырыңыз.
+Жазуу түрүндөгү текстке эң көп дегенде {max} белги батат. Эч нерсе сакталган жок.
+Ал өз ордунда ансыз деле биринчи же акыркы. Баракты кайра жүктөңүз.
+Версияны рецензияга жөнөтүүдөн мурун анда жок дегенде бир сабак болушу керек.
+Бул курста каралама же рецензиядагы версия бар. Аны көрүү үчүн баракты кайра жүктөңүз.
+Бул курс колдонуудан чыгарылган жана ага жаңы версия берүүгө болбойт.
+Бул жазылган жок. Эч нерсе өзгөргөн жок.
+Мунун сакталганын же сакталбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасаардан мурда анын эмнени көрсөтүп турганын караңыз.
+### tk
+Okuw meýilnamasy
+Wersiýa: {number}
+Saklanýar…
+Şu wersiýadan täze garalama başla
+Bu wersiýadaky ähli zat täze garalama göçürilýär, bahalary hem onuň bilen bile geçýär. Eýýäm okaýan okuwçylar öz duran wersiýasynda galýar.
+Syna iber
+Garalama gaýtar
+Bu wersiýa syna iberilen we ol şol ýerde durka ony üýtgedip bolmaýar. Eger makullanmasa, ony şu ýerde garalama gaýtaryp bolýar.
+Bu wersiýa tassyklanan we çap edilmegine garaşýar. Ony üýtgedip bolmaýar.
+Bu wersiýa çap edilen we doňdurylan, sebäbi ony üýtgetmek okuwçylarda eýýäm bar zady üýtgederdi. Üýtgeşmeler täze garalama girizilýär.
+Bu wersiýa ulanyşdan aýrylan we ony üýtgedip bolmaýar.
+Bu wersiýa makullanmady. Üýtgedip, täzeden ibermek üçin ony garalama gaýtaryň.
+Mugt deslapky syn häzir bu saýtda öçürilen. Sapagy şonda-da mugt deslapky syn diýip bellemek bolýar; ol açylýança hiç kime görkezilmeýär.
+Entek bölüm ýok.
+Bu bölümde entek sapak ýok.
+Ýokaryk süýşür: {title}
+Aşak süýşür: {title}
+Mugt deslapky syn
+Mazmun sany: {count}
+Entek mazmun ýok
+Okuwçynyň gözi bilen görmek
+Hemmelere açyk
+Mazmun goş
+Mazmunyň görnüşi
+Okuwçylaryň görýän ady
+Onuň baglanyşygy
+Bu ýere entek faýl ýükläp bolmaýar, şonuň üçin baglanyşyk gerek. Ol {scheme} bilen başlamaly.
+Kim açyp bilýär
+Diňe kursa ýazylan okuwçylar
+Hemmeler, mugt deslapky syn açyk durka
+Ýatyrmak
+Täze sapagyň ady
+Sapagy goş
+Täze bölümiň ady
+Bölümi goş
+Ýazuw tekstini goş
+Özüňiz barlan we ulanmaga hukugyňyz bar bolan teksti goýuň. Boş görnüşde saklamak ony aýyrýar. Sapaga girip bilýän okuwçylar ony okap bilýär; mugt deslapky syna seredýän adam okap bilmeýär.
+Ýazuw tekstini sakla
+Çeşmeleriň sany: {count}
+Okuwçy barlap biler ýaly neşiri we takyk ýerini görkeziň. Wersiýa garalama bolmagyny bes edenden soň onuň çeşmeleri üýtgewsiz galýar we düzediş täze garalama girizilýär.
+Çeşmäniň görnüşi
+Çeşmäniň ady
+Awtor ýa-da düzüji
+Neşir ýa-da wersiýa
+Takyk ýeri: süre we aýat, hadys belgisi ýa-da sahypa
+Sapak ony nirede ulanýar: abzas ýa-da minut
+Çeşmä baglanyşyk, eger bar bolsa
+Kontekst ýa-da terjime barada bellikler, eger bar bolsa
+Çeşmäni goş
+Aýyr
+Bu çeşme garalamadan aýrylsynmy?
+Bölüm goşuldy.
+Sapak goşuldy.
+Bu sapak indi mugt deslapky syn.
+Bu sapak indi mugt deslapky syn däl. Onuň içinde hemmelere açyk bolan zatlar indi diňe kursa ýazylan okuwçylar üçin.
+Hiç zat üýtgemedi: ol öňden hem şeýledi.
+Mazmun goşuldy.
+Süýşürildi.
+Syna iberildi. Wersiýa şol ýerde durka ony üýtgedip bolmaýar.
+Wersiýa ýene garalama boldy we ony üýtgedip bolýar.
+Täze garalama başlandy. Onuň belgisi: {number}
+Ýazuw teksti saklandy.
+Ýazuw teksti aýryldy.
+Çeşme goşuldy.
+Çeşme aýryldy.
+Ilki täzeden giriň.
+Muny diňe şu kursuň awtory edip biler. Hiç zat üýtgemedi.
+Ol indi ýok. Sahypany täzeden ýükläň.
+Bu wersiýa indi garalama däl, şonuň üçin ony üýtgedip bolmaýar. Hiç zat üýtgemedi. Onuň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.
+Bu wersiýa indi bu sahypanyň görkezýän ýagdaýynda däl. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Oňa iň köp {max} nyşandan ybarat at beriň.
+Okuwçylaryň görjek adyny iň köp {max} nyşan bilen ýazyň.
+Onuň baglanyşygyny giriziň. Baglanyşyk {scheme} bilen başlamaly.
+Çeşmäniň adyny iň köp {max} nyşan bilen ýazyň.
+Çeşmä baglanyşyk {scheme} bilen başlamaly. Eger ýok bolsa, boş goýuň.
+Ýazuw tekstine iň köp {max} nyşan sygýar. Hiç zat saklanmady.
+Ol öz ýerinde eýýäm birinji ýa-da iň soňky. Sahypany täzeden ýükläň.
+Wersiýany syna ibermezden öň onda iň azyndan bir sapak bolmaly.
+Bu kursuň eýýäm garalamasy ýa-da syndaky wersiýasy bar. Ony görmek üçin sahypany täzeden ýükläň.
+Bu kurs ulanyşdan aýrylan we oňa täze wersiýa berip bolmaýar.
+Bu ýazylmady. Hiç zat üýtgemedi.
+Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň onuň näme görkezýändigine serediň.
+### ta
+பாடத்திட்டம்
+பதிப்பு: {number}
+சேமிக்கப்படுகிறது…
+இந்தப் பதிப்பிலிருந்து புதிய வரைவைத் தொடங்கு
+இந்தப் பதிப்பில் உள்ள அனைத்தும் புதிய வரைவுக்கு நகலெடுக்கப்படும்; அதன் விலைகளும் உடன் வரும். ஏற்கனவே படித்துக்கொண்டிருக்கும் கற்பவர்கள் தாங்கள் இருக்கும் பதிப்பிலேயே தொடர்வார்கள்.
+மதிப்பாய்வுக்கு அனுப்பு
+வரைவுக்குத் திருப்பு
+இந்தப் பதிப்பு மதிப்பாய்வுக்கு அனுப்பப்பட்டுள்ளது; அது அங்கே இருக்கும் வரை மாற்ற முடியாது. அது நிராகரிக்கப்பட்டால், இங்கே அதை வரைவுக்குத் திருப்பலாம்.
+இந்தப் பதிப்பு அங்கீகரிக்கப்பட்டு வெளியீட்டுக்காகக் காத்திருக்கிறது. இதை மாற்ற முடியாது.
+இந்தப் பதிப்பு வெளியிடப்பட்டு உறைநிலையில் உள்ளது, ஏனெனில் இதை மாற்றினால் கற்பவர்களிடம் ஏற்கனவே உள்ளது மாறிவிடும். மாற்றங்கள் புதிய வரைவில் சேரும்.
+இந்தப் பதிப்பு ஓய்வுபெற்றது; இதை மாற்ற முடியாது.
+இந்தப் பதிப்பு நிராகரிக்கப்பட்டது. மாற்றி மீண்டும் அனுப்ப இதை வரைவுக்குத் திருப்புங்கள்.
+இலவச முன்னோட்டங்கள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன. ஒரு பாடத்தை இலவச முன்னோட்டமாகக் குறிக்க இன்னும் முடியும்; அவை இயக்கப்படும் வரை அது யாருக்கும் காட்டப்படாது.
+இன்னும் பிரிவுகள் இல்லை.
+இந்தப் பிரிவில் இன்னும் பாடங்கள் இல்லை.
+மேலே நகர்த்து: {title}
+கீழே நகர்த்து: {title}
+இலவச முன்னோட்டம்
+உள்ளடக்கங்கள்: {count}
+இன்னும் உள்ளடக்கம் இல்லை
+கற்பவர் பார்ப்பது போலப் பார்
+அனைவருக்கும் திறந்தது
+உள்ளடக்கம் சேர்
+உள்ளடக்க வகை
+கற்பவர்கள் பார்க்கும் பெயர்
+அதன் இணைப்பு
+இங்கே இன்னும் கோப்புகளைப் பதிவேற்ற முடியாது, எனவே இணைப்பு தேவை. அது {scheme} என்று தொடங்க வேண்டும்.
+யார் திறக்கலாம்
+பாடநெறியில் சேர்ந்த கற்பவர்கள் மட்டும்
+அனைவரும், இலவச முன்னோட்டங்கள் இயக்கத்தில் இருக்கும் வரை
+ரத்து செய்
+புதிய பாடத்தின் தலைப்பு
+பாடத்தைச் சேர்
+புதிய பிரிவின் தலைப்பு
+பிரிவைச் சேர்
+எழுத்துப் படிவம் சேர்
+நீங்கள் சரிபார்த்த, பயன்படுத்த உரிமை உள்ள உரையை ஒட்டுங்கள். வெறுமையாகச் சேமித்தால் அது நீக்கப்படும். பாடத்தை அணுகக்கூடிய கற்பவர்கள் இதைப் படிக்கலாம்; இலவச முன்னோட்டத்தைப் பார்ப்பவர் படிக்க முடியாது.
+எழுத்துப் படிவத்தைச் சேமி
+ஆதாரங்கள்: {count}
+கற்பவர் சரிபார்க்கும் வகையில் பதிப்பையும் துல்லியமான இடத்தையும் குறிப்பிடுங்கள். பதிப்பு இனி வரைவு அல்ல என்றானதும் அதன் ஆதாரங்கள் நிலையாகிவிடும்; திருத்தம் புதிய வரைவில் சேரும்.
+ஆதார வகை
+ஆதாரத்தின் தலைப்பு
+ஆசிரியர் அல்லது தொகுப்பாளர்
+வெளியீடு அல்லது பதிப்பு
+துல்லியமான இடம்: சூரா மற்றும் ஆயத், ஹதீஸ் எண், அல்லது பக்கம்
+பாடம் இதை எங்கே பயன்படுத்துகிறது: பத்தி அல்லது நிமிடம்
+ஆதாரத்துக்கான இணைப்பு, இருந்தால்
+சூழல் அல்லது மொழிபெயர்ப்பு பற்றிய குறிப்புகள், இருந்தால்
+ஆதாரத்தைச் சேர்
+நீக்கு
+இந்த ஆதாரத்தை வரைவிலிருந்து நீக்கவா?
+பிரிவு சேர்க்கப்பட்டது.
+பாடம் சேர்க்கப்பட்டது.
+இந்தப் பாடம் இப்போது இலவச முன்னோட்டம்.
+இந்தப் பாடம் இனி இலவச முன்னோட்டம் அல்ல. அதில் அனைவருக்கும் திறந்திருந்தவை இப்போது பாடநெறியில் சேர்ந்த கற்பவர்களுக்கு மட்டுமே.
+எதுவும் மாறவில்லை: அது ஏற்கெனவே இதையே சொன்னது.
+உள்ளடக்கம் சேர்க்கப்பட்டது.
+நகர்த்தப்பட்டது.
+மதிப்பாய்வுக்கு அனுப்பப்பட்டது. பதிப்பு அங்கே இருக்கும் வரை அதை மாற்ற முடியாது.
+பதிப்பு மீண்டும் வரைவாகிவிட்டது; அதை மாற்றலாம்.
+புதிய வரைவு தொடங்கப்பட்டது. அதன் எண்: {number}
+எழுத்துப் படிவம் சேமிக்கப்பட்டது.
+எழுத்துப் படிவம் நீக்கப்பட்டது.
+ஆதாரம் சேர்க்கப்பட்டது.
+ஆதாரம் நீக்கப்பட்டது.
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+இந்தப் பாடநெறியின் ஆசிரியர் மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
+அது இப்போது இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பதிப்பு இனி வரைவு அல்ல, எனவே இதை மாற்ற முடியாது. எதுவும் மாற்றப்படவில்லை. அது எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பதிப்பு இனி இந்தப் பக்கம் காட்டும் நிலையில் இல்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இதற்கு அதிகபட்சம் {max} எழுத்துகளில் ஒரு தலைப்பு கொடுங்கள்.
+கற்பவர்கள் பார்க்கப்போகும் பெயரை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.
+அதன் இணைப்பைக் கொடுங்கள். இணைப்பு {scheme} என்று தொடங்க வேண்டும்.
+ஆதாரத்தின் தலைப்பை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.
+ஆதாரத்துக்கான இணைப்பு {scheme} என்று தொடங்க வேண்டும். இல்லையென்றால் வெறுமையாக விடுங்கள்.
+எழுத்துப் படிவத்தில் அதிகபட்சம் {max} எழுத்துகள் இடம்பெறலாம். எதுவும் சேமிக்கப்படவில்லை.
+அது இருக்கும் இடத்தில் ஏற்கனவே முதலாவது அல்லது கடைசியாக உள்ளது. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+மதிப்பாய்வுக்கு அனுப்பும் முன் பதிப்பில் குறைந்தது ஒரு பாடம் இருக்க வேண்டும்.
+இந்தப் பாடநெறிக்கு ஏற்கனவே ஒரு வரைவு அல்லது மதிப்பாய்வில் உள்ள பதிப்பு இருக்கிறது. அதைப் பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பாடநெறி ஓய்வுபெற்றது; இதற்குப் புதிய பதிப்பு வழங்க முடியாது.
+அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது சேமிக்கப்பட்டதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாவது முறை செய்யும் முன் அது என்ன காட்டுகிறது என்று பாருங்கள்.
+### ne
+पाठ्यक्रम
+संस्करण: {number}
+सुरक्षित गरिँदै छ…
+यो संस्करणबाट नयाँ मस्यौदा सुरु गर्नुहोस्
+यो संस्करणमा भएका सबै कुरा नयाँ मस्यौदामा प्रतिलिपि हुन्छन्, र यसका मूल्यहरू पनि सँगै जान्छन्। पहिल्यै पढिरहेका सिकारुहरू आफू भएकै संस्करणमा रहन्छन्।
+समीक्षाका लागि पठाउनुहोस्
+मस्यौदामा फर्काउनुहोस्
+यो संस्करण समीक्षाका लागि पठाइएको छ र त्यहाँ रहुन्जेल फेर्न सकिँदैन। अस्वीकृत भएमा यसलाई यहीँबाट मस्यौदामा फर्काउन सकिन्छ।
+यो संस्करण स्वीकृत भएको छ र प्रकाशनको प्रतीक्षामा छ। यसलाई फेर्न सकिँदैन।
+यो संस्करण प्रकाशित र स्थिर गरिएको छ, किनभने यसलाई फेर्दा सिकारुहरूसँग पहिल्यै भएको कुरा फेरिन्छ। परिवर्तनहरू नयाँ मस्यौदामा जान्छन्।
+यो संस्करण सेवाबाट हटाइएको छ र फेर्न सकिँदैन।
+यो संस्करण अस्वीकृत भयो। फेरेर पुनः पठाउन यसलाई मस्यौदामा फर्काउनुहोस्।
+निःशुल्क पूर्वावलोकन अहिले यो साइटमा बन्द गरिएको छ। पाठलाई अझै पनि निःशुल्क पूर्वावलोकनका रूपमा चिह्न लगाउन सकिन्छ; खुला नगरिएसम्म त्यो कसैलाई देखाइँदैन।
+अहिलेसम्म कुनै खण्ड छैन।
+यो खण्डमा अहिलेसम्म कुनै पाठ छैन।
+माथि सार्नुहोस्: {title}
+तल सार्नुहोस्: {title}
+निःशुल्क पूर्वावलोकन
+सामग्री सङ्ख्या: {count}
+अहिलेसम्म सामग्री छैन
+सिकारुले जस्तै हेर्नुहोस्
+सबैका लागि खुला
+सामग्री थप्नुहोस्
+सामग्रीको प्रकार
+सिकारुहरूले देख्ने नाम
+यसको लिङ्क
+यहाँ अझै फाइल अपलोड गर्न सकिँदैन, त्यसैले लिङ्क चाहिन्छ। त्यो {scheme} बाट सुरु हुनुपर्छ।
+कसले खोल्न सक्छ
+भर्ना भएका सिकारुहरू मात्र
+सबै जना, निःशुल्क पूर्वावलोकन खुला रहुन्जेल
+रद्द गर्नुहोस्
+नयाँ पाठको शीर्षक
+पाठ थप्नुहोस्
+नयाँ खण्डको शीर्षक
+खण्ड थप्नुहोस्
+लिखित पाठ थप्नुहोस्
+तपाईंले जाँचेको र प्रयोग गर्ने अधिकार भएको पाठ टाँस्नुहोस्। खाली सुरक्षित गर्दा त्यो हट्छ। पाठमा पहुँच भएका सिकारुहरूले यो पढ्न सक्छन्; निःशुल्क पूर्वावलोकन हेरिरहेको व्यक्तिले सक्दैन।
+लिखित पाठ सुरक्षित गर्नुहोस्
+स्रोत सङ्ख्या: {count}
+सिकारुले जाँच्न सकोस् भनेर संस्करण र ठ्याक्कै स्थान उल्लेख गर्नुहोस्। संस्करण मस्यौदा नरहेपछि यसका स्रोतहरू स्थिर हुन्छन्, र सच्याइएको कुरा नयाँ मस्यौदामा जान्छ।
+स्रोतको प्रकार
+स्रोतको शीर्षक
+लेखक वा सङ्कलक
+प्रकाशन वा संस्करण
+ठ्याक्कै स्थान: सूरा र आयत, हदीस नम्बर, वा पृष्ठ
+पाठले यसलाई कहाँ प्रयोग गर्छ: अनुच्छेद वा मिनेट
+स्रोतको लिङ्क, भएमा
+सन्दर्भ वा अनुवादबारे टिप्पणी, भएमा
+स्रोत थप्नुहोस्
+हटाउनुहोस्
+यो स्रोत मस्यौदाबाट हटाउने हो?
+खण्ड थपियो।
+पाठ थपियो।
+यो पाठ अब निःशुल्क पूर्वावलोकन हो।
+यो पाठ अब निःशुल्क पूर्वावलोकन होइन। यसमा सबैका लागि खुला रहेका कुरा अब भर्ना भएका सिकारुहरूका लागि मात्र हुन्।
+केही फेरिएन: यसले पहिल्यै यही भनेको थियो।
+सामग्री थपियो।
+सारियो।
+समीक्षाका लागि पठाइयो। संस्करण त्यहाँ रहुन्जेल फेर्न सकिँदैन।
+संस्करण फेरि मस्यौदा भयो र फेर्न सकिन्छ।
+नयाँ मस्यौदा सुरु भयो। यसको नम्बर: {number}
+लिखित पाठ सुरक्षित भयो।
+लिखित पाठ हटाइयो।
+स्रोत थपियो।
+स्रोत हटाइयो।
+पहिले फेरि साइन इन गर्नुहोस्।
+त्यो यस कोर्सका लेखकले मात्र गर्न सक्नुहुन्छ। केही फेरिएन।
+त्यो अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो संस्करण अब मस्यौदा होइन, त्यसैले फेर्न सकिँदैन। केही फेरिएन। यो कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+यो संस्करण अब यो पृष्ठले देखाएको अवस्थामा छैन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यसलाई बढीमा {max} अक्षरको शीर्षक दिनुहोस्।
+सिकारुहरूले देख्ने नाम बढीमा {max} अक्षरमा लेख्नुहोस्।
+यसको लिङ्क दिनुहोस्। लिङ्क {scheme} बाट सुरु हुनुपर्छ।
+स्रोतको शीर्षक बढीमा {max} अक्षरमा लेख्नुहोस्।
+स्रोतको लिङ्क {scheme} बाट सुरु हुनुपर्छ। नभएमा खाली छोड्नुहोस्।
+लिखित पाठमा बढीमा {max} अक्षर अटाउँछन्। केही सुरक्षित भएन।
+यो आफ्नो ठाउँमा पहिल्यै पहिलो वा अन्तिम छ। पृष्ठ फेरि लोड गर्नुहोस्।
+समीक्षाका लागि पठाउनुअघि संस्करणमा कम्तीमा एउटा पाठ हुनुपर्छ।
+यो पाठ्यक्रमको पहिल्यै एउटा मस्यौदा वा समीक्षामा रहेको संस्करण छ। त्यो हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+यो पाठ्यक्रम सेवाबाट हटाइएको छ र यसलाई नयाँ संस्करण दिन सकिँदैन।
+त्यो अभिलेख भएन। केही फेरिएन।
+त्यो सुरक्षित भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि त्यसले के देखाउँछ हेर्नुहोस्।
