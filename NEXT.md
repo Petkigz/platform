@@ -13012,3 +13012,93 @@ started: recitation correction, native apps, push notifications.
   still English and still prints the database's sentence. The sentence
   on `/teach` that links here (`teach.nEarnings`) still says "nothing is
   paid out yet" whether or not payouts are on.
+- **Finance's payout desk, in the reader's language (2026-11-30).**
+  `/admin/payouts`: what is owed to teachers, the requests waiting, the
+  three things finance does with one (record it as paid, record that it
+  did not go through, cancel it), the refund hold, and the route
+  `/api/admin/payouts`.
+  *What was wrong.* The page was English for every reader, with amounts
+  and dates written the English way. When the queue could not be read the
+  page threw, and finance got the site's error page; when what is owed
+  could not be read that whole part was left out and nothing said so; a
+  hold that was not answered was drawn as 14 days. A request was called
+  stale by comparing two amounts as JavaScript numbers. The buttons
+  printed whatever sentence the route sent, and for a refusal it had no
+  words for, that was the database's own sentence. A request that never
+  came back threw inside the handler and the row said nothing; a reply
+  nobody could read was "rejected", though a payment may have been
+  recorded. Nothing stopped a second press while the first was on its
+  way. And when a payment was recorded, the sentence that said so went
+  with the row a moment after it appeared, because the row had left the
+  list.
+  *What it does now.* `apay.` is 93 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/apay.txt`); 27 of them in each
+  language are the sentences older parts already use, and a test holds
+  them equal. What the two reads answer is read field by field in
+  `web/src/lib/payout-desk.ts`. A request that cannot be read unreads the
+  whole list rather than leaving somebody out of a list money is paid
+  from; a figure for today that is missing is said to be unread and is
+  never nought. The two reads fail apart, each with a notice in the
+  reader's language and no figure from the read that failed, and the
+  page is a page either way. The hold is whichever read said it, and no
+  number when neither did. Amounts are compared as whole numbers of any
+  length. **Recording a payment is offered only with an amount the button
+  can name**: the button reads "Confirm it was sent: UGX 100000", which
+  is what the ledger owes today and what the database will record, and a
+  request the ledger owes nothing on has no such button. **A refusal is
+  one of eleven names**, and what was done is one of four; the route
+  answers the name and never the database's words (401 signed out, 403
+  not finance, 404 gone, 409 no longer waiting or nothing payable, 422 a
+  field or refused, 502 for an answer nobody could read; 400 for a
+  request the page could not have sent; 503 when who is asking could not
+  be read, which is not "you are not staff"). Each of
+  the twenty sentences the four database functions raise is mapped to a
+  name by a test that reads them from the migrations, and the test fails
+  if a migration adds one. The database's sentence goes to the server
+  log. "Done" that does not say what was done, and a hold saved at some
+  other number than was asked, are nobody knowing. A row takes no second
+  press until the first is answered. What was done is said above the
+  waiting list with whose request it was, where it stays when the row
+  leaves. The days of the hold open in the reader's digits and are read
+  in Persian, Arabic-Indic or ordinary ones; anything that is not a whole
+  number from 0 to 365 is refused in the browser and not rounded.
+  *Checks.* `web/src/lib/payout-desk.test.ts` (14 tests) replaces
+  `payouts.test.ts`. `npm test` 3034; lint (1142 files), TypeScript and
+  the build pass; the bundle check looks for 3862 sentences (four of
+  `apay.` in each language among them) in 122 scripts and finds none.
+  `scripts/admin-payouts-route-smoke.mjs` is new, in both workflows: who
+  may read the desk; the desk over HTTP in English, Arabic, Persian and
+  French and in English for a language held for review; each way either
+  read can fail; and the route (twenty-seven answers of the database,
+  each by name with none of its words in the reply). With a browser it
+  measures the desk at 320 pixels in Arabic and English with a name, a
+  destination, a reference and a reason that have nowhere to break, with
+  three forms open, and with a payment said; presses all three forms in
+  Arabic and the hold in Persian. **That part was run here in a real
+  browser** (the same Chromium, with no Arabic font, so widths were
+  measured and no Arabic letter was looked at), and it found one thing:
+  the notice that says a payment was recorded made the page 756 pixels
+  wide in a window of 320 when the teacher's name had no place to break.
+  That is fixed in `globals.css`. The double-press check was seen to fail
+  with the guard taken out.
+  For a language with something held, `/language` now counts 192 of 4028
+  sentences, 4.77%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 1782 lines
+  written here (66 in each language; the other 27 are copies). They are
+  sentences finance acts on: `apay.payWarn` ("this marks the earnings
+  paid … it cannot be undone on this page, so record it only after the
+  money has left") and `apay.eUnsure` are the ones to have read first.
+  Because the title is the sentence the staff front page links with, it
+  can use another word for "teacher" than the page under it does: Persian
+  says معلمان in the title and مدرسان below. Only Persian was noticed,
+  and the other languages were not checked for the same. An amount can
+  break across two lines on a narrow screen, between the code and the
+  figure, including inside the button that confirms a payment.
+  `teaching.payouts` is off, so on the real site no request is waiting
+  and none of the three buttons has been pressed against the real
+  database: in the smoke the functions were a stand-in's, so real Auth,
+  RLS and the functions themselves were not in it (the database suite
+  tests the functions; it does not go through the route). The reply of
+  `/api/admin/payouts` changed shape (`code` is now one of the eleven
+  names); nothing else in this repository reads it. `/teach/[courseId]`
+  and every page under it are still English.

@@ -80,6 +80,7 @@ import { TPUB } from './i18n/messages/teacher-page.ts';
 import { PANEL } from './i18n/messages/panel.ts';
 import { REVIEW } from './i18n/messages/review.ts';
 import { REVIEW_ASSIGNMENT } from './i18n/messages/review-assignment.ts';
+import { APAY } from './i18n/messages/apay.ts';
 import { TMON } from './i18n/messages/tmon.ts';
 import { VPAN } from './i18n/messages/vpan.ts';
 import { RASG } from './i18n/messages/rasg.ts';
@@ -470,7 +471,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // Owner's decision, 2026-11-16: a language the builder cannot write properly
   // falls back to English until a speaker has reviewed it. For a new screen
   // that means not writing it — a held draft would be the same guess, kept.
-  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon']);
+  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon', 'apay']);
   // Thirty-seven for the dashboard (the learner-profile prompt is seven of
   // them), twenty-eight for the course page (twelve are the list of dated
   // classes), a hundred and thirteen for the lesson page (its frame, the
@@ -556,7 +557,9 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // version were in English, and they no longer are.)
   // (One hundred and one more on 2026-11-29: the two panels under a version of a course, shared by three pages.)
   // (Eighty-seven more on 2026-11-29: a teacher's money: what the courses earned, and asking to be paid.)
-  assert.equal(unwrittenKeys.length, 3663);
+  // (Ninety-three more on 2026-11-29: finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold.)
+  assert.equal(unwrittenKeys.length, 3756);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('apay.')).length, 93);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tmon.')).length, 87);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('vpan.')).length, 101);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('rasg.')).length, 52);
@@ -690,6 +693,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.deepEqual(Object.keys(RASG).sort(), written);
   assert.deepEqual(Object.keys(VPAN).sort(), written);
   assert.deepEqual(Object.keys(TMON).sort(), written);
+  assert.deepEqual(Object.keys(APAY).sort(), written);
   const expected = LOCALES.map((l) => l.code)
     .filter((code) => code !== 'en' && !Object.hasOwn(HELD_FOR_REVIEW, code))
     .sort();
@@ -749,6 +753,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
       ...RASG[code],
       ...VPAN[code],
       ...TMON[code],
+      ...APAY[code],
     };
     assert.deepEqual(Object.keys(own).sort(), [...unwrittenKeys].sort(), `${code} is short a dashboard, course, lesson, assessment or assignment sentence`);
     for (const key of unwrittenKeys) {
@@ -786,7 +791,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 3935 sentences, which is 5%. Nothing holds a floor under
+  // 192 of 4028 sentences, which is 5%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -867,11 +872,12 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // one hundred and eight for the staff desk for institutions (`/admin/institutions`) (5.19%, still 5%), then
   // fifty-three for the staff page that gives a course to a reviewer (`/admin/reviews`) (5.12%, still 5%), then
   // one hundred and one for the two panels under a version of a course, shared by three pages (4.99%, still 5%), then
-  // eighty-seven for a teacher's money: what the courses earned, and asking to be paid (4.88%, still 5%).
+  // eighty-seven for a teacher's money: what the courses earned, and asking to be paid (4.88%, still 5%), then
+  // ninety-three for finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold (4.77%, still 5%).
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 3935);
+    assert.equal(coverageOf(code).total, 4028);
     assert.equal(coverageOf(code).percent, 5, code);
   }
   // The browser check of the language page types this number, and twice

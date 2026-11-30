@@ -570,7 +570,7 @@ test('the route answers by name and never sends on what the database said', () =
   assert.ok(bare.indexOf("if (!user) return fail") < bare.indexOf('requestPayout(supabase'), 'the request is made before the session is read');
 
   // The two writes read the database's sentence to choose a name, log it, and return the name alone.
-  const teacher = strip(MUTATIONS.slice(MUTATIONS.indexOf('const unanswered'), MUTATIONS.indexOf('export async function completePayout')));
+  const teacher = strip(MUTATIONS.slice(MUTATIONS.indexOf('const unanswered'), MUTATIONS.indexOf("// Finance's side")));
   assert.match(teacher, /const failure = moneyRefusalOf\(\{ message: error\.message, state: error\.code \}\);/u);
   assert.match(teacher, /console\.error\(`teacher payouts: \$\{what\} was \$\{failure\.code\}: \$\{error\.message\}`\);/u);
   assert.match(teacher, /return failure;/u);

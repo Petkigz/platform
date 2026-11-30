@@ -3119,6 +3119,12 @@ p.support-small { margin: 0; }
 .tmon-page .tmon-agree > input { width: auto; padding: 0; flex: none; }
 .tmon-page .tmon-agree > span { min-width: 0; }
 .tmon-page .badge { max-width: 100%; white-space: normal; }
+/* What was done at finance's desk is said with whose request it was, and a
+   name is somebody's own words: one with no place to break is broken rather
+   than left to make the page wider than the screen. */
+.tmon-page > .notice { overflow-wrap: anywhere; }
+.tmon-page > .notice > p { margin: 0 0 0.35rem; }
+.tmon-page > .notice > p:last-child { margin-bottom: 0; }
 
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because

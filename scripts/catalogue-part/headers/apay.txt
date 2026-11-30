@@ -1,0 +1,54 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * Finance's payout desk, `/admin/payouts`: what is owed to teachers in each
+ * currency, the requests waiting with what the ledger owes on each today,
+ * the three things finance can record about one (paid, did not go through,
+ * cancelled), the requests that have finished, and the refund hold with the
+ * form that changes it. Every refusal of one of those is said by name.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the teacher's
+ * side of the same money (`tmon.ts`). **Written by the people who built the
+ * site and read by no speaker.** The people who read this page move money
+ * for other people, and several sentences say what they can rely on: that
+ * nothing on the page sends money, that recording a payment records what
+ * the ledger owes today and not what was asked for, that it cannot be
+ * undone here and so is recorded only after the money has left, that a
+ * teacher is told when a request is paid, fails or is cancelled, that the
+ * hold applies to every earning not yet paid from the moment it is saved,
+ * and what to do when nobody can say whether something was recorded. A
+ * wrong one of those gets a payment recorded twice, or recorded before it
+ * was sent. Nothing here enforces any of it: the database decides, whatever
+ * the sentence says. `apay.payWarn`, `apay.less`, `apay.more` and
+ * `apay.eUnsure` are the ones a speaker should read first.
+ *
+ * Twenty-seven of the ninety-three sentences say in English exactly what an
+ * older sentence says (a state's name, "Cancel the request", the hold's
+ * days, three of the refusals, the links at the foot), and are that
+ * sentence's translation copied, so that the teacher and finance read one
+ * word for one thing. The other sixty-six were written here, with the words
+ * `tmon.ts` uses: its "earning", its "reversed" (never the word for a
+ * refund), its "hold", its "ledger", its "finance". A "reference" is the
+ * sender's own number for a payment, as `tmon.reqReference` says it. A
+ * "notice" is said with each language's word for what the site sends a
+ * person, as `footer.notifications` says it, except where an older page
+ * already calls it something else.
+ *
+ * A sentence that ends in a figure, a date, a name or a list ends with it in
+ * every language, so that no language needs the figure in the middle of a
+ * clause whose grammar depends on it. No sentence here counts anything with
+ * a noun after the number.
+ *
+ * Not here: a teacher's name, where the teacher said the money should go,
+ * who sent a payment and under what reference, and what finance wrote when
+ * one did not go through, which are somebody's own words in whatever
+ * language they were typed. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `apay.e…`
+ * sentences or not at all. The sentence the route sends beside a refusal's
+ * name is English and is for whoever reads the network log; the page does
+ * not show it.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/apay.txt`.
+ */

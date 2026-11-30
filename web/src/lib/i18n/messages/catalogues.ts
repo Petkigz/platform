@@ -100,6 +100,7 @@ import { IDIR } from './idir.ts';
 import { RASG } from './rasg.ts';
 import { VPAN } from './vpan.ts';
 import { TMON } from './tmon.ts';
+import { APAY } from './apay.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -987,6 +988,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   VPAN,
   // A teacher's money: what the courses earned, and asking to be paid, on the same rule.
   TMON,
+  // Finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold, on the same rule.
+  APAY,
 );
 
 /**

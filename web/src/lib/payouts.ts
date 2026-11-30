@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { checkPayoutAsk, checkPayoutCancel, moneyRefusalOf, type MoneyFailure, type MoneyOutcome } from './teacher-money.ts';
+import { checkCancelled, checkFailed, checkPaid, checkPolicy, deskRefusalOf, type DeskFailure, type DeskOutcome } from './payout-desk.ts';
 
 /**
  * Asking to be paid.
@@ -10,52 +11,6 @@ import { checkPayoutAsk, checkPayoutCancel, moneyRefusalOf, type MoneyFailure, t
  * And it will not report a payout as money moved: only `complete`, by finance,
  * with a provider reference, marks an earning paid.
  */
-
-export type PayoutOutcome =
-  | { ok: true; message: string; id?: string }
-  | { ok: false; code: 'invalid' | 'not_authorized' | 'rejected'; message: string };
-
-export function mapPayoutError(message: string): PayoutOutcome {
-  if (/only a finance admin or platform admin/i.test(message)) {
-    return {
-      ok: false,
-      code: 'not_authorized',
-      message: 'Only a finance admin or platform admin can do that.',
-    };
-  }
-  if (/sign in to/i.test(message)) {
-    return { ok: false, code: 'not_authorized', message: 'Sign in first.' };
-  }
-  if (/not switched on/i.test(message)) {
-    return {
-      ok: false,
-      code: 'not_authorized',
-      message:
-        'Payouts are not switched on yet. The request is built; the provider, the destination details and the tax treatment are not.',
-    };
-  }
-  if (/already have a payout waiting/i.test(message)) {
-    return {
-      ok: false,
-      code: 'rejected',
-      message: 'You already have a payout waiting in that currency. Cancel it before asking again.',
-    };
-  }
-  if (/nothing to pay out/i.test(message)) {
-    return {
-      ok: false,
-      code: 'rejected',
-      message: 'Nothing is payable in that currency yet — earnings inside the refund hold do not count.',
-    };
-  }
-  if (/already (completed|failed|cancelled)/i.test(message)) {
-    return { ok: false, code: 'rejected', message };
-  }
-  if (/written reason|say why/i.test(message)) {
-    return { ok: false, code: 'invalid', message: 'Write the reason. It is kept in the audit trail.' };
-  }
-  return { ok: false, code: 'rejected', message };
-}
 
 /** A request that could not be made at all is not an answer: nobody can say what came of it. */
 const unanswered = () => ({ data: null, error: { code: '', message: 'the request could not be made' } });
@@ -112,89 +67,100 @@ export async function cancelPayout(supabase: SupabaseClient, raw: unknown): Prom
   return { ok: true, note: 'cancelled' };
 }
 
-export async function completePayout(
-  supabase: SupabaseClient,
-  input: { payoutId: string; provider: string; reference: string },
-): Promise<PayoutOutcome> {
-  const provider = input.provider?.trim() ?? '';
-  const reference = input.reference?.trim() ?? '';
-  if (provider.length < 2 || reference.length < 2) {
-    return {
-      ok: false,
-      code: 'invalid',
-      message: 'Record the provider and the reference it sent under, or the payment cannot be checked later.',
-    };
+// ---------------------------------------------------------------------------
+// Finance's side (`/admin/payouts`): the answer is a name from `payout-desk.ts`
+// ---------------------------------------------------------------------------
+
+/** What the database refused finance, as a name. Only what has no name of its own is a fault worth a line in the log. */
+function deskRefusedBy(what: string, error: { code?: string | null; message?: string | null }): DeskFailure {
+  const failure = deskRefusalOf({ message: error.message, state: error.code });
+  if (failure.code === 'refused' || failure.code === 'unsure') {
+    console.error(`payout desk: ${what} was ${failure.code}: ${error.message}`);
   }
+  return failure;
+}
+
+const answerOf = (data: unknown): Record<string, unknown> => (data && typeof data === 'object' && !Array.isArray(data) ? (data as Record<string, unknown>) : {});
+
+/**
+ * Finance records that a request was paid: who sent the money and under
+ * what reference. This is the only thing in the product that marks an
+ * earning paid. What is recorded is what the ledger owes that day, which the
+ * database works out; no amount is sent.
+ */
+export async function completePayout(supabase: SupabaseClient, raw: unknown): Promise<DeskOutcome> {
+  const checked = checkPaid(raw);
+  if (!checked.ok) return checked;
 
   const { data, error } = await supabase.rpc('complete_instructor_payout', {
-    p_payout_id: input.payoutId,
-    p_provider: provider,
-    p_provider_reference: reference,
-  });
-  if (error) return mapPayoutError(error.message);
-
-  const row = data as { amountMinor?: string; entries?: number } | null;
-  return {
-    ok: true,
-    message: row?.amountMinor
-      ? `Recorded as paid: ${row.amountMinor} minor units across ${row.entries ?? 0} earning(s).`
-      : 'Recorded as paid.',
-  };
+    p_payout_id: checked.value.payoutId,
+    p_provider: checked.value.provider,
+    p_provider_reference: checked.value.reference,
+  }).then((r) => r, unanswered);
+  if (error) return deskRefusedBy('a payment', error);
+  const reply = answerOf(data);
+  if (reply.status !== 'completed') {
+    console.error('payout desk: a payment was sent to be recorded and the answer did not say it was completed');
+    return { ok: false, code: 'unsure' };
+  }
+  // What the database recorded, which is what the ledger owed and may not be what was asked for.
+  const amountMinor = typeof reply.amountMinor === 'string' && /^\d{1,18}$/u.test(reply.amountMinor) ? reply.amountMinor : null;
+  const entries = typeof reply.entries === 'number' && Number.isSafeInteger(reply.entries) && reply.entries >= 0 ? reply.entries : null;
+  return { ok: true, note: 'paid', amountMinor, entries };
 }
 
-export async function failPayout(
-  supabase: SupabaseClient,
-  input: { payoutId: string; reason: string },
-): Promise<PayoutOutcome> {
-  const reason = input.reason?.trim() ?? '';
-  if (reason.length < 3) {
-    return { ok: false, code: 'invalid', message: 'Write why it failed. The teacher will read it.' };
+/** Finance records that a payment did not go through. What is written is read by the teacher. */
+export async function failPayout(supabase: SupabaseClient, raw: unknown): Promise<DeskOutcome> {
+  const checked = checkFailed(raw);
+  if (!checked.ok) return checked;
+
+  const { data, error } = await supabase.rpc('fail_instructor_payout', {
+    p_payout_id: checked.value.payoutId,
+    p_reason: checked.value.reason,
+  }).then((r) => r, unanswered);
+  if (error) return deskRefusedBy('a failure', error);
+  if (answerOf(data).status !== 'failed') {
+    console.error('payout desk: a failure was sent to be recorded and the answer did not say it was');
+    return { ok: false, code: 'unsure' };
   }
-  const { error } = await supabase.rpc('fail_instructor_payout', {
-    p_payout_id: input.payoutId,
-    p_reason: reason,
-  });
-  if (error) return mapPayoutError(error.message);
-  return { ok: true, message: 'Marked failed. The earnings are still owed.' };
+  return { ok: true, note: 'failed' };
 }
 
-export async function setPayoutPolicy(
-  supabase: SupabaseClient,
-  input: { holdDays: number; reason: string },
-): Promise<PayoutOutcome> {
-  if (!Number.isInteger(input.holdDays) || input.holdDays < 0 || input.holdDays > 365) {
-    return { ok: false, code: 'invalid', message: 'Choose a hold between 0 and 365 days.' };
+/**
+ * Finance cancels a request nobody has begun to send. The database has
+ * allowed staff to since the function was written, and told the teacher;
+ * until 2026-11-30 no page asked it to, although both the page and the
+ * database's own refusal told finance to "cancel it".
+ */
+export async function cancelPayoutAsStaff(supabase: SupabaseClient, raw: unknown): Promise<DeskOutcome> {
+  const checked = checkCancelled(raw);
+  if (!checked.ok) return checked;
+
+  const { data, error } = await supabase.rpc('cancel_instructor_payout', {
+    p_payout_id: checked.value.payoutId,
+  }).then((r) => r, unanswered);
+  if (error) return deskRefusedBy('a cancellation', error);
+  if (answerOf(data).status !== 'cancelled') {
+    console.error('payout desk: a cancellation was sent and the answer did not say it was cancelled');
+    return { ok: false, code: 'unsure' };
   }
-  const reason = input.reason?.trim() ?? '';
-  if (reason.length === 0) {
-    return {
-      ok: false,
-      code: 'invalid',
-      message: 'Give a written reason. It is kept in the audit trail.',
-    };
-  }
-  const { error } = await supabase.rpc('set_payout_policy', {
-    p_hold_days: input.holdDays,
-    p_reason: reason,
-  });
-  if (error) return mapPayoutError(error.message);
-  return { ok: true, message: `New earnings now wait ${input.holdDays} day(s) before they can be requested.` };
+  return { ok: true, note: 'cancelled' };
 }
 
-/** What a status means, in a sentence rather than a word. */
-export function describePayoutStatus(status: string): string {
-  switch (status) {
-    case 'scheduled':
-      return 'Waiting for finance';
-    case 'processing':
-      return 'Being sent';
-    case 'completed':
-      return 'Paid';
-    case 'failed':
-      return 'Did not go through';
-    case 'cancelled':
-      return 'Cancelled';
-    default:
-      return status;
+/** How many days an earning waits before it can be asked for, with the reason for changing it. */
+export async function setPayoutPolicy(supabase: SupabaseClient, raw: unknown): Promise<DeskOutcome> {
+  const checked = checkPolicy(raw);
+  if (!checked.ok) return checked;
+
+  const { data, error } = await supabase.rpc('set_payout_policy', {
+    p_hold_days: checked.value.holdDays,
+    p_reason: checked.value.reason,
+  }).then((r) => r, unanswered);
+  if (error) return deskRefusedBy('a new hold', error);
+  // The function answers the days it saved. Any other answer is no answer.
+  if (data !== checked.value.holdDays) {
+    console.error('payout desk: a new hold was sent and the days saved did not come back');
+    return { ok: false, code: 'unsure' };
   }
+  return { ok: true, note: 'policy', days: checked.value.holdDays };
 }

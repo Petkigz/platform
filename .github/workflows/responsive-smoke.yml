@@ -509,6 +509,19 @@ jobs:
             node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher money responsive test::${s}`)' "$RUNNER_TEMP/teach-money-responsive.log"
             exit 1
           fi
+      - name: Check finance's payout desk, its three forms and the refund hold with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-payouts-route-smoke.mjs > "$RUNNER_TEMP/admin-payouts-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-payouts-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-payouts-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Payout desk responsive test::${s}`)' "$RUNNER_TEMP/admin-payouts-responsive.log"
+            exit 1
+          fi
       - name: Check the two discussion boards in three languages, and that a post is written, taken back and reported
         env:
           RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs

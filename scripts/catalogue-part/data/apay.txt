@@ -1,0 +1,2538 @@
+### ar
+الإدارة
+العودة إلى الإدارة
+مدفوعات المعلمين
+ما طلب المعلّمون أن يُدفع لهم، وما يستحقونه في السجل اليوم. تسجيل الدفعة يجعل الأرباح مدفوعة ويحفظ المرجع الذي أُرسلت به. لا شيء في هذه الصفحة يرسل مالًا، ولا مزوّد دفع موصول.
+المدفوعات متوقفة، فلا يستطيع أي معلّم أن يطلب دفعة.
+هذا المكتب يعمل مع ذلك. حين يوجد مزوّد دفع، وجهة يُرسل إليها المال، ومعاملة ضريبية، يفعّل المالك المدفوعات وتصل الطلبات إلى هنا.
+تعذّرت الآن قراءة الطلبات، فلم يُعرض أي منها ولا يمكن تسجيل شيء. لم يتغيّر شيء. حمّل الصفحة من جديد.
+طلبات تنتظر: {count}
+أيام انتظار الربح: {count}
+مبلغ تعذّرت قراءته
+حالة لا تعرف هذه الصفحة لها اسمًا
+المعروض هنا هو الأحدث فقط: {count}
+جارٍ العمل…
+المستحق للمعلّمين اليوم
+ما كُسب ولم يُعكس ولم يُدفع، وكم منه ما زال داخل مدة حجز الاسترداد. يُعرض الطلب بجانبه لأنه المال نفسه منظورًا إليه من الجهة الأخرى: الطلب لا يغيّر المستحق.
+تعذّرت الآن قراءة المستحق، فلم يُعرض أي رقم. حمّل الصفحة من جديد.
+لا شيء مستحق لأي معلّم.
+المستحق: {amount}
+خرج من مدة حجز الاسترداد: {amount}
+ما زال داخل مدة حجز الاسترداد: {amount}
+معلّمون لهم مستحقات: {count}
+مطلوب ولم يُرسل بعد: {amount}
+المدفوع حتى الآن: {amount}
+ما عكسته عمليات الاسترداد: {amount}
+الكل بعد التحويل: {amount}
+بالأسعار المسجّلة في: {day}
+لا يُعرض مجموع. إحدى العملات هنا ليس لها سعر صرف مسجّل، وجمع البقية من دونها يكون مجموعًا يُسقط مالًا.
+عملات بلا سعر مسجّل: {codes}
+أسعار الصرف
+في الانتظار
+لا طلب ينتظر.
+معلّم لم يُسجَّل له اسم
+المبلغ المطلوب: {amount}
+تاريخ الطلب: {day}
+المستحق في السجل اليوم: {amount}
+يُرسل إلى: {destination}
+لم تُكتب أي وجهة.
+المستحق في السجل أقل مما طُلب: وقع استرداد أو عكس منذ ذلك الحين. تسجيل هذا مدفوعًا يسجّل رقم اليوم لا رقم الطلب.
+المستحق في السجل أكثر مما طُلب: خرجت أرباح أخرى من مدة حجز الاسترداد منذ ذلك الحين. تسجيل هذا مدفوعًا يسجّل رقم اليوم كله.
+لم يعد في هذا الطلب ما يمكن دفعه، فلا يمكن تسجيله مدفوعًا. ألغِه، أو سجّل أن الدفعة لم تتم، وللمعلّم أن يطلب من جديد.
+سجّله مدفوعًا
+الدفعة لم تتم
+ألغِ الطلب
+من أرسلها
+خدمة محفظة هاتف محمول، أو مصرف، أو أيّ جهة حرّكت المال.
+المرجع الذي أُرسلت به
+مرجع المرسِل نفسه، ليمكن التحقق من الدفعة لاحقًا.
+هذا يجعل الأرباح مدفوعة ويرسل إلى المعلّم إشعارًا بأن المال أُرسل. لا يمكن التراجع عنه في هذه الصفحة، فلا تسجّله إلا بعد خروج المال.
+أكّد أنه أُرسل: {amount}
+ماذا حدث؟
+يقرأ المعلّم هذا.
+تبقى الأرباح مستحقة، وللمعلّم أن يطلب من جديد.
+سجّل أن الدفعة لم تتم
+يُرسل إلى المعلّم إشعار بأن المنصة ألغت الطلب. تبقى الأرباح مستحقة، وللمعلّم أن يطلب من جديد.
+ألغِه
+ينتظر الإرسال
+قيد الإرسال
+مدفوع
+لم يتم
+ملغى
+المنتهية
+لم ينتهِ أي طلب بعد.
+المرسِل: {provider}
+أُرسل بالمرجع: {reference}
+دُفع في: {day}
+أُلغي في: {day}
+ما كتبته المالية: {reason}
+مدة حجز الاسترداد
+كم ينتظر الربح قبل أن يجوز للمعلّم أن يطلب دفعه. وُضعت ليقع الاسترداد قبل أن يخرج المال: من دونها قد تدفع المنصة لمعلّم عن بيع تضطر لاحقًا إلى ردّه.
+الأيام
+عدد صحيح من {min} إلى {max}. يسري على كل ربح لم يُدفع بعد، من لحظة حفظه.
+لماذا تتغيّر؟
+يُحفظ في سجل التدقيق.
+احفظ المدة
+سُجّل مدفوعًا. الأرباح التي فيه صارت مدفوعة، وأُرسل إشعار إلى المعلّم.
+المبلغ المسجّل: {amount}
+الأرباح التي فيه: {count}
+سُجّل أن الدفعة لم تتم. الأرباح ما زالت مستحقة، وأُرسل إلى المعلّم إشعار يذكر السبب.
+أُلغي. لم يكن أي مال قد تحرك، والأرباح ما زالت مستحقة، وأُرسل إشعار إلى المعلّم.
+حُفظ. أيام انتظار الربح من الآن: {count}
+سجّل الدخول من جديد أولًا.
+لا يفعل ذلك إلا موظفو المالية أو مدير المنصة. لم يتغيّر شيء.
+اكتب من أرسلها والمرجع الذي أُرسلت به، كلًّا منهما بما لا يقل عن {min} ولا يزيد على {max} حرفًا. من دونهما لا يمكن التحقق من الدفعة لاحقًا.
+اكتب ما حدث، بما لا يقل عن {min} ولا يزيد على {max} حرفًا. يقرؤه المعلّم.
+المدة عدد صحيح من الأيام، من {min} إلى {max}.
+اكتب لماذا تتغيّر المدة، بما لا يزيد على {max} حرفًا. يُحفظ في سجل التدقيق.
+ذلك الطلب لم يعد موجودًا. حمّل الصفحة من جديد.
+ذلك الطلب لم يعد ينتظر، فلم يُسجَّل شيء. حمّل الصفحة من جديد لترى أين وصل.
+لم يعد في ذلك الطلب ما يمكن دفعه، فلم يُسجَّل شيء. ألغِه، أو سجّل أن الدفعة لم تتم، وللمعلّم أن يطلب من جديد.
+لم يُسجَّل ذلك. لم يتغيّر شيء.
+لا أحد يستطيع أن يقول هل سُجّل ذلك. حمّل الصفحة من جديد وانظر ما تعرضه قبل أن تفعله مرة ثانية.
+تقرير المال
+طلبات الاسترداد
+### ur
+انتظامیہ
+انتظامیہ پر واپس
+اساتذہ کی ادائیگیاں
+اساتذہ نے جو ادائیگی مانگی ہے، اور جو آج کھاتے کے مطابق ان کا واجب ہے۔ ادائیگی درج کرنے سے کمائی ادا شدہ ہو جاتی ہے اور وہ حوالہ محفوظ رہتا ہے جس کے تحت اسے بھیجا گیا۔ اس صفحے کی کوئی چیز رقم نہیں بھیجتی، اور ادائیگی کا کوئی فراہم کنندہ جڑا ہوا نہیں۔
+ادائیگیاں بند ہیں، اس لیے کوئی استاد ادائیگی نہیں مانگ سکتا۔
+یہ ڈیسک پھر بھی کام کرتا ہے۔ جب ادائیگی کا فراہم کنندہ، رقم بھیجنے کی جگہ اور ٹیکس کا طریقہ موجود ہوں گے تو مالک ادائیگیاں چالو کرے گا اور درخواستیں یہاں آئیں گی۔
+درخواستیں ابھی پڑھی نہ جا سکیں، اس لیے کوئی نہیں دکھائی گئی اور کچھ درج نہیں کیا جا سکتا۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+منتظر درخواستیں: {count}
+کمائی کے انتظار کے دن: {count}
+ایک رقم جو پڑھی نہ جا سکی
+ایسی حالت جس کے لیے اس صفحے کے پاس کوئی لفظ نہیں
+یہاں صرف تازہ ترین درج ہیں: {count}
+کام جاری ہے…
+آج اساتذہ کا واجب
+جو کمایا گیا اور نہ واپس ہوا نہ ادا ہوا، اور اس میں سے کتنا ابھی رقم واپسی کی روک کے اندر ہے۔ درخواست اس کے ساتھ اس لیے دکھائی جاتی ہے کہ یہ وہی رقم ہے جو دوسری طرف سے دیکھی گئی ہے: مانگنے سے واجب رقم نہیں بدلتی۔
+جو واجب ہے وہ ابھی پڑھا نہ جا سکا، اس لیے کوئی عدد نہیں دکھایا گیا۔ صفحہ دوبارہ لوڈ کریں۔
+کسی استاد کا کچھ واجب نہیں۔
+واجب: {amount}
+رقم واپسی کی روک سے باہر: {amount}
+ابھی رقم واپسی کی روک کے اندر: {amount}
+اساتذہ جن کا کچھ واجب ہے: {count}
+مانگا گیا، اور ابھی بھیجا نہیں گیا: {amount}
+اب تک ادا شدہ: {amount}
+رقم واپسی سے واپس ہوئی: {amount}
+سب کچھ، تبدیل کر کے: {amount}
+ان شرحوں پر جو اس دن درج تھیں: {day}
+کوئی مجموعہ نہیں دکھایا گیا۔ یہاں ایک کرنسی کی کوئی شرحِ مبادلہ درج نہیں، اور اس کے بغیر باقی کو جمع کرنا ایسا مجموعہ ہوتا جس میں رقم چھوٹ جاتی۔
+جن کی کوئی شرح درج نہیں: {codes}
+شرحِ مبادلہ
+منتظر
+کوئی درخواست منتظر نہیں۔
+ایک استاد جس کا نام درج نہیں
+مانگی گئی رقم: {amount}
+مانگنے کی تاریخ: {day}
+کھاتے کے مطابق آج واجب: {amount}
+یہاں بھیجی جائے: {destination}
+رقم بھیجنے کی کوئی جگہ نہیں لکھی گئی۔
+کھاتے کے مطابق واجب رقم مانگی گئی رقم سے کم ہے: اس کے بعد کوئی رقم واپسی ہوئی ہے یا کوئی کمائی واپس ہو گئی ہے۔ اسے ادا شدہ درج کرنے سے آج کا عدد درج ہوتا ہے، درخواست کا نہیں۔
+کھاتے کے مطابق واجب رقم مانگی گئی رقم سے زیادہ ہے: اس کے بعد مزید کمائیاں رقم واپسی کی روک سے نکل چکی ہیں۔ اسے ادا شدہ درج کرنے سے آج کا پورا عدد درج ہوتا ہے۔
+اس درخواست پر اب کچھ قابلِ ادائیگی نہیں، اس لیے اسے ادا شدہ درج نہیں کیا جا سکتا۔ اسے منسوخ کریں، یا درج کریں کہ ادائیگی نہیں ہو سکی، اور استاد دوبارہ مانگ سکتا ہے۔
+ادا شدہ درج کریں
+ادائیگی نہیں ہو سکی
+درخواست منسوخ کریں
+کس نے بھیجی
+موبائل منی کی کوئی سروس، کوئی بینک، یا جس نے بھی رقم منتقل کی۔
+وہ حوالہ جس کے تحت بھیجی گئی
+بھیجنے والے کا اپنا حوالہ، تاکہ ادائیگی بعد میں جانچی جا سکے۔
+اس سے کمائی ادا شدہ ہو جاتی ہے اور استاد کو اطلاع جاتی ہے کہ رقم بھیج دی گئی۔ اسے اس صفحے پر واپس نہیں کیا جا سکتا، اس لیے رقم نکل جانے کے بعد ہی درج کریں۔
+تصدیق کریں کہ بھیج دی گئی: {amount}
+کیا ہوا؟
+استاد اسے پڑھتا ہے۔
+کمائی واجب رہتی ہے، اور استاد دوبارہ مانگ سکتا ہے۔
+درج کریں کہ ادائیگی نہیں ہو سکی
+استاد کو اطلاع بھیجی جاتی ہے کہ پلیٹ فارم نے درخواست منسوخ کر دی۔ کمائی واجب رہتی ہے، اور استاد دوبارہ مانگ سکتا ہے۔
+منسوخ کریں
+بھیجے جانے کی منتظر
+بھیجی جا رہی ہے
+ادا شدہ
+نہیں ہو سکی
+منسوخ
+نمٹ چکی
+ابھی کوئی درخواست نمٹی نہیں۔
+بھیجنے والا: {provider}
+اس حوالے کے تحت بھیجی گئی: {reference}
+ادائیگی کی تاریخ: {day}
+منسوخی کی تاریخ: {day}
+مالیات نے لکھا: {reason}
+رقم واپسی کی روک
+کمائی کتنی دیر انتظار کرتی ہے اس سے پہلے کہ استاد اس کی ادائیگی مانگ سکے۔ یہ اس لیے ہے کہ رقم واپسی رقم کے نکلنے سے پہلے ہو جائے: اس کے بغیر پلیٹ فارم کسی استاد کو ایسی فروخت کی ادائیگی کر سکتا ہے جسے بعد میں لوٹانا پڑے۔
+دن
+{min} سے {max} تک ایک پورا عدد۔ یہ ہر اس کمائی پر لاگو ہوتا ہے جو ابھی ادا نہیں ہوئی، محفوظ ہوتے ہی۔
+یہ کیوں بدل رہی ہے؟
+آڈٹ ریکارڈ میں محفوظ رہتا ہے۔
+روک محفوظ کریں
+ادا شدہ درج ہو گئی۔ اس کی کمائیاں ادا شدہ ہو گئیں، اور استاد کو اطلاع بھیج دی گئی۔
+درج شدہ رقم: {amount}
+اس میں کمائیاں: {count}
+درج ہو گیا کہ ادائیگی نہیں ہو سکی۔ کمائی اب بھی واجب ہے، اور استاد کو وجہ بتانے والی اطلاع بھیج دی گئی۔
+منسوخ ہو گئی۔ کوئی رقم نہیں ہلی تھی، کمائی اب بھی واجب ہے، اور استاد کو اطلاع بھیج دی گئی۔
+محفوظ ہو گیا۔ اب سے کمائی کے انتظار کے دن: {count}
+پہلے دوبارہ سائن ان کریں۔
+یہ صرف مالیات کا عملہ یا پلیٹ فارم کا منتظم کر سکتا ہے۔ کچھ نہیں بدلا۔
+لکھیں کہ کس نے بھیجی اور کس حوالے کے تحت، ہر ایک کم از کم {min} اور زیادہ سے زیادہ {max} حروف میں۔ ان کے بغیر ادائیگی بعد میں جانچی نہیں جا سکتی۔
+لکھیں کہ کیا ہوا، کم از کم {min} اور زیادہ سے زیادہ {max} حروف میں۔ استاد اسے پڑھتا ہے۔
+روک دنوں کا ایک پورا عدد ہے، {min} سے {max} تک۔
+لکھیں کہ روک کیوں بدل رہی ہے، زیادہ سے زیادہ {max} حروف میں۔ یہ آڈٹ ریکارڈ میں محفوظ رہتا ہے۔
+وہ درخواست اب موجود نہیں۔ صفحہ دوبارہ لوڈ کریں۔
+وہ درخواست اب منتظر نہیں، اس لیے کچھ درج نہیں ہوا۔ یہ دیکھنے کے لیے کہ وہ کہاں کھڑی ہے صفحہ دوبارہ لوڈ کریں۔
+اس درخواست پر اب کچھ قابلِ ادائیگی نہیں، اس لیے کچھ درج نہیں ہوا۔ اسے منسوخ کریں، یا درج کریں کہ ادائیگی نہیں ہو سکی، اور استاد دوبارہ مانگ سکتا ہے۔
+یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔
+کوئی نہیں کہہ سکتا کہ وہ درج ہوا یا نہیں۔ دوسری بار کرنے سے پہلے صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ وہ کیا دکھاتا ہے۔
+رقم کی رپورٹ
+رقم واپسی کی درخواستیں
+### fa
+مدیریت
+بازگشت به مدیریت
+پرداخت‌ها به معلمان
+آنچه مدرسان خواسته‌اند به آنها پرداخت شود، و آنچه دفتر امروز به آنها بدهکار است. ثبت پرداخت، درآمدها را پرداخت‌شده می‌کند و شمارهٔ پیگیری‌ای را که با آن فرستاده شد نگه می‌دارد. هیچ چیز در این صفحه پول نمی‌فرستد، و هیچ ارائه‌دهندهٔ پرداختی وصل نیست.
+پرداخت‌ها خاموش است، پس هیچ مدرسی نمی‌تواند پرداخت بخواهد.
+این میز با این حال کار می‌کند. وقتی ارائه‌دهندهٔ پرداخت، جایی برای فرستادن پول و روش مالیاتی فراهم شد، مالک پرداخت‌ها را روشن می‌کند و درخواست‌ها به اینجا می‌رسد.
+درخواست‌ها اکنون خوانده نشد، پس هیچ‌کدام فهرست نشده و چیزی نمی‌توان ثبت کرد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+درخواست‌های در انتظار: {count}
+روزهای انتظار هر درآمد: {count}
+مبلغی که خوانده نشد
+وضعیتی که این صفحه برایش واژه‌ای ندارد
+اینجا فقط تازه‌ترین‌ها فهرست شده‌اند: {count}
+در حال انجام…
+طلب مدرسان در امروز
+آنچه به دست آمده و نه برگشت خورده و نه پرداخت شده، و اینکه چه مقدارش هنوز درون نگه‌داشتِ بازپرداخت است. درخواست کنار آن نشان داده می‌شود چون همان پول است که از سوی دیگر دیده می‌شود: خواستن، آنچه را طلب است تغییر نمی‌دهد.
+آنچه طلب است اکنون خوانده نشد، پس هیچ رقمی نشان داده نمی‌شود. صفحه را دوباره بار کنید.
+هیچ مدرسی طلبی ندارد.
+طلب: {amount}
+بیرون از نگه‌داشتِ بازپرداخت: {amount}
+هنوز درون نگه‌داشتِ بازپرداخت: {amount}
+مدرسانِ طلبکار: {count}
+خواسته‌شده و هنوز فرستاده‌نشده: {amount}
+تاکنون پرداخت‌شده: {amount}
+برگشت‌خورده با بازپرداخت‌ها: {amount}
+همهٔ آن، پس از تبدیل: {amount}
+با نرخ‌های ثبت‌شده در: {day}
+جمعی نشان داده نمی‌شود. یکی از ارزهای اینجا نرخ تبدیل ثبت‌شده ندارد، و جمع کردن بقیه بدون آن جمعی می‌بود که پولی را جا می‌اندازد.
+نرخی ثبت نشده است برای: {codes}
+نرخ‌های ارز
+در انتظار
+هیچ درخواستی در انتظار نیست.
+مدرسی که نامی برایش ثبت نشده
+مبلغ خواسته‌شده: {amount}
+تاریخ درخواست: {day}
+بدهی امروزِ دفتر: {amount}
+فرستاده شود به: {destination}
+مقصدی نوشته نشده است.
+دفتر کمتر از آنچه خواسته شده بدهکار است: از آن زمان بازپرداخت یا برگشتی ثبت شده است. ثبت این به‌عنوان پرداخت‌شده، رقم امروز را ثبت می‌کند، نه رقم درخواست را.
+دفتر بیشتر از آنچه خواسته شده بدهکار است: از آن زمان درآمدهای بیشتری از نگه‌داشتِ بازپرداخت بیرون آمده است. ثبت این به‌عنوان پرداخت‌شده، همهٔ رقم امروز را ثبت می‌کند.
+دیگر چیزی در این درخواست قابل پرداخت نیست، پس نمی‌توان آن را پرداخت‌شده ثبت کرد. آن را لغو کنید، یا ثبت کنید که پرداخت انجام نشد، و مدرس می‌تواند دوباره بخواهد.
+ثبت به‌عنوان پرداخت‌شده
+پرداخت انجام نشد
+درخواست را لغو کنید
+چه کسی آن را فرستاد
+یک سرویس کیف پول همراه، یک بانک، یا هر کسی که پول را جابه‌جا کرد.
+شمارهٔ پیگیری‌ای که با آن فرستاده شد
+شمارهٔ پیگیریِ خودِ فرستنده، تا بتوان پرداخت را بعداً بررسی کرد.
+این کار درآمدها را پرداخت‌شده می‌کند و به مدرس اعلانی می‌فرستد که پول فرستاده شد. در این صفحه نمی‌توان آن را برگرداند، پس تنها پس از خارج شدن پول ثبتش کنید.
+تأیید کنید که فرستاده شد: {amount}
+چه شد؟
+مدرس این را می‌خواند.
+درآمدها همچنان طلب می‌ماند، و مدرس می‌تواند دوباره بخواهد.
+ثبت کنید که پرداخت انجام نشد
+به مدرس اعلانی فرستاده می‌شود که سکو درخواست را لغو کرد. درآمدها همچنان طلب می‌ماند، و مدرس می‌تواند دوباره بخواهد.
+لغوش کنید
+در انتظار فرستادن
+در حال فرستادن
+پرداخت‌شده
+انجام نشد
+لغو شده
+پایان‌یافته
+هنوز هیچ درخواستی پایان نیافته است.
+فرستنده: {provider}
+با این شمارهٔ پیگیری فرستاده شد: {reference}
+تاریخ پرداخت: {day}
+تاریخ لغو: {day}
+آنچه بخش مالی نوشت: {reason}
+نگه‌داشتِ بازپرداخت
+هر درآمد چه مدت منتظر می‌ماند تا مدرس بتواند پرداختش را بخواهد. برای این است که بازپرداخت پیش از رفتن پول انجام شود: بدون آن، سکو ممکن است برای فروشی به مدرس پول بدهد که بعداً ناچار است پس بدهد.
+روزها
+عددی صحیح از {min} تا {max}. از لحظهٔ ذخیره، بر هر درآمدی که هنوز پرداخت نشده اعمال می‌شود.
+چرا تغییر می‌کند؟
+در سابقهٔ ممیزی نگه داشته می‌شود.
+ذخیرهٔ نگه‌داشت
+به‌عنوان پرداخت‌شده ثبت شد. درآمدهای آن پرداخت‌شده شد، و اعلانی برای مدرس فرستاده شد.
+مبلغ ثبت‌شده: {amount}
+درآمدهای درون آن: {count}
+ثبت شد که پرداخت انجام نشد. درآمدها همچنان طلب است، و اعلانی که دلیل را می‌گوید برای مدرس فرستاده شد.
+لغو شد. هیچ پولی جابه‌جا نشده بود، درآمدها همچنان طلب است، و اعلانی برای مدرس فرستاده شد.
+ذخیره شد. روزهای انتظار هر درآمد از این پس: {count}
+نخست دوباره وارد شوید.
+این کار را فقط کارکنان بخش مالی یا مدیر سکو می‌توانند انجام دهند. چیزی تغییر نکرد.
+بنویسید چه کسی آن را فرستاد و با چه شمارهٔ پیگیری، هر کدام با دست‌کم {min} و حداکثر {max} نویسه. بدون آنها نمی‌توان پرداخت را بعداً بررسی کرد.
+بنویسید چه شد، با دست‌کم {min} و حداکثر {max} نویسه. مدرس آن را می‌خواند.
+نگه‌داشت عددی صحیح از روزهاست، از {min} تا {max}.
+بنویسید چرا نگه‌داشت تغییر می‌کند، با حداکثر {max} نویسه. در سابقهٔ ممیزی نگه داشته می‌شود.
+آن درخواست دیگر وجود ندارد. صفحه را دوباره بار کنید.
+آن درخواست دیگر در انتظار نیست، پس چیزی ثبت نشد. صفحه را دوباره بار کنید تا ببینید کجاست.
+دیگر چیزی در آن درخواست قابل پرداخت نیست، پس چیزی ثبت نشد. آن را لغو کنید، یا ثبت کنید که پرداخت انجام نشد، و مدرس می‌تواند دوباره بخواهد.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس نمی‌تواند بگوید آن ثبت شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره بار کنید و ببینید چه نشان می‌دهد.
+گزارش پول
+درخواست‌های بازپرداخت
+### fa-af
+اداره
+برگشت به اداره
+پرداخت‌ها به آموزگاران
+آنچه استادان خواسته‌اند برایشان پرداخت شود، و آنچه دفتر امروز به آنان بدهکار است. ثبت پرداخت، عایدها را پرداخت‌شده می‌سازد و شمارهٔ پیگیری‌ای را که با آن فرستاده شد نگه می‌دارد. هیچ چیز در این صفحه پول نمی‌فرستد، و هیچ ارائه‌دهندهٔ پرداختی وصل نیست.
+پرداخت‌ها خاموش است، پس هیچ استادی پرداخت خواسته نمی‌تواند.
+این میز با آن هم کار می‌کند. وقتی ارائه‌دهندهٔ پرداخت، جایی برای فرستادن پول و روش مالیه فراهم شد، مالک پرداخت‌ها را روشن می‌کند و درخواست‌ها به این‌جا می‌رسد.
+درخواست‌ها فعلاً خوانده نشد، پس هیچ‌کدام فهرست نشده و چیزی ثبت شده نمی‌تواند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+درخواست‌های در انتظار: {count}
+روزهای انتظار هر عاید: {count}
+مبلغی که خوانده نشد
+وضعیتی که این صفحه برایش واژه‌ای ندارد
+این‌جا تنها آخرین‌ها لست شده‌اند: {count}
+در حال اجرا…
+طلب استادان در امروز
+آنچه به دست آمده و نه برگشت خورده و نه پرداخت شده، و این‌که چه مقدارش هنوز درون نگه‌داشتِ بازپرداخت است. درخواست در کنار آن نشان داده می‌شود چون همان پول است که از سوی دیگر دیده می‌شود: خواستن، آنچه را طلب است تغییر نمی‌دهد.
+آنچه طلب است فعلاً خوانده نشد، پس هیچ رقمی نشان داده نمی‌شود. صفحه را دوباره باز کنید.
+هیچ استادی طلبی ندارد.
+طلب: {amount}
+بیرون از نگه‌داشتِ بازپرداخت: {amount}
+هنوز درون نگه‌داشتِ بازپرداخت: {amount}
+استادانِ طلبکار: {count}
+خواسته‌شده و هنوز فرستاده‌نشده: {amount}
+تا حال پرداخت‌شده: {amount}
+برگشت‌خورده با بازپرداخت‌ها: {amount}
+همهٔ آن، پس از تبدیل: {amount}
+با نرخ‌های ثبت‌شده در: {day}
+جمعی نشان داده نمی‌شود. یکی از اسعار این‌جا نرخ تبدیل ثبت‌شده ندارد، و جمع کردن باقی بدون آن جمعی می‌بود که پولی را از قلم می‌اندازد.
+نرخی ثبت نشده است برای: {codes}
+نرخ‌های اسعار
+در انتظار
+هیچ درخواستی در انتظار نیست.
+استادی که نامی برایش ثبت نشده
+مبلغ خواسته‌شده: {amount}
+تاریخ درخواست: {day}
+بدهی امروزِ دفتر: {amount}
+فرستاده شود به: {destination}
+مقصدی نوشته نشده است.
+دفتر کمتر از آنچه خواسته شده بدهکار است: از آن وقت بازپرداخت یا برگشتی ثبت شده است. ثبت این به حیث پرداخت‌شده، رقم امروز را ثبت می‌کند، نه رقم درخواست را.
+دفتر بیشتر از آنچه خواسته شده بدهکار است: از آن وقت عایدهای بیشتری از نگه‌داشتِ بازپرداخت بیرون شده است. ثبت این به حیث پرداخت‌شده، همهٔ رقم امروز را ثبت می‌کند.
+دیگر چیزی در این درخواست قابل پرداخت نیست، پس به حیث پرداخت‌شده ثبت شده نمی‌تواند. آن را لغو کنید، یا ثبت کنید که پرداخت انجام نشد، و استاد دوباره خواسته می‌تواند.
+ثبت به حیث پرداخت‌شده
+پرداخت انجام نشد
+درخواست را لغو کنید
+چه کسی آن را فرستاد
+یک خدمت پول موبایل، یک بانک، یا هر کسی که پول را انتقال داد.
+شمارهٔ پیگیری‌ای که با آن فرستاده شد
+شمارهٔ پیگیریِ خودِ فرستنده، تا پرداخت بعداً بررسی شده بتواند.
+این کار عایدها را پرداخت‌شده می‌سازد و به استاد اطلاعیه‌ای می‌فرستد که پول فرستاده شد. در این صفحه برگردانده شده نمی‌تواند، پس تنها پس از بیرون شدن پول ثبتش کنید.
+تأیید کنید که فرستاده شد: {amount}
+چه شد؟
+استاد این را می‌خواند.
+عایدها همچنان طلب می‌ماند، و استاد دوباره خواسته می‌تواند.
+ثبت کنید که پرداخت انجام نشد
+به استاد اطلاعیه‌ای فرستاده می‌شود که پلتفرم درخواست را لغو کرد. عایدها همچنان طلب می‌ماند، و استاد دوباره خواسته می‌تواند.
+لغوش کنید
+در انتظار فرستادن
+در حال فرستادن
+پرداخت‌شده
+انجام نشد
+لغو شده
+پایان‌یافته
+هنوز هیچ درخواستی پایان نیافته است.
+فرستنده: {provider}
+با این شمارهٔ پیگیری فرستاده شد: {reference}
+تاریخ پرداخت: {day}
+تاریخ لغو: {day}
+آنچه بخش مالی نوشت: {reason}
+نگه‌داشتِ بازپرداخت
+هر عاید چه مدت انتظار می‌کشد تا استاد پرداختش را خواسته بتواند. برای این است که بازپرداخت پیش از رفتن پول انجام شود: بدون آن، پلتفرم ممکن است برای فروشی به استاد پول بدهد که بعداً ناچار است پس بدهد.
+روزها
+عددی صحیح از {min} تا {max}. از لحظهٔ ذخیره، بر هر عایدی که هنوز پرداخت نشده تطبیق می‌شود.
+چرا تغییر می‌کند؟
+در سابقهٔ بازرسی نگه داشته می‌شود.
+ذخیرهٔ نگه‌داشت
+به حیث پرداخت‌شده ثبت شد. عایدهای آن پرداخت‌شده شد، و اطلاعیه‌ای برای استاد فرستاده شد.
+مبلغ ثبت‌شده: {amount}
+عایدهای درون آن: {count}
+ثبت شد که پرداخت انجام نشد. عایدها همچنان طلب است، و اطلاعیه‌ای که دلیل را می‌گوید برای استاد فرستاده شد.
+لغو شد. هیچ پولی جابه‌جا نشده بود، عایدها همچنان طلب است، و اطلاعیه‌ای برای استاد فرستاده شد.
+ذخیره شد. روزهای انتظار هر عاید از این پس: {count}
+اول دوباره داخل شوید.
+این کار را تنها کارمندان بخش مالی یا مدیر پلتفرم انجام داده می‌توانند. چیزی تغییر نکرد.
+بنویسید چه کسی آن را فرستاد و با چه شمارهٔ پیگیری، هر کدام با دست‌کم {min} و حداکثر {max} حرف. بدون آن‌ها پرداخت بعداً بررسی شده نمی‌تواند.
+بنویسید چه شد، با دست‌کم {min} و حداکثر {max} حرف. استاد آن را می‌خواند.
+نگه‌داشت عددی صحیح از روزهاست، از {min} تا {max}.
+بنویسید چرا نگه‌داشت تغییر می‌کند، با حداکثر {max} حرف. در سابقهٔ بازرسی نگه داشته می‌شود.
+آن درخواست دیگر وجود ندارد. صفحه را دوباره باز کنید.
+آن درخواست دیگر در انتظار نیست، پس چیزی ثبت نشد. صفحه را دوباره باز کنید تا ببینید کجاست.
+دیگر چیزی در آن درخواست قابل پرداخت نیست، پس چیزی ثبت نشد. آن را لغو کنید، یا ثبت کنید که پرداخت انجام نشد، و استاد دوباره خواسته می‌تواند.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس گفته نمی‌تواند که آن ثبت شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره باز کنید و ببینید چه نشان می‌دهد.
+گزارش پول
+درخواست‌های بازپرداخت
+### tr
+Yönetim
+Yönetime dön
+Öğretmen ödemeleri
+Öğretmenlerin ödenmesini istediği tutarlar ve defterin bugün onlara borçlu olduğu tutar. Bir ödemeyi kaydetmek kazançları ödendi olarak işaretler ve gönderildiği referansı saklar. Bu sayfadaki hiçbir şey para göndermez ve bağlı bir ödeme sağlayıcısı yoktur.
+Ödemeler kapalı, bu yüzden hiçbir öğretmen ödeme isteyemez.
+Bu masa yine de çalışır. Bir ödeme sağlayıcısı, paranın gönderileceği bir yer ve bir vergi uygulaması olduğunda platform sahibi ödemeleri açar ve talepler buraya gelir.
+Talepler şu anda okunamadı; bu yüzden hiçbiri listelenmiyor ve hiçbir şey kaydedilemiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bekleyen talepler: {count}
+Bir kazancın beklediği gün sayısı: {count}
+okunamayan bir tutar
+Bu sayfanın adını bilmediği bir durum
+Burada yalnızca en yeniler listelenir: {count}
+Çalışıyor…
+Bugün öğretmenlere borçlu olunan
+Kazanılıp ne geri alınmış ne de ödenmiş olan tutar ve bunun ne kadarının hâlâ iade beklemesinde olduğu. Talep bunun yanında gösterilir, çünkü öbür taraftan görülen aynı paradır: istemek borçlu olunanı değiştirmez.
+Borçlu olunan tutar şu anda okunamadı; bu yüzden hiçbir rakam gösterilmiyor. Sayfayı yeniden yükleyin.
+Hiçbir öğretmene borç yok.
+Borçlu olunan: {amount}
+İade beklemesinden çıkan: {amount}
+Hâlâ iade beklemesinde: {amount}
+Alacaklı öğretmenler: {count}
+İstenen ve henüz gönderilmeyen: {amount}
+Şimdiye kadar ödenen: {amount}
+İadelerle geri alınan: {amount}
+Tümü, çevrilmiş olarak: {amount}
+Şu gün kaydedilen kurlarla: {day}
+Toplam gösterilmiyor. Buradaki bir para biriminin kayıtlı döviz kuru yok ve ötekileri onsuz toplamak, parayı dışarıda bırakan bir toplam olurdu.
+Kuru kayıtlı olmayanlar: {codes}
+Döviz kurları
+Bekleyenler
+Bekleyen talep yok.
+Adı kaydedilmemiş bir öğretmen
+İstenen tutar: {amount}
+İstendiği gün: {day}
+Defterin bugün borçlu olduğu: {amount}
+Gönderileceği yer: {destination}
+Gönderilecek yer yazılmamış.
+Defter istenenden azını borçlu: o günden beri bir iade ya da geri alma işlendi. Bunu ödendi olarak kaydetmek talebin değil, bugünün rakamını kaydeder.
+Defter istenenden fazlasını borçlu: o günden beri başka kazançlar iade beklemesinden çıktı. Bunu ödendi olarak kaydetmek bugünün rakamının tamamını kaydeder.
+Bu talepte artık ödenebilecek bir şey yok, bu yüzden ödendi olarak kaydedilemez. İptal edin ya da gerçekleşmediğini kaydedin; öğretmen yeniden isteyebilir.
+Ödendi olarak kaydet
+Ödeme gerçekleşmedi
+Talebi iptal edin
+Kim gönderdi
+Bir mobil para hizmeti, bir banka ya da parayı kim aktardıysa.
+Gönderildiği referans
+Gönderenin kendi referansı; ödeme sonradan denetlenebilsin diye.
+Bu, kazançları ödendi olarak işaretler ve öğretmene paranın gönderildiğine dair bir bildirim yollar. Bu sayfada geri alınamaz; bu yüzden yalnızca para çıktıktan sonra kaydedin.
+Gönderildiğini onaylayın: {amount}
+Ne oldu?
+Bunu öğretmen okur.
+Kazançlar alacak olarak kalır ve öğretmen yeniden isteyebilir.
+Gerçekleşmediğini kaydet
+Öğretmene, platformun talebi iptal ettiğine dair bir bildirim gönderilir. Kazançlar alacak olarak kalır ve öğretmen yeniden isteyebilir.
+İptal et
+Gönderilmeyi bekliyor
+Gönderiliyor
+Ödendi
+Gerçekleşmedi
+İptal edildi
+Sonuçlananlar
+Henüz sonuçlanan bir talep yok.
+Gönderen: {provider}
+Gönderildiği referans: {reference}
+Ödendiği gün: {day}
+İptal edildiği gün: {day}
+Finansın yazdığı: {reason}
+İade beklemesi
+Bir öğretmen ödenmesini isteyebilmeden önce bir kazancın ne kadar beklediği. Bir iade para çıkmadan önce işlensin diye vardır: o olmadan platform, sonradan geri vermek zorunda kalacağı bir satış için öğretmene ödeme yapabilir.
+Gün sayısı
+{min} ile {max} arasında bir tam sayı. Kaydedildiği andan başlayarak henüz ödenmemiş her kazanca uygulanır.
+Neden değişiyor?
+Denetim kaydında saklanır.
+Beklemeyi kaydet
+Ödendi olarak kaydedildi. İçindeki kazançlar ödendi olarak işaretlendi ve öğretmene bir bildirim gönderildi.
+Kaydedilen tutar: {amount}
+İçindeki kazançlar: {count}
+Gerçekleşmediği kaydedildi. Kazançlar hâlâ alacak ve öğretmene nedenini söyleyen bir bildirim gönderildi.
+İptal edildi. Hiç para hareket etmemişti, kazançlar hâlâ alacak ve öğretmene bir bildirim gönderildi.
+Kaydedildi. Bundan sonra bir kazancın beklediği gün sayısı: {count}
+Önce yeniden oturum açın.
+Bunu yalnızca finans görevlileri ya da bir platform yöneticisi yapabilir. Hiçbir şey değişmedi.
+Kimin gönderdiğini ve gönderildiği referansı, her birini en az {min}, en çok {max} karakterle yazın. Bunlar olmadan ödeme sonradan denetlenemez.
+Ne olduğunu en az {min}, en çok {max} karakterle yazın. Bunu öğretmen okur.
+Bekleme, {min} ile {max} arasında tam bir gün sayısıdır.
+Beklemenin neden değiştiğini en çok {max} karakterle yazın. Denetim kaydında saklanır.
+O talep artık yok. Sayfayı yeniden yükleyin.
+O talep artık beklemiyor, bu yüzden hiçbir şey kaydedilmedi. Ne durumda olduğunu görmek için sayfayı yeniden yükleyin.
+O talepte artık ödenebilecek bir şey yok, bu yüzden hiçbir şey kaydedilmedi. İptal edin ya da gerçekleşmediğini kaydedin; öğretmen yeniden isteyebilir.
+Kaydedilmedi. Hiçbir şey değişmedi.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. İkinci kez yapmadan önce sayfayı yeniden yükleyin ve ne gösterdiğine bakın.
+Para raporu
+İade talepleri
+### id
+Administrasi
+Kembali ke administrasi
+Pembayaran pengajar
+Yang diminta para pengajar untuk dibayarkan, dan yang terutang kepada mereka menurut buku besar hari ini. Mencatat pembayaran menandai pendapatan sebagai dibayar dan menyimpan nomor rujukan pengirimannya. Tidak ada apa pun di halaman ini yang mengirim uang, dan tidak ada penyedia pembayaran yang terhubung.
+Pembayaran dimatikan, jadi tidak ada pengajar yang dapat memintanya.
+Meja ini tetap berjalan. Setelah ada penyedia pembayaran, tempat mengirim uang, dan perlakuan pajak, pemilik menyalakan pembayaran dan permintaan tiba di sini.
+Permintaan tidak dapat dibaca saat ini, jadi tidak ada yang ditampilkan dan tidak ada yang dapat dicatat. Tidak ada yang berubah. Muat ulang halaman ini.
+Permintaan yang menunggu: {count}
+Hari tunggu sebuah pendapatan: {count}
+jumlah yang tidak dapat dibaca
+Keadaan yang tidak ada katanya di halaman ini
+Hanya yang terbaru yang ditampilkan di sini: {count}
+Sedang diproses…
+Terutang kepada pengajar hari ini
+Yang sudah diperoleh dan belum dibatalkan maupun dibayar, dan berapa di antaranya yang masih dalam masa tahan pengembalian dana. Permintaan ditampilkan di sampingnya karena itu uang yang sama dilihat dari sisi lain: meminta tidak mengubah jumlah yang terutang.
+Jumlah yang terutang tidak dapat dibaca saat ini, jadi tidak ada angka yang ditampilkan. Muat ulang halaman ini.
+Tidak ada yang terutang kepada pengajar mana pun.
+Terutang: {amount}
+Sudah keluar dari masa tahan pengembalian dana: {amount}
+Masih dalam masa tahan pengembalian dana: {amount}
+Pengajar yang berpiutang: {count}
+Diminta, dan belum dikirim: {amount}
+Dibayar sejauh ini: {amount}
+Dibatalkan oleh pengembalian dana: {amount}
+Semuanya, setelah dikonversi: {amount}
+Dengan kurs yang tercatat pada: {day}
+Tidak ada total yang ditampilkan. Salah satu mata uang di sini tidak memiliki kurs yang tercatat, dan menjumlahkan yang lain tanpanya akan menjadi total yang meninggalkan sebagian uang.
+Tidak ada kurs tercatat untuk: {codes}
+Kurs mata uang
+Menunggu
+Tidak ada permintaan yang menunggu.
+Pengajar yang namanya tidak tercatat
+Yang diminta: {amount}
+Diminta pada: {day}
+Terutang menurut buku besar hari ini: {amount}
+Dikirim ke: {destination}
+Tidak ada tujuan yang ditulis.
+Buku besar berutang kurang dari yang diminta: ada pengembalian dana atau pembatalan yang masuk sejak itu. Mencatat ini sebagai dibayar mencatat angka hari ini, bukan angka permintaan.
+Buku besar berutang lebih dari yang diminta: ada pendapatan lain yang keluar dari masa tahan pengembalian dana sejak itu. Mencatat ini sebagai dibayar mencatat seluruh angka hari ini.
+Tidak ada lagi yang dapat dibayarkan atas permintaan ini, jadi tidak dapat dicatat sebagai dibayar. Batalkan, atau catat bahwa pembayarannya tidak berhasil, dan pengajar dapat meminta lagi.
+Catat sebagai dibayar
+Pembayarannya tidak berhasil
+Batalkan permintaan
+Siapa yang mengirimnya
+Layanan uang seluler, bank, atau siapa pun yang memindahkan uangnya.
+Nomor rujukan pengirimannya
+Nomor rujukan milik pengirim sendiri, agar pembayaran dapat diperiksa nanti.
+Ini menandai pendapatan sebagai dibayar dan mengirim pemberitahuan kepada pengajar bahwa uangnya telah dikirim. Ini tidak dapat diurungkan di halaman ini, jadi catatlah hanya setelah uangnya keluar.
+Konfirmasi bahwa sudah dikirim: {amount}
+Apa yang terjadi?
+Pengajar membaca ini.
+Pendapatan tetap terutang, dan pengajar dapat meminta lagi.
+Catat bahwa pembayarannya tidak berhasil
+Pengajar dikirimi pemberitahuan bahwa platform membatalkan permintaan itu. Pendapatan tetap terutang, dan pengajar dapat meminta lagi.
+Batalkan
+Menunggu dikirim
+Sedang dikirim
+Dibayar
+Tidak berhasil
+Dibatalkan
+Selesai
+Belum ada permintaan yang selesai.
+Dikirim oleh: {provider}
+Dikirim dengan nomor rujukan: {reference}
+Dibayar pada: {day}
+Dibatalkan pada: {day}
+Yang ditulis bagian keuangan: {reason}
+Masa tahan pengembalian dana
+Berapa lama sebuah pendapatan menunggu sebelum pengajar boleh meminta pembayarannya. Ini ada agar pengembalian dana masuk sebelum uangnya keluar: tanpanya, platform dapat membayar pengajar untuk penjualan yang kemudian harus dikembalikannya.
+Hari
+Bilangan bulat dari {min} sampai {max}. Berlaku untuk setiap pendapatan yang belum dibayar, sejak saat disimpan.
+Mengapa diubah?
+Disimpan dalam jejak audit.
+Simpan masa tahan
+Dicatat sebagai dibayar. Pendapatan di dalamnya ditandai dibayar, dan pemberitahuan telah dikirim kepada pengajar.
+Jumlah yang dicatat: {amount}
+Pendapatan di dalamnya: {count}
+Dicatat bahwa pembayarannya tidak berhasil. Pendapatan masih terutang, dan pemberitahuan yang menyebutkan alasannya telah dikirim kepada pengajar.
+Dibatalkan. Tidak ada uang yang telah berpindah, pendapatan masih terutang, dan pemberitahuan telah dikirim kepada pengajar.
+Disimpan. Hari tunggu sebuah pendapatan mulai sekarang: {count}
+Masuk lagi terlebih dahulu.
+Hanya staf keuangan atau administrator platform yang dapat melakukan itu. Tidak ada yang berubah.
+Tulis siapa yang mengirimnya dan nomor rujukan pengirimannya, masing-masing paling sedikit {min} dan paling banyak {max} karakter. Tanpa keduanya pembayaran tidak dapat diperiksa nanti.
+Tulis apa yang terjadi, paling sedikit {min} dan paling banyak {max} karakter. Pengajar membacanya.
+Masa tahan adalah bilangan bulat hari, dari {min} sampai {max}.
+Tulis mengapa masa tahan diubah, paling banyak {max} karakter. Ini disimpan dalam jejak audit.
+Permintaan itu sudah tidak ada. Muat ulang halaman ini.
+Permintaan itu tidak lagi menunggu, jadi tidak ada yang dicatat. Muat ulang halaman ini untuk melihat keadaannya.
+Tidak ada lagi yang dapat dibayarkan atas permintaan itu, jadi tidak ada yang dicatat. Batalkan, atau catat bahwa pembayarannya tidak berhasil, dan pengajar dapat meminta lagi.
+Tidak tercatat. Tidak ada yang berubah.
+Tidak ada yang dapat mengatakan apakah itu tercatat. Muat ulang halaman ini dan lihat apa yang ditampilkannya sebelum melakukannya untuk kedua kalinya.
+Laporan uang
+Permintaan pengembalian dana
+### ms
+Pentadbiran
+Kembali ke pentadbiran
+Bayaran kepada guru
+Apa yang diminta oleh guru untuk dibayar, dan apa yang terhutang kepada mereka mengikut lejar hari ini. Merekodkan bayaran menandakan pendapatan sebagai dibayar dan menyimpan rujukan penghantarannya. Tiada apa-apa di halaman ini yang menghantar wang, dan tiada penyedia pembayaran yang disambungkan.
+Pembayaran dimatikan, jadi tiada guru yang boleh memintanya.
+Meja ini masih berfungsi. Apabila sudah ada penyedia pembayaran, tempat untuk menghantar wang dan layanan cukai, pemilik menghidupkan pembayaran dan permintaan tiba di sini.
+Permintaan tidak dapat dibaca sekarang, jadi tiada satu pun disenaraikan dan tiada apa-apa yang boleh direkodkan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Permintaan yang menunggu: {count}
+Hari menunggu bagi sesuatu pendapatan: {count}
+jumlah yang tidak dapat dibaca
+Keadaan yang tiada perkataannya di halaman ini
+Hanya yang terkini disenaraikan di sini: {count}
+Sedang diproses…
+Terhutang kepada guru hari ini
+Apa yang telah diperoleh dan belum dibatalkan mahupun dibayar, dan berapa banyak daripadanya masih dalam tempoh tahanan bayaran balik. Permintaan ditunjukkan di sebelahnya kerana itu wang yang sama dilihat dari sisi lain: meminta tidak mengubah apa yang terhutang.
+Apa yang terhutang tidak dapat dibaca sekarang, jadi tiada angka ditunjukkan. Muatkan halaman ini semula.
+Tiada apa-apa yang terhutang kepada mana-mana guru.
+Terhutang: {amount}
+Sudah keluar daripada tempoh tahanan bayaran balik: {amount}
+Masih dalam tempoh tahanan bayaran balik: {amount}
+Guru yang berhak dibayar: {count}
+Diminta, dan belum dihantar: {amount}
+Dibayar setakat ini: {amount}
+Dibatalkan oleh bayaran balik: {amount}
+Semuanya, selepas ditukar: {amount}
+Pada kadar yang direkodkan pada: {day}
+Tiada jumlah ditunjukkan. Satu mata wang di sini tidak mempunyai kadar pertukaran yang direkodkan, dan menjumlahkan yang lain tanpanya akan menjadi jumlah yang meninggalkan sebahagian wang.
+Tiada kadar direkodkan untuk: {codes}
+Kadar pertukaran
+Menunggu
+Tiada permintaan yang menunggu.
+Guru yang namanya tidak direkodkan
+Yang diminta: {amount}
+Diminta pada: {day}
+Terhutang mengikut lejar hari ini: {amount}
+Dihantar ke: {destination}
+Tiada destinasi ditulis.
+Lejar berhutang kurang daripada yang diminta: ada bayaran balik atau pembatalan yang masuk sejak itu. Merekodkan ini sebagai dibayar merekodkan angka hari ini, bukan angka permintaan.
+Lejar berhutang lebih daripada yang diminta: ada pendapatan lain yang keluar daripada tempoh tahanan bayaran balik sejak itu. Merekodkan ini sebagai dibayar merekodkan seluruh angka hari ini.
+Tiada lagi yang boleh dibayar atas permintaan ini, jadi ia tidak boleh direkodkan sebagai dibayar. Batalkannya, atau rekodkan bahawa bayarannya tidak berjaya, dan guru boleh meminta lagi.
+Rekodkan sebagai dibayar
+Bayarannya tidak berjaya
+Batalkan permintaan
+Siapa yang menghantarnya
+Perkhidmatan wang mudah alih, bank, atau sesiapa sahaja yang memindahkan wang itu.
+Rujukan penghantarannya
+Rujukan milik penghantar sendiri, supaya bayaran boleh disemak kemudian.
+Ini menandakan pendapatan sebagai dibayar dan menghantar pemberitahuan kepada guru bahawa wang telah dihantar. Ia tidak boleh dibuat asal di halaman ini, jadi rekodkannya hanya selepas wang itu keluar.
+Sahkan bahawa ia telah dihantar: {amount}
+Apa yang berlaku?
+Guru membaca ini.
+Pendapatan kekal terhutang, dan guru boleh meminta lagi.
+Rekodkan bahawa bayarannya tidak berjaya
+Guru dihantar pemberitahuan bahawa platform membatalkan permintaan itu. Pendapatan kekal terhutang, dan guru boleh meminta lagi.
+Batalkannya
+Menunggu untuk dihantar
+Sedang dihantar
+Dibayar
+Tidak berjaya
+Dibatalkan
+Selesai
+Belum ada permintaan yang selesai.
+Dihantar oleh: {provider}
+Dihantar dengan rujukan: {reference}
+Dibayar pada: {day}
+Dibatalkan pada: {day}
+Apa yang ditulis oleh bahagian kewangan: {reason}
+Tempoh tahanan bayaran balik
+Berapa lama sesuatu pendapatan menunggu sebelum guru boleh meminta bayarannya. Ia ada supaya bayaran balik masuk sebelum wang keluar: tanpanya, platform boleh membayar guru untuk jualan yang kemudian terpaksa dipulangkannya.
+Hari
+Nombor bulat daripada {min} hingga {max}. Ia terpakai kepada setiap pendapatan yang belum dibayar, dari saat ia disimpan.
+Mengapa ia berubah?
+Disimpan dalam jejak audit.
+Simpan tempoh tahanan
+Direkodkan sebagai dibayar. Pendapatan di dalamnya ditandakan dibayar, dan pemberitahuan telah dihantar kepada guru.
+Jumlah yang direkodkan: {amount}
+Pendapatan di dalamnya: {count}
+Direkodkan bahawa bayarannya tidak berjaya. Pendapatan masih terhutang, dan pemberitahuan yang menyatakan sebabnya telah dihantar kepada guru.
+Dibatalkan. Tiada wang yang telah bergerak, pendapatan masih terhutang, dan pemberitahuan telah dihantar kepada guru.
+Disimpan. Hari menunggu bagi sesuatu pendapatan mulai sekarang: {count}
+Log masuk semula dahulu.
+Hanya kakitangan kewangan atau pentadbir platform yang boleh melakukan itu. Tiada apa-apa yang berubah.
+Tulis siapa yang menghantarnya dan rujukan penghantarannya, setiap satu sekurang-kurangnya {min} dan tidak lebih daripada {max} aksara. Tanpa kedua-duanya bayaran tidak boleh disemak kemudian.
+Tulis apa yang berlaku, sekurang-kurangnya {min} dan tidak lebih daripada {max} aksara. Guru membacanya.
+Tempoh tahanan ialah bilangan bulat hari, daripada {min} hingga {max}.
+Tulis mengapa tempoh tahanan berubah, tidak lebih daripada {max} aksara. Ia disimpan dalam jejak audit.
+Permintaan itu sudah tiada. Muatkan halaman ini semula.
+Permintaan itu tidak lagi menunggu, jadi tiada apa-apa yang direkodkan. Muatkan halaman ini semula untuk melihat keadaannya.
+Tiada lagi yang boleh dibayar atas permintaan itu, jadi tiada apa-apa yang direkodkan. Batalkannya, atau rekodkan bahawa bayarannya tidak berjaya, dan guru boleh meminta lagi.
+Itu tidak direkodkan. Tiada apa-apa yang berubah.
+Tiada sesiapa dapat mengatakan sama ada itu direkodkan. Muatkan halaman ini semula dan lihat apa yang ditunjukkannya sebelum melakukannya kali kedua.
+Laporan wang
+Permintaan bayaran balik
+### bn
+প্রশাসন
+প্রশাসনে ফিরে যান
+শিক্ষকদের পরিশোধ
+শিক্ষকেরা যা পরিশোধ চেয়েছেন, এবং খাতা অনুযায়ী আজ তাঁদের যা পাওনা। পরিশোধ নথিভুক্ত করলে আয় পরিশোধিত বলে চিহ্নিত হয় এবং যে রেফারেন্সে তা পাঠানো হয়েছে সেটি রাখা হয়। এই পাতার কিছুই টাকা পাঠায় না, এবং কোনো পরিশোধ-সেবাদাতা যুক্ত নেই।
+পরিশোধ বন্ধ আছে, তাই কোনো শিক্ষক তা চাইতে পারেন না।
+এই ডেস্ক তবু কাজ করে। পরিশোধ-সেবাদাতা, টাকা পাঠানোর জায়গা এবং করের ব্যবস্থা হলে মালিক পরিশোধ চালু করবেন এবং অনুরোধ এখানে আসবে।
+অনুরোধগুলো এই মুহূর্তে পড়া যায়নি, তাই কোনোটি দেখানো হয়নি এবং কিছুই নথিভুক্ত করা যাচ্ছে না। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+অপেক্ষমাণ অনুরোধ: {count}
+একটি আয় যত দিন অপেক্ষা করে: {count}
+একটি অঙ্ক যা পড়া যায়নি
+এমন একটি অবস্থা যার জন্য এই পাতার কোনো শব্দ নেই
+এখানে শুধু সাম্প্রতিকগুলো তালিকায় আছে: {count}
+কাজ চলছে…
+আজ শিক্ষকদের পাওনা
+যা আয় হয়েছে এবং ফেরতও যায়নি, পরিশোধও হয়নি, আর তার কতটা এখনো অর্থ ফেরতের আটকের ভেতরে আছে। অনুরোধ তার পাশে দেখানো হয় কারণ এটি অন্য দিক থেকে দেখা একই টাকা: চাইলে পাওনা বদলায় না।
+কী পাওনা তা এই মুহূর্তে পড়া যায়নি, তাই কোনো অঙ্ক দেখানো হয়নি। পাতাটি আবার লোড করুন।
+কোনো শিক্ষকের কিছু পাওনা নেই।
+পাওনা: {amount}
+অর্থ ফেরতের আটক থেকে বেরিয়েছে: {amount}
+এখনো অর্থ ফেরতের আটকের ভেতরে: {amount}
+যে শিক্ষকদের পাওনা আছে: {count}
+চাওয়া হয়েছে, এখনো পাঠানো হয়নি: {amount}
+এ পর্যন্ত পরিশোধিত: {amount}
+অর্থ ফেরতের কারণে ফেরত গেছে: {amount}
+সবটা, রূপান্তরের পরে: {amount}
+যে দিনের নথিভুক্ত হারে: {day}
+কোনো মোট দেখানো হয়নি। এখানকার একটি মুদ্রার কোনো নথিভুক্ত বিনিময় হার নেই, আর সেটি ছাড়া বাকিগুলো যোগ করলে এমন মোট হতো যাতে টাকা বাদ পড়ে।
+যেগুলোর কোনো হার নথিভুক্ত নেই: {codes}
+বিনিময় হার
+অপেক্ষমাণ
+কোনো অনুরোধ অপেক্ষায় নেই।
+একজন শিক্ষক যাঁর নাম নথিভুক্ত নেই
+যা চাওয়া হয়েছে: {amount}
+চাওয়ার তারিখ: {day}
+খাতা অনুযায়ী আজ পাওনা: {amount}
+যেখানে পাঠানো হবে: {destination}
+কোনো গন্তব্য লেখা হয়নি।
+খাতা অনুযায়ী পাওনা চাওয়া অঙ্কের চেয়ে কম: এর মধ্যে কোনো অর্থ ফেরত হয়েছে বা কোনো আয় ফেরত গেছে। এটি পরিশোধিত বলে নথিভুক্ত করলে আজকের অঙ্ক নথিভুক্ত হয়, অনুরোধের অঙ্ক নয়।
+খাতা অনুযায়ী পাওনা চাওয়া অঙ্কের চেয়ে বেশি: এর মধ্যে আরও আয় অর্থ ফেরতের আটক থেকে বেরিয়েছে। এটি পরিশোধিত বলে নথিভুক্ত করলে আজকের পুরো অঙ্ক নথিভুক্ত হয়।
+এই অনুরোধে আর কিছু পরিশোধযোগ্য নেই, তাই এটি পরিশোধিত বলে নথিভুক্ত করা যায় না। এটি বাতিল করুন, অথবা নথিভুক্ত করুন যে পরিশোধ সম্পন্ন হয়নি, তাহলে শিক্ষক আবার চাইতে পারবেন।
+পরিশোধিত বলে নথিভুক্ত করুন
+পরিশোধ সম্পন্ন হয়নি
+অনুরোধ বাতিল করুন
+কে পাঠিয়েছে
+কোনো মোবাইল মানি সেবা, কোনো ব্যাংক, অথবা যে-ই টাকা সরিয়েছে।
+যে রেফারেন্সে পাঠানো হয়েছে
+প্রেরকের নিজের রেফারেন্স, যাতে পরিশোধটি পরে যাচাই করা যায়।
+এতে আয় পরিশোধিত বলে চিহ্নিত হয় এবং শিক্ষকের কাছে বিজ্ঞপ্তি যায় যে টাকা পাঠানো হয়েছে। এই পাতায় তা ফিরিয়ে নেওয়া যায় না, তাই টাকা বেরিয়ে যাওয়ার পরেই নথিভুক্ত করুন।
+নিশ্চিত করুন যে পাঠানো হয়েছে: {amount}
+কী হয়েছিল?
+শিক্ষক এটি পড়েন।
+আয় পাওনাই থাকে, এবং শিক্ষক আবার চাইতে পারেন।
+নথিভুক্ত করুন যে পরিশোধ সম্পন্ন হয়নি
+শিক্ষককে বিজ্ঞপ্তি পাঠানো হয় যে প্ল্যাটফর্ম অনুরোধটি বাতিল করেছে। আয় পাওনাই থাকে, এবং শিক্ষক আবার চাইতে পারেন।
+বাতিল করুন
+পাঠানোর অপেক্ষায়
+পাঠানো হচ্ছে
+পরিশোধিত
+সম্পন্ন হয়নি
+বাতিল
+নিষ্পন্ন
+এখনো কোনো অনুরোধ নিষ্পন্ন হয়নি।
+যে পাঠিয়েছে: {provider}
+যে রেফারেন্সে পাঠানো হয়েছে: {reference}
+পরিশোধের তারিখ: {day}
+বাতিলের তারিখ: {day}
+অর্থ বিভাগ যা লিখেছে: {reason}
+অর্থ ফেরতের আটক
+শিক্ষক পরিশোধ চাইতে পারার আগে একটি আয় কত দিন অপেক্ষা করে। এটি আছে যাতে টাকা বেরোনোর আগেই অর্থ ফেরত হয়ে যায়: এটি না থাকলে প্ল্যাটফর্ম এমন বিক্রির জন্য শিক্ষককে পরিশোধ করতে পারে যা পরে তাকে ফেরত দিতে হয়।
+দিন
+{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা। সংরক্ষণের মুহূর্ত থেকে এটি এখনো পরিশোধ না হওয়া প্রতিটি আয়ে প্রযোজ্য।
+এটি কেন বদলাচ্ছে?
+অডিট লগে রাখা হয়।
+আটক সংরক্ষণ করুন
+পরিশোধিত বলে নথিভুক্ত হয়েছে। এতে থাকা আয় পরিশোধিত বলে চিহ্নিত হয়েছে, এবং শিক্ষককে একটি বিজ্ঞপ্তি পাঠানো হয়েছে।
+নথিভুক্ত অঙ্ক: {amount}
+এতে থাকা আয়: {count}
+নথিভুক্ত হয়েছে যে পরিশোধ সম্পন্ন হয়নি। আয় এখনো পাওনা, এবং কারণ জানিয়ে শিক্ষককে একটি বিজ্ঞপ্তি পাঠানো হয়েছে।
+বাতিল হয়েছে। কোনো টাকা নড়েনি, আয় এখনো পাওনা, এবং শিক্ষককে একটি বিজ্ঞপ্তি পাঠানো হয়েছে।
+সংরক্ষিত হয়েছে। এখন থেকে একটি আয় যত দিন অপেক্ষা করে: {count}
+আগে আবার সাইন ইন করুন।
+এটি কেবল অর্থ বিভাগের কর্মীরা বা প্ল্যাটফর্মের একজন প্রশাসক করতে পারেন। কিছুই বদলায়নি।
+কে পাঠিয়েছে এবং কোন রেফারেন্সে পাঠানো হয়েছে তা লিখুন, প্রতিটি কমপক্ষে {min} এবং সর্বোচ্চ {max} অক্ষরে। এগুলো ছাড়া পরিশোধটি পরে যাচাই করা যায় না।
+কী হয়েছিল তা লিখুন, কমপক্ষে {min} এবং সর্বোচ্চ {max} অক্ষরে। শিক্ষক এটি পড়েন।
+আটক হলো দিনের একটি পূর্ণসংখ্যা, {min} থেকে {max}।
+আটক কেন বদলাচ্ছে তা লিখুন, সর্বোচ্চ {max} অক্ষরে। এটি অডিট লগে রাখা হয়।
+ওই অনুরোধটি আর নেই। পাতাটি আবার লোড করুন।
+ওই অনুরোধটি আর অপেক্ষায় নেই, তাই কিছুই নথিভুক্ত হয়নি। সেটি কোথায় দাঁড়িয়ে আছে দেখতে পাতাটি আবার লোড করুন।
+ওই অনুরোধে আর কিছু পরিশোধযোগ্য নেই, তাই কিছুই নথিভুক্ত হয়নি। এটি বাতিল করুন, অথবা নথিভুক্ত করুন যে পরিশোধ সম্পন্ন হয়নি, তাহলে শিক্ষক আবার চাইতে পারবেন।
+এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।
+সেটি নথিভুক্ত হয়েছে কি না কেউ বলতে পারে না। দ্বিতীয়বার করার আগে পাতাটি আবার লোড করুন এবং সেটি কী দেখাচ্ছে দেখুন।
+অর্থের প্রতিবেদন
+অর্থ ফেরতের অনুরোধ
+### hi
+प्रशासन
+प्रशासन पर वापस
+शिक्षकों के भुगतान
+शिक्षकों ने जो भुगतान माँगा है, और जो आज खाते के अनुसार उनका बकाया है। भुगतान दर्ज करने से कमाई भुगतान की हुई मानी जाती है और वह संदर्भ सुरक्षित रहता है जिसके अंतर्गत उसे भेजा गया। इस पृष्ठ की कोई चीज़ पैसा नहीं भेजती, और कोई भुगतान प्रदाता जुड़ा नहीं है।
+भुगतान बंद हैं, इसलिए कोई शिक्षक भुगतान नहीं माँग सकता।
+यह डेस्क फिर भी काम करता है। जब भुगतान प्रदाता, पैसा भेजने की जगह और कर की व्यवस्था होंगे, तब मालिक भुगतान चालू करेगा और अनुरोध यहाँ आएँगे।
+अनुरोध अभी पढ़े नहीं जा सके, इसलिए कोई नहीं दिखाया गया और कुछ दर्ज नहीं किया जा सकता। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+प्रतीक्षा में अनुरोध: {count}
+कमाई के रुकने के दिन: {count}
+एक राशि जो पढ़ी नहीं जा सकी
+ऐसी स्थिति जिसके लिए इस पृष्ठ के पास कोई शब्द नहीं
+यहाँ केवल सबसे नई सूचीबद्ध हैं: {count}
+काम चल रहा है…
+आज शिक्षकों का बकाया
+जो कमाया गया और न वापस हुआ न भुगतान हुआ, और उसमें से कितना अभी रिफ़ंड की रोक के भीतर है। अनुरोध उसके साथ इसलिए दिखाया जाता है कि यह वही पैसा है जो दूसरी ओर से देखा गया है: माँगने से बकाया नहीं बदलता।
+जो बकाया है वह अभी पढ़ा नहीं जा सका, इसलिए कोई अंक नहीं दिखाया गया। पृष्ठ फिर से लोड करें।
+किसी शिक्षक का कुछ बकाया नहीं है।
+बकाया: {amount}
+रिफ़ंड की रोक से बाहर: {amount}
+अभी रिफ़ंड की रोक के भीतर: {amount}
+शिक्षक जिनका कुछ बकाया है: {count}
+माँगा गया, और अभी भेजा नहीं गया: {amount}
+अब तक भुगतान हुआ: {amount}
+रिफ़ंड से वापस हुआ: {amount}
+सब कुछ, बदलकर: {amount}
+उन दरों पर जो इस दिन दर्ज थीं: {day}
+कोई कुल नहीं दिखाया गया। यहाँ की एक मुद्रा की कोई विनिमय दर दर्ज नहीं है, और उसके बिना बाक़ी को जोड़ना ऐसा कुल होता जिसमें पैसा छूट जाता।
+जिनकी कोई दर दर्ज नहीं: {codes}
+विनिमय दरें
+प्रतीक्षा में
+कोई अनुरोध प्रतीक्षा में नहीं है।
+एक शिक्षक जिसका नाम दर्ज नहीं है
+माँगी गई राशि: {amount}
+माँगने की तारीख़: {day}
+खाते के अनुसार आज बकाया: {amount}
+यहाँ भेजा जाए: {destination}
+पैसा भेजने की कोई जगह नहीं लिखी गई।
+खाते के अनुसार बकाया माँगी गई राशि से कम है: तब से कोई रिफ़ंड हुआ है या कोई कमाई वापस हुई है। इसे भुगतान हुआ दर्ज करने से आज का अंक दर्ज होता है, अनुरोध का नहीं।
+खाते के अनुसार बकाया माँगी गई राशि से अधिक है: तब से और कमाइयाँ रिफ़ंड की रोक से बाहर आई हैं। इसे भुगतान हुआ दर्ज करने से आज का पूरा अंक दर्ज होता है।
+इस अनुरोध पर अब कुछ भुगतान योग्य नहीं है, इसलिए इसे भुगतान हुआ दर्ज नहीं किया जा सकता। इसे रद्द करें, या दर्ज करें कि भुगतान नहीं हो सका, और शिक्षक फिर से माँग सकता है।
+भुगतान हुआ दर्ज करें
+भुगतान नहीं हो सका
+अनुरोध रद्द करें
+किसने भेजा
+कोई मोबाइल मनी सेवा, कोई बैंक, या जिसने भी पैसा पहुँचाया।
+वह संदर्भ जिसके अंतर्गत भेजा गया
+भेजने वाले का अपना संदर्भ, ताकि भुगतान बाद में जाँचा जा सके।
+इससे कमाई भुगतान की हुई मानी जाती है और शिक्षक को सूचना जाती है कि पैसा भेज दिया गया। इसे इस पृष्ठ पर वापस नहीं किया जा सकता, इसलिए पैसा निकल जाने के बाद ही दर्ज करें।
+पुष्टि करें कि भेज दिया गया: {amount}
+क्या हुआ?
+शिक्षक इसे पढ़ता है।
+कमाई बकाया रहती है, और शिक्षक फिर से माँग सकता है।
+दर्ज करें कि भुगतान नहीं हो सका
+शिक्षक को सूचना भेजी जाती है कि प्लेटफ़ॉर्म ने अनुरोध रद्द कर दिया। कमाई बकाया रहती है, और शिक्षक फिर से माँग सकता है।
+रद्द करें
+भेजे जाने की प्रतीक्षा में
+भेजा जा रहा है
+भुगतान हो गया
+नहीं हो सका
+रद्द
+निपट चुके
+अभी कोई अनुरोध निपटा नहीं है।
+भेजने वाला: {provider}
+इस संदर्भ के अंतर्गत भेजा गया: {reference}
+भुगतान की तारीख़: {day}
+रद्द करने की तारीख़: {day}
+वित्त विभाग ने लिखा: {reason}
+रिफ़ंड की रोक
+कोई कमाई कितने समय रुकती है, इससे पहले कि शिक्षक उसका भुगतान माँग सके। यह इसलिए है कि रिफ़ंड पैसा निकलने से पहले हो जाए: इसके बिना प्लेटफ़ॉर्म किसी शिक्षक को ऐसी बिक्री का भुगतान कर सकता है जिसे बाद में लौटाना पड़े।
+दिन
+{min} से {max} तक एक पूर्ण संख्या। सहेजे जाते ही यह हर उस कमाई पर लागू होती है जिसका भुगतान अभी नहीं हुआ।
+यह क्यों बदल रही है?
+ऑडिट रिकॉर्ड में रखा जाता है।
+रोक सहेजें
+भुगतान हुआ दर्ज हो गया। इसकी कमाइयाँ भुगतान की हुई मानी गईं, और शिक्षक को सूचना भेज दी गई।
+दर्ज की गई राशि: {amount}
+इसमें कमाइयाँ: {count}
+दर्ज हो गया कि भुगतान नहीं हो सका। कमाई अब भी बकाया है, और कारण बताने वाली सूचना शिक्षक को भेज दी गई।
+रद्द हो गया। कोई पैसा नहीं हिला था, कमाई अब भी बकाया है, और शिक्षक को सूचना भेज दी गई।
+सहेज लिया गया। अब से कमाई के रुकने के दिन: {count}
+पहले दोबारा साइन इन करें।
+यह केवल वित्त विभाग के कर्मचारी या प्लेटफ़ॉर्म का प्रशासक कर सकता है। कुछ नहीं बदला।
+लिखें कि किसने भेजा और किस संदर्भ के अंतर्गत, हर एक कम से कम {min} और अधिक से अधिक {max} अक्षरों में। इनके बिना भुगतान बाद में जाँचा नहीं जा सकता।
+लिखें कि क्या हुआ, कम से कम {min} और अधिक से अधिक {max} अक्षरों में। शिक्षक इसे पढ़ता है।
+रोक दिनों की पूर्ण संख्या है, {min} से {max} तक।
+लिखें कि रोक क्यों बदल रही है, अधिक से अधिक {max} अक्षरों में। यह ऑडिट रिकॉर्ड में रखा जाता है।
+वह अनुरोध अब नहीं है। पृष्ठ फिर से लोड करें।
+वह अनुरोध अब प्रतीक्षा में नहीं है, इसलिए कुछ दर्ज नहीं हुआ। वह कहाँ खड़ा है यह देखने के लिए पृष्ठ फिर से लोड करें।
+उस अनुरोध पर अब कुछ भुगतान योग्य नहीं है, इसलिए कुछ दर्ज नहीं हुआ। इसे रद्द करें, या दर्ज करें कि भुगतान नहीं हो सका, और शिक्षक फिर से माँग सकता है।
+यह दर्ज नहीं हुआ। कुछ नहीं बदला।
+कोई नहीं कह सकता कि वह दर्ज हुआ या नहीं। दूसरी बार करने से पहले पृष्ठ फिर से लोड करें और देखें कि वह क्या दिखाता है।
+पैसे की रिपोर्ट
+रिफ़ंड के अनुरोध
+### fr
+Administration
+Retour à l’administration
+Versements aux enseignants
+Ce que les enseignants ont demandé à se faire verser, et ce que le registre leur doit aujourd’hui. Enregistrer un versement marque les revenus comme payés et conserve la référence sous laquelle il a été envoyé. Rien sur cette page n’envoie d’argent, et aucun prestataire de paiement n’est connecté.
+Les versements sont désactivés, aucun enseignant ne peut donc en demander.
+Ce guichet fonctionne quand même. Quand un prestataire de paiement, un endroit où envoyer l’argent et un traitement fiscal existeront, le propriétaire activera les versements et les demandes arriveront ici.
+Les demandes n’ont pas pu être lues pour le moment ; aucune n’est donc affichée et rien ne peut être enregistré. Rien n’a été modifié. Rechargez la page.
+Demandes en attente : {count}
+Jours d’attente d’un revenu : {count}
+un montant qui n’a pas pu être lu
+Un état pour lequel cette page n’a pas de mot
+Seuls les plus récents sont affichés ici : {count}
+En cours…
+Dû aux enseignants aujourd’hui
+Ce qui a été gagné sans être ni annulé ni versé, et la part qui se trouve encore dans la retenue pour remboursement. Une demande est affichée à côté parce que c’est le même argent vu de l’autre côté : demander ne change pas ce qui est dû.
+Ce qui est dû n’a pas pu être lu pour le moment ; aucun chiffre n’est donc affiché. Rechargez la page.
+Rien n’est dû à aucun enseignant.
+Dû : {amount}
+Sorti de la retenue pour remboursement : {amount}
+Encore dans la retenue pour remboursement : {amount}
+Enseignants à qui quelque chose est dû : {count}
+Demandé, et pas encore envoyé : {amount}
+Versé jusqu’ici : {amount}
+Annulé par des remboursements : {amount}
+Le tout, converti : {amount}
+Aux taux enregistrés le : {day}
+Aucun total n’est affiché. Une devise ici n’a pas de taux de change enregistré, et additionner les autres sans elle donnerait un total qui laisse de l’argent de côté.
+Aucun taux n’est enregistré pour : {codes}
+Taux de change
+En attente
+Aucune demande n’est en attente.
+Un enseignant sans nom enregistré
+Montant demandé : {amount}
+Demandé le : {day}
+Ce que le registre doit aujourd’hui : {amount}
+À envoyer à : {destination}
+Aucune destination n’a été écrite.
+Le registre doit moins que ce qui a été demandé : un remboursement ou une annulation est arrivé depuis. Enregistrer ceci comme payé enregistre le chiffre d’aujourd’hui, pas celui de la demande.
+Le registre doit plus que ce qui a été demandé : d’autres revenus sont sortis de la retenue pour remboursement depuis. Enregistrer ceci comme payé enregistre tout le chiffre d’aujourd’hui.
+Plus rien ne peut être versé sur cette demande, elle ne peut donc pas être enregistrée comme payée. Annulez-la, ou enregistrez que le versement n’a pas abouti, et l’enseignant pourra redemander.
+Enregistrer comme payée
+Le versement n’a pas abouti
+Annuler la demande
+Qui l’a envoyé
+Un service de mobile money, une banque, ou quiconque a déplacé l’argent.
+La référence sous laquelle il a été envoyé
+La référence de l’expéditeur lui-même, pour que le versement puisse être vérifié plus tard.
+Cela marque les revenus comme payés et envoie à l’enseignant une notification indiquant que l’argent a été envoyé. Cela ne peut pas être annulé sur cette page ; ne l’enregistrez donc qu’une fois l’argent parti.
+Confirmer que c’est envoyé : {amount}
+Que s’est-il passé ?
+L’enseignant lit ceci.
+Les revenus restent dus, et l’enseignant peut redemander.
+Enregistrer que le versement n’a pas abouti
+L’enseignant reçoit une notification indiquant que la plateforme a annulé la demande. Les revenus restent dus, et l’enseignant peut redemander.
+L’annuler
+En attente d’envoi
+En cours d’envoi
+Payée
+N’a pas abouti
+Annulée
+Terminées
+Aucune demande n’est encore terminée.
+Envoyé par : {provider}
+Envoyé sous la référence : {reference}
+Versé le : {day}
+Annulée le : {day}
+Ce que le service financier a écrit : {reason}
+La retenue pour remboursement
+Combien de temps un revenu attend avant qu’un enseignant puisse en demander le versement. Elle existe pour qu’un remboursement arrive avant que l’argent parte : sans elle, la plateforme peut payer un enseignant pour une vente qu’elle devra ensuite rembourser.
+Jours
+Un nombre entier de {min} à {max}. Il s’applique à chaque revenu pas encore versé, dès qu’il est enregistré.
+Pourquoi change-t-elle ?
+Conservé dans le journal d’audit.
+Enregistrer la retenue
+Enregistrée comme payée. Les revenus qu’elle contient sont marqués comme payés, et une notification a été envoyée à l’enseignant.
+Montant enregistré : {amount}
+Revenus qu’elle contient : {count}
+Il est enregistré que le versement n’a pas abouti. Les revenus sont toujours dus, et une notification en donnant la raison a été envoyée à l’enseignant.
+Annulée. Aucun argent n’avait bougé, les revenus sont toujours dus, et une notification a été envoyée à l’enseignant.
+Enregistré. Jours d’attente d’un revenu désormais : {count}
+Reconnectez-vous d’abord.
+Seuls le personnel du service financier ou un administrateur de la plateforme peuvent faire cela. Rien n’a été modifié.
+Écrivez qui l’a envoyé et la référence sous laquelle il a été envoyé, chacun en au moins {min} et au plus {max} caractères. Sans eux, le versement ne peut pas être vérifié plus tard.
+Écrivez ce qui s’est passé, en au moins {min} et au plus {max} caractères. L’enseignant le lit.
+La retenue est un nombre entier de jours, de {min} à {max}.
+Écrivez pourquoi la retenue change, en au plus {max} caractères. C’est conservé dans le journal d’audit.
+Cette demande n’existe plus. Rechargez la page.
+Cette demande n’est plus en attente, rien n’a donc été enregistré. Rechargez la page pour voir où elle en est.
+Plus rien ne peut être versé sur cette demande, rien n’a donc été enregistré. Annulez-la, ou enregistrez que le versement n’a pas abouti, et l’enseignant pourra redemander.
+Cela n’a pas été enregistré. Rien n’a été modifié.
+Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez ce qu’elle affiche avant de le refaire.
+Rapport sur l’argent
+Demandes de remboursement
+### es
+Administración
+Volver a la administración
+Pagos a docentes
+Lo que los docentes han pedido que se les pague, y lo que el libro de cuentas les debe hoy. Registrar un pago marca los ingresos como pagados y conserva la referencia con la que se envió. Nada en esta página envía dinero, y no hay ningún proveedor de pagos conectado.
+Los pagos están desactivados, así que ningún docente puede pedir uno.
+Este mostrador funciona igualmente. Cuando existan un proveedor de pagos, un lugar adonde enviar el dinero y un tratamiento fiscal, el propietario activará los pagos y las solicitudes llegarán aquí.
+Las solicitudes no se pudieron leer en este momento, así que no se muestra ninguna y no se puede registrar nada. No se cambió nada. Vuelva a cargar la página.
+Solicitudes en espera: {count}
+Días que espera un ingreso: {count}
+un importe que no se pudo leer
+Un estado para el que esta página no tiene palabra
+Aquí solo se muestran los más recientes: {count}
+Procesando…
+Lo que se debe hoy a los docentes
+Lo que se ha ganado y no se ha revertido ni pagado, y cuánto de ello sigue dentro de la retención por reembolso. La solicitud se muestra al lado porque es el mismo dinero visto desde el otro lado: pedir no cambia lo que se debe.
+Lo que se debe no se pudo leer en este momento, así que no se muestra ninguna cifra. Vuelva a cargar la página.
+No se le debe nada a ningún docente.
+Se debe: {amount}
+Fuera de la retención por reembolso: {amount}
+Todavía dentro de la retención por reembolso: {amount}
+Docentes a quienes se debe algo: {count}
+Solicitado, y todavía sin enviar: {amount}
+Pagado hasta ahora: {amount}
+Revertido por reembolsos: {amount}
+Todo ello, convertido: {amount}
+Con los tipos de cambio registrados el: {day}
+No se muestra ningún total. Una moneda de aquí no tiene tipo de cambio registrado, y sumar las demás sin ella daría un total que deja dinero fuera.
+No hay tipo de cambio registrado para: {codes}
+Tipos de cambio
+En espera
+Ninguna solicitud está en espera.
+Un docente sin nombre registrado
+Importe solicitado: {amount}
+Solicitado el: {day}
+Lo que el libro de cuentas debe hoy: {amount}
+Para enviar a: {destination}
+No se escribió ningún destino.
+El libro de cuentas debe menos de lo que se pidió: desde entonces ha entrado un reembolso o una reversión. Registrar esto como pagado registra la cifra de hoy, no la de la solicitud.
+El libro de cuentas debe más de lo que se pidió: desde entonces han salido más ingresos de la retención por reembolso. Registrar esto como pagado registra toda la cifra de hoy.
+Ya no hay nada que se pueda pagar por esta solicitud, así que no se puede registrar como pagada. Cancélela, o registre que el pago no se completó, y el docente podrá volver a pedir.
+Registrar como pagada
+El pago no se completó
+Cancelar la solicitud
+Quién lo envió
+Un servicio de dinero móvil, un banco o quien haya movido el dinero.
+La referencia con la que se envió
+La referencia del propio remitente, para que el pago se pueda comprobar más adelante.
+Esto marca los ingresos como pagados y envía al docente un aviso de que el dinero se envió. No se puede deshacer en esta página, así que regístrelo solo cuando el dinero haya salido.
+Confirmar que se envió: {amount}
+¿Qué pasó?
+Esto lo lee el docente.
+Los ingresos se siguen debiendo, y el docente puede volver a pedir.
+Registrar que el pago no se completó
+Se envía al docente un aviso de que la plataforma canceló la solicitud. Los ingresos se siguen debiendo, y el docente puede volver a pedir.
+Cancelarla
+En espera de envío
+Enviándose
+Pagado
+No se completó
+Cancelado
+Terminadas
+Todavía no ha terminado ninguna solicitud.
+Enviado por: {provider}
+Enviado con la referencia: {reference}
+Pagado el: {day}
+Cancelada el: {day}
+Lo que escribió finanzas: {reason}
+La retención por reembolso
+Cuánto espera un ingreso antes de que un docente pueda pedir que se le pague. Existe para que un reembolso llegue antes de que salga el dinero: sin ella, la plataforma puede pagar a un docente por una venta que después tiene que devolver.
+Días
+Un número entero de {min} a {max}. Se aplica a todo ingreso aún no pagado, desde el momento en que se guarda.
+¿Por qué cambia?
+Se conserva en el registro de auditoría.
+Guardar la retención
+Registrada como pagada. Los ingresos que contiene quedan marcados como pagados, y se ha enviado un aviso al docente.
+Importe registrado: {amount}
+Ingresos que contiene: {count}
+Se registró que el pago no se completó. Los ingresos se siguen debiendo, y se ha enviado al docente un aviso que dice por qué.
+Cancelada. No se había movido dinero, los ingresos se siguen debiendo, y se ha enviado un aviso al docente.
+Guardado. Días que espera un ingreso a partir de ahora: {count}
+Inicie sesión de nuevo primero.
+Solo el personal de finanzas o un administrador de la plataforma puede hacer eso. No se cambió nada.
+Escriba quién lo envió y la referencia con la que se envió, cada uno con al menos {min} y no más de {max} caracteres. Sin ellos el pago no se puede comprobar más adelante.
+Escriba qué pasó, con al menos {min} y no más de {max} caracteres. El docente lo lee.
+La retención es un número entero de días, de {min} a {max}.
+Escriba por qué cambia la retención, con no más de {max} caracteres. Se conserva en el registro de auditoría.
+Esa solicitud ya no existe. Vuelva a cargar la página.
+Esa solicitud ya no está en espera, así que no se registró nada. Vuelva a cargar la página para ver cómo está.
+Ya no hay nada que se pueda pagar por esa solicitud, así que no se registró nada. Cancélela, o registre que el pago no se completó, y el docente podrá volver a pedir.
+No se registró. No se cambió nada.
+Nadie puede decir si eso quedó registrado. Vuelva a cargar la página y mire lo que muestra antes de hacerlo por segunda vez.
+Informe de dinero
+Solicitudes de reembolso
+### pt
+Administração
+Voltar à administração
+Pagamentos a professores
+O que os professores pediram que lhes fosse pago, e o que o livro de contas lhes deve hoje. Registar um pagamento marca os ganhos como pagos e guarda a referência com que foi enviado. Nada nesta página envia dinheiro, e não há nenhum prestador de pagamentos ligado.
+Os pagamentos estão desligados, por isso nenhum professor pode pedir um.
+Este balcão funciona na mesma. Quando existirem um prestador de pagamentos, um sítio para onde enviar o dinheiro e um tratamento fiscal, o proprietário ativa os pagamentos e os pedidos chegam aqui.
+Não foi possível ler agora os pedidos, por isso nenhum é mostrado e nada pode ser registado. Nada foi alterado. Volte a carregar a página.
+Pedidos à espera: {count}
+Dias que um ganho espera: {count}
+um montante que não foi possível ler
+Um estado para o qual esta página não tem palavra
+Aqui só aparecem os mais recentes: {count}
+A processar…
+Devido hoje aos professores
+O que foi ganho e não foi revertido nem pago, e quanto disso ainda está dentro da retenção para reembolso. O pedido é mostrado ao lado porque é o mesmo dinheiro visto do outro lado: pedir não altera o que é devido.
+Não foi possível ler agora o que é devido, por isso não é mostrado nenhum valor. Volte a carregar a página.
+Nada é devido a nenhum professor.
+Devido: {amount}
+Fora da retenção para reembolso: {amount}
+Ainda dentro da retenção para reembolso: {amount}
+Professores a quem algo é devido: {count}
+Pedido, e ainda não enviado: {amount}
+Pago até agora: {amount}
+Revertido por reembolsos: {amount}
+Tudo, convertido: {amount}
+Às taxas registadas em: {day}
+Não é mostrado nenhum total. Uma moeda aqui não tem taxa de câmbio registada, e somar as outras sem ela daria um total que deixa dinheiro de fora.
+Não há taxa registada para: {codes}
+Taxas de câmbio
+À espera
+Nenhum pedido está à espera.
+Um professor sem nome registado
+Montante pedido: {amount}
+Pedido em: {day}
+O que o livro de contas deve hoje: {amount}
+A enviar para: {destination}
+Não foi escrito nenhum destino.
+O livro de contas deve menos do que foi pedido: desde então entrou um reembolso ou uma reversão. Registar isto como pago regista o valor de hoje, não o do pedido.
+O livro de contas deve mais do que foi pedido: desde então saíram mais ganhos da retenção para reembolso. Registar isto como pago regista todo o valor de hoje.
+Já nada pode ser pago neste pedido, por isso não pode ser registado como pago. Cancele-o, ou registe que o pagamento não se concretizou, e o professor pode voltar a pedir.
+Registar como pago
+O pagamento não se concretizou
+Cancelar o pedido
+Quem o enviou
+Um serviço de dinheiro móvel, um banco, ou quem quer que tenha movido o dinheiro.
+A referência com que foi enviado
+A referência do próprio remetente, para que o pagamento possa ser verificado mais tarde.
+Isto marca os ganhos como pagos e envia ao professor um aviso de que o dinheiro foi enviado. Não pode ser desfeito nesta página, por isso registe-o só depois de o dinheiro ter saído.
+Confirmar que foi enviado: {amount}
+O que aconteceu?
+O professor lê isto.
+Os ganhos continuam devidos, e o professor pode voltar a pedir.
+Registar que o pagamento não se concretizou
+É enviado ao professor um aviso de que a plataforma cancelou o pedido. Os ganhos continuam devidos, e o professor pode voltar a pedir.
+Cancelá-lo
+À espera de ser enviado
+A ser enviado
+Paga
+Não se concretizou
+Cancelada
+Terminados
+Ainda nenhum pedido terminou.
+Enviado por: {provider}
+Enviado com a referência: {reference}
+Pago em: {day}
+Cancelado em: {day}
+O que as finanças escreveram: {reason}
+A retenção para reembolso
+Quanto tempo um ganho espera antes de um professor poder pedir que lhe seja pago. Existe para que um reembolso chegue antes de o dinheiro sair: sem ela, a plataforma pode pagar a um professor por uma venda que depois tem de devolver.
+Dias
+Um número inteiro de {min} a {max}. Aplica-se a todos os ganhos ainda não pagos, a partir do momento em que é guardado.
+Porque está a mudar?
+Fica guardado no registo de auditoria.
+Guardar a retenção
+Registado como pago. Os ganhos que contém ficam marcados como pagos, e foi enviado um aviso ao professor.
+Montante registado: {amount}
+Ganhos que contém: {count}
+Ficou registado que o pagamento não se concretizou. Os ganhos continuam devidos, e foi enviado ao professor um aviso que diz porquê.
+Cancelado. Nenhum dinheiro se tinha movido, os ganhos continuam devidos, e foi enviado um aviso ao professor.
+Guardado. Dias que um ganho espera a partir de agora: {count}
+Inicie sessão de novo primeiro.
+Só o pessoal das finanças ou um administrador da plataforma pode fazer isso. Nada foi alterado.
+Escreva quem o enviou e a referência com que foi enviado, cada um com pelo menos {min} e não mais de {max} caracteres. Sem eles o pagamento não pode ser verificado mais tarde.
+Escreva o que aconteceu, com pelo menos {min} e não mais de {max} caracteres. O professor lê-o.
+A retenção é um número inteiro de dias, de {min} a {max}.
+Escreva porque está a mudar a retenção, com não mais de {max} caracteres. Fica guardado no registo de auditoria.
+Esse pedido já não existe. Volte a carregar a página.
+Esse pedido já não está à espera, por isso nada foi registado. Volte a carregar a página para ver em que ponto está.
+Já nada pode ser pago nesse pedido, por isso nada foi registado. Cancele-o, ou registe que o pagamento não se concretizou, e o professor pode voltar a pedir.
+Não foi registado. Nada foi alterado.
+Ninguém pode dizer se isso ficou registado. Volte a carregar a página e veja o que ela mostra antes de o fazer uma segunda vez.
+Relatório de dinheiro
+Pedidos de reembolso
+### sw
+Usimamizi
+Rudi kwenye usimamizi
+Malipo ya walimu
+Kile ambacho walimu wameomba kulipwa, na kile ambacho daftari linawadai leo. Kurekodi malipo huweka alama kwamba mapato yamelipwa na huhifadhi kumbukumbu ambayo yalitumwa kwayo. Hakuna kitu katika ukurasa huu kinachotuma pesa, na hakuna mtoa huduma wa malipo aliyeunganishwa.
+Malipo yamezimwa, kwa hiyo hakuna mwalimu anayeweza kuyaomba.
+Dawati hili bado linafanya kazi. Mtoa huduma wa malipo, mahali pa kutuma pesa na utaratibu wa kodi vikiwepo, mmiliki atawasha malipo na maombi yatafika hapa.
+Maombi hayakuweza kusomwa sasa hivi, kwa hiyo hakuna lililoorodheshwa na hakuna kinachoweza kurekodiwa. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Maombi yanayosubiri: {count}
+Siku ambazo pato husubiri: {count}
+kiasi ambacho hakikuweza kusomwa
+Hali ambayo ukurasa huu hauna neno lake
+Ni ya hivi karibuni tu yaliyoorodheshwa hapa: {count}
+Inafanya kazi…
+Wanachodaiwa walimu leo
+Kile kilichopatikana na hakijarudishwa wala kulipwa, na ni kiasi gani chake bado kiko ndani ya zuio la marejesho. Ombi huonyeshwa kando yake kwa sababu ni pesa zilezile zikitazamwa kutoka upande wa pili: kuomba hakubadilishi kinachodaiwa.
+Kinachodaiwa hakikuweza kusomwa sasa hivi, kwa hiyo hakuna tarakimu inayoonyeshwa. Pakia ukurasa upya.
+Hakuna mwalimu anayedai chochote.
+Kinachodaiwa: {amount}
+Kilichotoka kwenye zuio la marejesho: {amount}
+Bado ndani ya zuio la marejesho: {amount}
+Walimu wanaodai: {count}
+Kilichoombwa, na bado hakijatumwa: {amount}
+Kilicholipwa hadi sasa: {amount}
+Kilichorudishwa na marejesho ya pesa: {amount}
+Yote, baada ya kubadilishwa: {amount}
+Kwa viwango vilivyorekodiwa tarehe: {day}
+Hakuna jumla inayoonyeshwa. Sarafu moja hapa haina kiwango cha ubadilishaji kilichorekodiwa, na kujumlisha nyingine bila hiyo kungekuwa jumla inayoacha pesa nje.
+Hakuna kiwango kilichorekodiwa kwa: {codes}
+Viwango vya ubadilishaji
+Yanayosubiri
+Hakuna ombi linalosubiri.
+Mwalimu ambaye jina lake halijarekodiwa
+Kilichoombwa: {amount}
+Kiliombwa tarehe: {day}
+Daftari linadaiwa leo: {amount}
+Yatumwe kwa: {destination}
+Hakuna mahali pa kutuma palipoandikwa.
+Daftari linadaiwa kidogo kuliko kilichoombwa: marejesho ya pesa au urudishaji umeingia tangu hapo. Kurekodi hili kuwa limelipwa hurekodi tarakimu ya leo, si ya ombi.
+Daftari linadaiwa zaidi ya kilichoombwa: mapato mengine yametoka kwenye zuio la marejesho tangu hapo. Kurekodi hili kuwa limelipwa hurekodi tarakimu yote ya leo.
+Hakuna tena kinachoweza kulipwa kwenye ombi hili, kwa hiyo haliwezi kurekodiwa kuwa limelipwa. Lighairi, au rekodi kwamba malipo hayakukamilika, na mwalimu anaweza kuomba tena.
+Rekodi kuwa limelipwa
+Malipo hayakukamilika
+Ghairi ombi
+Nani aliyatuma
+Huduma ya pesa za simu, benki, au yeyote aliyehamisha pesa.
+Kumbukumbu ambayo yalitumwa kwayo
+Kumbukumbu ya mtumaji mwenyewe, ili malipo yaweze kukaguliwa baadaye.
+Hili huweka alama kwamba mapato yamelipwa na humtumia mwalimu arifa kwamba pesa zimetumwa. Haliwezi kutenduliwa katika ukurasa huu, kwa hiyo lirekodi tu baada ya pesa kuondoka.
+Thibitisha kwamba zimetumwa: {amount}
+Nini kilitokea?
+Mwalimu husoma hili.
+Mapato yanaendelea kudaiwa, na mwalimu anaweza kuomba tena.
+Rekodi kwamba malipo hayakukamilika
+Mwalimu hutumiwa arifa kwamba jukwaa limeghairi ombi. Mapato yanaendelea kudaiwa, na mwalimu anaweza kuomba tena.
+Lighairi
+Linasubiri kutumwa
+Linatumwa
+Limelipwa
+Halikukamilika
+Limesitishwa
+Yaliyokwisha
+Bado hakuna ombi lililokwisha.
+Aliyetuma: {provider}
+Yalitumwa kwa kumbukumbu: {reference}
+Yalilipwa tarehe: {day}
+Lilighairiwa tarehe: {day}
+Kile idara ya fedha iliandika: {reason}
+Zuio la marejesho
+Muda ambao pato husubiri kabla mwalimu hajaweza kuomba kulipwa. Lipo ili marejesho ya pesa yaingie kabla pesa hazijaondoka: bila hilo, jukwaa linaweza kumlipa mwalimu kwa mauzo ambayo baadaye linalazimika kuyarudisha.
+Siku
+Namba kamili kuanzia {min} hadi {max}. Inatumika kwa kila pato ambalo bado halijalipwa, tangu inapohifadhiwa.
+Kwa nini linabadilika?
+Huhifadhiwa kwenye kumbukumbu ya ukaguzi.
+Hifadhi zuio
+Limerekodiwa kuwa limelipwa. Mapato yaliyomo yamewekwa alama kwamba yamelipwa, na arifa imetumwa kwa mwalimu.
+Kiasi kilichorekodiwa: {amount}
+Mapato yaliyomo: {count}
+Imerekodiwa kwamba malipo hayakukamilika. Mapato bado yanadaiwa, na arifa inayoeleza sababu imetumwa kwa mwalimu.
+Limeghairiwa. Hakuna pesa iliyokuwa imehama, mapato bado yanadaiwa, na arifa imetumwa kwa mwalimu.
+Imehifadhiwa. Siku ambazo pato husubiri kuanzia sasa: {count}
+Ingia tena kwanza.
+Ni wafanyakazi wa idara ya fedha au msimamizi wa jukwaa pekee wanaoweza kufanya hilo. Hakuna kilichobadilishwa.
+Andika nani aliyatuma na kumbukumbu ambayo yalitumwa kwayo, kila kimoja kwa herufi zisizopungua {min} na zisizozidi {max}. Bila hivyo malipo hayawezi kukaguliwa baadaye.
+Andika nini kilitokea, kwa herufi zisizopungua {min} na zisizozidi {max}. Mwalimu hulisoma.
+Zuio ni namba kamili ya siku, kuanzia {min} hadi {max}.
+Andika kwa nini zuio linabadilika, kwa herufi zisizozidi {max}. Huhifadhiwa kwenye kumbukumbu ya ukaguzi.
+Ombi hilo halipo tena. Pakia ukurasa upya.
+Ombi hilo halisubiri tena, kwa hiyo hakuna kilichorekodiwa. Pakia ukurasa upya ili uone limefikia wapi.
+Hakuna tena kinachoweza kulipwa kwenye ombi hilo, kwa hiyo hakuna kilichorekodiwa. Lighairi, au rekodi kwamba malipo hayakukamilika, na mwalimu anaweza kuomba tena.
+Hilo halikurekodiwa. Hakuna kilichobadilishwa.
+Hakuna anayeweza kusema kama hilo lilirekodiwa. Pakia ukurasa upya na uangalie unachoonyesha kabla ya kulifanya mara ya pili.
+Ripoti ya pesa
+Maombi ya marejesho ya pesa
+### af
+Administrasie
+Terug na administrasie
+Uitbetalings aan onderwysers
+Wat onderwysers gevra het om betaal te word, en wat die grootboek hulle vandag skuld. Om ’n uitbetaling aan te teken, merk die verdienste as betaal en bewaar die verwysing waaronder dit gestuur is. Niks op hierdie bladsy stuur geld nie, en geen betaalverskaffer is gekoppel nie.
+Uitbetalings is afgeskakel, dus kan geen onderwyser een vra nie.
+Hierdie toonbank werk steeds. Wanneer ’n betaalverskaffer, ’n plek om die geld heen te stuur en ’n belastingbehandeling bestaan, skakel die eienaar uitbetalings aan en versoeke kom hier aan.
+Die versoeke kon nie nou gelees word nie, dus word geeneen gelys nie en kan niks aangeteken word nie. Niks is verander nie. Laai die bladsy weer.
+Versoeke wat wag: {count}
+Dae wat ’n verdienste wag: {count}
+’n bedrag wat nie gelees kon word nie
+’n Toestand waarvoor hierdie bladsy geen woord het nie
+Net die nuutstes word hier gelys: {count}
+Besig…
+Vandag aan onderwysers verskuldig
+Wat verdien is en nóg omgekeer nóg uitbetaal is, en hoeveel daarvan nog binne die terugbetalingshouvas is. ’n Versoek word daarnaas gewys omdat dit dieselfde geld is, van die ander kant af gesien: om te vra, verander nie wat verskuldig is nie.
+Wat verskuldig is, kon nie nou gelees word nie, dus word geen syfer gewys nie. Laai die bladsy weer.
+Niks is aan enige onderwyser verskuldig nie.
+Verskuldig: {amount}
+Uit die terugbetalingshouvas: {amount}
+Nog binne die terugbetalingshouvas: {amount}
+Onderwysers aan wie iets verskuldig is: {count}
+Gevra, en nog nie gestuur nie: {amount}
+Tot dusver betaal: {amount}
+Deur terugbetalings omgekeer: {amount}
+Alles, omgeskakel: {amount}
+Teen die koerse aangeteken op: {day}
+Geen totaal word gewys nie. ’n Geldeenheid hier het geen aangetekende wisselkoers nie, en om die ander daarsonder bymekaar te tel, sou ’n totaal wees wat geld uitlaat.
+Geen koers is aangeteken vir: {codes}
+Wisselkoerse
+Wag
+Geen versoek wag nie.
+’n Onderwyser sonder ’n aangetekende naam
+Bedrag gevra: {amount}
+Gevra op: {day}
+Wat die grootboek vandag skuld: {amount}
+Om te stuur na: {destination}
+Geen bestemming is geskryf nie.
+Die grootboek skuld minder as wat gevra is: ’n terugbetaling of ’n omkering het sedertdien ingekom. Om dit as betaal aan te teken, teken vandag se syfer aan, nie die versoek s’n nie.
+Die grootboek skuld meer as wat gevra is: nog verdienstes het sedertdien uit die terugbetalingshouvas gekom. Om dit as betaal aan te teken, teken die hele syfer van vandag aan.
+Niks is meer op hierdie versoek betaalbaar nie, dus kan dit nie as betaal aangeteken word nie. Kanselleer dit, of teken aan dat die betaling nie deurgegaan het nie, en die onderwyser kan weer vra.
+Teken aan as betaal
+Die betaling het nie deurgegaan nie
+Kanselleer die versoek
+Wie dit gestuur het
+’n Selfoongelddiens, ’n bank, of wie ook al die geld geskuif het.
+Die verwysing waaronder dit gestuur is
+Die sender se eie verwysing, sodat die betaling later nagegaan kan word.
+Dit merk die verdienste as betaal en stuur aan die onderwyser ’n kennisgewing dat die geld gestuur is. Dit kan nie op hierdie bladsy ongedaan gemaak word nie, dus teken dit eers aan nadat die geld weg is.
+Bevestig dat dit gestuur is: {amount}
+Wat het gebeur?
+Die onderwyser lees dit.
+Die verdienste bly verskuldig, en die onderwyser kan weer vra.
+Teken aan dat die betaling nie deurgegaan het nie
+Die onderwyser kry ’n kennisgewing dat die platform die versoek gekanselleer het. Die verdienste bly verskuldig, en die onderwyser kan weer vra.
+Kanselleer dit
+Wag om gestuur te word
+Word gestuur
+Betaal
+Het nie deurgegaan nie
+Gekanselleer
+Afgehandel
+Geen versoek is nog afgehandel nie.
+Gestuur deur: {provider}
+Gestuur onder die verwysing: {reference}
+Uitbetaal op: {day}
+Gekanselleer op: {day}
+Wat finansies geskryf het: {reason}
+Die terugbetalingshouvas
+Hoe lank ’n verdienste wag voordat ’n onderwyser mag vra om daarvoor betaal te word. Dit is daar sodat ’n terugbetaling inkom voordat die geld uitgaan: daarsonder kan die platform ’n onderwyser betaal vir ’n verkoop wat dit later moet teruggee.
+Dae
+’n Heelgetal van {min} tot {max}. Dit geld vir elke verdienste wat nog nie betaal is nie, van die oomblik dat dit gestoor word.
+Waarom verander dit?
+Word in die ouditrekord bewaar.
+Stoor die houvas
+Aangeteken as betaal. Die verdienstes daarin is as betaal gemerk, en ’n kennisgewing is aan die onderwyser gestuur.
+Bedrag aangeteken: {amount}
+Verdienstes daarin: {count}
+Aangeteken dat die betaling nie deurgegaan het nie. Die verdienste is steeds verskuldig, en ’n kennisgewing wat sê waarom, is aan die onderwyser gestuur.
+Gekanselleer. Geen geld het beweeg nie, die verdienste is steeds verskuldig, en ’n kennisgewing is aan die onderwyser gestuur.
+Gestoor. Dae wat ’n verdienste van nou af wag: {count}
+Meld eers weer aan.
+Net finansiële personeel of ’n platformadministrateur kan dit doen. Niks is verander nie.
+Skryf wie dit gestuur het en die verwysing waaronder dit gestuur is, elk in minstens {min} en hoogstens {max} karakters. Daarsonder kan die betaling nie later nagegaan word nie.
+Skryf wat gebeur het, in minstens {min} en hoogstens {max} karakters. Die onderwyser lees dit.
+Die houvas is ’n heelgetal dae, van {min} tot {max}.
+Skryf waarom die houvas verander, in hoogstens {max} karakters. Dit word in die ouditrekord bewaar.
+Daardie versoek bestaan nie meer nie. Laai die bladsy weer.
+Daardie versoek wag nie meer nie, dus is niks aangeteken nie. Laai die bladsy weer om te sien waar dit staan.
+Niks is meer op daardie versoek betaalbaar nie, dus is niks aangeteken nie. Kanselleer dit, of teken aan dat die betaling nie deurgegaan het nie, en die onderwyser kan weer vra.
+Dit is nie aangeteken nie. Niks is verander nie.
+Niemand kan sê of dit aangeteken is nie. Laai die bladsy weer en kyk wat dit wys voordat jy dit ’n tweede keer doen.
+Geldverslag
+Terugbetalingsversoeke
+### zh-hans
+管理
+返回管理
+教师付款
+教师申请支付的款项，以及账簿今天应付给他们的金额。登记一笔付款会把相应收入标记为已支付，并保存汇出时的参考编号。本页面上没有任何操作会汇出款项，也没有接入任何支付服务商。
+支付功能已关闭，所以没有教师可以申请付款。
+这个工作台仍然可用。等有了支付服务商、汇款去向和税务处理方式，所有者会开启支付，申请就会出现在这里。
+目前无法读取申请，所以没有列出任何一笔，也无法登记。没有任何更改。请重新加载页面。
+等待中的申请：{count}
+一笔收入等待的天数：{count}
+一笔无法读取的金额
+本页面没有对应说法的一种状态
+这里只列出最新的：{count}
+处理中…
+今天应付给教师的款项
+已经赚得、既未冲回也未支付的金额，以及其中还有多少仍在退款保留期内。申请显示在旁边，因为那是从另一面看到的同一笔钱：提出申请不会改变应付金额。
+目前无法读取应付金额，所以没有显示任何数字。请重新加载页面。
+没有应付给任何教师的款项。
+应付：{amount}
+已过退款保留期：{amount}
+仍在退款保留期内：{amount}
+有应付款项的教师人数：{count}
+已申请、尚未汇出：{amount}
+迄今已支付：{amount}
+因退款冲回：{amount}
+全部折算后：{amount}
+所用汇率的记录日期：{day}
+没有显示合计。这里有一种货币没有已记录的汇率，撇开它把其余的相加，得到的合计就会漏掉一部分钱。
+没有已记录汇率的货币：{codes}
+汇率
+等待中
+没有等待中的申请。
+一位没有登记姓名的教师
+申请金额：{amount}
+申请日期：{day}
+账簿今天应付：{amount}
+汇往：{destination}
+没有填写汇款去向。
+账簿应付的金额少于申请金额：此后有退款或冲回入账。把它登记为已付款时，登记的是今天的数字，而不是申请的数字。
+账簿应付的金额多于申请金额：此后又有收入过了退款保留期。把它登记为已付款时，登记的是今天的全部数字。
+这笔申请已经没有可支付的款项，所以不能登记为已付款。请取消它，或登记付款未能完成，教师可以重新申请。
+登记为已付款
+付款未能完成
+取消申请
+由谁汇出
+移动支付服务、银行，或任何经手汇款的一方。
+汇出时的参考编号
+汇款方自己的参考编号，以便日后核对这笔付款。
+这会把相应收入标记为已支付，并向教师发送款项已汇出的通知。在本页面上无法撤销，所以请在款项汇出之后再登记。
+确认已汇出：{amount}
+发生了什么？
+教师会读到这段内容。
+这些收入仍然应付，教师可以重新申请。
+登记付款未能完成
+教师会收到平台已取消该申请的通知。这些收入仍然应付，教师可以重新申请。
+取消它
+等待汇出
+正在汇出
+已付款
+未能完成
+已取消
+已结束
+还没有已结束的申请。
+汇款方：{provider}
+汇出时的参考编号：{reference}
+支付日期：{day}
+取消日期：{day}
+财务写下的说明：{reason}
+退款保留期
+一笔收入要等待多久，教师才可以申请支付。设置它是为了让退款赶在款项汇出之前入账：没有它，平台可能为一笔之后必须退回的销售向教师付款。
+天数
+从 {min} 到 {max} 的整数。从保存的那一刻起，它适用于每一笔尚未支付的收入。
+为什么要更改？
+会保存在审计记录中。
+保存保留期
+已登记为已付款。其中的收入已标记为已支付，并已向教师发送通知。
+登记的金额：{amount}
+其中的收入笔数：{count}
+已登记付款未能完成。这些收入仍然应付，并已向教师发送说明原因的通知。
+已取消。此前没有任何款项变动，这些收入仍然应付，并已向教师发送通知。
+已保存。从现在起一笔收入等待的天数：{count}
+请先重新登录。
+只有财务人员或平台管理员可以这样做。没有任何更改。
+请写明由谁汇出以及汇出时的参考编号，每项至少 {min} 个字符，最多 {max} 个字符。没有这些，日后就无法核对这笔付款。
+请写明发生了什么，至少 {min} 个字符，最多 {max} 个字符。教师会读到。
+保留期是整数天数，从 {min} 到 {max}。
+请写明为什么要更改保留期，最多 {max} 个字符。它会保存在审计记录中。
+那笔申请已不存在。请重新加载页面。
+那笔申请已不在等待中，所以没有登记任何内容。请重新加载页面查看它的进展。
+那笔申请已经没有可支付的款项，所以没有登记任何内容。请取消它，或登记付款未能完成，教师可以重新申请。
+未记录。没有任何更改。
+无法确定这是否已被记录。请重新加载页面并查看页面显示的内容，然后再决定是否重做一次。
+款项报告
+退款申请
+### zh-hant
+管理
+返回管理
+教師付款
+教師申請支付的款項，以及帳簿今天應付給他們的金額。登記一筆付款會把相應收入標記為已支付，並保存匯出時的參考編號。本頁面上沒有任何操作會匯出款項，也沒有接入任何支付服務商。
+支付功能已關閉，所以沒有教師可以申請付款。
+這個工作台仍然可用。等有了支付服務商、匯款去向和稅務處理方式，擁有者會開啟支付，申請就會出現在這裡。
+目前無法讀取申請，所以沒有列出任何一筆，也無法登記。沒有任何變更。請重新載入頁面。
+等待中的申請：{count}
+一筆收入等待的天數：{count}
+一筆無法讀取的金額
+本頁面沒有對應說法的一種狀態
+這裡只列出最新的：{count}
+處理中…
+今天應付給教師的款項
+已經賺得、既未沖回也未支付的金額，以及其中還有多少仍在退款保留期內。申請顯示在旁邊，因為那是從另一面看到的同一筆錢：提出申請不會改變應付金額。
+目前無法讀取應付金額，所以沒有顯示任何數字。請重新載入頁面。
+沒有應付給任何教師的款項。
+應付：{amount}
+已過退款保留期：{amount}
+仍在退款保留期內：{amount}
+有應付款項的教師人數：{count}
+已申請、尚未匯出：{amount}
+迄今已支付：{amount}
+因退款沖回：{amount}
+全部折算後：{amount}
+所用匯率的記錄日期：{day}
+沒有顯示合計。這裡有一種貨幣沒有已記錄的匯率，撇開它把其餘的相加，得到的合計就會漏掉一部分錢。
+沒有已記錄匯率的貨幣：{codes}
+匯率
+等待中
+沒有等待中的申請。
+一位沒有登記姓名的教師
+申請金額：{amount}
+申請日期：{day}
+帳簿今天應付：{amount}
+匯往：{destination}
+沒有填寫匯款去向。
+帳簿應付的金額少於申請金額：此後有退款或沖回入帳。把它登記為已付款時，登記的是今天的數字，而不是申請的數字。
+帳簿應付的金額多於申請金額：此後又有收入過了退款保留期。把它登記為已付款時，登記的是今天的全部數字。
+這筆申請已經沒有可支付的款項，所以不能登記為已付款。請取消它，或登記付款未能完成，教師可以重新申請。
+登記為已付款
+付款未能完成
+取消申請
+由誰匯出
+行動支付服務、銀行，或任何經手匯款的一方。
+匯出時的參考編號
+匯款方自己的參考編號，以便日後核對這筆付款。
+這會把相應收入標記為已支付，並向教師發送款項已匯出的通知。在本頁面上無法復原，所以請在款項匯出之後再登記。
+確認已匯出：{amount}
+發生了什麼？
+教師會讀到這段內容。
+這些收入仍然應付，教師可以重新申請。
+登記付款未能完成
+教師會收到平台已取消該申請的通知。這些收入仍然應付，教師可以重新申請。
+取消它
+等待匯出
+正在匯出
+已付款
+未能完成
+已取消
+已結束
+還沒有已結束的申請。
+匯款方：{provider}
+匯出時的參考編號：{reference}
+支付日期：{day}
+取消日期：{day}
+財務寫下的說明：{reason}
+退款保留期
+一筆收入要等待多久，教師才可以申請支付。設定它是為了讓退款趕在款項匯出之前入帳：沒有它，平台可能為一筆之後必須退回的銷售向教師付款。
+天數
+從 {min} 到 {max} 的整數。從儲存的那一刻起，它適用於每一筆尚未支付的收入。
+為什麼要變更？
+會保存在稽核紀錄中。
+儲存保留期
+已登記為已付款。其中的收入已標記為已支付，並已向教師發送通知。
+登記的金額：{amount}
+其中的收入筆數：{count}
+已登記付款未能完成。這些收入仍然應付，並已向教師發送說明原因的通知。
+已取消。此前沒有任何款項變動，這些收入仍然應付，並已向教師發送通知。
+已儲存。從現在起一筆收入等待的天數：{count}
+請先重新登入。
+只有財務人員或平台管理員可以這樣做。沒有任何變更。
+請寫明由誰匯出以及匯出時的參考編號，每項至少 {min} 個字元，最多 {max} 個字元。沒有這些，日後就無法核對這筆付款。
+請寫明發生了什麼，至少 {min} 個字元，最多 {max} 個字元。教師會讀到。
+保留期是整數天數，從 {min} 到 {max}。
+請寫明為什麼要變更保留期，最多 {max} 個字元。它會保存在稽核紀錄中。
+那筆申請已不存在。請重新載入頁面。
+那筆申請已不在等待中，所以沒有登記任何內容。請重新載入頁面查看它的進展。
+那筆申請已經沒有可支付的款項，所以沒有登記任何內容。請取消它，或登記付款未能完成，教師可以重新申請。
+未記錄。沒有任何變更。
+無法確定這是否已被記錄。請重新載入頁面並查看頁面顯示的內容，然後再決定是否重做一次。
+款項報告
+退款申請
+### vi
+Quản trị
+Quay lại phần quản trị
+Chi trả cho giáo viên
+Những gì giáo viên đã yêu cầu được trả, và số mà sổ cái còn nợ họ hôm nay. Ghi nhận một khoản chi sẽ đánh dấu các khoản thu nhập là đã trả và lưu mã tham chiếu mà khoản đó được gửi đi. Không có gì trên trang này gửi tiền, và chưa có nhà cung cấp thanh toán nào được kết nối.
+Việc chi trả đang tắt, nên không giáo viên nào có thể yêu cầu.
+Bàn làm việc này vẫn hoạt động. Khi đã có nhà cung cấp thanh toán, nơi để gửi tiền và cách xử lý thuế, chủ sở hữu sẽ bật việc chi trả và các yêu cầu sẽ đến đây.
+Hiện không đọc được các yêu cầu, nên không yêu cầu nào được liệt kê và không thể ghi nhận gì. Không có gì thay đổi. Hãy tải lại trang.
+Số yêu cầu đang chờ: {count}
+Số ngày một khoản thu nhập phải chờ: {count}
+một số tiền không đọc được
+Một trạng thái mà trang này không có từ để gọi
+Ở đây chỉ liệt kê những mục mới nhất: {count}
+Đang xử lý…
+Còn nợ giáo viên hôm nay
+Những gì đã kiếm được mà chưa bị đảo lại cũng chưa được trả, và bao nhiêu trong đó vẫn còn trong khoảng giữ lại để hoàn tiền. Yêu cầu được hiển thị bên cạnh vì đó là cùng một khoản tiền nhìn từ phía bên kia: việc yêu cầu không làm thay đổi số còn nợ.
+Hiện không đọc được số còn nợ, nên không có con số nào được hiển thị. Hãy tải lại trang.
+Không còn nợ giáo viên nào khoản gì.
+Còn nợ: {amount}
+Đã ra khỏi khoảng giữ lại để hoàn tiền: {amount}
+Vẫn trong khoảng giữ lại để hoàn tiền: {amount}
+Số giáo viên còn được nợ: {count}
+Đã yêu cầu, và chưa gửi: {amount}
+Đã trả đến nay: {amount}
+Bị đảo lại do hoàn tiền: {amount}
+Tất cả, sau khi quy đổi: {amount}
+Theo tỷ giá được ghi lại vào ngày: {day}
+Không có tổng nào được hiển thị. Một loại tiền ở đây chưa có tỷ giá được ghi lại, và cộng các loại còn lại mà thiếu nó sẽ thành một tổng bỏ sót tiền.
+Chưa có tỷ giá được ghi lại cho: {codes}
+Tỷ giá hối đoái
+Đang chờ
+Không có yêu cầu nào đang chờ.
+Một giáo viên chưa được ghi tên
+Số tiền đã yêu cầu: {amount}
+Yêu cầu vào: {day}
+Sổ cái còn nợ hôm nay: {amount}
+Gửi đến: {destination}
+Không có nơi nhận nào được viết.
+Sổ cái nợ ít hơn số đã yêu cầu: từ đó đến nay đã có một khoản hoàn tiền hoặc một khoản đảo lại. Ghi nhận yêu cầu này là đã trả sẽ ghi con số của hôm nay, không phải con số của yêu cầu.
+Sổ cái nợ nhiều hơn số đã yêu cầu: từ đó đến nay có thêm các khoản thu nhập ra khỏi khoảng giữ lại để hoàn tiền. Ghi nhận yêu cầu này là đã trả sẽ ghi toàn bộ con số của hôm nay.
+Yêu cầu này không còn gì có thể chi trả, nên không thể ghi nhận là đã trả. Hãy huỷ nó, hoặc ghi nhận rằng khoản chi không thành, và giáo viên có thể yêu cầu lại.
+Ghi nhận là đã trả
+Khoản chi không thành
+Huỷ yêu cầu
+Ai đã gửi
+Một dịch vụ tiền di động, một ngân hàng, hoặc bất cứ bên nào đã chuyển tiền.
+Mã tham chiếu khi gửi
+Mã tham chiếu của chính bên gửi, để sau này có thể kiểm tra khoản chi.
+Việc này đánh dấu các khoản thu nhập là đã trả và gửi cho giáo viên một thông báo rằng tiền đã được gửi. Không thể hoàn tác trên trang này, nên chỉ ghi nhận sau khi tiền đã đi.
+Xác nhận đã gửi: {amount}
+Chuyện gì đã xảy ra?
+Giáo viên sẽ đọc nội dung này.
+Các khoản thu nhập vẫn còn được nợ, và giáo viên có thể yêu cầu lại.
+Ghi nhận rằng khoản chi không thành
+Giáo viên được gửi một thông báo rằng nền tảng đã huỷ yêu cầu. Các khoản thu nhập vẫn còn được nợ, và giáo viên có thể yêu cầu lại.
+Huỷ yêu cầu này
+Đang chờ được gửi
+Đang được gửi
+Đã thanh toán
+Không thành
+Đã huỷ
+Đã kết thúc
+Chưa có yêu cầu nào kết thúc.
+Bên gửi: {provider}
+Đã gửi với mã tham chiếu: {reference}
+Trả vào: {day}
+Huỷ vào: {day}
+Bộ phận tài chính đã viết: {reason}
+Khoảng giữ lại để hoàn tiền
+Một khoản thu nhập phải chờ bao lâu trước khi giáo viên có thể yêu cầu được trả. Nó có để một khoản hoàn tiền kịp đến trước khi tiền đi: không có nó, nền tảng có thể trả cho giáo viên một khoản bán hàng mà sau đó phải hoàn lại.
+Số ngày
+Một số nguyên từ {min} đến {max}. Nó áp dụng cho mọi khoản thu nhập chưa được trả, kể từ lúc được lưu.
+Vì sao lại thay đổi?
+Được lưu trong nhật ký kiểm tra.
+Lưu khoảng giữ lại
+Đã ghi nhận là đã trả. Các khoản thu nhập trong đó được đánh dấu là đã trả, và một thông báo đã được gửi cho giáo viên.
+Số tiền đã ghi nhận: {amount}
+Số khoản thu nhập trong đó: {count}
+Đã ghi nhận rằng khoản chi không thành. Các khoản thu nhập vẫn còn được nợ, và một thông báo nêu lý do đã được gửi cho giáo viên.
+Đã huỷ. Chưa có khoản tiền nào di chuyển, các khoản thu nhập vẫn còn được nợ, và một thông báo đã được gửi cho giáo viên.
+Đã lưu. Số ngày một khoản thu nhập phải chờ kể từ bây giờ: {count}
+Hãy đăng nhập lại trước.
+Chỉ nhân viên tài chính hoặc quản trị viên nền tảng mới làm được việc đó. Không có gì thay đổi.
+Hãy viết ai đã gửi và mã tham chiếu khi gửi, mỗi mục ít nhất {min} và nhiều nhất {max} ký tự. Thiếu chúng thì sau này không thể kiểm tra khoản chi.
+Hãy viết chuyện gì đã xảy ra, ít nhất {min} và nhiều nhất {max} ký tự. Giáo viên sẽ đọc.
+Khoảng giữ lại là một số nguyên ngày, từ {min} đến {max}.
+Hãy viết vì sao khoảng giữ lại thay đổi, nhiều nhất {max} ký tự. Nội dung này được lưu trong nhật ký kiểm tra.
+Yêu cầu đó không còn tồn tại. Hãy tải lại trang.
+Yêu cầu đó không còn đang chờ, nên không có gì được ghi nhận. Hãy tải lại trang để xem nó đang ở đâu.
+Yêu cầu đó không còn gì có thể chi trả, nên không có gì được ghi nhận. Hãy huỷ nó, hoặc ghi nhận rằng khoản chi không thành, và giáo viên có thể yêu cầu lại.
+Việc đó chưa được ghi lại. Không có gì bị thay đổi.
+Không ai có thể nói việc đó đã được ghi lại hay chưa. Hãy tải lại trang và xem trang hiển thị gì trước khi làm lần thứ hai.
+Báo cáo tiền
+Yêu cầu hoàn tiền
+### th
+การดูแลระบบ
+กลับไปที่การดูแลระบบ
+การจ่ายเงินให้ครู
+สิ่งที่ครูขอให้จ่าย และยอดที่บัญชีแยกประเภทค้างจ่ายให้ครูในวันนี้ การบันทึกการจ่ายจะทำเครื่องหมายว่ารายได้นั้นจ่ายแล้ว และเก็บเลขอ้างอิงที่ใช้ส่งไว้ ไม่มีสิ่งใดในหน้านี้ส่งเงิน และยังไม่มีผู้ให้บริการชำระเงินเชื่อมต่ออยู่
+การจ่ายเงินปิดอยู่ จึงไม่มีครูคนใดขอรับเงินได้
+โต๊ะทำงานนี้ยังใช้งานได้ เมื่อมีผู้ให้บริการชำระเงิน ที่สำหรับส่งเงิน และวิธีจัดการภาษีแล้ว เจ้าของจะเปิดการจ่ายเงิน และคำขอจะเข้ามาที่นี่
+ขณะนี้อ่านคำขอไม่ได้ จึงไม่แสดงคำขอใด และบันทึกอะไรไม่ได้ ไม่มีอะไรเปลี่ยนแปลง โปรดโหลดหน้านี้ใหม่
+คำขอที่รออยู่: {count}
+จำนวนวันที่รายได้ต้องรอ: {count}
+จำนวนเงินที่อ่านไม่ได้
+สถานะที่หน้านี้ไม่มีคำเรียก
+ที่นี่แสดงเฉพาะรายการล่าสุด: {count}
+กำลังดำเนินการ…
+ยอดค้างจ่ายให้ครูในวันนี้
+สิ่งที่ได้รับมาแล้วและยังไม่ถูกกลับรายการหรือจ่าย และส่วนที่ยังอยู่ในช่วงพักเงินไว้เผื่อคืนเงิน คำขอแสดงไว้ข้างกันเพราะเป็นเงินก้อนเดียวกันที่มองจากอีกด้าน การขอไม่ได้เปลี่ยนยอดที่ค้างจ่าย
+ขณะนี้อ่านยอดค้างจ่ายไม่ได้ จึงไม่แสดงตัวเลขใด ๆ โปรดโหลดหน้านี้ใหม่
+ไม่มียอดค้างจ่ายให้ครูคนใด
+ค้างจ่าย: {amount}
+พ้นช่วงพักเงินไว้เผื่อคืนเงินแล้ว: {amount}
+ยังอยู่ในช่วงพักเงินไว้เผื่อคืนเงิน: {amount}
+จำนวนครูที่มียอดค้างจ่าย: {count}
+ขอไว้แล้ว และยังไม่ได้ส่ง: {amount}
+จ่ายไปแล้วจนถึงตอนนี้: {amount}
+ถูกกลับรายการเพราะการคืนเงิน: {amount}
+ทั้งหมด เมื่อแปลงแล้ว: {amount}
+ตามอัตราที่บันทึกไว้เมื่อ: {day}
+ไม่แสดงยอดรวม สกุลเงินหนึ่งที่นี่ไม่มีอัตราแลกเปลี่ยนที่บันทึกไว้ และการรวมสกุลอื่นโดยไม่มีสกุลนี้จะเป็นยอดรวมที่ตกหล่นเงินไป
+ไม่มีอัตราที่บันทึกไว้สำหรับ: {codes}
+อัตราแลกเปลี่ยน
+รออยู่
+ไม่มีคำขอที่รออยู่
+ครูที่ไม่มีชื่อบันทึกไว้
+ยอดที่ขอ: {amount}
+ขอเมื่อ: {day}
+ยอดที่บัญชีแยกประเภทค้างจ่ายวันนี้: {amount}
+ส่งไปที่: {destination}
+ไม่ได้เขียนปลายทางไว้
+บัญชีแยกประเภทค้างจ่ายน้อยกว่าที่ขอ เพราะมีการคืนเงินหรือการกลับรายการเข้ามาหลังจากนั้น การบันทึกคำขอนี้ว่าจ่ายแล้วจะบันทึกตัวเลขของวันนี้ ไม่ใช่ตัวเลขของคำขอ
+บัญชีแยกประเภทค้างจ่ายมากกว่าที่ขอ เพราะมีรายได้พ้นช่วงพักเงินไว้เผื่อคืนเงินเพิ่มขึ้นหลังจากนั้น การบันทึกคำขอนี้ว่าจ่ายแล้วจะบันทึกตัวเลขทั้งหมดของวันนี้
+คำขอนี้ไม่มียอดที่จ่ายได้แล้ว จึงบันทึกว่าจ่ายแล้วไม่ได้ โปรดยกเลิกคำขอ หรือบันทึกว่าการจ่ายไม่สำเร็จ แล้วครูจะขอใหม่ได้
+บันทึกว่าจ่ายแล้ว
+การจ่ายไม่สำเร็จ
+ยกเลิกคำขอ
+ใครเป็นผู้ส่ง
+บริการโมบายมันนี่ ธนาคาร หรือใครก็ตามที่เป็นผู้โอนเงิน
+เลขอ้างอิงที่ใช้ส่ง
+เลขอ้างอิงของผู้ส่งเอง เพื่อให้ตรวจสอบการจ่ายได้ในภายหลัง
+การทำเช่นนี้จะทำเครื่องหมายว่ารายได้จ่ายแล้ว และส่งการแจ้งเตือนถึงครูว่าเงินถูกส่งแล้ว ยกเลิกการทำนี้ในหน้านี้ไม่ได้ จึงโปรดบันทึกหลังจากเงินออกไปแล้วเท่านั้น
+ยืนยันว่าส่งแล้ว: {amount}
+เกิดอะไรขึ้น?
+ครูจะอ่านข้อความนี้
+รายได้ยังคงค้างจ่าย และครูขอใหม่ได้
+บันทึกว่าการจ่ายไม่สำเร็จ
+ครูจะได้รับการแจ้งเตือนว่าแพลตฟอร์มยกเลิกคำขอแล้ว รายได้ยังคงค้างจ่าย และครูขอใหม่ได้
+ยกเลิกคำขอนี้
+รอการส่ง
+กำลังส่ง
+ชำระแล้ว
+ไม่สำเร็จ
+ยกเลิกแล้ว
+สิ้นสุดแล้ว
+ยังไม่มีคำขอใดสิ้นสุด
+ผู้ส่ง: {provider}
+ส่งโดยใช้เลขอ้างอิง: {reference}
+จ่ายเมื่อ: {day}
+ยกเลิกเมื่อ: {day}
+สิ่งที่ฝ่ายการเงินเขียนไว้: {reason}
+ช่วงพักเงินไว้เผื่อคืนเงิน
+รายได้หนึ่งรายการต้องรอนานเท่าใดก่อนที่ครูจะขอรับเงินได้ มีไว้เพื่อให้การคืนเงินเข้ามาก่อนที่เงินจะออกไป หากไม่มี แพลตฟอร์มอาจจ่ายให้ครูสำหรับการขายที่ต้องคืนเงินในภายหลัง
+จำนวนวัน
+จำนวนเต็มตั้งแต่ {min} ถึง {max} มีผลกับรายได้ทุกรายการที่ยังไม่ได้จ่าย นับจากตอนที่บันทึก
+เปลี่ยนเพราะอะไร?
+เก็บไว้ในบันทึกการตรวจสอบ
+บันทึกช่วงพักเงิน
+บันทึกว่าจ่ายแล้ว รายได้ในคำขอถูกทำเครื่องหมายว่าจ่ายแล้ว และส่งการแจ้งเตือนถึงครูแล้ว
+ยอดที่บันทึก: {amount}
+จำนวนรายได้ในคำขอ: {count}
+บันทึกแล้วว่าการจ่ายไม่สำเร็จ รายได้ยังคงค้างจ่าย และส่งการแจ้งเตือนที่บอกเหตุผลถึงครูแล้ว
+ยกเลิกแล้ว ไม่เคยมีเงินเคลื่อนไหว รายได้ยังคงค้างจ่าย และส่งการแจ้งเตือนถึงครูแล้ว
+บันทึกแล้ว จำนวนวันที่รายได้ต้องรอนับจากนี้: {count}
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+มีเพียงเจ้าหน้าที่ฝ่ายการเงินหรือผู้ดูแลแพลตฟอร์มเท่านั้นที่ทำสิ่งนั้นได้ ไม่มีอะไรเปลี่ยนแปลง
+โปรดเขียนว่าใครเป็นผู้ส่งและเลขอ้างอิงที่ใช้ส่ง แต่ละอย่างอย่างน้อย {min} และไม่เกิน {max} ตัวอักษร หากไม่มีสองอย่างนี้จะตรวจสอบการจ่ายในภายหลังไม่ได้
+โปรดเขียนว่าเกิดอะไรขึ้น อย่างน้อย {min} และไม่เกิน {max} ตัวอักษร ครูจะอ่านข้อความนี้
+ช่วงพักเงินคือจำนวนวันเป็นจำนวนเต็ม ตั้งแต่ {min} ถึง {max}
+โปรดเขียนว่าช่วงพักเงินเปลี่ยนเพราะอะไร ไม่เกิน {max} ตัวอักษร ข้อความนี้เก็บไว้ในบันทึกการตรวจสอบ
+คำขอนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่
+คำขอนั้นไม่ได้รออยู่แล้ว จึงไม่มีอะไรถูกบันทึก โปรดโหลดหน้านี้ใหม่เพื่อดูว่าอยู่ที่ขั้นใด
+คำขอนั้นไม่มียอดที่จ่ายได้แล้ว จึงไม่มีอะไรถูกบันทึก โปรดยกเลิกคำขอ หรือบันทึกว่าการจ่ายไม่สำเร็จ แล้วครูจะขอใหม่ได้
+ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าหน้านี้แสดงอะไรก่อนทำเป็นครั้งที่สอง
+รายงานเงิน
+คำขอคืนเงิน
+### fil
+Pangangasiwa
+Bumalik sa pangangasiwa
+Mga bayad sa guro
+Ang hiniling ng mga guro na ibayad sa kanila, at ang utang sa kanila ng ledger ngayong araw. Ang pagtatala ng payout ay nagmamarka sa mga kita bilang bayad na at nag-iingat ng reference na ginamit sa pagpapadala nito. Walang anuman sa pahinang ito ang nagpapadala ng pera, at walang nakakabit na payment provider.
+Nakasara ang mga payout, kaya walang gurong makahihiling nito.
+Gumagana pa rin ang mesang ito. Kapag mayroon nang payment provider, mapagpapadalhan ng pera at pagtrato sa buwis, bubuksan ng may-ari ang mga payout at darating dito ang mga hiling.
+Hindi nabasa ngayon ang mga hiling, kaya walang nakalista at walang maitatala. Walang nabago. I-load muli ang pahina.
+Mga hiling na naghihintay: {count}
+Mga araw na naghihintay ang isang kita: {count}
+isang halagang hindi nabasa
+Isang kalagayang walang salita ang pahinang ito
+Ang mga pinakabago lang ang nakalista rito: {count}
+Ginagawa…
+Utang sa mga guro ngayong araw
+Ang kinita na at hindi pa nababawi o nababayaran, at kung gaano karami rito ang nasa loob pa ng pagpigil para sa refund. Ipinapakita ang hiling sa tabi nito dahil iisang pera iyon na tinitingnan mula sa kabilang panig: hindi binabago ng paghiling ang utang.
+Hindi nabasa ngayon kung ano ang utang, kaya walang ipinapakitang numero. I-load muli ang pahina.
+Walang utang sa sinumang guro.
+Utang: {amount}
+Wala na sa pagpigil para sa refund: {amount}
+Nasa loob pa ng pagpigil para sa refund: {amount}
+Mga gurong may sinisingil: {count}
+Nahiling na, at hindi pa naipapadala: {amount}
+Nabayaran na sa ngayon: {amount}
+Binawi dahil sa mga refund: {amount}
+Lahat, matapos palitan: {amount}
+Sa mga palitang naitala noong: {day}
+Walang ipinapakitang kabuuan. May isang pera rito na walang naitalang palitan, at ang pagsasama ng iba nang wala ito ay magiging kabuuang may naiwang pera.
+Walang naitalang palitan para sa: {codes}
+Mga palitan ng pera
+Naghihintay
+Walang hiling na naghihintay.
+Isang gurong walang naitalang pangalan
+Halagang hiniling: {amount}
+Hiningi noong: {day}
+Utang ng ledger ngayong araw: {amount}
+Ipapadala sa: {destination}
+Walang isinulat na padadalhan.
+Mas maliit ang utang ng ledger kaysa sa hiniling: may dumating na refund o pagbawi mula noon. Ang pagtatala nito bilang bayad na ay nagtatala ng numero ngayong araw, hindi ng numero ng hiling.
+Mas malaki ang utang ng ledger kaysa sa hiniling: may dagdag na mga kitang lumabas sa pagpigil para sa refund mula noon. Ang pagtatala nito bilang bayad na ay nagtatala ng buong numero ngayong araw.
+Wala nang maibabayad sa hiling na ito, kaya hindi ito maitatala bilang bayad na. Kanselahin ito, o itala na hindi natuloy ang bayad, at makahihiling muli ang guro.
+Itala bilang bayad na
+Hindi natuloy ang bayad
+Kanselahin ang hiling
+Sino ang nagpadala
+Isang serbisyo ng mobile money, isang bangko, o sinumang naglipat ng pera.
+Ang reference na ginamit sa pagpapadala
+Ang sariling reference ng nagpadala, para masuri ang bayad sa ibang pagkakataon.
+Minamarkahan nito ang mga kita bilang bayad na at nagpapadala ito sa guro ng abiso na naipadala na ang pera. Hindi ito mababawi sa pahinang ito, kaya itala lamang ito kapag nakaalis na ang pera.
+Kumpirmahing naipadala na: {amount}
+Ano ang nangyari?
+Binabasa ito ng guro.
+Nananatiling utang ang mga kita, at makahihiling muli ang guro.
+Itala na hindi natuloy ang bayad
+Pinadadalhan ang guro ng abiso na kinansela ng plataporma ang hiling. Nananatiling utang ang mga kita, at makahihiling muli ang guro.
+Kanselahin ito
+Naghihintay na maipadala
+Ipinapadala
+Bayad na
+Hindi natuloy
+Kinansela
+Tapos na
+Wala pang hiling na natatapos.
+Ipinadala ng: {provider}
+Ipinadala sa ilalim ng reference: {reference}
+Binayaran noong: {day}
+Kinansela noong: {day}
+Ang isinulat ng finance: {reason}
+Ang pagpigil para sa refund
+Kung gaano katagal naghihintay ang isang kita bago makahiling ang guro na mabayaran para rito. Naroon ito para dumating ang refund bago umalis ang pera: kung wala ito, maaaring bayaran ng plataporma ang guro para sa bentang kailangan nitong isauli sa bandang huli.
+Mga araw
+Isang buong bilang mula {min} hanggang {max}. Sumasaklaw ito sa bawat kitang hindi pa nababayaran, mula sa sandaling mai-save ito.
+Bakit ito nagbabago?
+Iniingatan sa audit record.
+I-save ang pagpigil
+Naitala bilang bayad na. Minarkahang bayad na ang mga kitang nasa loob nito, at may abisong ipinadala sa guro.
+Halagang naitala: {amount}
+Mga kitang nasa loob nito: {count}
+Naitala na hindi natuloy ang bayad. Utang pa rin ang mga kita, at may abisong ipinadala sa guro na nagsasabi kung bakit.
+Nakansela. Walang perang gumalaw, utang pa rin ang mga kita, at may abisong ipinadala sa guro.
+Na-save. Mga araw na maghihintay ang isang kita mula ngayon: {count}
+Mag-sign in muna ulit.
+Mga kawani ng finance o isang tagapangasiwa ng plataporma lamang ang makagagawa niyan. Walang nabago.
+Isulat kung sino ang nagpadala at ang reference na ginamit sa pagpapadala, bawat isa sa hindi bababa sa {min} at hindi hihigit sa {max} character. Kung wala ang mga ito, hindi masusuri ang bayad sa ibang pagkakataon.
+Isulat kung ano ang nangyari, sa hindi bababa sa {min} at hindi hihigit sa {max} character. Binabasa ito ng guro.
+Ang pagpigil ay buong bilang ng mga araw, mula {min} hanggang {max}.
+Isulat kung bakit nagbabago ang pagpigil, sa hindi hihigit sa {max} character. Iniingatan ito sa audit record.
+Wala na ang hiling na iyon. I-load muli ang pahina.
+Hindi na naghihintay ang hiling na iyon, kaya walang naitala. I-load muli ang pahina para makita kung nasaan na ito.
+Wala nang maibabayad sa hiling na iyon, kaya walang naitala. Kanselahin ito, o itala na hindi natuloy ang bayad, at makahihiling muli ang guro.
+Hindi iyon naitala. Walang nabago.
+Walang makapagsasabi kung naitala iyon. I-load muli ang pahina at tingnan kung ano ang ipinapakita nito bago ito gawin sa ikalawang pagkakataon.
+Ulat ng pera
+Mga hiling na refund
+### uz
+Boshqaruv
+Boshqaruvga qaytish
+Oʻqituvchilarga toʻlovlar
+Oʻqituvchilar toʻlanishini soʻragan summalar va daftar boʻyicha bugun ularga qarz boʻlgan summa. Toʻlovni qayd etish daromadlarni toʻlangan deb belgilaydi va u yuborilgan maʼlumotnoma raqamini saqlaydi. Bu sahifadagi hech narsa pul yubormaydi va hech qanday toʻlov provayderi ulanmagan.
+Toʻlovlar oʻchirilgan, shuning uchun hech bir oʻqituvchi toʻlov soʻray olmaydi.
+Bu ish stoli baribir ishlaydi. Toʻlov provayderi, pul yuboriladigan joy va soliq tartibi paydo boʻlgach, egasi toʻlovlarni yoqadi va soʻrovlar shu yerga keladi.
+Soʻrovlarni hozir oʻqib boʻlmadi, shuning uchun hech biri koʻrsatilmagan va hech narsani qayd etib boʻlmaydi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Kutayotgan soʻrovlar: {count}
+Daromad kutadigan kunlar: {count}
+oʻqib boʻlmagan summa
+Bu sahifada soʻzi yoʻq holat
+Bu yerda faqat eng yangilari koʻrsatilgan: {count}
+Bajarilmoqda…
+Bugun oʻqituvchilarga qarz
+Topilgan va na bekor qilingan, na toʻlangan summa hamda uning qanchasi hali pul qaytarish uchun ushlab turilgani. Soʻrov uning yonida koʻrsatiladi, chunki bu boshqa tomondan koʻrilgan oʻsha pulning oʻzi: soʻrash qarz summasini oʻzgartirmaydi.
+Qarz summasini hozir oʻqib boʻlmadi, shuning uchun hech qanday raqam koʻrsatilmagan. Sahifani qayta yuklang.
+Hech bir oʻqituvchiga qarz yoʻq.
+Qarz: {amount}
+Pul qaytarish uchun ushlab turishdan chiqqan: {amount}
+Hali pul qaytarish uchun ushlab turilmoqda: {amount}
+Qarzi bor oʻqituvchilar: {count}
+Soʻralgan va hali yuborilmagan: {amount}
+Shu paytgacha toʻlangan: {amount}
+Pul qaytarish tufayli bekor qilingan: {amount}
+Hammasi, ayirboshlangandan keyin: {amount}
+Kurslar qayd etilgan kun: {day}
+Jami koʻrsatilmagan. Bu yerdagi bir valyutaning qayd etilgan ayirboshlash kursi yoʻq va qolganlarini usiz qoʻshish pulni tashlab ketadigan jami boʻlardi.
+Kursi qayd etilmagan valyutalar: {codes}
+Valyuta kurslari
+Kutmoqda
+Kutayotgan soʻrov yoʻq.
+Ismi qayd etilmagan oʻqituvchi
+Soʻralgan summa: {amount}
+Soʻralgan kun: {day}
+Daftar boʻyicha bugungi qarz: {amount}
+Yuboriladigan joy: {destination}
+Yuboriladigan joy yozilmagan.
+Daftar boʻyicha qarz soʻralganidan kam: oʻshandan beri pul qaytarish yoki bekor qilish qayd etilgan. Buni toʻlangan deb qayd etish soʻrovdagi raqamni emas, bugungi raqamni qayd etadi.
+Daftar boʻyicha qarz soʻralganidan koʻp: oʻshandan beri yana daromadlar pul qaytarish uchun ushlab turishdan chiqqan. Buni toʻlangan deb qayd etish bugungi raqamning hammasini qayd etadi.
+Bu soʻrov boʻyicha endi toʻlanadigan hech narsa yoʻq, shuning uchun uni toʻlangan deb qayd etib boʻlmaydi. Uni bekor qiling yoki toʻlov amalga oshmaganini qayd eting, shunda oʻqituvchi qayta soʻrashi mumkin.
+Toʻlangan deb qayd etish
+Toʻlov amalga oshmadi
+Soʻrovni bekor qiling
+Kim yubordi
+Mobil pul xizmati, bank yoki pulni oʻtkazgan har qanday tomon.
+U yuborilgan maʼlumotnoma raqami
+Yuboruvchining oʻz maʼlumotnoma raqami, toʻlovni keyinroq tekshirish mumkin boʻlishi uchun.
+Bu daromadlarni toʻlangan deb belgilaydi va oʻqituvchiga pul yuborilgani haqida bildirishnoma yuboradi. Buni bu sahifada ortga qaytarib boʻlmaydi, shuning uchun faqat pul chiqib ketgandan keyin qayd eting.
+Yuborilganini tasdiqlang: {amount}
+Nima boʻldi?
+Buni oʻqituvchi oʻqiydi.
+Daromadlar qarz boʻlib qoladi va oʻqituvchi qayta soʻrashi mumkin.
+Toʻlov amalga oshmaganini qayd etish
+Oʻqituvchiga platforma soʻrovni bekor qilgani haqida bildirishnoma yuboriladi. Daromadlar qarz boʻlib qoladi va oʻqituvchi qayta soʻrashi mumkin.
+Bekor qilish
+Yuborilishini kutmoqda
+Yuborilmoqda
+Toʻlangan
+Amalga oshmadi
+Bekor qilingan
+Yakunlanganlar
+Hali hech bir soʻrov yakunlanmagan.
+Yuboruvchi: {provider}
+Shu maʼlumotnoma raqami bilan yuborilgan: {reference}
+Toʻlangan kun: {day}
+Bekor qilingan kun: {day}
+Moliya boʻlimi yozgani: {reason}
+Pul qaytarish uchun ushlab turish
+Oʻqituvchi toʻlov soʻrashidan oldin daromad qancha kutishi. U pul chiqib ketishidan oldin pul qaytarish qayd etilishi uchun bor: usiz platforma oʻqituvchiga keyinroq qaytarishga majbur boʻladigan savdo uchun toʻlashi mumkin.
+Kunlar
+{min} dan {max} gacha butun son. U saqlangan paytdan boshlab hali toʻlanmagan har bir daromadga tegishli.
+Nega oʻzgaryapti?
+Audit qaydida saqlanadi.
+Ushlab turishni saqlash
+Toʻlangan deb qayd etildi. Undagi daromadlar toʻlangan deb belgilandi va oʻqituvchiga bildirishnoma yuborildi.
+Qayd etilgan summa: {amount}
+Undagi daromadlar: {count}
+Toʻlov amalga oshmagani qayd etildi. Daromadlar hali ham qarz va oʻqituvchiga sababi aytilgan bildirishnoma yuborildi.
+Bekor qilindi. Hech qanday pul harakatlanmagan edi, daromadlar hali ham qarz va oʻqituvchiga bildirishnoma yuborildi.
+Saqlandi. Bundan buyon daromad kutadigan kunlar: {count}
+Avval qayta kiring.
+Buni faqat moliya xodimlari yoki platforma administratori qila oladi. Hech narsa oʻzgarmadi.
+Kim yuborganini va u yuborilgan maʼlumotnoma raqamini har birini kamida {min} va koʻpi bilan {max} belgida yozing. Ularsiz toʻlovni keyinroq tekshirib boʻlmaydi.
+Nima boʻlganini kamida {min} va koʻpi bilan {max} belgida yozing. Buni oʻqituvchi oʻqiydi.
+Ushlab turish kunlarning butun soni, {min} dan {max} gacha.
+Ushlab turish nega oʻzgarayotganini koʻpi bilan {max} belgida yozing. U audit qaydida saqlanadi.
+U soʻrov endi mavjud emas. Sahifani qayta yuklang.
+U soʻrov endi kutmayapti, shuning uchun hech narsa qayd etilmadi. U qayerda turganini koʻrish uchun sahifani qayta yuklang.
+U soʻrov boʻyicha endi toʻlanadigan hech narsa yoʻq, shuning uchun hech narsa qayd etilmadi. Uni bekor qiling yoki toʻlov amalga oshmaganini qayd eting, shunda oʻqituvchi qayta soʻrashi mumkin.
+Bu qayd etilmadi. Hech narsa oʻzgarmadi.
+Bu qayd etilgan-etilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin u nimani koʻrsatayotganiga qarang.
+Pul hisoboti
+Pul qaytarish soʻrovlari
+### kk
+Әкімшілік
+Әкімшілікке оралу
+Мұғалімдерге төлемдер
+Мұғалімдер төленуін сұраған сомалар және бас кітап бойынша бүгін оларға берешек сома. Төлемді тіркеу табыстарды төленген деп белгілейді және ол жіберілген анықтамалық нөмірді сақтайды. Бұл беттегі ештеңе ақша жібермейді және ешқандай төлем провайдері қосылмаған.
+Төлемдер өшірулі, сондықтан ешбір мұғалім төлем сұрай алмайды.
+Бұл жұмыс үстелі бәрібір жұмыс істейді. Төлем провайдері, ақша жіберілетін орын және салық тәртібі пайда болғанда иесі төлемдерді қосады және сұраулар осында келеді.
+Сұрауларды қазір оқу мүмкін болмады, сондықтан ешқайсысы көрсетілмеген және ештеңе тіркеу мүмкін емес. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Күтіп тұрған сұраулар: {count}
+Табыс күтетін күндер: {count}
+оқылмаған сома
+Бұл бетте сөзі жоқ күй
+Мұнда тек ең жаңалары көрсетілген: {count}
+Орындалып жатыр…
+Бүгін мұғалімдерге берешек
+Табылған және кері қайтарылмаған да, төленбеген де сома және оның қаншасы әлі ақша қайтаруға арналған ұстап тұруда екені. Сұрау оның жанында көрсетіледі, өйткені бұл басқа жағынан көрінген сол ақшаның өзі: сұрау берешекті өзгертпейді.
+Берешек соманы қазір оқу мүмкін болмады, сондықтан ешқандай сан көрсетілмеген. Бетті қайта жүктеңіз.
+Ешбір мұғалімге берешек жоқ.
+Берешек: {amount}
+Ақша қайтаруға арналған ұстап тұрудан шыққан: {amount}
+Әлі ақша қайтаруға арналған ұстап тұруда: {amount}
+Берешегі бар мұғалімдер: {count}
+Сұралған және әлі жіберілмеген: {amount}
+Осы уақытқа дейін төленген: {amount}
+Ақша қайтару салдарынан кері қайтарылған: {amount}
+Барлығы, айырбасталғаннан кейін: {amount}
+Бағамдар жазылған күн: {day}
+Жиынтық көрсетілмеген. Мұндағы бір валютаның жазылған айырбас бағамы жоқ, ал қалғандарын онсыз қосу ақшаны тастап кететін жиынтық болар еді.
+Бағамы жазылмаған валюталар: {codes}
+Валюта бағамдары
+Күтуде
+Күтіп тұрған сұрау жоқ.
+Аты жазылмаған мұғалім
+Сұралған сома: {amount}
+Сұралған күн: {day}
+Бас кітап бойынша бүгінгі берешек: {amount}
+Жіберілетін орын: {destination}
+Жіберілетін орын жазылмаған.
+Бас кітап бойынша берешек сұралғаннан аз: содан бері ақша қайтару немесе кері қайтару тіркелген. Мұны төленген деп тіркеу сұраудағы санды емес, бүгінгі санды тіркейді.
+Бас кітап бойынша берешек сұралғаннан көп: содан бері тағы табыстар ақша қайтаруға арналған ұстап тұрудан шыққан. Мұны төленген деп тіркеу бүгінгі санның бәрін тіркейді.
+Бұл сұрау бойынша енді төленетін ештеңе жоқ, сондықтан оны төленген деп тіркеу мүмкін емес. Одан бас тартыңыз немесе төлем орындалмағанын тіркеңіз, сонда мұғалім қайта сұрай алады.
+Төленген деп тіркеу
+Төлем орындалмады
+Сұраудан бас тартыңыз
+Кім жіберді
+Мобильді ақша қызметі, банк немесе ақшаны аударған кез келген тарап.
+Ол жіберілген анықтамалық нөмір
+Жіберушінің өз анықтамалық нөмірі, төлемді кейін тексеруге болатындай.
+Бұл табыстарды төленген деп белгілейді және мұғалімге ақша жіберілгені туралы хабарлама жібереді. Мұны бұл бетте кері қайтару мүмкін емес, сондықтан тек ақша шығып кеткеннен кейін тіркеңіз.
+Жіберілгенін растаңыз: {amount}
+Не болды?
+Мұны мұғалім оқиды.
+Табыстар берешек болып қалады және мұғалім қайта сұрай алады.
+Төлем орындалмағанын тіркеу
+Мұғалімге платформа сұраудан бас тартқаны туралы хабарлама жіберіледі. Табыстар берешек болып қалады және мұғалім қайта сұрай алады.
+Бас тарту
+Жіберілуін күтуде
+Жіберілуде
+Төленген
+Орындалмады
+Күші жойылған
+Аяқталғандар
+Әзірге ешбір сұрау аяқталған жоқ.
+Жіберуші: {provider}
+Осы анықтамалық нөмірмен жіберілген: {reference}
+Төленген күн: {day}
+Күші жойылған күн: {day}
+Қаржы бөлімінің жазғаны: {reason}
+Ақша қайтаруға арналған ұстап тұру
+Мұғалім төлем сұрай алғанға дейін табыс қанша күтетіні. Ол ақша шығып кетпей тұрып ақша қайтару тіркелуі үшін бар: онсыз платформа мұғалімге кейін қайтаруға мәжбүр болатын сатылым үшін төлеуі мүмкін.
+Күндер
+{min} мен {max} аралығындағы бүтін сан. Ол сақталған сәттен бастап әлі төленбеген әр табысқа қолданылады.
+Неге өзгеріп жатыр?
+Аудит журналында сақталады.
+Ұстап тұруды сақтау
+Төленген деп тіркелді. Ішіндегі табыстар төленген деп белгіленді және мұғалімге хабарлама жіберілді.
+Тіркелген сома: {amount}
+Ішіндегі табыстар: {count}
+Төлем орындалмағаны тіркелді. Табыстар әлі де берешек және мұғалімге себебі айтылған хабарлама жіберілді.
+Күші жойылды. Ешқандай ақша қозғалмаған еді, табыстар әлі де берешек және мұғалімге хабарлама жіберілді.
+Сақталды. Бұдан былай табыс күтетін күндер: {count}
+Алдымен қайта кіріңіз.
+Мұны тек қаржы қызметкерлері немесе платформа әкімшісі жасай алады. Ештеңе өзгерген жоқ.
+Кім жібергенін және ол жіберілген анықтамалық нөмірді әрқайсысын кемінде {min} және ең көбі {max} таңбамен жазыңыз. Оларсыз төлемді кейін тексеру мүмкін емес.
+Не болғанын кемінде {min} және ең көбі {max} таңбамен жазыңыз. Мұны мұғалім оқиды.
+Ұстап тұру — күндердің бүтін саны, {min} мен {max} аралығында.
+Ұстап тұру неге өзгеріп жатқанын ең көбі {max} таңбамен жазыңыз. Ол аудит журналында сақталады.
+Ол сұрау енді жоқ. Бетті қайта жүктеңіз.
+Ол сұрау енді күтіп тұрған жоқ, сондықтан ештеңе тіркелген жоқ. Оның қай жерде тұрғанын көру үшін бетті қайта жүктеңіз.
+Ол сұрау бойынша енді төленетін ештеңе жоқ, сондықтан ештеңе тіркелген жоқ. Одан бас тартыңыз немесе төлем орындалмағанын тіркеңіз, сонда мұғалім қайта сұрай алады.
+Бұл жазылмады. Ештеңе өзгерген жоқ.
+Мұның жазылған-жазылмағанын ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын оның не көрсетіп тұрғанын қараңыз.
+Ақша есебі
+Ақшаны қайтару сұраулары
+### az
+İdarəetmə
+İdarəetməyə qayıt
+Müəllimlərə ödənişlər
+Müəllimlərin ödənilməsini istədiyi məbləğlər və dəftərə görə bu gün onlara borc olan məbləğ. Ödənişi qeydə almaq qazancları ödənilmiş kimi işarələyir və onun göndərildiyi istinad nömrəsini saxlayır. Bu səhifədə heç nə pul göndərmir və heç bir ödəniş provayderi qoşulmayıb.
+Ödənişlər bağlıdır, ona görə heç bir müəllim ödəniş istəyə bilmir.
+Bu iş masası yenə də işləyir. Ödəniş provayderi, pulun göndəriləcəyi yer və vergi qaydası olanda sahib ödənişləri açacaq və sorğular buraya gələcək.
+Sorğuları hazırda oxumaq mümkün olmadı, ona görə heç biri göstərilmir və heç nəyi qeydə almaq olmur. Heç nə dəyişməyib. Səhifəni yenidən yükləyin.
+Gözləyən sorğular: {count}
+Qazancın gözlədiyi günlər: {count}
+oxuna bilməyən məbləğ
+Bu səhifənin sözü olmayan vəziyyət
+Burada yalnız ən yeniləri göstərilir: {count}
+İcra olunur…
+Bu gün müəllimlərə borc
+Qazanılmış və nə geri çevrilmiş, nə də ödənilmiş məbləğ, həmçinin onun nə qədərinin hələ geri qaytarma üçün saxlamada olduğu. Sorğu onun yanında göstərilir, çünki bu, o biri tərəfdən görünən eyni puldur: istəmək borc olan məbləği dəyişmir.
+Borc olan məbləği hazırda oxumaq mümkün olmadı, ona görə heç bir rəqəm göstərilmir. Səhifəni yenidən yükləyin.
+Heç bir müəllimə borc yoxdur.
+Borc: {amount}
+Geri qaytarma üçün saxlamadan çıxıb: {amount}
+Hələ geri qaytarma üçün saxlamadadır: {amount}
+Borc olunan müəllimlər: {count}
+İstənilib və hələ göndərilməyib: {amount}
+İndiyədək ödənilib: {amount}
+Geri qaytarmalarla geri çevrilib: {amount}
+Hamısı, çevrildikdən sonra: {amount}
+Məzənnələrin qeydə alındığı gün: {day}
+Cəm göstərilmir. Buradakı bir valyutanın qeydə alınmış məzənnəsi yoxdur və qalanlarını onsuz toplamaq pulu kənarda qoyan cəm olardı.
+Məzənnəsi qeydə alınmayan valyutalar: {codes}
+Valyuta məzənnələri
+Gözləyir
+Gözləyən sorğu yoxdur.
+Adı qeydə alınmamış müəllim
+İstənilən məbləğ: {amount}
+İstənildiyi gün: {day}
+Dəftərə görə bu günkü borc: {amount}
+Göndəriləcəyi yer: {destination}
+Göndəriləcəyi yer yazılmayıb.
+Dəftərə görə borc istəniləndən azdır: o vaxtdan bəri geri qaytarma və ya geri çevirmə qeydə alınıb. Bunu ödənilmiş kimi qeydə almaq sorğunun rəqəmini yox, bu günün rəqəmini qeydə alır.
+Dəftərə görə borc istəniləndən çoxdur: o vaxtdan bəri daha çox qazanc geri qaytarma üçün saxlamadan çıxıb. Bunu ödənilmiş kimi qeydə almaq bu günün rəqəminin hamısını qeydə alır.
+Bu sorğu üzrə artıq ödənilə biləcək heç nə yoxdur, ona görə onu ödənilmiş kimi qeydə almaq olmur. Onu ləğv edin və ya ödənişin baş tutmadığını qeydə alın, onda müəllim yenidən istəyə bilər.
+Ödənilmiş kimi qeydə al
+Ödəniş baş tutmadı
+Sorğunu ləğv edin
+Kim göndərib
+Mobil pul xidməti, bank və ya pulu köçürən hər hansı tərəf.
+Göndərildiyi istinad nömrəsi
+Göndərənin öz istinad nömrəsi, ödənişi sonradan yoxlamaq mümkün olsun deyə.
+Bu, qazancları ödənilmiş kimi işarələyir və müəllimə pulun göndərildiyi barədə bildiriş göndərir. Bunu bu səhifədə geri qaytarmaq olmur, ona görə yalnız pul çıxandan sonra qeydə alın.
+Göndərildiyini təsdiqləyin: {amount}
+Nə baş verdi?
+Bunu müəllim oxuyur.
+Qazanclar borc olaraq qalır və müəllim yenidən istəyə bilər.
+Ödənişin baş tutmadığını qeydə al
+Müəllimə platformanın sorğunu ləğv etdiyi barədə bildiriş göndərilir. Qazanclar borc olaraq qalır və müəllim yenidən istəyə bilər.
+Ləğv et
+Göndərilməyi gözləyir
+Göndərilir
+Ödənilib
+Baş tutmadı
+Ləğv edilib
+Bitmiş sorğular
+Hələ heç bir sorğu bitməyib.
+Göndərən: {provider}
+Bu istinad nömrəsi ilə göndərilib: {reference}
+Ödənildiyi gün: {day}
+Ləğv edildiyi gün: {day}
+Maliyyə şöbəsinin yazdığı: {reason}
+Geri qaytarma üçün saxlama
+Müəllim ödəniş istəyə bilməzdən əvvəl qazancın nə qədər gözlədiyi. O, pul çıxmazdan əvvəl geri qaytarma qeydə alınsın deyə var: onsuz platforma müəllimə sonradan geri verməli olacağı satış üçün ödəyə bilər.
+Günlər
+{min} ilə {max} arasında tam ədəd. Saxlanıldığı andan etibarən hələ ödənilməmiş hər qazanca aiddir.
+Niyə dəyişir?
+Audit jurnalında saxlanılır.
+Saxlamanı yadda saxla
+Ödənilmiş kimi qeydə alındı. İçindəki qazanclar ödənilmiş kimi işarələndi və müəllimə bildiriş göndərildi.
+Qeydə alınan məbləğ: {amount}
+İçindəki qazanclar: {count}
+Ödənişin baş tutmadığı qeydə alındı. Qazanclar hələ də borcdur və müəllimə səbəbi deyən bildiriş göndərildi.
+Ləğv edildi. Heç bir pul hərəkət etməmişdi, qazanclar hələ də borcdur və müəllimə bildiriş göndərildi.
+Yadda saxlanıldı. Bundan sonra qazancın gözlədiyi günlər: {count}
+Əvvəlcə yenidən daxil olun.
+Bunu yalnız maliyyə əməkdaşları və ya platforma administratoru edə bilər. Heç nə dəyişməyib.
+Kimin göndərdiyini və göndərildiyi istinad nömrəsini hər birini ən azı {min}, ən çoxu {max} simvolla yazın. Onlarsız ödənişi sonradan yoxlamaq olmur.
+Nə baş verdiyini ən azı {min}, ən çoxu {max} simvolla yazın. Bunu müəllim oxuyur.
+Saxlama günlərin tam sayıdır, {min} ilə {max} arasında.
+Saxlamanın niyə dəyişdiyini ən çoxu {max} simvolla yazın. O, audit jurnalında saxlanılır.
+Həmin sorğu artıq yoxdur. Səhifəni yenidən yükləyin.
+Həmin sorğu artıq gözləmir, ona görə heç nə qeydə alınmadı. Harada dayandığını görmək üçün səhifəni yenidən yükləyin.
+Həmin sorğu üzrə artıq ödənilə biləcək heç nə yoxdur, ona görə heç nə qeydə alınmadı. Onu ləğv edin və ya ödənişin baş tutmadığını qeydə alın, onda müəllim yenidən istəyə bilər.
+Bu qeydə alınmadı. Heç nə dəyişmədi.
+Bunun qeydə alınıb-alınmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl onun nə göstərdiyinə baxın.
+Pul hesabatı
+Pulun qaytarılması sorğuları
+### tg
+Маъмурият
+Бозгашт ба маъмурият
+Пардохтҳо ба муаллимон
+Он чи муаллимон пардохташро хостаанд ва он чи дафтар имрӯз ба онҳо қарздор аст. Сабт кардани пардохт даромадҳоро пардохтшуда қайд мекунад ва рақами истинодеро, ки бо он фиристода шуд, нигоҳ медорад. Ҳеҷ чиз дар ин саҳифа пул намефиристад ва ягон таъминкунандаи пардохт пайваст нест.
+Пардохтҳо хомӯшанд, бинобар ин ягон муаллим пардохт хоста наметавонад.
+Ин мизи корӣ ба ҳар ҳол кор мекунад. Вақте ки таъминкунандаи пардохт, ҷойи фиристодани пул ва тартиби андоз пайдо мешаванд, соҳиб пардохтҳоро фаъол мекунад ва дархостҳо ба ин ҷо мерасанд.
+Дархостҳо ҳоло хонда нашуданд, бинобар ин ягонтои онҳо нишон дода намешавад ва ҳеҷ чизро сабт кардан мумкин нест. Ҳеҷ чиз тағйир наёфт. Саҳифаро аз нав бор кунед.
+Дархостҳои интизор: {count}
+Рӯзҳое, ки даромад интизор мешавад: {count}
+маблағе, ки хонда нашуд
+Ҳолате, ки ин саҳифа барояш калима надорад
+Дар ин ҷо танҳо навтаринҳо номбар шудаанд: {count}
+Кор карда истодааст…
+Қарз ба муаллимон дар имрӯз
+Он чи ба даст омадааст ва на бекор шудааст, на пардохт, ва чӣ қадари он ҳанӯз дар нигоҳдорӣ барои баргардонидани маблағ аст. Дархост дар паҳлуи он нишон дода мешавад, зеро ин ҳамон пул аст, ки аз тарафи дигар дида мешавад: хостан он чиро, ки қарз аст, тағйир намедиҳад.
+Он чи қарз аст, ҳоло хонда нашуд, бинобар ин ягон рақам нишон дода намешавад. Саҳифаро аз нав бор кунед.
+Ба ягон муаллим қарз нест.
+Қарз: {amount}
+Аз нигоҳдорӣ барои баргардонидани маблағ баромадааст: {amount}
+Ҳанӯз дар нигоҳдорӣ барои баргардонидани маблағ: {amount}
+Муаллимоне, ки ба онҳо қарз ҳаст: {count}
+Талаб шудааст ва ҳанӯз фиристода нашудааст: {amount}
+То ҳол пардохт шудааст: {amount}
+Бо баргардонидани маблағ бекор шудааст: {amount}
+Ҳамааш, пас аз табдил: {amount}
+Бо қурбҳое, ки дар ин рӯз сабт шудаанд: {day}
+Ҷамъ нишон дода намешавад. Як асъор дар ин ҷо қурби сабтшуда надорад ва ҷамъ кардани дигарон бе он ҷамъе мебуд, ки пулро берун мегузорад.
+Қурб сабт нашудааст барои: {codes}
+Қурбҳои асъор
+Интизор
+Ягон дархост интизор нест.
+Муаллиме, ки номаш сабт нашудааст
+Маблағи талабшуда: {amount}
+Рӯзи талаб: {day}
+Дафтар имрӯз қарздор аст: {amount}
+Ба ин ҷо фиристода мешавад: {destination}
+Ҷойи фиристодан навишта нашудааст.
+Дафтар камтар аз он чи талаб шудааст қарздор аст: аз он вақт баргардонидани маблағ ё бекоркунӣ сабт шудааст. Сабт кардани ин ҳамчун пардохтшуда рақами имрӯзро сабт мекунад, на рақами дархостро.
+Дафтар бештар аз он чи талаб шудааст қарздор аст: аз он вақт даромадҳои дигар аз нигоҳдорӣ барои баргардонидани маблағ баромадаанд. Сабт кардани ин ҳамчун пардохтшуда тамоми рақами имрӯзро сабт мекунад.
+Аз рӯи ин дархост дигар чизе барои пардохт нест, бинобар ин онро ҳамчун пардохтшуда сабт кардан мумкин нест. Онро бекор кунед ё сабт кунед, ки пардохт иҷро нашуд, ва муаллим метавонад аз нав талаб кунад.
+Ҳамчун пардохтшуда сабт кунед
+Пардохт иҷро нашуд
+Дархостро бекор кунед
+Кӣ фиристод
+Хизматрасонии пули мобилӣ, бонк ё ҳар касе, ки пулро интиқол дод.
+Рақами истиноде, ки бо он фиристода шуд
+Рақами истиноди худи фиристанда, то пардохтро баъдтар тафтиш кардан мумкин бошад.
+Ин даромадҳоро пардохтшуда қайд мекунад ва ба муаллим огоҳинома мефиристад, ки пул фиристода шуд. Инро дар ин саҳифа баргардондан мумкин нест, бинобар ин танҳо пас аз рафтани пул сабт кунед.
+Тасдиқ кунед, ки фиристода шуд: {amount}
+Чӣ шуд?
+Инро муаллим мехонад.
+Даромадҳо қарз мемонанд ва муаллим метавонад аз нав талаб кунад.
+Сабт кунед, ки пардохт иҷро нашуд
+Ба муаллим огоҳинома фиристода мешавад, ки платформа дархостро бекор кард. Даромадҳо қарз мемонанд ва муаллим метавонад аз нав талаб кунад.
+Бекор кунед
+Дар интизори фиристодан
+Фиристода мешавад
+Пардохт шудааст
+Иҷро нашуд
+Бекор шудааст
+Анҷомёфта
+Ҳанӯз ягон дархост анҷом наёфтааст.
+Фиристанда: {provider}
+Бо ин рақами истинод фиристода шуд: {reference}
+Рӯзи пардохт: {day}
+Рӯзи бекоркунӣ: {day}
+Он чи шуъбаи молия навишт: {reason}
+Нигоҳдорӣ барои баргардонидани маблағ
+Даромад чӣ қадар интизор мешавад, то муаллим пардохти онро хоста тавонад. Он барои он аст, ки баргардонидани маблағ пеш аз рафтани пул сабт шавад: бе он платформа метавонад ба муаллим барои фурӯше пардохт кунад, ки баъдтар маҷбур аст онро баргардонад.
+Рӯзҳо
+Адади бутун аз {min} то {max}. Аз лаҳзаи нигоҳ доштан ба ҳар даромаде, ки ҳанӯз пардохт нашудааст, дахл дорад.
+Чаро тағйир меёбад?
+Дар сабти аудит нигоҳ дошта мешавад.
+Нигоҳдориро захира кунед
+Ҳамчун пардохтшуда сабт шуд. Даромадҳои дохили он пардохтшуда қайд шуданд ва ба муаллим огоҳинома фиристода шуд.
+Маблағи сабтшуда: {amount}
+Даромадҳои дохили он: {count}
+Сабт шуд, ки пардохт иҷро нашуд. Даромадҳо ҳанӯз ҳам қарз мебошанд ва ба муаллим огоҳиномае фиристода шуд, ки сабабро мегӯяд.
+Бекор шуд. Ягон пул ҳаракат накарда буд, даромадҳо ҳанӯз ҳам қарз мебошанд ва ба муаллим огоҳинома фиристода шуд.
+Захира шуд. Аз ҳоло рӯзҳое, ки даромад интизор мешавад: {count}
+Аввал аз нав ворид шавед.
+Инро танҳо кормандони молия ё маъмури платформа карда метавонанд. Ҳеҷ чиз тағйир наёфт.
+Нависед, ки кӣ фиристод ва бо кадом рақами истинод, ҳар якеро бо камаш {min} ва на зиёда аз {max} аломат. Бе онҳо пардохтро баъдтар тафтиш кардан мумкин нест.
+Нависед, ки чӣ шуд, бо камаш {min} ва на зиёда аз {max} аломат. Инро муаллим мехонад.
+Нигоҳдорӣ адади бутуни рӯзҳост, аз {min} то {max}.
+Нависед, ки чаро нигоҳдорӣ тағйир меёбад, бо на зиёда аз {max} аломат. Он дар сабти аудит нигоҳ дошта мешавад.
+Он дархост дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.
+Он дархост дигар интизор нест, бинобар ин ҳеҷ чиз сабт нашуд. Саҳифаро аз нав бор кунед, то бинед, ки он дар куҷост.
+Аз рӯи он дархост дигар чизе барои пардохт нест, бинобар ин ҳеҷ чиз сабт нашуд. Онро бекор кунед ё сабт кунед, ки пардохт иҷро нашуд, ва муаллим метавонад аз нав талаб кунад.
+Ин сабт нашуд. Чизе тағйир наёфт.
+Ҳеҷ кас гуфта наметавонад, ки ин сабт шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм иҷро кардан бинед, ки он чӣ нишон медиҳад.
+Ҳисоботи пул
+Дархостҳои баргардонидани маблағ
+### ky
+Башкаруу
+Башкарууга кайтуу
+Мугалимдерге төлөмдөр
+Мугалимдер төлөнүшүн сураган суммалар жана эсеп китеби боюнча бүгүн аларга карыз болгон сумма. Төлөмдү каттоо кирешелерди төлөнгөн деп белгилейт жана ал жөнөтүлгөн шилтеме номерин сактайт. Бул барактагы эч нерсе акча жөнөтпөйт жана эч кандай төлөм провайдери туташкан эмес.
+Төлөмдөр өчүрүлгөн, ошондуктан эч бир мугалим төлөм сурай албайт.
+Бул иш үстөлү баары бир иштейт. Төлөм провайдери, акча жөнөтүлө турган жер жана салык тартиби пайда болгондо ээси төлөмдөрдү күйгүзөт жана сурамдар ушул жерге келет.
+Сурамдарды азыр окуу мүмкүн болгон жок, ошондуктан эч бири көрсөтүлгөн жок жана эч нерсени каттоого болбойт. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Күтүп турган сурамдар: {count}
+Киреше күткөн күндөр: {count}
+окулбай калган сумма
+Бул баракта сөзү жок абал
+Бул жерде эң жаңылары гана көрсөтүлгөн: {count}
+Иштеп жатат…
+Бүгүн мугалимдерге карыз
+Табылган жана артка кайтарылбаган да, төлөнбөгөн да сумма жана анын канчасы дагы эле акча кайтаруу үчүн кармап турууда экени. Сурам анын жанында көрсөтүлөт, анткени бул башка тараптан көрүнгөн ошол эле акча: суроо карызды өзгөртпөйт.
+Карыз сумманы азыр окуу мүмкүн болгон жок, ошондуктан эч кандай сан көрсөтүлгөн жок. Баракты кайра жүктөңүз.
+Эч бир мугалимге карыз жок.
+Карыз: {amount}
+Акча кайтаруу үчүн кармап туруудан чыккан: {amount}
+Дагы эле акча кайтаруу үчүн кармап турууда: {amount}
+Карызы бар мугалимдер: {count}
+Суралган жана азырынча жөнөтүлө элек: {amount}
+Ушул убакка чейин төлөнгөн: {amount}
+Акча кайтаруудан улам артка кайтарылган: {amount}
+Баары, которулгандан кийин: {amount}
+Курстар жазылган күн: {day}
+Жыйынтык көрсөтүлгөн жок. Бул жердеги бир валютанын жазылган алмашуу курсу жок, ал эми калгандарын ансыз кошуу акчаны калтырып кеткен жыйынтык болмок.
+Курсу жазылбаган валюталар: {codes}
+Валюта курстары
+Күтүүдө
+Күтүп турган сурам жок.
+Аты жазылбаган мугалим
+Суралган сумма: {amount}
+Суралган күн: {day}
+Эсеп китеби боюнча бүгүнкү карыз: {amount}
+Жөнөтүлө турган жер: {destination}
+Жөнөтүлө турган жер жазылган эмес.
+Эсеп китеби боюнча карыз суралгандан аз: ошондон бери акча кайтаруу же артка кайтаруу катталган. Муну төлөнгөн деп каттоо сурамдагы санды эмес, бүгүнкү санды каттайт.
+Эсеп китеби боюнча карыз суралгандан көп: ошондон бери дагы кирешелер акча кайтаруу үчүн кармап туруудан чыккан. Муну төлөнгөн деп каттоо бүгүнкү сандын баарын каттайт.
+Бул сурам боюнча эми төлөнө турган эч нерсе жок, ошондуктан аны төлөнгөн деп каттоого болбойт. Аны жокко чыгарыңыз же төлөм ишке ашпаганын каттаңыз, ошондо мугалим кайра сурай алат.
+Төлөнгөн деп каттоо
+Төлөм ишке ашкан жок
+Сурамды жокко чыгарыңыз
+Ким жөнөттү
+Мобилдик акча кызматы, банк же акчаны которгон ким болбосун.
+Ал жөнөтүлгөн шилтеме номери
+Жөнөтүүчүнүн өз шилтеме номери, төлөмдү кийин текшерүүгө мүмкүн болушу үчүн.
+Бул кирешелерди төлөнгөн деп белгилейт жана мугалимге акча жөнөтүлгөнү тууралуу билдирүү жөнөтөт. Муну бул баракта артка кайтарууга болбойт, ошондуктан акча чыгып кеткенден кийин гана каттаңыз.
+Жөнөтүлгөнүн ырастаңыз: {amount}
+Эмне болду?
+Муну мугалим окуйт.
+Кирешелер карыз бойдон калат жана мугалим кайра сурай алат.
+Төлөм ишке ашпаганын каттоо
+Мугалимге платформа сурамды жокко чыгарганы тууралуу билдирүү жөнөтүлөт. Кирешелер карыз бойдон калат жана мугалим кайра сурай алат.
+Жокко чыгаруу
+Жөнөтүлүшүн күтүп турат
+Жөнөтүлүүдө
+Төлөнгөн
+Ишке ашкан жок
+Жокко чыгарылган
+Аяктагандар
+Азырынча эч бир сурам аяктаган жок.
+Жөнөтүүчү: {provider}
+Ушул шилтеме номери менен жөнөтүлгөн: {reference}
+Төлөнгөн күн: {day}
+Жокко чыгарылган күн: {day}
+Каржы бөлүмү жазганы: {reason}
+Акча кайтаруу үчүн кармап туруу
+Мугалим төлөм сурай алганга чейин киреше канча күтөрү. Ал акча чыгып кете электе акча кайтаруу катталышы үчүн бар: ансыз платформа мугалимге кийин кайтарууга аргасыз боло турган сатуу үчүн төлөп коюшу мүмкүн.
+Күндөр
+{min} менен {max} аралыгындагы бүтүн сан. Ал сакталган учурдан тартып азырынча төлөнө элек ар бир кирешеге колдонулат.
+Эмне үчүн өзгөрүп жатат?
+Аудит журналында сакталат.
+Кармап турууну сактоо
+Төлөнгөн деп катталды. Ичиндеги кирешелер төлөнгөн деп белгиленди жана мугалимге билдирүү жөнөтүлдү.
+Катталган сумма: {amount}
+Ичиндеги кирешелер: {count}
+Төлөм ишке ашпаганы катталды. Кирешелер дагы эле карыз жана мугалимге себеби айтылган билдирүү жөнөтүлдү.
+Жокко чыгарылды. Эч кандай акча которулган эмес болчу, кирешелер дагы эле карыз жана мугалимге билдирүү жөнөтүлдү.
+Сакталды. Мындан ары киреше күткөн күндөр: {count}
+Адегенде кайра кириңиз.
+Муну каржы кызматкерлери же платформанын администратору гана жасай алат. Эч нерсе өзгөргөн жок.
+Ким жөнөткөнүн жана ал жөнөтүлгөн шилтеме номерин ар бирин кеминде {min} жана эң көп {max} белги менен жазыңыз. Аларсыз төлөмдү кийин текшерүүгө болбойт.
+Эмне болгонун кеминде {min} жана эң көп {max} белги менен жазыңыз. Муну мугалим окуйт.
+Кармап туруу — күндөрдүн бүтүн саны, {min} менен {max} аралыгында.
+Кармап туруу эмне үчүн өзгөрүп жатканын эң көп {max} белги менен жазыңыз. Ал аудит журналында сакталат.
+Ал сурам эми жок. Баракты кайра жүктөңүз.
+Ал сурам эми күтүп турган жок, ошондуктан эч нерсе катталган жок. Анын кайсы жерде турганын көрүү үчүн баракты кайра жүктөңүз.
+Ал сурам боюнча эми төлөнө турган эч нерсе жок, ошондуктан эч нерсе катталган жок. Аны жокко чыгарыңыз же төлөм ишке ашпаганын каттаңыз, ошондо мугалим кайра сурай алат.
+Бул жазылган жок. Эч нерсе өзгөргөн жок.
+Мунун жазылганын же жазылбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасаардан мурда анын эмнени көрсөтүп турганын караңыз.
+Акча боюнча отчёт
+Акчаны кайтаруу сурамдары
+### tk
+Dolandyryş
+Dolandyryşa dolanmak
+Mugallymlara tölegler
+Mugallymlaryň tölenmegini soran mukdarlary we hasap kitaby boýunça şu gün olara bergi bolan mukdar. Tölegi hasaba almak girdejileri tölenen diýip belleýär we onuň iberilen salgylanma belgisini saklaýar. Bu sahypadaky hiç zat pul ibermeýär we hiç hili töleg üpjün ediji birikdirilmedik.
+Tölegler öçürilen, şonuň üçin hiç bir mugallym töleg sorap bilmeýär.
+Bu iş stoly şonda-da işleýär. Töleg üpjün ediji, puluň iberiljek ýeri we salgyt tertibi bolanda eýesi tölegleri açar we haýyşlar şu ýere geler.
+Haýyşlary häzir okap bolmady, şonuň üçin hiç biri görkezilmeýär we hiç zady hasaba alyp bolmaýar. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Garaşýan haýyşlar: {count}
+Girdejiniň garaşýan günleri: {count}
+okap bolmadyk mukdar
+Bu sahypanyň sözi ýok ýagdaý
+Bu ýerde diňe iň täzeleri görkezilýär: {count}
+Işlenýär…
+Şu gün mugallymlara bergi
+Gazanylan we ne yzyna öwrülen, ne-de tölenen mukdar hem-de onuň näçesiniň henizem pul gaýtarylmak üçin saklawdadygy. Haýyş onuň ýanynda görkezilýär, sebäbi bu beýleki tarapdan görünýän şol bir puldyr: soramak bergini üýtgetmeýär.
+Bergi bolan mukdary häzir okap bolmady, şonuň üçin hiç hili san görkezilmeýär. Sahypany täzeden ýükläň.
+Hiç bir mugallyma bergi ýok.
+Bergi: {amount}
+Pul gaýtarylmak üçin saklawdan çykan: {amount}
+Entek pul gaýtarylmak üçin saklawda: {amount}
+Bergisi bar mugallymlar: {count}
+Soralan we entek iberilmedik: {amount}
+Şu wagta çenli tölenen: {amount}
+Pul gaýtarmalar sebäpli yzyna öwrülen: {amount}
+Hemmesi, öwrülenden soň: {amount}
+Kurslaryň ýazylan güni: {day}
+Jemi görkezilmeýär. Bu ýerdäki bir walýutanyň ýazylan alyş-çalyş kursy ýok we galanlaryny onsuz goşmak puly daşda goýýan jem bolardy.
+Kursy ýazylmadyk walýutalar: {codes}
+Walýuta kurslary
+Garaşýar
+Garaşýan haýyş ýok.
+Ady ýazylmadyk mugallym
+Soralan mukdar: {amount}
+Soralan güni: {day}
+Hasap kitaby boýunça şu günki bergi: {amount}
+Iberiljek ýeri: {destination}
+Iberiljek ýeri ýazylmandyr.
+Hasap kitaby boýunça bergi soralandan az: şondan bäri pul gaýtarma ýa-da yzyna öwürme hasaba alnypdyr. Muny tölenen diýip hasaba almak haýyşyň sanyny däl-de, şu günki sany hasaba alýar.
+Hasap kitaby boýunça bergi soralandan köp: şondan bäri ýene girdejiler pul gaýtarylmak üçin saklawdan çykypdyr. Muny tölenen diýip hasaba almak şu günki sanyň hemmesini hasaba alýar.
+Bu haýyş boýunça indi tölenip biljek zat ýok, şonuň üçin ony tölenen diýip hasaba alyp bolmaýar. Ony ýatyryň ýa-da tölegiň amala aşmandygyny hasaba alyň, şonda mugallym täzeden sorap biler.
+Tölenen diýip hasaba almak
+Töleg amala aşmady
+Haýyşy ýatyryň
+Kim iberdi
+Mobil pul hyzmaty, bank ýa-da puly geçiren islendik tarap.
+Onuň iberilen salgylanma belgisi
+Iberijiniň öz salgylanma belgisi, tölegi soň barlap bolar ýaly.
+Bu girdejileri tölenen diýip belleýär we mugallyma puluň iberilendigi barada bildiriş iberýär. Muny bu sahypada yzyna gaýtaryp bolmaýar, şonuň üçin diňe pul çykandan soň hasaba alyň.
+Iberilendigini tassyklaň: {amount}
+Näme boldy?
+Muny mugallym okaýar.
+Girdejiler bergi bolup galýar we mugallym täzeden sorap biler.
+Tölegiň amala aşmandygyny hasaba almak
+Mugallyma platformanyň haýyşy ýatyrandygy barada bildiriş iberilýär. Girdejiler bergi bolup galýar we mugallym täzeden sorap biler.
+Ýatyrmak
+Iberilmegine garaşýar
+Iberilýär
+Tölenen
+Amala aşmady
+Ýatyrylan
+Tamamlananlar
+Entek hiç bir haýyş tamamlanmady.
+Iberiji: {provider}
+Şu salgylanma belgisi bilen iberildi: {reference}
+Tölenen güni: {day}
+Ýatyrylan güni: {day}
+Maliýe bölüminiň ýazany: {reason}
+Pul gaýtarylmak üçin saklaw
+Mugallym töleg sorap bilmezden öň girdejiniň näçe garaşýandygy. Ol pul çykmazdan öň pul gaýtarma hasaba alynsyn diýip bar: onsuz platforma mugallyma soň yzyna bermäge mejbur boljak satuwy üçin töläp biler.
+Günler
+{min} bilen {max} aralygyndaky bitin san. Ol saklanan pursadyndan başlap entek tölenmedik her girdejä degişlidir.
+Näme üçin üýtgeýär?
+Audit ýazgysynda saklanýar.
+Saklawy ýatda saklamak
+Tölenen diýip hasaba alyndy. Içindäki girdejiler tölenen diýip bellendi we mugallyma bildiriş iberildi.
+Hasaba alnan mukdar: {amount}
+Içindäki girdejiler: {count}
+Tölegiň amala aşmandygy hasaba alyndy. Girdejiler henizem bergi we mugallyma sebäbini aýdýan bildiriş iberildi.
+Ýatyryldy. Hiç hili pul hereket etmändi, girdejiler henizem bergi we mugallyma bildiriş iberildi.
+Ýatda saklandy. Mundan beýläk girdejiniň garaşýan günleri: {count}
+Ilki täzeden giriň.
+Muny diňe maliýe işgärleri ýa-da platformanyň administratory edip biler. Hiç zat üýtgemedi.
+Kimiň iberendigini we onuň iberilen salgylanma belgisini her birini azyndan {min} we iň köp {max} nyşan bilen ýazyň. Olarsyz tölegi soň barlap bolmaýar.
+Näme bolandygyny azyndan {min} we iň köp {max} nyşan bilen ýazyň. Muny mugallym okaýar.
+Saklaw günleriň bitin sanydyr, {min} bilen {max} aralygynda.
+Saklawyň näme üçin üýtgeýändigini iň köp {max} nyşan bilen ýazyň. Ol audit ýazgysynda saklanýar.
+Şol haýyş indi ýok. Sahypany täzeden ýükläň.
+Şol haýyş indi garaşmaýar, şonuň üçin hiç zat hasaba alynmady. Onuň nirede durandygyny görmek üçin sahypany täzeden ýükläň.
+Şol haýyş boýunça indi tölenip biljek zat ýok, şonuň üçin hiç zat hasaba alynmady. Ony ýatyryň ýa-da tölegiň amala aşmandygyny hasaba alyň, şonda mugallym täzeden sorap biler.
+Bu ýazylmady. Hiç zat üýtgemedi.
+Munuň ýazylandygyny ýa-da ýazylmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň onuň näme görkezýändigine serediň.
+Pul hasabaty
+Puluň gaýtarylmagy üçin haýyşlar
+### ta
+நிர்வாகம்
+நிர்வாகத்துக்குத் திரும்புக
+ஆசிரியர்களுக்குப் பணம் வழங்கல்
+ஆசிரியர்கள் செலுத்தக் கேட்டவை, மற்றும் பேரேட்டின்படி இன்று அவர்களுக்குச் செலுத்த வேண்டிய தொகை. பணம் வழங்கலைப் பதிவு செய்வது வருவாய்களைச் செலுத்தப்பட்டவை எனக் குறிக்கிறது, அது அனுப்பப்பட்ட குறிப்பு எண்ணையும் வைத்திருக்கிறது. இந்தப் பக்கத்தில் எதுவும் பணம் அனுப்புவதில்லை, எந்தக் கட்டண சேவை வழங்குநரும் இணைக்கப்படவில்லை.
+பணம் வழங்கல் நிறுத்தப்பட்டுள்ளது, எனவே எந்த ஆசிரியரும் அதைக் கேட்க முடியாது.
+இந்தப் பணிமேசை இருந்தும் செயல்படுகிறது. கட்டண சேவை வழங்குநர், பணம் அனுப்ப வேண்டிய இடம், வரி நடைமுறை ஆகியவை அமைந்ததும் உரிமையாளர் பணம் வழங்கலை இயக்குவார், கோரிக்கைகள் இங்கே வரும்.
+கோரிக்கைகளை இப்போது படிக்க முடியவில்லை, எனவே எதுவும் பட்டியலிடப்படவில்லை, எதையும் பதிவு செய்ய முடியாது. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+காத்திருக்கும் கோரிக்கைகள்: {count}
+ஒரு வருவாய் காத்திருக்கும் நாட்கள்: {count}
+படிக்க முடியாத ஒரு தொகை
+இந்தப் பக்கத்திடம் சொல் இல்லாத ஒரு நிலை
+இங்கே மிகச் சமீபத்தியவை மட்டுமே பட்டியலிடப்பட்டுள்ளன: {count}
+செயல்படுகிறது…
+இன்று ஆசிரியர்களுக்குச் செலுத்த வேண்டியது
+ஈட்டப்பட்டு, திருப்பப்படாமலும் செலுத்தப்படாமலும் இருப்பது, அதில் எவ்வளவு இன்னும் பணத்திருப்புக்கான நிறுத்திவைப்பில் உள்ளது என்பதும். கோரிக்கை அதன் அருகில் காட்டப்படுகிறது, ஏனெனில் அது மறுபக்கத்திலிருந்து பார்க்கப்படும் அதே பணம்: கேட்பது செலுத்த வேண்டிய தொகையை மாற்றாது.
+செலுத்த வேண்டிய தொகையை இப்போது படிக்க முடியவில்லை, எனவே எந்த எண்ணும் காட்டப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+எந்த ஆசிரியருக்கும் செலுத்த வேண்டியது எதுவும் இல்லை.
+செலுத்த வேண்டியது: {amount}
+பணத்திருப்புக்கான நிறுத்திவைப்பிலிருந்து வெளிவந்தது: {amount}
+இன்னும் பணத்திருப்புக்கான நிறுத்திவைப்பில் உள்ளது: {amount}
+தொகை சேர வேண்டிய ஆசிரியர்கள்: {count}
+கேட்கப்பட்டு, இன்னும் அனுப்பப்படாதது: {amount}
+இதுவரை செலுத்தப்பட்டது: {amount}
+பணத்திருப்புகளால் திருப்பப்பட்டது: {amount}
+அனைத்தும், மாற்றிய பின்: {amount}
+விகிதங்கள் பதிவான நாள்: {day}
+மொத்தம் காட்டப்படவில்லை. இங்குள்ள ஒரு நாணயத்துக்குப் பதிவான மாற்று விகிதம் இல்லை; அது இல்லாமல் மற்றவற்றைக் கூட்டினால் பணத்தை விட்டுவிடும் மொத்தமாக இருக்கும்.
+விகிதம் பதிவாகாத நாணயங்கள்: {codes}
+நாணய மாற்று விகிதங்கள்
+காத்திருப்பவை
+எந்தக் கோரிக்கையும் காத்திருக்கவில்லை.
+பெயர் பதிவாகாத ஓர் ஆசிரியர்
+கேட்கப்பட்ட தொகை: {amount}
+கேட்கப்பட்ட நாள்: {day}
+பேரேட்டின்படி இன்று செலுத்த வேண்டியது: {amount}
+அனுப்ப வேண்டிய இடம்: {destination}
+அனுப்ப வேண்டிய இடம் எதுவும் எழுதப்படவில்லை.
+பேரேட்டின்படி செலுத்த வேண்டியது கேட்கப்பட்டதைவிடக் குறைவு: அதன் பிறகு ஒரு பணத்திருப்பு அல்லது திருப்பம் பதிவாகியுள்ளது. இதைச் செலுத்தப்பட்டது எனப் பதிவு செய்வது கோரிக்கையின் எண்ணை அல்ல, இன்றைய எண்ணைப் பதிவு செய்கிறது.
+பேரேட்டின்படி செலுத்த வேண்டியது கேட்கப்பட்டதைவிட அதிகம்: அதன் பிறகு மேலும் வருவாய்கள் பணத்திருப்புக்கான நிறுத்திவைப்பிலிருந்து வெளிவந்துள்ளன. இதைச் செலுத்தப்பட்டது எனப் பதிவு செய்வது இன்றைய எண் முழுவதையும் பதிவு செய்கிறது.
+இந்தக் கோரிக்கையில் செலுத்தக்கூடியது இனி எதுவும் இல்லை, எனவே இதைச் செலுத்தப்பட்டது எனப் பதிவு செய்ய முடியாது. இதை ரத்து செய்யுங்கள், அல்லது பணம் வழங்கல் நிறைவேறவில்லை எனப் பதிவு செய்யுங்கள்; ஆசிரியர் மீண்டும் கேட்கலாம்.
+செலுத்தப்பட்டது எனப் பதிவு செய்க
+பணம் வழங்கல் நிறைவேறவில்லை
+கோரிக்கையை ரத்து செய்யுங்கள்
+யார் அனுப்பினார்
+ஒரு மொபைல் பணச் சேவை, ஒரு வங்கி, அல்லது பணத்தை நகர்த்திய எவரும்.
+அது அனுப்பப்பட்ட குறிப்பு எண்
+அனுப்பியவரின் சொந்தக் குறிப்பு எண், பணம் வழங்கலைப் பின்னர் சரிபார்க்க முடியும் வகையில்.
+இது வருவாய்களைச் செலுத்தப்பட்டவை எனக் குறிக்கிறது, பணம் அனுப்பப்பட்டது என்ற அறிவிப்பை ஆசிரியருக்கு அனுப்புகிறது. இதை இந்தப் பக்கத்தில் திரும்பப்பெற முடியாது, எனவே பணம் வெளியேறிய பிறகே பதிவு செய்யுங்கள்.
+அனுப்பப்பட்டது என உறுதிப்படுத்துக: {amount}
+என்ன நடந்தது?
+இதை ஆசிரியர் படிக்கிறார்.
+வருவாய்கள் செலுத்த வேண்டியவையாகவே இருக்கும், ஆசிரியர் மீண்டும் கேட்கலாம்.
+பணம் வழங்கல் நிறைவேறவில்லை எனப் பதிவு செய்க
+தளம் கோரிக்கையை ரத்து செய்தது என்ற அறிவிப்பு ஆசிரியருக்கு அனுப்பப்படுகிறது. வருவாய்கள் செலுத்த வேண்டியவையாகவே இருக்கும், ஆசிரியர் மீண்டும் கேட்கலாம்.
+ரத்து செய்க
+அனுப்பப்படக் காத்திருக்கிறது
+அனுப்பப்படுகிறது
+செலுத்தப்பட்டது
+நிறைவேறவில்லை
+ரத்து செய்யப்பட்டது
+முடிந்தவை
+இன்னும் எந்தக் கோரிக்கையும் முடியவில்லை.
+அனுப்பியவர்: {provider}
+இந்தக் குறிப்பு எண்ணின் கீழ் அனுப்பப்பட்டது: {reference}
+செலுத்தப்பட்ட நாள்: {day}
+ரத்து செய்யப்பட்ட நாள்: {day}
+நிதிப் பிரிவு எழுதியது: {reason}
+பணத்திருப்புக்கான நிறுத்திவைப்பு
+ஆசிரியர் பணம் செலுத்தக் கேட்கும் முன் ஒரு வருவாய் எவ்வளவு காலம் காத்திருக்கிறது என்பது. பணம் வெளியேறும் முன் பணத்திருப்பு பதிவாக வேண்டும் என்பதற்காக இது உள்ளது: இது இல்லாவிட்டால், பின்னர் திருப்பித் தர வேண்டிய விற்பனைக்காகத் தளம் ஆசிரியருக்குச் செலுத்திவிடலாம்.
+நாட்கள்
+{min} முதல் {max} வரையிலான முழு எண். சேமிக்கப்பட்ட தருணத்திலிருந்து, இன்னும் செலுத்தப்படாத ஒவ்வொரு வருவாய்க்கும் இது பொருந்தும்.
+இது ஏன் மாறுகிறது?
+தணிக்கைப் பதிவில் வைக்கப்படுகிறது.
+நிறுத்திவைப்பைச் சேமிக்க
+செலுத்தப்பட்டது எனப் பதிவானது. இதிலுள்ள வருவாய்கள் செலுத்தப்பட்டவை எனக் குறிக்கப்பட்டன, ஆசிரியருக்கு ஓர் அறிவிப்பு அனுப்பப்பட்டது.
+பதிவான தொகை: {amount}
+இதிலுள்ள வருவாய்கள்: {count}
+பணம் வழங்கல் நிறைவேறவில்லை எனப் பதிவானது. வருவாய்கள் இன்னும் செலுத்த வேண்டியவை, காரணத்தைச் சொல்லும் அறிவிப்பு ஆசிரியருக்கு அனுப்பப்பட்டது.
+ரத்து செய்யப்பட்டது. எந்தப் பணமும் நகர்ந்திருக்கவில்லை, வருவாய்கள் இன்னும் செலுத்த வேண்டியவை, ஆசிரியருக்கு ஓர் அறிவிப்பு அனுப்பப்பட்டது.
+சேமிக்கப்பட்டது. இனிமேல் ஒரு வருவாய் காத்திருக்கும் நாட்கள்: {count}
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+நிதிப் பணியாளர்கள் அல்லது தளத்தின் நிர்வாகி மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
+யார் அனுப்பினார் என்பதையும் அது அனுப்பப்பட்ட குறிப்பு எண்ணையும், ஒவ்வொன்றையும் குறைந்தது {min}, அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள். அவை இல்லாமல் பணம் வழங்கலைப் பின்னர் சரிபார்க்க முடியாது.
+என்ன நடந்தது என்பதைக் குறைந்தது {min}, அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள். இதை ஆசிரியர் படிக்கிறார்.
+நிறுத்திவைப்பு என்பது நாட்களின் முழு எண், {min} முதல் {max} வரை.
+நிறுத்திவைப்பு ஏன் மாறுகிறது என்பதை அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள். அது தணிக்கைப் பதிவில் வைக்கப்படுகிறது.
+அந்தக் கோரிக்கை இப்போது இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அந்தக் கோரிக்கை இனி காத்திருக்கவில்லை, எனவே எதுவும் பதிவாகவில்லை. அது எங்கே நிற்கிறது என்று பார்க்க பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அந்தக் கோரிக்கையில் செலுத்தக்கூடியது இனி எதுவும் இல்லை, எனவே எதுவும் பதிவாகவில்லை. அதை ரத்து செய்யுங்கள், அல்லது பணம் வழங்கல் நிறைவேறவில்லை எனப் பதிவு செய்யுங்கள்; ஆசிரியர் மீண்டும் கேட்கலாம்.
+அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது பதிவானதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாவது முறை செய்யும் முன் அது என்ன காட்டுகிறது என்று பாருங்கள்.
+பண அறிக்கை
+பணத்திருப்புக் கோரிக்கைகள்
+### ne
+प्रशासन
+प्रशासनमा फर्कनुहोस्
+शिक्षकहरूलाई भुक्तानी
+शिक्षकहरूले भुक्तानी माग्नुभएको रकम, र खाताबहीअनुसार आज उहाँहरूलाई तिर्न बाँकी रकम। भुक्तानी दर्ता गर्दा आम्दानी भुक्तानी भएको भनी चिह्न लाग्छ र त्यो पठाइएको सन्दर्भ नम्बर राखिन्छ। यस पृष्ठको कुनै पनि कुराले पैसा पठाउँदैन, र कुनै भुक्तानी प्रदायक जोडिएको छैन।
+भुक्तानी बन्द छ, त्यसैले कुनै शिक्षकले माग्न सक्नुहुन्न।
+यो डेस्कले तैपनि काम गर्छ। भुक्तानी प्रदायक, पैसा पठाउने ठाउँ र करको व्यवस्था भएपछि मालिकले भुक्तानी खोल्नुहुन्छ र अनुरोध यहाँ आइपुग्छन्।
+अनुरोधहरू अहिले पढ्न सकिएन, त्यसैले कुनै पनि देखाइएको छैन र केही पनि दर्ता गर्न सकिँदैन। केही पनि परिवर्तन भएन। पृष्ठ फेरि लोड गर्नुहोस्।
+पर्खिरहेका अनुरोध: {count}
+आम्दानीले पर्खने दिन: {count}
+पढ्न नसकिएको रकम
+यो पृष्ठसँग शब्द नभएको अवस्था
+यहाँ सबैभन्दा नयाँ मात्र सूचीमा छन्: {count}
+काम भइरहेको छ…
+आज शिक्षकहरूलाई तिर्न बाँकी
+कमाइएको र न उल्ट्याइएको न भुक्तानी गरिएको रकम, र त्यसमध्ये कति अझै रकम फिर्ताका लागि रोक्काभित्र छ। अनुरोध त्यसको छेउमा देखाइन्छ किनभने त्यो अर्को पट्टिबाट हेरिएको उही पैसा हो: माग्दा तिर्न बाँकी रकम बदलिँदैन।
+तिर्न बाँकी रकम अहिले पढ्न सकिएन, त्यसैले कुनै अङ्क देखाइएको छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+कुनै पनि शिक्षकलाई केही तिर्न बाँकी छैन।
+तिर्न बाँकी: {amount}
+रकम फिर्ताका लागि रोक्काबाट बाहिर: {amount}
+अझै रकम फिर्ताका लागि रोक्काभित्र: {amount}
+तिर्न बाँकी भएका शिक्षक: {count}
+मागिएको, र अझै नपठाइएको: {amount}
+अहिलेसम्म भुक्तानी भएको: {amount}
+रकम फिर्ताले उल्ट्याइएको: {amount}
+सबै, रूपान्तरणपछि: {amount}
+दरहरू अभिलेख भएको दिन: {day}
+कुनै जम्मा देखाइएको छैन। यहाँको एउटा मुद्राको अभिलेख गरिएको विनिमय दर छैन, र त्यसबिना अरू जोड्दा पैसा छुटाउने जम्मा हुने थियो।
+दर अभिलेख नभएका मुद्रा: {codes}
+विनिमय दरहरू
+पर्खिरहेका
+कुनै अनुरोध पर्खिरहेको छैन।
+नाम अभिलेख नभएका एक शिक्षक
+मागिएको रकम: {amount}
+मागिएको दिन: {day}
+खाताबहीअनुसार आज तिर्न बाँकी: {amount}
+पठाइने ठाउँ: {destination}
+पठाउने ठाउँ लेखिएको छैन।
+खाताबहीअनुसार तिर्न बाँकी रकम मागिएकोभन्दा कम छ: त्यसयता रकम फिर्ता वा उल्ट्याइ दर्ता भएको छ। यसलाई भुक्तानी भएको भनी दर्ता गर्दा अनुरोधको होइन, आजको अङ्क दर्ता हुन्छ।
+खाताबहीअनुसार तिर्न बाँकी रकम मागिएकोभन्दा बढी छ: त्यसयता थप आम्दानी रकम फिर्ताका लागि रोक्काबाट बाहिर आएका छन्। यसलाई भुक्तानी भएको भनी दर्ता गर्दा आजको पूरै अङ्क दर्ता हुन्छ।
+यस अनुरोधमा अब भुक्तानी गर्न मिल्ने केही छैन, त्यसैले यसलाई भुक्तानी भएको भनी दर्ता गर्न सकिँदैन। यसलाई रद्द गर्नुहोस्, वा भुक्तानी सम्पन्न भएन भनी दर्ता गर्नुहोस्, अनि शिक्षकले फेरि माग्न सक्नुहुन्छ।
+भुक्तानी भएको भनी दर्ता गर्नुहोस्
+भुक्तानी सम्पन्न भएन
+अनुरोध रद्द गर्नुहोस्
+कसले पठायो
+मोबाइल मनी सेवा, बैंक, वा पैसा सार्ने जोसुकै।
+त्यो पठाइएको सन्दर्भ नम्बर
+पठाउनेको आफ्नै सन्दर्भ नम्बर, ताकि भुक्तानी पछि जाँच्न सकियोस्।
+यसले आम्दानी भुक्तानी भएको भनी चिह्न लगाउँछ र पैसा पठाइयो भन्ने सूचना शिक्षकलाई पठाउँछ। यो यस पृष्ठमा फिर्ता गर्न सकिँदैन, त्यसैले पैसा गइसकेपछि मात्र दर्ता गर्नुहोस्।
+पठाइएको पुष्टि गर्नुहोस्: {amount}
+के भयो?
+यो शिक्षकले पढ्नुहुन्छ।
+आम्दानी तिर्न बाँकी नै रहन्छ, र शिक्षकले फेरि माग्न सक्नुहुन्छ।
+भुक्तानी सम्पन्न भएन भनी दर्ता गर्नुहोस्
+प्लेटफर्मले अनुरोध रद्द गर्‍यो भन्ने सूचना शिक्षकलाई पठाइन्छ। आम्दानी तिर्न बाँकी नै रहन्छ, र शिक्षकले फेरि माग्न सक्नुहुन्छ।
+रद्द गर्नुहोस्
+पठाइन पर्खिरहेको
+पठाइँदै छ
+भुक्तानी भएको
+सम्पन्न भएन
+रद्द
+सकिएका
+अझै कुनै अनुरोध सकिएको छैन।
+पठाउने: {provider}
+यो सन्दर्भ नम्बरमा पठाइएको: {reference}
+भुक्तानी भएको दिन: {day}
+रद्द गरिएको दिन: {day}
+वित्त शाखाले लेखेको: {reason}
+रकम फिर्ताका लागि रोक्का
+शिक्षकले भुक्तानी माग्न पाउनुअघि आम्दानीले कति पर्खन्छ। पैसा जानुअघि रकम फिर्ता दर्ता होस् भनेर यो राखिएको हो: यो नभए प्लेटफर्मले पछि फिर्ता दिनुपर्ने बिक्रीका लागि शिक्षकलाई भुक्तानी गर्न सक्छ।
+दिन
+{min} देखि {max} सम्मको पूर्ण सङ्ख्या। सुरक्षित गरिएको क्षणदेखि यो अझै भुक्तानी नभएको हरेक आम्दानीमा लागू हुन्छ।
+यो किन बदलिँदै छ?
+अडिट अभिलेखमा राखिन्छ।
+रोक्का सुरक्षित गर्नुहोस्
+भुक्तानी भएको भनी दर्ता भयो। यसभित्रका आम्दानी भुक्तानी भएको भनी चिह्न लगाइयो, र शिक्षकलाई सूचना पठाइयो।
+दर्ता भएको रकम: {amount}
+यसभित्रका आम्दानी: {count}
+भुक्तानी सम्पन्न भएन भनी दर्ता भयो। आम्दानी अझै तिर्न बाँकी छ, र कारण बताउने सूचना शिक्षकलाई पठाइयो।
+रद्द गरियो। कुनै पैसा सरेको थिएन, आम्दानी अझै तिर्न बाँकी छ, र शिक्षकलाई सूचना पठाइयो।
+सुरक्षित भयो। अबदेखि आम्दानीले पर्खने दिन: {count}
+पहिले फेरि साइन इन गर्नुहोस्।
+यो वित्त कर्मचारी वा प्लेटफर्मका प्रशासकले मात्र गर्न सक्नुहुन्छ। केही पनि परिवर्तन भएन।
+कसले पठायो र त्यो पठाइएको सन्दर्भ नम्बर लेख्नुहोस्, हरेक कम्तीमा {min} र बढीमा {max} अक्षरमा। ती नभई भुक्तानी पछि जाँच्न सकिँदैन।
+के भयो लेख्नुहोस्, कम्तीमा {min} र बढीमा {max} अक्षरमा। यो शिक्षकले पढ्नुहुन्छ।
+रोक्का दिनको पूर्ण सङ्ख्या हो, {min} देखि {max} सम्म।
+रोक्का किन बदलिँदै छ लेख्नुहोस्, बढीमा {max} अक्षरमा। यो अडिट अभिलेखमा राखिन्छ।
+त्यो अनुरोध अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+त्यो अनुरोध अब पर्खिरहेको छैन, त्यसैले केही पनि दर्ता भएन। त्यो कहाँ पुगेको छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+त्यो अनुरोधमा अब भुक्तानी गर्न मिल्ने केही छैन, त्यसैले केही पनि दर्ता भएन। यसलाई रद्द गर्नुहोस्, वा भुक्तानी सम्पन्न भएन भनी दर्ता गर्नुहोस्, अनि शिक्षकले फेरि माग्न सक्नुहुन्छ।
+त्यो अभिलेख भएन। केही फेरिएन।
+त्यो अभिलेख भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि त्यसले के देखाउँछ हेर्नुहोस्।
+पैसाको प्रतिवेदन
+रकम फिर्ताका अनुरोधहरू

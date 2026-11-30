@@ -5160,6 +5160,122 @@ export const en = {
   'tmon.psFailed': 'Did not go through',
   'tmon.psCancelled': 'Cancelled',
   'tmon.payFoot': 'The figures here are recorded earnings. Finance staff work the queue of requests.',
+  'apay.eyebrow': 'Administration',
+  'apay.back': 'Back to administration',
+  'apay.title': 'Teacher payouts',
+  'apay.lede':
+    'What teachers have asked to be paid, and what the ledger owes them today. Recording a payout marks the earnings paid and keeps the reference it was sent under. Nothing on this page sends money, and no payment provider is connected.',
+  'apay.offLead': 'Payouts are switched off, so no teacher can ask for one.',
+  'apay.offBody':
+    'This desk still works. When a payment provider, somewhere to send the money and a tax treatment exist, the owner switches payouts on and requests arrive here.',
+  'apay.queueUnread':
+    'The requests could not be read just now, so none is listed and nothing can be recorded. Nothing was changed. Load the page again.',
+  'apay.waiting': 'Requests waiting: {count}',
+  'apay.hold': 'Days an earning waits: {count}',
+  'apay.amountUnread': 'an amount that could not be read',
+  'apay.stOther': 'A state this page has no word for',
+  'apay.latest': 'Only the latest are listed here: {count}',
+  'apay.working': 'Working…',
+  'apay.owedTitle': 'Owed to teachers today',
+  'apay.owedLede':
+    'What has been earned and neither reversed nor paid, and how much of it is still inside the refund hold. A request is shown beside it because it is the same money seen from the other side: asking does not change what is owed.',
+  'apay.owedUnread':
+    'What is owed could not be read just now, so no figure is shown. Load the page again.',
+  'apay.owedNone': 'Nothing is owed to any teacher.',
+  'apay.owed': 'Owed: {amount}',
+  'apay.owedNow': 'Out of the refund hold: {amount}',
+  'apay.owedHeld': 'Still inside the refund hold: {amount}',
+  'apay.owedTeachers': 'Teachers owed: {count}',
+  'apay.owedAsked': 'Requested, and not yet sent: {amount}',
+  'apay.owedPaid': 'Paid so far: {amount}',
+  'apay.owedReversed': 'Reversed by refunds: {amount}',
+  'apay.total': 'All of it, converted: {amount}',
+  'apay.totalAsOf': 'At the rates recorded on: {day}',
+  'apay.totalNone':
+    'No total is shown. A currency here has no recorded exchange rate, and adding the others without it would be a total that leaves money out.',
+  'apay.totalMissing': 'No rate is recorded for: {codes}',
+  'apay.totalRate': 'Exchange rates',
+  'apay.waitTitle': 'Waiting',
+  'apay.waitNone': 'No request is waiting.',
+  'apay.noName': 'A teacher with no name recorded',
+  'apay.asked': 'Asked for: {amount}',
+  'apay.askedOn': 'Asked on: {day}',
+  'apay.owesToday': 'The ledger owes today: {amount}',
+  'apay.sendTo': 'To be sent to: {destination}',
+  'apay.noDestination': 'No destination was written.',
+  'apay.less':
+    'The ledger owes less than was asked for: a refund or a reversal has landed since. Recording this as paid records today\'s figure, not the request\'s.',
+  'apay.more':
+    'The ledger owes more than was asked for: more earnings have left the refund hold since. Recording this as paid records all of today\'s figure.',
+  'apay.zero':
+    'Nothing is payable on this request any more, so it cannot be recorded as paid. Cancel it, or record that it did not go through, and the teacher can ask again.',
+  'apay.pay': 'Record as paid',
+  'apay.fail': 'It did not go through',
+  'apay.cancel': 'Cancel the request',
+  'apay.who': 'Who sent it',
+  'apay.whoHint': 'A mobile money service, a bank, or whoever moved the money.',
+  'apay.reference': 'The reference it was sent under',
+  'apay.referenceHint': 'The sender\'s own reference, so that the payment can be checked later.',
+  'apay.payWarn':
+    'This marks the earnings paid and sends the teacher a notice that the money was sent. It cannot be undone on this page, so record it only after the money has left.',
+  'apay.payConfirm': 'Confirm it was sent: {amount}',
+  'apay.what': 'What happened?',
+  'apay.whatHint': 'The teacher reads this.',
+  'apay.failNote': 'The earnings stay owed, and the teacher can ask again.',
+  'apay.failConfirm': 'Record that it did not go through',
+  'apay.cancelNote':
+    'The teacher is sent a notice that the platform cancelled the request. The earnings stay owed, and the teacher can ask again.',
+  'apay.cancelConfirm': 'Cancel it',
+  'apay.psScheduled': 'Waiting to be sent',
+  'apay.psProcessing': 'Being sent',
+  'apay.psCompleted': 'Paid',
+  'apay.psFailed': 'Did not go through',
+  'apay.psCancelled': 'Cancelled',
+  'apay.closedTitle': 'Finished',
+  'apay.closedNone': 'No request has finished yet.',
+  'apay.sentBy': 'Sent by: {provider}',
+  'apay.underReference': 'Sent under the reference: {reference}',
+  'apay.paidOn': 'Paid on: {day}',
+  'apay.cancelledOn': 'Cancelled on: {day}',
+  'apay.why': 'What finance wrote: {reason}',
+  'apay.holdTitle': 'The refund hold',
+  'apay.holdBody':
+    'How long an earning waits before a teacher may ask to be paid for it. It is there so that a refund lands before the money leaves: without it, the platform can pay a teacher for a sale it later has to give back.',
+  'apay.days': 'Days',
+  'apay.daysHint':
+    'A whole number from {min} to {max}. It applies to every earning not yet paid, from the moment it is saved.',
+  'apay.reasonLabel': 'Why is it changing?',
+  'apay.reasonHint': 'Kept in the audit trail.',
+  'apay.holdSave': 'Save the hold',
+  'apay.nPaid':
+    'Recorded as paid. The earnings in it are marked paid, and a notice has been sent to the teacher.',
+  'apay.nPaidAmount': 'The amount recorded: {amount}',
+  'apay.nPaidCount': 'Earnings in it: {count}',
+  'apay.nFailed':
+    'Recorded that it did not go through. The earnings are still owed, and a notice saying why has been sent to the teacher.',
+  'apay.nCancelled':
+    'Cancelled. No money had moved, the earnings are still owed, and a notice has been sent to the teacher.',
+  'apay.nPolicy': 'Saved. Days an earning waits from now on: {count}',
+  'apay.eSignedOut': 'Sign in again first.',
+  'apay.eNotStaff':
+    'Only finance staff or a platform administrator can do that. Nothing was changed.',
+  'apay.eProvider':
+    'Write who sent it and the reference it was sent under, each in at least {min} and no more than {max} characters. Without them the payment cannot be checked later.',
+  'apay.eReason':
+    'Write what happened, in at least {min} and no more than {max} characters. The teacher reads it.',
+  'apay.eDays': 'The hold is a whole number of days, from {min} to {max}.',
+  'apay.eWhy':
+    'Write why the hold is changing, in no more than {max} characters. It is kept in the audit trail.',
+  'apay.eGone': 'That request is no longer there. Load the page again.',
+  'apay.eNotWaiting':
+    'That request is no longer waiting, so nothing was recorded. Load the page again to see where it stands.',
+  'apay.eNothing':
+    'Nothing is payable on that request any more, so nothing was recorded. Cancel it, or record that it did not go through, and the teacher can ask again.',
+  'apay.eRefused': 'That was not recorded. Nothing was changed.',
+  'apay.eUnsure':
+    'Nobody can say whether that was recorded. Load the page again and look at what it shows before doing it a second time.',
+  'apay.toReport': 'Money report',
+  'apay.toRefunds': 'Refund requests',
 } as const;
 
 export type MessageKey = keyof typeof en;

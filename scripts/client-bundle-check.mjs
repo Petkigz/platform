@@ -392,6 +392,16 @@ for (const [file, key] of [
   ['tmon.ts', 'tmon.formTax'],
   ['tmon.ts', 'tmon.eWaiting'],
   ['tmon.ts', 'tmon.eUnsure'],
+  // Finance's payout desk (2026-11-30). The buttons under a waiting request
+  // and the form that changes the refund hold are scripts and are handed the
+  // reader's words as properties; what the desk is, what recording a payment
+  // does, that nothing is payable any more and what to do when nobody knows
+  // whether a payment was recorded must be in the page of one language and
+  // in no script.
+  ['apay.ts', 'apay.lede'],
+  ['apay.ts', 'apay.payWarn'],
+  ['apay.ts', 'apay.eNothing'],
+  ['apay.ts', 'apay.eUnsure'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

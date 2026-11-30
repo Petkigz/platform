@@ -749,11 +749,18 @@ written: not a held draft, nothing.
   about tax that a teacher ticks before asking (`tmon.formTax`); it is
   the first a speaker should read, in every language, and the form it
   belongs to is not drawn while `teaching.payouts` is off. Filipino keeps
-  three English words (*finance*, *ledger*, *payout*). `/admin/payouts`,
-  finance's side of the same requests, is still English.
+  three English words (*finance*, *ledger*, *payout*).
+  And, the same day, finance's side of the same requests (`apay.`, 93
+  sentences, 66 of them written for it and unreviewed): `/admin/payouts`,
+  its three forms and the refund hold. They are sentences somebody acts
+  on with money; the one that says what recording a payment does and
+  that it cannot be undone (`apay.payWarn`), and the one for when nobody
+  knows whether it was recorded (`apay.eUnsure`), are the first a speaker
+  should read. In Persian the title says معلمان and the page under it
+  مدرسان; the other languages were not checked for the same.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3935 sentences shown, 4.88%, and prints 5% where it
-  printed 6% (3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 4028 sentences shown, 4.77%, and prints 5% where it
+  printed 6% (3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of

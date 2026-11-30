@@ -54,7 +54,7 @@ import type { Messages } from './en.ts';
  * somebody's own words in whatever language they were typed. Nothing the
  * database says in its own words is here either: a refusal reaches the
  * reader as one of the `tmon.e…` sentences or not at all. `/admin/payouts`,
- * where finance works the queue, is not in this part and is still English.
+ * where finance works the queue, is not in this part: it is `apay.ts`.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tmon.txt`.
