@@ -3233,6 +3233,10 @@ p.support-small { margin: 0; }
 .tcls-card label { margin: 0; font-size: 0.85rem; }
 .tcls-card p.muted { font-size: 0.85rem; }
 .tcls .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+/* A finger finds a button whatever font its words are drawn in: the site's
+   button is as high as its line of text, which in Arabic letters, in a
+   browser that has a font for them, was 42 pixels. */
+.tcls .btn { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
 .tcls .badge { max-width: 100%; white-space: normal; flex: none; }
 .tcls input, .tcls select, .tcls textarea { max-width: 100%; min-width: 0; }
 /* A finger finds a field: the site draws one a pixel short of 44. */

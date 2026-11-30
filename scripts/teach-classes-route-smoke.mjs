@@ -749,7 +749,7 @@ try {
       await tab.waitForFunction(() => [...document.querySelectorAll('.tcls-facts time')].every((t) => !/UTC/.test(t.textContent)));
       assert.equal(await card(tab, AUTUMN).locator('[data-tcls-set="window"] input').inputValue(), '2031-09-15T12:00', 'the field holds the moment on the device’s clock');
       assert.equal(await card(tab, SPRING).locator('[data-tcls-set="window"] input').inputValue(), '2031-03-01T12:00');
-      assert.match(await card(tab, AUTUMN).locator('[data-tcls-window="at"] time').textContent(), code === 'ar' ? /12:00/ : /12:00 PM/);
+      assert.match(await card(tab, AUTUMN).locator('[data-tcls-window="at"] time').textContent(), code === 'ar' ? /12:00/ : /12:00\sPM/);
       // Nothing changed yet, so there is nothing to save.
       assert.equal(await card(tab, AUTUMN).locator('[data-tcls-act="window"]').isDisabled(), true);
       assert.equal(await card(tab, AUTUMN).locator('[data-tcls-act="size"]').isDisabled(), true);
@@ -932,7 +932,7 @@ try {
       const movedDay = doneAt(tab, 'window', `window:${AUTUMN}`); await movedDay.waitFor();
       assert.equal(await movedDay.textContent(), 'The day joining closes is moved.');
       assert.deepEqual(sent, [{ action: 'window', classId: AUTUMN, joinBy: '2031-09-20T09:00:00.000Z' }]);
-      await tab.waitForFunction((which) => /Sep 20, 2031, 12:00 PM/.test(document.querySelector(`[data-tcls-class="${which}"] [data-tcls-window="at"] time`)?.textContent ?? ''), AUTUMN);
+      await tab.waitForFunction((which) => /Sep 20, 2031, 12:00\sPM/.test(document.querySelector(`[data-tcls-class="${which}"] [data-tcls-window="at"] time`)?.textContent ?? ''), AUTUMN);
       assert.equal(await window.locator('input').inputValue(), '2031-09-20T12:00');
       await tab.waitForFunction((which) => document.querySelector(`[data-tcls-class="${which}"] [data-tcls-act="window"]`)?.disabled === true, AUTUMN);
       // A day in the past: by name, with nothing sent.

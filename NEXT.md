@@ -13431,7 +13431,13 @@ started: recitation correction, native apps, push notifications.
   check that two presses send one request passes with the guard taken
   out as well**: the button is already greyed out by the second press,
   so that check shows the one request and not which of the two things
-  prevents the second.
+  prevents the second. **The hosted browser then found what this one
+  could not:** it has a font for Arabic letters, and with it every
+  button on the page was 42 pixels high where the check asks for 44
+  (run `46454102134`, on the first push of this unit). A button on this
+  page now has a height of its own and not its line of text's. The same
+  button is used on every other page, and no other smoke measures it in
+  Arabic: it is very likely 42 pixels high there too.
   For a language with something held, `/language` now counts 192 of 4254
   sentences, 4.51%, and still prints 5%.
   **Not done, and not seen:** no speaker has read any of the 1350 lines
