@@ -64,7 +64,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'يمكن تشغيل الدروس من لحظة قبول المراجعة إلى أن تُغلق، ولذلك لا يمكن تشغيلها هنا الآن.',
     'ra.needsHead': 'ما تحتاج إليه هذه النسخة، وما جرى التحقق منه',
-    'ra.english': 'اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.',
     'ra.decisionHead': 'قرارك',
     'ra.backQueue': 'العودة إلى القائمة',
     'ra.unread': 'تعذّرت قراءة هذه المراجعة الآن. حاول مرة أخرى بعد قليل.',
@@ -134,7 +133,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'اسباق جائزہ قبول ہونے کے لمحے سے اس کے بند ہونے تک چلائے جا سکتے ہیں، اس لیے وہ ابھی یہاں نہیں چلائے جا سکتے۔',
     'ra.needsHead': 'اس نسخے کو کیا درکار ہے، اور کیا جانچا جا چکا ہے',
-    'ra.english': 'نیچے کے دونوں خانے فی الحال انگریزی میں ہیں۔',
     'ra.decisionHead': 'آپ کا فیصلہ',
     'ra.backQueue': 'قطار پر واپس',
     'ra.unread': 'یہ جائزہ ابھی نہیں پڑھا جا سکا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔',
@@ -206,7 +204,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'درس‌ها از لحظهٔ پذیرفتن بازبینی تا بسته شدن آن قابل پخش‌اند، پس اکنون در اینجا پخش نمی‌شوند.',
     'ra.needsHead': 'آنچه این نسخه لازم دارد، و آنچه بررسی شده است',
-    'ra.english': 'دو بخش زیر فعلاً به انگلیسی است.',
     'ra.decisionHead': 'تصمیم شما',
     'ra.backQueue': 'بازگشت به صف',
     'ra.unread': 'این بازبینی اکنون خوانده نشد. کمی بعد دوباره تلاش کنید.',
@@ -278,7 +275,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'درس‌ها از لحظهٔ پذیرفتن بازبینی تا بسته شدن آن پخش شده می‌توانند، پس فعلاً در اینجا پخش نمی‌شوند.',
     'ra.needsHead': 'آنچه این نسخه ضرورت دارد، و آنچه بررسی شده است',
-    'ra.english': 'دو بخش زیر فعلاً به انگلیسی است.',
     'ra.decisionHead': 'تصمیم شما',
     'ra.backQueue': 'بازگشت به صف',
     'ra.unread': 'این بازبینی فعلاً خوانده نشد. کمی بعد دوباره کوشش کنید.',
@@ -350,7 +346,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Dersler, değerlendirmenin kabul edildiği andan kapatıldığı ana kadar oynatılabilir; bu yüzden şu anda burada oynatılamaz.',
     'ra.needsHead': 'Bu sürümün neye ihtiyacı var ve neler denetlendi',
-    'ra.english': 'Aşağıdaki iki bölüm şimdilik İngilizce.',
     'ra.decisionHead': 'Kararınız',
     'ra.backQueue': 'Sıraya dön',
     'ra.unread': 'Bu değerlendirme şu anda okunamadı. Biraz sonra yeniden deneyin.',
@@ -424,7 +419,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Pelajaran dapat diputar sejak tinjauan diterima sampai tinjauan ditutup, jadi sekarang tidak dapat diputar di sini.',
     'ra.needsHead': 'Apa yang dibutuhkan versi ini, dan apa yang sudah diperiksa',
-    'ra.english': 'Dua panel di bawah ini untuk sementara berbahasa Inggris.',
     'ra.decisionHead': 'Keputusan Anda',
     'ra.backQueue': 'Kembali ke antrean',
     'ra.unread': 'Tinjauan ini tidak dapat dibaca saat ini. Coba lagi sebentar lagi.',
@@ -499,7 +493,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Pelajaran boleh dimainkan dari saat semakan diterima hingga semakan ditutup, jadi pelajaran tidak boleh dimainkan di sini sekarang.',
     'ra.needsHead': 'Apa yang diperlukan oleh versi ini, dan apa yang telah diperiksa',
-    'ra.english': 'Dua panel di bawah buat masa ini dalam bahasa Inggeris.',
     'ra.decisionHead': 'Keputusan anda',
     'ra.backQueue': 'Kembali ke barisan',
     'ra.unread': 'Semakan ini tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.',
@@ -573,7 +566,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'পর্যালোচনা গ্রহণ করার মুহূর্ত থেকে তা বন্ধ হওয়া পর্যন্ত পাঠগুলো চালানো যায়, তাই এখন এখানে চালানো যাবে না।',
     'ra.needsHead': 'এই সংস্করণের কী দরকার, আর কী যাচাই করা হয়েছে',
-    'ra.english': 'নিচের দুটি প্যানেল আপাতত ইংরেজিতে।',
     'ra.decisionHead': 'আপনার সিদ্ধান্ত',
     'ra.backQueue': 'সারিতে ফিরে যান',
     'ra.unread': 'এই পর্যালোচনাটি এখন পড়া যায়নি। একটু পরে আবার চেষ্টা করুন।',
@@ -645,7 +637,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'पाठ समीक्षा स्वीकार होने के पल से उसके बंद होने तक चलाए जा सकते हैं, इसलिए वे अभी यहाँ नहीं चलाए जा सकते।',
     'ra.needsHead': 'इस संस्करण को क्या चाहिए, और क्या जाँचा जा चुका है',
-    'ra.english': 'नीचे के दोनों पैनल फ़िलहाल अंग्रेज़ी में हैं।',
     'ra.decisionHead': 'आपका फ़ैसला',
     'ra.backQueue': 'कतार पर वापस',
     'ra.unread': 'यह समीक्षा अभी पढ़ी नहीं जा सकी। थोड़ी देर में फिर कोशिश करें।',
@@ -719,7 +710,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Les leçons peuvent être lues à partir du moment où une relecture est acceptée et jusqu’à sa clôture ; elles ne peuvent donc pas être lues ici pour l’instant.',
     'ra.needsHead': 'Ce dont cette version a besoin, et ce qui a été vérifié',
-    'ra.english': 'Les deux panneaux ci-dessous sont en anglais pour l’instant.',
     'ra.decisionHead': 'Votre décision',
     'ra.backQueue': 'Retour à la file',
     'ra.unread': 'Cette relecture n’a pas pu être lue pour l’instant. Réessayez dans un instant.',
@@ -792,7 +782,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Las lecciones pueden reproducirse desde el momento en que se acepta una revisión hasta que se cierra, así que ahora no pueden reproducirse aquí.',
     'ra.needsHead': 'Lo que necesita esta versión, y lo que se ha comprobado',
-    'ra.english': 'Los dos paneles de abajo están en inglés por ahora.',
     'ra.decisionHead': 'Su decisión',
     'ra.backQueue': 'Volver a la cola',
     'ra.unread': 'Esta revisión no pudo leerse ahora. Inténtelo de nuevo en un momento.',
@@ -867,7 +856,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'As lições podem ser reproduzidas desde o momento em que uma revisão é aceite até ser fechada, por isso não podem ser reproduzidas aqui agora.',
     'ra.needsHead': 'O que esta versão precisa, e o que foi verificado',
-    'ra.english': 'Os dois painéis abaixo estão em inglês por agora.',
     'ra.decisionHead': 'A sua decisão',
     'ra.backQueue': 'Voltar à fila',
     'ra.unread': 'Não foi possível ler esta revisão agora. Tente de novo dentro de momentos.',
@@ -941,7 +929,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Masomo yanaweza kuchezwa tangu ukaguzi unapokubaliwa hadi unapofungwa, kwa hiyo hayawezi kuchezwa hapa sasa.',
     'ra.needsHead': 'Toleo hili linahitaji nini, na nini kimehakikiwa',
-    'ra.english': 'Paneli mbili zilizo hapa chini ziko kwa Kiingereza kwa sasa.',
     'ra.decisionHead': 'Uamuzi wako',
     'ra.backQueue': 'Rudi kwenye foleni',
     'ra.unread': 'Ukaguzi huu haukuweza kusomwa sasa hivi. Jaribu tena baada ya muda mfupi.',
@@ -1015,7 +1002,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Die lesse kan gespeel word van die oomblik dat ’n beoordeling aanvaar word totdat dit gesluit word, dus kan hulle nie nou hier gespeel word nie.',
     'ra.needsHead': 'Wat hierdie weergawe nodig het, en wat nagegaan is',
-    'ra.english': 'Die twee panele hieronder is vir eers in Engels.',
     'ra.decisionHead': 'Jou besluit',
     'ra.backQueue': 'Terug na die tou',
     'ra.unread': 'Hierdie beoordeling kon nie nou gelees word nie. Probeer oor ’n oomblik weer.',
@@ -1083,7 +1069,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.watchable': '在这次审阅开放期间，你可以观看这些课的播放副本。你不能保存它们，教师上传的原文件也不会提供给你：受审阅的是学习者将看到的内容。',
     'ra.notWatchable': '从审阅被接受起到关闭为止，课可以播放，因此现在无法在这里播放。',
     'ra.needsHead': '这个版本需要什么，以及已检查了什么',
-    'ra.english': '下面两个面板暂时为英文。',
     'ra.decisionHead': '你的决定',
     'ra.backQueue': '返回队列',
     'ra.unread': '暂时无法读取这次审阅。请稍后再试。',
@@ -1140,7 +1125,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.watchable': '在這次審閱開放期間，你可以觀看這些課的播放副本。你不能儲存它們，教師上傳的原檔案也不會提供給你：受審閱的是學習者將看到的內容。',
     'ra.notWatchable': '從審閱被接受起到關閉為止，課可以播放，因此現在無法在這裡播放。',
     'ra.needsHead': '這個版本需要什麼，以及已檢查了什麼',
-    'ra.english': '下面兩個面板暫時為英文。',
     'ra.decisionHead': '你的決定',
     'ra.backQueue': '返回佇列',
     'ra.unread': '暫時無法讀取這次審閱。請稍後再試。',
@@ -1205,7 +1189,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Bài học phát được từ lúc lượt duyệt được nhận cho đến khi nó đóng, nên bây giờ không phát được ở đây.',
     'ra.needsHead': 'Phiên bản này cần gì, và những gì đã được kiểm tra',
-    'ra.english': 'Hai bảng bên dưới hiện bằng tiếng Anh.',
     'ra.decisionHead': 'Quyết định của bạn',
     'ra.backQueue': 'Quay lại hàng chờ',
     'ra.unread': 'Hiện chưa đọc được lượt duyệt này. Hãy thử lại sau giây lát.',
@@ -1276,7 +1259,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'บทเรียนเล่นได้ตั้งแต่ตอนที่รับงานตรวจทานจนถึงตอนที่งานปิด ตอนนี้จึงเล่นที่นี่ไม่ได้',
     'ra.needsHead': 'เวอร์ชันนี้ต้องการอะไร และตรวจอะไรไปแล้ว',
-    'ra.english': 'สองแผงด้านล่างยังเป็นภาษาอังกฤษอยู่ในตอนนี้',
     'ra.decisionHead': 'คำตัดสินของคุณ',
     'ra.backQueue': 'กลับไปที่คิว',
     'ra.unread': 'ขณะนี้อ่านงานตรวจทานนี้ไม่ได้ โปรดลองอีกครั้งในอีกสักครู่',
@@ -1347,7 +1329,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Mapapatugtog ang mga aralin mula sa sandaling tanggapin ang pagsusuri hanggang sa isara ito, kaya hindi sila mapapatugtog dito ngayon.',
     'ra.needsHead': 'Ang kailangan ng bersiyong ito, at ang nasuri na',
-    'ra.english': 'Nasa Ingles muna ang dalawang panel sa ibaba.',
     'ra.decisionHead': 'Ang pasya mo',
     'ra.backQueue': 'Bumalik sa pila',
     'ra.unread': 'Hindi mabasa ngayon ang pagsusuring ito. Subukan muli maya-maya.',
@@ -1422,7 +1403,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Darslarni taqriz qabul qilingan paytdan u yopilgunga qadar ijro etish mumkin, shuning uchun hozir bu yerda ijro etib boʻlmaydi.',
     'ra.needsHead': 'Bu versiyaga nima kerak va nimalar tekshirilgan',
-    'ra.english': 'Quyidagi ikki panel hozircha ingliz tilida.',
     'ra.decisionHead': 'Qaroringiz',
     'ra.backQueue': 'Navbatga qaytish',
     'ra.unread': 'Bu taqrizni hozir oʻqib boʻlmadi. Birozdan soʻng qayta urinib koʻring.',
@@ -1497,7 +1477,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Сабақтарды рецензия қабылданған сәттен ол жабылғанға дейін ойнатуға болады, сондықтан қазір мұнда ойнатылмайды.',
     'ra.needsHead': 'Бұл нұсқаға не керек және не тексерілген',
-    'ra.english': 'Төмендегі екі панель әзірге ағылшын тілінде.',
     'ra.decisionHead': 'Шешіміңіз',
     'ra.backQueue': 'Кезекке оралу',
     'ra.unread': 'Бұл рецензия қазір оқылмады. Сәлден соң қайталап көріңіз.',
@@ -1570,7 +1549,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Dərsləri rəy qəbul edildiyi andan bağlanana qədər oxutmaq olar, ona görə indi burada oxutmaq olmur.',
     'ra.needsHead': 'Bu versiyaya nə lazımdır və nələr yoxlanılıb',
-    'ra.english': 'Aşağıdakı iki panel hələlik ingilis dilindədir.',
     'ra.decisionHead': 'Qərarınız',
     'ra.backQueue': 'Növbəyə qayıt',
     'ra.unread': 'Bu rəy indi oxuna bilmədi. Bir azdan yenidən cəhd edin.',
@@ -1643,7 +1621,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Дарсҳоро аз лаҳзаи қабул шудани бознигарӣ то баста шуданаш пахш кардан мумкин аст, бинобар ин ҳоло дар ин ҷо пахш намешаванд.',
     'ra.needsHead': 'Ба ин нусха чӣ лозим аст ва чӣ тафтиш шудааст',
-    'ra.english': 'Ду панели поён ҳоло ба забони англисӣ мебошанд.',
     'ra.decisionHead': 'Қарори шумо',
     'ra.backQueue': 'Бозгашт ба навбат',
     'ra.unread': 'Ин бознигарӣ ҳоло хонда нашуд. Каме баъдтар боз кӯшиш кунед.',
@@ -1717,7 +1694,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Сабактарды рецензия кабыл алынган учурдан ал жабылганга чейин ойнотууга болот, ошондуктан азыр бул жерде ойнотулбайт.',
     'ra.needsHead': 'Бул версияга эмне керек жана эмнелер текшерилген',
-    'ra.english': 'Төмөндөгү эки панель азырынча англис тилинде.',
     'ra.decisionHead': 'Чечимиңиз',
     'ra.backQueue': 'Кезекке кайтуу',
     'ra.unread': 'Бул рецензия азыр окулган жок. Бир аздан кийин кайра аракет кылыңыз.',
@@ -1790,7 +1766,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'Sapaklary syn kabul edilen pursatdan ol ýapylýança oýnadyp bolýar, şonuň üçin häzir bu ýerde oýnadyp bolmaýar.',
     'ra.needsHead': 'Bu wersiýa näme gerek we nämeler barlandy',
-    'ra.english': 'Aşakdaky iki panel häzirlikçe iňlis dilinde.',
     'ra.decisionHead': 'Kararyňyz',
     'ra.backQueue': 'Nobata dolanmak',
     'ra.unread': 'Bu syny häzir okap bolmady. Birazdan täzeden synanyşyň.',
@@ -1864,7 +1839,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'மதிப்பாய்வு ஏற்கப்பட்ட நொடி முதல் அது மூடப்படும் வரை பாடங்களை இயக்கலாம், எனவே இப்போது இங்கே இயக்க முடியாது.',
     'ra.needsHead': 'இந்தப் பதிப்புக்கு என்ன தேவை, என்ன சரிபார்க்கப்பட்டுள்ளது',
-    'ra.english': 'கீழே உள்ள இரண்டு பலகங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.',
     'ra.decisionHead': 'உங்கள் முடிவு',
     'ra.backQueue': 'வரிசைக்குத் திரும்பு',
     'ra.unread':
@@ -1940,7 +1914,6 @@ export const REVIEW_ASSIGNMENT: Partial<Record<LocaleCode, Partial<Messages>>> =
     'ra.notWatchable':
       'समीक्षा स्वीकार भएको क्षणदेखि बन्द नभएसम्म पाठहरू चलाउन सकिन्छ, त्यसैले अहिले यहाँ चलाउन सकिँदैन।',
     'ra.needsHead': 'यो संस्करणलाई के चाहिन्छ, र के जाँचिएको छ',
-    'ra.english': 'तलका दुई प्यानल अहिलेका लागि अङ्ग्रेजीमा छन्।',
     'ra.decisionHead': 'तपाईंको निर्णय',
     'ra.backQueue': 'लाममा फर्कनुहोस्',
     'ra.unread': 'यो समीक्षा अहिले पढ्न सकिएन। केही बेरमा फेरि प्रयास गर्नुहोस्।',

@@ -36,6 +36,7 @@ import { loadRehearsal, type LoadedRehearsal } from '@/lib/version-rehearsal';
 import { RenditionPlayer } from '@/app/_shared/rendition-player';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
 import { VersionChecks } from '@/app/_shared/version-checks';
+import { versionPanelWords } from '@/lib/version-panels';
 import { ConflictForm } from './conflict-form';
 import { ReviewActions } from './review-actions';
 
@@ -137,6 +138,8 @@ export default async function ReviewAssignmentPage({
   const t = translator(shown.code);
   const frame = shown.code !== locale ? { lang: shown.code, dir: shown.dir } : {};
   const n = (value: number) => formatNumber(shown.code, value);
+  // The two panels under the version, shared with the author's page and the staff's.
+  const panelWords = versionPanelWords(shown.code, t, n);
 
   const queueLink = (
     <p className="eyebrow">
@@ -440,20 +443,20 @@ export default async function ReviewAssignmentPage({
 
       {reviewState ? (
         <>
-          {shown.code !== 'en' && <p className="muted assignment-small">{t('ra.english')}</p>}
-          {/* Shared with the author's page and the staff's, and not yet translated:
-              marked as what it is, so that a screen reader reads it as English and
-              it is laid out left to right inside a right-to-left page. */}
-          <div lang="en" dir="ltr" data-assign-english>
+          {/* Shared with the author's page and the staff's, and in the reader's language
+              like the rest of this page. The mark is what the narrow-screen rules hang on. */}
+          <div data-assign-panels>
             <RequirementPanel
               versionId={assignment.courseVersionId}
               requirements={reviewState.requirements}
               subjects={[]}
-              blockedBecause={reviewState.blockedBecause}
+              openRequirements={reviewState.openRequirements}
+              unstaffedRequirements={reviewState.unstaffedRequirements}
               approvalsSetAside={reviewState.approvalsSetAside}
-              recountError={reviewState.recountError}
+              recountFailed={reviewState.recountFailed}
               canRequire={false}
               canWaive={false}
+              words={panelWords.requirement}
             />
 
             <div className="assignment-checks">
@@ -465,6 +468,7 @@ export default async function ReviewAssignmentPage({
                 versions={[]}
                 canCheck={assignment.status === 'accepted' || assignment.status === 'in_progress'}
                 canAssess={false}
+                words={panelWords.checks}
               />
             </div>
           </div>

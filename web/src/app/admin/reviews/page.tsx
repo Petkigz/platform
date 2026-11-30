@@ -29,6 +29,7 @@ import {
 import { fetchVersionReviewState } from '@/lib/review-requirements';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
 import { VersionChecks } from '@/app/_shared/version-checks';
+import { versionPanelWords } from '@/lib/version-panels';
 import { AssignForm } from './assign-form';
 
 export const dynamic = 'force-dynamic';
@@ -121,7 +122,7 @@ export default async function AdminReviewsPage() {
   const [versions, reviewers, subjectOptions, awaiting] = await Promise.all([
     readOrNull<PendingVersion[]>('the submitted versions', () => fetchPendingVersions(supabase)),
     readOrNull<Reviewer[]>('the verified reviewers', () => fetchAssignableReviewers(supabase)),
-    // Only the English panel's dropdown uses these: without them it offers no subject.
+    // Only the panel's dropdown uses these: without them it offers no subject.
     readOrNull('the subjects', () => fetchSubjectOptions(supabase)),
     // A list that could not be read is said to be unread, not shown as "nothing is waiting for a fresh review".
     readOrNull<AwaitingReReview[]>('the versions awaiting a fresh review', () => fetchAwaitingReReview(supabase)),
@@ -155,6 +156,8 @@ export default async function AdminReviewsPage() {
     done: t('rasg.done'),
     refusals: Object.fromEntries(ASSIGN_REFUSALS.map((name) => [name, t(ASSIGN_REFUSAL_KEY[name])])) as Record<AssignRefusal, string>,
   };
+  // The two panels under a version, shared with the author's page and the reviewer's.
+  const panelWords = versionPanelWords(shown.code, t, n);
   // Only what the form shows goes to the browser: a name and the id it is chosen by.
   const offered = (reviewers ?? []).map((r) => ({ reviewerProfileId: r.reviewerProfileId, displayName: r.displayName }));
   const nameOf = new Map(offered.map((r) => [r.reviewerProfileId, r.displayName]));
@@ -284,30 +287,29 @@ export default async function AdminReviewsPage() {
                         )}
                       </span>
                     </summary>
-                    {shown.code !== 'en' && <p className="muted">{t('rasg.english')}</p>}
-                    {/* The two panels are English, and read left to right whatever the page does. */}
-                    <div lang="en" dir="ltr">
-                      <RequirementPanel
+                    <RequirementPanel
+                      versionId={v.id}
+                      requirements={state.requirements}
+                      subjects={subjectOptions ?? []}
+                      openRequirements={state.openRequirements}
+                      unstaffedRequirements={state.unstaffedRequirements}
+                      approvalsSetAside={state.approvalsSetAside}
+                      recountFailed={state.recountFailed}
+                      canRequire={isGovernance}
+                      canWaive={isGovernance}
+                      words={panelWords.requirement}
+                    />
+                    <div style={{ marginTop: '1rem' }}>
+                      <VersionChecks
                         versionId={v.id}
-                        requirements={state.requirements}
-                        subjects={subjectOptions ?? []}
-                        blockedBecause={state.blockedBecause}
-                        approvalsSetAside={state.approvalsSetAside}
-                        recountError={state.recountError}
-                        canRequire={isGovernance}
-                        canWaive={isGovernance}
+                        latestChecks={state.latestChecks}
+                        checks={state.checks}
+                        assessments={state.assessments}
+                        versions={[]}
+                        canCheck={false}
+                        canAssess={isGovernance}
+                        words={panelWords.checks}
                       />
-                      <div style={{ marginTop: '1rem' }}>
-                        <VersionChecks
-                          versionId={v.id}
-                          latestChecks={state.latestChecks}
-                          checks={state.checks}
-                          assessments={state.assessments}
-                          versions={[]}
-                          canCheck={false}
-                          canAssess={isGovernance}
-                        />
-                      </div>
                     </div>
                   </details>
                 )}

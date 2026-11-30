@@ -12,7 +12,8 @@
 // reviewer's name keep their own direction; that counts are in the reader's
 // digits; that each list which could not be read is said to be unread rather
 // than thrown or shown as empty; who has each version open; that the two
-// panels still in English are marked as English; and what the route answers
+// panels under a version are in the reader's language too (they were English,
+// and marked as English, until 2026-11-30); and what the route answers
 // by name, with none of the database's words, asking the database nothing it
 // can refuse for itself. The expected sentences are typed here rather than
 // imported, so this fails if a catalogue changes without anybody looking at
@@ -38,7 +39,7 @@ const uuid = (n) => `aaaaaaaa-0000-4000-8000-${String(n).padStart(12, '0')}`;
 // Two submitted versions, two set aside that are not submitted, two reviewers, one subject.
 const V1 = uuid(1); const V2 = uuid(2); const V3 = uuid(3); const V4 = uuid(4);
 const P1 = uuid(11); const P2 = uuid(12); const GONE = uuid(13);
-const SUBJECT = uuid(21); const NEW = uuid(31);
+const SUBJECT = uuid(21); const NEW = uuid(31); const REQUIREMENT = uuid(41);
 const versions = () => [
   { id: V1, version_number: 3, created_by: 'u-1', courses: { title: 'أحكام التجويد', slug: 'ahkam-tajwid' } },
   // A course that could not be read: no title, no address.
@@ -61,7 +62,7 @@ const open = () => [
   { course_version_id: V3, reviewer_profile_id: GONE, review_scope: 'scholarly', assignment_status: 'accepted' },
 ];
 
-const state = { staff: true, versions: versions(), reviewers: reviewers(), awaiting: awaiting(), open: open(), needs: 'ok', insert: 'ok' };
+const state = { staff: true, versions: versions(), reviewers: reviewers(), awaiting: awaiting(), open: open(), needs: 'ok', insert: 'ok', governance: false, rpc: null };
 // What the database says to an insert it refuses: PostgreSQL's words and the trigger's, as 20261281167000 wrote them.
 const REFUSALS = {
   author: [403, { code: '42501', message: `the author of course version ${V1} may not be assigned as its scholarly reviewer` }],
@@ -75,6 +76,7 @@ const REFUSALS = {
   expired: [401, { code: 'PGRST301', message: 'JWT expired' }],
   other: [400, { code: '23502', message: 'SYNTHETIC null value in column "assigned_by" violates not-null constraint' }],
 };
+const PANEL_FUNCTIONS = ['require_review', 'waive_review_requirement', 'refresh_review_requirements', 'record_technical_check', 'assess_content_change'];
 const calls = [];
 const fake = createServer(async (req, res) => {
   res.setHeader('access-control-allow-origin', '*');
@@ -98,7 +100,13 @@ const fake = createServer(async (req, res) => {
   const broken = () => { res.writeHead(500); return send({ code: 'XX000', message: 'SYNTHETIC failure', details: null, hint: null }); };
   const list = (value) => (value === 'broken' ? broken() : send(value));
   if (path === '/rest/v1/rpc/is_privileged') return send(signedIn && state.staff);
-  if (path === '/rest/v1/rpc/has_role') return send(false);
+  if (path === '/rest/v1/rpc/has_role') return send(signedIn && state.governance);
+  // The five functions behind the two panels: what `state.rpc` says, a status and what PostgREST would send with it.
+  if (PANEL_FUNCTIONS.some((name) => path === `/rest/v1/rpc/${name}`)) {
+    const [status, answer] = state.rpc ?? [200, {}];
+    if (status === 502) { res.writeHead(502, { 'content-type': 'text/html' }); return res.end('<html>SYNTHETIC gateway</html>'); }
+    res.writeHead(status); return send(status === 200 ? answer : { ...answer, details: 'SYNTHETIC details', hint: null });
+  }
   if (path === '/rest/v1/course_versions') return list(state.versions);
   if (path === '/rest/v1/reviewer_profiles') return list(state.reviewers);
   if (path === '/rest/v1/rpc/versions_awaiting_re_review') return list(state.awaiting);
@@ -156,12 +164,46 @@ try {
   const inserts = () => asked('/rest/v1/content_review_assignments', 'POST');
 
   // SMOKE_DUMP=<language> prints the page in that language before anything is checked.
+  // The two panels under the first version: one requirement written down and nobody authorised for
+  // its subject, two checks of which one failed, nothing classified. This reader is staff but not
+  // governance staff, so nothing is offered to waive, require or classify.
+  const PANELS_EN = [
+    '<h3 style="margin:0">What this version needs before it can publish</h3><span class="badge warn" data-vpan-open="1">Open: 1</span>',
+    'that is the setting <code dir="ltr">governance.min_approvals</code>. A requirement here is stricter and specific:',
+    '<div class="notice warn" data-vpan-blocked="1">Review requirements still open: 1. <span data-vpan-unstaffed="1">Of those, with no reviewer authorised for the subject: 1. Nobody can close such a requirement: either it is waived in writing, or somebody is granted the subject.</span></div>',
+    '<ul class="lessons" data-vpan-requirements="1"><li data-vpan-requirement="open"><span class="panel-facts"><bdi>Tajwid</bdi><span>Scholarly</span><span>Approvals not counted</span><span data-vpan-could-close="0">No reviewer is authorised for this</span></span><span class="badge warn">Waiting for approvals</span></li></ul>',
+    'data-vpan-recount-button="true">Recount the approvals</button>',
+    '<h3 style="margin:0">Checks on this version</h3><span class="badge warn">Checks passed: 1 of 2</span></div><ul class="lessons" data-vpan-checks="2"><li data-vpan-check="passed"><span class="panel-facts"><span>The media plays</span><span>Nov 27, 2026, 9:00 AM UTC</span></span><span class="badge ok">Passed</span></li>',
+    // What somebody typed as evidence keeps its own direction.
+    '<li data-vpan-check="failed"><span class="panel-facts"><span>The links resolve</span><span>Nov 27, 2026, 9:05 AM UTC</span><bdi>Lesson 4 links to a page that is gone</bdi></span><span class="badge warn">Failed</span></li>',
+    '<p class="meta">A failed check does not stop this version publishing and is not a review. It is what a reviewer reads before deciding, and the record that somebody looked.</p>',
+    '<h3 style="margin:0">What changed in this version</h3><span class="badge neutral">0</span></div><p class="empty" data-vpan-changes="0">No classification yet.</p>',
+  ];
+  const PANELS_AR = [
+    '<h3 style="margin:0">ما تحتاج إليه هذه النسخة قبل أن تُنشر</h3><span class="badge warn" data-vpan-open="1">المفتوحة: 1</span>',
+    'وذلك هو الإعداد <code dir="ltr">governance.min_approvals</code>. أما المتطلب هنا فأشد وأخص:',
+    '<div class="notice warn" data-vpan-blocked="1">متطلبات مراجعة ما زالت مفتوحة: 1. <span data-vpan-unstaffed="1">منها ما ليس له مراجع يحق له مراجعة مادته: 1. متطلب كهذا لا يستطيع أحد إغلاقه: فإما أن يُعفى منه كتابةً، وإما أن يُمنح أحدهم حق مراجعة المادة.</span></div>',
+    '<ul class="lessons" data-vpan-requirements="1"><li data-vpan-requirement="open"><span class="panel-facts"><bdi>Tajwid</bdi><span>علمية</span><span>الموافقات لم تُعدّ</span><span data-vpan-could-close="0">لا مراجع يحق له مراجعة هذا</span></span><span class="badge warn">ينتظر الموافقات</span></li></ul>',
+    'data-vpan-recount-button="true">إعادة عدّ الموافقات</button>',
+    '<h3 style="margin:0">الفحوص على هذه النسخة</h3><span class="badge warn">الفحوص الناجحة: 1 من 2</span></div><ul class="lessons" data-vpan-checks="2"><li data-vpan-check="passed"><span class="panel-facts"><span>الوسائط تعمل</span><span>27 نوفمبر 2026، 9:00 ص UTC</span></span><span class="badge ok">نجح</span></li>',
+    '<li data-vpan-check="failed"><span class="panel-facts"><span>الروابط تعمل</span><span>27 نوفمبر 2026، 9:05 ص UTC</span><bdi>Lesson 4 links to a page that is gone</bdi></span><span class="badge warn">أخفق</span></li>',
+    '<p class="meta">الفحص الذي أخفق لا يمنع نشر هذه النسخة وليس مراجعة. هو ما يقرؤه المراجع قبل أن يقرر، وهو السجل بأن أحدًا نظر.</p>',
+    '<h3 style="margin:0">ما الذي تغيّر في هذه النسخة</h3><span class="badge neutral">0</span></div><p class="empty" data-vpan-changes="0">لا تصنيف بعد.</p>',
+  ];
+  // Persian: every figure in the panels in Persian digits, and the day of a check in the Persian calendar.
+  const PANELS_FA = [
+    '<h3 style="margin:0">آنچه این نسخه پیش از انتشار لازم دارد</h3><span class="badge warn" data-vpan-open="1">باز: ۱</span>',
+    '<div class="notice warn" data-vpan-blocked="1">الزام‌های بازبینی که هنوز باز است: ۱. <span data-vpan-unstaffed="1">از میان آن‌ها، بدون بازبینی که مجاز به بازبینی موضوع باشد: ۱.',
+    '<span class="badge warn">بررسی‌های موفق: ۱ از ۲</span></div><ul class="lessons" data-vpan-checks="2"><li data-vpan-check="passed"><span class="panel-facts"><span>رسانه پخش می‌شود</span><span>۶ آذر ۱۴۰۵، ۹:۰۰ (UTC)</span></span><span class="badge ok">موفق</span></li>',
+    '<h3 style="margin:0">در این نسخه چه تغییر کرد</h3><span class="badge neutral">۰</span></div><p class="empty" data-vpan-changes="0">هنوز دسته‌بندی نشده است.</p>',
+  ];
   if (process.env.SMOKE_DUMP) { console.log(inner(await page('/admin/reviews', { cookie, 'accept-language': process.env.SMOKE_DUMP }))); calls.length = 0; }
 
-  // English sentences that must not be on a page written in another language. The two panels are English and are
-  // cut out before looking: `outside()` is the page without them.
-  const ENGLISH = ['Administration', 'Assign reviews', 'Courses waiting', 'Submitted for review', 'Verified reviewers', 'Waiting for a fresh review', 'was suspended', 'Published, and', 'Approved, not', 'Approvals', 'Review requirements', 'Reviewers who', 'still published', 'not been moved', 'Reviews assigned', 'Nobody has', 'could not be read', 'Checks passed', 'The two panels', 'Reviewer register', 'Assign a reviewer', 'Unnamed reviewer', 'Scholarly', 'Technical', 'Version '];
-  const outside = (html) => html.replace(/<div lang="en" dir="ltr"><div class="card">[\s\S]*?<\/details>/g, '</details>');
+  // English sentences that must not be on a page written in another language. Until 2026-11-30 the two panels
+  // under a version were English and were cut out before looking; now the whole page is looked at.
+  const ENGLISH = ['Administration', 'Assign reviews', 'Courses waiting', 'Submitted for review', 'Verified reviewers', 'Waiting for a fresh review', 'was suspended', 'Published, and', 'Approved, not', 'Approvals', 'Review requirements', 'Reviewers who', 'still published', 'not been moved', 'Reviews assigned', 'Nobody has', 'could not be read', 'Checks passed', 'The two panels', 'Reviewer register', 'Assign a reviewer', 'Unnamed reviewer', 'Scholarly', 'Technical', 'Version ',
+    'What this version needs', 'Publishing needs', 'Waiting for approvals', 'No reviewer is authorised', 'Recount', 'Checks on this version', 'The media plays', 'The links resolve', 'Passed', 'Failed', 'A failed check', 'All checks', 'What changed in this version', 'No classification', 'lang="en"'];
+  const outside = (html) => html;
   const pageReads = () => asked('/rest/v1/course_versions').length + asked('/rest/v1/reviewer_profiles').length + asked('/rest/v1/rpc/versions_awaiting_re_review', 'POST').length + asked('/rest/v1/content_review_assignments').length;
 
   // Signed out: to sign-in, and the database is asked for none of the lists.
@@ -199,14 +241,15 @@ try {
     // A name somebody typed is text, never markup, and is isolated from the words around it.
     '<li class="panel-facts"><bdi>يوسف &lt;b&gt;القارئ&lt;/b&gt;</bdi><span>Scholarly</span></li><li class="panel-facts"><bdi>Unnamed reviewer</bdi><span>Technical</span></li>',
     `<button type="button" class="btn secondary" data-rasg-open="${V1}">Assign a reviewer</button>`,
-    // The two panels are marked as English. An English reader is not told that they are.
-    '<details class="rasg-needs"><summary><span class="panel-facts"><span>What this version needs, and what has been checked</span><span>Checks passed: 1 of 2</span></span></summary><div lang="en" dir="ltr"><div class="card">',
+    // The two panels under a version, with no frame of their own.
+    '<details class="rasg-needs"><summary><span class="panel-facts"><span>What this version needs, and what has been checked</span><span>Checks passed: 1 of 2</span></span></summary><div class="card" data-vpan="needs">',
+    ...PANELS_EN,
     `<section class="card pcon-panel" data-rasg-version="${V2}"><h3 dir="auto">A course whose title could not be read</h3><p class="muted panel-facts"><span>Version 1</span></p><p class="muted" data-rasg-open-reviews="none">Nobody has a review of this version open.</p>`,
     // No check has been made of the second: the count of checks is not printed as nought of nought.
     '<details class="rasg-needs"><summary><span class="panel-facts"><span>What this version needs, and what has been checked</span></span></summary>',
     '<p class="muted pcon-foot"><a href="/admin/reviewers">Reviewer register</a></p>',
   ], 'English page');
-  lacks(en, ['data-rasg-state=', 'data-rereview="unread"', 'data-rasg-open-reviews="unread"', 'data-rasg-needs="unread"', '<b>القارئ</b>', 'Untitled course', 'Checks passed: 0', 'The two panels below are in English', 'data-rasg-form', 'data-rasg-done', 'data-rasg-refusal', '<span dir="ltr">/</span>'], 'English page');
+  lacks(en, ['data-vpan-waive', 'data-vpan-require="true"', 'data-vpan-classify', 'data-vpan-record-check', 'data-vpan-recount="failed"', 'data-vpan-refusal', 'data-vpan-done', 'lang="en"', 'data-rasg-state=', 'data-rereview="unread"', 'data-rasg-open-reviews="unread"', 'data-rasg-needs="unread"', '<b>القارئ</b>', 'Untitled course', 'Checks passed: 0', 'The two panels below are in English', 'data-rasg-form', 'data-rasg-done', 'data-rasg-refusal', '<span dir="ltr">/</span>'], 'English page');
   assert.equal(en.split('data-rereview-version=').length - 1, 2);
   assert.equal(en.split('data-rasg-version=').length - 1, 2);
   assert.equal(en.split('data-rasg-open=').length - 1, 4, 'each version, above and below, has its own form');
@@ -239,12 +282,11 @@ try {
     '<span>الإصدار 3</span><strong data-rasg-open-requirements="true">متطلبات مراجعة ما زالت مفتوحة: 1</strong><span dir="ltr">/ahkam-tajwid</span>',
     '<bdi>يوسف &lt;b&gt;القارئ&lt;/b&gt;</bdi><span>علمية</span></li><li class="panel-facts"><bdi>مراجع بلا اسم</bdi><span>تقنية</span>',
     `<button type="button" class="btn secondary" data-rasg-open="${V1}">أسنِد إلى مراجع</button>`,
-    '<span>ما تحتاج إليه هذه النسخة، وما جرى التحقق منه</span><span>الفحوص الناجحة: 1 من 2</span></span></summary><p class="muted">اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.</p><div lang="en" dir="ltr"><div class="card">',
+    '<span>ما تحتاج إليه هذه النسخة، وما جرى التحقق منه</span><span>الفحوص الناجحة: 1 من 2</span></span></summary><div class="card" data-vpan="needs">',
+    ...PANELS_AR,
     '<p class="muted pcon-foot"><a href="/admin/reviewers">سجلّ المراجعين</a></p>',
   ], 'Arabic page');
-  lacks(outside(ar), ENGLISH, 'Arabic page, outside the two English panels');
-  // The panels themselves are still English, inside their mark and nowhere else.
-  has(ar, ['What this version needs before it can publish', 'Checks on this version'], 'Arabic page, the two panels');
+  lacks(outside(ar), ENGLISH, 'Arabic page');
   assert.match(htmlRoot(full), /lang="ar"/); assert.match(htmlRoot(full), /dir="rtl"/);
   assert.ok(full.includes('<title>إسناد المراجعات'), 'the Arabic tab is not named');
   has(full, ['لا أحد يستطيع أن يقول هل أُسندت.'], 'Arabic page, what the form is handed');
@@ -257,16 +299,19 @@ try {
     '<span>نسخهٔ ۵</span>', '<li>تأییدهایی که هنوز پابرجاست: ۱. لازم: ۲</li>', '<p class="muted">بازبینی‌های واگذارشده که هنوز بازند: ۲</p>',
     '<strong data-rasg-open-requirements="true">الزام‌های بازبینی که هنوز بازند: ۱</strong>', '<span>بررسی‌های موفق: ۱ از ۲</span>',
     '<h3 dir="auto">دوره‌ای که عنوانش خوانده نشد</h3>', '<bdi>بازبین بی‌نام</bdi>',
+    ...PANELS_FA,
   ], 'Persian page');
-  lacks(outside(fa), ENGLISH, 'Persian page, outside the two English panels');
-  assert.doesNotMatch(outside(fa).replace(/<[^>]*>/g, ' ').replace(/\/[a-z-]+/g, ''), /[0-9]/, 'a Latin digit is written on the Persian page');
+  lacks(outside(fa), ENGLISH, 'Persian page');
+  // (The evidence somebody typed for a check is theirs, digits and all: it is cut out before looking.)
+  assert.ok(fa.includes('<bdi>Lesson 4 links to a page that is gone</bdi>'), 'the evidence of a check is not on the Persian page');
+  assert.doesNotMatch(outside(fa).replace('<bdi>Lesson 4 links to a page that is gone</bdi>', '').replace(/<[^>]*>/g, ' ').replace(/\/[a-z-]+/g, ''), /[0-9]/, 'a Latin digit is written on the Persian page');
 
   // A language held for review is shown the page in English, in a marked frame.
   const held = inner(await page('/admin/reviews', { cookie, 'accept-language': 'ha' }));
   has(held, ['<div class="container section pcon-page rasg-page" lang="en" dir="ltr">', '<h1>Assign reviews</h1>'], 'held-language page');
-  // The whole page is English for this reader, so nothing sets the panels apart.
+  has(held, ['What this version needs before it can publish', 'Checks on this version'], 'held-language page, the two panels');
   lacks(held, ['The two panels below are in English'], 'held-language page');
-  console.log('Page, other languages: Arabic says every sentence outside the two panels in Arabic and marks the panels as English; Persian writes every number in its own digits; a language held for review gets English in a marked frame.');
+  console.log('Page, other languages: Arabic says every sentence in Arabic, the two panels under a version included (they were English, in a marked frame); Persian writes every number in its own digits; a language held for review gets English in a marked frame.');
 
   // Nobody is verified: said once at the top with the way to the register, and no form anywhere.
   state.reviewers = [];
@@ -277,7 +322,7 @@ try {
     `data-rasg-version="${V1}"`,
   ], 'Swahili page, nobody verified');
   lacks(sw, ['data-rasg-open=', 'data-rasg-form', 'data-rasg-state="register-unread"'], 'Swahili page, nobody verified');
-  lacks(outside(sw), ENGLISH, 'Swahili page, outside the two English panels');
+  lacks(outside(sw), ENGLISH, 'Swahili page');
   // Nothing submitted and nothing set aside: said, and the list above is not drawn.
   state.reviewers = reviewers(); state.versions = []; state.awaiting = []; state.open = [];
   const none = inner(await page('/admin/reviews', { cookie, 'accept-language': 'sw' }));
@@ -399,7 +444,119 @@ try {
   assert.ok(logs.includes('admin reviews: an assignment was sent and no row came back'), 'a row that did not come back left nothing in the log');
   console.log('Route: signed out and not staff refused by name with the database not asked; an assignment is one insert, an offer of the kind asked for by whoever is signed in, whatever else was sent; no reviewer, no kind, a third kind and a malformed request refused without asking; the trigger’s four refusals, the index, both foreign keys, the policy, an expired session and an unnamed refusal each answered by name with none of the database’s words or identifiers; a gateway’s page and a row that did not come back are "nobody can say", not a refusal.');
 
-  console.log('Assign-reviews HTTP smoke passed. Not real Auth, RLS, the trigger or the index; no review was assigned, the form was never opened and no button was pressed in a browser, the two shared panels are still English, and no speaker has read the translations.');
+  // The route behind the two panels (`/api/review/requirements`), which until 2026-11-30 sent the database's
+  // own sentence to the browser. It answers a name for what was done and a name for what was refused.
+  const panelAsked = () => calls.filter((c) => c.method === 'POST' && PANEL_FUNCTIONS.some((name) => c.path === `/rest/v1/rpc/${name}`));
+  const panel = async (body, headers = { cookie }) => {
+    const before = panelAsked().length;
+    const res = await fetch(`${origin}/api/review/requirements`, { method: 'POST', headers: { 'content-type': 'application/json', origin, ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body), signal: AbortSignal.timeout(90000) });
+    const text = await res.text();
+    let json = null; try { json = JSON.parse(text); } catch { /* not JSON */ }
+    return { status: res.status, json, text, asked: panelAsked().length - before, last: panelAsked().at(-1) };
+  };
+  const PANEL_WORDS = ['SYNTHETIC', 'sign in first', 'no course version', 'only the author', 'only a governance admin', 'is neither', 'at least one approval', 'no active subject', 'waived by somebody else', 'in writing', 'or fewer', 'none of them', 'JWT', V1, SUBJECT, REQUIREMENT];
+  const panelNamed = (answer, status, code, label) => {
+    assert.equal(answer.status, status, `${label}: ${answer.text}`);
+    assert.equal(answer.json?.ok, false, label); assert.equal(answer.json?.code, code, label);
+    assert.deepEqual(Object.keys(answer.json).sort(), ['code', 'message', 'ok'], label);
+    for (const words of PANEL_WORDS) assert.ok(!answer.text.includes(words), `${label}: the database’s words were sent on: ${answer.text}`);
+  };
+  const panelDid = (answer, expected, label) => { assert.equal(answer.status, 200, `${label}: ${answer.text}`); assert.deepEqual(answer.json, { ok: true, ...expected }, label); assert.equal(answer.asked, 1, label); };
+  const need = { action: 'require', courseVersionId: V1, subjectAreaId: SUBJECT, scope: 'scholarly', count: 2 };
+  const check = { action: 'check', courseVersionId: V1, checkType: 'links_resolve', passed: false, evidence: '  Lesson 4 links to a page that is gone  ' };
+  const classify = { action: 'assess', courseVersionId: V1, changeClass: 'content_minor', riskLevel: 'medium', requiresReReview: true, rationale: 'Two lessons were rewritten.' };
+  const waive = { action: 'waive', requirementId: REQUIREMENT, reason: 'Covered by the review of version 2.' };
+
+  // Signed out, and a shape nobody's form sends: the database is not asked.
+  state.rpc = null; state.governance = false;
+  reply = await panel(need, {});
+  panelNamed(reply, 401, 'signedOut', 'panels, signed out'); assert.equal(reply.asked, 0);
+  for (const [label, body] of [
+    ['not JSON', '{'], ['no action', { courseVersionId: V1 }], ['an action nobody offers', { ...need, action: 'publish' }],
+    ['no version', { ...need, courseVersionId: undefined }], ['a version that is not an id', { ...check, courseVersionId: 'v1' }],
+  ]) {
+    reply = await panel(body);
+    assert.equal(reply.status, 400, `${label}: ${reply.text}`); assert.equal(reply.json?.code, 'refused', label); assert.equal(reply.json?.ok, false, label);
+    assert.equal(reply.asked, 0, `${label}: the database was asked`);
+  }
+  // What a form can be told without asking.
+  for (const [label, body, code] of [
+    ['no subject', { ...need, subjectAreaId: '' }, 'subject'], ['no approvals', { ...need, count: 0 }, 'count'], ['ten approvals', { ...need, count: 10 }, 'count'], ['half an approval', { ...need, count: 1.5 }, 'count'],
+    ['evidence too long', { ...check, evidence: 'x'.repeat(2001) }, 'evidence'], ['no rationale', { ...classify, rationale: '   ' }, 'rationale'], ['a rationale too long', { ...classify, rationale: 'x'.repeat(2001) }, 'rationale'],
+  ]) {
+    reply = await panel(body);
+    panelNamed(reply, 422, code, `panels: ${label}`); assert.equal(reply.asked, 0, `${label}: the database was asked`);
+  }
+  // A waiver is governance staff's: somebody else is told so here, before the database is.
+  reply = await panel(waive);
+  panelNamed(reply, 403, 'notYours', 'panels: a waiver by somebody who is not governance staff'); assert.equal(reply.asked, 0);
+  state.governance = true;
+  for (const [label, body, status, code] of [['no reason', { ...waive, reason: '' }, 422, 'reason'], ['a reason too long', { ...waive, reason: 'x'.repeat(2001) }, 422, 'reason'], ['a requirement that is not an id', { ...waive, requirementId: 'r1' }, 400, 'refused']]) {
+    reply = await panel(body);
+    assert.equal(reply.status, status, `${label}: ${reply.text}`); assert.equal(reply.json?.code, code, label); assert.equal(reply.asked, 0, `${label}: the database was asked`);
+  }
+
+  // What was done, by name. Each is one call, of the function the action names, with what the form sent and no more.
+  state.rpc = [200, { requirementId: REQUIREMENT, status: 'open', reopened: false }];
+  reply = await panel({ ...need, requiredBy: uuid(99), status: 'satisfied' });
+  panelDid(reply, { note: 'required' }, 'a requirement');
+  assert.equal(reply.last.path, '/rest/v1/rpc/require_review'); assert.equal(reply.last.signedIn, true);
+  assert.deepEqual(reply.last.payload, { p_course_version_id: V1, p_subject_area_id: SUBJECT, p_review_scope: 'scholarly', p_required_approval_count: 2 });
+  state.rpc = [200, { requirementId: REQUIREMENT, status: 'satisfied', reopened: true }];
+  panelDid(await panel(need), { note: 'requiredMet' }, 'a requirement met as it was written');
+  state.rpc = [200, { requirementId: REQUIREMENT, status: 'open', reopened: true }];
+  panelDid(await panel(need), { note: 'reopened' }, 'a requirement opened again');
+  state.rpc = [200, { requirementId: REQUIREMENT, status: 'waived', changed: true }];
+  reply = await panel(waive);
+  panelDid(reply, { note: 'waived' }, 'a waiver');
+  assert.equal(reply.last.path, '/rest/v1/rpc/waive_review_requirement');
+  assert.deepEqual(reply.last.payload, { p_requirement_id: REQUIREMENT, p_reason: 'Covered by the review of version 2.' });
+  state.rpc = [200, { requirementId: REQUIREMENT, status: 'waived', changed: false }];
+  panelDid(await panel(waive), { note: 'waivedAlready' }, 'a waiver of what was waived');
+  state.rpc = [200, { satisfiedNow: 1, stillOpen: 2 }];
+  reply = await panel({ action: 'recount', courseVersionId: V1 });
+  panelDid(reply, { note: 'recounted', met: 1, open: 2 }, 'a recount');
+  assert.equal(reply.last.path, '/rest/v1/rpc/refresh_review_requirements'); assert.deepEqual(reply.last.payload, { p_course_version_id: V1 });
+  state.rpc = [200, { checkId: uuid(53), passed: false }];
+  reply = await panel(check);
+  panelDid(reply, { note: 'recorded' }, 'a check');
+  assert.equal(reply.last.path, '/rest/v1/rpc/record_technical_check');
+  assert.deepEqual(reply.last.payload, { p_course_version_id: V1, p_check_type: 'links_resolve', p_passed: false, p_evidence: 'Lesson 4 links to a page that is gone' });
+  state.rpc = [200, { assessmentId: uuid(54), requiresReReview: true }];
+  reply = await panel(classify);
+  panelDid(reply, { note: 'recorded' }, 'a classification');
+  assert.equal(reply.last.path, '/rest/v1/rpc/assess_content_change');
+  assert.deepEqual(reply.last.payload, { p_course_version_id: V1, p_change_class: 'content_minor', p_risk_level: 'medium', p_requires_re_review: true, p_rationale: 'Two lessons were rewritten.', p_from_version_id: null });
+
+  // What the database refuses, in the words migration 20261221000100 raises, each answered by name.
+  for (const [label, body, raised, status, code] of [
+    ['a session that ended', need, [400, { code: '42501', message: 'sign in first' }], 401, 'signedOut'],
+    ['an expired token', check, [401, { code: 'PGRST301', message: 'JWT expired' }], 401, 'signedOut'],
+    ['a version that is gone', need, [400, { code: 'P0002', message: `no course version ${V1}` }], 404, 'gone'],
+    ['somebody else’s version', need, [403, { code: '42501', message: 'only the author of this version, or governance staff, may say what it needs reviewed' }], 403, 'notYours'],
+    ['a subject no longer in use', need, [400, { code: 'P0002', message: `no active subject area ${SUBJECT}` }], 404, 'noSubject'],
+    ['a requirement staff waived', need, [403, { code: '42501', message: 'this requirement was waived by somebody else; only governance staff may reopen it' }], 403, 'waivedByStaff'],
+    ['a count the database refuses', need, [400, { code: '23514', message: 'a review needs at least one approval, not 0' }], 422, 'count'],
+    ['a waiver the database refuses', waive, [403, { code: '42501', message: 'only a governance admin may waive a review requirement' }], 403, 'notYours'],
+    ['a requirement that is gone', waive, [400, { code: 'P0002', message: `no review requirement ${REQUIREMENT}` }], 404, 'gone'],
+    ['a check that is not theirs', check, [403, { code: '42501', message: 'only the author of this version, a reviewer assigned to it, or governance staff may record a technical check' }], 403, 'notYours'],
+    ['a classification that is not theirs', classify, [403, { code: '42501', message: 'only the author of this version, or governance staff, may classify what changed in it' }], 403, 'notYours'],
+    ['a recount a policy refuses', { action: 'recount', courseVersionId: V1 }, [403, { code: '42501', message: 'permission denied for function refresh_review_requirements' }], 403, 'notYours'],
+    ['a refusal nobody named', classify, [400, { code: '23514', message: 'SYNTHETIC a doctrinal change is never low risk and always needs a fresh review' }], 422, 'refused'],
+    // Nobody knows: a gateway's page is not called a refusal.
+    ['a gateway’s page', check, [502, {}], 502, 'unsure'],
+  ]) {
+    state.rpc = raised;
+    reply = await panel(body);
+    panelNamed(reply, status, code, `panels: ${label}`); assert.equal(reply.asked, 1, `${label}: asked ${reply.asked} times`);
+  }
+  state.rpc = null; state.governance = false;
+  // What nobody named is in the log, in the database's words, for whoever runs the site; what was named is not.
+  assert.ok(logs.includes('review requirements: a classification was refused: SYNTHETIC a doctrinal change is never low risk'), 'an unnamed refusal of the panels left nothing in the log');
+  assert.ok(!logs.includes('only a governance admin may waive'), 'a refusal that has a name was logged as a fault');
+  console.log('Panels route: signed out is 401 and five malformed requests are 400, with the database not asked; seven things a form can be told (no subject, a count out of range, text too long or missing) are told by name without asking; a waiver by somebody who is not governance staff is refused before the database is asked; a requirement, one met as it was written, one opened again, a waiver, a waiver of what was waived, a recount with its two counts, a check and a classification are each one call with what the form sent and no more, answered by the name of what was done; thirteen of the database’s refusals each come back by name with none of its words or identifiers, and a gateway’s page is 502 “unsure”; a refusal nobody named is in the log.');
+
+  console.log('Assign-reviews HTTP smoke passed. Not real Auth, RLS, the trigger or the index; no review was assigned, the form was never opened and no button was pressed in a browser, no button of the two shared panels was pressed either (their route was asked directly, and the five database functions behind it are a stand-in’s), and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }
 finally {
   try { process.kill(-next.pid, 'SIGTERM'); } catch { /* already exited */ }

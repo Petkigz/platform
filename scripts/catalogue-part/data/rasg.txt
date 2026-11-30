@@ -30,7 +30,6 @@
 تعذّرت الآن قراءة متطلبات المراجعة لهذا الإصدار. أعد تحميل الصفحة.
 ما تحتاج إليه هذه النسخة، وما جرى التحقق منه
 الفحوص الناجحة: {passed} من {all}
-اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.
 سجلّ المراجعين
 أسنِد إلى مراجع
 المراجع
@@ -84,7 +83,6 @@
 اس ورژن کے جائزے کے تقاضے ابھی پڑھے نہیں جا سکے۔ صفحہ دوبارہ کھولیں۔
 اس نسخے کو کیا درکار ہے، اور کیا جانچا جا چکا ہے
 کامیاب جانچیں: {all} میں سے {passed}
-نیچے کے دونوں خانے فی الحال انگریزی میں ہیں۔
 جائزہ لینے والوں کا رجسٹر
 جائزہ لینے والے کو سونپیں
 جائزہ لینے والا
@@ -138,7 +136,6 @@
 الزام‌های بازبینیِ این نسخه اکنون خوانده نشد. صفحه را دوباره بار کنید.
 آنچه این نسخه لازم دارد، و آنچه بررسی شده است
 بررسی‌های موفق: {passed} از {all}
-دو بخش زیر فعلاً به انگلیسی است.
 فهرست بازبینان
 واگذاری به یک بازبین
 بازبین
@@ -192,7 +189,6 @@
 شرط‌های بازبینیِ این نسخه فعلاً خوانده نشد. صفحه را دوباره باز کنید.
 آنچه این نسخه ضرورت دارد، و آنچه بررسی شده است
 بررسی‌های کامیاب: {passed} از {all}
-دو بخش زیر فعلاً به انگلیسی است.
 فهرست بازبین‌ها
 سپردن به یک بازبین
 بازبین
@@ -246,7 +242,6 @@ Hâlâ açık olan değerlendirme şartları: {count}
 Bu sürümün değerlendirme şartları şu anda okunamadı. Sayfayı yeniden yükleyin.
 Bu sürümün neye ihtiyacı var ve neler denetlendi
 Geçilen denetimler: {all} içinden {passed}
-Aşağıdaki iki bölüm şimdilik İngilizce.
 Değerlendirici kütüğü
 Bir değerlendirici ata
 Değerlendirici
@@ -300,7 +295,6 @@ Persyaratan tinjauan yang masih terbuka: {count}
 Persyaratan tinjauan versi ini tidak dapat dibaca saat ini. Muat ulang halaman.
 Apa yang dibutuhkan versi ini, dan apa yang sudah diperiksa
 Pemeriksaan yang lulus: {passed} dari {all}
-Dua panel di bawah ini untuk sementara berbahasa Inggris.
 Daftar peninjau
 Tugaskan peninjau
 Peninjau
@@ -354,7 +348,6 @@ Keperluan semakan yang masih terbuka: {count}
 Keperluan semakan versi ini tidak dapat dibaca sekarang. Muat semula halaman.
 Apa yang diperlukan oleh versi ini, dan apa yang telah diperiksa
 Pemeriksaan yang lulus: {passed} daripada {all}
-Dua panel di bawah buat masa ini dalam bahasa Inggeris.
 Daftar penyemak
 Tugaskan penyemak
 Penyemak
@@ -408,7 +401,6 @@ Tiada sesiapa dapat memastikan sama ada itu ditugaskan. Muat semula halaman dan 
 এই সংস্করণের পর্যালোচনার শর্তগুলো এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
 এই সংস্করণের কী দরকার, আর কী যাচাই করা হয়েছে
 উত্তীর্ণ যাচাই: {all}-এর মধ্যে {passed}
-নিচের দুটি প্যানেল আপাতত ইংরেজিতে।
 পর্যালোচকদের তালিকা
 একজন পর্যালোচককে দায়িত্ব দিন
 পর্যালোচক
@@ -462,7 +454,6 @@ Tiada sesiapa dapat memastikan sama ada itu ditugaskan. Muat semula halaman dan 
 इस संस्करण की समीक्षा की शर्तें अभी पढ़ी नहीं जा सकीं। पेज फिर से लोड करें।
 इस संस्करण को क्या चाहिए, और क्या जाँचा जा चुका है
 पास हुई जाँचें: {all} में से {passed}
-नीचे के दोनों पैनल फ़िलहाल अंग्रेज़ी में हैं।
 समीक्षकों की पंजी
 किसी समीक्षक को सौंपें
 समीक्षक
@@ -516,7 +507,6 @@ Exigences de relecture encore ouvertes : {count}
 Les exigences de relecture de cette version n’ont pas pu être lues pour l’instant. Rechargez la page.
 Ce dont cette version a besoin, et ce qui a été vérifié
 Contrôles réussis : {passed} sur {all}
-Les deux panneaux ci-dessous sont en anglais pour l’instant.
 Registre des relecteurs
 Attribuer à un relecteur
 Relecteur
@@ -570,7 +560,6 @@ Requisitos de revisión todavía abiertos: {count}
 No se pudieron leer en este momento los requisitos de revisión de esta versión. Vuelva a cargar la página.
 Lo que necesita esta versión, y lo que se ha comprobado
 Comprobaciones superadas: {passed} de {all}
-Los dos paneles de abajo están en inglés por ahora.
 Registro de revisores
 Asignar a un revisor
 Revisor
@@ -624,7 +613,6 @@ Requisitos de revisão ainda em aberto: {count}
 Não foi possível ler neste momento os requisitos de revisão desta versão. Volte a carregar a página.
 O que esta versão precisa, e o que foi verificado
 Verificações aprovadas: {passed} de {all}
-Os dois painéis abaixo estão em inglês por agora.
 Registo de revisores
 Atribuir a um revisor
 Revisor
@@ -678,7 +666,6 @@ Masharti ya ukaguzi ambayo bado yako wazi: {count}
 Masharti ya ukaguzi ya toleo hili hayakuweza kusomwa kwa sasa. Pakia ukurasa upya.
 Toleo hili linahitaji nini, na nini kimehakikiwa
 Hakiki zilizopita: {passed} kati ya {all}
-Paneli mbili zilizo hapa chini ziko kwa Kiingereza kwa sasa.
 Rejista ya wakaguzi
 Mpangie mkaguzi
 Mkaguzi
@@ -732,7 +719,6 @@ Beoordelingsvereistes wat nog oop is: {count}
 Die beoordelingsvereistes van hierdie weergawe kon nie nou gelees word nie. Laai die bladsy weer.
 Wat hierdie weergawe nodig het, en wat nagegaan is
 Kontroles geslaag: {passed} uit {all}
-Die twee panele hieronder is vir eers in Engels.
 Beoordelaarsregister
 Wys aan ’n beoordelaar toe
 Beoordelaar
@@ -786,7 +772,6 @@ Niemand kan sê of dit toegewys is nie. Laai die bladsy weer en kyk wie ’n oop
 目前无法读取这个版本的审阅要求。请重新加载页面。
 这个版本需要什么，以及已检查了什么
 已通过的检查：{all} 项中的 {passed} 项
-下面两个面板暂时为英文。
 审阅者名册
 分派给审阅者
 审阅者
@@ -840,7 +825,6 @@ Niemand kan sê of dit toegewys is nie. Laai die bladsy weer en kyk wie ’n oop
 目前無法讀取這個版本的審閱要求。請重新載入頁面。
 這個版本需要什麼，以及已檢查了什麼
 已通過的檢查：{all} 項中的 {passed} 項
-下面兩個面板暫時為英文。
 審閱者名冊
 分派給審閱者
 審閱者
@@ -894,7 +878,6 @@ Yêu cầu duyệt còn mở: {count}
 Hiện không đọc được các yêu cầu duyệt của phiên bản này. Hãy tải lại trang.
 Phiên bản này cần gì, và những gì đã được kiểm tra
 Kiểm tra đã đạt: {passed} trên {all}
-Hai bảng bên dưới hiện bằng tiếng Anh.
 Sổ đăng ký người duyệt
 Giao cho một người duyệt
 Người duyệt
@@ -948,7 +931,6 @@ Không ai có thể nói việc đó đã được giao hay chưa. Hãy tải l�
 อ่านข้อกำหนดการตรวจทานของเวอร์ชันนี้ไม่ได้ในขณะนี้ โปรดโหลดหน้านี้ใหม่
 เวอร์ชันนี้ต้องการอะไร และตรวจอะไรไปแล้ว
 การตรวจที่ผ่าน: {passed} จาก {all}
-สองแผงด้านล่างยังเป็นภาษาอังกฤษอยู่ในตอนนี้
 ทะเบียนผู้ตรวจทาน
 มอบหมายให้ผู้ตรวจทาน
 ผู้ตรวจทาน
@@ -1002,7 +984,6 @@ Mga kinakailangan sa pagsusuri na bukas pa: {count}
 Hindi mabasa sa ngayon ang mga kinakailangan sa pagsusuri ng bersiyong ito. I-load muli ang pahina.
 Ang kailangan ng bersiyong ito, at ang nasuri na
 Mga tsek na pumasa: {passed} sa {all}
-Nasa Ingles muna ang dalawang panel sa ibaba.
 Talaan ng mga tagasuri
 Iatas sa isang tagasuri
 Tagasuri
@@ -1056,7 +1037,6 @@ Hamon ochiq taqriz talablari: {count}
 Bu versiyaning taqriz talablarini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
 Bu versiyaga nima kerak va nimalar tekshirilgan
 Oʻtgan tekshiruvlar: {all} dan {passed}
-Quyidagi ikki panel hozircha ingliz tilida.
 Taqrizchilar roʻyxati
 Taqrizchiga topshirish
 Taqrizchi
@@ -1110,7 +1090,6 @@ Bu topshirilgan-topshirilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang 
 Осы нұсқаның рецензия талаптарын қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
 Бұл нұсқаға не керек және не тексерілген
 Өткен тексерулер: {all} ішінен {passed}
-Төмендегі екі панель әзірге ағылшын тілінде.
 Рецензенттер тізілімі
 Рецензентке тапсыру
 Рецензент
@@ -1164,7 +1143,6 @@ Hələ açıq olan rəy tələbləri: {count}
 Bu versiyanın rəy tələblərini hazırda oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
 Bu versiyaya nə lazımdır və nələr yoxlanılıb
 Keçilmiş yoxlamalar: {all} yoxlamadan {passed}
-Aşağıdakı iki panel hələlik ingilis dilindədir.
 Rəyçilər reyestri
 Rəyçiyə tapşırın
 Rəyçi
@@ -1218,7 +1196,6 @@ Bunun tapşırılıb-tapşırılmadığını heç kim deyə bilməz. Səhifəni 
 Талаботи бознигарии ин нусхаро ҳоло хондан муяссар нашуд. Саҳифаро аз нав бор кунед.
 Ба ин нусха чӣ лозим аст ва чӣ тафтиш шудааст
 Санҷишҳои гузашта: {passed} аз {all}
-Ду панели поён ҳоло ба забони англисӣ мебошанд.
 Феҳристи бознигарон
 Ба бознигар супоред
 Бознигар
@@ -1272,7 +1249,6 @@ Bunun tapşırılıb-tapşırılmadığını heç kim deyə bilməz. Səhifəni 
 Бул версиянын рецензия талаптарын азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
 Бул версияга эмне керек жана эмнелер текшерилген
 Өткөн текшерүүлөр: {all} ичинен {passed}
-Төмөндөгү эки панель азырынча англис тилинде.
 Рецензенттер реестри
 Рецензентке тапшыруу
 Рецензент
@@ -1326,7 +1302,6 @@ Henizem açyk syn talaplary: {count}
 Bu wersiýanyň syn talaplaryny häzir okap bolmady. Sahypany täzeden ýükläň.
 Bu wersiýa näme gerek we nämeler barlandy
 Geçen barlaglar: {all} sanydan {passed}
-Aşakdaky iki panel häzirlikçe iňlis dilinde.
 Synçylaryň sanawy
 Synça tabşyrmak
 Synçy
@@ -1380,7 +1355,6 @@ Munuň tabşyrylandygyny ýa-da tabşyrylmandygyny hiç kim aýdyp bilmez. Sahyp
 இந்தப் பதிப்பின் மதிப்பாய்வுத் தேவைகளை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
 இந்தப் பதிப்புக்கு என்ன தேவை, என்ன சரிபார்க்கப்பட்டுள்ளது
 தேர்ச்சி பெற்ற சரிபார்ப்புகள்: {all} இல் {passed}
-கீழே உள்ள இரண்டு பலகங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.
 மதிப்பாய்வாளர் பதிவேடு
 மதிப்பாய்வாளருக்கு ஒதுக்குங்கள்
 மதிப்பாய்வாளர்
@@ -1434,7 +1408,6 @@ Munuň tabşyrylandygyny ýa-da tabşyrylmandygyny hiç kim aýdyp bilmez. Sahyp
 यो संस्करणका समीक्षाका सर्तहरू अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
 यो संस्करणलाई के चाहिन्छ, र के जाँचिएको छ
 पास भएका जाँचहरू: {all} मध्ये {passed}
-तलका दुई प्यानल अहिलेका लागि अङ्ग्रेजीमा छन्।
 समीक्षकहरूको दर्ता
 समीक्षकलाई दिनुहोस्
 समीक्षक

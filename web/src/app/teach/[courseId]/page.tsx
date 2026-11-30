@@ -16,6 +16,8 @@ import { fetchSubjectOptions } from '@/lib/review';
 import { fetchVersionReviewState } from '@/lib/review-requirements';
 import { RequirementPanel } from '@/app/_shared/requirement-panel';
 import { VersionChecks } from '@/app/_shared/version-checks';
+import { versionPanelWords } from '@/lib/version-panels';
+import { formatNumber, translator } from '@/lib/i18n';
 import { SubjectPicker } from './subject-picker';
 import { AudiencePicker } from './audience-picker';
 import { LanguagePicker } from './language-picker';
@@ -120,6 +122,12 @@ export default async function TeachCoursePage({
     current ? fetchCertificatePolicy(supabase, current.id) : Promise.resolve({ enabled: false, templateVersion: null }),
   ]);
 
+  // The two panels shared with the staff's page and the reviewer's are written in
+  // twenty-seven languages. This page is not yet: it is English for every reader,
+  // so the panels are handed English too, rather than one page in two languages.
+  // When this page is translated, give them the reader's language here.
+  const panelWords = versionPanelWords('en', translator('en'), (value) => formatNumber('en', value));
+
   return (
     <div className="container section">
       <p className="eyebrow">
@@ -212,11 +220,13 @@ export default async function TeachCoursePage({
                 versionId={current.id}
                 requirements={reviewState.requirements}
                 subjects={subjectOptions}
-                blockedBecause={reviewState.blockedBecause}
+                openRequirements={reviewState.openRequirements}
+                unstaffedRequirements={reviewState.unstaffedRequirements}
                 approvalsSetAside={reviewState.approvalsSetAside}
-                recountError={reviewState.recountError}
+                recountFailed={reviewState.recountFailed}
                 canRequire
                 canWaive={false}
+                words={panelWords.requirement}
               />
               <div style={{ marginTop: '1rem' }}>
                 <VersionChecks
@@ -227,6 +237,7 @@ export default async function TeachCoursePage({
                   versions={versions.map((v) => ({ id: v.id, versionNumber: v.versionNumber }))}
                   canCheck
                   canAssess
+                  words={panelWords.checks}
                 />
               </div>
             </section>

@@ -101,7 +101,7 @@ async function quietly<T>(run: () => Promise<T>): Promise<{ value: T; logged: st
 }
 
 test('rasg. is written in every language the dashboard is', () => {
-  assert.equal(KEYS.length, 53);
+  assert.equal(KEYS.length, 52);
   assert.deepEqual(Object.keys(RASG).sort(), [...LANGUAGES].sort());
   assert.equal(LANGUAGES.length, 27);
   for (const code of LANGUAGES) {
@@ -147,7 +147,6 @@ test('one thing has one name, here and on the pages beside this one', () => {
     ['rasg.stApproved', 'pcon.vApproved'],
     ['rasg.subHead', 'pcon.vSubmitted'],
     ['rasg.needs', 'ra.needsHead'],
-    ['rasg.english', 'ra.english'],
     ['rasg.regLink', 'rreg.title'],
     ['rasg.unnamed', 'rreg.unnamed'],
     ['rasg.scope', 'rreg.gScope'],
@@ -223,9 +222,12 @@ test('the page says everything from the catalogue and nothing the database wrote
   // The page reads in the reader's language, and marks itself when that is not the one they chose.
   assert.match(page, /languageShownFor\(locale, 'rasg'\)/u);
   assert.match(page, /const frame = shown\.code !== locale \? \{ lang: shown\.code, dir: shown\.dir \} : \{\};/u);
-  // The two panels that are still English say so, and are marked as English.
-  // An English reader is not told that English is English.
-  assert.match(page, /\{shown\.code !== 'en' && <p className="muted">\{t\('rasg\.english'\)\}<\/p>\}\s+(?:\{\}\s+)?<div lang="en" dir="ltr">\s+<RequirementPanel/u);
+  // The two panels under a version are in the reader's language too: handed their words by the
+  // page, with nothing left that says they are English or marks them as English.
+  assert.match(page, /const panelWords = versionPanelWords\(shown\.code, t, n\);/u);
+  assert.match(page, /<RequirementPanel[^>]*words=\{panelWords\.requirement\}\s*\/>/u);
+  assert.match(page, /<VersionChecks[^>]*words=\{panelWords\.checks\}\s*\/>/u);
+  assert.doesNotMatch(page, /rasg\.english|lang="en"/u);
   // Somebody's own words keep their own direction.
   assert.equal([...page.matchAll(/<h3 dir="auto">\{(?:row|v)\.courseTitle \|\| t\('rasg\.noTitle'\)\}<\/h3>/gu)].length, 2);
   assert.match(page, /<bdi>\{nameOf\.get\(a\.reviewerProfileId\) \?\? t\('rasg\.unnamed'\)\}<\/bdi>/u);

@@ -150,6 +150,7 @@ export const UNWRITTEN_WHILE_HELD: readonly string[] = [
   'crq',
   'idir',
   'rasg',
+  'vpan',
 ];
 
 /** Whether this sentence is deliberately absent from this language's file. */

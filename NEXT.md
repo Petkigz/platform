@@ -12872,3 +12872,68 @@ started: recitation correction, native apps, push notifications.
   review.
   Nothing tells a teacher or a visitor that a count includes ratings whose
   words are unread; the page shows the number and the reviews it may show.
+- **The two panels under a version, in the reader's language
+  (2026-11-30).** What a version needs before it can publish, and what was
+  checked and what changed in it, are two panels shared by three pages:
+  `/admin/reviews`, `/review/[assignmentId]` and `/teach/[courseId]`.
+  *What was wrong.* Both were English for every reader. The two translated
+  pages put them in a frame marked as English and said "the two panels
+  below are in English for now". And whatever the database refused, the
+  route `/api/review/requirements` sent the database's own sentence to the
+  browser and the panel printed it: English, sometimes with an identifier
+  in it, on a page in another language. A reply nobody could read was
+  called a failure ("could not …"), though nobody knew that, and a request
+  that never came back left the panel waiting with its buttons off.
+  *What it does now.* `vpan.` is 101 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/vpan.txt`), handed to the panels
+  as properties by `versionPanelWords()` in
+  `web/src/lib/version-panels.ts`. The staff page and the reviewer's page
+  hand them the reader's language, with no frame and no note; `rasg.english`
+  and `ra.english` are gone (52 and 53 sentences left). **A refusal is one
+  of twelve names** and what was done is one of seven; the route answers
+  the name and never the database's words, each name has its own status
+  (401 signed out, 403 not yours, 404 gone, 422 a field, 502 for an answer
+  nobody could read), and each of the 28 sentences the four database
+  functions raise is mapped to a name by a test that reads them from the
+  migration. What has no name is "it was not recorded", and the database's
+  sentence goes to the server log. A request that did not come back says
+  nobody knows whether it was recorded, and to load the page before doing
+  it again. A recount says how many requirements it closed and how many
+  are still open, in the reader's digits. A version with nothing checked
+  says so once; it used to carry a badge "Checks passed: 0 of 0" as well.
+  *What is still English.* `/teach/[courseId]` hands the panels English,
+  because that whole page is English: translating two cards in the middle
+  of it would have made a page in two languages with no mark. What a person
+  typed (a waiver's reason, a check's evidence, a rationale) and a
+  subject's name are shown as written, in their own direction.
+  *Checks.* `web/src/lib/version-panels.test.ts` (10 tests): every
+  language has every sentence with the same gaps; every name has a
+  sentence and a status; the database's raised sentences map as listed;
+  neither panel nor the route passes a database message on. `npm test`
+  3011; lint (1136 files), TypeScript and the build pass; the bundle check
+  now looks for 3680 sentences (four of `vpan.` in each language among
+  them) in 122 scripts and finds none. `scripts/admin-reviews-route-smoke.mjs`
+  reads the panels on the staff page in English, Arabic and Persian (the
+  figures and the day of a check in Persian digits and calendar; no English
+  sentence left anywhere on the Arabic, Persian or Swahili page) and, for
+  the first time, asks the panels' route over HTTP: 5 malformed requests,
+  7 things refused without asking, the waiver's own check, 8 things done
+  with what was sent to the database, and 14 refusals each answered by
+  name with none of the database's words. `scripts/review-assignment-smoke.mjs`
+  reads them on the reviewer's page in English and Arabic.
+  For a language with something held, `/language` now counts 192 of 3848
+  sentences, 4.99%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 2727
+  translated lines. Eleven sentences in each language are copies of ones
+  already in use; the other ninety were written here. They are sentences
+  about waiving a review and about a change in a course's religious
+  content, and the words for "waive" in Turkish, Uzbek, Kazakh, Azerbaijani,
+  Kyrgyz, Turkmen, Tajik, Afrikaans and Filipino are the ones to have read
+  first. No button of either panel was pressed in a browser: the route was
+  asked directly and the five database functions behind it were a
+  stand-in's, so real Auth, RLS and the functions themselves were not in
+  it (the database suite tests the functions; it does not go through the
+  route). The panels were not measured on a narrow screen here, where
+  there is no browser; the reviewer's page is measured at 320 pixels in CI,
+  and the staff page is not measured anywhere. `/teach/[courseId]` and
+  every page under it are still English.

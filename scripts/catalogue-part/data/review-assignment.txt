@@ -23,7 +23,6 @@
 يمكنك مشاهدة نسخ العرض لهذه الدروس ما دامت هذه المراجعة مفتوحة. لا يمكنك حفظها، والملف الذي رفعه المعلّم لا يُقدَّم لك: الذي يُراجَع هو ما سيراه المتعلّم.
 يمكن تشغيل الدروس من لحظة قبول المراجعة إلى أن تُغلق، ولذلك لا يمكن تشغيلها هنا الآن.
 ما تحتاج إليه هذه النسخة، وما جرى التحقق منه
-اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.
 قرارك
 العودة إلى القائمة
 تعذّرت قراءة هذه المراجعة الآن. حاول مرة أخرى بعد قليل.
@@ -78,7 +77,6 @@
 جب تک یہ جائزہ کھلا ہے آپ ان اسباق کی دکھانے والی نقلیں دیکھ سکتے ہیں۔ آپ انہیں محفوظ نہیں کر سکتے، اور استاد کی اپ لوڈ کی ہوئی فائل آپ کو نہیں دی جاتی: جائزہ اسی چیز کا ہے جو متعلم دیکھے گا۔
 اسباق جائزہ قبول ہونے کے لمحے سے اس کے بند ہونے تک چلائے جا سکتے ہیں، اس لیے وہ ابھی یہاں نہیں چلائے جا سکتے۔
 اس نسخے کو کیا درکار ہے، اور کیا جانچا جا چکا ہے
-نیچے کے دونوں خانے فی الحال انگریزی میں ہیں۔
 آپ کا فیصلہ
 قطار پر واپس
 یہ جائزہ ابھی نہیں پڑھا جا سکا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔
@@ -133,7 +131,6 @@
 تا وقتی این بازبینی باز است می‌توانید نسخه‌های نمایشی این درس‌ها را تماشا کنید. نمی‌توانید آن‌ها را ذخیره کنید، و فایلی که معلم بارگذاری کرده به شما داده نمی‌شود: آنچه بازبینی می‌شود همان است که یادگیرنده خواهد دید.
 درس‌ها از لحظهٔ پذیرفتن بازبینی تا بسته شدن آن قابل پخش‌اند، پس اکنون در اینجا پخش نمی‌شوند.
 آنچه این نسخه لازم دارد، و آنچه بررسی شده است
-دو بخش زیر فعلاً به انگلیسی است.
 تصمیم شما
 بازگشت به صف
 این بازبینی اکنون خوانده نشد. کمی بعد دوباره تلاش کنید.
@@ -188,7 +185,6 @@
 تا وقتی این بازبینی باز است می‌توانید نسخه‌های نمایشی این درس‌ها را تماشا کنید. آن‌ها را ذخیره کرده نمی‌توانید، و فایلی که استاد بار کرده به شما داده نمی‌شود: آنچه بازبینی می‌شود همان است که یادگیرنده خواهد دید.
 درس‌ها از لحظهٔ پذیرفتن بازبینی تا بسته شدن آن پخش شده می‌توانند، پس فعلاً در اینجا پخش نمی‌شوند.
 آنچه این نسخه ضرورت دارد، و آنچه بررسی شده است
-دو بخش زیر فعلاً به انگلیسی است.
 تصمیم شما
 بازگشت به صف
 این بازبینی فعلاً خوانده نشد. کمی بعد دوباره کوشش کنید.
@@ -243,7 +239,6 @@ Hazır
 Bu değerlendirme açık olduğu sürece bu derslerin gösterim kopyalarını izleyebilirsiniz. Onları kaydedemezsiniz ve öğretmenin yüklediği dosya size sunulmaz: değerlendirilen şey, öğrenenin göreceği şeydir.
 Dersler, değerlendirmenin kabul edildiği andan kapatıldığı ana kadar oynatılabilir; bu yüzden şu anda burada oynatılamaz.
 Bu sürümün neye ihtiyacı var ve neler denetlendi
-Aşağıdaki iki bölüm şimdilik İngilizce.
 Kararınız
 Sıraya dön
 Bu değerlendirme şu anda okunamadı. Biraz sonra yeniden deneyin.
@@ -298,7 +293,6 @@ Siap
 Anda dapat menonton salinan tayang pelajaran-pelajaran ini selama tinjauan ini terbuka. Anda tidak dapat menyimpannya, dan berkas yang diunggah guru tidak disajikan kepada Anda: yang ditinjau adalah apa yang akan dilihat pelajar.
 Pelajaran dapat diputar sejak tinjauan diterima sampai tinjauan ditutup, jadi sekarang tidak dapat diputar di sini.
 Apa yang dibutuhkan versi ini, dan apa yang sudah diperiksa
-Dua panel di bawah ini untuk sementara berbahasa Inggris.
 Keputusan Anda
 Kembali ke antrean
 Tinjauan ini tidak dapat dibaca saat ini. Coba lagi sebentar lagi.
@@ -353,7 +347,6 @@ Sedia
 Anda boleh menonton salinan tayangan pelajaran ini selagi semakan ini terbuka. Anda tidak boleh menyimpannya, dan fail yang dimuat naik oleh guru tidak dihidangkan kepada anda: yang disemak ialah apa yang akan dilihat oleh pelajar.
 Pelajaran boleh dimainkan dari saat semakan diterima hingga semakan ditutup, jadi pelajaran tidak boleh dimainkan di sini sekarang.
 Apa yang diperlukan oleh versi ini, dan apa yang telah diperiksa
-Dua panel di bawah buat masa ini dalam bahasa Inggeris.
 Keputusan anda
 Kembali ke barisan
 Semakan ini tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.
@@ -408,7 +401,6 @@ Pengisytiharan serta-merta menghalang anda daripada memutuskan semakan ini, dan 
 এই পর্যালোচনা খোলা থাকা পর্যন্ত আপনি এই পাঠগুলোর দেখানোর কপি দেখতে পারেন। আপনি সেগুলো সংরক্ষণ করতে পারবেন না, আর শিক্ষকের আপলোড করা ফাইল আপনাকে দেওয়া হয় না: শিক্ষার্থী যা দেখবে, পর্যালোচনা তারই।
 পর্যালোচনা গ্রহণ করার মুহূর্ত থেকে তা বন্ধ হওয়া পর্যন্ত পাঠগুলো চালানো যায়, তাই এখন এখানে চালানো যাবে না।
 এই সংস্করণের কী দরকার, আর কী যাচাই করা হয়েছে
-নিচের দুটি প্যানেল আপাতত ইংরেজিতে।
 আপনার সিদ্ধান্ত
 সারিতে ফিরে যান
 এই পর্যালোচনাটি এখন পড়া যায়নি। একটু পরে আবার চেষ্টা করুন।
@@ -463,7 +455,6 @@ Pengisytiharan serta-merta menghalang anda daripada memutuskan semakan ini, dan 
 जब तक यह समीक्षा खुली है, आप इन पाठों की दिखाने वाली प्रतियाँ देख सकते हैं। आप उन्हें सहेज नहीं सकते, और शिक्षक की अपलोड की हुई फ़ाइल आपको नहीं दी जाती: समीक्षा उसी की है जो सीखने वाला देखेगा।
 पाठ समीक्षा स्वीकार होने के पल से उसके बंद होने तक चलाए जा सकते हैं, इसलिए वे अभी यहाँ नहीं चलाए जा सकते।
 इस संस्करण को क्या चाहिए, और क्या जाँचा जा चुका है
-नीचे के दोनों पैनल फ़िलहाल अंग्रेज़ी में हैं।
 आपका फ़ैसला
 कतार पर वापस
 यह समीक्षा अभी पढ़ी नहीं जा सकी। थोड़ी देर में फिर कोशिश करें।
@@ -518,7 +509,6 @@ Prête
 Vous pouvez regarder les copies de diffusion de ces leçons tant que cette relecture est ouverte. Vous ne pouvez pas les enregistrer, et le fichier téléversé par l’enseignant ne vous est pas servi : ce qui est relu est ce que verra un apprenant.
 Les leçons peuvent être lues à partir du moment où une relecture est acceptée et jusqu’à sa clôture ; elles ne peuvent donc pas être lues ici pour l’instant.
 Ce dont cette version a besoin, et ce qui a été vérifié
-Les deux panneaux ci-dessous sont en anglais pour l’instant.
 Votre décision
 Retour à la file
 Cette relecture n’a pas pu être lue pour l’instant. Réessayez dans un instant.
@@ -573,7 +563,6 @@ Lista
 Puede ver las copias de entrega de estas lecciones mientras esta revisión esté abierta. No puede guardarlas, y el archivo que subió el docente no se le sirve: lo que se revisa es lo que verá un estudiante.
 Las lecciones pueden reproducirse desde el momento en que se acepta una revisión hasta que se cierra, así que ahora no pueden reproducirse aquí.
 Lo que necesita esta versión, y lo que se ha comprobado
-Los dos paneles de abajo están en inglés por ahora.
 Su decisión
 Volver a la cola
 Esta revisión no pudo leerse ahora. Inténtelo de nuevo en un momento.
@@ -628,7 +617,6 @@ Pronta
 Pode ver as cópias de entrega destas lições enquanto esta revisão estiver aberta. Não pode guardá-las, e o ficheiro que o professor carregou não lhe é servido: o que está em revisão é o que um aluno vai ver.
 As lições podem ser reproduzidas desde o momento em que uma revisão é aceite até ser fechada, por isso não podem ser reproduzidas aqui agora.
 O que esta versão precisa, e o que foi verificado
-Os dois painéis abaixo estão em inglês por agora.
 A sua decisão
 Voltar à fila
 Não foi possível ler esta revisão agora. Tente de novo dentro de momentos.
@@ -683,7 +671,6 @@ Tayari
 Unaweza kutazama nakala za kuonyesha za masomo haya ukaguzi huu ukiwa wazi. Huwezi kuzihifadhi, na faili aliyopakia mwalimu haitolewi kwako: kinachokaguliwa ni kile atakachoona mwanafunzi.
 Masomo yanaweza kuchezwa tangu ukaguzi unapokubaliwa hadi unapofungwa, kwa hiyo hayawezi kuchezwa hapa sasa.
 Toleo hili linahitaji nini, na nini kimehakikiwa
-Paneli mbili zilizo hapa chini ziko kwa Kiingereza kwa sasa.
 Uamuzi wako
 Rudi kwenye foleni
 Ukaguzi huu haukuweza kusomwa sasa hivi. Jaribu tena baada ya muda mfupi.
@@ -738,7 +725,6 @@ Gereed
 Jy kan na die afleweringskopieë van hierdie lesse kyk terwyl hierdie beoordeling oop is. Jy kan hulle nie stoor nie, en die lêer wat ’n onderwyser opgelaai het, word nie aan jou bedien nie: wat beoordeel word, is wat ’n leerder sal sien.
 Die lesse kan gespeel word van die oomblik dat ’n beoordeling aanvaar word totdat dit gesluit word, dus kan hulle nie nou hier gespeel word nie.
 Wat hierdie weergawe nodig het, en wat nagegaan is
-Die twee panele hieronder is vir eers in Engels.
 Jou besluit
 Terug na die tou
 Hierdie beoordeling kon nie nou gelees word nie. Probeer oor ’n oomblik weer.
@@ -793,7 +779,6 @@ Die verklaring verhinder jou dadelik om oor hierdie beoordeling te besluit, en h
 在这次审阅开放期间，你可以观看这些课的播放副本。你不能保存它们，教师上传的原文件也不会提供给你：受审阅的是学习者将看到的内容。
 从审阅被接受起到关闭为止，课可以播放，因此现在无法在这里播放。
 这个版本需要什么，以及已检查了什么
-下面两个面板暂时为英文。
 你的决定
 返回队列
 暂时无法读取这次审阅。请稍后再试。
@@ -848,7 +833,6 @@ Die verklaring verhinder jou dadelik om oor hierdie beoordeling te besluit, en h
 在這次審閱開放期間，你可以觀看這些課的播放副本。你不能儲存它們，教師上傳的原檔案也不會提供給你：受審閱的是學習者將看到的內容。
 從審閱被接受起到關閉為止，課可以播放，因此現在無法在這裡播放。
 這個版本需要什麼，以及已檢查了什麼
-下面兩個面板暫時為英文。
 你的決定
 返回佇列
 暫時無法讀取這次審閱。請稍後再試。
@@ -903,7 +887,6 @@ Sẵn sàng
 Bạn có thể xem các bản phát của những bài học này trong lúc lượt duyệt này còn mở. Bạn không thể lưu chúng, và tệp giáo viên tải lên không được gửi cho bạn: thứ được duyệt là thứ người học sẽ thấy.
 Bài học phát được từ lúc lượt duyệt được nhận cho đến khi nó đóng, nên bây giờ không phát được ở đây.
 Phiên bản này cần gì, và những gì đã được kiểm tra
-Hai bảng bên dưới hiện bằng tiếng Anh.
 Quyết định của bạn
 Quay lại hàng chờ
 Hiện chưa đọc được lượt duyệt này. Hãy thử lại sau giây lát.
@@ -958,7 +941,6 @@ Khai báo sẽ lập tức ngăn bạn quyết định lượt duyệt này, và
 คุณดูสำเนาสำหรับแสดงของบทเรียนเหล่านี้ได้ตลอดเวลาที่งานตรวจทานนี้ยังเปิดอยู่ คุณบันทึกสำเนาไว้ไม่ได้ และไฟล์ที่ผู้สอนอัปโหลดจะไม่ถูกส่งให้คุณ: สิ่งที่ถูกตรวจทานคือสิ่งที่ผู้เรียนจะเห็น
 บทเรียนเล่นได้ตั้งแต่ตอนที่รับงานตรวจทานจนถึงตอนที่งานปิด ตอนนี้จึงเล่นที่นี่ไม่ได้
 เวอร์ชันนี้ต้องการอะไร และตรวจอะไรไปแล้ว
-สองแผงด้านล่างยังเป็นภาษาอังกฤษอยู่ในตอนนี้
 คำตัดสินของคุณ
 กลับไปที่คิว
 ขณะนี้อ่านงานตรวจทานนี้ไม่ได้ โปรดลองอีกครั้งในอีกสักครู่
@@ -1013,7 +995,6 @@ Handa
 Mapapanood mo ang mga kopyang pampalabas ng mga araling ito habang bukas ang pagsusuring ito. Hindi mo sila mase-save, at hindi ibinibigay sa iyo ang file na in-upload ng guro: ang sinusuri ay ang makikita ng mag-aaral.
 Mapapatugtog ang mga aralin mula sa sandaling tanggapin ang pagsusuri hanggang sa isara ito, kaya hindi sila mapapatugtog dito ngayon.
 Ang kailangan ng bersiyong ito, at ang nasuri na
-Nasa Ingles muna ang dalawang panel sa ibaba.
 Ang pasya mo
 Bumalik sa pila
 Hindi mabasa ngayon ang pagsusuring ito. Subukan muli maya-maya.
@@ -1068,7 +1049,6 @@ Tayyor
 Bu taqriz ochiq turgan paytda shu darslarning koʻrsatish nusxalarini tomosha qilishingiz mumkin. Ularni saqlab ololmaysiz va oʻqituvchi yuklagan fayl sizga berilmaydi: taqriz qilinayotgan narsa oʻquvchi koʻradigan narsadir.
 Darslarni taqriz qabul qilingan paytdan u yopilgunga qadar ijro etish mumkin, shuning uchun hozir bu yerda ijro etib boʻlmaydi.
 Bu versiyaga nima kerak va nimalar tekshirilgan
-Quyidagi ikki panel hozircha ingliz tilida.
 Qaroringiz
 Navbatga qaytish
 Bu taqrizni hozir oʻqib boʻlmadi. Birozdan soʻng qayta urinib koʻring.
@@ -1123,7 +1103,6 @@ Bayonot sizni bu taqriz boʻyicha qaror qilishdan darhol toʻsadi va platforma x
 Осы рецензия ашық тұрғанда осы сабақтардың көрсету көшірмелерін көре аласыз. Оларды сақтай алмайсыз, және мұғалім жүктеген файл сізге берілмейді: рецензияланатын нәрсе — оқушы көретін нәрсе.
 Сабақтарды рецензия қабылданған сәттен ол жабылғанға дейін ойнатуға болады, сондықтан қазір мұнда ойнатылмайды.
 Бұл нұсқаға не керек және не тексерілген
-Төмендегі екі панель әзірге ағылшын тілінде.
 Шешіміңіз
 Кезекке оралу
 Бұл рецензия қазір оқылмады. Сәлден соң қайталап көріңіз.
@@ -1178,7 +1157,6 @@ Hazırdır
 Bu rəy açıq olduğu müddətdə bu dərslərin nümayiş nüsxələrinə baxa bilərsiniz. Onları yadda saxlaya bilməzsiniz və müəllimin yüklədiyi fayl sizə verilmir: rəy verilən şey öyrənənin görəcəyi şeydir.
 Dərsləri rəy qəbul edildiyi andan bağlanana qədər oxutmaq olar, ona görə indi burada oxutmaq olmur.
 Bu versiyaya nə lazımdır və nələr yoxlanılıb
-Aşağıdakı iki panel hələlik ingilis dilindədir.
 Qərarınız
 Növbəyə qayıt
 Bu rəy indi oxuna bilmədi. Bir azdan yenidən cəhd edin.
@@ -1233,7 +1211,6 @@ Bəyanat bu rəy üzrə qərar verməyinizə dərhal mane olur və platforma əm
 То вақте ки ин бознигарӣ кушода аст, шумо нусхаҳои намоишии ин дарсҳоро тамошо карда метавонед. Онҳоро захира карда наметавонед, ва файле, ки муаллим бор кардааст, ба шумо дода намешавад: он чи бознигарӣ мешавад, ҳамон аст, ки омӯзанда хоҳад дид.
 Дарсҳоро аз лаҳзаи қабул шудани бознигарӣ то баста шуданаш пахш кардан мумкин аст, бинобар ин ҳоло дар ин ҷо пахш намешаванд.
 Ба ин нусха чӣ лозим аст ва чӣ тафтиш шудааст
-Ду панели поён ҳоло ба забони англисӣ мебошанд.
 Қарори шумо
 Бозгашт ба навбат
 Ин бознигарӣ ҳоло хонда нашуд. Каме баъдтар боз кӯшиш кунед.
@@ -1288,7 +1265,6 @@ Bəyanat bu rəy üzrə qərar verməyinizə dərhal mane olur və platforma əm
 Бул рецензия ачык турганда ушул сабактардын көрсөтүү көчүрмөлөрүн көрө аласыз. Аларды сактай албайсыз, жана мугалим жүктөгөн файл сизге берилбейт: рецензияланып жаткан нерсе окуучу көрө турган нерсе.
 Сабактарды рецензия кабыл алынган учурдан ал жабылганга чейин ойнотууга болот, ошондуктан азыр бул жерде ойнотулбайт.
 Бул версияга эмне керек жана эмнелер текшерилген
-Төмөндөгү эки панель азырынча англис тилинде.
 Чечимиңиз
 Кезекке кайтуу
 Бул рецензия азыр окулган жок. Бир аздан кийин кайра аракет кылыңыз.
@@ -1343,7 +1319,6 @@ Taýýar
 Bu syn açyk durka şu sapaklaryň görkeziş nusgalaryna tomaşa edip bilersiňiz. Olary saklap bilmersiňiz, we mugallymyň ýüklän faýly size berilmeýär: syn berilýän zat okuwçynyň görjek zadydyr.
 Sapaklary syn kabul edilen pursatdan ol ýapylýança oýnadyp bolýar, şonuň üçin häzir bu ýerde oýnadyp bolmaýar.
 Bu wersiýa näme gerek we nämeler barlandy
-Aşakdaky iki panel häzirlikçe iňlis dilinde.
 Kararyňyz
 Nobata dolanmak
 Bu syny häzir okap bolmady. Birazdan täzeden synanyşyň.
@@ -1398,7 +1373,6 @@ Beýannama sizi bu syn boýunça karar bermekden derrew saklaýar we platformany
 இந்த மதிப்பாய்வு திறந்திருக்கும் வரை இந்தப் பாடங்களின் காட்டுவதற்கான நகல்களை நீங்கள் பார்க்கலாம். அவற்றைச் சேமிக்க முடியாது, ஆசிரியர் பதிவேற்றிய கோப்பு உங்களுக்கு வழங்கப்படாது: மதிப்பாய்வு செய்யப்படுவது கற்பவர் பார்க்கப்போவதே.
 மதிப்பாய்வு ஏற்கப்பட்ட நொடி முதல் அது மூடப்படும் வரை பாடங்களை இயக்கலாம், எனவே இப்போது இங்கே இயக்க முடியாது.
 இந்தப் பதிப்புக்கு என்ன தேவை, என்ன சரிபார்க்கப்பட்டுள்ளது
-கீழே உள்ள இரண்டு பலகங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.
 உங்கள் முடிவு
 வரிசைக்குத் திரும்பு
 இந்த மதிப்பாய்வை இப்போது படிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.
@@ -1453,7 +1427,6 @@ Beýannama sizi bu syn boýunça karar bermekden derrew saklaýar we platformany
 यो समीक्षा खुला रहुन्जेल तपाईं यी पाठहरूका देखाउने प्रतिहरू हेर्न सक्नुहुन्छ। तपाईं तिनलाई सुरक्षित गर्न सक्नुहुन्न, र शिक्षकले अपलोड गरेको फाइल तपाईंलाई दिइँदैन: समीक्षा हुने कुरा सिकारुले देख्ने कुरा नै हो।
 समीक्षा स्वीकार भएको क्षणदेखि बन्द नभएसम्म पाठहरू चलाउन सकिन्छ, त्यसैले अहिले यहाँ चलाउन सकिँदैन।
 यो संस्करणलाई के चाहिन्छ, र के जाँचिएको छ
-तलका दुई प्यानल अहिलेका लागि अङ्ग्रेजीमा छन्।
 तपाईंको निर्णय
 लाममा फर्कनुहोस्
 यो समीक्षा अहिले पढ्न सकिएन। केही बेरमा फेरि प्रयास गर्नुहोस्।

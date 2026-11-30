@@ -374,6 +374,14 @@ for (const [file, key] of [
   ['rasg.ts', 'rasg.asideWhy'],
   ['rasg.ts', 'rasg.eAuthor'],
   ['rasg.ts', 'rasg.eUnsure'],
+  // The two panels under a version of a course (2026-11-30). Both are scripts
+  // and are handed the reader's words as properties: a hundred and one
+  // sentences in each language, which must be in the page of one language
+  // and in no script.
+  ['vpan.ts', 'vpan.needTitle'],
+  ['vpan.ts', 'vpan.needRecountFailed'],
+  ['vpan.ts', 'vpan.eWaivedByStaff'],
+  ['vpan.ts', 'vpan.eUnsure'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

@@ -98,6 +98,7 @@ import { RREG } from './rreg.ts';
 import { CRQ } from './crq.ts';
 import { IDIR } from './idir.ts';
 import { RASG } from './rasg.ts';
+import { VPAN } from './vpan.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -981,6 +982,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   IDIR,
   // The staff page that gives a course to a reviewer (`/admin/reviews`), on the same rule.
   RASG,
+  // The two panels under a version of a course, shared by three pages, on the same rule.
+  VPAN,
 );
 
 /**

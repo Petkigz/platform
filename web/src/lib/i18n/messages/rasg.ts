@@ -37,23 +37,22 @@ import type { Messages } from './en.ts';
  * says 您. Dari is the Persian with the words the older parts use in
  * Afghanistan.
  *
- * Sixteen sentences are copies, letter for letter, of what older parts say
+ * Fifteen sentences are copies, letter for letter, of what older parts say
  * in every one of the languages: the eyebrow, the title (the register's
  * link to this page), the count of verified reviewers, "the register could
  * not be read", "Version {number}", "Approved", "Submitted for review", the
- * heading over what a version still needs, the note that what follows is in
- * English, the register's name, "A reviewer with no name", "Kind of
- * review", its two kinds, "Working…" and the refusal for somebody signed
- * out. They are copied rather than borrowed so that this part is whole on
- * its own.
+ * heading over what a version still needs, the register's name, "A reviewer
+ * with no name", "Kind of review", its two kinds, "Working…" and the
+ * refusal for somebody signed out. They are copied rather than borrowed so
+ * that this part is whole on its own.
  *
  * Not here: a course's title and a reviewer's name are somebody's own
  * words, in whatever language they were typed. The two panels under "what
  * this version still needs" are shared with the reviewer's and the
- * teacher's pages and are still in English; the page marks them as English
- * and says so. Nothing the database says in its own words is here either: a
- * refusal reaches the reader as one of the `rasg.e…` sentences or not at
- * all.
+ * teacher's pages; their words are the part `vpan.`, and until that part
+ * was written this one held a note saying they were in English. Nothing the
+ * database says in its own words is here either: a refusal reaches the
+ * reader as one of the `rasg.e…` sentences or not at all.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/rasg.txt`.
@@ -97,7 +96,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'تعذّرت الآن قراءة متطلبات المراجعة لهذا الإصدار. أعد تحميل الصفحة.',
     'rasg.needs': 'ما تحتاج إليه هذه النسخة، وما جرى التحقق منه',
     'rasg.checks': 'الفحوص الناجحة: {passed} من {all}',
-    'rasg.english': 'اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.',
     'rasg.regLink': 'سجلّ المراجعين',
     'rasg.assign': 'أسنِد إلى مراجع',
     'rasg.reviewer': 'المراجع',
@@ -164,7 +162,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'اس ورژن کے جائزے کے تقاضے ابھی پڑھے نہیں جا سکے۔ صفحہ دوبارہ کھولیں۔',
     'rasg.needs': 'اس نسخے کو کیا درکار ہے، اور کیا جانچا جا چکا ہے',
     'rasg.checks': 'کامیاب جانچیں: {all} میں سے {passed}',
-    'rasg.english': 'نیچے کے دونوں خانے فی الحال انگریزی میں ہیں۔',
     'rasg.regLink': 'جائزہ لینے والوں کا رجسٹر',
     'rasg.assign': 'جائزہ لینے والے کو سونپیں',
     'rasg.reviewer': 'جائزہ لینے والا',
@@ -233,7 +230,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'الزام‌های بازبینیِ این نسخه اکنون خوانده نشد. صفحه را دوباره بار کنید.',
     'rasg.needs': 'آنچه این نسخه لازم دارد، و آنچه بررسی شده است',
     'rasg.checks': 'بررسی‌های موفق: {passed} از {all}',
-    'rasg.english': 'دو بخش زیر فعلاً به انگلیسی است.',
     'rasg.regLink': 'فهرست بازبینان',
     'rasg.assign': 'واگذاری به یک بازبین',
     'rasg.reviewer': 'بازبین',
@@ -302,7 +298,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'شرط‌های بازبینیِ این نسخه فعلاً خوانده نشد. صفحه را دوباره باز کنید.',
     'rasg.needs': 'آنچه این نسخه ضرورت دارد، و آنچه بررسی شده است',
     'rasg.checks': 'بررسی‌های کامیاب: {passed} از {all}',
-    'rasg.english': 'دو بخش زیر فعلاً به انگلیسی است.',
     'rasg.regLink': 'فهرست بازبین‌ها',
     'rasg.assign': 'سپردن به یک بازبین',
     'rasg.reviewer': 'بازبین',
@@ -373,7 +368,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Bu sürümün değerlendirme şartları şu anda okunamadı. Sayfayı yeniden yükleyin.',
     'rasg.needs': 'Bu sürümün neye ihtiyacı var ve neler denetlendi',
     'rasg.checks': 'Geçilen denetimler: {all} içinden {passed}',
-    'rasg.english': 'Aşağıdaki iki bölüm şimdilik İngilizce.',
     'rasg.regLink': 'Değerlendirici kütüğü',
     'rasg.assign': 'Bir değerlendirici ata',
     'rasg.reviewer': 'Değerlendirici',
@@ -445,7 +439,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Persyaratan tinjauan versi ini tidak dapat dibaca saat ini. Muat ulang halaman.',
     'rasg.needs': 'Apa yang dibutuhkan versi ini, dan apa yang sudah diperiksa',
     'rasg.checks': 'Pemeriksaan yang lulus: {passed} dari {all}',
-    'rasg.english': 'Dua panel di bawah ini untuk sementara berbahasa Inggris.',
     'rasg.regLink': 'Daftar peninjau',
     'rasg.assign': 'Tugaskan peninjau',
     'rasg.reviewer': 'Peninjau',
@@ -517,7 +510,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Keperluan semakan versi ini tidak dapat dibaca sekarang. Muat semula halaman.',
     'rasg.needs': 'Apa yang diperlukan oleh versi ini, dan apa yang telah diperiksa',
     'rasg.checks': 'Pemeriksaan yang lulus: {passed} daripada {all}',
-    'rasg.english': 'Dua panel di bawah buat masa ini dalam bahasa Inggeris.',
     'rasg.regLink': 'Daftar penyemak',
     'rasg.assign': 'Tugaskan penyemak',
     'rasg.reviewer': 'Penyemak',
@@ -587,7 +579,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'এই সংস্করণের পর্যালোচনার শর্তগুলো এখন পড়া যায়নি। পাতাটি আবার লোড করুন।',
     'rasg.needs': 'এই সংস্করণের কী দরকার, আর কী যাচাই করা হয়েছে',
     'rasg.checks': 'উত্তীর্ণ যাচাই: {all}-এর মধ্যে {passed}',
-    'rasg.english': 'নিচের দুটি প্যানেল আপাতত ইংরেজিতে।',
     'rasg.regLink': 'পর্যালোচকদের তালিকা',
     'rasg.assign': 'একজন পর্যালোচককে দায়িত্ব দিন',
     'rasg.reviewer': 'পর্যালোচক',
@@ -658,7 +649,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'इस संस्करण की समीक्षा की शर्तें अभी पढ़ी नहीं जा सकीं। पेज फिर से लोड करें।',
     'rasg.needs': 'इस संस्करण को क्या चाहिए, और क्या जाँचा जा चुका है',
     'rasg.checks': 'पास हुई जाँचें: {all} में से {passed}',
-    'rasg.english': 'नीचे के दोनों पैनल फ़िलहाल अंग्रेज़ी में हैं।',
     'rasg.regLink': 'समीक्षकों की पंजी',
     'rasg.assign': 'किसी समीक्षक को सौंपें',
     'rasg.reviewer': 'समीक्षक',
@@ -730,7 +720,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Les exigences de relecture de cette version n’ont pas pu être lues pour l’instant. Rechargez la page.',
     'rasg.needs': 'Ce dont cette version a besoin, et ce qui a été vérifié',
     'rasg.checks': 'Contrôles réussis : {passed} sur {all}',
-    'rasg.english': 'Les deux panneaux ci-dessous sont en anglais pour l’instant.',
     'rasg.regLink': 'Registre des relecteurs',
     'rasg.assign': 'Attribuer à un relecteur',
     'rasg.reviewer': 'Relecteur',
@@ -802,7 +791,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'No se pudieron leer en este momento los requisitos de revisión de esta versión. Vuelva a cargar la página.',
     'rasg.needs': 'Lo que necesita esta versión, y lo que se ha comprobado',
     'rasg.checks': 'Comprobaciones superadas: {passed} de {all}',
-    'rasg.english': 'Los dos paneles de abajo están en inglés por ahora.',
     'rasg.regLink': 'Registro de revisores',
     'rasg.assign': 'Asignar a un revisor',
     'rasg.reviewer': 'Revisor',
@@ -874,7 +862,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Não foi possível ler neste momento os requisitos de revisão desta versão. Volte a carregar a página.',
     'rasg.needs': 'O que esta versão precisa, e o que foi verificado',
     'rasg.checks': 'Verificações aprovadas: {passed} de {all}',
-    'rasg.english': 'Os dois painéis abaixo estão em inglês por agora.',
     'rasg.regLink': 'Registo de revisores',
     'rasg.assign': 'Atribuir a um revisor',
     'rasg.reviewer': 'Revisor',
@@ -945,7 +932,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Masharti ya ukaguzi ya toleo hili hayakuweza kusomwa kwa sasa. Pakia ukurasa upya.',
     'rasg.needs': 'Toleo hili linahitaji nini, na nini kimehakikiwa',
     'rasg.checks': 'Hakiki zilizopita: {passed} kati ya {all}',
-    'rasg.english': 'Paneli mbili zilizo hapa chini ziko kwa Kiingereza kwa sasa.',
     'rasg.regLink': 'Rejista ya wakaguzi',
     'rasg.assign': 'Mpangie mkaguzi',
     'rasg.reviewer': 'Mkaguzi',
@@ -1017,7 +1003,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Die beoordelingsvereistes van hierdie weergawe kon nie nou gelees word nie. Laai die bladsy weer.',
     'rasg.needs': 'Wat hierdie weergawe nodig het, en wat nagegaan is',
     'rasg.checks': 'Kontroles geslaag: {passed} uit {all}',
-    'rasg.english': 'Die twee panele hieronder is vir eers in Engels.',
     'rasg.regLink': 'Beoordelaarsregister',
     'rasg.assign': 'Wys aan ’n beoordelaar toe',
     'rasg.reviewer': 'Beoordelaar',
@@ -1081,7 +1066,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': '目前无法读取这个版本的审阅要求。请重新加载页面。',
     'rasg.needs': '这个版本需要什么，以及已检查了什么',
     'rasg.checks': '已通过的检查：{all} 项中的 {passed} 项',
-    'rasg.english': '下面两个面板暂时为英文。',
     'rasg.regLink': '审阅者名册',
     'rasg.assign': '分派给审阅者',
     'rasg.reviewer': '审阅者',
@@ -1137,7 +1121,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': '目前無法讀取這個版本的審閱要求。請重新載入頁面。',
     'rasg.needs': '這個版本需要什麼，以及已檢查了什麼',
     'rasg.checks': '已通過的檢查：{all} 項中的 {passed} 項',
-    'rasg.english': '下面兩個面板暫時為英文。',
     'rasg.regLink': '審閱者名冊',
     'rasg.assign': '分派給審閱者',
     'rasg.reviewer': '審閱者',
@@ -1201,7 +1184,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hiện không đọc được các yêu cầu duyệt của phiên bản này. Hãy tải lại trang.',
     'rasg.needs': 'Phiên bản này cần gì, và những gì đã được kiểm tra',
     'rasg.checks': 'Kiểm tra đã đạt: {passed} trên {all}',
-    'rasg.english': 'Hai bảng bên dưới hiện bằng tiếng Anh.',
     'rasg.regLink': 'Sổ đăng ký người duyệt',
     'rasg.assign': 'Giao cho một người duyệt',
     'rasg.reviewer': 'Người duyệt',
@@ -1271,7 +1253,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'rasg.needsUnread': 'อ่านข้อกำหนดการตรวจทานของเวอร์ชันนี้ไม่ได้ในขณะนี้ โปรดโหลดหน้านี้ใหม่',
     'rasg.needs': 'เวอร์ชันนี้ต้องการอะไร และตรวจอะไรไปแล้ว',
     'rasg.checks': 'การตรวจที่ผ่าน: {passed} จาก {all}',
-    'rasg.english': 'สองแผงด้านล่างยังเป็นภาษาอังกฤษอยู่ในตอนนี้',
     'rasg.regLink': 'ทะเบียนผู้ตรวจทาน',
     'rasg.assign': 'มอบหมายให้ผู้ตรวจทาน',
     'rasg.reviewer': 'ผู้ตรวจทาน',
@@ -1342,7 +1323,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hindi mabasa sa ngayon ang mga kinakailangan sa pagsusuri ng bersiyong ito. I-load muli ang pahina.',
     'rasg.needs': 'Ang kailangan ng bersiyong ito, at ang nasuri na',
     'rasg.checks': 'Mga tsek na pumasa: {passed} sa {all}',
-    'rasg.english': 'Nasa Ingles muna ang dalawang panel sa ibaba.',
     'rasg.regLink': 'Talaan ng mga tagasuri',
     'rasg.assign': 'Iatas sa isang tagasuri',
     'rasg.reviewer': 'Tagasuri',
@@ -1415,7 +1395,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Bu versiyaning taqriz talablarini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.',
     'rasg.needs': 'Bu versiyaga nima kerak va nimalar tekshirilgan',
     'rasg.checks': 'Oʻtgan tekshiruvlar: {all} dan {passed}',
-    'rasg.english': 'Quyidagi ikki panel hozircha ingliz tilida.',
     'rasg.regLink': 'Taqrizchilar roʻyxati',
     'rasg.assign': 'Taqrizchiga topshirish',
     'rasg.reviewer': 'Taqrizchi',
@@ -1486,7 +1465,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Осы нұсқаның рецензия талаптарын қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.',
     'rasg.needs': 'Бұл нұсқаға не керек және не тексерілген',
     'rasg.checks': 'Өткен тексерулер: {all} ішінен {passed}',
-    'rasg.english': 'Төмендегі екі панель әзірге ағылшын тілінде.',
     'rasg.regLink': 'Рецензенттер тізілімі',
     'rasg.assign': 'Рецензентке тапсыру',
     'rasg.reviewer': 'Рецензент',
@@ -1557,7 +1535,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Bu versiyanın rəy tələblərini hazırda oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.',
     'rasg.needs': 'Bu versiyaya nə lazımdır və nələr yoxlanılıb',
     'rasg.checks': 'Keçilmiş yoxlamalar: {all} yoxlamadan {passed}',
-    'rasg.english': 'Aşağıdakı iki panel hələlik ingilis dilindədir.',
     'rasg.regLink': 'Rəyçilər reyestri',
     'rasg.assign': 'Rəyçiyə tapşırın',
     'rasg.reviewer': 'Rəyçi',
@@ -1629,7 +1606,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Талаботи бознигарии ин нусхаро ҳоло хондан муяссар нашуд. Саҳифаро аз нав бор кунед.',
     'rasg.needs': 'Ба ин нусха чӣ лозим аст ва чӣ тафтиш шудааст',
     'rasg.checks': 'Санҷишҳои гузашта: {passed} аз {all}',
-    'rasg.english': 'Ду панели поён ҳоло ба забони англисӣ мебошанд.',
     'rasg.regLink': 'Феҳристи бознигарон',
     'rasg.assign': 'Ба бознигар супоред',
     'rasg.reviewer': 'Бознигар',
@@ -1700,7 +1676,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Бул версиянын рецензия талаптарын азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.',
     'rasg.needs': 'Бул версияга эмне керек жана эмнелер текшерилген',
     'rasg.checks': 'Өткөн текшерүүлөр: {all} ичинен {passed}',
-    'rasg.english': 'Төмөндөгү эки панель азырынча англис тилинде.',
     'rasg.regLink': 'Рецензенттер реестри',
     'rasg.assign': 'Рецензентке тапшыруу',
     'rasg.reviewer': 'Рецензент',
@@ -1770,7 +1745,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Bu wersiýanyň syn talaplaryny häzir okap bolmady. Sahypany täzeden ýükläň.',
     'rasg.needs': 'Bu wersiýa näme gerek we nämeler barlandy',
     'rasg.checks': 'Geçen barlaglar: {all} sanydan {passed}',
-    'rasg.english': 'Aşakdaky iki panel häzirlikçe iňlis dilinde.',
     'rasg.regLink': 'Synçylaryň sanawy',
     'rasg.assign': 'Synça tabşyrmak',
     'rasg.reviewer': 'Synçy',
@@ -1844,7 +1818,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'இந்தப் பதிப்பின் மதிப்பாய்வுத் தேவைகளை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.',
     'rasg.needs': 'இந்தப் பதிப்புக்கு என்ன தேவை, என்ன சரிபார்க்கப்பட்டுள்ளது',
     'rasg.checks': 'தேர்ச்சி பெற்ற சரிபார்ப்புகள்: {all} இல் {passed}',
-    'rasg.english': 'கீழே உள்ள இரண்டு பலகங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.',
     'rasg.regLink': 'மதிப்பாய்வாளர் பதிவேடு',
     'rasg.assign': 'மதிப்பாய்வாளருக்கு ஒதுக்குங்கள்',
     'rasg.reviewer': 'மதிப்பாய்வாளர்',
@@ -1918,7 +1891,6 @@ export const RASG: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'यो संस्करणका समीक्षाका सर्तहरू अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।',
     'rasg.needs': 'यो संस्करणलाई के चाहिन्छ, र के जाँचिएको छ',
     'rasg.checks': 'पास भएका जाँचहरू: {all} मध्ये {passed}',
-    'rasg.english': 'तलका दुई प्यानल अहिलेका लागि अङ्ग्रेजीमा छन्।',
     'rasg.regLink': 'समीक्षकहरूको दर्ता',
     'rasg.assign': 'समीक्षकलाई दिनुहोस्',
     'rasg.reviewer': 'समीक्षक',

@@ -8,7 +8,8 @@
 // reader's language): the page in English and in Arabic, and in English in a
 // marked frame for a language held for review; that a course's, a lesson's
 // and a file's name keep their own direction; that the two panels shared
-// with the staff's pages are marked as English; that the decision form is
+// with the staff's pages are in the reader's language too (they were English,
+// and marked as English, until 2026-11-30); that the decision form is
 // offered only on a review that can take a decision; that an assignment, an
 // outline or a part of the page which could not be read is said to be unread
 // rather than "not found", "no sections" or an error page; that the route
@@ -57,6 +58,30 @@ const RESOURCES = [
 const RENDITIONS = [{ id: 'rn1', asset_id: ENCODED, profile: '480p', mime_type: 'video/mp4', bucket: 'delivery', object_key: 'synthetic/480.mp4', byte_size: 1000, width: 854, height: 480, duration_seconds: 60 }];
 const DECISION = { id: 'd1', decision: 'revision_requested', rationale: 'الدرس الثاني فارغ.', decided_at: '2026-11-22T10:00:00Z' };
 // The database's own words. None of these may reach a reader.
+// The two panels under the version, as a reviewer who has accepted sees them when nothing was asked
+// of the version and nothing checked on it: typed here, as every other sentence of this page is.
+const PANEL_EN_NEEDS = '<div data-assign-panels="true"><div class="card" data-vpan="needs"><div class="outline-h" style="margin-top:0"><h3 style="margin:0">What this version needs before it can publish</h3><span class="badge ok" data-vpan-open="0">Nothing open</span></div><p class="meta" style="margin-top:0.25rem">Publishing needs a scholarly approval in any case; that is the setting <code dir="ltr">governance.min_approvals</code>. A requirement here is stricter and specific:';
+const PANEL_EN_CHECKS = '<div class="stack" data-vpan="checks"><div class="card"><div class="outline-h" style="margin-top:0"><h3 style="margin:0">Checks on this version</h3></div><p class="empty" data-vpan-checks="0">Nothing checked yet.</p>';
+const PANEL_EN_REST = [
+  '<p class="empty" data-vpan-requirements="0">Nothing is required of this version beyond the approval every version needs.</p>',
+  'data-vpan-recount-button="true">Recount the approvals</button>',
+  '<details data-vpan-record-check="true"><summary style="cursor:pointer;color:var(--green-700, #176b45)">Record a check</summary>',
+  '<select aria-label="Which check"><option value="media_plays" selected="">The media plays</option><option value="captions_present">Captions are there</option><option value="links_resolve">The links resolve</option><option value="metadata_complete">The metadata is complete</option><option value="quiz_answers_graded">Quiz answers are graded</option><option value="accessibility">It is usable without sight or sound</option><option value="other">Something else</option></select>',
+  '<select aria-label="Did it pass"><option value="passed" selected="">Passed</option><option value="failed">Failed</option></select>',
+  '<textarea rows="2" placeholder="What you looked at, and what you saw (optional)" aria-label="Evidence for the check" maxLength="2000" dir="auto" style="width:100%"></textarea><div><button type="button" class="btn secondary">Record the check</button>',
+  '<h3 style="margin:0">What changed in this version</h3><span class="badge neutral">0</span></div><p class="empty" data-vpan-changes="0">No classification yet.</p>',
+];
+const PANEL_AR_NEEDS = '<div data-assign-panels="true"><div class="card" data-vpan="needs"><div class="outline-h" style="margin-top:0"><h3 style="margin:0">ما تحتاج إليه هذه النسخة قبل أن تُنشر</h3><span class="badge ok" data-vpan-open="0">لا شيء مفتوح</span></div><p class="meta" style="margin-top:0.25rem">النشر يحتاج إلى موافقة علمية في كل حال، وذلك هو الإعداد <code dir="ltr">governance.min_approvals</code>. أما المتطلب هنا فأشد وأخص:';
+const PANEL_AR_CHECKS = '<div class="stack" data-vpan="checks"><div class="card"><div class="outline-h" style="margin-top:0"><h3 style="margin:0">الفحوص على هذه النسخة</h3></div><p class="empty" data-vpan-checks="0">لم يُفحص شيء بعد.</p>';
+const PANEL_AR_REST = [
+  '<p class="empty" data-vpan-requirements="0">لا يُطلب من هذه النسخة شيء سوى الموافقة التي تحتاج إليها كل نسخة.</p>',
+  'data-vpan-recount-button="true">إعادة عدّ الموافقات</button>',
+  '<details data-vpan-record-check="true"><summary style="cursor:pointer;color:var(--green-700, #176b45)">تسجيل فحص</summary>',
+  '<select aria-label="أي فحص"><option value="media_plays" selected="">الوسائط تعمل</option><option value="captions_present">الترجمة النصية موجودة</option><option value="links_resolve">الروابط تعمل</option><option value="metadata_complete">البيانات الوصفية مكتملة</option><option value="quiz_answers_graded">إجابات الاختبارات مصحَّحة</option><option value="accessibility">يمكن استعمالها بلا بصر أو سمع</option><option value="other">شيء آخر</option></select>',
+  '<select aria-label="هل نجح"><option value="passed" selected="">نجح</option><option value="failed">أخفق</option></select>',
+  '<textarea rows="2" placeholder="ما الذي نظرت فيه، وما الذي رأيته (اختياري)" aria-label="دليل الفحص" maxLength="2000" dir="auto" style="width:100%"></textarea><div><button type="button" class="btn secondary">تسجيل الفحص</button>',
+  '<h3 style="margin:0">ما الذي تغيّر في هذه النسخة</h3><span class="badge neutral">0</span></div><p class="empty" data-vpan-changes="0">لا تصنيف بعد.</p>',
+];
 const DATABASE_WORDS = ['SYNTHETIC', 'Untitled course', 'is still open; this one is', 'unresolved conflict declaration', 'assigned reviewer', 'permission denied', 'row-level security', 'is not an active reviewer', 'the register holds them'];
 const REFUSALS = {
   notOpen: [400, { code: '23514', message: 'a decision is recorded on a review that was accepted and is still open; this one is cancelled' }],
@@ -228,14 +253,17 @@ try {
     '<span class="t" dir="auto">2. Encoded</span><span class="badge neutral" data-assign-badge="ready">Ready</span>',
     '<h3 dir="auto">3. Third part</h3><p class="empty">No lessons.</p>',
     '<p class="muted assignment-small" data-assign-watchable="yes">You can watch the delivery copies of these lessons while this review is open.',
-    '<h3>What this version needs, and what has been checked</h3></div><div lang="en" dir="ltr" data-assign-english="true">',
+    '<h3>What this version needs, and what has been checked</h3></div><div data-assign-panels="true">',
+    // The two shared panels: nothing asked of this version, nothing checked, and a reviewer who has accepted may record a check.
+    PANEL_EN_NEEDS, PANEL_EN_CHECKS, ...PANEL_EN_REST,
     '<h3>Your decision</h3></div><div class="assignment-actions" data-assign-actions="decide"><div class="card"><h3>Record your decision</h3><label for="rationale">Reason</label>',
     'placeholder="What did you check, and what did you find? This is the record a teacher would appeal against." dir="auto" required=""',
     '<button type="button" class="btn" disabled="">Approve</button><button type="button" class="btn secondary" disabled="">Request revisions</button><button type="button" class="btn secondary" disabled="">Reject</button>',
     '<h3>Cannot review this impartially?</h3>', '<summary class="assignment-open">Declare a conflict about this course</summary>',
     '<option value="authorship" selected="">I wrote it</option>', '<p class="review-foot"><a href="/review">Back to the queue</a></p>',
   ], 'English assignment page');
-  lacks(en, ['data-assign-unread', 'data-assign-outline', 'data-assign-closed', 'The two panels below', ...DATABASE_WORDS], 'English assignment page');
+  // A reviewer writes no requirement, waives none and classifies no change: those are the author's and the staff's.
+  lacks(en, ['data-assign-unread', 'data-assign-outline', 'data-assign-closed', 'The two panels below', 'lang="en" dir="ltr" data-assign', 'data-vpan-require="true"', 'data-vpan-waive', 'data-vpan-classify', 'Checks passed', ...DATABASE_WORDS], 'English assignment page');
   // The delivery copy that exists is a player, with nothing to save.
   assert.ok(!en.includes('<bdi>Lesson four.mp4</bdi>: no delivery copy'), 'an encoded file is called not encoded');
   assert.match(htmlRoot(full), /lang="en"/);
@@ -261,16 +289,17 @@ try {
     // The player of the copy that exists speaks the reader's language too (it was English in every language).
     '<label class="muted" for="quality-rn1">الجودة</label>', 'روابط التشغيل قصيرة الأجل ومرتبطة بصلاحية وصولك إلى هذا الدرس.',
     '<p class="empty">لا دروس.</p>', 'data-assign-watchable="yes">يمكنك مشاهدة نسخ العرض لهذه الدروس ما دامت هذه المراجعة مفتوحة.',
-    // The two shared panels are English, are said to be, and are marked as English inside a right-to-left page.
-    '<h3>ما تحتاج إليه هذه النسخة، وما جرى التحقق منه</h3></div><p class="muted assignment-small">اللوحتان التاليتان بالإنجليزية في الوقت الحاضر.</p><div lang="en" dir="ltr" data-assign-english="true">',
+    // The two shared panels are Arabic like the page around them, with no note and no English frame.
+    '<h3>ما تحتاج إليه هذه النسخة، وما جرى التحقق منه</h3></div><div data-assign-panels="true">',
+    PANEL_AR_NEEDS, PANEL_AR_CHECKS, ...PANEL_AR_REST,
     '<h3>قرارك</h3>', '<h3>سجّل قرارك</h3><label for="rationale">السبب</label>', 'placeholder="ما الذي تحققت منه، وماذا وجدت؟ هذا هو السجل الذي قد يتظلّم منه المعلّم."',
     '<button type="button" class="btn" disabled="">وافق</button><button type="button" class="btn secondary" disabled="">اطلب تعديلات</button><button type="button" class="btn secondary" disabled="">ارفض</button>',
     'الموافقة تنقل النسخة إلى حالة «تمت الموافقة»', '<h3>لا تستطيع مراجعتها بحياد؟</h3>', '<summary class="assignment-open">أفصح عن تعارض يخص هذه الدورة</summary>',
     '<a href="/review">العودة إلى القائمة</a>',
   ], 'Arabic assignment page');
-  // Outside the two marked panels, no English sentence of this page is left.
-  const outside = ar.slice(0, ar.indexOf('<div lang="en" dir="ltr" data-assign-english="true">')) + ar.slice(ar.indexOf('<div class="outline-h assignment-head"><h3>قرارك</h3>'));
-  lacks(outside, ['Review queue', 'Scholarly', 'Accepted', 'Sections', 'Lessons', 'Decisions', 'learner', 'Outline', 'Free preview', 'Transcript', 'Worth', 'Nothing', 'Ready', 'delivery cop', 'Reason', 'Approve', 'Reject', 'Request revisions', 'Quality', 'Playback links', 'cannot play', 'Kind of conflict', 'the conflict', 'Declare', 'Back to', ...DATABASE_WORDS], 'Arabic assignment page');
+  // No English sentence of this page is left, the two shared panels included.
+  const outside = ar;
+  lacks(outside, ['lang="en"', 'data-assign-english', 'What this version needs', 'Nothing open', 'Nothing is required', 'Checks on this version', 'Nothing checked', 'Record a check', 'Which check', 'Passed', 'Failed', 'The media plays', 'What changed in this version', 'No classification', 'Working', 'Review queue', 'Scholarly', 'Accepted', 'Sections', 'Lessons', 'Decisions', 'learner', 'Outline', 'Free preview', 'Transcript', 'Worth', 'Nothing', 'Ready', 'delivery cop', 'Reason', 'Approve', 'Reject', 'Request revisions', 'Quality', 'Playback links', 'cannot play', 'Kind of conflict', 'the conflict', 'Declare', 'Back to', ...DATABASE_WORDS], 'Arabic assignment page');
 
   // Persian counts in Persian digits; a language held for review is given English, and the page says so in its markup.
   const fa = inner(await page(PATH, { cookie, 'accept-language': 'fa' }));
@@ -278,7 +307,7 @@ try {
   const held = inner(await page(PATH, { cookie, 'accept-language': 'ha' }));
   has(held, ['<div class="container section review-page assignment-page" data-assign-state="accepted" data-assign-seat="decide" lang="en" dir="ltr">', '<h3>Record your decision</h3>'], 'held language');
   lacks(held, ['The two panels below'], 'held language');
-  console.log('Assignment page: signed out goes to sign-in and text that is not an id is a 404, with the database not asked; English and Arabic each whole, with every count in the reader’s digits, the course’s, the lessons’ and a file’s name in their own direction, and the two shared panels marked as English and said to be; a held language is given English in a marked frame.');
+  console.log('Assignment page: signed out goes to sign-in and text that is not an id is a 404, with the database not asked; English and Arabic each whole, with every count in the reader’s digits, the course’s, the lessons’ and a file’s name in their own direction, and the two shared panels in the reader’s language too, with no English frame and no note (they were English for every reader), a reviewer offered a check to record and nothing to require, waive or classify; a held language is given English in a marked frame.');
 
   // ------------------------------------------- which form the reader is given
   reset({ status: 'offered' });
@@ -368,7 +397,7 @@ try {
   reset({ version: 'broken' });
   html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
   has(html, ['<div class="n">—</div><div class="l">Sections</div>', '<div class="n">—</div><div class="l">Lessons</div>',
-    '<div class="notice error" role="alert" data-assign-outline="unread">The outline of this course could not be read just now, so it is not shown. Load the page again before you decide.</div>', 'data-assign-english'], 'unread outline');
+    '<div class="notice error" role="alert" data-assign-outline="unread">The outline of this course could not be read just now, so it is not shown. Load the page again before you decide.</div>', 'data-assign-panels'], 'unread outline');
   lacks(html, ['This version has no sections', 'data-assign-gist', 'data-assign-unread'], 'unread outline');
   reset({ sections: 'none' });
   html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
@@ -379,7 +408,7 @@ try {
   reset({ needs: 'broken' });
   html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
   has(html, [`<div class="notice error assignment-gap" role="alert" data-assign-unread="needs">${PART}</div>`, 'data-assign-gist', '<h3>Record your decision</h3>'], 'unread requirements');
-  lacks(html, ['data-assign-english', 'Nothing is required of this version'], 'unread requirements');
+  lacks(html, ['data-assign-panels', 'data-vpan', 'Nothing is required of this version'], 'unread requirements');
   reset({ flag: 'broken' });
   html = inner(await page(PATH, { cookie, 'accept-language': 'en' }));
   has(html, [`data-assign-unread="switch">${PART}</div>`, '<span class="t" dir="auto">1. الماء الطهور</span><span class="badge">Free preview</span><details'], 'unread switch');
@@ -525,8 +554,8 @@ try {
         assert.equal(await tab.evaluate(() => document.documentElement.lang), code);
         assert.equal(await tab.getByRole('heading', { name: record, exact: true, level: 3 }).count(), 1, `${label}: heading`);
         await fits(tab, width, `${label} assignment`);
-        // The two panels left in English read left to right, whatever the page does.
-        assert.deepEqual(await tab.evaluate(() => { const el = document.querySelector('[data-assign-english]'); return [el.lang, getComputedStyle(el).direction]; }), ['en', 'ltr'], label);
+        // The two shared panels read the way the page does, and carry no language of their own.
+        assert.deepEqual(await tab.evaluate(() => { const el = document.querySelector('[data-assign-panels]'); return [el.lang, getComputedStyle(el).direction, el.querySelectorAll('[data-vpan]').length]; }), ['', code === 'ar' ? 'rtl' : 'ltr', 2], label);
         // A refusal above the decision and the declaration open with a refusal under it must fit too.
         await tab.locator('#rationale').fill('السبب: الدرس الثاني فارغ. Synthetic reason that is long enough to wrap.');
         await tab.locator('.assignment-buttons button').first().click();

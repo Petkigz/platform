@@ -25,84 +25,47 @@
  * here — is how a rule ends up enforced in one of them. The recount only ever moves a
  * requirement from open to satisfied, never back, so opening this panel cannot
  * quietly un-publish anything.
+ *
+ * No sentence a reader is shown is made here (since 2026-11-30). What a
+ * refusal is called, what came of an action and the words of the two panels
+ * are in `version-panels.ts`; the database's own sentence is read there to
+ * choose a name, and stays in the log.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { ReviewOutcome, ReviewScope } from './review.ts';
+import type { ReviewScope } from './review.ts';
 import { one, type Embedded } from './embed.ts';
+import {
+  panelRefusalOf,
+  validateChangeAssessmentInput,
+  validateRequirementInput,
+  validateTechnicalCheckInput,
+  validateWaiverInput,
+  type PanelFailure,
+  type PanelNote,
+  type RequirementStatus,
+} from './version-panels.ts';
 
-export type RequirementStatus = 'open' | 'satisfied' | 'waived';
-
-export const REQUIREMENT_STATUS_LABEL: Record<RequirementStatus, string> = {
-  open: 'Waiting for approvals',
-  satisfied: 'Met',
-  waived: 'Waived',
-};
-
-export const TECHNICAL_CHECK_TYPES = [
-  'media_plays',
-  'captions_present',
-  'links_resolve',
-  'metadata_complete',
-  'quiz_answers_graded',
-  'accessibility',
-  'other',
-] as const;
-export type TechnicalCheckType = (typeof TECHNICAL_CHECK_TYPES)[number];
-
-export const TECHNICAL_CHECK_LABEL: Record<TechnicalCheckType, string> = {
-  media_plays: 'The media plays',
-  captions_present: 'Captions are there',
-  links_resolve: 'The links resolve',
-  metadata_complete: 'The metadata is complete',
-  quiz_answers_graded: 'Quiz answers are graded',
-  accessibility: 'It is usable without sight or sound',
-  other: 'Something else',
-};
-
-export const CHANGE_CLASSES = [
-  'typographical',
-  'media_replacement',
-  'structural',
-  'content_minor',
-  'doctrinal',
-  'source_change',
-] as const;
-export type ChangeClass = (typeof CHANGE_CLASSES)[number];
-
-export const CHANGE_CLASS_LABEL: Record<ChangeClass, string> = {
-  typographical: 'Spelling and typos',
-  media_replacement: 'Media replaced',
-  structural: 'Structure changed',
-  content_minor: 'Minor content change',
-  doctrinal: 'Doctrinal change',
-  source_change: 'Sources changed',
-};
-
-/**
- * The classes the schema refuses to call low risk. `cca_material_changes_are_risky`
- * says a doctrinal or source change must be high or critical and must be re-reviewed;
- * the form must not offer a combination the database would throw away, and the
- * validator must refuse it in a sentence rather than a constraint name.
- */
-export const MATERIAL_CHANGE_CLASSES: readonly ChangeClass[] = ['doctrinal', 'source_change'];
-
-export const RISK_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
-export type RiskLevel = (typeof RISK_LEVELS)[number];
-
-export const RISK_LEVEL_LABEL: Record<RiskLevel, string> = {
-  low: 'Low',
-  medium: 'Medium',
-  high: 'High',
-  critical: 'Critical',
-};
-
-export const SCOPES: readonly ReviewScope[] = ['scholarly', 'technical'];
-
-export const WAIVER_REASON_MAX = 2000;
-export const CHECK_EVIDENCE_MAX = 2000;
-export const RATIONALE_MAX = 2000;
-export const MAX_APPROVALS = 9;
+export {
+  CHANGE_CLASSES,
+  CHECK_EVIDENCE_MAX,
+  MATERIAL_CHANGE_CLASSES,
+  MAX_APPROVALS,
+  RATIONALE_MAX,
+  REQUIREMENT_STATUSES,
+  RISK_LEVELS,
+  SCOPES,
+  TECHNICAL_CHECK_TYPES,
+  WAIVER_REASON_MAX,
+  validateChangeAssessmentInput,
+  validateRequirementInput,
+  validateTechnicalCheckInput,
+  validateWaiverInput,
+  type ChangeClass,
+  type RiskLevel,
+  type TechnicalCheckType,
+} from './version-panels.ts';
+export type { RequirementStatus };
 
 export type ReviewRequirement = {
   id: string;
@@ -144,9 +107,15 @@ export type VersionReviewState = {
   /** One per kind, newest first: a re-check is a new row, not an edit. */
   latestChecks: TechnicalCheck[];
   assessments: ChangeAssessment[];
+  /** How many requirements are open: while any is, the version cannot publish. */
   openRequirements: number;
-  /** Why this version cannot publish yet, in one sentence, or null if it can. */
-  blockedBecause: string | null;
+  /**
+   * How many of the open ones nobody can close: no reviewer is authorised for
+   * the subject at that scope, so it has to be waived or somebody has to be
+   * granted the subject. Until 2026-11-30 this was an English sentence made
+   * here (`blockedBecause`); the panel now says it in the reader's language.
+   */
+  unstaffedRequirements: number;
   /**
    * Approvals of this version that no longer count because the reviewer who gave
    * them was suspended (migration 375). Platform staff and the version's author
@@ -156,11 +125,12 @@ export type VersionReviewState = {
    * Null when the record could not be read.
    */
   approvalsSetAside: number | null;
-  /** Set when the recount itself failed, so the panel says so rather than guessing. */
-  recountError: string | null;
+  /**
+   * True when the recount itself failed, so the panel says so rather than
+   * guessing. Why it failed is the database's sentence and stays in the log.
+   */
+  recountFailed: boolean;
 };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type RequirementRow = {
   id: string;
@@ -306,7 +276,9 @@ export async function fetchVersionReviewState(
     if (result.error) throw new Error(result.error.message);
   }
 
-  const recountError = recount.error ? recount.error.message : null;
+  if (recount.error) {
+    console.error(`review requirements: the recount of version ${courseVersionId} failed: ${recount.error.message}`);
+  }
   const recounted = new Map<string, RecountRow>();
   if (!recount.error) {
     const payload = (recount.data ?? {}) as { requirements?: unknown };
@@ -410,162 +382,31 @@ export async function fetchVersionReviewState(
       fromVersionId: row.from_version_id,
     })),
     openRequirements: open.length,
-    blockedBecause: open.length === 0
-      ? null
-      : unstaffed.length > 0
-        ? `${open.length} review requirement${open.length === 1 ? '' : 's'} still open, and `
-          + `${unstaffed.length} of ${open.length === 1 ? 'it' : 'them'} has no reviewer `
-          + 'authorised for that subject — nobody can close it, so it has to be waived or '
-          + 'somebody has to be granted the subject'
-        : `${open.length} review requirement${open.length === 1 ? '' : 's'} still open`,
+    unstaffedRequirements: unstaffed.length,
     // Not one of the reads that fail the page: the panel stands without it.
     approvalsSetAside: setAside.error ? null : ((setAside.data ?? []) as unknown[]).length,
-    recountError,
+    recountFailed: Boolean(recount.error),
   };
 }
 
-export type RequirementValidation<T> = { ok: true; value: T } | { ok: false; message: string };
-
-export function validateRequirementInput(input: {
-  subjectAreaId?: unknown;
-  scope?: unknown;
-  count?: unknown;
-}): RequirementValidation<{ subjectAreaId: string; scope: ReviewScope; count: number }> {
-  const subject = typeof input.subjectAreaId === 'string' ? input.subjectAreaId : '';
-  if (!UUID.test(subject)) return { ok: false, message: 'Choose which subject needs reviewing.' };
-
-  const scope = input.scope === 'technical' ? 'technical' : input.scope === 'scholarly' ? 'scholarly' : '';
-  if (!scope) return { ok: false, message: 'A review is technical or scholarly.' };
-
-  const raw = input.count;
-  const count = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN;
-  if (!Number.isInteger(count) || count < 1 || count > MAX_APPROVALS) {
-    return {
-      ok: false,
-      message: `Ask for between 1 and ${MAX_APPROVALS} approvals.`,
-    };
-  }
-
-  return { ok: true, value: { subjectAreaId: subject, scope: scope as ReviewScope, count } };
-}
-
-export function validateWaiverInput(input: {
-  reason?: unknown;
-}): RequirementValidation<{ reason: string }> {
-  const reason = typeof input.reason === 'string' ? input.reason.trim() : '';
-  if (reason.length === 0) {
-    return { ok: false, message: 'A waiver needs the reason in writing.' };
-  }
-  if (reason.length > WAIVER_REASON_MAX) {
-    return { ok: false, message: `The reason must be ${WAIVER_REASON_MAX} characters or fewer.` };
-  }
-  return { ok: true, value: { reason } };
-}
-
-export function validateTechnicalCheckInput(input: {
-  checkType?: unknown;
-  passed?: unknown;
-  evidence?: unknown;
-}): RequirementValidation<{ checkType: TechnicalCheckType; passed: boolean; evidence: string | null }> {
-  const type = typeof input.checkType === 'string' ? input.checkType : '';
-  if (!TECHNICAL_CHECK_TYPES.includes(type as TechnicalCheckType)) {
-    return { ok: false, message: 'Choose which check this is.' };
-  }
-  if (typeof input.passed !== 'boolean') {
-    return { ok: false, message: 'Say whether the check passed.' };
-  }
-  const evidence = typeof input.evidence === 'string' ? input.evidence.trim() : '';
-  if (evidence.length > CHECK_EVIDENCE_MAX) {
-    return { ok: false, message: `Evidence must be ${CHECK_EVIDENCE_MAX} characters or fewer.` };
-  }
-  return {
-    ok: true,
-    value: { checkType: type as TechnicalCheckType, passed: input.passed, evidence: evidence || null },
-  };
-}
-
-export function validateChangeAssessmentInput(input: {
-  changeClass?: unknown;
-  riskLevel?: unknown;
-  requiresReReview?: unknown;
-  rationale?: unknown;
-  fromVersionId?: unknown;
-}): RequirementValidation<{
-  changeClass: ChangeClass;
-  riskLevel: RiskLevel;
-  requiresReReview: boolean;
-  rationale: string;
-  fromVersionId: string | null;
-}> {
-  const changeClass = typeof input.changeClass === 'string' ? input.changeClass : '';
-  if (!CHANGE_CLASSES.includes(changeClass as ChangeClass)) {
-    return { ok: false, message: 'Choose what kind of change this is.' };
-  }
-
-  const riskLevel = typeof input.riskLevel === 'string' ? input.riskLevel : '';
-  if (!RISK_LEVELS.includes(riskLevel as RiskLevel)) {
-    return { ok: false, message: 'Choose how risky it is.' };
-  }
-
-  if (typeof input.requiresReReview !== 'boolean') {
-    return { ok: false, message: 'Say whether this needs a fresh review.' };
-  }
-
-  // The schema says it, and a form that offered "doctrinal, low risk, no re-review"
-  // would be offering a combination that cannot be stored.
-  if (MATERIAL_CHANGE_CLASSES.includes(changeClass as ChangeClass)
-      && (!RISK_LEVELS.slice(2).includes(riskLevel as RiskLevel) || !input.requiresReReview)) {
-    return {
-      ok: false,
-      message: `A ${CHANGE_CLASS_LABEL[changeClass as ChangeClass].toLowerCase()} is never low risk, `
-        + 'and always needs a fresh review.',
-    };
-  }
-
-  const rationale = typeof input.rationale === 'string' ? input.rationale.trim() : '';
-  if (rationale.length === 0) {
-    return { ok: false, message: 'Classify a change with the reason in writing.' };
-  }
-  if (rationale.length > RATIONALE_MAX) {
-    return { ok: false, message: `The reason must be ${RATIONALE_MAX} characters or fewer.` };
-  }
-
-  let fromVersionId: string | null = null;
-  if (input.fromVersionId !== null && input.fromVersionId !== undefined && input.fromVersionId !== '') {
-    if (typeof input.fromVersionId !== 'string' || !UUID.test(input.fromVersionId)) {
-      return { ok: false, message: 'The version this came from is not a valid id.' };
-    }
-    fromVersionId = input.fromVersionId;
-  }
-
-  return {
-    ok: true,
-    value: {
-      changeClass: changeClass as ChangeClass,
-      riskLevel: riskLevel as RiskLevel,
-      requiresReReview: input.requiresReReview,
-      rationale,
-      fromVersionId,
-    },
-  };
-}
+/** What one of the five functions answered: done, with what to say about it, or a refusal by name. */
+export type PanelOutcome<T> = { ok: true; value: T & { note: PanelNote } } | PanelFailure;
 
 /**
- * A refusal, as a code and a sentence.
- *
- * The messages in the migration are written for a person and are passed through
- * unchanged; all that is added here is which of them means "not yours to make".
+ * The database refused, or did not answer. The name goes back; the database's
+ * sentence, which is English and may carry an identifier, stays in the log
+ * when the name does not already say what it was.
  */
-export function mapRequirementError(error: { message: string; code?: string }): ReviewOutcome<never> {
-  const message = error.message;
-  if (/only a governance admin|only the author of this version|sign in first/i.test(message)) {
-    return { ok: false, code: 'forbidden', message };
+function refusedBy(what: string, error: { message: string; code?: string }): PanelFailure {
+  const failure = panelRefusalOf({ message: error.message, state: error.code });
+  if (failure.code === 'refused' || failure.code === 'unsure') {
+    console.error(`review requirements: ${what} was ${failure.code}: ${error.message}`);
   }
-  if (/policy|permission denied/i.test(message)) {
-    return { ok: false, code: 'forbidden', message: 'That is not yours to decide.' };
-  }
-  return { ok: false, code: 'rejected', message };
+  return failure;
 }
+
+/** A request that could not be made at all is not an answer: nobody can say what came of it. */
+const unanswered = () => ({ data: null, error: { code: '', message: 'the request could not be made' } });
 
 type Answer = Record<string, unknown>;
 
@@ -580,28 +421,31 @@ function id(value: unknown, fallback: string): string {
 export async function requireReview(
   supabase: SupabaseClient,
   args: { courseVersionId: string; subjectAreaId: unknown; scope: unknown; count: unknown },
-): Promise<ReviewOutcome<{ requirementId: string; status: string; reopened: boolean; note: string | null }>> {
+): Promise<PanelOutcome<{ requirementId: string; status: string; reopened: boolean }>> {
   const checked = validateRequirementInput({
     subjectAreaId: args.subjectAreaId, scope: args.scope, count: args.count,
   });
-  if (!checked.ok) return { ok: false, code: 'rejected', message: checked.message };
+  if (!checked.ok) return checked;
 
   const { data, error } = await supabase.rpc('require_review', {
     p_course_version_id: args.courseVersionId,
     p_subject_area_id: checked.value.subjectAreaId,
     p_review_scope: checked.value.scope,
     p_required_approval_count: checked.value.count,
-  });
-  if (error) return mapRequirementError(error);
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a requirement', error);
 
   const reply = answer(data);
+  const status = typeof reply.status === 'string' ? reply.status : 'open';
+  const reopened = reply.reopened === true;
   return {
     ok: true,
     value: {
       requirementId: id(reply.requirementId, 'unknown'),
-      status: typeof reply.status === 'string' ? reply.status : 'open',
-      reopened: reply.reopened === true,
-      note: typeof reply.note === 'string' ? reply.note : null,
+      status,
+      reopened,
+      // Met on the day it was written (the approvals were already there) is said before "open again".
+      note: status === 'satisfied' ? 'requiredMet' : reopened ? 'reopened' : 'required',
     },
   };
 }
@@ -609,24 +453,25 @@ export async function requireReview(
 export async function waiveReviewRequirement(
   supabase: SupabaseClient,
   args: { requirementId: string; reason: unknown },
-): Promise<ReviewOutcome<{ requirementId: string; status: string; changed: boolean; note: string | null }>> {
+): Promise<PanelOutcome<{ requirementId: string; status: string; changed: boolean }>> {
   const checked = validateWaiverInput({ reason: args.reason });
-  if (!checked.ok) return { ok: false, code: 'rejected', message: checked.message };
+  if (!checked.ok) return checked;
 
   const { data, error } = await supabase.rpc('waive_review_requirement', {
     p_requirement_id: args.requirementId,
     p_reason: checked.value.reason,
-  });
-  if (error) return mapRequirementError(error);
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a waiver', error);
 
   const reply = answer(data);
+  const changed = reply.changed === true;
   return {
     ok: true,
     value: {
       requirementId: id(reply.requirementId, 'unknown'),
       status: typeof reply.status === 'string' ? reply.status : 'waived',
-      changed: reply.changed === true,
-      note: typeof reply.note === 'string' ? reply.note : null,
+      changed,
+      note: changed ? 'waived' : 'waivedAlready',
     },
   };
 }
@@ -641,11 +486,11 @@ export async function waiveReviewRequirement(
 export async function recountRequirements(
   supabase: SupabaseClient,
   courseVersionId: string,
-): Promise<ReviewOutcome<{ satisfiedNow: number; stillOpen: number }>> {
+): Promise<PanelOutcome<{ satisfiedNow: number; stillOpen: number }>> {
   const { data, error } = await supabase.rpc('refresh_review_requirements', {
     p_course_version_id: courseVersionId,
-  });
-  if (error) return mapRequirementError(error);
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a recount', error);
 
   const reply = answer(data);
   return {
@@ -653,6 +498,7 @@ export async function recountRequirements(
     value: {
       satisfiedNow: typeof reply.satisfiedNow === 'number' ? reply.satisfiedNow : 0,
       stillOpen: typeof reply.stillOpen === 'number' ? reply.stillOpen : 0,
+      note: 'recounted',
     },
   };
 }
@@ -660,26 +506,22 @@ export async function recountRequirements(
 export async function recordTechnicalCheck(
   supabase: SupabaseClient,
   args: { courseVersionId: string; checkType: unknown; passed: unknown; evidence?: unknown },
-): Promise<ReviewOutcome<{ checkId: string; passed: boolean; note: string | null }>> {
+): Promise<PanelOutcome<{ checkId: string; passed: boolean }>> {
   const checked = validateTechnicalCheckInput(args);
-  if (!checked.ok) return { ok: false, code: 'rejected', message: checked.message };
+  if (!checked.ok) return checked;
 
   const { data, error } = await supabase.rpc('record_technical_check', {
     p_course_version_id: args.courseVersionId,
     p_check_type: checked.value.checkType,
     p_passed: checked.value.passed,
     p_evidence: checked.value.evidence,
-  });
-  if (error) return mapRequirementError(error);
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a check', error);
 
   const reply = answer(data);
   return {
     ok: true,
-    value: {
-      checkId: id(reply.checkId, 'unknown'),
-      passed: reply.passed === true,
-      note: typeof reply.note === 'string' ? reply.note : null,
-    },
+    value: { checkId: id(reply.checkId, 'unknown'), passed: reply.passed === true, note: 'recorded' },
   };
 }
 
@@ -693,9 +535,9 @@ export async function assessContentChange(
     rationale: unknown;
     fromVersionId?: unknown;
   },
-): Promise<ReviewOutcome<{ assessmentId: string; requiresReReview: boolean; note: string | null }>> {
+): Promise<PanelOutcome<{ assessmentId: string; requiresReReview: boolean }>> {
   const checked = validateChangeAssessmentInput(args);
-  if (!checked.ok) return { ok: false, code: 'rejected', message: checked.message };
+  if (!checked.ok) return checked;
 
   const { data, error } = await supabase.rpc('assess_content_change', {
     p_course_version_id: args.courseVersionId,
@@ -704,8 +546,8 @@ export async function assessContentChange(
     p_requires_re_review: checked.value.requiresReReview,
     p_rationale: checked.value.rationale,
     p_from_version_id: checked.value.fromVersionId,
-  });
-  if (error) return mapRequirementError(error);
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a classification', error);
 
   const reply = answer(data);
   return {
@@ -713,7 +555,7 @@ export async function assessContentChange(
     value: {
       assessmentId: id(reply.assessmentId, 'unknown'),
       requiresReReview: reply.requiresReReview === true,
-      note: typeof reply.note === 'string' ? reply.note : null,
+      note: 'recorded',
     },
   };
 }

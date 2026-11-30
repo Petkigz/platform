@@ -41,7 +41,7 @@ const KEYS = (Object.keys(en) as (keyof typeof en)[]).filter((key) => key.starts
 const ID = '11111111-1111-4111-8111-111111111111';
 
 test('ra. is written in every language the dashboard is', () => {
-  assert.equal(KEYS.length, 54);
+  assert.equal(KEYS.length, 53);
   assert.deepEqual(Object.keys(REVIEW_ASSIGNMENT).sort(), [...LANGUAGES].sort());
   for (const code of LANGUAGES) {
     const own = REVIEW_ASSIGNMENT[code];
@@ -206,9 +206,12 @@ test('the page and its two forms say nothing that is not in the catalogue', () =
   assert.match(page, /\{nextBefore\}<em><bdi>\{next\.lessonTitle\}<\/bdi><\/em>\{nextAfter\}/u);
   assert.match(page, /\{copyBefore\}<bdi>\{r\.resourceName\}<\/bdi>\{copyAfter\}/u);
   assert.match(page, /<p className="assignment-transcript" dir="auto">/u);
-  // The two shared panels are still English, and are marked as English.
-  assert.match(page, /\{shown\.code !== 'en' && <p className="muted assignment-small">\{t\('ra\.english'\)\}<\/p>\}/u);
-  assert.match(page, /<div lang="en" dir="ltr" data-assign-english>\s*<RequirementPanel/u);
+  // The two shared panels are in the reader's language too: handed their words by the page, with
+  // nothing left that says they are English or marks them as English.
+  assert.match(page, /const panelWords = versionPanelWords\(shown\.code, t, n\);/u);
+  assert.match(page, /<div data-assign-panels>\s*<RequirementPanel[^>]*words=\{panelWords\.requirement\}\s*\/>/u);
+  assert.match(page, /<VersionChecks[^>]*words=\{panelWords\.checks\}\s*\/>/u);
+  assert.doesNotMatch(page, /ra\.english|lang="en"|data-assign-english/u);
   // The player runs in the browser and is handed its sentences, as the lesson page hands them.
   assert.match(page, /const playerWords = renditionsByAsset\.size > 0 && shown\.code !== 'en' \? playerMessagesFor\(shown\.code\) : \{\};/u);
   assert.match(page, /<I18nProvider locale=\{shown\.code\} messages=\{playerWords\}>\s*<span className="assignment-media">/u);

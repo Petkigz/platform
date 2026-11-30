@@ -3039,14 +3039,14 @@ p.support-small { margin: 0; }
    laid out for a wide screen: at 320px with the largest text a setting's name
    (`governance.min_approvals`) and a row of two menus were wider than their
    card. Here they wrap. */
-.assignment-page [data-assign-english] .card { overflow-wrap: anywhere; }
-.assignment-page [data-assign-english] .card .outline-h { flex-wrap: wrap; gap: 0.5rem; }
-.assignment-page [data-assign-english] .card .row { flex-wrap: wrap; }
-.assignment-page [data-assign-english] .card .row > .btn { flex: 0 1 auto; max-width: 100%; white-space: normal; }
-.assignment-page [data-assign-english] .card .row > .meta { flex: 1 1 12rem; min-width: 0; }
-.assignment-page [data-assign-english] .card select,
-.assignment-page [data-assign-english] .card textarea { min-width: 0; max-width: 100%; }
-.assignment-page [data-assign-english] .stack { grid-template-columns: minmax(0, 1fr); }
+.assignment-page [data-assign-panels] .card { overflow-wrap: anywhere; }
+.assignment-page [data-assign-panels] .card .outline-h { flex-wrap: wrap; gap: 0.5rem; }
+.assignment-page [data-assign-panels] .card .row { flex-wrap: wrap; }
+.assignment-page [data-assign-panels] .card .row > .btn { flex: 0 1 auto; max-width: 100%; white-space: normal; }
+.assignment-page [data-assign-panels] .card .row > .meta { flex: 1 1 12rem; min-width: 0; }
+.assignment-page [data-assign-panels] .card select,
+.assignment-page [data-assign-panels] .card textarea { min-width: 0; max-width: 100%; }
+.assignment-page [data-assign-panels] .stack { grid-template-columns: minmax(0, 1fr); }
 .assignment-actions .notice { margin-block-end: 1rem; }
 .assignment-actions .card h3 { margin-block-start: 0; }
 .assignment-actions .card > .meta { margin-block: 0.75rem 0; }

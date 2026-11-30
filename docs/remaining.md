@@ -679,8 +679,8 @@ written: not a held draft, nothing.
   (`review.`, 96 sentences, unreviewed), and on 2026-11-28 the page of
   one assignment, `/review/[assignmentId]` (`ra.`, 53 sentences and a
   54th on 2026-11-29 for a reviewer who is no longer verified,
-  unreviewed), except the two panels it shares with the staff pages,
-  which are marked as English there. Also on 2026-11-28, the top of
+  unreviewed), and since 2026-11-30 the two panels it shares with the
+  staff pages as well (`vpan.`, below). Also on 2026-11-28, the top of
   the staff console, `/admin`: what is waiting, the queues, what a new
   platform still needs, the headings and the name of every staff screen
   (`staff.`, 89 sentences, unreviewed), and then the sentence beside
@@ -730,13 +730,22 @@ written: not a held draft, nothing.
   from the Persian by substituting words, and looked at less than any
   other).
   And the page that gives a course to a reviewer, `/admin/reviews`
-  (`rasg.`, 53 sentences, unreviewed; sentences about an approval set
+  (`rasg.`, 52 sentences, unreviewed; sentences about an approval set
   aside, about a published course staying published until staff take it
   down, about who may not review what, and about what to do when nobody
   knows whether a review was assigned).
+  And, on 2026-11-30, the two panels under a version of a course (`vpan.`,
+  101 sentences, unreviewed): what the version needs before it can
+  publish, what was checked and what changed in it, on `/admin/reviews`
+  and `/review/[assignmentId]`. They are sentences about a waiver, about
+  who may review a subject and about a change in a course's religious
+  content; the words for "waive" in the Turkic languages, Tajik,
+  Afrikaans and Filipino are the ones a speaker should look at first.
+  The teacher's course page, `/teach/[courseId]`, shows the same panels
+  in English because that whole page is still English.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3696 sentences shown, 5.19%, and prints 5% where it
-  printed 6% (3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 3848 sentences shown, 4.99%, and prints 5% where it
+  printed 6% (3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of

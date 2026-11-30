@@ -4,18 +4,14 @@ import test from 'node:test';
 
 import {
   CHANGE_CLASSES,
-  CHANGE_CLASS_LABEL,
   MATERIAL_CHANGE_CLASSES,
   MAX_APPROVALS,
-  REQUIREMENT_STATUS_LABEL,
+  REQUIREMENT_STATUSES,
   RISK_LEVELS,
-  RISK_LEVEL_LABEL,
-  TECHNICAL_CHECK_LABEL,
   TECHNICAL_CHECK_TYPES,
   assessContentChange,
   countAuthorisedReviewers,
   fetchVersionReviewState,
-  mapRequirementError,
   recordTechnicalCheck,
   recountRequirements,
   requireReview,
@@ -25,6 +21,8 @@ import {
   validateWaiverInput,
   waiveReviewRequirement,
 } from './review-requirements.ts';
+import { CHANGE_CLASS_KEY, REQUIREMENT_STATUS_KEY, RISK_LEVEL_KEY, TECHNICAL_CHECK_KEY } from './version-panels.ts';
+import { en } from './i18n/messages/en.ts';
 
 // ---------------------------------------------------------------------------
 // What a version needs before it can publish.
@@ -100,18 +98,19 @@ function stubState(specs: Record<string, { data: unknown; error?: { message: str
   };
 }
 
-test('every vocabulary has a label, because a panel prints it', () => {
-  for (const status of ['open', 'satisfied', 'waived'] as const) {
-    assert.ok(REQUIREMENT_STATUS_LABEL[status], `${status} has no label`);
+test('every vocabulary has a sentence in the catalogue, because a panel prints it', () => {
+  const said = en as Record<string, string>;
+  for (const status of REQUIREMENT_STATUSES) {
+    assert.ok(said[REQUIREMENT_STATUS_KEY[status]], `${status} has no sentence`);
   }
   for (const type of TECHNICAL_CHECK_TYPES) {
-    assert.ok(TECHNICAL_CHECK_LABEL[type], `${type} has no label`);
+    assert.ok(said[TECHNICAL_CHECK_KEY[type]], `${type} has no sentence`);
   }
   for (const change of CHANGE_CLASSES) {
-    assert.ok(CHANGE_CLASS_LABEL[change], `${change} has no label`);
+    assert.ok(said[CHANGE_CLASS_KEY[change]], `${change} has no sentence`);
   }
   for (const risk of RISK_LEVELS) {
-    assert.ok(RISK_LEVEL_LABEL[risk], `${risk} has no label`);
+    assert.ok(said[RISK_LEVEL_KEY[risk]], `${risk} has no sentence`);
   }
 });
 
@@ -126,15 +125,17 @@ test('the material changes are the two the constraint will not let be minor', ()
 });
 
 test('a requirement needs a subject, a scope, and a count that can be met', () => {
-  assert.equal(validateRequirementInput({}).ok, false);
-  assert.equal(validateRequirementInput({ subjectAreaId: 'quran', scope: 'scholarly', count: 1 }).ok, false,
+  // No subject is something a person at the form can put right, and is named.
+  assert.deepEqual(validateRequirementInput({}), { ok: false, code: 'subject' });
+  assert.deepEqual(validateRequirementInput({ subjectAreaId: 'quran', scope: 'scholarly', count: 1 }), { ok: false, code: 'subject' },
     'a subject code was accepted where an id is needed');
-  assert.equal(validateRequirementInput({ subjectAreaId: SUBJECT, scope: 'both', count: 1 }).ok, false);
+  // A third kind of review is not something the form can send.
+  assert.deepEqual(validateRequirementInput({ subjectAreaId: SUBJECT, scope: 'both', count: 1 }), { ok: false, code: 'refused' });
 
   for (const count of [0, -1, 1.5, NaN, 'abc', MAX_APPROVALS + 1]) {
     const refused = validateRequirementInput({ subjectAreaId: SUBJECT, scope: 'scholarly', count });
     assert.equal(refused.ok, false, `${count} approvals was accepted`);
-    if (!refused.ok) assert.match(refused.message, new RegExp(`between 1 and ${MAX_APPROVALS}`));
+    if (!refused.ok) assert.equal(refused.code, 'count');
   }
 
   const asked = validateRequirementInput({ subjectAreaId: SUBJECT, scope: 'technical', count: '2' });
@@ -146,9 +147,9 @@ test('a requirement needs a subject, a scope, and a count that can be met', () =
 });
 
 test('a waiver without a reason is not a waiver', () => {
-  assert.equal(validateWaiverInput({}).ok, false);
-  assert.equal(validateWaiverInput({ reason: '   ' }).ok, false);
-  assert.equal(validateWaiverInput({ reason: 'x'.repeat(2001) }).ok, false);
+  assert.deepEqual(validateWaiverInput({}), { ok: false, code: 'reason' });
+  assert.deepEqual(validateWaiverInput({ reason: '   ' }), { ok: false, code: 'reason' });
+  assert.deepEqual(validateWaiverInput({ reason: 'x'.repeat(2001) }), { ok: false, code: 'reason' });
   assert.deepEqual(validateWaiverInput({ reason: '  No reviewer holds this subject.  ' }),
     { ok: true, value: { reason: 'No reviewer holds this subject.' } });
 });
@@ -161,19 +162,20 @@ test('a check has to say whether it passed', () => {
 
   assert.deepEqual(validateTechnicalCheckInput({ checkType: 'media_plays', passed: false, evidence: '  ' }),
     { ok: true, value: { checkType: 'media_plays', passed: false, evidence: null } });
-  assert.equal(validateTechnicalCheckInput({
+  assert.deepEqual(validateTechnicalCheckInput({
     checkType: 'media_plays', passed: true, evidence: 'x'.repeat(2001),
-  }).ok, false);
+  }), { ok: false, code: 'evidence' });
 });
 
-test('a doctrinal change cannot be classified as minor, and the form says why', () => {
+test('a doctrinal change cannot be classified as minor', () => {
   for (const change of MATERIAL_CHANGE_CLASSES) {
     for (const risk of ['low', 'medium'] as const) {
       const refused = validateChangeAssessmentInput({
         changeClass: change, riskLevel: risk, requiresReReview: true, rationale: 'Because.',
       });
       assert.equal(refused.ok, false, `${change} at ${risk} risk was accepted`);
-      if (!refused.ok) assert.match(refused.message, /never low risk/);
+      // The form sets and locks the two fields: a request that says otherwise did not come from it.
+      if (!refused.ok) assert.equal(refused.code, 'refused');
     }
     const skipping = validateChangeAssessmentInput({
       changeClass: change, riskLevel: 'high', requiresReReview: false, rationale: 'Because.',
@@ -200,9 +202,12 @@ test('a doctrinal change cannot be classified as minor, and the form says why', 
     },
   });
 
-  assert.equal(validateChangeAssessmentInput({
+  assert.deepEqual(validateChangeAssessmentInput({
     changeClass: 'structural', riskLevel: 'high', requiresReReview: true, rationale: '   ',
-  }).ok, false);
+  }), { ok: false, code: 'rationale' });
+  assert.deepEqual(validateChangeAssessmentInput({
+    changeClass: 'structural', riskLevel: 'high', requiresReReview: true, rationale: 'x'.repeat(2001),
+  }), { ok: false, code: 'rationale' });
   assert.equal(validateChangeAssessmentInput({
     changeClass: 'cosmetic', riskLevel: 'low', requiresReReview: false, rationale: 'x',
   }).ok, false);
@@ -272,29 +277,56 @@ test('nobody sends an actor, and a refusal made here never costs a round trip', 
   assert.equal(stub.rpcCalls.length, before, 'a form the database would refuse was sent anyway');
 });
 
-test('the database’s own sentences come through, and a policy error does not', () => {
-  const governance = mapRequirementError({ message: 'only a governance admin may waive a review requirement' });
-  if (!governance.ok) {
-    assert.equal(governance.code, 'forbidden');
-    assert.match(governance.message, /only a governance admin/i);
-  }
-  const author = mapRequirementError({
-    message: 'only the author of this version, or governance staff, may say what it needs reviewed',
-  });
-  if (!author.ok) assert.equal(author.code, 'forbidden');
+test('what came of an action is said by name, and the database’s sentence is never handed on', async () => {
+  const logged: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => { logged.push(args.map(String).join(' ')); };
+  try {
+    const answered = async (spec: Record<string, { data: unknown; error?: { message: string; code?: string } }>) => stubState(spec).client;
 
-  const policy = mapRequirementError({
-    message: 'new row violates row-level security policy for table "content_review_requirements"',
-  });
-  if (!policy.ok) {
-    assert.equal(policy.code, 'forbidden');
-    assert.equal(policy.message, 'That is not yours to decide.');
-  }
+    // Written and open; written and already met; written and open again.
+    const open = await requireReview(await answered({ 'rpc:require_review': { data: { requirementId: 'r-1', status: 'open', reopened: false } } }),
+      { courseVersionId: VERSION, subjectAreaId: SUBJECT, scope: 'scholarly', count: 1 });
+    assert.ok(open.ok && open.value.note === 'required');
+    const met = await requireReview(await answered({ 'rpc:require_review': { data: { requirementId: 'r-1', status: 'satisfied', reopened: true, note: 'the approvals this needed are already recorded' } } }),
+      { courseVersionId: VERSION, subjectAreaId: SUBJECT, scope: 'scholarly', count: 1 });
+    assert.ok(met.ok && met.value.note === 'requiredMet');
+    assert.equal(JSON.stringify(met).includes('already recorded'), false, 'the database’s note was handed on');
+    const again = await requireReview(await answered({ 'rpc:require_review': { data: { requirementId: 'r-1', status: 'open', reopened: true } } }),
+      { courseVersionId: VERSION, subjectAreaId: SUBJECT, scope: 'scholarly', count: 3 });
+    assert.ok(again.ok && again.value.note === 'reopened');
 
-  const constraint = mapRequirementError({ message: 'a doctrinal change is never low risk' });
-  if (!constraint.ok) {
-    assert.equal(constraint.code, 'rejected');
-    assert.match(constraint.message, /doctrinal/i);
+    const waived = await waiveReviewRequirement(await answered({ 'rpc:waive_review_requirement': { data: { requirementId: 'r-1', status: 'waived', changed: true } } }),
+      { requirementId: 'r-1', reason: 'No reviewer holds it.' });
+    assert.ok(waived.ok && waived.value.note === 'waived');
+    const already = await waiveReviewRequirement(await answered({ 'rpc:waive_review_requirement': { data: { requirementId: 'r-1', status: 'waived', changed: false, note: 'this requirement is already waived' } } }),
+      { requirementId: 'r-1', reason: 'No reviewer holds it.' });
+    assert.ok(already.ok && already.value.note === 'waivedAlready');
+
+    const counted = await recountRequirements(await answered({ 'rpc:refresh_review_requirements': { data: { satisfiedNow: 2, stillOpen: 1 } } }), VERSION);
+    assert.deepEqual(counted, { ok: true, value: { satisfiedNow: 2, stillOpen: 1, note: 'recounted' } });
+
+    // A refusal the name already says is not logged; one it does not say is, with the database's sentence.
+    const notYours = await waiveReviewRequirement(await answered({ 'rpc:waive_review_requirement': { data: null, error: { message: 'only a governance admin may waive a review requirement', code: '42501' } } }),
+      { requirementId: 'r-1', reason: 'No reviewer holds it.' });
+    assert.deepEqual(notYours, { ok: false, code: 'notYours' });
+    assert.equal(logged.length, 0);
+    const refused = await assessContentChange(await answered({ 'rpc:assess_content_change': { data: null, error: { message: 'version 7f1e is not another version of the same course', code: '23514' } } }),
+      { courseVersionId: VERSION, changeClass: 'structural', riskLevel: 'high', requiresReReview: true, rationale: 'Moved.', fromVersionId: VERSION });
+    assert.deepEqual(refused, { ok: false, code: 'refused' });
+    assert.equal(logged.length, 1);
+    assert.match(logged[0] ?? '', /a classification was refused: version 7f1e is not another version/u);
+
+    // An answer with no state is not an answer from the database: nobody can say.
+    const gateway = await recordTechnicalCheck(await answered({ 'rpc:record_technical_check': { data: null, error: { message: 'upstream connect error' } } }),
+      { courseVersionId: VERSION, checkType: 'media_plays', passed: true });
+    assert.deepEqual(gateway, { ok: false, code: 'unsure' });
+
+    // A request that could not be made at all is not thrown at the route.
+    const thrown = await recountRequirements({ rpc: () => Promise.reject(new Error('socket hang up')) } as never, VERSION);
+    assert.deepEqual(thrown, { ok: false, code: 'unsure' });
+  } finally {
+    console.error = original;
   }
 });
 
@@ -392,7 +424,8 @@ test('the panel shows the recount, not a second opinion', async () => {
     'a waived requirement counted reviewers who can no longer close it');
 
   assert.equal(state.openRequirements, 1);
-  assert.match(state.blockedBecause ?? '', /no reviewer authorised for that subject/);
+  assert.equal(state.unstaffedRequirements, 1, 'the one open requirement nobody can close was not counted');
+  assert.equal(JSON.stringify(state).includes('still open'), false, 'the library made a sentence of its own');
 
   assert.equal(stub.rpcCalls[0]?.fn, 'refresh_review_requirements');
 });
@@ -418,9 +451,10 @@ test('approvals set aside by a suspension are counted for the version asked abou
 
 test('the panel says an approval was set aside only when there is one, and says what that means', () => {
   const panel = readFileSync(new URL('../app/_shared/requirement-panel.tsx', import.meta.url), 'utf8');
-  assert.match(panel, /approvalsSetAside !== null && approvalsSetAside > 0 && \(\s*<div className="notice warn" data-approvals-set-aside=\{approvalsSetAside\}>/u);
-  assert.match(panel, /One approval of this version was set aside because the reviewer who gave it was suspended\./u);
-  assert.match(panel, /stays set aside if\s+the reviewer is reinstated: the version needs a fresh review by another reviewer\./u);
+  assert.match(panel, /approvalsSetAside !== null && approvalsSetAside > 0 && \(\s*<div className="notice warn" data-approvals-set-aside=\{approvalsSetAside\}>\s*\{fill\(words\.setAside, \{ count: n\(approvalsSetAside\) \}\)\}/u);
+  const said = (en as Record<string, string>)['vpan.needSetAside'] ?? '';
+  assert.match(said, /^Approvals of this version set aside because the reviewer who gave them was suspended: \{count\}\./u);
+  assert.match(said, /stays set aside if the reviewer is reinstated: the version needs a fresh review by another reviewer\.$/u);
   // Each page that shows the panel hands it the count.
   for (const [path, from] of [
     ['../app/admin/reviews/page.tsx', 'state'],
@@ -458,9 +492,20 @@ test('a recount that fails is reported rather than guessed', async () => {
     },
   });
 
-  const state = await fetchVersionReviewState(stub.client, VERSION);
+  const logged: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => { logged.push(args.map(String).join(' ')); };
+  let state: Awaited<ReturnType<typeof fetchVersionReviewState>>;
+  try {
+    state = await fetchVersionReviewState(stub.client, VERSION);
+  } finally {
+    console.error = original;
+  }
 
-  assert.match(state.recountError ?? '', /permission denied/);
+  // The panel is told that it failed; why is the database's sentence, and stays in the log.
+  assert.equal(state.recountFailed, true);
+  assert.equal(JSON.stringify(state).includes('permission denied'), false, 'the database’s sentence was handed to the page');
+  assert.match(logged.join('\n'), /the recount of version .* failed: permission denied/u);
   assert.equal(state.requirements.length, 3, 'the rows were dropped because the recount failed');
   assert.equal(state.requirements[0]?.status, 'open',
     'a status was invented when the recount could not be read');
@@ -481,7 +526,8 @@ test('a version with nothing open says so, and asks nothing for a column list', 
 
   const state = await fetchVersionReviewState(stub.client, VERSION);
 
-  assert.equal(state.blockedBecause, null);
+  assert.equal(state.recountFailed, false);
+  assert.equal(state.unstaffedRequirements, 0);
   assert.equal(state.openRequirements, 0);
   assert.equal(state.latestChecks.length, 0);
   assert.equal(/\*/.test(stub.selects()), false, 'a column list asked for everything');

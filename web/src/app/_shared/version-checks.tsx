@@ -2,24 +2,31 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { fill, formatDateTime, formatNumber } from '@/lib/i18n/format';
+import type { LocaleCode } from '@/lib/i18n/locales';
+import type { ChangeAssessment, TechnicalCheck } from '@/lib/review-requirements';
 import {
   CHANGE_CLASSES,
-  CHANGE_CLASS_LABEL,
+  CHECK_EVIDENCE_MAX,
   MATERIAL_CHANGE_CLASSES,
+  RATIONALE_MAX,
   RISK_LEVELS,
-  RISK_LEVEL_LABEL,
-  TECHNICAL_CHECK_LABEL,
   TECHNICAL_CHECK_TYPES,
+  panelOutcomeOf,
   validateChangeAssessmentInput,
   validateTechnicalCheckInput,
-  type ChangeAssessment,
-  type TechnicalCheck,
-} from '@/lib/review-requirements';
+  type ChangeClass,
+  type ChecksWords,
+  type PanelDone,
+  type PanelRefusal,
+  type RiskLevel,
+  type TechnicalCheckType,
+} from '@/lib/version-panels';
 
 /**
  * The checks an author or a reviewer performs, and the classification of what changed.
  *
- * Neither of these gates publication, and both panels say so. A technical check is a
+ * Neither of these gates publication, and the first panel says so. A technical check is a
  * record that somebody looked — `record_technical_check()` never touches the
  * publication gate, and the table's own comment is that it is never a substitute for
  * scholarly approval. A change assessment is what tells the next reader whether this
@@ -29,6 +36,15 @@ import {
  * Both are append-only. A re-check is a second row and a reclassification sits beside
  * the first one, so the panel shows the latest of each kind and keeps the history
  * behind a fold rather than pretending the earlier answer did not happen.
+ *
+ * It carries no sentence of its own: the page hands it `words` in the
+ * reader's language (until 2026-11-30 it was English for every reader, and
+ * printed the database's sentence when it was refused). A moment is written
+ * the reader's language's way, in UTC and saying so, the same on the server
+ * and in the browser. A kind of check, a kind of change or a risk this file
+ * does not know is shown as the database holds it, left to right. A person's
+ * name, the evidence and the reason are somebody's own words, each shown as
+ * written in its own direction.
  */
 export function VersionChecks({
   versionId,
@@ -38,6 +54,7 @@ export function VersionChecks({
   versions,
   canCheck,
   canAssess,
+  words,
 }: {
   versionId: string;
   latestChecks: TechnicalCheck[];
@@ -46,55 +63,71 @@ export function VersionChecks({
   versions: Array<{ id: string; versionNumber: number }>;
   canCheck: boolean;
   canAssess: boolean;
+  words: ChecksWords;
 }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [refusal, setRefusal] = useState<PanelRefusal | null>(null);
+  const [done, setDone] = useState<PanelDone | null>(null);
 
-  const [checkType, setCheckType] = useState<string>(TECHNICAL_CHECK_TYPES[0] ?? '');
+  const [checkType, setCheckType] = useState<TechnicalCheckType>(TECHNICAL_CHECK_TYPES[0]);
   const [passed, setPassed] = useState(true);
   const [evidence, setEvidence] = useState('');
 
-  const [changeClass, setChangeClass] = useState<string>(CHANGE_CLASSES[0] ?? '');
-  const [riskLevel, setRiskLevel] = useState<string>('low');
+  const [changeClass, setChangeClass] = useState<ChangeClass>(CHANGE_CLASSES[0]);
+  const [riskLevel, setRiskLevel] = useState<RiskLevel>('low');
   const [requiresReReview, setRequiresReReview] = useState(true);
   const [rationale, setRationale] = useState('');
   const [fromVersionId, setFromVersionId] = useState('');
 
+  const code = words.code as LocaleCode;
+  const n = (value: number) => formatNumber(code, value);
+  const when = (iso: string | null) => (iso ? formatDateTime(code, iso, 'UTC') : '');
+
   // A material change cannot be low risk and cannot skip re-review, so the form stops
   // offering the combination rather than letting it be refused.
-  const material = MATERIAL_CHANGE_CLASSES.includes(changeClass as never);
+  const material = MATERIAL_CHANGE_CLASSES.includes(changeClass);
 
-  async function post(payload: Record<string, unknown>, fallback: string) {
+  /** True when it was done. A reply nobody can read is not a refusal: nobody can say. */
+  async function post(payload: Record<string, unknown>): Promise<boolean> {
+    if (busy) return false;
     setBusy(true);
-    setError(null);
-    const res = await fetch('/api/review/requirements', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const json = (await res.json().catch(() => null)) as
-      | { ok: boolean; message?: string }
-      | null;
+    setRefusal(null);
+    setDone(null);
+    let outcome: ReturnType<typeof panelOutcomeOf>;
+    try {
+      const res = await fetch('/api/review/requirements', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      outcome = panelOutcomeOf(res.status, await res.json().catch(() => null));
+    } catch {
+      outcome = { ok: false, code: 'unsure' };
+    }
     setBusy(false);
 
-    if (!json?.ok) {
-      setError(json?.message ?? fallback);
-      return;
+    if (!outcome.ok) {
+      setRefusal(outcome.code);
+      // What is shown may no longer be what is there.
+      if (outcome.code === 'unsure' || outcome.code === 'gone') startTransition(() => router.refresh());
+      return false;
     }
+    setDone(outcome);
     startTransition(() => router.refresh());
+    return true;
   }
 
   async function submitCheck() {
     const checked = validateTechnicalCheckInput({ checkType, passed, evidence });
     if (!checked.ok) {
-      setError(checked.message);
+      setDone(null);
+      setRefusal(checked.code);
       return;
     }
-    await post({ action: 'check', courseVersionId: versionId, ...checked.value },
-      'Could not record that check.');
-    setEvidence('');
+    // What was typed stays in the field until it is known to be stored.
+    if (await post({ action: 'check', courseVersionId: versionId, ...checked.value })) setEvidence('');
   }
 
   async function submitAssessment() {
@@ -102,88 +135,96 @@ export function VersionChecks({
       changeClass, riskLevel, requiresReReview, rationale, fromVersionId,
     });
     if (!checked.ok) {
-      setError(checked.message);
+      setDone(null);
+      setRefusal(checked.code);
       return;
     }
-    await post({ action: 'assess', courseVersionId: versionId, ...checked.value },
-      'Could not record that assessment.');
-    setRationale('');
+    if (await post({ action: 'assess', courseVersionId: versionId, ...checked.value })) setRationale('');
   }
 
   const earlier = versions.filter((v) => v.id !== versionId);
 
+  /** A kind as the reader's language names it, or as the database holds it when this file does not know it. */
+  const kindOf = <K extends string>(known: readonly K[], said: Record<K, string>, value: string) => {
+    const name = known.find((k) => k === value);
+    return name ? <span>{said[name]}</span> : <bdi dir="ltr">{value}</bdi>;
+  };
+
+  const checkRow = (c: TechnicalCheck) => (
+    <li key={c.id} data-vpan-check={c.passed ? 'passed' : 'failed'}>
+      <span className="panel-facts">
+        {kindOf(TECHNICAL_CHECK_TYPES, words.checks, c.checkType)}
+        {c.performedByName ? <bdi>{c.performedByName}</bdi> : null}
+        {when(c.performedAt) ? <span>{when(c.performedAt)}</span> : null}
+        {c.evidence ? <bdi>{c.evidence}</bdi> : null}
+      </span>
+      <span className={`badge ${c.passed ? 'ok' : 'warn'}`}>
+        {c.passed ? words.passed : words.failed}
+      </span>
+    </li>
+  );
+
   return (
-    <div className="stack">
+    <div className="stack" data-vpan="checks">
       <div className="card">
         <div className="outline-h" style={{ marginTop: 0 }}>
-          <h3 style={{ margin: 0 }}>Checks on this version</h3>
-          <span className={`badge ${latestChecks.some((c) => !c.passed) ? 'warn' : 'neutral'}`}>
-            {latestChecks.filter((c) => c.passed).length}/{latestChecks.length} passed
-          </span>
+          <h3 style={{ margin: 0 }}>{words.title}</h3>
+          {/* Nothing checked is said below, in a sentence: it is not also counted as nought of nought. */}
+          {latestChecks.length > 0 && (
+            <span className={`badge ${latestChecks.some((c) => !c.passed) ? 'warn' : 'neutral'}`}>
+              {fill(words.passedOf, { passed: n(latestChecks.filter((c) => c.passed).length), all: n(latestChecks.length) })}
+            </span>
+          )}
         </div>
 
         {latestChecks.length === 0 ? (
-          <p className="empty">Nothing checked yet.</p>
+          <p className="empty" data-vpan-checks="0">{words.none}</p>
         ) : (
-          <ul className="lessons">
-            {latestChecks.map((c) => (
-              <li key={c.id}>
-                <span>
-                  {TECHNICAL_CHECK_LABEL[c.checkType as keyof typeof TECHNICAL_CHECK_LABEL] ?? c.checkType}
-                  {c.performedByName ? ` · ${c.performedByName}` : ''}
-                  {c.performedAt ? ` · ${new Date(c.performedAt).toLocaleDateString()}` : ''}
-                  {c.evidence ? ` · ${c.evidence}` : ''}
-                </span>
-                <span className={`badge ${c.passed ? 'ok' : 'warn'}`}>
-                  {c.passed ? 'Passed' : 'Failed'}
-                </span>
-              </li>
-            ))}
+          <ul className="lessons" data-vpan-checks={latestChecks.length}>
+            {latestChecks.map(checkRow)}
           </ul>
         )}
 
-        <p className="meta">
-          A failed check does not stop this version publishing and is not a review. It
-          is what a reviewer reads before deciding, and the record that somebody looked.
-        </p>
+        <p className="meta">{words.lede}</p>
 
         {canCheck && (
-          <details>
+          <details data-vpan-record-check>
             <summary style={{ cursor: 'pointer', color: 'var(--green-700, #176b45)' }}>
-              Record a check
+              {words.summary}
             </summary>
             <div className="stack" style={{ marginTop: '0.75rem' }}>
               <div className="row" style={{ flexWrap: 'wrap' }}>
                 <select
                   value={checkType}
-                  onChange={(e) => setCheckType(e.target.value)}
-                  aria-label="Which check"
+                  onChange={(e) => setCheckType(TECHNICAL_CHECK_TYPES.find((t) => t === e.target.value) ?? TECHNICAL_CHECK_TYPES[0])}
+                  aria-label={words.which}
                 >
                   {TECHNICAL_CHECK_TYPES.map((t) => (
-                    <option key={t} value={t}>{TECHNICAL_CHECK_LABEL[t]}</option>
+                    <option key={t} value={t}>{words.checks[t]}</option>
                   ))}
                 </select>
                 <select
                   value={passed ? 'passed' : 'failed'}
                   onChange={(e) => setPassed(e.target.value === 'passed')}
-                  aria-label="Did it pass"
+                  aria-label={words.didPass}
                 >
-                  <option value="passed">Passed</option>
-                  <option value="failed">Failed</option>
+                  <option value="passed">{words.passed}</option>
+                  <option value="failed">{words.failed}</option>
                 </select>
               </div>
               <textarea
                 value={evidence}
                 onChange={(e) => setEvidence(e.target.value)}
                 rows={2}
-                placeholder="What you looked at, and what you saw (optional)"
-                aria-label="Evidence for the check"
-                maxLength={2000}
+                placeholder={words.evidencePlaceholder}
+                aria-label={words.evidenceLabel}
+                maxLength={CHECK_EVIDENCE_MAX}
+                dir="auto"
                 style={{ width: '100%' }}
               />
               <div>
                 <button type="button" className="btn secondary" disabled={busy} onClick={submitCheck}>
-                  {busy ? 'Recording…' : 'Record the check'}
+                  {busy ? words.working : words.submit}
                 </button>
               </div>
             </div>
@@ -191,24 +232,12 @@ export function VersionChecks({
         )}
 
         {checks.length > latestChecks.length && (
-          <details>
+          <details data-vpan-all-checks={checks.length}>
             <summary style={{ cursor: 'pointer', color: 'var(--green-700, #176b45)' }}>
-              All {checks.length} checks, including the ones a later check replaced
+              {fill(words.all, { count: n(checks.length) })}
             </summary>
             <ul className="lessons" style={{ marginTop: '0.5rem' }}>
-              {checks.map((c) => (
-                <li key={c.id}>
-                  <span>
-                    {TECHNICAL_CHECK_LABEL[c.checkType as keyof typeof TECHNICAL_CHECK_LABEL] ?? c.checkType}
-                    {c.performedByName ? ` · ${c.performedByName}` : ''}
-                    {c.performedAt ? ` · ${new Date(c.performedAt).toLocaleString()}` : ''}
-                    {c.evidence ? ` · ${c.evidence}` : ''}
-                  </span>
-                  <span className={`badge ${c.passed ? 'ok' : 'warn'}`}>
-                    {c.passed ? 'Passed' : 'Failed'}
-                  </span>
-                </li>
-              ))}
+              {checks.map(checkRow)}
             </ul>
           </details>
         )}
@@ -216,30 +245,28 @@ export function VersionChecks({
 
       <div className="card">
         <div className="outline-h" style={{ marginTop: 0 }}>
-          <h3 style={{ margin: 0 }}>What changed in this version</h3>
-          <span className="badge neutral">{assessments.length}</span>
+          <h3 style={{ margin: 0 }}>{words.changedTitle}</h3>
+          <span className="badge neutral">{n(assessments.length)}</span>
         </div>
 
         {assessments.length === 0 ? (
-          <p className="empty">
-            No classification yet. {canAssess
-              ? 'Say what changed and whether it needs a fresh review — it is what the next reviewer reads first.'
-              : 'The author or governance staff classifies a change.'}
+          <p className="empty" data-vpan-changes="0">
+            {words.changedNone}
+            {canAssess ? ` ${words.changedNoneAuthor}` : ''}
           </p>
         ) : (
-          <ul className="lessons">
+          <ul className="lessons" data-vpan-changes={assessments.length}>
             {assessments.map((a) => (
-              <li key={a.id}>
-                <span>
-                  {CHANGE_CLASS_LABEL[a.changeClass as keyof typeof CHANGE_CLASS_LABEL] ?? a.changeClass}
-                  {' · '}{RISK_LEVEL_LABEL[a.riskLevel as keyof typeof RISK_LEVEL_LABEL] ?? a.riskLevel} risk
-                  {' · '}{a.requiresReReview ? 'needs a fresh review' : 'does not need a fresh review'}
-                  {a.assessedByName ? ` · ${a.assessedByName}` : ''}
-                  {a.assessedAt ? ` · ${new Date(a.assessedAt).toLocaleDateString()}` : ''}
-                  {` · ${a.rationale}`}
+              <li key={a.id} data-vpan-change={a.requiresReReview ? 'review' : 'none'}>
+                <span className="panel-facts">
+                  {kindOf(CHANGE_CLASSES, words.classes, a.changeClass)}
+                  {kindOf(RISK_LEVELS, words.risks, a.riskLevel)}
+                  {a.assessedByName ? <bdi>{a.assessedByName}</bdi> : null}
+                  {when(a.assessedAt) ? <span>{when(a.assessedAt)}</span> : null}
+                  <bdi>{a.rationale}</bdi>
                 </span>
                 <span className={`badge ${a.riskLevel === 'critical' || a.riskLevel === 'high' ? 'warn' : 'neutral'}`}>
-                  {a.requiresReReview ? 'Re-review' : 'No re-review'}
+                  {a.requiresReReview ? words.needsReview : words.noReview}
                 </span>
               </li>
             ))}
@@ -247,35 +274,36 @@ export function VersionChecks({
         )}
 
         {canAssess && (
-          <details>
+          <details data-vpan-classify>
             <summary style={{ cursor: 'pointer', color: 'var(--green-700, #176b45)' }}>
-              Classify what changed
+              {words.classifySummary}
             </summary>
             <div className="stack" style={{ marginTop: '0.75rem' }}>
               <div className="row" style={{ flexWrap: 'wrap' }}>
                 <select
                   value={changeClass}
                   onChange={(e) => {
-                    setChangeClass(e.target.value);
-                    if (MATERIAL_CHANGE_CLASSES.includes(e.target.value as never)) {
+                    const chosen = CHANGE_CLASSES.find((c) => c === e.target.value) ?? CHANGE_CLASSES[0];
+                    setChangeClass(chosen);
+                    if (MATERIAL_CHANGE_CLASSES.includes(chosen)) {
                       setRiskLevel('high');
                       setRequiresReReview(true);
                     }
                   }}
-                  aria-label="What kind of change"
+                  aria-label={words.kind}
                 >
                   {CHANGE_CLASSES.map((c) => (
-                    <option key={c} value={c}>{CHANGE_CLASS_LABEL[c]}</option>
+                    <option key={c} value={c}>{words.classes[c]}</option>
                   ))}
                 </select>
                 <select
                   value={riskLevel}
-                  onChange={(e) => setRiskLevel(e.target.value)}
-                  aria-label="How risky"
+                  onChange={(e) => setRiskLevel(RISK_LEVELS.find((r) => r === e.target.value) ?? 'high')}
+                  aria-label={words.risk}
                   disabled={material}
                 >
                   {RISK_LEVELS.map((r) => (
-                    <option key={r} value={r}>{RISK_LEVEL_LABEL[r]}</option>
+                    <option key={r} value={r}>{words.risks[r]}</option>
                   ))}
                 </select>
                 <label className="row" style={{ gap: '0.35rem' }}>
@@ -285,43 +313,39 @@ export function VersionChecks({
                     disabled={material}
                     onChange={(e) => setRequiresReReview(e.target.checked)}
                   />
-                  <span className="meta">Needs a fresh review</span>
+                  <span className="meta">{words.needsReview}</span>
                 </label>
                 {earlier.length > 0 && (
                   <select
                     value={fromVersionId}
                     onChange={(e) => setFromVersionId(e.target.value)}
-                    aria-label="The version this came from"
+                    aria-label={words.from}
                   >
-                    <option value="">Not copied from another version</option>
+                    <option value="">{words.fromNone}</option>
                     {earlier.map((v) => (
-                      <option key={v.id} value={v.id}>Version {v.versionNumber}</option>
+                      <option key={v.id} value={v.id}>{fill(words.version, { number: n(v.versionNumber) })}</option>
                     ))}
                   </select>
                 )}
               </div>
 
               {material && (
-                <p className="meta" style={{ marginTop: 0 }}>
-                  A {CHANGE_CLASS_LABEL[changeClass as keyof typeof CHANGE_CLASS_LABEL].toLowerCase()} is
-                  never low risk and always needs a fresh review, so those two are set
-                  and locked. The database refuses the combination as well; the form
-                  simply does not offer it.
-                </p>
+                <p className="meta" style={{ marginTop: 0 }} data-vpan-material>{words.material}</p>
               )}
 
               <textarea
                 value={rationale}
                 onChange={(e) => setRationale(e.target.value)}
                 rows={3}
-                placeholder="What changed, in your own words"
-                aria-label="Why it is classified this way"
-                maxLength={2000}
+                placeholder={words.rationalePlaceholder}
+                aria-label={words.rationaleLabel}
+                maxLength={RATIONALE_MAX}
+                dir="auto"
                 style={{ width: '100%' }}
               />
               <div>
                 <button type="button" className="btn secondary" disabled={busy} onClick={submitAssessment}>
-                  {busy ? 'Recording…' : 'Record the classification'}
+                  {busy ? words.working : words.classifySubmit}
                 </button>
               </div>
             </div>
@@ -329,7 +353,16 @@ export function VersionChecks({
         )}
       </div>
 
-      {error && <p className="danger" style={{ fontSize: '0.9rem' }} role="alert">{error}</p>}
+      {refusal && (
+        <p className="danger" style={{ fontSize: '0.9rem' }} role="alert" data-vpan-refusal={refusal}>
+          {words.refusals[refusal]}
+        </p>
+      )}
+      {done && (
+        <p className="muted" style={{ fontSize: '0.9rem' }} role="status" data-vpan-done={done.note}>
+          {fill(words.notes[done.note], { met: n(done.met), open: n(done.open) })}
+        </p>
+      )}
     </div>
   );
 }

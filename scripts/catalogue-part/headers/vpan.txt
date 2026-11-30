@@ -1,0 +1,61 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The two panels under a version of a course: what it needs before it can
+ * publish (the requirements, who could close them, waiving one, the
+ * recount, writing one down) and what has been checked and classified on it
+ * (the technical checks, recording one, what changed since the version it
+ * came from, classifying that). One pair of panels, shown on three pages:
+ * `/admin/reviews`, `/review/[assignmentId]` and `/teach/[courseId]`.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the staff
+ * pages. **Written by the people who built the site and read by no
+ * speaker.** Several of these sentences say what somebody can rely on: that
+ * a waiver lets a version publish without the review that was asked for and
+ * is stored under the name of whoever gave it, that an approval set aside
+ * no longer counts and stays set aside, that a failed check does not stop a
+ * version publishing, that a change to what a course teaches about the
+ * religion is never low risk, and what to do when nobody can say whether
+ * something was recorded. A wrong one misdescribes a rule. Nothing here
+ * enforces any of it: the database and the route decide, whatever the
+ * sentence says.
+ *
+ * "Doctrinal" is said in every language as a change to the religious
+ * content, and not with the word for creed: the class covers a ruling as
+ * much as a belief, and the narrower word would tell an author that a
+ * changed ruling is some other kind of change. To "waive" is said with each
+ * language's word for setting a requirement aside in writing; in several
+ * (Turkish, Uzbek, Kazakh, Kyrgyz, Azerbaijani, Tajik, Turkmen, Afrikaans)
+ * that is the verb for giving something up, which a speaker may find odd
+ * for a requirement and should look at first.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}`, `{have}`, `{need}`, `{met}`, `{open}`, `{min}`,
+ * `{max}`, `{passed}`, `{all}` and `{number}` arrive in the reader's
+ * digits; `{name}` is a person's own name and `{setting}` the name of a
+ * setting, in Latin letters in every language.
+ *
+ * A "review", a "reviewer", a "subject", "set aside", "suspended" and an
+ * "approval" are said as `rasg.` and `rreg.` say them. French puts a
+ * no-break space before `:`, `;` and `?`. Uzbek writes oʻ and gʻ with
+ * U+02BB and the glottal mark with U+02BC. Thai has no full stops. Chinese
+ * never says 您. Dari is the Persian with the words the older parts use in
+ * Afghanistan.
+ *
+ * Eleven sentences are copies, letter for letter, of what older parts say
+ * in every one of the languages: the two kinds of review and "Kind of
+ * review", "Cancel", "Working…", "Recorded.", the refusal for somebody
+ * signed out, "That was not recorded. Nothing was changed.", "Checks
+ * passed: {passed} of {all}", "Something else" and "Version {number}". They
+ * are copied rather than borrowed so that this part is whole on its own.
+ *
+ * Not here: a subject's name, a waiver's reason, a check's evidence and the
+ * rationale of a classification are somebody's own words, in whatever
+ * language they were typed. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `vpan.e…`
+ * sentences or not at all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/vpan.txt`.
+ */

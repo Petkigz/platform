@@ -37,23 +37,22 @@ import type { Messages } from './en.ts';
  * says 您. Dari is the Persian with the words the older parts use in
  * Afghanistan.
  *
- * Sixteen sentences are copies, letter for letter, of what older parts say
+ * Fifteen sentences are copies, letter for letter, of what older parts say
  * in every one of the languages: the eyebrow, the title (the register's
  * link to this page), the count of verified reviewers, "the register could
  * not be read", "Version {number}", "Approved", "Submitted for review", the
- * heading over what a version still needs, the note that what follows is in
- * English, the register's name, "A reviewer with no name", "Kind of
- * review", its two kinds, "Working…" and the refusal for somebody signed
- * out. They are copied rather than borrowed so that this part is whole on
- * its own.
+ * heading over what a version still needs, the register's name, "A reviewer
+ * with no name", "Kind of review", its two kinds, "Working…" and the
+ * refusal for somebody signed out. They are copied rather than borrowed so
+ * that this part is whole on its own.
  *
  * Not here: a course's title and a reviewer's name are somebody's own
  * words, in whatever language they were typed. The two panels under "what
  * this version still needs" are shared with the reviewer's and the
- * teacher's pages and are still in English; the page marks them as English
- * and says so. Nothing the database says in its own words is here either: a
- * refusal reaches the reader as one of the `rasg.e…` sentences or not at
- * all.
+ * teacher's pages; their words are the part `vpan.`, and until that part
+ * was written this one held a note saying they were in English. Nothing the
+ * database says in its own words is here either: a refusal reaches the
+ * reader as one of the `rasg.e…` sentences or not at all.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/rasg.txt`.
