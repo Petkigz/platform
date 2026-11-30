@@ -51,84 +51,18 @@ export type CohortWriteResult =
   | { ok: true; id: string | null }
   | { ok: false; status: number; message: string };
 
-export type CohortInput = {
-  courseId: string;
-  courseVersionId: string;
-  title: string;
-  description: string | null;
-  startsAt: string;
-  endsAt: string | null;
-  capacity: number | null;
-  /** Null means "close when the class starts", which is the decided default. */
-  joinClosesAt: string | null;
-};
-
-export function validateCohortInput(input: {
-  courseId: unknown;
-  courseVersionId: unknown;
-  title: unknown;
-  description?: unknown;
-  startsAt: unknown;
-  endsAt?: unknown;
-  capacity?: unknown;
-  joinClosesAt?: unknown;
-}):
-  | { ok: true; value: CohortInput }
-  | { ok: false; message: string } {
-  const courseId = typeof input.courseId === 'string' ? input.courseId.trim() : '';
-  const courseVersionId = typeof input.courseVersionId === 'string' ? input.courseVersionId.trim() : '';
-  if (!courseId || !courseVersionId) return { ok: false, message: 'Choose a published course version.' };
-  const title = typeof input.title === 'string' ? input.title.trim() : '';
-  if (!title || title.length > 120) return { ok: false, message: 'A cohort needs a title under 120 characters.' };
-  const description = typeof input.description === 'string' ? input.description.trim() : '';
-  if (description.length > 2000) return { ok: false, message: 'Keep the description under 2000 characters.' };
-  if (typeof input.startsAt !== 'string' || !Number.isFinite(Date.parse(input.startsAt)))
-    return { ok: false, message: 'Choose a valid start date and time.' };
-  const starts = new Date(input.startsAt);
-  if (starts.getTime() < Date.now()) return { ok: false, message: 'A cohort must start now or later.' };
-  let endsAt: string | null = null;
-  if (input.endsAt !== null && input.endsAt !== undefined && input.endsAt !== '') {
-    if (typeof input.endsAt !== 'string' || !Number.isFinite(Date.parse(input.endsAt)))
-      return { ok: false, message: 'Choose a valid end date and time.' };
-    const ends = new Date(input.endsAt);
-    if (ends.getTime() <= starts.getTime()) return { ok: false, message: 'The cohort must end after it starts.' };
-    endsAt = ends.toISOString();
-  }
-  let capacity: number | null = null;
-  if (input.capacity !== null && input.capacity !== undefined && input.capacity !== '') {
-    capacity = typeof input.capacity === 'number' ? input.capacity : Number(input.capacity);
-    if (!Number.isInteger(capacity) || capacity < 1)
-      return { ok: false, message: 'Capacity must be a whole number of at least one.' };
-  }
-  // Blank is a real choice here, not a missing one: it means the class stops
-  // taking joiners when it starts. Setting a date is how a teacher says the
-  // first weeks are catch-up-able, or that registration closes early.
-  let joinClosesAt: string | null = null;
-  if (input.joinClosesAt !== null && input.joinClosesAt !== undefined && input.joinClosesAt !== '') {
-    if (typeof input.joinClosesAt !== 'string' || !Number.isFinite(Date.parse(input.joinClosesAt)))
-      return { ok: false, message: 'Choose a valid date for closing registration.' };
-    const closes = new Date(input.joinClosesAt);
-    if (closes.getTime() <= Date.now())
-      return { ok: false, message: 'Registration must close later than now, or be left blank to close at the start.' };
-    if (endsAt !== null && closes.getTime() > new Date(endsAt).getTime())
-      return { ok: false, message: 'Registration cannot stay open past the end of the class.' };
-    joinClosesAt = closes.toISOString();
-  }
-  return {
-    ok: true,
-    value: {
-      courseId,
-      courseVersionId,
-      title,
-      description: description || null,
-      startsAt: starts.toISOString(),
-      endsAt,
-      capacity,
-      joinClosesAt,
-    },
-  };
-}
-
+/**
+ * What a learner or a guardian is told when joining or leaving a class is
+ * refused.
+ *
+ * This file no longer writes for a teacher. Until 2026-11-30 it also made a
+ * class, moved it, moved its registration date and changed its size, and
+ * passed the database's English on to the teacher's page; those four are in
+ * `class-edit-store.ts` now, behind `/api/teach/classes`, and are answered by
+ * name. The sentences below that only a teacher's change could raise are left
+ * in place: they cost nothing, and a sentence that arrives here unnamed is
+ * passed through, so removing a line could only make an answer worse.
+ */
 export function mapCohortError(error: { message: string; code?: string }): { status: number; message: string } {
   const m = error.message;
   if (/not enabled/i.test(m)) return { status: 409, message: 'Cohorts are paused right now.' };
@@ -166,72 +100,6 @@ async function rpcWrite(
   return { ok: true, id: data === null || data === undefined ? null : String(data) };
 }
 
-export async function createCohort(
-  client: SupabaseClient,
-  input: CohortInput,
-): Promise<CohortWriteResult> {
-  return rpcWrite(client, 'create_cohort', {
-    p_course_id: input.courseId,
-    p_course_version_id: input.courseVersionId,
-    p_title: input.title,
-    p_description: input.description,
-    p_starts_at: input.startsAt,
-    p_ends_at: input.endsAt,
-    p_capacity: input.capacity,
-    p_join_closes_at: input.joinClosesAt,
-  });
-}
-
-/**
- * How many learners a class holds, from whatever the form handed over.
- *
- * Blank is a choice and not an omission: it means no limit, which is what the
- * column's null means and what the create form's placeholder says. Zero, a
- * fraction and a negative are refused rather than rounded, because a capacity of
- * zero would be a class nobody can join and a fraction would be a limit the
- * database cannot enforce.
- */
-export function validateCapacity(
-  value: unknown,
-): { ok: true; value: number | null } | { ok: false; message: string } {
-  if (value === null || value === undefined || value === '') return { ok: true, value: null };
-  const capacity = typeof value === 'number' ? value : Number(value);
-  if (!Number.isInteger(capacity) || capacity < 1)
-    return { ok: false, message: 'A class must have room for at least one learner, in whole places.' };
-  return { ok: true, value: capacity };
-}
-
-/**
- * Set how many learners a class holds.
- *
- * Only the teacher who opened it, or staff, and only while it is a draft or open.
- * The database refuses a limit below the learners already in the class and names
- * the count, because the alternative would be removing a child from a class
- * because a number changed.
- */
-export async function setCohortCapacity(
-  client: SupabaseClient,
-  cohortId: string,
-  capacity: number | null,
-): Promise<CohortWriteResult> {
-  return rpcWrite(client, 'set_cohort_capacity', {
-    p_cohort_id: cohortId,
-    p_capacity: capacity,
-  });
-}
-
-/** Move the join window. Only the teacher who opened the class, while it is draft or open. */
-export async function setCohortJoinWindow(
-  client: SupabaseClient,
-  cohortId: string,
-  joinClosesAt: string,
-): Promise<CohortWriteResult> {
-  return rpcWrite(client, 'set_cohort_join_window', {
-    p_cohort_id: cohortId,
-    p_join_closes_at: joinClosesAt,
-  });
-}
-
 /** Whether the class is still taking joiners. The database decides; this is for the button. */
 export function cohortJoinWindowOpen(
   cohort: Pick<CourseCohort, 'status' | 'joinClosesAt'>,
@@ -241,28 +109,6 @@ export function cohortJoinWindowOpen(
   const closes = new Date(cohort.joinClosesAt);
   if (!Number.isFinite(closes.getTime())) return false;
   return now.getTime() <= closes.getTime();
-}
-
-/** What the window says, in words: a learner should not have to work out a date. */
-export function joinWindowLabel(
-  cohort: Pick<CourseCohort, 'status' | 'startsAt' | 'joinClosesAt'>,
-  now: Date = new Date(),
-): string {
-  const closes = new Date(cohort.joinClosesAt);
-  const starts = new Date(cohort.startsAt);
-  const sameAsStart = Math.abs(closes.getTime() - starts.getTime()) < 60_000;
-  if (now.getTime() > closes.getTime()) return 'Registration has closed';
-  return sameAsStart
-    ? 'Registration closes when the class starts'
-    : `Registration closes ${closes.toLocaleString()}`;
-}
-
-export async function setCohortStatus(
-  client: SupabaseClient,
-  cohortId: string,
-  status: 'open' | 'closed' | 'cancelled',
-): Promise<CohortWriteResult> {
-  return rpcWrite(client, 'set_cohort_status', { p_cohort_id: cohortId, p_status: status });
 }
 
 export async function joinCohort(
@@ -332,18 +178,6 @@ export async function fetchCohortMemberCounts(
     else if (row.status === 'left') result[row.cohort_id]!.left++;
   }
   return result;
-}
-
-/**
- * "3 of 12 places taken" — or null, when the count could not be read.
- *
- * A count that is not readable is left unsaid rather than shown as zero, because
- * "0 of 12 places taken" on a full class is a promise the Join button cannot
- * keep.
- */
-export function placesLabel(places: CohortPlaces, capacity: number | null): string | null {
-  if (places.activeMembers === null || capacity === null) return null;
-  return `${String(places.activeMembers)} of ${String(capacity)} places taken`;
 }
 
 /** Places left, from a capacity and a count that may be either unknown or stale. */

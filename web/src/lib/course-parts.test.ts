@@ -308,6 +308,8 @@ test('the three routes send the name beside the sentence, and still send the sen
   // The saved list reads the name too since 2026-11-27, and never the sentence.
   assert.match(read('../app/saved/saved-item.tsx'), /savedRefusalOf\(status, code\)/);
   assert.doesNotMatch(read('../app/saved/saved-item.tsx'), /json\.error/);
-  // The page that is still English reads the sentence and is not changed.
-  assert.match(read('../app/teach/[courseId]/cohorts/cohort-manager.tsx'), /result\.message/);
+  // The teacher's page left this route on 2026-11-30: it is answered by name
+  // at its own address, and this one no longer takes a teacher's action.
+  assert.doesNotMatch(cohorts, /'create'|'set_status'|'set_join_window'|'set_capacity'/);
+  assert.doesNotMatch(read('../app/teach/[courseId]/cohorts/class-manager.tsx'), /\/api\/cohorts|result\.message|json\.message/);
 });

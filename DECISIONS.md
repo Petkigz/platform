@@ -915,6 +915,11 @@ Implemented in `20261217000100_cohort_capacity.sql`, `setCohortCapacity()` and
 `validateCapacity()` in `lib/cohorts.ts`, the `set_capacity` action on
 `/api/cohorts`, and the size control on `/teach/[courseId]/cohorts`.
 
+*Since 2026-11-30 the code is elsewhere and the decision is unchanged:* the
+migration is the same; the check is `checkClassSize()` in `lib/class-edit.ts`,
+the writer `sizeClass()` in `lib/class-edit-store.ts`, and the action `size` on
+`/api/teach/classes`. `/api/cohorts` takes joining and leaving only.
+
 
 ## How a large file gets to storage — **DECIDED 2026-10-21**
 

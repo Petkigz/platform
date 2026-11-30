@@ -5489,6 +5489,71 @@ export const en = {
   'tcur.eRefused': 'That was not recorded. Nothing was changed.',
   'tcur.eUnsure':
     'Nobody can say whether that was saved. Load the page again and look at what it shows before you do it a second time.',
+  // A teacher's dated classes for one course (`/teach/[courseId]/cohorts`):
+  // making one, opening it, closing it, cancelling it, its places and the
+  // day joining closes. The states of a class, its dates, its limit and the
+  // words for when joining closes are the learner's own (`course.cohort…`,
+  // `cparts.…`), and what the teacher's course page already says is asked
+  // for there (`tcrs.…`): this part has no copy of either.
+  'tcls.lede':
+    'A dated class studies one published version of this course together, from a day you choose. This page shows how many people are in each class and not who they are.',
+  'tcls.unread': 'The classes of this course could not be read just now. Nothing was changed. Load the page again.',
+  'tcls.countUnread': 'How many people are in it could not be read just now.',
+  'tcls.off':
+    'Dated classes are switched off on this site now. A class cannot be made or opened for joining, and nobody can join one. A class can still be closed or cancelled, and people already in one can still see it and leave it.',
+  'tcls.newTitle': 'Make a class',
+  'tcls.newLede': 'A learner, or a guardian for a child, chooses to join a class. You cannot put anybody into one.',
+  'tcls.fVersion': 'Published version',
+  'tcls.noPublished': 'A class needs a published version, and this course has none yet.',
+  'tcls.fName': 'Name of the class',
+  'tcls.fAbout': 'A few words about it (optional)',
+  'tcls.fStarts': 'Starts',
+  'tcls.fEnds': 'Ends',
+  'tcls.fEndsHint': 'Left empty, the class has no end date.',
+  'tcls.fPlaces': 'Places',
+  'tcls.fPlacesHint': 'Left empty, there is no limit.',
+  'tcls.fJoinBy': 'Joining closes',
+  'tcls.fJoinByHint':
+    'Left empty, joining closes when the class starts. It can be moved later, until the class is closed or cancelled.',
+  'tcls.clock': 'The times you type here are on the clock of this device.',
+  'tcls.create': 'Make the class',
+  'tcls.none': 'No classes yet.',
+  'tcls.members': 'In the class now: {count}',
+  'tcls.left': 'Have left: {count}',
+  'tcls.toRoster': 'How the class is getting on',
+  'tcls.open': 'Open for joining',
+  'tcls.close': 'Close to new joiners',
+  'tcls.closeSure':
+    'Close this class to new joiners? It goes on for the people in it, and it cannot be opened for joining again.',
+  'tcls.cancel': 'Cancel the class',
+  'tcls.cancelSure': 'Cancel this class? A cancelled class cannot be opened again.',
+  'tcls.keep': 'No, leave it as it is',
+  'tcls.sizeSave': 'Change the places',
+  'tcls.sizeHint':
+    'The places cannot go below the number of people already in the class: nobody is taken out to make a number true. Learners are shown how many places are taken, and a class with none left is shown as full.',
+  'tcls.windowSave': 'Move the date',
+  'tcls.windowHint':
+    'Moving it later lets in somebody who came too late. It cannot be later than the end of the class.',
+  'tcls.nMade': 'The class is made and is not open yet. Open it when people may join.',
+  'tcls.nOpened': 'The class is open for joining.',
+  'tcls.nClosed': 'The class is closed to new joiners.',
+  'tcls.nCancelled': 'The class is cancelled.',
+  'tcls.nSize': 'The places are changed.',
+  'tcls.nWindow': 'The day joining closes is moved.',
+  'tcls.eOff':
+    'Dated classes are switched off on this site now, so a class cannot be made or opened. Nothing was changed.',
+  'tcls.eVersion':
+    'A class needs a course that is active and a version of it that is published. Nothing was changed.',
+  'tcls.eName': 'Give the class a name, in no more than {max} characters.',
+  'tcls.eAbout': 'Keep the words about it to no more than {max} characters.',
+  'tcls.eStarts': 'Choose when the class starts, later than now.',
+  'tcls.eEnds': 'The class has to end after it starts.',
+  'tcls.ePlaces': 'Places are a whole number, one or more. Leave it empty for no limit.',
+  'tcls.eTooSmall':
+    'There are already more people in this class than that, and the places cannot go below them. Nothing was changed.',
+  'tcls.eJoinBy': 'Joining has to close later than now, and no later than the class ends.',
+  'tcls.eMoved': 'This class is no longer as this page showed it. Nothing was changed. Load the page again.',
+  'tcls.eLate': 'This class was due to start before now, so it cannot be opened. Make a new one.',
 } as const;
 
 export type MessageKey = keyof typeof en;

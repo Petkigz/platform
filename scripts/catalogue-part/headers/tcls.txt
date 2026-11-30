@@ -1,0 +1,58 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * A teacher's dated classes for one course, `/teach/[courseId]/cohorts`:
+ * making a class, opening it for joining, closing it to new joiners,
+ * cancelling it, how many places it has, and the day joining closes. Every
+ * refusal of one of those is said by name.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the rest of
+ * the teacher's side (`teach.ts`, `tcrs.ts`, `tcur.ts`). **Written by the
+ * people who built the site and read by no speaker.** Several sentences say
+ * what a teacher can rely on: that a class closed to new joiners goes on
+ * for the people in it and cannot be opened for joining again, that a
+ * cancelled class cannot be opened again, that the places cannot go below
+ * the people already in the class and nobody is taken out to make a number
+ * true, that a teacher cannot put anybody into a class, that with dated
+ * classes switched off a class can still be closed or cancelled and left,
+ * and that the times typed are on the clock of the device. A wrong one of
+ * those has a teacher closing a class they meant to pause, or waiting for a
+ * door that will not open again. Nothing here enforces any of it: the
+ * database decides, whatever the sentence says. `tcls.closeSure`,
+ * `tcls.cancelSure`, `tcls.sizeHint`, `tcls.off`, `tcls.newLede` and
+ * `tcls.clock` are the ones a speaker should read first.
+ *
+ * None of the fifty sentences says in English what an older sentence says.
+ * What already has a name is not named again here: a class's four states,
+ * its two dates, its limit and when its registration closes are what a
+ * learner reads of the same class (`course.cohort…`, `cparts.class…`,
+ * `cparts.reg…`), and "Saving…", the version's number and five of the
+ * refusals are the teacher's course page's (`tcrs.…`). The list asks for
+ * them from there, so a teacher and a learner read one word for one thing
+ * and a speaker who corrects it corrects it once. The other side of that: a
+ * hold put on `course.`, `cparts.` or `tcrs.` for a language would leave
+ * those words English inside a page that is otherwise in that language.
+ *
+ * The word for a class is the one the learner's pages already use in each
+ * language, and "joining" is the verb of `cparts.joinSelf`. Where the
+ * learner's page says "registration closes", several languages here say the
+ * same noun for the field a teacher fills in (`tcls.fJoinBy`), so that the
+ * label and the fact printed under a class read as one thing.
+ *
+ * The two sentences that end in a count (`tcls.members`, `tcls.left`) end
+ * with it in every language, so that no language needs a number in the
+ * middle of a clause whose grammar depends on it. The two length limits
+ * (`tcls.eName`, `tcls.eAbout`) are numbers the code fixes.
+ *
+ * Not here: the name of a class and the words about it, which are the
+ * teacher's own in whatever language they were typed. Nothing the database
+ * says in its own words is here either: a refusal reaches the reader as one
+ * of the `tcls.e…` or `tcrs.e…` sentences or not at all. The sentence the
+ * route sends beside a refusal's name is English and is for whoever reads
+ * the network log; the page does not show it. The page of one class (who is
+ * in it and how they are getting on) is still English only.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tcls.txt`.
+ */

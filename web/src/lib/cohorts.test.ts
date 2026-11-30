@@ -3,17 +3,12 @@ import test from 'node:test';
 
 import {
   cohortJoinWindowOpen,
-  createCohort,
   fetchCohortPlaces,
   fetchJoinableCohorts,
-  joinWindowLabel,
+  joinCohort,
+  leaveCohort,
   mapCohortError,
-  placesLabel,
-  setCohortCapacity,
-  setCohortJoinWindow,
   summarisePlaces,
-  validateCapacity,
-  validateCohortInput,
 } from './cohorts.ts';
 
 type RpcCall = { fn: string; args: Record<string, unknown> };
@@ -62,90 +57,24 @@ function stubQueries(tableRows: Record<string, unknown[]>) {
 }
 
 // ---------------------------------------------------------------------------
-// Validation
+// Joining and leaving
+//
+// What a teacher does to a class (making it, moving it, its registration date
+// and its size) left this file on 2026-11-30 for `class-edit.ts` and
+// `class-edit-store.ts`, and is tested in `class-edit.test.ts`.
 // ---------------------------------------------------------------------------
 
-test('a future cohort schedule is normalized', () => {
-  const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
-  const end = new Date(Date.now() + 10 * 86_400_000).toISOString();
-  const result = validateCohortInput({
-    courseId: 'course-1', courseVersionId: 'version-1', title: '  Tajweed group ',
-    description: ' Weekly practice ', startsAt: start, endsAt: end, capacity: '12',
-  });
-  assert.equal(result.ok, true);
-  if (result.ok) {
-    assert.equal(result.value.title, 'Tajweed group');
-    assert.equal(result.value.description, 'Weekly practice');
-    assert.equal(result.value.capacity, 12);
-    assert.equal(result.value.startsAt, start);
-    assert.equal(result.value.endsAt, end);
+test('joining and leaving send the class and the learner, and never who is asking', async () => {
+  const { client, calls } = stubRpc({ data: 'membership-1' });
+  assert.deepEqual(await joinCohort(client, 'cohort-1', 'learner-1'), { ok: true, id: 'membership-1' });
+  assert.deepEqual(await leaveCohort(client, 'cohort-1', 'learner-1'), { ok: true, id: 'membership-1' });
+  assert.deepEqual(calls.map((call) => call.fn), ['join_cohort', 'leave_cohort']);
+  for (const call of calls) {
+    assert.deepEqual(call.args, { p_cohort_id: 'cohort-1', p_learner_profile_id: 'learner-1' });
   }
 });
 
-test('invalid title, dates and capacity are rejected', () => {
-  const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
-  assert.equal(validateCohortInput({ courseId: 'c', courseVersionId: 'v', title: ' ', startsAt: start }).ok, false);
-  assert.equal(validateCohortInput({ courseId: 'c', courseVersionId: 'v', title: 'Class', startsAt: new Date(Date.now() - 1_000).toISOString() }).ok, false);
-  assert.equal(validateCohortInput({ courseId: 'c', courseVersionId: 'v', title: 'Class', startsAt: start, endsAt: start }).ok, false);
-  assert.equal(validateCohortInput({ courseId: 'c', courseVersionId: 'v', title: 'Class', startsAt: start, capacity: '0' }).ok, false);
-  assert.equal(validateCohortInput({ courseId: 'c', courseVersionId: 'v', title: 'Class', startsAt: start, capacity: '1.5' }).ok, false);
-});
-
-// ---------------------------------------------------------------------------
-// Writers and error mapping
-// ---------------------------------------------------------------------------
-
-test('creating a cohort sends no actor id', async () => {
-  const { client, calls } = stubRpc();
-  const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
-  const valid = validateCohortInput({
-    courseId: 'c-1', courseVersionId: 'v-1', title: 'Class', startsAt: start,
-  });
-  assert.equal(valid.ok, true);
-  if (!valid.ok) return;
-  const result = await createCohort(client, valid.value);
-  assert.deepEqual(result, { ok: true, id: 'cohort-1' });
-  assert.equal(calls[0]?.fn, 'create_cohort');
-  assert.deepEqual(Object.keys(calls[0]!.args).sort(), [
-    'p_capacity', 'p_course_id', 'p_course_version_id', 'p_description', 'p_ends_at',
-    'p_join_closes_at', 'p_starts_at', 'p_title',
-  ]);
-  // Blank means "close at the start", which is a decision rather than a missing
-  // value, so it is sent as null and the database applies its own default.
-  assert.equal(calls[0]?.args.p_join_closes_at, null);
-});
-
-test('a join window is normalized, and cannot outlive the class', () => {
-  const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
-  const end = new Date(Date.now() + 30 * 86_400_000).toISOString();
-  const closes = new Date(Date.now() + 10 * 86_400_000).toISOString();
-
-  const blank = validateCohortInput({
-    courseId: 'c-1', courseVersionId: 'v-1', title: 'Class', startsAt: start,
-  });
-  assert.equal(blank.ok, true);
-  if (blank.ok) assert.equal(blank.value.joinClosesAt, null,
-    'a blank window became a date instead of the default');
-
-  const set = validateCohortInput({
-    courseId: 'c-1', courseVersionId: 'v-1', title: 'Class', startsAt: start,
-    endsAt: end, joinClosesAt: closes,
-  });
-  assert.equal(set.ok, true);
-  if (set.ok) assert.equal(set.value.joinClosesAt, closes);
-
-  // Registration cannot close before now, and cannot stay open past the end.
-  for (const input of [
-    { courseId: 'c-1', courseVersionId: 'v-1', title: 'C', startsAt: start, joinClosesAt: 'not a date' },
-    { courseId: 'c-1', courseVersionId: 'v-1', title: 'C', startsAt: start, joinClosesAt: new Date(Date.now() - 3_600_000).toISOString() },
-    { courseId: 'c-1', courseVersionId: 'v-1', title: 'C', startsAt: start, endsAt: end, joinClosesAt: new Date(Date.now() + 40 * 86_400_000).toISOString() },
-  ]) {
-    const result = validateCohortInput(input);
-    assert.equal(result.ok, false, JSON.stringify(input.joinClosesAt));
-  }
-});
-
-test('the window decides whether the button is offered, and says so in words', () => {
+test('the window decides whether the button is offered', () => {
   const startsAt = new Date(Date.now() + 2 * 86_400_000).toISOString();
   const open = { status: 'open' as const, startsAt, joinClosesAt: new Date(Date.now() + 86_400_000).toISOString() };
   const shut = { status: 'open' as const, startsAt, joinClosesAt: new Date(Date.now() - 86_400_000).toISOString() };
@@ -156,23 +85,9 @@ test('the window decides whether the button is offered, and says so in words', (
   // A draft class is not taking anybody yet, however far off its window is.
   assert.equal(cohortJoinWindowOpen(draft), false);
   assert.equal(cohortJoinWindowOpen({ status: 'open', joinClosesAt: 'nonsense' }), false);
-
-  assert.match(joinWindowLabel(shut), /Registration has closed/);
-  assert.match(joinWindowLabel(open), /Registration closes/);
-  // Closing at the start is the default, and is described as such rather than
-  // as a date a learner would have to compare against the start themselves.
-  assert.equal(joinWindowLabel({ status: 'open', startsAt, joinClosesAt: startsAt }),
-    'Registration closes when the class starts');
 });
 
-test('moving the window sends a timestamp, and a shut window is a conflict not a permission error', async () => {
-  const { client, calls } = stubRpc({ data: '2027-01-05T09:00:00.000Z' });
-  const closes = new Date(Date.now() + 5 * 86_400_000).toISOString();
-  const result = await setCohortJoinWindow(client, 'cohort-1', closes);
-  assert.equal(result.ok, true);
-  assert.equal(calls[0]?.fn, 'set_cohort_join_window');
-  assert.deepEqual(calls[0]?.args, { p_cohort_id: 'cohort-1', p_join_closes_at: closes });
-
+test('a shut window is a conflict and not a permission error', () => {
   const shut = mapCohortError({ message: 'this cohort stopped accepting joiners on 2027-01-02 09:00 EAT' });
   assert.equal(shut.status, 409);
   assert.match(shut.message, /stopped accepting joiners/,
@@ -242,13 +157,10 @@ test('a learner sees only the classes they can access and the exact version they
 
 test('a count that could not be read is unknown, never zero and never full', () => {
   assert.deepEqual(summarisePlaces(12, null), { activeMembers: null, placesLeft: null, full: false });
-  assert.equal(placesLabel({ activeMembers: null, placesLeft: null, full: false }, 12), null,
-    'an unreadable count was shown as a number of places taken');
 });
 
 test('a class with no capacity has members but no places left to count', () => {
   assert.deepEqual(summarisePlaces(null, 4), { activeMembers: 4, placesLeft: null, full: false });
-  assert.equal(placesLabel(summarisePlaces(null, 4), null), null);
 });
 
 test('places left are counted down to zero and never below it', () => {
@@ -257,12 +169,6 @@ test('places left are counted down to zero and never below it', () => {
   // Capacity can be lowered after people join, so more members than places is a
   // real state and not a negative number of places.
   assert.deepEqual(summarisePlaces(12, 15), { activeMembers: 15, placesLeft: 0, full: true });
-});
-
-test('the label a joiner reads names both numbers', () => {
-  assert.equal(placesLabel(summarisePlaces(12, 3), 12), '3 of 12 places taken');
-  assert.equal(placesLabel(summarisePlaces(12, 12), 12), '12 of 12 places taken');
-  assert.equal(placesLabel(summarisePlaces(1, 0), 1), '0 of 1 places taken');
 });
 
 test('one call asks for every cohort, and a page with none asks for nothing', async () => {
@@ -283,48 +189,7 @@ test('one call asks for every cohort, and a page with none asks for nothing', as
   assert.equal(none.calls.length, 0, 'a page with no classes called the database');
 });
 
-// ---------------------------------------------------------------------------
-// How big a class is
-//
-// The capacity is published: a learner reads "3 of 12 places taken" and sees a
-// Full badge instead of a Join button. A number other people are refused by has
-// to be one its owner can change, so the teacher sets it — and blank is a choice
-// (no limit) rather than an omission, which is why the validation returns null
-// instead of refusing an empty field.
-// ---------------------------------------------------------------------------
-
-test('a blank size is no limit, and a whole number of places is that many', () => {
-  for (const blank of ['', null, undefined]) {
-    assert.deepEqual(validateCapacity(blank), { ok: true, value: null }, String(blank));
-  }
-  assert.deepEqual(validateCapacity('12'), { ok: true, value: 12 });
-  assert.deepEqual(validateCapacity(12), { ok: true, value: 12 });
-  assert.deepEqual(validateCapacity('1'), { ok: true, value: 1 });
-});
-
-test('a size that could not be a number of places is refused, not rounded', () => {
-  for (const bad of ['0', 0, '-3', '1.5', '0.5', 'twelve', ' ', 'NaN']) {
-    const result = validateCapacity(bad);
-    assert.equal(result.ok, false, `${JSON.stringify(bad)} was accepted`);
-    if (!result.ok) assert.match(result.message, /at least one learner/);
-  }
-  // A number input can hand over exponent notation, and 1e3 is a thousand
-  // places rather than a mistake worth refusing.
-  assert.deepEqual(validateCapacity('1e3'), { ok: true, value: 1000 });
-});
-
-test('changing the size sends the number, or null for no limit', async () => {
-  const { client, calls } = stubRpc({ data: 12 });
-  assert.equal((await setCohortCapacity(client, 'cohort-1', 12)).ok, true);
-  assert.equal(calls[0]?.fn, 'set_cohort_capacity');
-  assert.deepEqual(calls[0]?.args, { p_cohort_id: 'cohort-1', p_capacity: 12 });
-
-  assert.equal((await setCohortCapacity(client, 'cohort-1', null)).ok, true);
-  assert.deepEqual(calls[1]?.args, { p_cohort_id: 'cohort-1', p_capacity: null },
-    'removing the limit was sent as something other than null');
-});
-
-test('the refusals a teacher meets when sizing a class read as sentences', () => {
+test('a sentence about a class\'s size that arrives here is still passed on whole', () => {
   const floor = { message: 'this class already has 3 learners, so its limit cannot go below that' };
   assert.equal(mapCohortError(floor).status, 409);
   // The count is the part that makes it actionable, so it survives the mapping.

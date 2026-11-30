@@ -13325,3 +13325,137 @@ started: recitation correction, native apps, push notifications.
   `reports`, `preview`) is still English. In the smoke the eight
   functions and the lock triggers were a stand-in's, so real Auth, RLS
   and the functions themselves were not in it.
+- **A teacher's dated classes, in the reader's language and on a phone
+  (2026-11-30).** `/teach/[courseId]/cohorts`: the form that makes a
+  class, and each class with what can still be done to it (open it for
+  joining, close it to new joiners, cancel it, change its places, move
+  the day joining closes). One new route, `/api/teach/classes`. The page
+  of one class (who is in it and how they are getting on,
+  `/teach/[courseId]/cohorts/[cohortId]`) is **not** part of this and is
+  still English.
+  *What was wrong.* It was English for every reader, and a class's state
+  was printed as the database's word for it ("draft"). It printed
+  whatever sentence its route sent, and for a refusal nobody had written
+  one for, the database's own. **It closed a class to new joiners and
+  cancelled one at a single press, and neither can be undone.** It wrote
+  a moment with the browser's own `toLocaleString()`, in the browser's
+  language and without its zone, and filled the field for the day
+  joining closes on the server's clock and then again on the reader's.
+  It said "registration closes" with a day still to come under a class
+  that was already closed, and under a cancelled one. The page threw
+  when the course, the versions, the classes or the counts could not be
+  read, so the teacher got the page that says the site broke. The four
+  things a teacher does were actions of `/api/cohorts`, the address a
+  learner's page uses to join and leave.
+  *What it does now.* `tcls.` is 50 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tcls.txt`), all written for it:
+  none says in English what an older sentence says. Twenty-five more are
+  not copied but asked for where they already are: a class's four
+  states, its two dates, its limit and when its registration closes are
+  the words a learner reads of the same class (`course.cohort…`,
+  `cparts.class…`, `cparts.reg…`), and "Saving…", the version's number
+  and five refusals are the teacher's course page's (`tcrs.…`). The list
+  carries no sentence of its own: the page hands it the reader's words,
+  and the bundle check holds six of its sentences out of every script.
+  **A refusal is one of sixteen names and what was done one of six**
+  (`web/src/lib/class-edit.ts`); the route answers the name, with its own
+  English beside it for somebody reading the reply by hand, and never
+  the database's words (401 signed out, 403 not the author, 404 gone,
+  409 for dated classes switched off, a course or version that cannot
+  have a class, fewer places than people, a class that is not as the
+  page showed it and one that was due to start already, 422 for a field
+  or a refusal nobody named, 502 for an answer nobody could read, 400
+  for a request the page could not have sent). Every sentence the four
+  database functions raise is mapped to a name by a test that reads them
+  from the migrations and fails if a migration adds one; the table's
+  five checks are read by the constraint's name. "Done" is said only
+  when the answer is what that function answers when it has done it: an
+  id for a new class, nothing for a move, the same moment for the day
+  and the same number for the places. **Closing and cancelling are asked
+  about first, in the page, in the reader's language**, with what cannot
+  be undone said in the question; opening is one press. What was done
+  and what was refused are said once, under the place where the button
+  was pressed, what was typed stays when it is refused, and the page is
+  read again so that what it shows is what was saved. A name with
+  nothing in it, a start that has passed, an end before its start,
+  places that are no whole number, fewer places than the people the page
+  counted and a day in the past are said in the page with nothing sent.
+  Places may be typed in Arabic or Persian digits. Every moment is drawn
+  by the piece that draws moments everywhere else (UTC, named, from the
+  server; the reader's own clock, with its zone, once in a browser), and
+  the fields for a moment are filled only in the browser. A class that
+  is closed says registration has closed whatever its dates say, and a
+  cancelled class says nothing about joining. With dated classes
+  switched off the page says so once, with what still works; the form is
+  not drawn and "open" cannot be pressed, and closing, cancelling, the
+  places and the day still can, as the database allows. **Each read
+  stands on its own:** versions or classes that cannot be read are said
+  to be unread where the list would be, counts that cannot be read are
+  said under each class, a course that cannot be read is said on a page
+  with a way back, and a switch that cannot be read is treated as off.
+  Somebody else's course, and an address that is no course's, is no
+  page. `/api/cohorts` now takes joining and leaving and nothing else;
+  the teacher's functions and their checks are gone from
+  `web/src/lib/cohorts.ts`.
+  *Checks.* `web/src/lib/class-edit.test.ts` (14 tests). `npm test` 3036;
+  lint (1149 files), TypeScript and the build pass; the bundle check
+  looks for 4224 sentences (six of `tcls.` in each language among them)
+  in 122 scripts and finds none.
+  `scripts/teach-classes-route-smoke.mjs` is new, in both workflows: the
+  page over HTTP in English, Arabic and Persian and in English for a
+  language held for review, for a class in each of its four states, with
+  no class, with nothing published, with dated classes off, and with the
+  course, the versions, the classes, the counts and the switch
+  unanswered one at a time; who gets no page; the route's four actions
+  done, with what each sends to the database; twenty-eight requests that
+  end before anything is written; forty-two sentences of the database
+  each answered by name with none of its words in the reply; and, for
+  each of the four functions, a policy, a missing row, a session that
+  ran out, a sentence nobody has a name for, a broken connection, a
+  gateway's page and an answer in no shape. With a browser it measures
+  the page at 320 pixels in Arabic and English with a course title, a
+  class's name and the words about it that have nowhere to break, in
+  Latin letters and in Arabic ones, with a refusal under the form, a
+  class being asked about and a refusal under its places, with dated
+  classes off, and at 768 and 1280; then, on a device three hours ahead
+  of the server, it opens, closes and cancels a class in Arabic, changes
+  the places and moves the day in English, and makes a class in Persian
+  with its places in Persian digits, and checks what was sent, what was
+  said and what the page shows afterwards. **That part was run here in a
+  real browser** (Chromium with no Arabic font: widths were measured,
+  and no Arabic letter was looked at). It found that the fields for a
+  name and for places were 43 pixels high, and that the rule meant to
+  keep the field for places narrow was overruled by the one above it;
+  both are fixed. The width check was seen to fail, naming the two
+  names, with the rule that lets a name's box shrink taken out. **The
+  check that two presses send one request passes with the guard taken
+  out as well**: the button is already greyed out by the second press,
+  so that check shows the one request and not which of the two things
+  prevents the second.
+  For a language with something held, `/language` now counts 192 of 4254
+  sentences, 4.51%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 1350 lines
+  written here. The ones a speaker should read first are
+  `tcls.closeSure`, `cancelSure`, `sizeHint`, `off`, `newLede` and
+  `clock`: each says something a teacher will rely on. The field a
+  teacher fills in is "Joining closes" and the fact printed under a
+  class is the learner's "Registration closes": two words for one thing
+  in English, and in whichever other languages did the same. Because the
+  states and the dates are borrowed, a hold on `course.`, `cparts.` or
+  `tcrs.` for a language would put those words back into English inside
+  a page that is otherwise in that language. The classes are listed
+  earliest first, so a finished class from long ago is above the one
+  that is open; nothing sorts or hides them. A class cannot be renamed,
+  given another start or end, or deleted once it is made: the database
+  has no function for it and the old page had none either. A class that
+  was never opened and whose start has passed can only be cancelled.
+  "Fewer places than people" is checked in the page against the count
+  the page was drawn with, and by the database against the count at that
+  moment. The places in a refusal's limit are printed with a grouping
+  mark ("2,000"). In the smoke the four functions were a stand-in's, so
+  real Auth, RLS and the functions themselves were not in it; the
+  database suite tests those functions and was not changed.
+  Still English on the teacher's side: the page of one class, and
+  `assignments`, `live`, `reports` and `preview` under a course; the
+  import of an outline, the quiz drafts and the assessments on the
+  course page.

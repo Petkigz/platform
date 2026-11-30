@@ -777,22 +777,32 @@ written: not a held draft, nothing.
   those for a language shows those words in English inside it. In Arabic
   the badge for a retired version says مسحوبة (from `pcon.`) and the
   sentence under it متقاعد.
+  And, the same day, a teacher's dated classes (`tcls.`, 50 sentences,
+  all written for it and unreviewed): `/teach/[courseId]/cohorts`, making
+  a class, opening, closing and cancelling it, its places and the day
+  joining closes; laid out for a phone of 320 pixels. The first a speaker
+  should read are `tcls.closeSure`, `cancelSure`, `sizeHint`, `off`,
+  `newLede` and `clock`. A class's states, its dates, its limit and when
+  its registration closes are not copies: the page asks `course.` and
+  `cparts.` for them, so a hold on either for a language shows those
+  words in English inside it. The field a teacher fills in says "Joining
+  closes" and the fact under a class says "Registration closes".
   **Still English on that page:** the import of an outline, the quiz
-  drafts and the assessments, marked as English and said to be. Every
-  page under it (`assignments`, `cohorts`, `live`, `reports`, `preview`)
-  is still English. **Nothing on the site edits or deletes** a section,
-  a lesson or a content once it is made; the database has no function
-  for it.
+  drafts and the assessments, marked as English and said to be. The page
+  of one class (`cohorts/[cohortId]`) and every other page under a course
+  (`assignments`, `live`, `reports`, `preview`) are still English.
+  **Nothing on the site edits or deletes** a section, a lesson or a
+  content once it is made, or renames, re-dates or deletes a class; the
+  database has no function for it.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 4204 sentences shown, 4.57%, and prints 5% where it
-  printed 6% (4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 4254 sentences shown, 4.51%, and prints 5% where it
+  printed 6% (4204 before a teacher's dated classes; 4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
   3223. What those readers are shown did not get
-  smaller; what is counted got bigger.)* The teacher's class
-  manager and the saved-courses list still print the sentence a route
-  sends.
+  smaller; what is counted got bigger.)* The saved-courses list still
+  prints the sentence a route sends.
 - *Numbers and dates in the languages a browser has no data for,
   2026-11-25: fixed for four functions, measured and open for the rest.*
   Chromium 158 holds less language data than the server. For Kazakh, Uzbek

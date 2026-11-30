@@ -103,6 +103,7 @@ import { TMON } from './tmon.ts';
 import { APAY } from './apay.ts';
 import { TCRS } from './tcrs.ts';
 import { TCUR } from './tcur.ts';
+import { TCLS } from './tcls.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -996,6 +997,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   TCRS,
   // The curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review, on the same rule.
   TCUR,
+  // A teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes, on the same rule.
+  TCLS,
 );
 
 /**

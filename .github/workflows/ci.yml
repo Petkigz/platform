@@ -231,6 +231,9 @@ jobs:
       - name: Teacher's curriculum builder synthetic HTTP regression
         run: node scripts/teach-curriculum-route-smoke.mjs
 
+      - name: Teacher's dated classes synthetic HTTP regression
+        run: node scripts/teach-classes-route-smoke.mjs
+
       - name: Discussion boards synthetic HTTP regression
         run: node scripts/boards-route-smoke.mjs
 

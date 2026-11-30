@@ -3221,6 +3221,37 @@ p.support-small { margin: 0; }
 .tcur-written { white-space: pre-wrap; }
 .tcur-open { justify-self: start; }
 
+/* A teacher's dated classes for one course (/teach/[courseId]/cohorts):
+   nothing in it is wider than the window, with a name that has no place to
+   break and with the two date fields a browser draws at its own width. */
+.tcls-page > h1, .tcls-page > .lede, .tcls-page > .eyebrow { overflow-wrap: anywhere; }
+.tcls-page > .notice { max-width: 48rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tcls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tcls > * { margin: 0; min-width: 0; }
+.tcls-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tcls-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tcls-card label { margin: 0; font-size: 0.85rem; }
+.tcls-card p.muted { font-size: 0.85rem; }
+.tcls .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+.tcls .badge { max-width: 100%; white-space: normal; flex: none; }
+.tcls input, .tcls select, .tcls textarea { max-width: 100%; min-width: 0; }
+/* A finger finds a field: the site draws one a pixel short of 44. */
+.tcls input, .tcls select { min-height: 2.75rem; }
+.tcls input[type="datetime-local"] { width: 100%; max-width: 16rem; }
+.tcls input.tcls-number { width: 100%; max-width: 9rem; }
+.tcls-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tcls-row > .tcls-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tcls-about { white-space: pre-wrap; }
+.tcls-facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.9rem; color: var(--muted); }
+.tcls-facts > li { min-width: 0; }
+.tcls-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tcls-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tcls-ask > p { margin: 0; }
+.tcls-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+.tcls-set > * { margin: 0; min-width: 0; }
+.tcls-form > .tcls-acts { margin-top: 0.35rem; }
+.tcls-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because
    the Turkish for "Retired" is two words that are wider than a card on a

@@ -422,6 +422,18 @@ for (const [file, key] of [
   ['tcur.ts', 'tcur.srcLede'],
   ['tcur.ts', 'tcur.nPreviewOff'],
   ['tcur.ts', 'tcur.eLocked'],
+  // A teacher's dated classes (2026-11-30). The list is one script and is
+  // handed the reader's words as a property: what a dated class is, that
+  // the classes could not be read, what switching them off leaves working,
+  // what closing a class cannot undo, why the places cannot go below the
+  // people in it and what is said when they would must be in the page of
+  // one language and in no script.
+  ['tcls.ts', 'tcls.lede'],
+  ['tcls.ts', 'tcls.unread'],
+  ['tcls.ts', 'tcls.off'],
+  ['tcls.ts', 'tcls.closeSure'],
+  ['tcls.ts', 'tcls.sizeHint'],
+  ['tcls.ts', 'tcls.eTooSmall'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);
