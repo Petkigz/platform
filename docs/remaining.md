@@ -798,16 +798,27 @@ written: not a held draft, nothing.
   every language,** and so is what its route answers when it refuses;
   the page says the file is English. What a teacher sees when a copy
   cannot be recorded has not been looked at.
-  **Still English on that page:** the import of an outline, the quiz
-  drafts and the assessments, marked as English and said to be. Every
-  other page under a course (`assignments`, `live`, `reports`,
-  `preview`) is still English.
+  And, the same day, a teacher's assignments (`tasg.`, 86 sentences, all
+  written for it and unreviewed): `/teach/[courseId]/assignments`,
+  making an assignment, opening, closing and cancelling it, the rule for
+  revising, and marking; laid out for a phone of 320 pixels. The first a
+  speaker should read are `tasg.closeSure`, `cancelSure`, `markHint`,
+  `revHint`, `newLede`, `unscanned` and `off`. What a teacher does there
+  has an address of its own (`/api/teach/assignments`) that answers by
+  name; it still sends an English `message` beside the name, which the
+  page does not print. **A piece of work is named by eight letters of
+  its number and not by its learner,** as before. The changed
+  `scripts/postgrest-contract.mjs` could not be run before the push.
+  **Still English on the course page:** the import of an outline, the
+  quiz drafts and the assessments, marked as English and said to be.
+  Three other pages under a course (`live`, `reports`, `preview`) are
+  still English.
   **Nothing on the site edits or deletes** a section, a lesson or a
   content once it is made, or renames, re-dates or deletes a class; the
   database has no function for it.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 4280 sentences shown, 4.49%, and prints 4% where it
-  printed 5% (4254 before the page of one class, when it was 4.51% and still printed 5%; 4204 before a teacher's dated classes; 4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 4366 sentences shown, 4.40%, and prints 4% (4280 before a teacher's assignments, 4.49%, when it first printed 4% where it
+  printed 5%; 4254 before the page of one class, when it was 4.51% and still printed 5%; 4204 before a teacher's dated classes; 4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of

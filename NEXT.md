@@ -13581,3 +13581,109 @@ started: recitation correction, native apps, push notifications.
   Still English on the teacher's side: `assignments`, `live`, `reports`
   and `preview` under a course; the import of an outline, the quiz
   drafts and the assessments on the course page.
+- **A teacher's assignments, in the reader's language and on a phone
+  (2026-11-30).** `/teach/[courseId]/assignments`: making an assignment,
+  opening, closing and cancelling it, the rule for revising, and marking
+  what learners hand in.
+  *What was wrong.* It was English for every reader. An assignment's
+  state and a piece of work's state were printed as the database's words
+  for them ("open", "Submission 1a2b3c4d · submitted"). A refusal was
+  whatever English sentence the route sent back, shown in one place at
+  the top of the list however far down the button was. **Closing and
+  cancelling were sent the moment they were pressed,** and neither can
+  be undone. **A draft a learner had not handed in was printed to the
+  teacher** whenever the database let it be read. The page threw when
+  the versions or the classes could not be read. What a teacher did was
+  sent to the address learners use (`/api/assignments`). A score was a
+  number field, which takes no digit but a Latin one. The layout was
+  written into the page line by line and was never measured on a phone.
+  *What it does now.* `tasg.` is 86 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tasg.txt`), all written for
+  it; thirty-nine more are borrowed (`tcrs.`, `tcls.`, `assess.`,
+  `assign.`). **What a teacher does has an address of its own,**
+  `/api/teach/assignments`, with five words (`make`, `edit`, `move`,
+  `rule`, `mark`). It answers what was done by one of seven names and a
+  refusal by one of twenty-two, each with its own status, and the page
+  finds the sentence; the database's sentence goes to the log and no
+  further (`lib/assignment-edit.ts`, `assignment-edit-store.ts`). A
+  reply nobody can read is `unsure` and the page says nobody can say
+  whether it was saved. The address learners use now refuses all nine of
+  a teacher's old words with 400 and writes nothing. Closing and
+  cancelling ask first, in the page, in the reader's language, and "no"
+  sends nothing. What comes of a press is said under what was pressed:
+  the form, the assignment, its rule, or the piece of work. Two presses
+  send one request and nothing else can be pressed meanwhile. A refusal
+  leaves what was typed where it was. A draft's words are put into the
+  form, which is brought into view. Days, points, a limit and a score
+  are read in Latin, Arabic and Persian digits and with a comma for a
+  point. A deadline for a class is typed on the device's clock, the
+  page says so, and it is sent as the moment it is. **A draft that has
+  not been handed in is the learner's:** the page says one was begun and
+  shows none of its words, its files or its times, and those are not
+  sent to the browser. **Each read stands on its own:** versions,
+  classes or assignments that cannot be read are said to be unread on a
+  page with a way back; work that cannot be read is said to be unread
+  and is not shown as no work; earlier versions and a file list
+  likewise. A switch that cannot be read counts as off. With
+  assignments off the page says so once: nothing can be made or opened,
+  and what is open can still be closed and marked.
+  *Checks.* `web/src/lib/assignment-edit.test.ts` (15 tests): it reads
+  the migrations and fails if one of the five functions raises a
+  sentence that has no name here. `npm test` 3052; lint (1157
+  files), TypeScript and the build pass; the bundle check looks for
+  4496 sentences (seven of `tasg.` in each language among them) in
+  123 scripts and finds none.
+  `scripts/teach-assignments-route-smoke.mjs` is new, in both workflows:
+  the page over HTTP in English with the markup typed out, six invented
+  assignments and four pieces of work; a draft's words never sent; each
+  thing unread said where it would have been; Arabic with nothing left
+  in Latin letters but a name, what somebody typed, a zone, a file's
+  kind and the unit of its size; Persian in its own digits; English for
+  a language held for review; the route's five words with exactly what
+  each sends the database; 43 requests refused by its own check with
+  nothing sent; 72 sentences the database raises, each answered by its
+  name with none of its words. With a browser it measures the page at
+  320 pixels in Arabic and English with names and words that have
+  nowhere to break, in Latin letters and in Arabic ones, with a refusal
+  under the form, under a rule and under a piece of work, and at 768
+  and 1280; everything to press against a finger; on a device three
+  hours ahead of the server every moment drawn and typed on its clock;
+  each of the seven things a teacher does, pressed, with what was sent.
+  **That part was run here in a real browser** (Chromium with no Arabic
+  font: widths were measured, and no Arabic letter was looked at). Its
+  first run failed and was right: **the name of a file with nowhere to
+  break stood 1,600 pixels outside a phone's window.** Two lines of CSS
+  cured it. Its second failed on two lines the development server
+  copies from the server's log into the browser's console, which the
+  script now leaves out by their words.
+  `scripts/postgrest-contract.mjs` marked work through the old address
+  three times; it now uses the new one, and checks four things more (a
+  learner refused by name, a draft refused by name and not printed, a
+  score above the points refused with nothing recorded). **It could not
+  be run here** (no PostgREST on this machine): whether it passes is
+  known only from the hosted run after the push.
+  For a language with something held, `/language` now counts 192 of 4366
+  sentences, 4.40%, and still prints 4%.
+  **Not done, and not seen:** no speaker has read any of the 2,322 lines
+  written here. The ones a speaker should read first are
+  `tasg.closeSure`, `cancelSure`, `markHint`, `revHint`, `newLede`,
+  `unscanned` and `off`: each says something a teacher will act on and
+  cannot take back. **A piece of work is still named by eight letters of
+  its number, not by its learner:** the page reads no learner's name, as
+  before, so a teacher cannot tell from it whose work they are marking.
+  The route still sends an English `message` beside each name; the page
+  does not print it. The size of a file is written "KB", "MB" in every
+  language. Two checks were broken on purpose and seen to fail: with a
+  draft's words sent to the browser, and with a draft's files asked for.
+  No other check in the smoke was tried that way. The hosted browser has a
+  font for Arabic and measured the classes page differently from this
+  one; whether it measures this page differently is known only after
+  the push. In the smoke the functions and the switches were a
+  stand-in's, so real Auth, RLS and the database's own rules were not
+  in it; the database suite tests those functions and was not changed.
+  Nothing on the site deletes an assignment or changes one that is
+  open; the database has no function for it. A draft for a class that
+  is no longer open can only be cancelled.
+  Still English on the teacher's side: `live`, `reports` and `preview`
+  under a course; the import of an outline, the quiz drafts and the
+  assessments on the course page.

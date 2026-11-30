@@ -471,11 +471,14 @@ test('earlier file references are openable and a failed marker list is not empty
   const page = readFileSync(new URL('../app/teach/[courseId]/assignments/page.tsx', import.meta.url), 'utf8');
   const links = readFileSync(new URL('../components/revision-files.tsx', import.meta.url), 'utf8');
   assert.match(learner, /<RevisionFiles assetIds=\{version.assetIds\}/);
-  assert.match(marker, /<RevisionFiles assetIds=\{version.assetIds\}/);
+  // The teacher's list is handed the same ids under the name its cards give them.
+  assert.match(marker, /<RevisionFiles assetIds=\{version.fileIds\}/);
+  assert.match(page, /fileIds: revision\.assetIds,/);
   assert.match(links, /courseworkFileHref\(id\)/);
   assert.match(links, /file may no longer be available/);
   assert.match(marker, /parseFirstCourseworkFilePage\(files\)/);
-  assert.match(marker, /file list could not be checked/i);
+  // A list that could not be read is said to be unread (`assign.fileListUnknown`), and is never drawn as an empty one.
+  assert.match(marker, /if \(list === null\) return <p className="notice warn" data-tasg-files="unread">\{words\.files\.listUnknown\}<\/p>;/);
   assert.match(page, /error \? null : data/);
   assert.doesNotMatch(page, /fetchAssignmentFileReferences/);
 });

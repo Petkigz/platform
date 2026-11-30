@@ -518,7 +518,8 @@ try {
     // 3553, two more for what a suspension does: 5.40%.)
     // (2026-11-30: 192 of 4280, which is 4% (4.49%), with the page of one
     // class for its teacher. It had stayed 5% through eight parts since.
-    // Nothing a Hausa reader is shown got smaller; what is counted grew.)
+    // Nothing a Hausa reader is shown got smaller; what is counted grew.
+    // 4366 later that day, with a teacher's assignments: 4.40%, still 4%.)
     assert.ok(settings.includes('4%'), 'the language page does not show the lower number');
     assert.ok(!settings.includes('4% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
     assert.deepEqual(reader.pageErrors, []);

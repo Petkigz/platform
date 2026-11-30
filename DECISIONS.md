@@ -10179,9 +10179,16 @@ be *passed* cannot be met by a practice one; a rule that requires it to be
 **A refusal is a reason, not a sentence (assignments).** `/api/assignments`
 answers a refused write with a status, a `code` and an English `message`. The
 learner's page reads the code and says the sentence in the reader's language;
-it does not print the message. The teacher's screens still print the message.
-The codes are matched from the sentences the migrations raise, and
-`course-assignments.test.ts` holds those sentences, copied. If a migration
+it does not print the message. *(2026-11-30: what a teacher does to an
+assignment moved to an address of its own, `/api/teach/assignments`, which
+answers the same way, and the teacher's page reads the code too. Its test,
+`assignment-edit.test.ts`, reads the migrations instead of holding copies, so
+a reworded sentence fails it. `/api/assignments` keeps what a learner does and
+refuses a teacher's words with 400. The teacher's page shows nothing of a
+draft that has not been handed in: it is the learner's until then.)*
+For the learner's half, the codes are matched from the sentences the
+migrations raise, and `course-assignments.test.ts` holds those sentences,
+copied. If a migration
 rewords one, that test does not notice: the sentence then falls to `rejected`
 (400) and the learner is told "That could not be done." That is a worse
 sentence, not a wrong one. The durable fix is for the database functions to

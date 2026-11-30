@@ -5,135 +5,6 @@ export const ASSIGNMENT_FEEDBACK_MAX = 5_000;
 export const ASSIGNMENT_FILE_MAX_BYTES = 25 * 1024 * 1024;
 export const ASSIGNMENT_FILE_MAX_COUNT = 10;
 
-export type AssignmentInput = {
-  courseVersionId: string;
-  cohortId: string | null;
-  title: string;
-  instructions: string;
-  dueAfterDays: number | null;
-  dueAt: string | null;
-  acceptLate: boolean;
-  pointsPossible: number | null;
-};
-
-export type AssignmentValidation =
-  | { ok: true; value: AssignmentInput }
-  | { ok: false; message: string };
-
-/**
- * The form can produce strings, blank strings and NaN. Normalize them once at
- * the edge, and enforce the deliberate split between the two deadline clocks:
- * an ungrouped task is relative to enrolment; a cohort task is absolute.
- */
-export function validateAssignmentInput(input: {
-  courseVersionId: unknown;
-  cohortId?: unknown;
-  title: unknown;
-  instructions?: unknown;
-  dueAfterDays?: unknown;
-  dueAt?: unknown;
-  acceptLate: unknown;
-  pointsPossible?: unknown;
-}): AssignmentValidation {
-  const courseVersionId = typeof input.courseVersionId === 'string'
-    ? input.courseVersionId.trim()
-    : '';
-  if (!courseVersionId) return { ok: false, message: 'Choose a published course version.' };
-
-  const cohortId = typeof input.cohortId === 'string' && input.cohortId.trim()
-    ? input.cohortId.trim()
-    : null;
-
-  const title = typeof input.title === 'string' ? input.title.trim() : '';
-  if (!title || title.length > 200)
-    return { ok: false, message: 'An assignment needs a title under 200 characters.' };
-
-  const instructions = typeof input.instructions === 'string' ? input.instructions.trim() : '';
-  if (instructions.length > ASSIGNMENT_TEXT_MAX)
-    return { ok: false, message: `Keep instructions under ${ASSIGNMENT_TEXT_MAX} characters.` };
-
-  let dueAfterDays: number | null = null;
-  if (input.dueAfterDays !== null && input.dueAfterDays !== undefined && input.dueAfterDays !== '') {
-    dueAfterDays = typeof input.dueAfterDays === 'number'
-      ? input.dueAfterDays
-      : Number(input.dueAfterDays);
-    if (!Number.isInteger(dueAfterDays) || dueAfterDays < 1)
-      return { ok: false, message: 'A relative deadline must be a whole number of days, at least one.' };
-  }
-
-  let dueAt: string | null = null;
-  if (input.dueAt !== null && input.dueAt !== undefined && input.dueAt !== '') {
-    if (typeof input.dueAt !== 'string' || !Number.isFinite(Date.parse(input.dueAt)))
-      return { ok: false, message: 'Choose a valid due date and time.' };
-    dueAt = new Date(input.dueAt).toISOString();
-  }
-
-  if (cohortId && dueAfterDays !== null)
-    return { ok: false, message: 'A cohort assignment uses a calendar due date, not days after enrolment.' };
-  if (!cohortId && dueAt !== null)
-    return { ok: false, message: 'Self-paced work uses days after enrolment, not a shared calendar date.' };
-
-  if (typeof input.acceptLate !== 'boolean')
-    return { ok: false, message: 'Choose whether late work is accepted.' };
-
-  let pointsPossible: number | null = null;
-  if (input.pointsPossible !== null && input.pointsPossible !== undefined && input.pointsPossible !== '') {
-    pointsPossible = typeof input.pointsPossible === 'number'
-      ? input.pointsPossible
-      : Number(input.pointsPossible);
-    if (!Number.isFinite(pointsPossible) || pointsPossible <= 0)
-      return { ok: false, message: 'Points possible must be greater than zero.' };
-  }
-
-  return {
-    ok: true,
-    value: {
-      courseVersionId,
-      cohortId,
-      title,
-      instructions,
-      dueAfterDays,
-      dueAt,
-      acceptLate: input.acceptLate,
-      pointsPossible,
-    },
-  };
-}
-
-export type RevisionPolicyInput = {
-  revisionsAllowed: boolean;
-  revisionLimit: number | null;
-};
-
-export type RevisionPolicyValidation =
-  | { ok: true; value: RevisionPolicyInput }
-  | { ok: false; message: string };
-
-/**
- * The checkbox and the limit are one decision, so they are validated together.
- * A limit counts versions including the first hand-in, because that is what a
- * teacher means by "two attempts"; a blank limit is no ceiling, and there is no
- * platform default to fall back on.
- */
-export function validateRevisionPolicy(input: {
-  revisionsAllowed: unknown;
-  revisionLimit?: unknown;
-}): RevisionPolicyValidation {
-  if (typeof input.revisionsAllowed !== 'boolean')
-    return { ok: false, message: 'Choose whether revisions are allowed.' };
-
-  if (!input.revisionsAllowed) return { ok: true, value: { revisionsAllowed: false, revisionLimit: null } };
-
-  const raw = input.revisionLimit;
-  if (raw === null || raw === undefined || raw === '')
-    return { ok: true, value: { revisionsAllowed: true, revisionLimit: null } };
-
-  const limit = typeof raw === 'number' ? raw : Number(String(raw).trim());
-  if (!Number.isInteger(limit) || limit < 1)
-    return { ok: false, message: 'A revision limit must be a whole number of versions, at least one.' };
-  return { ok: true, value: { revisionsAllowed: true, revisionLimit: limit } };
-}
-
 /**
  * How many versions a learner still has, worded for the screen rather than as a
  * count: a learner should be able to tell whether one more revision is coming.
@@ -152,9 +23,10 @@ export function revisionsRemaining(
 /**
  * Why a write was refused, as a word a screen can translate.
  *
- * `message` is English and, for some refusals, is the database's own sentence:
- * the teacher's screens print it. The learner's page does not. It reads the
- * code and says the sentence in the reader's language.
+ * `message` is English and, for some refusals, is the database's own sentence.
+ * No page prints it: the learner's page reads the code and says the sentence
+ * in the reader's language, and a teacher's writes go another way
+ * (`lib/assignment-edit.ts`), with names of their own.
  */
 export type AssignmentErrorCode =
   | 'unavailable'
@@ -398,48 +270,6 @@ async function rpcWrite(
   return { ok: true, id: data === null || data === undefined ? null : String(data) };
 }
 
-export async function createCourseAssignment(
-  client: SupabaseClient,
-  input: AssignmentInput,
-): Promise<AssignmentWriteResult> {
-  return rpcWrite(client, 'create_course_assignment', {
-    p_course_version_id: input.courseVersionId,
-    p_cohort_id: input.cohortId,
-    p_title: input.title,
-    p_instructions: input.instructions,
-    p_due_after_days: input.dueAfterDays,
-    p_due_at: input.dueAt,
-    p_accept_late: input.acceptLate,
-    p_points_possible: input.pointsPossible,
-  });
-}
-
-export async function updateCourseAssignmentDraft(
-  client: SupabaseClient,
-  input: AssignmentInput & { assignmentId: string },
-): Promise<AssignmentWriteResult> {
-  return rpcWrite(client, 'update_course_assignment_draft', {
-    p_assignment_id: input.assignmentId,
-    p_title: input.title,
-    p_instructions: input.instructions,
-    p_due_after_days: input.dueAfterDays,
-    p_due_at: input.dueAt,
-    p_accept_late: input.acceptLate,
-    p_points_possible: input.pointsPossible,
-  });
-}
-
-export async function setCourseAssignmentStatus(
-  client: SupabaseClient,
-  assignmentId: string,
-  status: CourseAssignment['status'],
-): Promise<AssignmentWriteResult> {
-  return rpcWrite(client, 'set_course_assignment_status', {
-    p_assignment_id: assignmentId,
-    p_status: status,
-  });
-}
-
 export async function saveAssignmentDraft(
   client: SupabaseClient,
   input: { assignmentId: string; learnerProfileId: string; bodyText: string },
@@ -458,19 +288,6 @@ export async function submitAssignment(
   submissionId: string,
 ): Promise<AssignmentWriteResult> {
   return rpcWrite(client, 'submit_assignment', { p_submission_id: submissionId });
-}
-
-export async function markAssignmentSubmission(
-  client: SupabaseClient,
-  input: { submissionId: string; score: number | null; feedback: string },
-): Promise<AssignmentWriteResult> {
-  if (input.feedback.length > ASSIGNMENT_FEEDBACK_MAX)
-    return { ok: false, status: 400, code: 'too_long', message: `Keep feedback under ${ASSIGNMENT_FEEDBACK_MAX} characters.` };
-  return rpcWrite(client, 'mark_assignment_submission', {
-    p_submission_id: input.submissionId,
-    p_score: input.score,
-    p_feedback: input.feedback,
-  });
 }
 
 export type AssignmentRevisionResult =
@@ -493,17 +310,6 @@ export async function reopenAssignmentSubmission(
     return { ok: false, status: 502, code: 'unconfirmed', message: 'The revision result could not be confirmed. Check the current work before trying again.' };
   }
   return { ok: true, revisionNumber: data };
-}
-
-export async function setAssignmentRevisionPolicy(
-  client: SupabaseClient,
-  input: { assignmentId: string; revisionsAllowed: boolean; revisionLimit: number | null },
-): Promise<AssignmentWriteResult> {
-  return rpcWrite(client, 'set_assignment_revision_policy', {
-    p_assignment_id: input.assignmentId,
-    p_revisions_allowed: input.revisionsAllowed,
-    p_revision_limit: input.revisionLimit,
-  });
 }
 
 export async function attachAssignmentAsset(
@@ -688,26 +494,4 @@ export function assignmentDeadline(
   return new Date(enrolled.getTime() + assignment.dueAfterDays * 24 * 60 * 60 * 1000);
 }
 
-export const ASSIGNMENT_STATUS_LABEL: Record<CourseAssignment['status'], string> = {
-  draft: 'Draft',
-  open: 'Open',
-  closed: 'Closed',
-  cancelled: 'Cancelled',
-};
-
-export const SUBMISSION_STATUS_LABEL: Record<AssignmentSubmission['status'], string> = {
-  draft: 'Draft — not submitted',
-  submitted: 'Waiting for marking',
-  graded: 'Marked',
-};
-
 /** What the revision policy says, in words a teacher reads next to a checkbox. */
-export function revisionPolicyLabel(
-  assignment: Pick<CourseAssignment, 'revisionsAllowed' | 'revisionLimit'>,
-): string {
-  if (!assignment.revisionsAllowed) return 'Marked once — no revisions';
-  if (assignment.revisionLimit === null) return 'Revisions allowed, no limit';
-  return assignment.revisionLimit === 1
-    ? 'One version only'
-    : `Up to ${assignment.revisionLimit} versions`;
-}

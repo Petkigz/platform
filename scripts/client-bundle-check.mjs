@@ -444,6 +444,19 @@ for (const [file, key] of [
   ['tros.ts', 'tros.none'],
   ['tros.ts', 'tros.off'],
   ['tros.ts', 'tros.sheetNote'],
+  // A teacher's assignments for one course (2026-11-30). The list is one
+  // script and is handed the reader's words as a property: what an
+  // assignment is, that the assignments could not be read, what switching
+  // them off leaves working, what closing one cannot undo, what revising
+  // keeps, that a mark cannot be changed and what is said when an assignment
+  // moved meanwhile must be in the page of one language and in no script.
+  ['tasg.ts', 'tasg.lede'],
+  ['tasg.ts', 'tasg.unread'],
+  ['tasg.ts', 'tasg.off'],
+  ['tasg.ts', 'tasg.closeSure'],
+  ['tasg.ts', 'tasg.revHint'],
+  ['tasg.ts', 'tasg.markHint'],
+  ['tasg.ts', 'tasg.eMoved'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

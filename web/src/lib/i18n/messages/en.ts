@@ -5594,6 +5594,115 @@ export const en = {
   'tros.copy':
     'A copy that has left the site stays where you put it, so treat the file as you would a paper register. Every copy is recorded against your account, with the date and how many learners it held.',
   'tros.back': 'Back to the classes',
+
+  // A teacher's assignments for one course (`/teach/[courseId]/assignments`):
+  // making one, opening it, closing it, cancelling it, whether marked work
+  // may be revised, and marking what was handed in. `{count}`, `{date}`,
+  // `{points}` and `{code}` each stand at the end of their
+  // sentence, a number in the reader's digits and a moment on the reader's
+  // clock; `{max}` is a limit of the database's. What a learner's page
+  // already says of an assignment (its deadline, its files, a state of the
+  // work) is asked for there (`assign.…`), and five refusals and two words
+  // from the teacher's course page (`tcrs.…`, `tcls.…`).
+  'tasg.lede':
+    'Work that a learner hands in and you mark, apart from the quizzes. Each assignment belongs to one published version of this course.',
+  'tasg.unread': 'The assignments of this course could not be read just now. Nothing was changed. Load the page again.',
+  'tasg.workUnread':
+    'The work handed in could not be read just now, so none of it is shown. That does not mean nothing was handed in. Load the page again.',
+  'tasg.earlierUnread': 'The earlier versions of this work could not be read just now.',
+  'tasg.off':
+    'Assignments are switched off on this site now. An assignment cannot be made or opened. One that is open can still be closed or cancelled, and work that was handed in can still be marked.',
+  'tasg.newTitle': 'Make an assignment',
+  'tasg.editTitle': 'Change this draft',
+  'tasg.newLede':
+    'It is made as a draft that no learner sees. Open it when it is ready: once it is open, its words, its deadline and its points can no longer be changed.',
+  'tasg.noPublished': 'An assignment needs a published version, and this course has none yet.',
+  'tasg.fFor': 'Who it is for',
+  'tasg.forAll': 'Everyone studying this version at their own pace',
+  'tasg.fDueAt': 'Deadline for the whole class (optional)',
+  'tasg.fDueDays': 'Days a learner has from the day they enrol (optional)',
+  'tasg.fDueHint': 'Left empty, there is no deadline.',
+  'tasg.fTitle': 'Title of the assignment',
+  'tasg.fInstructions': 'What the learner is asked to do',
+  'tasg.fPoints': 'Points it is marked out of (optional)',
+  'tasg.fPointsHint': 'Left empty, the work gets written feedback and no score.',
+  'tasg.fLate': 'Take work that is handed in after the deadline, and mark it',
+  'tasg.fLateHint': 'Unticked, work that comes after the deadline is refused.',
+  'tasg.create': 'Make the draft',
+  'tasg.saveDraft': 'Save the draft',
+  'tasg.stopEditing': 'Stop changing it',
+  'tasg.filesNote':
+    'A learner can hand in writing and, where file storage is set up, files. Files are not currently scanned for malware.',
+  'tasg.none': 'No assignments yet.',
+  'tasg.stDraft': 'Draft, not open yet',
+  'tasg.stOpen': 'Open to learners',
+  'tasg.stClosed': 'Closed to new work',
+  'tasg.stCancelled': 'Assignment cancelled',
+  'tasg.dueDays': 'Days from enrolling to the deadline: {count}',
+  'tasg.lateRefused': 'Late work refused',
+  'tasg.revOnce': 'Marked once, with no revising',
+  'tasg.revNoLimit': 'Revising allowed, with no limit',
+  'tasg.revLimit': 'Versions a learner may hand in: {count}',
+  'tasg.edit': 'Change the draft',
+  'tasg.editShut':
+    'This draft is for a class that is not open, or dated classes are switched off, so it cannot be changed or opened. It can be cancelled.',
+  'tasg.open': 'Open it to learners',
+  'tasg.close': 'Stop taking work',
+  'tasg.closeSure':
+    'Stop taking work for this assignment? Nothing more can be handed in, and it cannot be opened again. Work already handed in can still be marked.',
+  'tasg.cancel': 'Cancel the assignment',
+  'tasg.cancelSure': 'Cancel this assignment? A cancelled assignment cannot be opened again.',
+  'tasg.revTitle': 'Revising after a mark',
+  'tasg.revAllow': 'Let a learner revise the work after you mark it',
+  'tasg.revCount': 'Versions allowed, counting the first',
+  'tasg.revCountHint': 'Left empty, a learner may revise as often as they like.',
+  'tasg.revSave': 'Save the rule for revising',
+  'tasg.revHint':
+    'Revising reopens the work as a draft and keeps the version you marked. After the deadline a learner can revise only if late work is taken.',
+  'tasg.workTitle': 'Work from learners',
+  'tasg.workNone': 'No learner has begun this work yet.',
+  'tasg.work': 'Piece of work: {code}',
+  'tasg.handedIn': 'Handed in: {date}',
+  'tasg.unscanned': 'These files have not been scanned for malware. Take care when you open one.',
+  'tasg.fileClear': 'A review of this file is recorded',
+  'tasg.fileClearOn': 'A review of this file was recorded: {date}',
+  'tasg.fileConcern': 'A concern about this file was noted',
+  'tasg.fileConcernOn': 'A concern about this file was noted: {date}',
+  'tasg.fileNoReview': 'No review of this file is recorded',
+  'tasg.fScore': 'Score, out of {points}',
+  'tasg.fFeedback': 'Feedback, for this learner and not for the class',
+  'tasg.mark': 'Mark it and send it back',
+  'tasg.markHint':
+    'Once it is sent back you cannot change the mark. If revising is allowed, the learner can hand in a new version for you to mark.',
+  'tasg.drafting': 'The learner has not handed this in yet.',
+  'tasg.nMade': 'The draft is made. No learner sees it until you open it.',
+  'tasg.nEdited': 'The draft is saved.',
+  'tasg.nOpened': 'The assignment is open to learners.',
+  'tasg.nClosed': 'The assignment takes no more work.',
+  'tasg.nCancelled': 'The assignment is cancelled.',
+  'tasg.nPolicy': 'The rule for revising is saved.',
+  'tasg.nMarked': 'The mark is recorded and the work is back with the learner.',
+  'tasg.eOff':
+    'Assignments are switched off on this site now, so one cannot be made or opened. Nothing was changed.',
+  'tasg.eClassesOff':
+    'Dated classes are switched off on this site now, so an assignment for a class cannot be made, changed or opened. Nothing was changed.',
+  'tasg.eVersion':
+    'An assignment needs a course that is active and a version of it that is published. Nothing was changed.',
+  'tasg.eClassShut': 'That class is not open, and an assignment for a class needs an open one. Nothing was changed.',
+  'tasg.eTitle': 'Give the assignment a title, in no more than {max} characters.',
+  'tasg.eInstructions': 'Keep what the learner is asked to do to no more than {max} characters.',
+  'tasg.eDays': 'Days are a whole number, one or more. Leave it empty for no deadline.',
+  'tasg.eDueRange': 'The deadline has to fall between the start of the class and its end. Nothing was changed.',
+  'tasg.ePastDue':
+    'The deadline of this assignment has passed and late work is refused, so it cannot be opened. Nothing was changed.',
+  'tasg.ePoints': 'Points are a number greater than zero. Leave it empty for feedback with no score.',
+  'tasg.eMoved': 'This assignment is no longer as this page showed it. Nothing was changed. Load the page again.',
+  'tasg.eLimit': 'Versions allowed are a whole number, one or more. Leave it empty for no limit.',
+  'tasg.eNotWaiting': 'This work is not waiting for a mark any more. Nothing was changed. Load the page again.',
+  'tasg.eScore': 'The score is a number from zero up to the points the work is marked out of.',
+  'tasg.eEmptyMark': 'Give a score or write feedback before you send it back.',
+  'tasg.eFeedback': 'Keep the feedback to no more than {max} characters.',
+  'tasg.eInactive': 'Your account is not active, so you cannot mark work. Nothing was changed.',
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -1,0 +1,2349 @@
+### ar
+عمل يسلّمه المتعلّم وتصحّحه أنت، غير الاختبارات. كل واجب يتبع إصدارًا منشورًا واحدًا من هذه الدورة.
+تعذّرت الآن قراءة واجبات هذه الدورة. لم يتغيّر شيء. حمّل الصفحة من جديد.
+تعذّرت الآن قراءة الأعمال المسلَّمة، فلا يُعرض منها شيء. هذا لا يعني أن شيئًا لم يُسلَّم. حمّل الصفحة من جديد.
+تعذّرت الآن قراءة النسخ السابقة من هذا العمل.
+الواجبات متوقفة في هذا الموقع الآن. لا يمكن إنشاء واجب ولا فتحه. ما زال ممكنًا إغلاق واجب مفتوح أو إلغاؤه، وما زال ممكنًا تصحيح ما سُلّم من أعمال.
+أنشئ واجبًا
+غيّر هذه المسودة
+يُنشأ مسودةً لا يراها أي متعلّم. افتحه حين يجهز: بعد فتحه لا يمكن تغيير نصه ولا موعده النهائي ولا نقاطه.
+الواجب يحتاج إلى إصدار منشور، وليس لهذه الدورة إصدار منشور بعد.
+لمن هو
+كل من يدرس هذا الإصدار بوتيرته الذاتية
+الموعد النهائي للصف كله (اختياري)
+عدد الأيام المتاحة للمتعلّم من يوم تسجيله (اختياري)
+إن تُرك فارغًا فلا موعد نهائي.
+عنوان الواجب
+ما يُطلب من المتعلّم أن يفعله
+النقاط التي يُصحَّح العمل من مجموعها (اختياري)
+إن تُرك فارغًا نال العمل ملاحظات مكتوبة بلا نتيجة.
+اقبل العمل الذي يُسلَّم بعد الموعد النهائي وصحّحه
+إن لم تُحدَّد هذه الخانة رُفض العمل الذي يأتي بعد الموعد النهائي.
+أنشئ المسودة
+احفظ المسودة
+توقّف عن تغييرها
+يستطيع المتعلّم أن يسلّم نصًّا مكتوبًا، وملفات حيث يكون تخزين الملفات مُعدًّا. لا تُفحص الملفات حاليًّا بحثًا عن برمجيات خبيثة.
+لا واجبات بعد.
+مسودة، لم تُفتح بعد
+مفتوح للمتعلّمين
+مغلق أمام أعمال جديدة
+واجب ملغى
+الأيام من التسجيل إلى الموعد النهائي: {count}
+يُرفض العمل المتأخر
+يُصحَّح مرة واحدة، بلا مراجعة
+المراجعة مسموحة، بلا حد
+النسخ التي يجوز للمتعلّم تسليمها: {count}
+غيّر المسودة
+هذه المسودة لصف غير مفتوح، أو أن الصفوف المحدَّدة بتاريخ متوقفة، فلا يمكن تغييرها ولا فتحها. يمكن إلغاؤها.
+افتحه للمتعلّمين
+أوقف استلام الأعمال
+هل توقف استلام الأعمال لهذا الواجب؟ لن يمكن تسليم شيء بعد ذلك، ولا يمكن فتحه من جديد. ما سُلّم من أعمال يبقى ممكنًا تصحيحه.
+ألغِ الواجب
+هل تلغي هذا الواجب؟ الواجب الملغى لا يمكن فتحه من جديد.
+المراجعة بعد التصحيح
+اسمح للمتعلّم بمراجعة العمل بعد أن تصحّحه
+عدد النسخ المسموح بها، مع احتساب الأولى
+إن تُرك فارغًا جاز للمتعلّم أن يراجع كلما شاء.
+احفظ قاعدة المراجعة
+المراجعة تعيد فتح العمل مسودةً وتُبقي النسخة التي صحّحتها. بعد الموعد النهائي لا يستطيع المتعلّم أن يراجع إلا إذا كان العمل المتأخر مقبولًا.
+أعمال المتعلّمين
+لم يبدأ أي متعلّم هذا العمل بعد.
+العمل: {code}
+سُلّم في: {date}
+لم تُفحص هذه الملفات بحثًا عن برمجيات خبيثة. احترس حين تفتح أيًّا منها.
+سُجّل تدقيق لهذا الملف
+سُجّل تدقيق لهذا الملف في: {date}
+دُوّن قلق بشأن هذا الملف
+دُوّن قلق بشأن هذا الملف في: {date}
+لم يُسجَّل تدقيق لهذا الملف
+النتيجة، من مجموع {points}
+ملاحظات لهذا المتعلّم وحده لا للصف
+صحّحه وأعِده
+بعد إعادته لا تستطيع تغيير التصحيح. إن كانت المراجعة مسموحة استطاع المتعلّم أن يسلّم نسخة جديدة لتصحّحها.
+لم يسلّم المتعلّم هذا العمل بعد.
+أُنشئت المسودة. لا يراها أي متعلّم حتى تفتحها.
+حُفظت المسودة.
+الواجب مفتوح للمتعلّمين.
+لم يعد الواجب يستلم أعمالًا.
+أُلغي الواجب.
+حُفظت قاعدة المراجعة.
+سُجّل التصحيح وعاد العمل إلى المتعلّم.
+الواجبات متوقفة في هذا الموقع الآن، فلا يمكن إنشاء واجب ولا فتحه. لم يتغيّر شيء.
+الصفوف المحدَّدة بتاريخ متوقفة في هذا الموقع الآن، فلا يمكن إنشاء واجب لصف ولا تغييره ولا فتحه. لم يتغيّر شيء.
+الواجب يحتاج إلى دورة نشطة وإلى إصدار منشور منها. لم يتغيّر شيء.
+ذلك الصف غير مفتوح، والواجب المخصَّص لصف يحتاج إلى صف مفتوح. لم يتغيّر شيء.
+اكتب عنوانًا للواجب، بما لا يزيد على {max} حرفًا.
+اجعل ما يُطلب من المتعلّم لا يزيد على {max} حرفًا.
+الأيام عدد صحيح، واحد أو أكثر. اتركه فارغًا إن لم يكن هناك موعد نهائي.
+يجب أن يقع الموعد النهائي بين بداية الصف ونهايته. لم يتغيّر شيء.
+مضى الموعد النهائي لهذا الواجب والعمل المتأخر مرفوض، فلا يمكن فتحه. لم يتغيّر شيء.
+النقاط عدد أكبر من صفر. اتركه فارغًا لملاحظات بلا نتيجة.
+لم يعد هذا الواجب كما عرضته هذه الصفحة. لم يتغيّر شيء. حمّل الصفحة من جديد.
+عدد النسخ المسموح بها عدد صحيح، واحد أو أكثر. اتركه فارغًا إن لم يكن هناك حد.
+لم يعد هذا العمل ينتظر التصحيح. لم يتغيّر شيء. حمّل الصفحة من جديد.
+النتيجة عدد من صفر إلى النقاط التي يُصحَّح العمل من مجموعها.
+ضع نتيجة أو اكتب ملاحظات قبل أن تعيده.
+اجعل الملاحظات لا تزيد على {max} حرفًا.
+حسابك غير نشط، فلا تستطيع تصحيح الأعمال. لم يتغيّر شيء.
+### ur
+وہ کام جو متعلم جمع کراتا ہے اور آپ جانچتے ہیں، کوئزوں کے علاوہ۔ ہر اسائنمنٹ اس کورس کے ایک شائع شدہ نسخے سے جڑی ہوتی ہے۔
+اس کورس کی اسائنمنٹس ابھی پڑھی نہیں جا سکیں۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+جمع کرایا گیا کام ابھی پڑھا نہیں جا سکا، اس لیے اس میں سے کچھ نہیں دکھایا گیا۔ اس کا مطلب یہ نہیں کہ کچھ جمع نہیں ہوا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کام کے پچھلے ورژن ابھی پڑھے نہیں جا سکے۔
+اس سائٹ پر اسائنمنٹس ابھی بند ہیں۔ کوئی اسائنمنٹ بنائی یا کھولی نہیں جا سکتی۔ جو کھلی ہے اسے اب بھی بند یا منسوخ کیا جا سکتا ہے، اور جو کام جمع ہو چکا ہے اسے اب بھی جانچا جا سکتا ہے۔
+اسائنمنٹ بنائیں
+یہ مسودہ بدلیں
+یہ مسودے کے طور پر بنتی ہے جسے کوئی متعلم نہیں دیکھتا۔ تیار ہونے پر اسے کھولیں: کھلنے کے بعد اس کے الفاظ، اس کی آخری تاریخ اور اس کے کل نمبر بدلے نہیں جا سکتے۔
+اسائنمنٹ کے لیے ایک شائع شدہ نسخہ چاہیے، اور اس کورس کا ابھی کوئی نہیں۔
+یہ کس کے لیے ہے
+ہر وہ شخص جو یہ نسخہ اپنی رفتار سے پڑھ رہا ہے
+پوری کلاس کے لیے آخری تاریخ (اختیاری)
+داخلے کے دن سے متعلم کو ملنے والے دن (اختیاری)
+خالی چھوڑنے پر کوئی آخری تاریخ نہیں ہوتی۔
+اسائنمنٹ کا عنوان
+متعلم سے کیا کرنے کو کہا گیا ہے
+کل نمبر جن میں سے جانچ ہوگی (اختیاری)
+خالی چھوڑنے پر کام کو تحریری تبصرہ ملتا ہے اور کوئی نمبر نہیں۔
+آخری تاریخ کے بعد جمع ہونے والا کام قبول کریں اور اسے جانچیں
+نشان نہ لگانے پر آخری تاریخ کے بعد آنے والا کام رد کر دیا جاتا ہے۔
+مسودہ بنائیں
+مسودہ محفوظ کر لیں
+اسے بدلنا چھوڑ دیں
+متعلم تحریر جمع کرا سکتا ہے، اور جہاں فائلوں کا اسٹوریج تیار ہو وہاں فائلیں بھی۔ فائلوں کو فی الحال میلویئر کے لیے اسکین نہیں کیا جاتا۔
+ابھی کوئی اسائنمنٹ نہیں۔
+مسودہ، ابھی کھلا نہیں
+متعلمین کے لیے کھلی ہے
+نئے کام کے لیے بند ہے
+اسائنمنٹ منسوخ ہے
+داخلے سے آخری تاریخ تک کے دن: {count}
+تاخیر سے کام رد ہوتا ہے
+ایک بار جانچ، نظرِ ثانی کے بغیر
+نظرِ ثانی کی اجازت ہے، کسی حد کے بغیر
+ورژن جو متعلم جمع کرا سکتا ہے: {count}
+مسودہ بدلیں
+یہ مسودہ ایسی کلاس کے لیے ہے جو کھلی نہیں، یا تاریخ وار کلاسیں بند ہیں، اس لیے اسے بدلا یا کھولا نہیں جا سکتا۔ اسے منسوخ کیا جا سکتا ہے۔
+اسے متعلمین کے لیے کھولیں
+کام لینا بند کریں
+کیا اس اسائنمنٹ کے لیے کام لینا بند کرنا ہے؟ اس کے بعد کچھ جمع نہیں ہو سکے گا، اور اسے دوبارہ کھولا نہیں جا سکتا۔ جو کام جمع ہو چکا ہے اسے اب بھی جانچا جا سکتا ہے۔
+اسائنمنٹ منسوخ کریں
+کیا یہ اسائنمنٹ منسوخ کرنی ہے؟ منسوخ کی گئی اسائنمنٹ دوبارہ نہیں کھولی جا سکتی۔
+جانچ کے بعد نظرِ ثانی
+آپ کے جانچنے کے بعد متعلم کو کام پر نظرِ ثانی کرنے دیں
+اجازت یافتہ ورژن، پہلے کو گن کر
+خالی چھوڑنے پر متعلم جتنی بار چاہے نظرِ ثانی کر سکتا ہے۔
+نظرِ ثانی کا قاعدہ محفوظ کریں
+نظرِ ثانی کام کو دوبارہ مسودے کے طور پر کھولتی ہے اور وہ ورژن رکھتی ہے جسے آپ نے جانچا۔ آخری تاریخ کے بعد متعلم صرف تب نظرِ ثانی کر سکتا ہے جب تاخیر سے کام قبول ہو۔
+متعلمین کا کام
+ابھی کسی متعلم نے یہ کام شروع نہیں کیا۔
+کام: {code}
+جمع ہوا: {date}
+ان فائلوں کو میلویئر کے لیے اسکین نہیں کیا گیا۔ کوئی فائل کھولتے وقت احتیاط کریں۔
+اس فائل کا جائزہ درج ہے
+اس فائل کا جائزہ درج ہوا: {date}
+اس فائل کے بارے میں ایک تشویش درج کی گئی
+اس فائل کے بارے میں تشویش درج کی گئی: {date}
+اس فائل کا کوئی جائزہ درج نہیں
+حاصل نمبر، کل نمبر: {points}
+تبصرہ، صرف اس متعلم کے لیے، کلاس کے لیے نہیں
+جانچ کر واپس بھیجیں
+واپس بھیجنے کے بعد آپ جانچ نہیں بدل سکتے۔ اگر نظرِ ثانی کی اجازت ہے تو متعلم نیا ورژن جمع کرا سکتا ہے تاکہ آپ اسے جانچیں۔
+متعلم نے یہ ابھی جمع نہیں کرایا۔
+مسودہ بن گیا۔ جب تک آپ اسے نہ کھولیں کوئی متعلم اسے نہیں دیکھتا۔
+مسودہ محفوظ ہو گیا۔
+اسائنمنٹ متعلمین کے لیے کھلی ہے۔
+اسائنمنٹ اب مزید کام نہیں لیتی۔
+اسائنمنٹ منسوخ ہو گئی۔
+نظرِ ثانی کا قاعدہ محفوظ ہو گیا۔
+جانچ درج ہو گئی اور کام متعلم کے پاس واپس ہے۔
+اس سائٹ پر اسائنمنٹس ابھی بند ہیں، اس لیے کوئی اسائنمنٹ بنائی یا کھولی نہیں جا سکتی۔ کچھ نہیں بدلا۔
+اس سائٹ پر تاریخ وار کلاسیں ابھی بند ہیں، اس لیے کسی کلاس کے لیے اسائنمنٹ بنائی، بدلی یا کھولی نہیں جا سکتی۔ کچھ نہیں بدلا۔
+اسائنمنٹ کے لیے ایک فعال کورس اور اس کا شائع شدہ نسخہ چاہیے۔ کچھ نہیں بدلا۔
+وہ کلاس کھلی نہیں، اور کلاس کی اسائنمنٹ کے لیے کھلی کلاس چاہیے۔ کچھ نہیں بدلا۔
+اسائنمنٹ کو ایک عنوان دیں، زیادہ سے زیادہ {max} حروف میں۔
+متعلم سے جو کرنے کو کہا گیا ہے اسے زیادہ سے زیادہ {max} حروف میں رکھیں۔
+دن ایک مکمل عدد ہوتے ہیں، ایک یا زیادہ۔ آخری تاریخ نہ ہو تو اسے خالی چھوڑ دیں۔
+آخری تاریخ کلاس کے آغاز اور اس کے اختتام کے درمیان ہونی چاہیے۔ کچھ نہیں بدلا۔
+اس اسائنمنٹ کی آخری تاریخ گزر چکی ہے اور تاخیر سے کام رد ہوتا ہے، اس لیے اسے کھولا نہیں جا سکتا۔ کچھ نہیں بدلا۔
+کل نمبر صفر سے بڑا عدد ہوتے ہیں۔ بغیر نمبر کے تبصرے کے لیے اسے خالی چھوڑ دیں۔
+یہ اسائنمنٹ اب ویسی نہیں رہی جیسی اس صفحے نے دکھائی تھی۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اجازت یافتہ ورژن ایک مکمل عدد ہوتے ہیں، ایک یا زیادہ۔ حد نہ ہو تو اسے خالی چھوڑ دیں۔
+یہ کام اب جانچ کا انتظار نہیں کر رہا۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+نمبر صفر سے لے کر اس کام کے کل نمبروں تک کا ایک عدد ہوتا ہے۔
+واپس بھیجنے سے پہلے نمبر دیں یا تبصرہ لکھیں۔
+تبصرے کو زیادہ سے زیادہ {max} حروف میں رکھیں۔
+آپ کا اکاؤنٹ فعال نہیں، اس لیے آپ کام نہیں جانچ سکتے۔ کچھ نہیں بدلا۔
+### fa
+کاری که یادگیرنده تحویل می‌دهد و شما تصحیح می‌کنید، جدا از آزمونک‌ها. هر تکلیف به یک نسخهٔ منتشرشده از این دوره تعلق دارد.
+تکلیف‌های این دوره هم‌اکنون خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+کارهای تحویل‌شده هم‌اکنون خوانده نشد، پس هیچ‌کدام نشان داده نمی‌شود. این به آن معنا نیست که چیزی تحویل نشده است. صفحه را دوباره بار کنید.
+نسخه‌های پیشین این کار هم‌اکنون خوانده نشد.
+تکلیف‌ها هم‌اکنون در این سایت خاموش‌اند. نمی‌توان تکلیفی ساخت یا باز کرد. تکلیفی را که باز است هنوز می‌توان بست یا لغو کرد، و کاری را که تحویل شده هنوز می‌توان تصحیح کرد.
+ساختن تکلیف
+تغییر این پیش‌نویس
+به‌صورت پیش‌نویسی ساخته می‌شود که هیچ یادگیرنده‌ای آن را نمی‌بیند. وقتی آماده شد بازش کنید: پس از باز شدن، متن و مهلت و امتیازهای آن دیگر تغییر نمی‌کند.
+تکلیف به یک نسخهٔ منتشرشده نیاز دارد، و این دوره هنوز هیچ ندارد.
+برای چه کسی است
+هر کس که این نسخه را با سرعت خودش می‌خواند
+مهلت برای همهٔ کلاس (اختیاری)
+روزهایی که یادگیرنده از روز ثبت‌نامش فرصت دارد (اختیاری)
+اگر خالی بماند، مهلتی نیست.
+عنوان تکلیف
+آنچه از یادگیرنده خواسته می‌شود
+امتیازهایی که کار از آن تصحیح می‌شود (اختیاری)
+اگر خالی بماند، کار بازخورد نوشتاری می‌گیرد و نمره‌ای ندارد.
+کاری را که پس از مهلت تحویل می‌شود بپذیر و تصحیح کن
+اگر تیک نخورد، کاری که پس از مهلت برسد رد می‌شود.
+ساختن پیش‌نویس
+ذخیره کردن پیش‌نویس
+دست کشیدن از تغییر
+یادگیرنده می‌تواند نوشته تحویل دهد و، هر جا ذخیره‌سازی فایل راه‌اندازی شده باشد، فایل. فایل‌ها در حال حاضر برای بدافزار بررسی نمی‌شوند.
+هنوز تکلیفی نیست.
+پیش‌نویس، هنوز باز نشده
+باز برای یادگیرندگان
+بسته به روی کار تازه
+تکلیف لغو شده
+روزها از ثبت‌نام تا مهلت: {count}
+کار با تأخیر رد می‌شود
+یک بار تصحیح، بدون بازنگری
+بازنگری مجاز است، بدون سقف
+نسخه‌هایی که یادگیرنده می‌تواند تحویل دهد: {count}
+تغییر پیش‌نویس
+این پیش‌نویس برای کلاسی است که باز نیست، یا کلاس‌های تاریخ‌دار خاموش‌اند، پس نمی‌توان آن را تغییر داد یا باز کرد. می‌توان آن را لغو کرد.
+باز کردن برای یادگیرندگان
+دیگر کار نپذیر
+پذیرفتن کار برای این تکلیف متوقف شود؟ دیگر چیزی نمی‌توان تحویل داد، و نمی‌توان آن را دوباره باز کرد. کاری را که پیش‌تر تحویل شده هنوز می‌توان تصحیح کرد.
+لغو تکلیف
+این تکلیف لغو شود؟ تکلیف لغوشده را نمی‌توان دوباره باز کرد.
+بازنگری پس از تصحیح
+بگذار یادگیرنده پس از تصحیح شما کار را بازنگری کند
+نسخه‌های مجاز، با شمردن نخستین
+اگر خالی بماند، یادگیرنده هر چند بار که بخواهد می‌تواند بازنگری کند.
+ذخیرهٔ قاعدهٔ بازنگری
+بازنگری کار را دوباره به‌صورت پیش‌نویس باز می‌کند و نسخه‌ای را که تصحیح کرده‌اید نگه می‌دارد. پس از مهلت، یادگیرنده فقط وقتی می‌تواند بازنگری کند که کار با تأخیر پذیرفته شود.
+کارهای یادگیرندگان
+هنوز هیچ یادگیرنده‌ای این کار را آغاز نکرده است.
+کار: {code}
+تحویل شد: {date}
+این فایل‌ها برای بدافزار بررسی نشده‌اند. هنگام باز کردن هر یک مراقب باشید.
+بازبینی این فایل ثبت شده است
+بازبینی این فایل ثبت شد: {date}
+دربارهٔ این فایل یک نگرانی یادداشت شد
+دربارهٔ این فایل نگرانی یادداشت شد: {date}
+بازبینی‌ای برای این فایل ثبت نشده است
+نمره، از مجموع {points}
+بازخورد، برای این یادگیرنده و نه برای کلاس
+تصحیح کن و پس بفرست
+پس از پس فرستادن نمی‌توانید تصحیح را تغییر دهید. اگر بازنگری مجاز باشد، یادگیرنده می‌تواند نسخهٔ تازه‌ای تحویل دهد تا تصحیحش کنید.
+یادگیرنده هنوز این را تحویل نداده است.
+پیش‌نویس ساخته شد. تا بازش نکنید هیچ یادگیرنده‌ای آن را نمی‌بیند.
+پیش‌نویس ذخیره شد.
+تکلیف برای یادگیرندگان باز است.
+تکلیف دیگر کاری نمی‌پذیرد.
+تکلیف لغو شد.
+قاعدهٔ بازنگری ذخیره شد.
+تصحیح ثبت شد و کار نزد یادگیرنده برگشت.
+تکلیف‌ها هم‌اکنون در این سایت خاموش‌اند، پس نمی‌توان تکلیفی ساخت یا باز کرد. چیزی تغییر نکرد.
+کلاس‌های تاریخ‌دار هم‌اکنون در این سایت خاموش‌اند، پس نمی‌توان برای کلاسی تکلیف ساخت، تغییرش داد یا بازش کرد. چیزی تغییر نکرد.
+تکلیف به دوره‌ای فعال و نسخه‌ای منتشرشده از آن نیاز دارد. چیزی تغییر نکرد.
+آن کلاس باز نیست، و تکلیفِ یک کلاس به کلاسی باز نیاز دارد. چیزی تغییر نکرد.
+به تکلیف عنوانی بدهید، در حداکثر {max} نویسه.
+آنچه از یادگیرنده خواسته می‌شود را در حداکثر {max} نویسه نگه دارید.
+روزها عددی صحیح است، یک یا بیشتر. برای نبودن مهلت خالی‌اش بگذارید.
+مهلت باید میان آغاز کلاس و پایان آن باشد. چیزی تغییر نکرد.
+مهلت این تکلیف گذشته است و کار با تأخیر رد می‌شود، پس نمی‌توان آن را باز کرد. چیزی تغییر نکرد.
+امتیازها عددی بزرگ‌تر از صفر است. برای بازخورد بدون نمره خالی‌اش بگذارید.
+این تکلیف دیگر آن‌گونه نیست که این صفحه نشان داد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+نسخه‌های مجاز عددی صحیح است، یک یا بیشتر. برای نبودن سقف خالی‌اش بگذارید.
+این کار دیگر در انتظار تصحیح نیست. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+نمره عددی است از صفر تا امتیازهایی که کار از آن تصحیح می‌شود.
+پیش از پس فرستادن، نمره‌ای بدهید یا بازخوردی بنویسید.
+بازخورد را در حداکثر {max} نویسه نگه دارید.
+حساب شما فعال نیست، پس نمی‌توانید کار تصحیح کنید. چیزی تغییر نکرد.
+### fa-af
+کاری که آموزنده تسلیم می‌کند و شما تصحیح می‌کنید، جدا از آزمونک‌ها. هر کار خانگی به یک نسخهٔ نشرشدهٔ این دوره تعلق دارد.
+کارهای خانگی این دوره همین حالا خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+کارهای تسلیم‌شده همین حالا خوانده نشد، پس هیچ‌کدام نشان داده نمی‌شود. این به آن معنا نیست که چیزی تسلیم نشده است. صفحه را دوباره باز کنید.
+نسخه‌های پیشین این کار همین حالا خوانده نشد.
+کارهای خانگی همین حالا در این سایت خاموش‌اند. نمی‌توان کار خانگی ساخت یا باز کرد. آن را که باز است هنوز می‌توان بست یا لغو کرد، و کاری را که تسلیم شده هنوز می‌توان تصحیح کرد.
+ساختن کار خانگی
+تغییر این پیش‌نویس
+به شکل پیش‌نویسی ساخته می‌شود که هیچ آموزنده‌ای آن را نمی‌بیند. وقتی آماده شد بازش کنید: پس از باز شدن، متن و مهلت و امتیازهای آن دیگر تغییر نمی‌کند.
+کار خانگی به یک نسخهٔ نشرشده نیاز دارد، و این دوره هنوز هیچ ندارد.
+برای کی است
+هر کسی که این نسخه را به سرعت خودش می‌خواند
+مهلت برای تمام صنف (اختیاری)
+روزهایی که آموزنده از روز ثبت‌نامش فرصت دارد (اختیاری)
+اگر خالی بماند، مهلتی نیست.
+عنوان کار خانگی
+آنچه از آموزنده خواسته می‌شود
+امتیازهایی که کار از آن تصحیح می‌شود (اختیاری)
+اگر خالی بماند، کار نظر نوشتاری استاد را می‌گیرد و نمره‌ای ندارد.
+کاری را که پس از مهلت تسلیم می‌شود بپذیر و تصحیح کن
+اگر نشانی نشود، کاری که پس از مهلت برسد رد می‌شود.
+ساختن پیش‌نویس
+ذخیره کردن پیش‌نویس
+دست کشیدن از تغییر
+آموزنده می‌تواند نوشته تسلیم کند و، هر جا ذخیره‌گاه فایل آماده باشد، فایل. فایل‌ها فعلاً برای بدافزار بررسی نمی‌شوند.
+هنوز کار خانگی نیست.
+پیش‌نویس، هنوز باز نشده
+باز برای آموزندگان
+بسته به روی کار تازه
+کار خانگی لغو شده
+روزها از ثبت‌نام تا مهلت: {count}
+کار با تأخیر رد می‌شود
+یک بار تصحیح، بدون بازنگری
+بازنگری اجازه است، بدون حد
+نسخه‌هایی که آموزنده می‌تواند تسلیم کند: {count}
+تغییر پیش‌نویس
+این پیش‌نویس برای صنفی است که باز نیست، یا صنف‌های تاریخ‌دار خاموش‌اند، پس نمی‌توان آن را تغییر داد یا باز کرد. می‌توان آن را لغو کرد.
+باز کردن برای آموزندگان
+دیگر کار نپذیر
+پذیرفتن کار برای این کار خانگی بس شود؟ دیگر چیزی تسلیم شده نمی‌تواند، و نمی‌توان آن را دوباره باز کرد. کاری را که پیش‌تر تسلیم شده هنوز می‌توان تصحیح کرد.
+لغو کار خانگی
+این کار خانگی لغو شود؟ کار خانگی لغوشده را نمی‌توان دوباره باز کرد.
+بازنگری پس از تصحیح
+بگذار آموزنده پس از تصحیح شما کار را بازنگری کند
+نسخه‌های اجازه‌شده، با شمردن اولی
+اگر خالی بماند، آموزنده هر چند بار که بخواهد می‌تواند بازنگری کند.
+ذخیرهٔ قاعدهٔ بازنگری
+بازنگری کار را دوباره به شکل پیش‌نویس باز می‌کند و نسخه‌ای را که تصحیح کرده‌اید نگه می‌دارد. پس از مهلت، آموزنده تنها وقتی می‌تواند بازنگری کند که کار با تأخیر پذیرفته شود.
+کارهای آموزندگان
+هنوز هیچ آموزنده‌ای این کار را شروع نکرده است.
+کار: {code}
+تسلیم شد: {date}
+این فایل‌ها برای بدافزار بررسی نشده‌اند. هنگام باز کردن هر کدام احتیاط کنید.
+بازبینی این فایل ثبت شده است
+بازبینی این فایل ثبت شد: {date}
+دربارهٔ این فایل یک نگرانی یادداشت شد
+دربارهٔ این فایل نگرانی یادداشت شد: {date}
+بازبینی‌ای برای این فایل ثبت نشده است
+نمره، از مجموع {points}
+نظر استاد، برای این آموزنده و نه برای صنف
+تصحیح کن و پس بفرست
+پس از پس فرستادن نمی‌توانید تصحیح را تغییر دهید. اگر بازنگری اجازه باشد، آموزنده می‌تواند نسخهٔ تازه‌ای تسلیم کند تا تصحیحش کنید.
+آموزنده هنوز این را تسلیم نکرده است.
+پیش‌نویس ساخته شد. تا بازش نکنید هیچ آموزنده‌ای آن را نمی‌بیند.
+پیش‌نویس ذخیره شد.
+کار خانگی برای آموزندگان باز است.
+کار خانگی دیگر کاری نمی‌پذیرد.
+کار خانگی لغو شد.
+قاعدهٔ بازنگری ذخیره شد.
+تصحیح ثبت شد و کار نزد آموزنده برگشت.
+کارهای خانگی همین حالا در این سایت خاموش‌اند، پس نمی‌توان کار خانگی ساخت یا باز کرد. چیزی تغییر نکرد.
+صنف‌های تاریخ‌دار همین حالا در این سایت خاموش‌اند، پس نمی‌توان برای صنفی کار خانگی ساخت، تغییرش داد یا بازش کرد. چیزی تغییر نکرد.
+کار خانگی به دوره‌ای فعال و نسخه‌ای نشرشده از آن نیاز دارد. چیزی تغییر نکرد.
+آن صنف باز نیست، و کار خانگیِ یک صنف به صنفی باز نیاز دارد. چیزی تغییر نکرد.
+به کار خانگی عنوانی بدهید، در حداکثر {max} حرف.
+آنچه از آموزنده خواسته می‌شود را در حداکثر {max} حرف نگه دارید.
+روزها عددی صحیح است، یک یا بیشتر. برای نبودن مهلت خالی‌اش بگذارید.
+مهلت باید میان شروع صنف و پایان آن باشد. چیزی تغییر نکرد.
+مهلت این کار خانگی گذشته است و کار با تأخیر رد می‌شود، پس نمی‌توان آن را باز کرد. چیزی تغییر نکرد.
+امتیازها عددی بزرگ‌تر از صفر است. برای نظر بدون نمره خالی‌اش بگذارید.
+این کار خانگی دیگر آن‌طور نیست که این صفحه نشان داد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+نسخه‌های اجازه‌شده عددی صحیح است، یک یا بیشتر. برای نبودن حد خالی‌اش بگذارید.
+این کار دیگر منتظر تصحیح نیست. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+نمره عددی است از صفر تا امتیازهایی که کار از آن تصحیح می‌شود.
+پیش از پس فرستادن، نمره‌ای بدهید یا نظری بنویسید.
+نظر را در حداکثر {max} حرف نگه دارید.
+حساب شما فعال نیست، پس نمی‌توانید کار تصحیح کنید. چیزی تغییر نکرد.
+### tr
+Öğrenenin teslim ettiği ve sizin notlandırdığınız, kısa sınavların dışındaki çalışmalar. Her ödev bu kursun yayımlanmış tek bir sürümüne aittir.
+Bu kursun ödevleri şu anda okunamadı. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Teslim edilen çalışmalar şu anda okunamadı, bu yüzden hiçbiri gösterilmiyor. Bu, hiçbir şey teslim edilmedi demek değildir. Sayfayı yeniden yükleyin.
+Bu çalışmanın önceki sürümleri şu anda okunamadı.
+Ödevler şu anda bu sitede kapalı. Ödev oluşturulamaz ve açılamaz. Açık olan bir ödev yine de kapatılabilir veya iptal edilebilir, teslim edilmiş çalışmalar da yine notlandırılabilir.
+Ödev oluştur
+Bu taslağı değiştir
+Hiçbir öğrenenin görmediği bir taslak olarak oluşturulur. Hazır olunca açın: açıldıktan sonra metni, son teslim tarihi ve puanı artık değiştirilemez.
+Bir ödev için yayımlanmış bir sürüm gerekir ve bu kursun henüz yayımlanmış sürümü yok.
+Kimin için
+Bu sürümü kendi hızında çalışan herkes
+Bütün sınıf için son teslim tarihi (isteğe bağlı)
+Öğrenenin kaydolduğu günden başlayarak sahip olduğu gün sayısı (isteğe bağlı)
+Boş bırakılırsa son teslim tarihi olmaz.
+Ödevin başlığı
+Öğrenenden ne yapması isteniyor
+Üzerinden notlandırılacağı toplam puan (isteğe bağlı)
+Boş bırakılırsa çalışma yazılı geri bildirim alır, puan almaz.
+Son teslim tarihinden sonra teslim edilen çalışmayı kabul et ve notlandır
+İşaretlenmezse son teslim tarihinden sonra gelen çalışma reddedilir.
+Taslağı oluştur
+Taslağı sakla
+Değiştirmeyi bırak
+Öğrenen yazı teslim edebilir, dosya depolama kuruluysa dosya da teslim edebilir. Dosyalar şu anda kötü amaçlı yazılımlara karşı taranmıyor.
+Henüz ödev yok.
+Taslak, henüz açılmadı
+Öğrenenlere açık
+Yeni çalışmaya kapalı
+Ödev iptal edildi
+Kayıttan son teslim tarihine kadar gün sayısı: {count}
+Geç teslim reddedilir
+Bir kez notlandırılır, düzeltme yok
+Düzeltmeye izin var, sınır yok
+Öğrenenin teslim edebileceği sürüm sayısı: {count}
+Taslağı değiştir
+Bu taslak açık olmayan bir sınıf için ya da tarihli sınıflar kapalı, bu yüzden değiştirilemez ve açılamaz. İptal edilebilir.
+Öğrenenlere aç
+Çalışma almayı durdur
+Bu ödev için çalışma almak durdurulsun mu? Artık hiçbir şey teslim edilemez ve ödev yeniden açılamaz. Önceden teslim edilmiş çalışmalar yine notlandırılabilir.
+Ödevi iptal et
+Bu ödev iptal edilsin mi? İptal edilen ödev yeniden açılamaz.
+Nottan sonra düzeltme
+Siz notlandırdıktan sonra öğrenenin çalışmayı düzeltmesine izin ver
+İlki dahil izin verilen sürüm sayısı
+Boş bırakılırsa öğrenen istediği kadar düzeltebilir.
+Düzeltme kuralını kaydet
+Düzeltme, çalışmayı yeniden taslak olarak açar ve notlandırdığınız sürümü saklar. Son teslim tarihinden sonra öğrenen ancak geç teslim kabul ediliyorsa düzeltebilir.
+Öğrenenlerin çalışmaları
+Henüz hiçbir öğrenen bu çalışmaya başlamadı.
+Çalışma: {code}
+Teslim edildi: {date}
+Bu dosyalar kötü amaçlı yazılımlara karşı taranmadı. Birini açarken dikkatli olun.
+Bu dosyanın incelendiği kayıtlı
+Bu dosyanın incelendiği kaydedildi: {date}
+Bu dosyayla ilgili bir endişe not edildi
+Bu dosyayla ilgili endişe not edildi: {date}
+Bu dosya için kayıtlı bir inceleme yok
+Puan, toplam puan: {points}
+Sınıf için değil, bu öğrenen için geri bildirim
+Notlandır ve geri gönder
+Geri gönderdikten sonra notu değiştiremezsiniz. Düzeltmeye izin varsa öğrenen notlandırmanız için yeni bir sürüm teslim edebilir.
+Öğrenen bunu henüz teslim etmedi.
+Taslak oluşturuldu. Siz açana kadar hiçbir öğrenen onu görmez.
+Taslak kaydedildi.
+Ödev öğrenenlere açık.
+Ödev artık çalışma almıyor.
+Ödev iptal edildi.
+Düzeltme kuralı kaydedildi.
+Not kaydedildi ve çalışma öğrenene geri döndü.
+Ödevler şu anda bu sitede kapalı, bu yüzden ödev oluşturulamaz ve açılamaz. Hiçbir şey değişmedi.
+Tarihli sınıflar şu anda bu sitede kapalı, bu yüzden bir sınıf için ödev oluşturulamaz, değiştirilemez ve açılamaz. Hiçbir şey değişmedi.
+Bir ödev için etkin bir kurs ve onun yayımlanmış bir sürümü gerekir. Hiçbir şey değişmedi.
+O sınıf açık değil, bir sınıfın ödevi için ise açık bir sınıf gerekir. Hiçbir şey değişmedi.
+Ödeve en fazla {max} karakterlik bir başlık verin.
+Öğrenenden istenen şeyi en fazla {max} karakterde tutun.
+Gün sayısı bir veya daha büyük bir tam sayıdır. Son teslim tarihi olmasın diye boş bırakın.
+Son teslim tarihi sınıfın başlangıcı ile bitişi arasında olmalıdır. Hiçbir şey değişmedi.
+Bu ödevin son teslim tarihi geçti ve geç teslim reddediliyor, bu yüzden açılamaz. Hiçbir şey değişmedi.
+Toplam puan sıfırdan büyük bir sayıdır. Puansız geri bildirim için boş bırakın.
+Bu ödev artık bu sayfanın gösterdiği gibi değil. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+İzin verilen sürüm sayısı bir veya daha büyük bir tam sayıdır. Sınır olmasın diye boş bırakın.
+Bu çalışma artık notlandırılmayı beklemiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Puan, sıfırdan çalışmanın toplam puanına kadar bir sayıdır.
+Geri göndermeden önce bir puan verin veya geri bildirim yazın.
+Geri bildirimi en fazla {max} karakterde tutun.
+Hesabınız etkin değil, bu yüzden çalışma notlandıramazsınız. Hiçbir şey değişmedi.
+### id
+Pekerjaan yang dikumpulkan pelajar dan Anda nilai, di luar kuis. Setiap tugas menjadi bagian dari satu versi kursus ini yang diterbitkan.
+Tugas kursus ini tidak dapat dibaca saat ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Pekerjaan yang dikumpulkan tidak dapat dibaca saat ini, jadi tidak ada yang ditampilkan. Itu tidak berarti tidak ada yang dikumpulkan. Muat ulang halaman ini.
+Versi sebelumnya dari pekerjaan ini tidak dapat dibaca saat ini.
+Tugas sedang dimatikan di situs ini. Tugas tidak dapat dibuat atau dibuka. Tugas yang terbuka masih dapat ditutup atau dibatalkan, dan pekerjaan yang sudah dikumpulkan masih dapat dinilai.
+Buat tugas
+Ubah draf ini
+Tugas dibuat sebagai draf yang tidak dilihat pelajar mana pun. Buka jika sudah siap: setelah dibuka, isi, batas waktu, dan poinnya tidak dapat diubah lagi.
+Tugas memerlukan versi yang diterbitkan, dan kursus ini belum memilikinya.
+Untuk siapa
+Semua orang yang mempelajari versi ini secara mandiri
+Batas waktu untuk seluruh kelas (opsional)
+Jumlah hari yang dimiliki pelajar sejak hari mendaftar (opsional)
+Jika dikosongkan, tidak ada batas waktu.
+Judul tugas
+Apa yang diminta dari pelajar
+Poin maksimal untuk penilaian (opsional)
+Jika dikosongkan, pekerjaan mendapat umpan balik tertulis tanpa nilai.
+Terima pekerjaan yang dikumpulkan setelah batas waktu, dan nilai
+Jika tidak dicentang, pekerjaan yang datang setelah batas waktu ditolak.
+Buat draf
+Simpan draf ini
+Berhenti mengubah
+Pelajar dapat mengumpulkan tulisan dan, jika penyimpanan berkas sudah disiapkan, berkas. Berkas saat ini tidak dipindai dari perangkat lunak berbahaya.
+Belum ada tugas.
+Draf, belum dibuka
+Terbuka bagi pelajar
+Tertutup bagi pekerjaan baru
+Tugas dibatalkan
+Jumlah hari dari pendaftaran hingga batas waktu: {count}
+Tugas terlambat ditolak
+Dinilai satu kali, tanpa revisi
+Revisi diizinkan, tanpa batas
+Jumlah versi yang boleh dikumpulkan pelajar: {count}
+Ubah draf
+Draf ini untuk kelas yang tidak terbuka, atau kelas bertanggal sedang dimatikan, jadi tidak dapat diubah atau dibuka. Draf ini dapat dibatalkan.
+Buka bagi pelajar
+Berhenti menerima pekerjaan
+Berhenti menerima pekerjaan untuk tugas ini? Tidak ada lagi yang dapat dikumpulkan, dan tugas ini tidak dapat dibuka lagi. Pekerjaan yang sudah dikumpulkan masih dapat dinilai.
+Batalkan tugas
+Batalkan tugas ini? Tugas yang dibatalkan tidak dapat dibuka lagi.
+Revisi setelah dinilai
+Izinkan pelajar merevisi pekerjaan setelah Anda menilainya
+Jumlah versi yang diizinkan, termasuk yang pertama
+Jika dikosongkan, pelajar boleh merevisi sesering yang ia mau.
+Simpan aturan revisi
+Revisi membuka kembali pekerjaan sebagai draf dan menyimpan versi yang Anda nilai. Setelah batas waktu, pelajar hanya dapat merevisi jika tugas terlambat diterima.
+Pekerjaan dari pelajar
+Belum ada pelajar yang memulai pekerjaan ini.
+Pekerjaan: {code}
+Dikumpulkan: {date}
+Berkas ini belum dipindai dari perangkat lunak berbahaya. Berhati-hatilah saat membukanya.
+Peninjauan berkas ini tercatat
+Peninjauan berkas ini dicatat: {date}
+Ada kekhawatiran yang dicatat tentang berkas ini
+Kekhawatiran tentang berkas ini dicatat: {date}
+Tidak ada peninjauan berkas ini yang tercatat
+Nilai, dari poin maksimal {points}
+Umpan balik, untuk pelajar ini dan bukan untuk kelas
+Nilai dan kembalikan
+Setelah dikembalikan, Anda tidak dapat mengubah nilainya. Jika revisi diizinkan, pelajar dapat mengumpulkan versi baru untuk Anda nilai.
+Pelajar belum mengumpulkan pekerjaan ini.
+Draf sudah dibuat. Tidak ada pelajar yang melihatnya sampai Anda membukanya.
+Draf sudah disimpan.
+Tugas terbuka bagi pelajar.
+Tugas tidak menerima pekerjaan lagi.
+Tugas dibatalkan.
+Aturan revisi sudah disimpan.
+Nilai tercatat dan pekerjaan kembali kepada pelajar.
+Tugas sedang dimatikan di situs ini, jadi tugas tidak dapat dibuat atau dibuka. Tidak ada yang berubah.
+Kelas bertanggal sedang dimatikan di situs ini, jadi tugas untuk kelas tidak dapat dibuat, diubah, atau dibuka. Tidak ada yang berubah.
+Tugas memerlukan kursus yang aktif dan versinya yang diterbitkan. Tidak ada yang berubah.
+Kelas itu tidak terbuka, dan tugas untuk kelas memerlukan kelas yang terbuka. Tidak ada yang berubah.
+Beri tugas ini judul, paling banyak {max} karakter.
+Jaga agar hal yang diminta dari pelajar paling banyak {max} karakter.
+Jumlah hari adalah bilangan bulat, satu atau lebih. Kosongkan jika tidak ada batas waktu.
+Batas waktu harus berada di antara awal kelas dan akhirnya. Tidak ada yang berubah.
+Batas waktu tugas ini sudah lewat dan tugas terlambat ditolak, jadi tidak dapat dibuka. Tidak ada yang berubah.
+Poin adalah angka yang lebih besar dari nol. Kosongkan untuk umpan balik tanpa nilai.
+Tugas ini sudah tidak seperti yang ditampilkan halaman ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Jumlah versi yang diizinkan adalah bilangan bulat, satu atau lebih. Kosongkan jika tidak ada batas.
+Pekerjaan ini sudah tidak menunggu penilaian. Tidak ada yang berubah. Muat ulang halaman ini.
+Nilai adalah angka dari nol sampai poin maksimal pekerjaan itu.
+Beri nilai atau tulis umpan balik sebelum mengembalikannya.
+Jaga agar umpan balik paling banyak {max} karakter.
+Akun Anda tidak aktif, jadi Anda tidak dapat menilai pekerjaan. Tidak ada yang berubah.
+### ms
+Kerja yang dihantar oleh pelajar dan anda semak, selain kuiz. Setiap tugasan tergolong dalam satu versi kursus ini yang diterbitkan.
+Tugasan kursus ini tidak dapat dibaca buat masa ini. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Kerja yang dihantar tidak dapat dibaca buat masa ini, jadi tiada satu pun ditunjukkan. Itu tidak bermakna tiada apa-apa yang dihantar. Muatkan halaman ini semula.
+Versi terdahulu kerja ini tidak dapat dibaca buat masa ini.
+Tugasan dimatikan di laman ini buat masa ini. Tugasan tidak boleh dibuat atau dibuka. Tugasan yang terbuka masih boleh ditutup atau dibatalkan, dan kerja yang telah dihantar masih boleh disemak.
+Buat tugasan
+Ubah draf ini
+Tugasan dibuat sebagai draf yang tidak dilihat oleh mana-mana pelajar. Buka apabila sudah sedia: selepas dibuka, kandungan, tarikh akhir dan markah penuhnya tidak boleh diubah lagi.
+Tugasan memerlukan versi yang diterbitkan, dan kursus ini belum ada satu pun.
+Untuk siapa
+Semua orang yang mempelajari versi ini mengikut rentak sendiri
+Tarikh akhir untuk seluruh kelas (pilihan)
+Bilangan hari yang diberi kepada pelajar dari hari mendaftar (pilihan)
+Jika dibiarkan kosong, tiada tarikh akhir.
+Tajuk tugasan
+Apa yang diminta daripada pelajar
+Markah penuh untuk semakan (pilihan)
+Jika dibiarkan kosong, kerja itu mendapat maklum balas bertulis tanpa markah.
+Terima kerja yang dihantar selepas tarikh akhir, dan semak
+Jika tidak ditanda, kerja yang tiba selepas tarikh akhir ditolak.
+Buat draf
+Simpan draf ini
+Berhenti mengubah
+Pelajar boleh menghantar tulisan dan, jika storan fail telah disediakan, fail. Fail tidak diimbas untuk perisian hasad buat masa ini.
+Belum ada tugasan.
+Draf, belum dibuka
+Terbuka kepada pelajar
+Ditutup kepada kerja baharu
+Tugasan dibatalkan
+Bilangan hari dari pendaftaran hingga tarikh akhir: {count}
+Kerja lewat ditolak
+Disemak sekali, tanpa semakan semula
+Semakan semula dibenarkan, tanpa had
+Bilangan versi yang boleh dihantar oleh pelajar: {count}
+Ubah draf
+Draf ini untuk kelas yang tidak terbuka, atau kelas bertarikh dimatikan, jadi ia tidak boleh diubah atau dibuka. Ia boleh dibatalkan.
+Buka kepada pelajar
+Berhenti menerima kerja
+Berhenti menerima kerja untuk tugasan ini? Tiada apa-apa lagi boleh dihantar, dan ia tidak boleh dibuka lagi. Kerja yang telah dihantar masih boleh disemak.
+Batalkan tugasan
+Batalkan tugasan ini? Tugasan yang dibatalkan tidak boleh dibuka lagi.
+Semakan semula selepas disemak
+Benarkan pelajar menyemak semula kerja selepas anda menyemaknya
+Bilangan versi yang dibenarkan, termasuk yang pertama
+Jika dibiarkan kosong, pelajar boleh menyemak semula sekerap yang dia mahu.
+Simpan peraturan semakan semula
+Semakan semula membuka kerja itu semula sebagai draf dan menyimpan versi yang anda semak. Selepas tarikh akhir, pelajar hanya boleh menyemak semula jika kerja lewat diterima.
+Kerja daripada pelajar
+Belum ada pelajar yang memulakan kerja ini.
+Kerja: {code}
+Dihantar: {date}
+Fail ini belum diimbas untuk perisian hasad. Berhati-hati apabila membukanya.
+Tinjauan fail ini ada direkodkan
+Tinjauan fail ini direkodkan: {date}
+Satu kebimbangan tentang fail ini telah dicatat
+Kebimbangan tentang fail ini dicatat: {date}
+Tiada tinjauan fail ini direkodkan
+Markah, daripada markah penuh {points}
+Maklum balas, untuk pelajar ini dan bukan untuk kelas
+Semak dan pulangkan
+Selepas dipulangkan, anda tidak boleh mengubah markahnya. Jika semakan semula dibenarkan, pelajar boleh menghantar versi baharu untuk anda semak.
+Pelajar belum menghantar kerja ini.
+Draf telah dibuat. Tiada pelajar melihatnya sehingga anda membukanya.
+Draf telah disimpan.
+Tugasan terbuka kepada pelajar.
+Tugasan tidak lagi menerima kerja.
+Tugasan dibatalkan.
+Peraturan semakan semula telah disimpan.
+Markah direkodkan dan kerja itu kembali kepada pelajar.
+Tugasan dimatikan di laman ini buat masa ini, jadi tugasan tidak boleh dibuat atau dibuka. Tiada apa-apa yang berubah.
+Kelas bertarikh dimatikan di laman ini buat masa ini, jadi tugasan untuk kelas tidak boleh dibuat, diubah atau dibuka. Tiada apa-apa yang berubah.
+Tugasan memerlukan kursus yang aktif dan versinya yang diterbitkan. Tiada apa-apa yang berubah.
+Kelas itu tidak terbuka, dan tugasan untuk kelas memerlukan kelas yang terbuka. Tiada apa-apa yang berubah.
+Beri tugasan ini tajuk, tidak lebih daripada {max} aksara.
+Pastikan apa yang diminta daripada pelajar tidak lebih daripada {max} aksara.
+Bilangan hari ialah nombor bulat, satu atau lebih. Biarkan kosong jika tiada tarikh akhir.
+Tarikh akhir mesti berada di antara permulaan kelas dan penghujungnya. Tiada apa-apa yang berubah.
+Tarikh akhir tugasan ini telah berlalu dan kerja lewat ditolak, jadi ia tidak boleh dibuka. Tiada apa-apa yang berubah.
+Markah penuh ialah nombor yang lebih besar daripada sifar. Biarkan kosong untuk maklum balas tanpa markah.
+Tugasan ini tidak lagi seperti yang ditunjukkan oleh halaman ini. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Bilangan versi yang dibenarkan ialah nombor bulat, satu atau lebih. Biarkan kosong jika tiada had.
+Kerja ini tidak lagi menunggu semakan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Markah ialah nombor dari sifar hingga markah penuh kerja itu.
+Beri markah atau tulis maklum balas sebelum memulangkannya.
+Pastikan maklum balas tidak lebih daripada {max} aksara.
+Akaun anda tidak aktif, jadi anda tidak boleh menyemak kerja. Tiada apa-apa yang berubah.
+### bn
+যে কাজ শিক্ষার্থী জমা দেয় এবং আপনি মূল্যায়ন করেন, কুইজের বাইরে। প্রতিটি অ্যাসাইনমেন্ট এই কোর্সের একটি প্রকাশিত সংস্করণের সঙ্গে যুক্ত।
+এই কোর্সের অ্যাসাইনমেন্টগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+জমা দেওয়া কাজ এখন পড়া যায়নি, তাই তার কিছুই দেখানো হচ্ছে না। এর মানে এই নয় যে কিছু জমা পড়েনি। পাতাটি আবার লোড করুন।
+এই কাজের আগের সংস্করণগুলো এখন পড়া যায়নি।
+এই সাইটে অ্যাসাইনমেন্ট এখন বন্ধ আছে। কোনো অ্যাসাইনমেন্ট তৈরি করা বা খোলা যায় না। যেটি খোলা আছে সেটি এখনও বন্ধ বা বাতিল করা যায়, আর জমা পড়া কাজ এখনও মূল্যায়ন করা যায়।
+অ্যাসাইনমেন্ট তৈরি করুন
+এই খসড়া বদলান
+এটি এমন খসড়া হিসেবে তৈরি হয় যা কোনো শিক্ষার্থী দেখে না। তৈরি হলে খুলুন: খোলার পর এর লেখা, শেষ সময় ও পূর্ণ নম্বর আর বদলানো যায় না।
+অ্যাসাইনমেন্টের জন্য একটি প্রকাশিত সংস্করণ লাগে, আর এই কোর্সের এখনও একটিও নেই।
+এটি কার জন্য
+যারা এই সংস্করণ নিজের গতিতে পড়ছে তারা সবাই
+পুরো ক্লাসের জন্য শেষ সময় (ঐচ্ছিক)
+ভর্তির দিন থেকে শিক্ষার্থী যত দিন পায় (ঐচ্ছিক)
+ফাঁকা রাখলে কোনো শেষ সময় থাকে না।
+অ্যাসাইনমেন্টের শিরোনাম
+শিক্ষার্থীকে যা করতে বলা হচ্ছে
+যে পূর্ণ নম্বরে মূল্যায়ন হবে (ঐচ্ছিক)
+ফাঁকা রাখলে কাজটি লিখিত মতামত পায়, কোনো নম্বর পায় না।
+শেষ সময়ের পরে জমা পড়া কাজ গ্রহণ করুন এবং মূল্যায়ন করুন
+টিক না দিলে শেষ সময়ের পরে আসা কাজ প্রত্যাখ্যান করা হয়।
+খসড়া তৈরি করুন
+খসড়াটি সংরক্ষণ করুন
+বদলানো থামান
+শিক্ষার্থী লেখা জমা দিতে পারে, আর ফাইল রাখার ব্যবস্থা চালু থাকলে ফাইলও। ফাইলগুলো এখন ম্যালওয়্যারের জন্য স্ক্যান করা হয় না।
+এখনও কোনো অ্যাসাইনমেন্ট নেই।
+খসড়া, এখনও খোলা হয়নি
+শিক্ষার্থীদের জন্য খোলা
+নতুন কাজের জন্য বন্ধ
+অ্যাসাইনমেন্ট বাতিল
+ভর্তি থেকে শেষ সময় পর্যন্ত দিন: {count}
+দেরিতে জমা প্রত্যাখ্যান করা হয়
+একবার মূল্যায়ন, সংশোধন ছাড়া
+সংশোধনের অনুমতি আছে, কোনো সীমা ছাড়া
+শিক্ষার্থী যত সংস্করণ জমা দিতে পারে: {count}
+খসড়া বদলান
+এই খসড়া এমন ক্লাসের জন্য যা খোলা নেই, অথবা তারিখ-নির্ধারিত ক্লাস বন্ধ আছে, তাই এটি বদলানো বা খোলা যায় না। এটি বাতিল করা যায়।
+শিক্ষার্থীদের জন্য খুলুন
+কাজ নেওয়া বন্ধ করুন
+এই অ্যাসাইনমেন্টের জন্য কাজ নেওয়া বন্ধ করবেন? আর কিছু জমা দেওয়া যাবে না, এবং এটি আবার খোলা যাবে না। আগে জমা পড়া কাজ এখনও মূল্যায়ন করা যাবে।
+অ্যাসাইনমেন্ট বাতিল করুন
+এই অ্যাসাইনমেন্ট বাতিল করবেন? বাতিল করা অ্যাসাইনমেন্ট আবার খোলা যায় না।
+মূল্যায়নের পরে সংশোধন
+আপনি মূল্যায়ন করার পরে শিক্ষার্থীকে কাজটি সংশোধন করতে দিন
+অনুমোদিত সংস্করণ, প্রথমটি ধরে
+ফাঁকা রাখলে শিক্ষার্থী যতবার ইচ্ছা সংশোধন করতে পারে।
+সংশোধনের নিয়ম সংরক্ষণ করুন
+সংশোধন কাজটিকে আবার খসড়া হিসেবে খোলে এবং আপনার মূল্যায়ন করা সংস্করণটি রেখে দেয়। শেষ সময়ের পরে শিক্ষার্থী কেবল তখনই সংশোধন করতে পারে যখন দেরিতে জমা গ্রহণ করা হয়।
+শিক্ষার্থীদের কাজ
+এখনও কোনো শিক্ষার্থী এই কাজ শুরু করেনি।
+কাজ: {code}
+জমা পড়েছে: {date}
+এই ফাইলগুলো ম্যালওয়্যারের জন্য স্ক্যান করা হয়নি। কোনোটি খোলার সময় সাবধান থাকুন।
+এই ফাইলের পর্যালোচনা নথিভুক্ত আছে
+এই ফাইলের পর্যালোচনা নথিভুক্ত হয়েছে: {date}
+এই ফাইল নিয়ে একটি উদ্বেগ লেখা হয়েছে
+এই ফাইল নিয়ে উদ্বেগ লেখা হয়েছে: {date}
+এই ফাইলের কোনো পর্যালোচনা নথিভুক্ত নেই
+নম্বর, পূর্ণ নম্বর: {points}
+মতামত, এই শিক্ষার্থীর জন্য, ক্লাসের জন্য নয়
+মূল্যায়ন করে ফেরত পাঠান
+ফেরত পাঠানোর পরে আপনি মূল্যায়ন বদলাতে পারবেন না। সংশোধনের অনুমতি থাকলে শিক্ষার্থী নতুন সংস্করণ জমা দিতে পারে, যাতে আপনি মূল্যায়ন করেন।
+শিক্ষার্থী এখনও এটি জমা দেয়নি।
+খসড়া তৈরি হয়েছে। আপনি না খোলা পর্যন্ত কোনো শিক্ষার্থী এটি দেখে না।
+খসড়া সংরক্ষিত হয়েছে।
+অ্যাসাইনমেন্ট শিক্ষার্থীদের জন্য খোলা আছে।
+অ্যাসাইনমেন্ট আর কাজ নেয় না।
+অ্যাসাইনমেন্ট বাতিল হয়েছে।
+সংশোধনের নিয়ম সংরক্ষিত হয়েছে।
+মূল্যায়ন নথিভুক্ত হয়েছে এবং কাজটি শিক্ষার্থীর কাছে ফিরে গেছে।
+এই সাইটে অ্যাসাইনমেন্ট এখন বন্ধ আছে, তাই কোনো অ্যাসাইনমেন্ট তৈরি করা বা খোলা যায় না। কিছুই বদলায়নি।
+এই সাইটে তারিখ-নির্ধারিত ক্লাস এখন বন্ধ আছে, তাই কোনো ক্লাসের জন্য অ্যাসাইনমেন্ট তৈরি করা, বদলানো বা খোলা যায় না। কিছুই বদলায়নি।
+অ্যাসাইনমেন্টের জন্য একটি সক্রিয় কোর্স এবং তার একটি প্রকাশিত সংস্করণ লাগে। কিছুই বদলায়নি।
+ওই ক্লাস খোলা নেই, আর ক্লাসের অ্যাসাইনমেন্টের জন্য খোলা ক্লাস লাগে। কিছুই বদলায়নি।
+অ্যাসাইনমেন্টের একটি শিরোনাম দিন, সর্বোচ্চ {max} অক্ষরে।
+শিক্ষার্থীকে যা করতে বলা হচ্ছে তা সর্বোচ্চ {max} অক্ষরে রাখুন।
+দিন একটি পূর্ণসংখ্যা, এক বা তার বেশি। শেষ সময় না থাকলে ফাঁকা রাখুন।
+শেষ সময় ক্লাসের শুরু ও শেষের মাঝখানে হতে হবে। কিছুই বদলায়নি।
+এই অ্যাসাইনমেন্টের শেষ সময় পেরিয়ে গেছে এবং দেরিতে জমা প্রত্যাখ্যান করা হয়, তাই এটি খোলা যায় না। কিছুই বদলায়নি।
+পূর্ণ নম্বর শূন্যের চেয়ে বড় একটি সংখ্যা। নম্বর ছাড়া মতামতের জন্য ফাঁকা রাখুন।
+এই অ্যাসাইনমেন্ট আর তেমন নেই যেমন এই পাতা দেখিয়েছিল। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+অনুমোদিত সংস্করণ একটি পূর্ণসংখ্যা, এক বা তার বেশি। সীমা না থাকলে ফাঁকা রাখুন।
+এই কাজ আর মূল্যায়নের অপেক্ষায় নেই। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+নম্বর হলো শূন্য থেকে কাজটির পূর্ণ নম্বর পর্যন্ত একটি সংখ্যা।
+ফেরত পাঠানোর আগে নম্বর দিন অথবা মতামত লিখুন।
+মতামত সর্বোচ্চ {max} অক্ষরে রাখুন।
+আপনার অ্যাকাউন্ট সক্রিয় নয়, তাই আপনি কাজ মূল্যায়ন করতে পারবেন না। কিছুই বদলায়নি।
+### hi
+वह काम जो शिक्षार्थी जमा करता है और आप जाँचते हैं, क्विज़ से अलग। हर असाइनमेंट इस कोर्स के एक प्रकाशित संस्करण से जुड़ा होता है।
+इस कोर्स के असाइनमेंट अभी पढ़े नहीं जा सके। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+जमा किया गया काम अभी पढ़ा नहीं जा सका, इसलिए उसमें से कुछ नहीं दिखाया गया है। इसका मतलब यह नहीं कि कुछ जमा नहीं हुआ। पृष्ठ फिर से लोड करें।
+इस काम के पिछले संस्करण अभी पढ़े नहीं जा सके।
+इस साइट पर असाइनमेंट अभी बंद हैं। कोई असाइनमेंट बनाया या खोला नहीं जा सकता। जो खुला है उसे अब भी बंद या रद्द किया जा सकता है, और जो काम जमा हो चुका है उसे अब भी जाँचा जा सकता है।
+असाइनमेंट बनाएँ
+यह ड्राफ़्ट बदलें
+यह ऐसे ड्राफ़्ट के रूप में बनता है जिसे कोई शिक्षार्थी नहीं देखता। तैयार होने पर इसे खोलें: खुलने के बाद इसके शब्द, इसकी अंतिम तिथि और इसके पूर्णांक बदले नहीं जा सकते।
+असाइनमेंट के लिए एक प्रकाशित संस्करण चाहिए, और इस कोर्स का अभी कोई नहीं है।
+यह किसके लिए है
+हर वह व्यक्ति जो यह संस्करण अपनी गति से पढ़ रहा है
+पूरी कक्षा के लिए अंतिम तिथि (वैकल्पिक)
+नामांकन के दिन से शिक्षार्थी को मिलने वाले दिन (वैकल्पिक)
+ख़ाली छोड़ने पर कोई अंतिम तिथि नहीं होती।
+असाइनमेंट का शीर्षक
+शिक्षार्थी से क्या करने को कहा गया है
+पूर्णांक जिनमें से जाँच होगी (वैकल्पिक)
+ख़ाली छोड़ने पर काम को लिखित टिप्पणी मिलती है और कोई अंक नहीं।
+अंतिम तिथि के बाद जमा किया गया काम स्वीकार करें और उसे जाँचें
+सही का निशान न लगाने पर अंतिम तिथि के बाद आया काम अस्वीकार कर दिया जाता है।
+ड्राफ़्ट बनाएँ
+ड्राफ़्ट सहेज लें
+इसे बदलना छोड़ें
+शिक्षार्थी लिखा हुआ काम जमा कर सकता है, और जहाँ फ़ाइलों का स्टोरेज तैयार है वहाँ फ़ाइलें भी। फ़ाइलों को फ़िलहाल मैलवेयर के लिए स्कैन नहीं किया जाता।
+अभी कोई असाइनमेंट नहीं है।
+ड्राफ़्ट, अभी खुला नहीं
+शिक्षार्थियों के लिए खुला
+नए काम के लिए बंद
+असाइनमेंट रद्द है
+नामांकन से अंतिम तिथि तक के दिन: {count}
+देर से जमा किया काम अस्वीकार होता है
+एक बार जाँच, बिना संशोधन के
+संशोधन की अनुमति है, बिना किसी सीमा के
+संस्करण जो शिक्षार्थी जमा कर सकता है: {count}
+ड्राफ़्ट बदलें
+यह ड्राफ़्ट ऐसी कक्षा के लिए है जो खुली नहीं है, या तारीख़ वाली कक्षाएँ बंद हैं, इसलिए इसे बदला या खोला नहीं जा सकता। इसे रद्द किया जा सकता है।
+इसे शिक्षार्थियों के लिए खोलें
+काम लेना बंद करें
+क्या इस असाइनमेंट के लिए काम लेना बंद करना है? इसके बाद कुछ जमा नहीं हो सकेगा, और इसे दोबारा खोला नहीं जा सकता। जो काम जमा हो चुका है उसे अब भी जाँचा जा सकता है।
+असाइनमेंट रद्द करें
+क्या यह असाइनमेंट रद्द करना है? रद्द किया गया असाइनमेंट दोबारा नहीं खोला जा सकता।
+जाँच के बाद संशोधन
+आपके जाँचने के बाद शिक्षार्थी को काम संशोधित करने दें
+अनुमत संस्करण, पहले को गिनकर
+ख़ाली छोड़ने पर शिक्षार्थी जितनी बार चाहे संशोधन कर सकता है।
+संशोधन का नियम सहेजें
+संशोधन काम को फिर से ड्राफ़्ट के रूप में खोलता है और वह संस्करण रखता है जिसे आपने जाँचा। अंतिम तिथि के बाद शिक्षार्थी तभी संशोधन कर सकता है जब देर से जमा किया काम स्वीकार हो।
+शिक्षार्थियों का काम
+अभी किसी शिक्षार्थी ने यह काम शुरू नहीं किया है।
+काम: {code}
+जमा हुआ: {date}
+इन फ़ाइलों को मैलवेयर के लिए स्कैन नहीं किया गया है। कोई फ़ाइल खोलते समय सावधान रहें।
+इस फ़ाइल की समीक्षा दर्ज है
+इस फ़ाइल की समीक्षा दर्ज हुई: {date}
+इस फ़ाइल के बारे में एक चिंता दर्ज की गई
+इस फ़ाइल के बारे में चिंता दर्ज की गई: {date}
+इस फ़ाइल की कोई समीक्षा दर्ज नहीं है
+अंक, पूर्णांक: {points}
+टिप्पणी, इस शिक्षार्थी के लिए, कक्षा के लिए नहीं
+जाँचकर वापस भेजें
+वापस भेजने के बाद आप जाँच नहीं बदल सकते। अगर संशोधन की अनुमति है तो शिक्षार्थी नया संस्करण जमा कर सकता है ताकि आप उसे जाँचें।
+शिक्षार्थी ने इसे अभी जमा नहीं किया है।
+ड्राफ़्ट बन गया। जब तक आप इसे नहीं खोलते, कोई शिक्षार्थी इसे नहीं देखता।
+ड्राफ़्ट सहेज लिया गया।
+असाइनमेंट शिक्षार्थियों के लिए खुला है।
+असाइनमेंट अब और काम नहीं लेता।
+असाइनमेंट रद्द हो गया।
+संशोधन का नियम सहेज लिया गया।
+जाँच दर्ज हो गई और काम शिक्षार्थी के पास वापस है।
+इस साइट पर असाइनमेंट अभी बंद हैं, इसलिए कोई असाइनमेंट बनाया या खोला नहीं जा सकता। कुछ नहीं बदला।
+इस साइट पर तारीख़ वाली कक्षाएँ अभी बंद हैं, इसलिए किसी कक्षा के लिए असाइनमेंट बनाया, बदला या खोला नहीं जा सकता। कुछ नहीं बदला।
+असाइनमेंट के लिए एक सक्रिय कोर्स और उसका प्रकाशित संस्करण चाहिए। कुछ नहीं बदला।
+वह कक्षा खुली नहीं है, और कक्षा के असाइनमेंट के लिए खुली कक्षा चाहिए। कुछ नहीं बदला।
+असाइनमेंट को एक शीर्षक दें, अधिकतम {max} अक्षरों में।
+शिक्षार्थी से जो करने को कहा गया है उसे अधिकतम {max} अक्षरों में रखें।
+दिन एक पूर्ण संख्या होते हैं, एक या अधिक। अंतिम तिथि न हो तो इसे ख़ाली छोड़ दें।
+अंतिम तिथि कक्षा के आरंभ और उसके अंत के बीच होनी चाहिए। कुछ नहीं बदला।
+इस असाइनमेंट की अंतिम तिथि बीत चुकी है और देर से जमा किया काम अस्वीकार होता है, इसलिए इसे खोला नहीं जा सकता। कुछ नहीं बदला।
+पूर्णांक शून्य से बड़ी संख्या होते हैं। बिना अंक की टिप्पणी के लिए इसे ख़ाली छोड़ दें।
+यह असाइनमेंट अब वैसा नहीं है जैसा इस पृष्ठ ने दिखाया था। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+अनुमत संस्करण एक पूर्ण संख्या होते हैं, एक या अधिक। सीमा न हो तो इसे ख़ाली छोड़ दें।
+यह काम अब जाँच की प्रतीक्षा में नहीं है। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+अंक शून्य से लेकर काम के पूर्णांक तक की एक संख्या होते हैं।
+वापस भेजने से पहले अंक दें या टिप्पणी लिखें।
+टिप्पणी को अधिकतम {max} अक्षरों में रखें।
+आपका खाता सक्रिय नहीं है, इसलिए आप काम नहीं जाँच सकते। कुछ नहीं बदला।
+### fr
+Un travail que l’apprenant remet et que vous corrigez, en dehors des quiz. Chaque devoir appartient à une seule version publiée de ce cours.
+Les devoirs de ce cours n’ont pas pu être lus pour l’instant. Rien n’a été modifié. Rechargez la page.
+Les travaux remis n’ont pas pu être lus pour l’instant, aucun n’est donc affiché. Cela ne veut pas dire que rien n’a été remis. Rechargez la page.
+Les versions précédentes de ce travail n’ont pas pu être lues pour l’instant.
+Les devoirs sont désactivés sur ce site en ce moment. Un devoir ne peut être ni créé ni ouvert. Un devoir ouvert peut encore être fermé ou annulé, et un travail déjà remis peut encore être corrigé.
+Créer un devoir
+Modifier ce brouillon
+Il est créé comme un brouillon qu’aucun apprenant ne voit. Ouvrez-le quand il est prêt : une fois ouvert, son texte, sa date limite et ses points ne peuvent plus être modifiés.
+Un devoir a besoin d’une version publiée, et ce cours n’en a pas encore.
+À qui il s’adresse
+Tous ceux qui étudient cette version à leur rythme
+Date limite pour toute la classe (facultatif)
+Nombre de jours dont dispose l’apprenant à partir de son inscription (facultatif)
+Laissé vide, il n’y a pas de date limite.
+Titre du devoir
+Ce qui est demandé à l’apprenant
+Nombre de points sur lequel il est noté (facultatif)
+Laissé vide, le travail reçoit un commentaire écrit et pas de note.
+Accepter le travail remis après la date limite, et le corriger
+Si la case n’est pas cochée, le travail qui arrive après la date limite est refusé.
+Créer le brouillon
+Enregistrer ce brouillon
+Arrêter de le modifier
+Un apprenant peut remettre un texte et, là où le stockage de fichiers est en place, des fichiers. Les fichiers ne sont pas analysés actuellement à la recherche de logiciels malveillants.
+Aucun devoir pour l’instant.
+Brouillon, pas encore ouvert
+Ouvert aux apprenants
+Fermé aux nouveaux travaux
+Devoir annulé
+Jours entre l’inscription et la date limite : {count}
+Travail en retard refusé
+Corrigé une seule fois, sans révision
+Révision autorisée, sans limite
+Versions qu’un apprenant peut remettre : {count}
+Modifier le brouillon
+Ce brouillon est destiné à une classe qui n’est pas ouverte, ou bien les classes à dates fixes sont désactivées, il ne peut donc être ni modifié ni ouvert. Il peut être annulé.
+L’ouvrir aux apprenants
+Ne plus accepter de travaux
+Ne plus accepter de travaux pour ce devoir ? Plus rien ne pourra être remis, et il ne pourra pas être rouvert. Les travaux déjà remis pourront encore être corrigés.
+Annuler le devoir
+Annuler ce devoir ? Un devoir annulé ne peut pas être rouvert.
+Révision après la correction
+Laisser l’apprenant réviser le travail après votre correction
+Versions autorisées, en comptant la première
+Laissé vide, l’apprenant peut réviser aussi souvent qu’il le souhaite.
+Enregistrer la règle de révision
+La révision rouvre le travail comme brouillon et conserve la version que vous avez corrigée. Après la date limite, un apprenant ne peut réviser que si le travail en retard est accepté.
+Travaux des apprenants
+Aucun apprenant n’a encore commencé ce travail.
+Travail : {code}
+Remis le : {date}
+Ces fichiers n’ont pas été analysés à la recherche de logiciels malveillants. Soyez prudent en les ouvrant.
+Un examen de ce fichier est enregistré
+Un examen de ce fichier a été enregistré le : {date}
+Une inquiétude a été notée au sujet de ce fichier
+Une inquiétude au sujet de ce fichier a été notée le : {date}
+Aucun examen de ce fichier n’est enregistré
+Note, sur un total de {points}
+Commentaire, pour cet apprenant et non pour la classe
+Corriger et renvoyer
+Une fois le travail renvoyé, vous ne pouvez plus modifier la correction. Si la révision est autorisée, l’apprenant peut remettre une nouvelle version que vous corrigerez.
+L’apprenant n’a pas encore remis ce travail.
+Le brouillon est créé. Aucun apprenant ne le voit tant que vous ne l’ouvrez pas.
+Le brouillon est enregistré.
+Le devoir est ouvert aux apprenants.
+Le devoir n’accepte plus de travaux.
+Le devoir est annulé.
+La règle de révision est enregistrée.
+La correction est enregistrée et le travail est revenu à l’apprenant.
+Les devoirs sont désactivés sur ce site en ce moment, un devoir ne peut donc être ni créé ni ouvert. Rien n’a été modifié.
+Les classes à dates fixes sont désactivées sur ce site en ce moment, un devoir destiné à une classe ne peut donc être ni créé, ni modifié, ni ouvert. Rien n’a été modifié.
+Un devoir a besoin d’un cours actif et d’une version publiée de ce cours. Rien n’a été modifié.
+Cette classe n’est pas ouverte, et un devoir destiné à une classe a besoin d’une classe ouverte. Rien n’a été modifié.
+Donnez un titre au devoir, en {max} caractères au plus.
+Limitez ce qui est demandé à l’apprenant à {max} caractères au plus.
+Les jours sont un nombre entier, un ou plus. Laissez vide s’il n’y a pas de date limite.
+La date limite doit se situer entre le début de la classe et sa fin. Rien n’a été modifié.
+La date limite de ce devoir est passée et le travail en retard est refusé, il ne peut donc pas être ouvert. Rien n’a été modifié.
+Les points sont un nombre supérieur à zéro. Laissez vide pour un commentaire sans note.
+Ce devoir n’est plus tel que cette page le montrait. Rien n’a été modifié. Rechargez la page.
+Les versions autorisées sont un nombre entier, un ou plus. Laissez vide s’il n’y a pas de limite.
+Ce travail n’attend plus de correction. Rien n’a été modifié. Rechargez la page.
+La note est un nombre compris entre zéro et le nombre de points sur lequel le travail est noté.
+Donnez une note ou écrivez un commentaire avant de le renvoyer.
+Limitez le commentaire à {max} caractères au plus.
+Votre compte n’est pas actif, vous ne pouvez donc pas corriger de travaux. Rien n’a été modifié.
+### es
+Trabajo que el estudiante entrega y usted califica, aparte de los cuestionarios. Cada tarea pertenece a una sola versión publicada de este curso.
+Las tareas de este curso no se pudieron leer ahora mismo. No se cambió nada. Vuelva a cargar la página.
+Los trabajos entregados no se pudieron leer ahora mismo, así que no se muestra ninguno. Eso no significa que no se haya entregado nada. Vuelva a cargar la página.
+Las versiones anteriores de este trabajo no se pudieron leer ahora mismo.
+Las tareas están desactivadas en este sitio ahora mismo. No se puede crear ni abrir una tarea. Una que esté abierta todavía puede cerrarse o cancelarse, y el trabajo ya entregado todavía puede calificarse.
+Crear una tarea
+Cambiar este borrador
+Se crea como un borrador que ningún estudiante ve. Ábrala cuando esté lista: una vez abierta, su texto, su fecha de entrega y sus puntos ya no pueden cambiarse.
+Una tarea necesita una versión publicada, y este curso aún no tiene ninguna.
+Para quién es
+Todos los que estudian esta versión a su ritmo
+Fecha de entrega para toda la clase (opcional)
+Días que tiene el estudiante desde el día en que se inscribe (opcional)
+Si se deja vacío, no hay fecha de entrega.
+Título de la tarea
+Lo que se le pide al estudiante
+Puntos sobre los que se califica (opcional)
+Si se deja vacío, el trabajo recibe comentarios escritos y ninguna puntuación.
+Aceptar el trabajo que se entrega después de la fecha de entrega, y calificarlo
+Si no se marca, el trabajo que llega después de la fecha de entrega se rechaza.
+Crear el borrador
+Guardar este borrador
+Dejar de cambiarlo
+Un estudiante puede entregar un texto y, donde el almacenamiento de archivos esté configurado, archivos. Actualmente los archivos no se analizan en busca de software malicioso.
+Todavía no hay tareas.
+Borrador, aún sin abrir
+Abierta a los estudiantes
+Cerrada a trabajos nuevos
+Tarea cancelada
+Días desde la inscripción hasta la fecha de entrega: {count}
+Se rechaza el trabajo tardío
+Se califica una vez, sin revisión
+Revisión permitida, sin límite
+Versiones que un estudiante puede entregar: {count}
+Cambiar el borrador
+Este borrador es para una clase que no está abierta, o las clases con fecha están desactivadas, así que no puede cambiarse ni abrirse. Puede cancelarse.
+Abrirla a los estudiantes
+Dejar de recibir trabajos
+¿Dejar de recibir trabajos para esta tarea? No podrá entregarse nada más, y no podrá volver a abrirse. El trabajo ya entregado todavía podrá calificarse.
+Cancelar la tarea
+¿Cancelar esta tarea? Una tarea cancelada no puede volver a abrirse.
+Revisión después de calificar
+Permitir que el estudiante revise el trabajo después de que usted lo califique
+Versiones permitidas, contando la primera
+Si se deja vacío, el estudiante puede revisar tantas veces como quiera.
+Guardar la regla de revisión
+La revisión vuelve a abrir el trabajo como borrador y conserva la versión que usted calificó. Después de la fecha de entrega, un estudiante solo puede revisar si se acepta trabajo tardío.
+Trabajos de los estudiantes
+Ningún estudiante ha empezado este trabajo todavía.
+Trabajo: {code}
+Entregado: {date}
+Estos archivos no se han analizado en busca de software malicioso. Tenga cuidado al abrir uno.
+Hay registrado un examen de este archivo
+Se registró un examen de este archivo: {date}
+Se anotó una inquietud sobre este archivo
+Se anotó una inquietud sobre este archivo: {date}
+No hay registrado ningún examen de este archivo
+Puntuación, sobre un total de {points}
+Comentarios, para este estudiante y no para la clase
+Calificar y devolver
+Una vez devuelto, usted no puede cambiar la calificación. Si la revisión está permitida, el estudiante puede entregar una versión nueva para que usted la califique.
+El estudiante todavía no ha entregado esto.
+El borrador está creado. Ningún estudiante lo ve hasta que usted lo abra.
+El borrador está guardado.
+La tarea está abierta a los estudiantes.
+La tarea ya no recibe trabajos.
+La tarea está cancelada.
+La regla de revisión está guardada.
+La calificación quedó registrada y el trabajo volvió al estudiante.
+Las tareas están desactivadas en este sitio ahora mismo, así que no se puede crear ni abrir una. No se cambió nada.
+Las clases con fecha están desactivadas en este sitio ahora mismo, así que una tarea para una clase no puede crearse, cambiarse ni abrirse. No se cambió nada.
+Una tarea necesita un curso activo y una versión publicada de ese curso. No se cambió nada.
+Esa clase no está abierta, y una tarea para una clase necesita una clase abierta. No se cambió nada.
+Dé un título a la tarea, con un máximo de {max} caracteres.
+Mantenga lo que se le pide al estudiante en un máximo de {max} caracteres.
+Los días son un número entero, uno o más. Déjelo vacío si no hay fecha de entrega.
+La fecha de entrega tiene que estar entre el inicio de la clase y su final. No se cambió nada.
+La fecha de entrega de esta tarea ya pasó y el trabajo tardío se rechaza, así que no puede abrirse. No se cambió nada.
+Los puntos son un número mayor que cero. Déjelo vacío para comentarios sin puntuación.
+Esta tarea ya no está como la mostraba esta página. No se cambió nada. Vuelva a cargar la página.
+Las versiones permitidas son un número entero, uno o más. Déjelo vacío si no hay límite.
+Este trabajo ya no está en espera de calificación. No se cambió nada. Vuelva a cargar la página.
+La puntuación es un número desde cero hasta los puntos sobre los que se califica el trabajo.
+Dé una puntuación o escriba comentarios antes de devolverlo.
+Mantenga los comentarios en un máximo de {max} caracteres.
+Su cuenta no está activa, así que no puede calificar trabajos. No se cambió nada.
+### pt
+Trabalho que o aprendente entrega e que o professor corrige, à parte dos questionários. Cada tarefa pertence a uma única versão publicada deste curso.
+Não foi possível ler agora as tarefas deste curso. Nada foi alterado. Volte a carregar a página.
+Não foi possível ler agora os trabalhos entregues, por isso nenhum é mostrado. Isso não quer dizer que nada tenha sido entregue. Volte a carregar a página.
+Não foi possível ler agora as versões anteriores deste trabalho.
+As tarefas estão desligadas neste site neste momento. Não é possível criar nem abrir uma tarefa. Uma tarefa aberta ainda pode ser fechada ou cancelada, e o trabalho já entregue ainda pode ser corrigido.
+Criar uma tarefa
+Alterar este rascunho
+É criada como um rascunho que nenhum aprendente vê. Abra-a quando estiver pronta: depois de aberta, o texto, o prazo e os pontos já não podem ser alterados.
+Uma tarefa precisa de uma versão publicada, e este curso ainda não tem nenhuma.
+Para quem é
+Todos os que estudam esta versão ao seu ritmo
+Prazo para toda a turma (opcional)
+Dias que o aprendente tem a partir do dia em que se inscreve (opcional)
+Se ficar vazio, não há prazo.
+Título da tarefa
+O que se pede ao aprendente
+Pontos sobre os quais é corrigida (opcional)
+Se ficar vazio, o trabalho recebe comentários escritos e nenhuma nota.
+Aceitar o trabalho entregue depois do prazo, e corrigi-lo
+Se não for assinalado, o trabalho que chega depois do prazo é recusado.
+Criar o rascunho
+Guardar este rascunho
+Parar de o alterar
+Um aprendente pode entregar um texto e, onde o armazenamento de ficheiros estiver configurado, ficheiros. De momento os ficheiros não são analisados à procura de software malicioso.
+Ainda não há tarefas.
+Rascunho, ainda não aberto
+Aberta aos aprendentes
+Fechada a novos trabalhos
+Tarefa cancelada
+Dias desde a inscrição até ao prazo: {count}
+Trabalho atrasado recusado
+Corrigido uma só vez, sem revisão
+Revisão permitida, sem limite
+Versões que um aprendente pode entregar: {count}
+Alterar o rascunho
+Este rascunho é para uma turma que não está aberta, ou as turmas com datas estão desligadas, por isso não pode ser alterado nem aberto. Pode ser cancelado.
+Abri-la aos aprendentes
+Deixar de receber trabalhos
+Deixar de receber trabalhos para esta tarefa? Nada mais poderá ser entregue, e ela não poderá voltar a ser aberta. O trabalho já entregue ainda poderá ser corrigido.
+Cancelar a tarefa
+Cancelar esta tarefa? Uma tarefa cancelada não pode voltar a ser aberta.
+Revisão depois da correção
+Permitir que o aprendente reveja o trabalho depois de o corrigir
+Versões permitidas, contando com a primeira
+Se ficar vazio, o aprendente pode rever as vezes que quiser.
+Guardar a regra de revisão
+A revisão volta a abrir o trabalho como rascunho e conserva a versão que corrigiu. Depois do prazo, um aprendente só pode rever se o trabalho atrasado for aceite.
+Trabalhos dos aprendentes
+Nenhum aprendente começou ainda este trabalho.
+Trabalho: {code}
+Entregue: {date}
+Estes ficheiros não foram analisados à procura de software malicioso. Tenha cuidado ao abrir algum.
+Está registada uma análise deste ficheiro
+Foi registada uma análise deste ficheiro: {date}
+Foi anotada uma preocupação sobre este ficheiro
+Foi anotada uma preocupação sobre este ficheiro: {date}
+Não está registada nenhuma análise deste ficheiro
+Nota, num total de {points}
+Comentários, para este aprendente e não para a turma
+Corrigir e devolver
+Depois de devolvido, não pode alterar a correção. Se a revisão for permitida, o aprendente pode entregar uma versão nova para ser corrigida por si.
+O aprendente ainda não entregou isto.
+O rascunho está criado. Nenhum aprendente o vê até o abrir.
+O rascunho está guardado.
+A tarefa está aberta aos aprendentes.
+A tarefa já não recebe trabalhos.
+A tarefa está cancelada.
+A regra de revisão está guardada.
+A correção ficou registada e o trabalho voltou para o aprendente.
+As tarefas estão desligadas neste site neste momento, por isso não é possível criar nem abrir uma. Nada foi alterado.
+As turmas com datas estão desligadas neste site neste momento, por isso não é possível criar, alterar nem abrir uma tarefa para uma turma. Nada foi alterado.
+Uma tarefa precisa de um curso ativo e de uma versão publicada desse curso. Nada foi alterado.
+Essa turma não está aberta, e uma tarefa para uma turma precisa de uma turma aberta. Nada foi alterado.
+Dê um título à tarefa, com {max} caracteres no máximo.
+Mantenha o que se pede ao aprendente em {max} caracteres no máximo.
+Os dias são um número inteiro, um ou mais. Deixe vazio se não houver prazo.
+O prazo tem de ficar entre o início da turma e o seu fim. Nada foi alterado.
+O prazo desta tarefa já passou e o trabalho atrasado é recusado, por isso ela não pode ser aberta. Nada foi alterado.
+Os pontos são um número maior do que zero. Deixe vazio para comentários sem nota.
+Esta tarefa já não está como esta página a mostrava. Nada foi alterado. Volte a carregar a página.
+As versões permitidas são um número inteiro, um ou mais. Deixe vazio se não houver limite.
+Este trabalho já não está a aguardar correção. Nada foi alterado. Volte a carregar a página.
+A nota é um número de zero até aos pontos sobre os quais o trabalho é corrigido.
+Dê uma nota ou escreva comentários antes de o devolver.
+Mantenha os comentários em {max} caracteres no máximo.
+A sua conta não está ativa, por isso não pode corrigir trabalhos. Nada foi alterado.
+### sw
+Kazi ambayo mwanafunzi huwasilisha na wewe husahihisha, mbali na majaribio. Kila zoezi ni la toleo moja lililochapishwa la kozi hii.
+Mazoezi ya kozi hii hayakuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Kazi zilizowasilishwa hazikuweza kusomwa kwa sasa, kwa hiyo hakuna inayoonyeshwa. Hiyo haimaanishi kwamba hakuna kilichowasilishwa. Pakia ukurasa upya.
+Matoleo ya awali ya kazi hii hayakuweza kusomwa kwa sasa.
+Mazoezi yamezimwa kwenye tovuti hii kwa sasa. Zoezi haliwezi kuundwa wala kufunguliwa. Lililo wazi bado linaweza kufungwa au kughairiwa, na kazi iliyowasilishwa bado inaweza kusahihishwa.
+Unda zoezi
+Badilisha rasimu hii
+Linaundwa kama rasimu ambayo hakuna mwanafunzi anayeiona. Lifungue likiwa tayari: likishafunguliwa, maneno yake, muda wake wa mwisho na pointi zake haviwezi kubadilishwa tena.
+Zoezi linahitaji toleo lililochapishwa, na kozi hii bado haina.
+Ni kwa ajili ya nani
+Kila anayesoma toleo hili kwa kasi yake mwenyewe
+Muda wa mwisho kwa darasa zima (si lazima)
+Siku ambazo mwanafunzi anazo tangu siku anayojiandikisha (si lazima)
+Likiachwa tupu, hakuna muda wa mwisho.
+Kichwa cha zoezi
+Mwanafunzi anachoombwa kufanya
+Pointi ambazo kazi husahihishwa kati yake (si lazima)
+Likiachwa tupu, kazi hupata maoni yaliyoandikwa bila alama.
+Pokea kazi inayowasilishwa baada ya muda wa mwisho, na uisahihishe
+Lisipowekwa tiki, kazi inayofika baada ya muda wa mwisho hukataliwa.
+Unda rasimu
+Hifadhi rasimu hii
+Acha kuibadilisha
+Mwanafunzi anaweza kuwasilisha maandishi na, pale hifadhi ya faili ilipowekwa, faili. Kwa sasa faili hazikaguliwi kwa programu hasidi.
+Bado hakuna mazoezi.
+Rasimu, bado haijafunguliwa
+Wazi kwa wanafunzi
+Limefungwa kwa kazi mpya
+Zoezi limeghairiwa
+Siku kutoka kujiandikisha hadi muda wa mwisho: {count}
+Kazi iliyochelewa inakataliwa
+Husahihishwa mara moja, bila marekebisho
+Marekebisho yanaruhusiwa, bila kikomo
+Matoleo ambayo mwanafunzi anaweza kuwasilisha: {count}
+Badilisha rasimu
+Rasimu hii ni ya darasa lisilo wazi, au madarasa yenye tarehe yamezimwa, kwa hiyo haiwezi kubadilishwa wala kufunguliwa. Inaweza kughairiwa.
+Lifungue kwa wanafunzi
+Acha kupokea kazi
+Uache kupokea kazi za zoezi hili? Hakuna kingine kitakachoweza kuwasilishwa, na haliwezi kufunguliwa tena. Kazi iliyokwisha kuwasilishwa bado inaweza kusahihishwa.
+Ghairi zoezi
+Ughairi zoezi hili? Zoezi lililoghairiwa haliwezi kufunguliwa tena.
+Marekebisho baada ya kusahihishwa
+Mruhusu mwanafunzi kurekebisha kazi baada ya wewe kuisahihisha
+Matoleo yanayoruhusiwa, pamoja na la kwanza
+Likiachwa tupu, mwanafunzi anaweza kurekebisha mara nyingi apendavyo.
+Hifadhi kanuni ya marekebisho
+Kurekebisha hufungua kazi tena kama rasimu na huhifadhi toleo ulilosahihisha. Baada ya muda wa mwisho mwanafunzi anaweza kurekebisha tu ikiwa kazi iliyochelewa inakubaliwa.
+Kazi za wanafunzi
+Bado hakuna mwanafunzi aliyeanza kazi hii.
+Kazi: {code}
+Imewasilishwa: {date}
+Faili hizi hazijakaguliwa kwa programu hasidi. Kuwa mwangalifu unapofungua yoyote.
+Ukaguzi wa faili hii umerekodiwa
+Ukaguzi wa faili hii ulirekodiwa: {date}
+Wasiwasi kuhusu faili hii uliandikwa
+Wasiwasi kuhusu faili hii uliandikwa: {date}
+Hakuna ukaguzi wa faili hii uliorekodiwa
+Alama, kati ya pointi {points}
+Maoni, kwa mwanafunzi huyu na si kwa darasa
+Sahihisha na uirudishe
+Ikisharudishwa huwezi kubadilisha usahihishaji. Ikiwa marekebisho yanaruhusiwa, mwanafunzi anaweza kuwasilisha toleo jipya ili ulisahihishe.
+Mwanafunzi bado hajawasilisha kazi hii.
+Rasimu imeundwa. Hakuna mwanafunzi anayeiona hadi uifungue.
+Rasimu imehifadhiwa.
+Zoezi liko wazi kwa wanafunzi.
+Zoezi halipokei kazi tena.
+Zoezi limeghairiwa.
+Kanuni ya marekebisho imehifadhiwa.
+Usahihishaji umerekodiwa na kazi imerudi kwa mwanafunzi.
+Mazoezi yamezimwa kwenye tovuti hii kwa sasa, kwa hiyo zoezi haliwezi kuundwa wala kufunguliwa. Hakuna kilichobadilishwa.
+Madarasa yenye tarehe yamezimwa kwenye tovuti hii kwa sasa, kwa hiyo zoezi la darasa haliwezi kuundwa, kubadilishwa wala kufunguliwa. Hakuna kilichobadilishwa.
+Zoezi linahitaji kozi iliyo hai na toleo lake lililochapishwa. Hakuna kilichobadilishwa.
+Darasa hilo haliko wazi, na zoezi la darasa linahitaji darasa lililo wazi. Hakuna kilichobadilishwa.
+Lipe zoezi kichwa, kwa herufi zisizozidi {max}.
+Weka kile mwanafunzi anachoombwa kufanya katika herufi zisizozidi {max}.
+Siku ni namba kamili, moja au zaidi. Acha tupu ikiwa hakuna muda wa mwisho.
+Muda wa mwisho lazima uwe kati ya mwanzo wa darasa na mwisho wake. Hakuna kilichobadilishwa.
+Muda wa mwisho wa zoezi hili umepita na kazi iliyochelewa inakataliwa, kwa hiyo haliwezi kufunguliwa. Hakuna kilichobadilishwa.
+Pointi ni namba iliyo kubwa kuliko sifuri. Acha tupu kwa maoni bila alama.
+Zoezi hili haliko tena kama ukurasa huu ulivyolionyesha. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Matoleo yanayoruhusiwa ni namba kamili, moja au zaidi. Acha tupu ikiwa hakuna kikomo.
+Kazi hii haisubiri tena kusahihishwa. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Alama ni namba kuanzia sifuri hadi pointi ambazo kazi husahihishwa kati yake.
+Toa alama au andika maoni kabla ya kuirudisha.
+Weka maoni katika herufi zisizozidi {max}.
+Akaunti yako haiko hai, kwa hiyo huwezi kusahihisha kazi. Hakuna kilichobadilishwa.
+### af
+Werk wat ’n leerder indien en wat jy nasien, afgesien van die vasvrae. Elke opdrag behoort aan een gepubliseerde weergawe van hierdie kursus.
+Die opdragte van hierdie kursus kon nie nou gelees word nie. Niks is verander nie. Laai die bladsy weer.
+Die werk wat ingedien is, kon nie nou gelees word nie, dus word niks daarvan gewys nie. Dit beteken nie dat niks ingedien is nie. Laai die bladsy weer.
+Die vorige weergawes van hierdie werk kon nie nou gelees word nie.
+Opdragte is tans op hierdie werf afgeskakel. ’n Opdrag kan nie gemaak of oopgemaak word nie. Een wat oop is, kan steeds gesluit of gekanselleer word, en werk wat ingedien is, kan steeds nagesien word.
+Maak ’n opdrag
+Verander hierdie konsep
+Dit word gemaak as ’n konsep wat geen leerder sien nie. Maak dit oop wanneer dit gereed is: sodra dit oop is, kan die bewoording, die sperdatum en die punte nie meer verander word nie.
+’n Opdrag het ’n gepubliseerde weergawe nodig, en hierdie kursus het nog nie een nie.
+Vir wie dit is
+Almal wat hierdie weergawe teen hul eie pas bestudeer
+Sperdatum vir die hele klas (opsioneel)
+Dae wat ’n leerder het van die dag van inskrywing af (opsioneel)
+As dit leeg gelaat word, is daar geen sperdatum nie.
+Titel van die opdrag
+Wat die leerder gevra word om te doen
+Punte waaruit dit nagesien word (opsioneel)
+As dit leeg gelaat word, kry die werk geskrewe terugvoer en geen punt nie.
+Aanvaar werk wat ná die sperdatum ingedien word, en sien dit na
+As dit nie gemerk is nie, word werk wat ná die sperdatum kom, geweier.
+Maak die konsep
+Stoor hierdie konsep
+Hou op om dit te verander
+’n Leerder kan skryfwerk indien en, waar lêerberging opgestel is, lêers. Lêers word tans nie vir wanware geskandeer nie.
+Nog geen opdragte nie.
+Konsep, nog nie oop nie
+Oop vir leerders
+Gesluit vir nuwe werk
+Opdrag gekanselleer
+Dae van inskrywing tot die sperdatum: {count}
+Laat werk word geweier
+Een keer nagesien, sonder hersiening
+Hersiening toegelaat, sonder limiet
+Weergawes wat ’n leerder mag indien: {count}
+Verander die konsep
+Hierdie konsep is vir ’n klas wat nie oop is nie, of klasse met datums is afgeskakel, dus kan dit nie verander of oopgemaak word nie. Dit kan gekanselleer word.
+Maak dit oop vir leerders
+Hou op om werk te ontvang
+Hou op om werk vir hierdie opdrag te ontvang? Niks kan daarna meer ingedien word nie, en dit kan nie weer oopgemaak word nie. Werk wat reeds ingedien is, kan steeds nagesien word.
+Kanselleer die opdrag
+Kanselleer hierdie opdrag? ’n Gekanselleerde opdrag kan nie weer oopgemaak word nie.
+Hersiening ná die nasien
+Laat ’n leerder die werk hersien nadat jy dit nagesien het
+Weergawes toegelaat, die eerste ingesluit
+As dit leeg gelaat word, mag ’n leerder so dikwels hersien as wat hy wil.
+Stoor die reël vir hersiening
+Hersiening maak die werk weer as ’n konsep oop en hou die weergawe wat jy nagesien het. Ná die sperdatum kan ’n leerder net hersien as laat werk aanvaar word.
+Werk van leerders
+Geen leerder het nog met hierdie werk begin nie.
+Werkstuk: {code}
+Ingedien op: {date}
+Hierdie lêers is nie vir wanware geskandeer nie. Wees versigtig wanneer jy een oopmaak.
+’n Beoordeling van hierdie lêer is aangeteken
+’n Beoordeling van hierdie lêer is aangeteken op: {date}
+’n Kommer oor hierdie lêer is aangeteken
+’n Kommer oor hierdie lêer is aangeteken op: {date}
+Geen beoordeling van hierdie lêer is aangeteken nie
+Punt, uit ’n totaal van {points}
+Terugvoer, vir hierdie leerder en nie vir die klas nie
+Sien dit na en stuur dit terug
+Sodra dit teruggestuur is, kan jy nie die nasien verander nie. As hersiening toegelaat word, kan die leerder ’n nuwe weergawe indien wat jy kan nasien.
+Die leerder het dit nog nie ingedien nie.
+Die konsep is gemaak. Geen leerder sien dit totdat jy dit oopmaak nie.
+Die konsep is gestoor.
+Die opdrag is oop vir leerders.
+Die opdrag ontvang nie meer werk nie.
+Die opdrag is gekanselleer.
+Die reël vir hersiening is gestoor.
+Die nasien is aangeteken en die werk is terug by die leerder.
+Opdragte is tans op hierdie werf afgeskakel, dus kan een nie gemaak of oopgemaak word nie. Niks is verander nie.
+Klasse met datums is tans op hierdie werf afgeskakel, dus kan ’n opdrag vir ’n klas nie gemaak, verander of oopgemaak word nie. Niks is verander nie.
+’n Opdrag het ’n aktiewe kursus en ’n gepubliseerde weergawe daarvan nodig. Niks is verander nie.
+Daardie klas is nie oop nie, en ’n opdrag vir ’n klas het ’n oop klas nodig. Niks is verander nie.
+Gee die opdrag ’n titel, in hoogstens {max} karakters.
+Hou wat die leerder gevra word om te doen by hoogstens {max} karakters.
+Dae is ’n heelgetal, een of meer. Laat dit leeg as daar geen sperdatum is nie.
+Die sperdatum moet tussen die begin van die klas en die einde daarvan val. Niks is verander nie.
+Die sperdatum van hierdie opdrag is verby en laat werk word geweier, dus kan dit nie oopgemaak word nie. Niks is verander nie.
+Punte is ’n getal groter as nul. Laat dit leeg vir terugvoer sonder ’n punt.
+Hierdie opdrag is nie meer soos hierdie bladsy dit gewys het nie. Niks is verander nie. Laai die bladsy weer.
+Weergawes toegelaat is ’n heelgetal, een of meer. Laat dit leeg as daar geen limiet is nie.
+Hierdie werk wag nie meer om nagesien te word nie. Niks is verander nie. Laai die bladsy weer.
+Die punt is ’n getal van nul tot by die punte waaruit die werk nagesien word.
+Gee ’n punt of skryf terugvoer voordat jy dit terugstuur.
+Hou die terugvoer by hoogstens {max} karakters.
+Jou rekening is nie aktief nie, dus kan jy nie werk nasien nie. Niks is verander nie.
+### zh-hans
+学习者交上来、由你批改的作业，不包括小测验。每份作业都属于本课程的一个已发布版本。
+本课程的作业暂时读取不到。没有任何更改。请重新加载页面。
+交上来的作业暂时读取不到，所以一份也没有显示。这并不表示没有人交作业。请重新加载页面。
+这份作业之前的各版暂时读取不到。
+本站目前关闭了作业功能。不能创建或开放作业。已开放的作业仍然可以关闭或取消，已交上来的作业仍然可以批改。
+创建作业
+修改这份草稿
+作业创建后是草稿，学习者都看不到。准备好了再开放：一旦开放，它的内容、截止时间和总分就不能再改。
+作业需要一个已发布的版本，而本课程还没有。
+布置给谁
+所有按自己的进度学习这个版本的人
+全班的截止时间（可选）
+学习者从报名那天起可用的天数（可选）
+留空表示没有截止时间。
+作业标题
+要求学习者做什么
+批改时的总分（可选）
+留空表示这份作业只有文字反馈，没有得分。
+接受截止时间之后交上来的作业，并予以批改
+不勾选时，截止时间之后交来的作业会被拒收。
+创建草稿
+保存这份草稿
+停止修改
+学习者可以交文字，在已配置文件存储的地方还可以交文件。目前不会对文件进行恶意软件扫描。
+还没有作业。
+草稿，尚未开放
+已向学习者开放
+不再接收新作业
+作业已取消
+从报名到截止时间的天数：{count}
+拒收迟交
+只批改一次，不允许修改
+允许修改，没有上限
+学习者可以交的版数：{count}
+修改草稿
+这份草稿是布置给一个未开放的班级的，或者定期班级已关闭，所以不能修改或开放。可以取消它。
+向学习者开放
+停止接收作业
+要停止接收这份作业吗？之后不能再交任何东西，也不能重新开放。已经交上来的作业仍然可以批改。
+取消作业
+要取消这份作业吗？已取消的作业不能重新开放。
+批改后的修改
+允许学习者在你批改之后修改作业
+允许的版数，包括第一版
+留空表示学习者想修改多少次都可以。
+保存修改规则
+修改会把作业重新作为草稿打开，并保留你批改过的那一版。截止时间之后，只有在接受迟交的情况下学习者才能修改。
+学习者交的作业
+还没有学习者开始做这份作业。
+作业编号：{code}
+提交时间：{date}
+这些文件尚未经过恶意软件扫描。打开时请小心。
+已记录对此文件的审查
+已记录对此文件的审查：{date}
+有人对此文件提出了疑虑
+对此文件的疑虑记录于：{date}
+没有对此文件的审查记录
+得分，总分为 {points}
+反馈，只给这位学习者，不给全班
+批改并发回
+发回之后你就不能更改批改结果。如果允许修改，学习者可以交一份新版本让你批改。
+学习者还没有交这份作业。
+草稿已创建。在你开放之前，学习者都看不到它。
+草稿已保存。
+作业已向学习者开放。
+作业不再接收提交。
+作业已取消。
+修改规则已保存。
+批改结果已记录，作业已回到学习者手中。
+本站目前关闭了作业功能，所以不能创建或开放作业。没有任何更改。
+本站目前关闭了定期班级，所以不能创建、修改或开放布置给班级的作业。没有任何更改。
+作业需要一门有效的课程和它的一个已发布版本。没有任何更改。
+那个班级没有开放，而布置给班级的作业需要一个开放的班级。没有任何更改。
+请给作业起个标题，最多 {max} 个字符。
+请把对学习者的要求控制在 {max} 个字符以内。
+天数是一个整数，至少为一。没有截止时间就留空。
+截止时间必须在班级的开始和结束之间。没有任何更改。
+这份作业的截止时间已过，而且拒收迟交，所以不能开放。没有任何更改。
+总分是一个大于零的数。只给反馈不给分就留空。
+这份作业已经不是本页显示的样子了。没有任何更改。请重新加载页面。
+允许的版数是一个整数，至少为一。没有上限就留空。
+这份作业已经不在等待批改了。没有任何更改。请重新加载页面。
+得分是一个从零到这份作业总分之间的数。
+发回之前请先给分或写下反馈。
+请把反馈控制在 {max} 个字符以内。
+你的账号不在有效状态，所以不能批改作业。没有任何更改。
+### zh-hant
+學習者交上來、由你批改的作業，不包括小測驗。每份作業都屬於本課程的一個已發布版本。
+本課程的作業暫時讀取不到。沒有任何變更。請重新載入頁面。
+交上來的作業暫時讀取不到，所以一份也沒有顯示。這並不表示沒有人交作業。請重新載入頁面。
+這份作業之前的各版暫時讀取不到。
+本站目前關閉了作業功能。不能建立或開放作業。已開放的作業仍然可以關閉或取消，已交上來的作業仍然可以批改。
+建立作業
+修改這份草稿
+作業建立後是草稿，學習者都看不到。準備好了再開放：一旦開放，它的內容、截止時間和總分就不能再改。
+作業需要一個已發布的版本，而本課程還沒有。
+指派給誰
+所有按自己的進度學習這個版本的人
+全班的截止時間（選填）
+學習者從報名那天起可用的天數（選填）
+留空表示沒有截止時間。
+作業標題
+要求學習者做什麼
+批改時的總分（選填）
+留空表示這份作業只有文字回饋，沒有得分。
+接受截止時間之後交上來的作業，並予以批改
+不勾選時，截止時間之後交來的作業會被拒收。
+建立草稿
+儲存這份草稿
+停止修改
+學習者可以交文字，在已設定檔案儲存的地方還可以交檔案。目前不會對檔案進行惡意軟體掃描。
+還沒有作業。
+草稿，尚未開放
+已向學習者開放
+不再接收新作業
+作業已取消
+從報名到截止時間的天數：{count}
+拒收遲交
+只批改一次，不允許修改
+允許修改，沒有上限
+學習者可以交的版數：{count}
+修改草稿
+這份草稿是指派給一個未開放的班級的，或者定期班級已關閉，所以不能修改或開放。可以取消它。
+向學習者開放
+停止接收作業
+要停止接收這份作業嗎？之後不能再交任何東西，也不能重新開放。已經交上來的作業仍然可以批改。
+取消作業
+要取消這份作業嗎？已取消的作業不能重新開放。
+批改後的修改
+允許學習者在你批改之後修改作業
+允許的版數，包括第一版
+留空表示學習者想修改多少次都可以。
+儲存修改規則
+修改會把作業重新作為草稿打開，並保留你批改過的那一版。截止時間之後，只有在接受遲交的情況下學習者才能修改。
+學習者交的作業
+還沒有學習者開始做這份作業。
+作業編號：{code}
+提交時間：{date}
+這些檔案尚未經過惡意軟體掃描。打開時請小心。
+已記錄對此檔案的審查
+已記錄對此檔案的審查：{date}
+有人對此檔案提出了疑慮
+對此檔案的疑慮記錄於：{date}
+沒有對此檔案的審查記錄
+得分，總分為 {points}
+回饋，只給這位學習者，不給全班
+批改並發回
+發回之後你就不能更改批改結果。如果允許修改，學習者可以交一份新版本讓你批改。
+學習者還沒有交這份作業。
+草稿已建立。在你開放之前，學習者都看不到它。
+草稿已儲存。
+作業已向學習者開放。
+作業不再接收提交。
+作業已取消。
+修改規則已儲存。
+批改結果已記錄，作業已回到學習者手中。
+本站目前關閉了作業功能，所以不能建立或開放作業。沒有任何變更。
+本站目前關閉了定期班級，所以不能建立、修改或開放指派給班級的作業。沒有任何變更。
+作業需要一門有效的課程和它的一個已發布版本。沒有任何變更。
+那個班級沒有開放，而指派給班級的作業需要一個開放的班級。沒有任何變更。
+請給作業取個標題，最多 {max} 個字元。
+請把對學習者的要求控制在 {max} 個字元以內。
+天數是一個整數，至少為一。沒有截止時間就留空。
+截止時間必須在班級的開始和結束之間。沒有任何變更。
+這份作業的截止時間已過，而且拒收遲交，所以不能開放。沒有任何變更。
+總分是一個大於零的數。只給回饋不給分就留空。
+這份作業已經不是本頁顯示的樣子了。沒有任何變更。請重新載入頁面。
+允許的版數是一個整數，至少為一。沒有上限就留空。
+這份作業已經不在等待批改了。沒有任何變更。請重新載入頁面。
+得分是一個從零到這份作業總分之間的數。
+發回之前請先給分或寫下回饋。
+請把回饋控制在 {max} 個字元以內。
+你的帳號不在有效狀態，所以不能批改作業。沒有任何變更。
+### vi
+Bài làm mà người học nộp và bạn chấm, ngoài các bài kiểm tra ngắn. Mỗi bài tập thuộc về một phiên bản đã xuất bản của khoá học này.
+Hiện không đọc được các bài tập của khoá học này. Không có gì bị thay đổi. Hãy tải lại trang.
+Hiện không đọc được các bài đã nộp, nên không bài nào được hiển thị. Điều đó không có nghĩa là chưa có gì được nộp. Hãy tải lại trang.
+Hiện không đọc được các phiên bản trước của bài làm này.
+Bài tập hiện đang tắt trên trang này. Không thể tạo hay mở bài tập. Bài tập đang mở vẫn có thể đóng hoặc huỷ, và bài đã nộp vẫn có thể chấm.
+Tạo bài tập
+Sửa bản nháp này
+Bài tập được tạo dưới dạng bản nháp mà không người học nào thấy. Hãy mở khi đã sẵn sàng: một khi đã mở, nội dung, hạn nộp và điểm tối đa của nó không thể sửa nữa.
+Bài tập cần một phiên bản đã xuất bản, và khoá học này chưa có phiên bản nào.
+Dành cho ai
+Tất cả những ai học phiên bản này theo nhịp riêng
+Hạn nộp cho cả lớp (không bắt buộc)
+Số ngày người học có kể từ ngày ghi danh (không bắt buộc)
+Nếu để trống, không có hạn nộp.
+Tiêu đề bài tập
+Người học được yêu cầu làm gì
+Điểm tối đa khi chấm (không bắt buộc)
+Nếu để trống, bài làm nhận nhận xét bằng chữ và không có điểm.
+Nhận bài nộp sau hạn nộp, và chấm bài đó
+Nếu không đánh dấu, bài đến sau hạn nộp sẽ bị từ chối.
+Tạo bản nháp
+Lưu bản nháp này
+Thôi không sửa nữa
+Người học có thể nộp bài viết và, ở nơi đã thiết lập kho lưu tệp, cả tệp. Hiện các tệp không được quét phần mềm độc hại.
+Chưa có bài tập nào.
+Bản nháp, chưa mở
+Đang mở cho người học
+Đã đóng với bài mới
+Bài tập đã huỷ
+Số ngày từ lúc ghi danh đến hạn nộp: {count}
+Từ chối nộp muộn
+Chấm một lần, không sửa lại
+Cho phép sửa lại, không giới hạn
+Số phiên bản người học được nộp: {count}
+Sửa bản nháp
+Bản nháp này dành cho một lớp chưa mở, hoặc các lớp có lịch cố định đang tắt, nên không thể sửa hay mở. Có thể huỷ nó.
+Mở cho người học
+Ngừng nhận bài
+Ngừng nhận bài cho bài tập này? Sẽ không nộp thêm được gì nữa, và không thể mở lại. Bài đã nộp vẫn có thể chấm.
+Huỷ bài tập
+Huỷ bài tập này? Bài tập đã huỷ không thể mở lại.
+Sửa lại sau khi chấm
+Cho người học sửa lại bài sau khi bạn chấm
+Số phiên bản được phép, tính cả bản đầu tiên
+Nếu để trống, người học được sửa lại bao nhiêu lần tuỳ ý.
+Lưu quy tắc sửa lại
+Sửa lại sẽ mở bài làm trở lại dưới dạng bản nháp và giữ phiên bản bạn đã chấm. Sau hạn nộp, người học chỉ sửa lại được nếu chấp nhận nộp muộn.
+Bài làm của người học
+Chưa có người học nào bắt đầu bài này.
+Bài làm: {code}
+Đã nộp lúc: {date}
+Các tệp này chưa được quét phần mềm độc hại. Hãy cẩn thận khi mở.
+Đã có ghi nhận về việc xem xét tệp này
+Việc xem xét tệp này được ghi nhận lúc: {date}
+Đã có một mối lo ngại được ghi lại về tệp này
+Mối lo ngại về tệp này được ghi lại lúc: {date}
+Chưa có ghi nhận nào về việc xem xét tệp này
+Điểm, trên điểm tối đa {points}
+Nhận xét, dành cho người học này chứ không cho cả lớp
+Chấm và gửi trả
+Một khi đã gửi trả, bạn không thể sửa kết quả chấm. Nếu cho phép sửa lại, người học có thể nộp phiên bản mới để bạn chấm.
+Người học chưa nộp bài này.
+Đã tạo bản nháp. Không người học nào thấy nó cho đến khi bạn mở.
+Đã lưu bản nháp.
+Bài tập đang mở cho người học.
+Bài tập không còn nhận bài.
+Bài tập đã bị huỷ.
+Đã lưu quy tắc sửa lại.
+Kết quả chấm đã được ghi lại và bài đã trở về với người học.
+Bài tập hiện đang tắt trên trang này, nên không thể tạo hay mở bài tập. Không có gì bị thay đổi.
+Các lớp có lịch cố định hiện đang tắt trên trang này, nên không thể tạo, sửa hay mở bài tập dành cho một lớp. Không có gì bị thay đổi.
+Bài tập cần một khoá học đang hoạt động và một phiên bản đã xuất bản của khoá học đó. Không có gì bị thay đổi.
+Lớp đó chưa mở, mà bài tập dành cho một lớp thì cần lớp đang mở. Không có gì bị thay đổi.
+Hãy đặt tiêu đề cho bài tập, tối đa {max} ký tự.
+Hãy giữ phần yêu cầu đối với người học trong tối đa {max} ký tự.
+Số ngày là một số nguyên, từ một trở lên. Hãy để trống nếu không có hạn nộp.
+Hạn nộp phải nằm giữa lúc lớp bắt đầu và lúc lớp kết thúc. Không có gì bị thay đổi.
+Hạn nộp của bài tập này đã qua và nộp muộn bị từ chối, nên không thể mở. Không có gì bị thay đổi.
+Điểm tối đa là một số lớn hơn không. Hãy để trống nếu chỉ nhận xét mà không cho điểm.
+Bài tập này không còn như trang này đã hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
+Số phiên bản được phép là một số nguyên, từ một trở lên. Hãy để trống nếu không giới hạn.
+Bài này không còn chờ chấm nữa. Không có gì bị thay đổi. Hãy tải lại trang.
+Điểm là một số từ không đến điểm tối đa của bài làm.
+Hãy cho điểm hoặc viết nhận xét trước khi gửi trả.
+Hãy giữ nhận xét trong tối đa {max} ký tự.
+Tài khoản của bạn không hoạt động, nên bạn không thể chấm bài. Không có gì bị thay đổi.
+### th
+งานที่ผู้เรียนส่งและคุณเป็นผู้ตรวจ นอกเหนือจากแบบทดสอบ งานที่มอบหมายแต่ละชิ้นเป็นของฉบับที่เผยแพร่แล้วฉบับหนึ่งของหลักสูตรนี้
+อ่านงานที่มอบหมายของหลักสูตรนี้ไม่ได้ในขณะนี้ ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+อ่านงานที่ส่งมาไม่ได้ในขณะนี้ จึงไม่แสดงงานใดเลย นั่นไม่ได้หมายความว่าไม่มีการส่งงาน โปรดโหลดหน้านี้ใหม่
+อ่านฉบับก่อนหน้าของงานนี้ไม่ได้ในขณะนี้
+งานที่มอบหมายถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ สร้างหรือเปิดงานที่มอบหมายไม่ได้ งานที่เปิดอยู่ยังปิดรับหรือยกเลิกได้ และงานที่ส่งมาแล้วยังตรวจได้
+สร้างงานที่มอบหมาย
+แก้ฉบับร่างนี้
+งานถูกสร้างเป็นฉบับร่างที่ผู้เรียนคนใดก็มองไม่เห็น เปิดเมื่อพร้อมแล้ว เมื่อเปิดแล้วจะแก้ข้อความ กำหนดส่ง และคะแนนเต็มของงานไม่ได้อีก
+งานที่มอบหมายต้องมีฉบับที่เผยแพร่แล้ว และหลักสูตรนี้ยังไม่มี
+มอบหมายให้ใคร
+ทุกคนที่เรียนฉบับนี้ตามจังหวะของตนเอง
+กำหนดส่งสำหรับทั้งชั้นเรียน (ไม่บังคับ)
+จำนวนวันที่ผู้เรียนมีนับจากวันที่ลงทะเบียน (ไม่บังคับ)
+ถ้าเว้นว่างไว้ จะไม่มีกำหนดส่ง
+ชื่องานที่มอบหมาย
+สิ่งที่ขอให้ผู้เรียนทำ
+คะแนนเต็มที่ใช้ตรวจ (ไม่บังคับ)
+ถ้าเว้นว่างไว้ งานจะได้รับความคิดเห็นเป็นลายลักษณ์อักษรและไม่มีคะแนน
+รับงานที่ส่งหลังกำหนดส่ง และตรวจงานนั้น
+ถ้าไม่ทำเครื่องหมาย งานที่มาหลังกำหนดส่งจะถูกปฏิเสธ
+สร้างฉบับร่าง
+บันทึกฉบับร่างนี้
+เลิกแก้
+ผู้เรียนส่งข้อเขียนได้ และส่งไฟล์ได้ในที่ที่ตั้งค่าที่จัดเก็บไฟล์ไว้แล้ว ขณะนี้ยังไม่มีการสแกนไฟล์หามัลแวร์
+ยังไม่มีงานที่มอบหมาย
+ฉบับร่าง ยังไม่ได้เปิด
+เปิดให้ผู้เรียนแล้ว
+ปิดรับงานใหม่แล้ว
+งานที่มอบหมายถูกยกเลิก
+จำนวนวันจากการลงทะเบียนถึงกำหนดส่ง: {count}
+ไม่รับงานที่ส่งช้า
+ตรวจครั้งเดียว ไม่มีการแก้ไข
+อนุญาตให้แก้ไข ไม่จำกัดจำนวน
+จำนวนฉบับที่ผู้เรียนส่งได้: {count}
+แก้ฉบับร่าง
+ฉบับร่างนี้เป็นของชั้นเรียนที่ไม่ได้เปิดอยู่ หรือชั้นเรียนตามกำหนดวันถูกปิดอยู่ จึงแก้หรือเปิดไม่ได้ แต่ยกเลิกได้
+เปิดให้ผู้เรียน
+หยุดรับงาน
+หยุดรับงานสำหรับงานที่มอบหมายนี้หรือไม่ จะส่งอะไรเพิ่มไม่ได้อีก และเปิดใหม่ไม่ได้ งานที่ส่งมาแล้วยังตรวจได้
+ยกเลิกงานที่มอบหมาย
+ยกเลิกงานที่มอบหมายนี้หรือไม่ งานที่ยกเลิกแล้วเปิดใหม่ไม่ได้
+การแก้ไขหลังการตรวจ
+ให้ผู้เรียนแก้ไขงานได้หลังจากคุณตรวจแล้ว
+จำนวนฉบับที่อนุญาต นับรวมฉบับแรก
+ถ้าเว้นว่างไว้ ผู้เรียนแก้ไขได้บ่อยเท่าที่ต้องการ
+บันทึกกฎการแก้ไข
+การแก้ไขจะเปิดงานใหม่เป็นฉบับร่างและเก็บฉบับที่คุณตรวจไว้ หลังกำหนดส่ง ผู้เรียนแก้ไขได้ก็ต่อเมื่อรับงานที่ส่งช้า
+งานจากผู้เรียน
+ยังไม่มีผู้เรียนคนใดเริ่มงานนี้
+ชิ้นงาน: {code}
+ส่งเมื่อ: {date}
+ไฟล์เหล่านี้ยังไม่ได้สแกนหามัลแวร์ โปรดระวังเมื่อเปิดไฟล์
+มีบันทึกการตรวจสอบไฟล์นี้
+บันทึกการตรวจสอบไฟล์นี้เมื่อ: {date}
+มีการบันทึกข้อกังวลเกี่ยวกับไฟล์นี้
+บันทึกข้อกังวลเกี่ยวกับไฟล์นี้เมื่อ: {date}
+ไม่มีบันทึกการตรวจสอบไฟล์นี้
+คะแนน จากคะแนนเต็ม {points}
+ความคิดเห็น สำหรับผู้เรียนคนนี้ ไม่ใช่สำหรับชั้นเรียน
+ตรวจแล้วส่งคืน
+เมื่อส่งคืนแล้วคุณจะแก้ผลการตรวจไม่ได้ ถ้าอนุญาตให้แก้ไข ผู้เรียนส่งฉบับใหม่ให้คุณตรวจได้
+ผู้เรียนยังไม่ได้ส่งงานนี้
+สร้างฉบับร่างแล้ว ไม่มีผู้เรียนคนใดเห็นจนกว่าคุณจะเปิด
+บันทึกฉบับร่างแล้ว
+งานที่มอบหมายเปิดให้ผู้เรียนแล้ว
+งานที่มอบหมายไม่รับงานอีกแล้ว
+งานที่มอบหมายถูกยกเลิกแล้ว
+บันทึกกฎการแก้ไขแล้ว
+บันทึกผลการตรวจแล้ว และงานกลับไปอยู่กับผู้เรียน
+งานที่มอบหมายถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ จึงสร้างหรือเปิดงานไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+ชั้นเรียนตามกำหนดวันถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ จึงสร้าง แก้ หรือเปิดงานที่มอบหมายให้ชั้นเรียนไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+งานที่มอบหมายต้องมีหลักสูตรที่ใช้งานอยู่และฉบับที่เผยแพร่แล้วของหลักสูตรนั้น ไม่มีอะไรถูกเปลี่ยน
+ชั้นเรียนนั้นไม่ได้เปิดอยู่ และงานที่มอบหมายให้ชั้นเรียนต้องมีชั้นเรียนที่เปิดอยู่ ไม่มีอะไรถูกเปลี่ยน
+โปรดตั้งชื่องานที่มอบหมาย ไม่เกิน {max} อักขระ
+โปรดให้สิ่งที่ขอให้ผู้เรียนทำยาวไม่เกิน {max} อักขระ
+จำนวนวันเป็นจำนวนเต็ม ตั้งแต่หนึ่งขึ้นไป เว้นว่างไว้ถ้าไม่มีกำหนดส่ง
+กำหนดส่งต้องอยู่ระหว่างวันเริ่มชั้นเรียนกับวันสิ้นสุด ไม่มีอะไรถูกเปลี่ยน
+กำหนดส่งของงานนี้ผ่านไปแล้วและไม่รับงานที่ส่งช้า จึงเปิดไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+คะแนนเต็มเป็นตัวเลขที่มากกว่าศูนย์ เว้นว่างไว้ถ้าต้องการให้ความคิดเห็นโดยไม่มีคะแนน
+งานที่มอบหมายนี้ไม่ได้เป็นอย่างที่หน้านี้แสดงไว้แล้ว ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+จำนวนฉบับที่อนุญาตเป็นจำนวนเต็ม ตั้งแต่หนึ่งขึ้นไป เว้นว่างไว้ถ้าไม่จำกัด
+งานนี้ไม่ได้รอการตรวจอยู่แล้ว ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+คะแนนเป็นตัวเลขตั้งแต่ศูนย์ถึงคะแนนเต็มของงาน
+โปรดให้คะแนนหรือเขียนความคิดเห็นก่อนส่งคืน
+โปรดให้ความคิดเห็นยาวไม่เกิน {max} อักขระ
+บัญชีของคุณไม่ได้ใช้งานอยู่ คุณจึงตรวจงานไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+### fil
+Gawang ipinapasa ng mag-aaral at minamarkahan mo, bukod sa mga maikling pagsusulit. Bawat takdang-aralin ay kabilang sa isang nailathalang bersyon ng kursong ito.
+Hindi mabasa ngayon ang mga takdang-aralin ng kursong ito. Walang nabago. I-load muli ang pahina.
+Hindi mabasa ngayon ang mga gawang ipinasa, kaya walang ipinapakita sa mga ito. Hindi ibig sabihin niyon na walang ipinasa. I-load muli ang pahina.
+Hindi mabasa ngayon ang mga naunang bersyon ng gawang ito.
+Naka-off ngayon ang mga takdang-aralin sa site na ito. Hindi makakagawa o makapagbubukas ng takdang-aralin. Maisasara o makakansela pa rin ang bukas na, at mamamarkahan pa rin ang gawang naipasa na.
+Gumawa ng takdang-aralin
+Baguhin ang draft na ito
+Ginagawa ito bilang draft na walang mag-aaral na nakakakita. Buksan kapag handa na: kapag bukas na, hindi na mababago ang mga salita nito, ang takdang petsa nito at ang kabuuang puntos nito.
+Kailangan ng takdang-aralin ng nailathalang bersyon, at wala pa nito ang kursong ito.
+Para kanino ito
+Lahat ng nag-aaral ng bersyong ito sa sarili nilang bilis
+Takdang petsa para sa buong klase (opsiyonal)
+Mga araw na mayroon ang mag-aaral mula sa araw ng pag-enrol (opsiyonal)
+Kapag iniwang blangko, walang takdang petsa.
+Pamagat ng takdang-aralin
+Ang ipinagagawa sa mag-aaral
+Kabuuang puntos na pagbabatayan ng marka (opsiyonal)
+Kapag iniwang blangko, nakasulat na puna ang makukuha ng gawa at walang marka.
+Tanggapin ang gawang ipinasa pagkalipas ng takdang petsa, at markahan ito
+Kapag walang tsek, tinatanggihan ang gawang dumating pagkalipas ng takdang petsa.
+Gawin ang draft
+I-save ang draft na ito
+Itigil ang pagbabago
+Makapagpapasa ang mag-aaral ng sulatin at, kung saan naka-set up ang storage ng file, ng mga file. Hindi sa ngayon sina-scan ang mga file para sa malware.
+Wala pang takdang-aralin.
+Draft, hindi pa bukas
+Bukas sa mga mag-aaral
+Sarado na sa bagong gawa
+Kinansela ang takdang-aralin
+Mga araw mula sa pag-enrol hanggang sa takdang petsa: {count}
+Tinatanggihan ang huling pasa
+Isang beses minamarkahan, walang rebisyon
+Pinapayagan ang rebisyon, walang limitasyon
+Mga bersyong maipapasa ng mag-aaral: {count}
+Baguhin ang draft
+Para sa klaseng hindi bukas ang draft na ito, o naka-off ang mga klaseng may petsa, kaya hindi ito mababago o mabubuksan. Maaari itong kanselahin.
+Buksan sa mga mag-aaral
+Itigil ang pagtanggap ng gawa
+Itigil ang pagtanggap ng gawa para sa takdang-araling ito? Wala nang maipapasa pa, at hindi na ito mabubuksang muli. Mamamarkahan pa rin ang gawang naipasa na.
+Kanselahin ang takdang-aralin
+Kanselahin ang takdang-araling ito? Hindi na mabubuksang muli ang takdang-araling kinansela.
+Rebisyon pagkatapos markahan
+Payagan ang mag-aaral na rebisahin ang gawa pagkatapos mo itong markahan
+Mga bersyong pinapayagan, kasama ang una
+Kapag iniwang blangko, makapagrerebisa ang mag-aaral nang kasindalas ng gusto niya.
+I-save ang tuntunin sa rebisyon
+Binubuksang muli ng rebisyon ang gawa bilang draft at itinatago ang bersyong minarkahan mo. Pagkalipas ng takdang petsa, makapagrerebisa lang ang mag-aaral kung tinatanggap ang huling pasa.
+Mga gawa ng mga mag-aaral
+Wala pang mag-aaral na nagsimula ng gawang ito.
+Gawa: {code}
+Ipinasa noong: {date}
+Hindi pa na-scan ang mga file na ito para sa malware. Mag-ingat sa pagbukas ng alinman.
+May nakatalang pagsusuri sa file na ito
+Naitala ang pagsusuri sa file na ito noong: {date}
+May naitalang alalahanin tungkol sa file na ito
+Naitala ang alalahanin tungkol sa file na ito noong: {date}
+Walang nakatalang pagsusuri sa file na ito
+Marka, mula sa kabuuang puntos na {points}
+Puna, para sa mag-aaral na ito at hindi para sa klase
+Markahan at ibalik
+Kapag naibalik na, hindi mo na mababago ang marka. Kung pinapayagan ang rebisyon, makapagpapasa ang mag-aaral ng bagong bersyon para markahan mo.
+Hindi pa ito ipinapasa ng mag-aaral.
+Nagawa na ang draft. Walang mag-aaral na makakakita nito hangga’t hindi mo binubuksan.
+Na-save na ang draft.
+Bukas na ang takdang-aralin sa mga mag-aaral.
+Hindi na tumatanggap ng gawa ang takdang-aralin.
+Kinansela na ang takdang-aralin.
+Na-save na ang tuntunin sa rebisyon.
+Naitala ang marka at nasa mag-aaral na ulit ang gawa.
+Naka-off ngayon ang mga takdang-aralin sa site na ito, kaya hindi makakagawa o makapagbubukas ng isa. Walang nabago.
+Naka-off ngayon ang mga klaseng may petsa sa site na ito, kaya hindi magagawa, mababago o mabubuksan ang takdang-aralin para sa isang klase. Walang nabago.
+Kailangan ng takdang-aralin ng aktibong kurso at ng nailathalang bersyon nito. Walang nabago.
+Hindi bukas ang klaseng iyon, at kailangan ng bukas na klase ang takdang-aralin para sa isang klase. Walang nabago.
+Bigyan ng pamagat ang takdang-aralin, sa hindi hihigit sa {max} character.
+Panatilihin ang ipinagagawa sa mag-aaral sa hindi hihigit sa {max} character.
+Buong bilang ang mga araw, isa o higit pa. Iwanang blangko kung walang takdang petsa.
+Dapat nasa pagitan ng simula ng klase at ng katapusan nito ang takdang petsa. Walang nabago.
+Lumipas na ang takdang petsa ng takdang-araling ito at tinatanggihan ang huling pasa, kaya hindi ito mabubuksan. Walang nabago.
+Bilang na mas malaki sa sero ang kabuuang puntos. Iwanang blangko para sa punang walang marka.
+Hindi na ganito ang takdang-araling ito gaya ng ipinakita ng pahinang ito. Walang nabago. I-load muli ang pahina.
+Buong bilang ang mga bersyong pinapayagan, isa o higit pa. Iwanang blangko kung walang limitasyon.
+Hindi na naghihintay ng pagmamarka ang gawang ito. Walang nabago. I-load muli ang pahina.
+Bilang mula sero hanggang sa kabuuang puntos ng gawa ang marka.
+Magbigay ng marka o sumulat ng puna bago ito ibalik.
+Panatilihin ang puna sa hindi hihigit sa {max} character.
+Hindi aktibo ang account mo, kaya hindi ka makapagmamarka ng gawa. Walang nabago.
+### uz
+Oʻquvchi topshiradigan va siz baholaydigan ish, qisqa testlardan tashqari. Har bir topshiriq bu kursning bitta nashr etilgan versiyasiga tegishli.
+Bu kursning topshiriqlarini hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Topshirilgan ishlarni hozir oʻqib boʻlmadi, shuning uchun ularning hech biri koʻrsatilmayapti. Bu hech narsa topshirilmagan degani emas. Sahifani qayta yuklang.
+Bu ishning oldingi versiyalarini hozir oʻqib boʻlmadi.
+Topshiriqlar hozir bu saytda oʻchirilgan. Topshiriq yaratib ham, ochib ham boʻlmaydi. Ochiq topshiriqni hali ham yopish yoki bekor qilish mumkin, topshirilgan ishni esa hali ham baholash mumkin.
+Topshiriq yaratish
+Bu qoralamani oʻzgartirish
+U hech bir oʻquvchi koʻrmaydigan qoralama sifatida yaratiladi. Tayyor boʻlganda oching: ochilgach, uning matni, muddati va jami balini endi oʻzgartirib boʻlmaydi.
+Topshiriq uchun nashr etilgan versiya kerak, bu kursda esa hali bittasi ham yoʻq.
+Kim uchun
+Bu versiyani oʻz surʼatida oʻrganayotgan har bir kishi
+Butun sinf uchun muddat (ixtiyoriy)
+Oʻquvchiga yozilgan kunidan boshlab beriladigan kunlar (ixtiyoriy)
+Boʻsh qoldirilsa, muddat boʻlmaydi.
+Topshiriq sarlavhasi
+Oʻquvchidan nima qilish soʻraladi
+Baholashdagi jami ball (ixtiyoriy)
+Boʻsh qoldirilsa, ish yozma fikr-mulohaza oladi, ball olmaydi.
+Muddatdan keyin topshirilgan ishni qabul qilish va baholash
+Belgilanmasa, muddatdan keyin kelgan ish rad etiladi.
+Qoralama yaratish
+Shu qoralamani saqlash
+Oʻzgartirishni toʻxtatish
+Oʻquvchi yozma ish topshirishi mumkin, fayllar xotirasi sozlangan joyda esa fayllar ham. Fayllar hozircha zararli dasturlarga tekshirilmaydi.
+Hali topshiriq yoʻq.
+Qoralama, hali ochilmagan
+Oʻquvchilarga ochiq
+Yangi ishlarga yopiq
+Topshiriq bekor qilingan
+Yozilishdan muddatgacha boʻlgan kunlar: {count}
+Kechikkan ish rad etiladi
+Bir marta baholanadi, qayta ishlashsiz
+Qayta ishlashga ruxsat bor, chegarasiz
+Oʻquvchi topshirishi mumkin boʻlgan versiyalar: {count}
+Qoralamani oʻzgartirish
+Bu qoralama ochiq boʻlmagan sinf uchun, yoki sanali sinflar oʻchirilgan, shuning uchun uni oʻzgartirib ham, ochib ham boʻlmaydi. Uni bekor qilish mumkin.
+Oʻquvchilarga ochish
+Ish qabul qilishni toʻxtatish
+Bu topshiriq uchun ish qabul qilish toʻxtatilsinmi? Boshqa hech narsa topshirib boʻlmaydi va uni qayta ochib boʻlmaydi. Allaqachon topshirilgan ishni hali ham baholash mumkin.
+Topshiriqni bekor qilish
+Bu topshiriq bekor qilinsinmi? Bekor qilingan topshiriqni qayta ochib boʻlmaydi.
+Baholashdan keyin qayta ishlash
+Siz baholaganingizdan keyin oʻquvchiga ishni qayta ishlashga ruxsat berish
+Ruxsat etilgan versiyalar, birinchisi bilan birga
+Boʻsh qoldirilsa, oʻquvchi xohlagancha qayta ishlashi mumkin.
+Qayta ishlash qoidasini saqlash
+Qayta ishlash ishni yana qoralama sifatida ochadi va siz baholagan versiyani saqlab qoladi. Muddatdan keyin oʻquvchi faqat kechikkan ish qabul qilinsagina qayta ishlay oladi.
+Oʻquvchilarning ishlari
+Hali hech bir oʻquvchi bu ishni boshlamagan.
+Ish: {code}
+Topshirilgan vaqti: {date}
+Bu fayllar zararli dasturlarga tekshirilmagan. Birortasini ochayotganda ehtiyot boʻling.
+Bu faylning koʻrib chiqilgani qayd etilgan
+Bu faylning koʻrib chiqilgani qayd etildi: {date}
+Bu fayl haqida xavotir yozib qoʻyilgan
+Bu fayl haqidagi xavotir yozib qoʻyildi: {date}
+Bu faylning koʻrib chiqilgani qayd etilmagan
+Ball, jami ball: {points}
+Fikr-mulohaza, sinf uchun emas, shu oʻquvchi uchun
+Baholab, qaytarib yuborish
+Qaytarib yuborilgach, bahoni oʻzgartira olmaysiz. Qayta ishlashga ruxsat boʻlsa, oʻquvchi siz baholashingiz uchun yangi versiya topshirishi mumkin.
+Oʻquvchi buni hali topshirmagan.
+Qoralama yaratildi. Siz ochmaguningizcha hech bir oʻquvchi uni koʻrmaydi.
+Qoralama saqlandi.
+Topshiriq oʻquvchilarga ochiq.
+Topshiriq endi ish qabul qilmaydi.
+Topshiriq bekor qilindi.
+Qayta ishlash qoidasi saqlandi.
+Baho qayd etildi va ish oʻquvchiga qaytdi.
+Topshiriqlar hozir bu saytda oʻchirilgan, shuning uchun topshiriq yaratib ham, ochib ham boʻlmaydi. Hech narsa oʻzgarmadi.
+Sanali sinflar hozir bu saytda oʻchirilgan, shuning uchun sinf uchun topshiriq yaratib ham, oʻzgartirib ham, ochib ham boʻlmaydi. Hech narsa oʻzgarmadi.
+Topshiriq uchun faol kurs va uning nashr etilgan versiyasi kerak. Hech narsa oʻzgarmadi.
+U sinf ochiq emas, sinf uchun topshiriqqa esa ochiq sinf kerak. Hech narsa oʻzgarmadi.
+Topshiriqqa koʻpi bilan {max} ta belgidan iborat sarlavha bering.
+Oʻquvchidan soʻralgan narsani koʻpi bilan {max} ta belgida saqlang.
+Kunlar butun son, bir yoki undan koʻp. Muddat boʻlmasa, boʻsh qoldiring.
+Muddat sinfning boshlanishi bilan tugashi orasida boʻlishi kerak. Hech narsa oʻzgarmadi.
+Bu topshiriqning muddati oʻtib ketgan va kechikkan ish rad etiladi, shuning uchun uni ochib boʻlmaydi. Hech narsa oʻzgarmadi.
+Jami ball noldan katta son. Ballsiz fikr-mulohaza uchun boʻsh qoldiring.
+Bu topshiriq endi bu sahifa koʻrsatgandek emas. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Ruxsat etilgan versiyalar butun son, bir yoki undan koʻp. Chegara boʻlmasa, boʻsh qoldiring.
+Bu ish endi baholanishni kutmayapti. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Ball noldan ishning jami baligacha boʻlgan son.
+Qaytarib yuborishdan oldin ball qoʻying yoki fikr-mulohaza yozing.
+Fikr-mulohazani koʻpi bilan {max} ta belgida saqlang.
+Hisobingiz faol emas, shuning uchun ish baholay olmaysiz. Hech narsa oʻzgarmadi.
+### kk
+Оқушы тапсыратын және сіз бағалайтын жұмыс, қысқа тесттерден бөлек. Әр тапсырма осы курстың бір жарияланған нұсқасына тиесілі.
+Бұл курстың тапсырмаларын қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Тапсырылған жұмыстарды қазір оқу мүмкін болмады, сондықтан олардың ешқайсысы көрсетілмейді. Бұл ештеңе тапсырылмады деген сөз емес. Бетті қайта жүктеңіз.
+Бұл жұмыстың алдыңғы нұсқаларын қазір оқу мүмкін болмады.
+Тапсырмалар қазір бұл сайтта өшірулі. Тапсырманы жасауға да, ашуға да болмайды. Ашық тапсырманы әлі де жабуға немесе одан бас тартуға болады, ал тапсырылған жұмысты әлі де бағалауға болады.
+Тапсырма жасау
+Бұл жобаны өзгерту
+Ол ешбір оқушы көрмейтін жоба ретінде жасалады. Дайын болғанда ашыңыз: ашылғаннан кейін оның мәтінін, мерзімін және жалпы ұпайын өзгерту мүмкін емес.
+Тапсырмаға жарияланған нұсқа керек, ал бұл курста әлі біреуі де жоқ.
+Кімге арналған
+Осы нұсқаны өз қарқынымен оқып жүргендердің бәрі
+Бүкіл сынып үшін мерзім (міндетті емес)
+Оқушыға тіркелген күнінен бастап берілетін күндер (міндетті емес)
+Бос қалдырылса, мерзім болмайды.
+Тапсырманың тақырыбы
+Оқушыдан не істеу сұралады
+Бағалаудағы жалпы ұпай (міндетті емес)
+Бос қалдырылса, жұмыс жазбаша пікір алады, ұпай алмайды.
+Мерзімнен кейін тапсырылған жұмысты қабылдап, бағалау
+Белгіленбесе, мерзімнен кейін келген жұмыс қабылданбайды.
+Жоба жасау
+Осы жобаны сақтау
+Өзгертуді тоқтату
+Оқушы жазбаша жұмыс тапсыра алады, ал файл қоймасы бапталған жерде файлдар да тапсыра алады. Файлдар әзірге зиянды бағдарламаларға тексерілмейді.
+Әлі тапсырма жоқ.
+Жоба, әлі ашылмаған
+Оқушыларға ашық
+Жаңа жұмысқа жабық
+Тапсырмадан бас тартылған
+Тіркелуден мерзімге дейінгі күндер: {count}
+Кешіккен жұмыс қабылданбайды
+Бір рет бағаланады, түзетусіз
+Түзетуге рұқсат бар, шексіз
+Оқушы тапсыра алатын нұсқалар: {count}
+Жобаны өзгерту
+Бұл жоба ашық емес сыныпқа арналған, немесе күні белгіленген сыныптар өшірулі, сондықтан оны өзгертуге де, ашуға да болмайды. Одан бас тартуға болады.
+Оқушыларға ашу
+Жұмыс қабылдауды тоқтату
+Бұл тапсырма бойынша жұмыс қабылдау тоқтатылсын ба? Бұдан былай ештеңе тапсыру мүмкін болмайды және оны қайта ашу мүмкін емес. Бұрын тапсырылған жұмысты әлі де бағалауға болады.
+Тапсырмадан бас тарту
+Бұл тапсырмадан бас тартылсын ба? Бас тартылған тапсырманы қайта ашу мүмкін емес.
+Бағалаудан кейінгі түзету
+Сіз бағалағаннан кейін оқушыға жұмысты түзетуге рұқсат беру
+Рұқсат етілген нұсқалар, біріншісін қоса есептегенде
+Бос қалдырылса, оқушы қалағанынша түзете алады.
+Түзету ережесін сақтау
+Түзету жұмысты қайтадан жоба ретінде ашады және сіз бағалаған нұсқаны сақтайды. Мерзімнен кейін оқушы тек кешіккен жұмыс қабылданса ғана түзете алады.
+Оқушылардың жұмыстары
+Әлі ешбір оқушы бұл жұмысты бастаған жоқ.
+Жұмыс: {code}
+Тапсырылған уақыты: {date}
+Бұл файлдар зиянды бағдарламаларға тексерілмеген. Біреуін ашқанда абай болыңыз.
+Бұл файлдың қаралғаны жазылған
+Бұл файлдың қаралғаны жазылды: {date}
+Бұл файл туралы алаңдаушылық жазылған
+Бұл файл туралы алаңдаушылық жазылды: {date}
+Бұл файлдың қаралғаны жазылмаған
+Ұпай, жалпы ұпай: {points}
+Пікір, сыныпқа емес, осы оқушыға арналған
+Бағалап, қайтарып жіберу
+Қайтарып жібергеннен кейін бағаны өзгерте алмайсыз. Түзетуге рұқсат болса, оқушы сіз бағалауыңыз үшін жаңа нұсқа тапсыра алады.
+Оқушы мұны әлі тапсырған жоқ.
+Жоба жасалды. Сіз ашқанша оны ешбір оқушы көрмейді.
+Жоба сақталды.
+Тапсырма оқушыларға ашық.
+Тапсырма енді жұмыс қабылдамайды.
+Тапсырмадан бас тартылды.
+Түзету ережесі сақталды.
+Баға жазылды және жұмыс оқушыға қайтарылды.
+Тапсырмалар қазір бұл сайтта өшірулі, сондықтан тапсырманы жасауға да, ашуға да болмайды. Ештеңе өзгерген жоқ.
+Күні белгіленген сыныптар қазір бұл сайтта өшірулі, сондықтан сыныпқа арналған тапсырманы жасауға да, өзгертуге де, ашуға да болмайды. Ештеңе өзгерген жоқ.
+Тапсырмаға белсенді курс пен оның жарияланған нұсқасы керек. Ештеңе өзгерген жоқ.
+Ол сынып ашық емес, ал сыныпқа арналған тапсырмаға ашық сынып керек. Ештеңе өзгерген жоқ.
+Тапсырмаға ең көбі {max} таңбадан тұратын тақырып беріңіз.
+Оқушыдан сұралатын нәрсені ең көбі {max} таңбада ұстаңыз.
+Күндер — бүтін сан, бір немесе одан көп. Мерзім болмаса, бос қалдырыңыз.
+Мерзім сыныптың басталуы мен аяқталуының арасында болуы керек. Ештеңе өзгерген жоқ.
+Бұл тапсырманың мерзімі өтіп кеткен және кешіккен жұмыс қабылданбайды, сондықтан оны ашуға болмайды. Ештеңе өзгерген жоқ.
+Жалпы ұпай — нөлден үлкен сан. Ұпайсыз пікір үшін бос қалдырыңыз.
+Бұл тапсырма енді осы бет көрсеткендей емес. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Рұқсат етілген нұсқалар — бүтін сан, бір немесе одан көп. Шек болмаса, бос қалдырыңыз.
+Бұл жұмыс енді бағалануын күтіп тұрған жоқ. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Ұпай — нөлден жұмыстың жалпы ұпайына дейінгі сан.
+Қайтарып жібермес бұрын ұпай қойыңыз немесе пікір жазыңыз.
+Пікірді ең көбі {max} таңбада ұстаңыз.
+Тіркелгіңіз белсенді емес, сондықтан жұмыс бағалай алмайсыз. Ештеңе өзгерген жоқ.
+### az
+Öyrənənin təhvil verdiyi və sizin qiymətləndirdiyiniz iş, qısa testlərdən başqa. Hər tapşırıq bu kursun dərc olunmuş bir versiyasına aiddir.
+Bu kursun tapşırıqlarını hazırda oxumaq olmadı. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Təhvil verilmiş işləri hazırda oxumaq olmadı, ona görə onların heç biri göstərilmir. Bu, heç nə təhvil verilməyib demək deyil. Səhifəni yenidən yükləyin.
+Bu işin əvvəlki versiyalarını hazırda oxumaq olmadı.
+Tapşırıqlar hazırda bu saytda söndürülüb. Tapşırıq yaratmaq və ya açmaq olmur. Açıq olan tapşırığı hələ də bağlamaq və ya ləğv etmək olar, təhvil verilmiş işi isə hələ də qiymətləndirmək olar.
+Tapşırıq yarat
+Bu qaralamanı dəyiş
+O, heç bir öyrənənin görmədiyi qaralama kimi yaradılır. Hazır olanda açın: açıldıqdan sonra onun mətnini, son tarixini və ümumi balını daha dəyişmək olmur.
+Tapşırığa dərc olunmuş versiya lazımdır, bu kursda isə hələ biri də yoxdur.
+Kimin üçündür
+Bu versiyanı öz tempi ilə öyrənən hər kəs
+Bütün sinif üçün son tarix (istəyə bağlı)
+Öyrənənə qeydiyyatdan keçdiyi gündən verilən günlər (istəyə bağlı)
+Boş saxlanılsa, son tarix olmur.
+Tapşırığın başlığı
+Öyrənəndən nə etmək istənilir
+Qiymətləndirmədə ümumi bal (istəyə bağlı)
+Boş saxlanılsa, iş yazılı rəy alır, bal almır.
+Son tarixdən sonra təhvil verilən işi qəbul et və qiymətləndir
+İşarələnməsə, son tarixdən sonra gələn iş rədd edilir.
+Qaralama yarat
+Bu qaralamanı saxla
+Dəyişməyi dayandır
+Öyrənən yazı təhvil verə bilər, fayl yaddaşı qurulan yerdə isə fayllar da. Fayllar hazırda zərərli proqramlara görə yoxlanılmır.
+Hələ tapşırıq yoxdur.
+Qaralama, hələ açılmayıb
+Öyrənənlərə açıqdır
+Yeni işə bağlıdır
+Tapşırıq ləğv edilib
+Qeydiyyatdan son tarixə qədər günlər: {count}
+Gecikmiş iş rədd edilir
+Bir dəfə qiymətləndirilir, düzəlişsiz
+Düzəlişə icazə var, həddsiz
+Öyrənənin təhvil verə biləcəyi versiyalar: {count}
+Qaralamanı dəyiş
+Bu qaralama açıq olmayan sinif üçündür, ya da tarixli siniflər söndürülüb, ona görə onu dəyişmək və ya açmaq olmur. Onu ləğv etmək olar.
+Öyrənənlərə aç
+İş qəbulunu dayandır
+Bu tapşırıq üçün iş qəbulu dayandırılsın? Daha heç nə təhvil vermək olmayacaq və onu yenidən açmaq olmur. Artıq təhvil verilmiş işi hələ də qiymətləndirmək olar.
+Tapşırığı ləğv et
+Bu tapşırıq ləğv edilsin? Ləğv edilmiş tapşırığı yenidən açmaq olmur.
+Qiymətləndirmədən sonra düzəliş
+Siz qiymətləndirdikdən sonra öyrənənə işə düzəliş etməyə icazə ver
+İcazə verilən versiyalar, birincisi daxil olmaqla
+Boş saxlanılsa, öyrənən istədiyi qədər düzəliş edə bilər.
+Düzəliş qaydasını yadda saxla
+Düzəliş işi yenidən qaralama kimi açır və sizin qiymətləndirdiyiniz versiyanı saxlayır. Son tarixdən sonra öyrənən yalnız gecikmiş iş qəbul olunursa düzəliş edə bilər.
+Öyrənənlərin işləri
+Hələ heç bir öyrənən bu işə başlamayıb.
+İş: {code}
+Təhvil verilib: {date}
+Bu fayllar zərərli proqramlara görə yoxlanılmayıb. Birini açanda ehtiyatlı olun.
+Bu fayla baxıldığı qeydə alınıb
+Bu fayla baxıldığı qeydə alındı: {date}
+Bu faylla bağlı narahatlıq qeyd edilib
+Bu faylla bağlı narahatlıq qeyd edildi: {date}
+Bu fayla baxıldığı qeydə alınmayıb
+Bal, ümumi bal: {points}
+Rəy, sinif üçün yox, bu öyrənən üçün
+Qiymətləndir və geri göndər
+Geri göndərdikdən sonra qiyməti dəyişə bilməzsiniz. Düzəlişə icazə varsa, öyrənən sizin qiymətləndirməyiniz üçün yeni versiya təhvil verə bilər.
+Öyrənən bunu hələ təhvil verməyib.
+Qaralama yaradıldı. Siz açana qədər heç bir öyrənən onu görmür.
+Qaralama yadda saxlanıldı.
+Tapşırıq öyrənənlərə açıqdır.
+Tapşırıq daha iş qəbul etmir.
+Tapşırıq ləğv edildi.
+Düzəliş qaydası yadda saxlanıldı.
+Qiymət qeydə alındı və iş öyrənənə qayıtdı.
+Tapşırıqlar hazırda bu saytda söndürülüb, ona görə tapşırıq yaratmaq və ya açmaq olmur. Heç nə dəyişmədi.
+Tarixli siniflər hazırda bu saytda söndürülüb, ona görə sinif üçün tapşırıq yaratmaq, dəyişmək və ya açmaq olmur. Heç nə dəyişmədi.
+Tapşırığa aktiv kurs və onun dərc olunmuş versiyası lazımdır. Heç nə dəyişmədi.
+O sinif açıq deyil, sinif üçün tapşırığa isə açıq sinif lazımdır. Heç nə dəyişmədi.
+Tapşırığa ən çoxu {max} simvoldan ibarət başlıq verin.
+Öyrənəndən istənilən şeyi ən çoxu {max} simvolda saxlayın.
+Günlər tam ədəddir, bir və ya daha çox. Son tarix yoxdursa, boş saxlayın.
+Son tarix sinfin başlanğıcı ilə sonu arasında olmalıdır. Heç nə dəyişmədi.
+Bu tapşırığın son tarixi keçib və gecikmiş iş rədd edilir, ona görə onu açmaq olmur. Heç nə dəyişmədi.
+Ümumi bal sıfırdan böyük ədəddir. Balsız rəy üçün boş saxlayın.
+Bu tapşırıq artıq bu səhifənin göstərdiyi kimi deyil. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+İcazə verilən versiyalar tam ədəddir, bir və ya daha çox. Hədd yoxdursa, boş saxlayın.
+Bu iş artıq qiymətləndirilməni gözləmir. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bal sıfırdan işin ümumi balına qədər olan ədəddir.
+Geri göndərməzdən əvvəl bal verin və ya rəy yazın.
+Rəyi ən çoxu {max} simvolda saxlayın.
+Hesabınız aktiv deyil, ona görə iş qiymətləndirə bilməzsiniz. Heç nə dəyişmədi.
+### tg
+Коре, ки омӯзанда месупорад ва шумо баҳо мегузоред, ғайр аз санҷишҳои кӯтоҳ. Ҳар супориш ба як нусхаи нашршудаи ин курс тааллуқ дорад.
+Супоришҳои ин курсро ҳоло хондан муяссар нашуд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Корҳои супурдашударо ҳоло хондан муяссар нашуд, бинобар ин ҳеҷ кадоми онҳо нишон дода намешавад. Ин маънои онро надорад, ки чизе супурда нашудааст. Саҳифаро аз нав бор кунед.
+Нусхаҳои пештараи ин корро ҳоло хондан муяссар нашуд.
+Супоришҳо ҳоло дар ин сомона хомӯшанд. Супоришро сохтан ё кушодан мумкин нест. Супориши кушодаро ҳанӯз бастан ё бекор кардан мумкин аст, ва ба кори супурдашуда ҳанӯз баҳо гузоштан мумкин аст.
+Сохтани супориш
+Тағйир додани ин сиёҳнавис
+Он ҳамчун сиёҳнависе сохта мешавад, ки ҳеҷ омӯзанда намебинад. Вақте тайёр шуд, кушоед: пас аз кушодан матн, мӯҳлат ва холи умумии онро дигар тағйир додан мумкин нест.
+Ба супориш нусхаи нашршуда лозим аст, ва ин курс ҳанӯз ягонтои онро надорад.
+Барои кӣ аст
+Ҳар касе, ки ин нусхаро бо суръати худ меомӯзад
+Мӯҳлат барои тамоми синф (ихтиёрӣ)
+Рӯзҳое, ки омӯзанда аз рӯзи сабти номаш дорад (ихтиёрӣ)
+Агар холӣ монад, мӯҳлат нест.
+Сарлавҳаи супориш
+Аз омӯзанда чӣ кор талаб мешавад
+Холи умумие, ки кор аз он баҳо мегирад (ихтиёрӣ)
+Агар холӣ монад, кор шарҳи хаттӣ мегирад ва хол намегирад.
+Кореро, ки пас аз мӯҳлат супурда мешавад, қабул кунед ва баҳо гузоред
+Агар ишора нашавад, коре, ки пас аз мӯҳлат меояд, рад мешавад.
+Сохтани сиёҳнавис
+Сабти ҳамин сиёҳнавис
+Бас кардани тағйирдиҳӣ
+Омӯзанда метавонад навишта супорад ва, дар ҷое ки анбори файлҳо танзим шудааст, файлҳо низ. Файлҳо ҳоло барои барномаҳои зараровар санҷида намешаванд.
+Ҳанӯз супорише нест.
+Сиёҳнавис, ҳанӯз кушода нашудааст
+Барои омӯзандагон кушода аст
+Барои кори нав баста аст
+Супориш бекор шудааст
+Рӯзҳо аз сабти ном то мӯҳлат: {count}
+Кори дермонда рад мешавад
+Як маротиба баҳо мегирад, бе ислоҳ
+Ислоҳ иҷозат аст, бе ҳад
+Нусхаҳое, ки омӯзанда метавонад супорад: {count}
+Тағйир додани сиёҳнавис
+Ин сиёҳнавис барои синфест, ки кушода нест, ё синфҳои санадор хомӯшанд, бинобар ин онро тағйир додан ё кушодан мумкин нест. Онро бекор кардан мумкин аст.
+Кушодан барои омӯзандагон
+Бас кардани қабули кор
+Қабули кор барои ин супориш бас карда шавад? Дигар чизе супурдан мумкин намешавад, ва онро дубора кушодан мумкин нест. Ба кори аллакай супурдашуда ҳанӯз баҳо гузоштан мумкин аст.
+Бекор кардани супориш
+Ин супориш бекор карда шавад? Супориши бекоршударо дубора кушодан мумкин нест.
+Ислоҳ пас аз баҳогузорӣ
+Ба омӯзанда иҷозат диҳед, ки пас аз баҳогузории шумо корро ислоҳ кунад
+Нусхаҳои иҷозатшуда, бо ҳисоби якум
+Агар холӣ монад, омӯзанда метавонад ҳар қадар хоҳад ислоҳ кунад.
+Сабти қоидаи ислоҳ
+Ислоҳ корро дубора ҳамчун сиёҳнавис мекушояд ва нусхаеро, ки шумо баҳо гузоштед, нигоҳ медорад. Пас аз мӯҳлат омӯзанда танҳо дар сурате ислоҳ карда метавонад, ки кори дермонда қабул шавад.
+Корҳои омӯзандагон
+Ҳанӯз ҳеҷ омӯзанда ин корро оғоз накардааст.
+Кор: {code}
+Супурда шуд: {date}
+Ин файлҳо барои барномаҳои зараровар санҷида нашудаанд. Ҳангоми кушодани яке аз онҳо эҳтиёт кунед.
+Баррасии ин файл сабт шудааст
+Баррасии ин файл сабт шуд: {date}
+Дар бораи ин файл нигаронӣ қайд шудааст
+Нигаронӣ дар бораи ин файл қайд шуд: {date}
+Баррасии ин файл сабт нашудааст
+Хол, аз холи умумии {points}
+Шарҳ, барои ин омӯзанда, на барои синф
+Баҳо гузоред ва баргардонед
+Пас аз баргардондан шумо баҳоро тағйир дода наметавонед. Агар ислоҳ иҷозат бошад, омӯзанда метавонад нусхаи нав супорад, то шумо баҳо гузоред.
+Омӯзанда инро ҳанӯз насупурдааст.
+Сиёҳнавис сохта шуд. То шумо накушоед, ҳеҷ омӯзанда онро намебинад.
+Сиёҳнавис сабт шуд.
+Супориш барои омӯзандагон кушода аст.
+Супориш дигар кор қабул намекунад.
+Супориш бекор шуд.
+Қоидаи ислоҳ сабт шуд.
+Баҳо сабт шуд ва кор ба омӯзанда баргашт.
+Супоришҳо ҳоло дар ин сомона хомӯшанд, бинобар ин супоришро сохтан ё кушодан мумкин нест. Чизе тағйир наёфт.
+Синфҳои санадор ҳоло дар ин сомона хомӯшанд, бинобар ин супориши синфро сохтан, тағйир додан ё кушодан мумкин нест. Чизе тағйир наёфт.
+Ба супориш курси фаъол ва нусхаи нашршудаи он лозим аст. Чизе тағйир наёфт.
+Он синф кушода нест, ва ба супориши синф синфи кушода лозим аст. Чизе тағйир наёфт.
+Ба супориш сарлавҳа диҳед, на бештар аз {max} аломат.
+Он чиро, ки аз омӯзанда талаб мешавад, на бештар аз {max} аломат нигоҳ доред.
+Рӯзҳо адади бутунанд, як ё бештар. Агар мӯҳлат набошад, холӣ гузоред.
+Мӯҳлат бояд дар байни оғози синф ва анҷоми он бошад. Чизе тағйир наёфт.
+Мӯҳлати ин супориш гузаштааст ва кори дермонда рад мешавад, бинобар ин онро кушодан мумкин нест. Чизе тағйир наёфт.
+Холи умумӣ ададест аз сифр калонтар. Барои шарҳи бе хол холӣ гузоред.
+Ин супориш дигар он тавр нест, ки ин саҳифа нишон дода буд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Нусхаҳои иҷозатшуда адади бутунанд, як ё бештар. Агар ҳад набошад, холӣ гузоред.
+Ин кор дигар мунтазири баҳогузорӣ нест. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Хол ададест аз сифр то холи умумии кор.
+Пеш аз баргардондан хол гузоред ё шарҳ нависед.
+Шарҳро на бештар аз {max} аломат нигоҳ доред.
+Ҳисоби шумо фаъол нест, бинобар ин шумо ба кор баҳо гузошта наметавонед. Чизе тағйир наёфт.
+### ky
+Окуучу тапшырган жана сиз баалаган иш, кыска тесттерден тышкары. Ар бир тапшырма бул курстун бир жарыяланган версиясына таандык.
+Бул курстун тапшырмаларын азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Тапшырылган иштерди азыр окуу мүмкүн болгон жок, ошондуктан алардын эч бири көрсөтүлгөн жок. Бул эч нерсе тапшырылган эмес дегенди билдирбейт. Баракты кайра жүктөңүз.
+Бул иштин мурунку версияларын азыр окуу мүмкүн болгон жок.
+Тапшырмалар азыр бул сайтта өчүрүлгөн. Тапшырманы түзүүгө да, ачууга да болбойт. Ачык тапшырманы дагы эле жабууга же жокко чыгарууга болот, ал эми тапшырылган ишти дагы эле баалоого болот.
+Тапшырма түзүү
+Бул караламаны өзгөртүү
+Ал эч бир окуучу көрбөгөн каралама катары түзүлөт. Даяр болгондо ачыңыз: ачылгандан кийин анын текстин, мөөнөтүн жана жалпы упайын өзгөртүүгө болбойт.
+Тапшырмага жарыяланган версия керек, ал эми бул курста азырынча бирөө да жок.
+Кимге арналган
+Бул версияны өз темпи менен окуп жаткандардын баары
+Бүт класс үчүн мөөнөт (милдеттүү эмес)
+Окуучуга катталган күнүнөн тартып берилген күндөр (милдеттүү эмес)
+Бош калтырылса, мөөнөт болбойт.
+Тапшырманын аталышы
+Окуучудан эмне кылуу суралат
+Баалоодогу жалпы упай (милдеттүү эмес)
+Бош калтырылса, иш жазуу түрүндөгү пикир алат, упай албайт.
+Мөөнөттөн кийин тапшырылган ишти кабыл алып, баалоо
+Белгиленбесе, мөөнөттөн кийин келген иш четке кагылат.
+Каралама түзүү
+Ушул караламаны сактоо
+Өзгөртүүнү токтотуу
+Окуучу жазуу ишин тапшыра алат, ал эми файл сактагычы орнотулган жерде файлдарды да тапшыра алат. Файлдар азырынча зыяндуу программаларга текшерилбейт.
+Азырынча тапшырма жок.
+Каралама, азырынча ачыла элек
+Окуучуларга ачык
+Жаңы ишке жабык
+Тапшырма жокко чыгарылган
+Каттоодон мөөнөткө чейинки күндөр: {count}
+Кечиккен иш четке кагылат
+Бир жолу бааланат, оңдоосуз
+Оңдоого уруксат бар, чексиз
+Окуучу тапшыра ала турган версиялар: {count}
+Караламаны өзгөртүү
+Бул каралама ачык эмес класс үчүн, же датасы белгиленген класстар өчүрүлгөн, ошондуктан аны өзгөртүүгө да, ачууга да болбойт. Аны жокко чыгарууга болот.
+Окуучуларга ачуу
+Иш кабыл алууну токтотуу
+Бул тапшырма боюнча иш кабыл алуу токтотулсунбу? Мындан ары эч нерсе тапшырууга болбойт жана аны кайра ачууга болбойт. Мурун тапшырылган ишти дагы эле баалоого болот.
+Тапшырманы жокко чыгаруу
+Бул тапшырма жокко чыгарылсынбы? Жокко чыгарылган тапшырманы кайра ачууга болбойт.
+Баалоодон кийинки оңдоо
+Сиз баалагандан кийин окуучуга ишти оңдоого уруксат берүү
+Уруксат берилген версиялар, биринчисин кошо эсептегенде
+Бош калтырылса, окуучу каалашынча оңдой алат.
+Оңдоо эрежесин сактоо
+Оңдоо ишти кайрадан каралама катары ачат жана сиз баалаган версияны сактап калат. Мөөнөттөн кийин окуучу кечиккен иш кабыл алынса гана оңдой алат.
+Окуучулардын иштери
+Азырынча эч бир окуучу бул ишти баштай элек.
+Иш: {code}
+Тапшырылган убагы: {date}
+Бул файлдар зыяндуу программаларга текшерилген эмес. Бирин ачканда этият болуңуз.
+Бул файлдын каралганы жазылган
+Бул файлдын каралганы жазылды: {date}
+Бул файл боюнча тынчсыздануу жазылган
+Бул файл боюнча тынчсыздануу жазылды: {date}
+Бул файлдын каралганы жазылган эмес
+Упай, жалпы упай: {points}
+Пикир, класска эмес, ушул окуучуга арналган
+Баалап, кайтарып жиберүү
+Кайтарып жибергенден кийин бааны өзгөртө албайсыз. Оңдоого уруксат болсо, окуучу сиз баалашыңыз үчүн жаңы версия тапшыра алат.
+Окуучу муну азырынча тапшыра элек.
+Каралама түзүлдү. Сиз ачмайынча аны эч бир окуучу көрбөйт.
+Каралама сакталды.
+Тапшырма окуучуларга ачык.
+Тапшырма мындан ары иш кабыл албайт.
+Тапшырма жокко чыгарылды.
+Оңдоо эрежеси сакталды.
+Баа жазылды жана иш окуучуга кайтарылды.
+Тапшырмалар азыр бул сайтта өчүрүлгөн, ошондуктан тапшырманы түзүүгө да, ачууга да болбойт. Эч нерсе өзгөргөн жок.
+Датасы белгиленген класстар азыр бул сайтта өчүрүлгөн, ошондуктан класс үчүн тапшырманы түзүүгө да, өзгөртүүгө да, ачууга да болбойт. Эч нерсе өзгөргөн жок.
+Тапшырмага активдүү курс жана анын жарыяланган версиясы керек. Эч нерсе өзгөргөн жок.
+Ал класс ачык эмес, ал эми класс үчүн тапшырмага ачык класс керек. Эч нерсе өзгөргөн жок.
+Тапшырмага эң көп дегенде {max} белгиден турган аталыш бериңиз.
+Окуучудан суралган нерсени эң көп дегенде {max} белгиде кармаңыз.
+Күндөр — бүтүн сан, бир же андан көп. Мөөнөт болбосо, бош калтырыңыз.
+Мөөнөт класстын башталышы менен аягынын ортосунда болушу керек. Эч нерсе өзгөргөн жок.
+Бул тапшырманын мөөнөтү өтүп кеткен жана кечиккен иш четке кагылат, ошондуктан аны ачууга болбойт. Эч нерсе өзгөргөн жок.
+Жалпы упай — нөлдөн чоң сан. Упайсыз пикир үчүн бош калтырыңыз.
+Бул тапшырма эми ушул барак көрсөткөндөй эмес. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Уруксат берилген версиялар — бүтүн сан, бир же андан көп. Чек болбосо, бош калтырыңыз.
+Бул иш эми бааланышын күтүп турган жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Упай — нөлдөн иштин жалпы упайына чейинки сан.
+Кайтарып жиберерден мурун упай коюңуз же пикир жазыңыз.
+Пикирди эң көп дегенде {max} белгиде кармаңыз.
+Аккаунтуңуз активдүү эмес, ошондуктан иш баалай албайсыз. Эч нерсе өзгөргөн жок.
+### tk
+Öwrenijiniň tabşyrýan we siziň bahalandyrýan işiňiz, gysga synaglardan başga. Her ýumuş bu kursuň çap edilen bir wersiýasyna degişli.
+Bu kursuň ýumuşlaryny häzir okap bolmady. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Tabşyrylan işleri häzir okap bolmady, şonuň üçin olaryň hiç biri görkezilmeýär. Bu hiç zat tabşyrylmady diýmek däl. Sahypany täzeden ýükläň.
+Bu işiň öňki wersiýalaryny häzir okap bolmady.
+Ýumuşlar häzir bu saýtda öçürilen. Ýumuş döredip hem, açyp hem bolmaýar. Açyk ýumşy henizem ýapyp ýa-da ýatyryp bolýar, tabşyrylan işi bolsa henizem bahalandyryp bolýar.
+Ýumuş döretmek
+Bu garalamany üýtgetmek
+Ol hiç bir öwrenijiniň görmeýän garalamasy hökmünde döredilýär. Taýýar bolanda açyň: açylandan soň onuň tekstini, möhletini we jemi balyny indi üýtgedip bolmaýar.
+Ýumuş üçin çap edilen wersiýa gerek, bu kursda bolsa entek biri hem ýok.
+Kim üçin
+Bu wersiýany öz depgininde öwrenýänleriň hemmesi
+Tutuş synp üçin möhlet (hökmany däl)
+Öwrenijä ýazylan gününden başlap berilýän günler (hökmany däl)
+Boş goýulsa, möhlet bolmaýar.
+Ýumşuň ady
+Öwrenijiden näme etmek soralýar
+Bahalandyrmadaky jemi bal (hökmany däl)
+Boş goýulsa, iş ýazmaça syn alýar, bal almaýar.
+Möhletden soň tabşyrylan işi kabul et we bahalandyr
+Bellenmese, möhletden soň gelen iş ret edilýär.
+Garalama döretmek
+Şu garalamany sakla
+Üýtgetmegi bes et
+Öwreniji ýazgy tabşyryp bilýär, faýl ammary gurlan ýerde bolsa faýllary hem. Faýllar häzirlikçe zyýanly programmalara barlanmaýar.
+Entek ýumuş ýok.
+Garalama, entek açylmadyk
+Öwrenijilere açyk
+Täze işe ýapyk
+Ýumuş ýatyrylan
+Ýazylmakdan möhlete çenli günler: {count}
+Gijä galan iş ret edilýär
+Bir gezek bahalandyrylýar, düzedişsiz
+Düzedişe rugsat bar, çäksiz
+Öwrenijiniň tabşyryp biljek wersiýalary: {count}
+Garalamany üýtgetmek
+Bu garalama açyk däl synp üçin, ýa-da senesi bellenen synplar öçürilen, şonuň üçin ony üýtgedip hem, açyp hem bolmaýar. Ony ýatyryp bolýar.
+Öwrenijilere açmak
+Iş kabul etmegi bes et
+Bu ýumuş üçin iş kabul etmek bes edilsinmi? Mundan beýläk hiç zat tabşyryp bolmaz we ony täzeden açyp bolmaýar. Öň tabşyrylan işi henizem bahalandyryp bolýar.
+Ýumşy ýatyrmak
+Bu ýumuş ýatyrylsynmy? Ýatyrylan ýumşy täzeden açyp bolmaýar.
+Bahalandyrmadan soňky düzediş
+Siz bahalandyranyňyzdan soň öwrenijä işi düzetmäge rugsat ber
+Rugsat edilen wersiýalar, birinjisini hem goşmak bilen
+Boş goýulsa, öwreniji isledigiçe düzedip bilýär.
+Düzediş düzgünini sakla
+Düzediş işi täzeden garalama hökmünde açýar we siziň bahalandyran wersiýaňyzy saklaýar. Möhletden soň öwreniji diňe gijä galan iş kabul edilýän bolsa düzedip bilýär.
+Öwrenijileriň işleri
+Entek hiç bir öwreniji bu işe başlamady.
+Iş: {code}
+Tabşyrylan wagty: {date}
+Bu faýllar zyýanly programmalara barlanmady. Birini açanyňyzda seresap boluň.
+Bu faýla seredilendigi ýazylan
+Bu faýla seredilendigi ýazyldy: {date}
+Bu faýl barada alada bellenen
+Bu faýl barada alada bellendi: {date}
+Bu faýla seredilendigi ýazylmadyk
+Bal, jemi bal: {points}
+Syn, synp üçin däl-de, şu öwreniji üçin
+Bahalandyr we yzyna iber
+Yzyna iberilenden soň bahany üýtgedip bilmersiňiz. Düzedişe rugsat bar bolsa, öwreniji siziň bahalandyrmagyňyz üçin täze wersiýa tabşyryp bilýär.
+Öwreniji muny entek tabşyrmady.
+Garalama döredildi. Siz açýançaňyz ony hiç bir öwreniji görmeýär.
+Garalama saklandy.
+Ýumuş öwrenijilere açyk.
+Ýumuş indi iş kabul etmeýär.
+Ýumuş ýatyryldy.
+Düzediş düzgüni saklandy.
+Baha ýazyldy we iş öwrenijä gaýdyp geldi.
+Ýumuşlar häzir bu saýtda öçürilen, şonuň üçin ýumuş döredip hem, açyp hem bolmaýar. Hiç zat üýtgemedi.
+Senesi bellenen synplar häzir bu saýtda öçürilen, şonuň üçin synp üçin ýumuş döredip hem, üýtgedip hem, açyp hem bolmaýar. Hiç zat üýtgemedi.
+Ýumuş üçin işjeň kurs we onuň çap edilen wersiýasy gerek. Hiç zat üýtgemedi.
+Ol synp açyk däl, synp üçin ýumşa bolsa açyk synp gerek. Hiç zat üýtgemedi.
+Ýumşa iň köp {max} nyşandan ybarat at beriň.
+Öwrenijiden soralýan zady iň köp {max} nyşanda saklaň.
+Günler bitin san, bir ýa-da ondan köp. Möhlet ýok bolsa, boş goýuň.
+Möhlet synpyň başlanýan wagty bilen gutarýan wagtynyň arasynda bolmaly. Hiç zat üýtgemedi.
+Bu ýumşuň möhleti geçdi we gijä galan iş ret edilýär, şonuň üçin ony açyp bolmaýar. Hiç zat üýtgemedi.
+Jemi bal noldan uly san. Balsyz syn üçin boş goýuň.
+Bu ýumuş indi şu sahypanyň görkezişi ýaly däl. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Rugsat edilen wersiýalar bitin san, bir ýa-da ondan köp. Çäk ýok bolsa, boş goýuň.
+Bu iş indi bahalandyrylmagyna garaşmaýar. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bal noldan işiň jemi balyna çenli san.
+Yzyna ibermezden öň bal goýuň ýa-da syn ýazyň.
+Syny iň köp {max} nyşanda saklaň.
+Hasabyňyz işjeň däl, şonuň üçin iş bahalandyryp bilmersiňiz. Hiç zat üýtgemedi.
+### ta
+கற்பவர் சமர்ப்பிக்கும், நீங்கள் மதிப்பிடும் பணி; வினாடி வினாக்கள் இதில் சேராது. ஒவ்வொரு ஒப்படைப்பும் இந்தப் பாடநெறியின் வெளியிடப்பட்ட ஒரு பதிப்பைச் சேர்ந்தது.
+இந்தப் பாடநெறியின் ஒப்படைப்புகளை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+சமர்ப்பிக்கப்பட்ட பணிகளை இப்போது படிக்க முடியவில்லை, எனவே அவற்றில் எதுவும் காட்டப்படவில்லை. எதுவும் சமர்ப்பிக்கப்படவில்லை என்று அதற்குப் பொருள் இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பணியின் முந்தைய பதிப்புகளை இப்போது படிக்க முடியவில்லை.
+ஒப்படைப்புகள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன. ஒப்படைப்பை உருவாக்கவோ திறக்கவோ முடியாது. திறந்திருக்கும் ஒன்றை இன்னும் மூடலாம் அல்லது ரத்து செய்யலாம்; சமர்ப்பிக்கப்பட்ட பணியை இன்னும் மதிப்பிடலாம்.
+ஒப்படைப்பை உருவாக்கு
+இந்த வரைவை மாற்று
+இது எந்தக் கற்பவரும் பார்க்காத வரைவாக உருவாக்கப்படுகிறது. தயாரானதும் திறக்கவும்: திறந்த பிறகு அதன் உரை, கடைசி நேரம், மொத்த மதிப்பெண் ஆகியவற்றை இனி மாற்ற முடியாது.
+ஒப்படைப்புக்கு வெளியிடப்பட்ட பதிப்பு தேவை; இந்தப் பாடநெறிக்கு இன்னும் ஒன்றும் இல்லை.
+இது யாருக்கு
+இந்தப் பதிப்பைத் தம் வேகத்தில் படிக்கும் அனைவரும்
+முழு வகுப்புக்குமான கடைசி நேரம் (விருப்பத்தேர்வு)
+சேர்ந்த நாளிலிருந்து கற்பவருக்கு உள்ள நாட்கள் (விருப்பத்தேர்வு)
+காலியாக விட்டால், கடைசி நேரம் இல்லை.
+ஒப்படைப்பின் தலைப்பு
+கற்பவரிடம் என்ன செய்யக் கேட்கப்படுகிறது
+மதிப்பிடுவதற்கான மொத்த மதிப்பெண் (விருப்பத்தேர்வு)
+காலியாக விட்டால், பணிக்கு எழுத்துவடிவக் கருத்து கிடைக்கும், மதிப்பெண் கிடையாது.
+கடைசி நேரத்துக்குப் பிறகு சமர்ப்பிக்கப்படும் பணியை ஏற்று மதிப்பிடு
+தேர்வு செய்யாவிட்டால், கடைசி நேரத்துக்குப் பிறகு வரும் பணி மறுக்கப்படும்.
+வரைவை உருவாக்கு
+இந்த வரைவைச் சேமி
+மாற்றுவதை நிறுத்து
+கற்பவர் எழுத்துப் பணியைச் சமர்ப்பிக்கலாம்; கோப்புச் சேமிப்பகம் அமைக்கப்பட்ட இடத்தில் கோப்புகளையும் சமர்ப்பிக்கலாம். கோப்புகள் தற்போது தீம்பொருளுக்காக ஸ்கேன் செய்யப்படுவதில்லை.
+இன்னும் ஒப்படைப்புகள் இல்லை.
+வரைவு, இன்னும் திறக்கப்படவில்லை
+கற்பவர்களுக்குத் திறந்துள்ளது
+புதிய பணிக்கு மூடப்பட்டுள்ளது
+ஒப்படைப்பு ரத்து செய்யப்பட்டது
+சேர்ந்ததிலிருந்து கடைசி நேரம் வரையிலான நாட்கள்: {count}
+தாமதமான பணி மறுக்கப்படும்
+ஒருமுறை மதிப்பிடப்படும், திருத்தம் இல்லை
+திருத்தம் அனுமதிக்கப்படுகிறது, வரம்பு இல்லை
+கற்பவர் சமர்ப்பிக்கக்கூடிய பதிப்புகள்: {count}
+வரைவை மாற்று
+இந்த வரைவு திறக்கப்படாத வகுப்புக்கானது, அல்லது தேதியிட்ட வகுப்புகள் அணைக்கப்பட்டுள்ளன; எனவே இதை மாற்றவோ திறக்கவோ முடியாது. இதை ரத்து செய்யலாம்.
+கற்பவர்களுக்குத் திற
+பணி ஏற்பதை நிறுத்து
+இந்த ஒப்படைப்புக்குப் பணி ஏற்பதை நிறுத்தவா? இனி எதையும் சமர்ப்பிக்க முடியாது, இதை மீண்டும் திறக்கவும் முடியாது. ஏற்கெனவே சமர்ப்பிக்கப்பட்ட பணியை இன்னும் மதிப்பிடலாம்.
+ஒப்படைப்பை ரத்து செய்
+இந்த ஒப்படைப்பை ரத்து செய்யவா? ரத்து செய்யப்பட்ட ஒப்படைப்பை மீண்டும் திறக்க முடியாது.
+மதிப்பீட்டுக்குப் பிறகு திருத்தம்
+நீங்கள் மதிப்பிட்ட பிறகு கற்பவர் பணியைத் திருத்த அனுமதி
+அனுமதிக்கப்படும் பதிப்புகள், முதலாவதையும் சேர்த்து
+காலியாக விட்டால், கற்பவர் விரும்பும் அளவுக்குத் திருத்தலாம்.
+திருத்த விதியைச் சேமி
+திருத்தம் பணியை மீண்டும் வரைவாகத் திறந்து, நீங்கள் மதிப்பிட்ட பதிப்பை வைத்திருக்கும். கடைசி நேரத்துக்குப் பிறகு, தாமதமான பணி ஏற்கப்பட்டால் மட்டுமே கற்பவர் திருத்த முடியும்.
+கற்பவர்களின் பணிகள்
+இன்னும் எந்தக் கற்பவரும் இந்தப் பணியைத் தொடங்கவில்லை.
+பணி: {code}
+சமர்ப்பிக்கப்பட்ட நேரம்: {date}
+இந்தக் கோப்புகள் தீம்பொருளுக்காக ஸ்கேன் செய்யப்படவில்லை. ஒன்றைத் திறக்கும்போது கவனமாக இருங்கள்.
+இந்தக் கோப்பின் மறுஆய்வு பதிவாகியுள்ளது
+இந்தக் கோப்பின் மறுஆய்வு பதிவான நேரம்: {date}
+இந்தக் கோப்பு குறித்து ஒரு கவலை குறிக்கப்பட்டுள்ளது
+இந்தக் கோப்பு குறித்த கவலை குறிக்கப்பட்ட நேரம்: {date}
+இந்தக் கோப்பின் மறுஆய்வு எதுவும் பதிவாகவில்லை
+மதிப்பெண், மொத்த மதிப்பெண்: {points}
+கருத்து, வகுப்புக்கு அல்ல, இந்தக் கற்பவருக்கு மட்டும்
+மதிப்பிட்டுத் திருப்பி அனுப்பு
+திருப்பி அனுப்பிய பிறகு மதிப்பீட்டை மாற்ற முடியாது. திருத்தம் அனுமதிக்கப்பட்டால், நீங்கள் மதிப்பிடுவதற்காகக் கற்பவர் புதிய பதிப்பைச் சமர்ப்பிக்கலாம்.
+கற்பவர் இதை இன்னும் சமர்ப்பிக்கவில்லை.
+வரைவு உருவாக்கப்பட்டது. நீங்கள் திறக்கும் வரை எந்தக் கற்பவரும் அதைப் பார்க்க மாட்டார்.
+வரைவு சேமிக்கப்பட்டது.
+ஒப்படைப்பு கற்பவர்களுக்குத் திறந்துள்ளது.
+ஒப்படைப்பு இனி பணியை ஏற்காது.
+ஒப்படைப்பு ரத்து செய்யப்பட்டது.
+திருத்த விதி சேமிக்கப்பட்டது.
+மதிப்பீடு பதிவானது; பணி கற்பவரிடம் திரும்பியது.
+ஒப்படைப்புகள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன, எனவே ஒப்படைப்பை உருவாக்கவோ திறக்கவோ முடியாது. எதுவும் மாற்றப்படவில்லை.
+தேதியிட்ட வகுப்புகள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன, எனவே வகுப்புக்கான ஒப்படைப்பை உருவாக்கவோ மாற்றவோ திறக்கவோ முடியாது. எதுவும் மாற்றப்படவில்லை.
+ஒப்படைப்புக்குச் செயலில் உள்ள பாடநெறியும் அதன் வெளியிடப்பட்ட பதிப்பும் தேவை. எதுவும் மாற்றப்படவில்லை.
+அந்த வகுப்பு திறந்திருக்கவில்லை; வகுப்புக்கான ஒப்படைப்புக்குத் திறந்த வகுப்பு தேவை. எதுவும் மாற்றப்படவில்லை.
+ஒப்படைப்புக்கு ஒரு தலைப்பு கொடுங்கள், அதிகபட்சம் {max} எழுத்துகளில்.
+கற்பவரிடம் கேட்கப்படுவதை அதிகபட்சம் {max} எழுத்துகளுக்குள் வையுங்கள்.
+நாட்கள் ஒரு முழு எண், ஒன்று அல்லது அதற்கு மேல். கடைசி நேரம் இல்லையெனில் காலியாக விடுங்கள்.
+கடைசி நேரம் வகுப்பின் தொடக்கத்துக்கும் முடிவுக்கும் இடையில் இருக்க வேண்டும். எதுவும் மாற்றப்படவில்லை.
+இந்த ஒப்படைப்பின் கடைசி நேரம் கடந்துவிட்டது, தாமதமான பணி மறுக்கப்படும்; எனவே இதைத் திறக்க முடியாது. எதுவும் மாற்றப்படவில்லை.
+மொத்த மதிப்பெண் பூஜ்ஜியத்தைவிடப் பெரிய எண். மதிப்பெண் இல்லாத கருத்துக்குக் காலியாக விடுங்கள்.
+இந்த ஒப்படைப்பு இனி இந்தப் பக்கம் காட்டியபடி இல்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அனுமதிக்கப்படும் பதிப்புகள் ஒரு முழு எண், ஒன்று அல்லது அதற்கு மேல். வரம்பு இல்லையெனில் காலியாக விடுங்கள்.
+இந்தப் பணி இனி மதிப்பீட்டுக்காகக் காத்திருக்கவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+மதிப்பெண் என்பது பூஜ்ஜியம் முதல் பணியின் மொத்த மதிப்பெண் வரையிலான ஓர் எண்.
+திருப்பி அனுப்பும் முன் மதிப்பெண் கொடுங்கள் அல்லது கருத்து எழுதுங்கள்.
+கருத்தை அதிகபட்சம் {max} எழுத்துகளுக்குள் வையுங்கள்.
+உங்கள் கணக்கு செயலில் இல்லை, எனவே நீங்கள் பணியை மதிப்பிட முடியாது. எதுவும் மாற்றப்படவில்லை.
+### ne
+सिकारुले बुझाउने र तपाईंले जाँच्ने काम, क्विजबाहेक। हरेक गृहकार्य यो कोर्सको एउटा प्रकाशित संस्करणको हुन्छ।
+यो कोर्सका गृहकार्यहरू अहिले पढ्न सकिएन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+बुझाइएका कामहरू अहिले पढ्न सकिएन, त्यसैले तीमध्ये कुनै पनि देखाइएको छैन। यसको अर्थ केही बुझाइएको छैन भन्ने होइन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो कामका अघिल्ला संस्करणहरू अहिले पढ्न सकिएन।
+गृहकार्यहरू अहिले यो साइटमा बन्द गरिएका छन्। गृहकार्य बनाउन वा खोल्न सकिँदैन। खुला रहेको गृहकार्य अझै बन्द वा रद्द गर्न सकिन्छ, र बुझाइसकिएको काम अझै जाँच्न सकिन्छ।
+गृहकार्य बनाउनुहोस्
+यो मस्यौदा फेर्नुहोस्
+यो कुनै सिकारुले नदेख्ने मस्यौदाका रूपमा बन्छ। तयार भएपछि खोल्नुहोस्: खुलेपछि यसका शब्द, अन्तिम मिति र पूर्णाङ्क फेर्न सकिँदैन।
+गृहकार्यलाई प्रकाशित संस्करण चाहिन्छ, र यो कोर्सको अझै एउटा पनि छैन।
+यो कसका लागि हो
+यो संस्करण आफ्नै गतिमा पढ्ने सबै जना
+पूरै कक्षाका लागि अन्तिम मिति (ऐच्छिक)
+भर्ना भएको दिनदेखि सिकारुले पाउने दिन (ऐच्छिक)
+खाली छोडिएमा कुनै अन्तिम मिति हुँदैन।
+गृहकार्यको शीर्षक
+सिकारुलाई के गर्न भनिएको छ
+जाँचको पूर्णाङ्क (ऐच्छिक)
+खाली छोडिएमा कामले लिखित प्रतिक्रिया पाउँछ, अङ्क पाउँदैन।
+अन्तिम मितिपछि बुझाइएको काम स्वीकार गरी जाँच्नुहोस्
+चिह्न नलगाइएमा अन्तिम मितिपछि आएको काम अस्वीकार गरिन्छ।
+मस्यौदा बनाउनुहोस्
+यो मस्यौदा सुरक्षित गर्नुहोस्
+फेर्न छोड्नुहोस्
+सिकारुले लिखित काम बुझाउन सक्छ, र फाइल भण्डारण तयार भएको ठाउँमा फाइलहरू पनि। फाइलहरू अहिले मालवेयरका लागि स्क्यान गरिँदैनन्।
+अझै कुनै गृहकार्य छैन।
+मस्यौदा, अझै खोलिएको छैन
+सिकारुहरूका लागि खुला
+नयाँ कामका लागि बन्द
+गृहकार्य रद्द गरिएको
+भर्नादेखि अन्तिम मितिसम्मका दिन: {count}
+ढिलो बुझाएको काम अस्वीकार गरिन्छ
+एक पटक जाँचिन्छ, सच्याउन पाइँदैन
+सच्याउन पाइन्छ, कुनै सीमा छैन
+सिकारुले बुझाउन पाउने संस्करण: {count}
+मस्यौदा फेर्नुहोस्
+यो मस्यौदा खुला नभएको कक्षाका लागि हो, वा मिति तोकिएका कक्षाहरू बन्द गरिएका छन्, त्यसैले यसलाई फेर्न वा खोल्न सकिँदैन। यसलाई रद्द गर्न सकिन्छ।
+सिकारुहरूका लागि खोल्नुहोस्
+काम लिन बन्द गर्नुहोस्
+यो गृहकार्यका लागि काम लिन बन्द गर्ने? अब थप केही बुझाउन सकिने छैन, र यसलाई फेरि खोल्न सकिँदैन। पहिले बुझाइएको काम अझै जाँच्न सकिन्छ।
+गृहकार्य रद्द गर्नुहोस्
+यो गृहकार्य रद्द गर्ने? रद्द गरिएको गृहकार्य फेरि खोल्न सकिँदैन।
+जाँचपछि सच्याउने
+तपाईंले जाँचेपछि सिकारुलाई काम सच्याउन दिनुहोस्
+अनुमति दिइएका संस्करण, पहिलो समेत गनेर
+खाली छोडिएमा सिकारुले चाहेजति पटक सच्याउन सक्छ।
+सच्याउने नियम सुरक्षित गर्नुहोस्
+सच्याउँदा काम फेरि मस्यौदाका रूपमा खुल्छ र तपाईंले जाँचेको संस्करण राखिन्छ। अन्तिम मितिपछि ढिलो बुझाएको काम स्वीकार गरिने भए मात्र सिकारुले सच्याउन सक्छ।
+सिकारुहरूका काम
+अझै कुनै सिकारुले यो काम सुरु गरेको छैन।
+काम: {code}
+बुझाइएको समय: {date}
+यी फाइलहरू मालवेयरका लागि स्क्यान गरिएका छैनन्। कुनै फाइल खोल्दा होसियार हुनुहोस्।
+यो फाइलको समीक्षा अभिलेख गरिएको छ
+यो फाइलको समीक्षा अभिलेख गरिएको समय: {date}
+यो फाइलबारे एउटा चिन्ता टिपिएको छ
+यो फाइलबारे चिन्ता टिपिएको समय: {date}
+यो फाइलको कुनै समीक्षा अभिलेख गरिएको छैन
+अङ्क, पूर्णाङ्क: {points}
+प्रतिक्रिया, कक्षाका लागि होइन, यो सिकारुका लागि
+जाँचेर फिर्ता पठाउनुहोस्
+फिर्ता पठाएपछि तपाईंले जाँच फेर्न सक्नुहुन्न। सच्याउन पाइने भए सिकारुले तपाईंले जाँच्नका लागि नयाँ संस्करण बुझाउन सक्छ।
+सिकारुले यो अझै बुझाएको छैन।
+मस्यौदा बन्यो। तपाईंले नखोलेसम्म कुनै सिकारुले यो देख्दैन।
+मस्यौदा सुरक्षित भयो।
+गृहकार्य सिकारुहरूका लागि खुला छ।
+गृहकार्यले अब काम लिँदैन।
+गृहकार्य रद्द भयो।
+सच्याउने नियम सुरक्षित भयो।
+जाँच अभिलेख भयो र काम सिकारुकहाँ फर्कियो।
+गृहकार्यहरू अहिले यो साइटमा बन्द गरिएका छन्, त्यसैले गृहकार्य बनाउन वा खोल्न सकिँदैन। केही फेरिएन।
+मिति तोकिएका कक्षाहरू अहिले यो साइटमा बन्द गरिएका छन्, त्यसैले कक्षाका लागि गृहकार्य बनाउन, फेर्न वा खोल्न सकिँदैन। केही फेरिएन।
+गृहकार्यलाई सक्रिय कोर्स र त्यसको प्रकाशित संस्करण चाहिन्छ। केही फेरिएन।
+त्यो कक्षा खुला छैन, र कक्षाका लागि गृहकार्यलाई खुला कक्षा चाहिन्छ। केही फेरिएन।
+गृहकार्यलाई एउटा शीर्षक दिनुहोस्, बढीमा {max} अक्षरमा।
+सिकारुलाई गर्न भनिएको कुरा बढीमा {max} अक्षरमा राख्नुहोस्।
+दिन एउटा पूर्ण सङ्ख्या हो, एक वा बढी। अन्तिम मिति नभए खाली छोड्नुहोस्।
+अन्तिम मिति कक्षा सुरु हुने र सकिने समयको बीचमा हुनुपर्छ। केही फेरिएन।
+यो गृहकार्यको अन्तिम मिति बितिसकेको छ र ढिलो बुझाएको काम अस्वीकार गरिन्छ, त्यसैले यसलाई खोल्न सकिँदैन। केही फेरिएन।
+पूर्णाङ्क शून्यभन्दा ठूलो सङ्ख्या हो। अङ्कबिनाको प्रतिक्रियाका लागि खाली छोड्नुहोस्।
+यो गृहकार्य अब यो पृष्ठले देखाएजस्तो छैन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+अनुमति दिइएका संस्करण एउटा पूर्ण सङ्ख्या हो, एक वा बढी। सीमा नभए खाली छोड्नुहोस्।
+यो काम अब जाँचको प्रतीक्षामा छैन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+अङ्क शून्यदेखि कामको पूर्णाङ्कसम्मको सङ्ख्या हो।
+फिर्ता पठाउनुअघि अङ्क दिनुहोस् वा प्रतिक्रिया लेख्नुहोस्।
+प्रतिक्रिया बढीमा {max} अक्षरमा राख्नुहोस्।
+तपाईंको खाता सक्रिय छैन, त्यसैले तपाईं काम जाँच्न सक्नुहुन्न। केही फेरिएन।

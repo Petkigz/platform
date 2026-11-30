@@ -7,18 +7,11 @@ import {
   type AssignmentRevisionResult,
   type AssignmentWriteResult,
   attachAssignmentAsset,
-  createCourseAssignment,
   mapAssignmentError,
-  markAssignmentSubmission,
   removeAssignmentAsset,
   reopenAssignmentSubmission,
   saveAssignmentDraft,
-  setAssignmentRevisionPolicy,
-  setCourseAssignmentStatus,
   submitAssignment,
-  updateCourseAssignmentDraft,
-  validateAssignmentInput,
-  validateRevisionPolicy,
 } from '@/lib/course-assignments';
 
 export const dynamic = 'force-dynamic';
@@ -26,23 +19,10 @@ export const dynamic = 'force-dynamic';
 type Payload = {
   action?: unknown;
   assignmentId?: unknown;
-  courseVersionId?: unknown;
-  cohortId?: unknown;
   submissionId?: unknown;
   learnerProfileId?: unknown;
   mediaAssetId?: unknown;
-  title?: unknown;
-  instructions?: unknown;
-  dueAfterDays?: unknown;
-  dueAt?: unknown;
-  acceptLate?: unknown;
-  pointsPossible?: unknown;
   bodyText?: unknown;
-  status?: unknown;
-  score?: unknown;
-  feedback?: unknown;
-  revisionsAllowed?: unknown;
-  revisionLimit?: unknown;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -110,48 +90,14 @@ export async function POST(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return fail('Sign in first.', 401);
 
+  // What a learner or a guardian does with a piece of work. What a teacher
+  // does with an assignment (making, opening, closing, the revising rule,
+  // marking) is `/api/teach/assignments`, which answers by name.
   let body: Payload;
   try {
     body = await request.json() as Payload;
   } catch {
     return fail('Malformed request body.', 400);
-  }
-
-  if (body.action === 'create' || body.action === 'update_draft') {
-    if (body.action === 'update_draft' && !isUuid(body.assignmentId))
-      return fail('Choose a draft assignment.', 400);
-    const checked = validateAssignmentInput({
-      courseVersionId: body.courseVersionId,
-      cohortId: body.cohortId,
-      title: body.title,
-      instructions: body.instructions,
-      dueAfterDays: body.dueAfterDays,
-      dueAt: body.dueAt,
-      acceptLate: body.acceptLate,
-      pointsPossible: body.pointsPossible,
-    });
-    if (!checked.ok) return fail(checked.message, 400);
-    if (!isUuid(checked.value.courseVersionId) ||
-        (checked.value.cohortId !== null && !isUuid(checked.value.cohortId)))
-      return fail('Choose a valid course version and cohort.', 400);
-
-    const outcome = body.action === 'create'
-      ? await createCourseAssignment(supabase, checked.value)
-      : await updateCourseAssignmentDraft(supabase, {
-          ...checked.value,
-          assignmentId: body.assignmentId as string,
-        });
-    return respond(outcome);
-  }
-
-  if (body.action === 'set_status') {
-    if (!isUuid(body.assignmentId) || !['open', 'closed', 'cancelled'].includes(String(body.status)))
-      return fail('Choose a valid assignment and status.', 400);
-    return respond(await setCourseAssignmentStatus(
-      supabase,
-      body.assignmentId,
-      body.status as 'open' | 'closed' | 'cancelled',
-    ));
   }
 
   if (body.action === 'save_draft') {
@@ -202,20 +148,6 @@ export async function POST(request: Request) {
     return respond(await reopenAssignmentSubmission(supabase, body.submissionId));
   }
 
-  if (body.action === 'set_revision_policy') {
-    if (!isUuid(body.assignmentId)) return fail('Choose an assignment.', 400);
-    const checked = validateRevisionPolicy({
-      revisionsAllowed: body.revisionsAllowed,
-      revisionLimit: body.revisionLimit,
-    });
-    if (!checked.ok) return fail(checked.message, 400);
-    return respond(await setAssignmentRevisionPolicy(supabase, {
-      assignmentId: body.assignmentId,
-      revisionsAllowed: checked.value.revisionsAllowed,
-      revisionLimit: checked.value.revisionLimit,
-    }));
-  }
-
   if (body.action === 'attach_asset' || body.action === 'remove_asset') {
     if (!isUuid(body.submissionId) || !isUuid(body.mediaAssetId))
       return fail('Choose the submission and file.', 400);
@@ -223,23 +155,6 @@ export async function POST(request: Request) {
       ? await attachAssignmentAsset(supabase, body.submissionId, body.mediaAssetId)
       : await removeAssignmentAsset(supabase, body.submissionId, body.mediaAssetId);
     return respond(result);
-  }
-
-  if (body.action === 'mark') {
-    if (!isUuid(body.submissionId)) return fail('Choose a submission to mark.', 400);
-    const score = body.score === null || body.score === undefined ||
-      (typeof body.score === 'string' && body.score.trim() === '')
-      ? null
-      : typeof body.score === 'number'
-        ? body.score
-        : Number(body.score);
-    if (score !== null && !Number.isFinite(score)) return fail('Enter a valid score.', 400);
-    const outcome = await markAssignmentSubmission(supabase, {
-      submissionId: body.submissionId,
-      score,
-      feedback: text(body.feedback),
-    });
-    return respond(outcome);
   }
 
   return fail('Choose a supported assignment action.', 400);

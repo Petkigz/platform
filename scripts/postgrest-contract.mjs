@@ -472,6 +472,12 @@ async function run() {
           const reply = await fetch(`http://127.0.0.1:${port}/api/assignments`, { method: 'POST', headers: { cookie: people[who].cookie, 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(120000) });
           return { status: reply.status, json: await reply.json().catch(() => null) };
         };
+        // What a teacher does to an assignment has an address of its own since
+        // 2026-11-30, and answers a name where the old one answered a sentence.
+        const teach = async (who, payload) => {
+          const reply = await fetch(`http://127.0.0.1:${port}/api/teach/assignments`, { method: 'POST', headers: { cookie: people[who].cookie, 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(120000) });
+          return { status: reply.status, json: await reply.json().catch(() => null) };
+        };
         const told = (reply) => `${reply.status} ${JSON.stringify(reply.json).slice(0, 240)}`;
         // React puts a comment between a sentence and a value it prints.
         const plain = async (route, who = 'learner') => (await (await fetch(`http://127.0.0.1:${port}${route}`, { headers: { cookie: people[who].cookie } })).text()).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!-- -->/g, '');
@@ -493,8 +499,13 @@ async function run() {
           // marking their own work.
           const meddled = await work('teacher', { action: 'save_draft', assignmentId: id.assignment, learnerProfileId: id.learnerProfile, bodyText: 'Written by somebody else' });
           expect(meddled.status === 403, `a teacher wrote a learner's draft for them: ${told(meddled)}`);
-          const selfMarked = await work('learner', { action: 'mark', submissionId, score: 10, feedback: 'Full marks.' });
-          expect(selfMarked.status === 403, `a learner marked their own work: ${told(selfMarked)}`);
+          const selfMarked = await teach('learner', { action: 'mark', workId: submissionId, score: 10, feedback: 'Full marks.' });
+          expect(selfMarked.status === 403 && selfMarked.json?.code === 'notYours', `a learner marked their own work: ${told(selfMarked)}`);
+          // The address learners use takes no mark at all any more, from anybody.
+          for (const who of ['learner', 'teacher']) {
+            const oldWay = await work(who, { action: 'mark', submissionId, score: 10, feedback: 'By the old address.' });
+            expect(oldWay.status === 400, `the learners' address took a mark from the ${who}: ${told(oldWay)}`);
+          }
           // Straight to the request server, as the learner: a mark written onto
           // their own row, and a second row already marked.
           const direct = async (method, path, row) => {
@@ -508,8 +519,11 @@ async function run() {
           handed = await handIns();
           expect(handed.length === 1 && handed[0].status === 'draft' && handed[0].score_earned === null && handed[0].body_text === 'Contract answer', `the hand-in was changed by somebody who must not: ${JSON.stringify(handed)}`);
 
-          const early = await work('teacher', { action: 'mark', submissionId, score: 8, feedback: 'Too soon.' });
-          expect(early.status === 409 && early.json?.code === 'not_submitted', `marking a draft before it is handed in should be refused with its reason: ${told(early)}`);
+          const early = await teach('teacher', { action: 'mark', workId: submissionId, score: 8, feedback: 'Too soon.' });
+          expect(early.status === 409 && early.json?.code === 'notWaiting', `marking a draft before it is handed in should be refused with its reason: ${told(early)}`);
+          // A draft is the learner's until it is handed in: the teacher's page says one was begun and prints none of it.
+          const begun = await plain(`/teach/${id.course}/assignments`, 'teacher');
+          expect(begun.includes('data-tasg-drafting') && !begun.includes('Contract answer'), 'the teacher’s page prints a draft that was not handed in, or does not say one was begun');
           const submitted = await work('learner', { action: 'submit', submissionId });
           expect(submitted.status === 200 && submitted.json?.ok === true, `handing in was refused: ${told(submitted)}`);
           expect((await handIns())[0]?.status === 'submitted', 'handing in did not change the status');
@@ -520,8 +534,14 @@ async function run() {
           expect(late.status === 409 && late.json?.code === 'already_submitted', `saving over handed-in work should be refused with its reason: ${told(late)}`);
           expect((await handIns())[0]?.body_text === 'Contract answer', 'the text of a hand-in changed after it was submitted');
 
-          const marked = await work('teacher', { action: 'mark', submissionId, score: 8, feedback: 'Contract feedback' });
-          expect(marked.status === 200 && marked.json?.ok === true, `the teacher could not mark the work: ${told(marked)}`);
+          // More than the work is marked out of: refused by its name, and nothing recorded.
+          const over = await teach('teacher', { action: 'mark', workId: submissionId, score: 11, feedback: 'Contract feedback' });
+          expect(over.status === 422 && over.json?.code === 'score', `a score above the points possible should be refused with its reason: ${told(over)}`);
+          expect((await handIns())[0]?.status === 'submitted', 'a refused mark changed the hand-in');
+          const waiting = await plain(`/teach/${id.course}/assignments`, 'teacher');
+          expect(waiting.includes('Contract answer') && waiting.includes('data-tasg-set="mark"'), 'the teacher’s page does not show handed-in work with the form that marks it');
+          const marked = await teach('teacher', { action: 'mark', workId: submissionId, score: 8, feedback: 'Contract feedback' });
+          expect(marked.status === 200 && marked.json?.ok === true && marked.json?.note === 'marked', `the teacher could not mark the work: ${told(marked)}`);
           handed = await handIns();
           expect(handed[0]?.status === 'graded' && Number(handed[0]?.score_earned) === 8, `marking did not record the mark: ${JSON.stringify(handed)}`);
           const seen = await plain(workRoute);
@@ -535,7 +555,8 @@ async function run() {
           const arabicList = await inArabic(`/learn/${id.enrolment}`);
           expect(arabicList.includes('الواجبات') && arabicList.includes('عرض الملاحظات') && !arabicList.includes('View feedback'), 'the assignment list on the course page is not in Arabic for a reader of Arabic');
           // The teacher's side shows it too.
-          expect((await plain(`/teach/${id.course}/assignments`, 'teacher')).includes('Contract assignment'), 'the teacher’s assignment list does not show the assignment');
+          const taughtList = await plain(`/teach/${id.course}/assignments`, 'teacher');
+          expect(taughtList.includes('Contract assignment') && taughtList.includes('Score: 8 of 10') && taughtList.includes('Contract feedback'), 'the teacher’s assignment list does not show the assignment with the mark it was given');
 
           const reopened = await work('learner', { action: 'reopen', submissionId });
           expect(reopened.status === 200 && reopened.json?.revisionNumber === 2, `revising marked work was refused: ${told(reopened)}`);

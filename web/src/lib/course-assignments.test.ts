@@ -4,19 +4,14 @@ import { createClient } from '@supabase/supabase-js';
 
 import {
   assignmentDeadline,
-  createCourseAssignment,
   fetchAssignmentRevisions,
   fetchAssignmentSubmissions,
   fetchAssignmentSubmissionsForLearner,
   fetchCourseAssignments,
   mapAssignmentError,
   reopenAssignmentSubmission,
-  revisionPolicyLabel,
   revisionsRemaining,
   saveAssignmentDraft,
-  setAssignmentRevisionPolicy,
-  validateAssignmentInput,
-  validateRevisionPolicy,
 } from './course-assignments.ts';
 
 type RpcCall = { fn: string; args: Record<string, unknown> };
@@ -57,59 +52,9 @@ function stubQuery(rows: unknown[]) {
   return { client, state };
 }
 
-const selfPacedInput = {
-  courseVersionId: 'v-1', cohortId: null, title: '  Write a reflection  ',
-  instructions: '  Use your own words.  ', dueAfterDays: '7', dueAt: '',
-  acceptLate: false, pointsPossible: '10',
-};
-
 // ---------------------------------------------------------------------------
 // The two clocks
 // ---------------------------------------------------------------------------
-
-test('self-paced deadlines normalize to whole days after enrolment', () => {
-  const result = validateAssignmentInput(selfPacedInput);
-  assert.equal(result.ok, true);
-  if (result.ok) {
-    assert.equal(result.value.title, 'Write a reflection');
-    assert.equal(result.value.instructions, 'Use your own words.');
-    assert.equal(result.value.dueAfterDays, 7);
-    assert.equal(result.value.dueAt, null);
-    assert.equal(result.value.pointsPossible, 10);
-  }
-});
-
-test('cohort deadlines are absolute and ISO-normalized', () => {
-  const result = validateAssignmentInput({
-    ...selfPacedInput,
-    cohortId: 'cohort-1',
-    dueAfterDays: '',
-    dueAt: '2027-01-10T10:30:00+03:00',
-  });
-  assert.equal(result.ok, true);
-  if (result.ok) {
-    assert.equal(result.value.cohortId, 'cohort-1');
-    assert.equal(result.value.dueAfterDays, null);
-    assert.equal(result.value.dueAt, '2027-01-10T07:30:00.000Z');
-  }
-});
-
-test('the deadline clocks cannot be mixed', () => {
-  assert.equal(validateAssignmentInput({ ...selfPacedInput, dueAt: '2027-01-10T10:00:00Z' }).ok, false);
-  assert.equal(validateAssignmentInput({ ...selfPacedInput, cohortId: 'cohort-1' }).ok, false);
-});
-
-test('title, deadline, points and late policy are validated before RPC', () => {
-  for (const input of [
-    { ...selfPacedInput, title: '   ' },
-    { ...selfPacedInput, title: 'x'.repeat(201) },
-    { ...selfPacedInput, dueAfterDays: '0' },
-    { ...selfPacedInput, dueAfterDays: '1.5' },
-    { ...selfPacedInput, dueAt: 'not a date' },
-    { ...selfPacedInput, pointsPossible: '0' },
-    { ...selfPacedInput, acceptLate: 'false' },
-  ]) assert.equal(validateAssignmentInput(input).ok, false);
-});
 
 test('the displayed deadline is absolute for cohorts and relative for learners', () => {
   const enrolledAt = '2026-12-01T09:00:00.000Z';
@@ -126,21 +71,6 @@ test('the displayed deadline is absolute for cohorts and relative for learners',
 // ---------------------------------------------------------------------------
 // Writers
 // ---------------------------------------------------------------------------
-
-test('creating an assignment sends only the intended fields, never an actor id', async () => {
-  const { client, calls } = stubRpc();
-  const valid = validateAssignmentInput(selfPacedInput);
-  assert.equal(valid.ok, true);
-  if (!valid.ok) return;
-  const result = await createCourseAssignment(client, valid.value);
-  assert.deepEqual(result, { ok: true, id: 'assignment-1' });
-  assert.equal(calls[0]?.fn, 'create_course_assignment');
-  assert.deepEqual(Object.keys(calls[0]!.args).sort(), [
-    'p_accept_late', 'p_cohort_id', 'p_course_version_id', 'p_due_after_days',
-    'p_due_at', 'p_instructions', 'p_points_possible', 'p_title',
-  ]);
-  assert.equal(calls[0]?.args.p_due_after_days, 7);
-});
 
 test('an overlong learner response never reaches the database', async () => {
   const { client, calls } = stubRpc();
@@ -187,25 +117,6 @@ test('a learner read filters only to their own enrolment profile', async () => {
 // The revision loop
 // ---------------------------------------------------------------------------
 
-test('a revision policy is one decision, so the checkbox and the limit are validated together', () => {
-  // No ceiling is a real choice, not a missing value.
-  assert.deepEqual(validateRevisionPolicy({ revisionsAllowed: true, revisionLimit: '' }),
-    { ok: true, value: { revisionsAllowed: true, revisionLimit: null } });
-  assert.deepEqual(validateRevisionPolicy({ revisionsAllowed: true, revisionLimit: '3' }),
-    { ok: true, value: { revisionsAllowed: true, revisionLimit: 3 } });
-  // Switching revisions off drops the limit rather than storing a number nobody
-  // asked for, which is what lets it come back cleanly later.
-  assert.deepEqual(validateRevisionPolicy({ revisionsAllowed: false, revisionLimit: '5' }),
-    { ok: true, value: { revisionsAllowed: false, revisionLimit: null } });
-
-  for (const input of [
-    { revisionsAllowed: 'true' },
-    { revisionsAllowed: true, revisionLimit: '0' },
-    { revisionsAllowed: true, revisionLimit: '1.5' },
-    { revisionsAllowed: true, revisionLimit: 'lots' },
-  ]) assert.equal(validateRevisionPolicy(input).ok, false, JSON.stringify(input));
-});
-
 test('a limit counts versions including the first, and the learner is told what is left', () => {
   const graded = { revisionNumber: 1, status: 'graded' as const };
   assert.deepEqual(revisionsRemaining({ revisionsAllowed: true, revisionLimit: null }, graded),
@@ -224,15 +135,6 @@ test('a limit counts versions including the first, and the learner is told what 
     assert.equal(revisionsRemaining({ revisionsAllowed: true, revisionLimit: null },
       { revisionNumber: 1, status }).allowed, false);
   }
-});
-
-test('the policy label says what the teacher set, without inventing a default', () => {
-  assert.equal(revisionPolicyLabel({ revisionsAllowed: false, revisionLimit: null }),
-    'Marked once — no revisions');
-  assert.equal(revisionPolicyLabel({ revisionsAllowed: true, revisionLimit: null }),
-    'Revisions allowed, no limit');
-  assert.equal(revisionPolicyLabel({ revisionsAllowed: true, revisionLimit: 1 }), 'One version only');
-  assert.equal(revisionPolicyLabel({ revisionsAllowed: true, revisionLimit: 3 }), 'Up to 3 versions');
 });
 
 test('reopening reports the version the work now carries', async () => {
@@ -275,18 +177,6 @@ test('a ceiling the teacher set is reported with its own number', () => {
   assert.equal(mapAssignmentError({ message: 'only marked work can be revised' }).status, 409);
   assert.equal(mapAssignmentError({ message: 'sign in to revise this submission' }).status, 401);
   assert.equal(mapAssignmentError({ message: 'this learner needs an active enrolment and cohort membership' }).status, 403);
-});
-
-test('the revision policy is written with the task, never with a caller-supplied actor', async () => {
-  const { client, calls } = stubRpc({ data: null });
-  const checked = validateRevisionPolicy({ revisionsAllowed: true, revisionLimit: 2 });
-  assert.equal(checked.ok, true);
-  if (!checked.ok) return;
-  await setAssignmentRevisionPolicy(client, { assignmentId: 'a-1', ...checked.value });
-  assert.equal(calls[0]?.fn, 'set_assignment_revision_policy');
-  assert.deepEqual(calls[0]?.args, {
-    p_assignment_id: 'a-1', p_revisions_allowed: true, p_revision_limit: 2,
-  });
 });
 
 test('marked versions are read for the submissions on screen, and rely on RLS for privacy', async () => {

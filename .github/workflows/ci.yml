@@ -237,6 +237,9 @@ jobs:
       - name: Teacher's page of one class synthetic HTTP regression
         run: node scripts/teach-roster-route-smoke.mjs
 
+      - name: Teacher's assignments synthetic HTTP regression
+        run: node scripts/teach-assignments-route-smoke.mjs
+
       - name: Discussion boards synthetic HTTP regression
         run: node scripts/boards-route-smoke.mjs
 

@@ -105,6 +105,7 @@ import { TCRS } from './tcrs.ts';
 import { TCUR } from './tcur.ts';
 import { TCLS } from './tcls.ts';
 import { TROS } from './tros.ts';
+import { TASG } from './tasg.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -1002,6 +1003,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   TCLS,
   // The page of one class for its teacher: who is in it and where each of them stands, on the same rule.
   TROS,
+  // A teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in, on the same rule.
+  TASG,
 );
 
 /**

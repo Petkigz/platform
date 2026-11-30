@@ -3282,6 +3282,54 @@ p.support-small { margin: 0; }
 .tros-row > .tros-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
 .tros-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
 
+/* A teacher's assignments for one course (/teach/[courseId]/assignments):
+   nothing in it is wider than the window, with a title, a file's name or a
+   learner's writing that has no place to break. */
+.tasg-page > h1, .tasg-page > .lede, .tasg-page > .eyebrow { overflow-wrap: anywhere; }
+.tasg-page > .notice { max-width: 48rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tasg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tasg > * { margin: 0; min-width: 0; }
+.tasg-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tasg-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tasg-card label { margin: 0; font-size: 0.85rem; }
+.tasg-card p.muted { font-size: 0.85rem; margin: 0; }
+.tasg-card h4, .tasg-card h5 { margin: 0; font-size: 0.95rem; }
+.tasg .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+/* A finger finds a button whatever font its words are drawn in. */
+.tasg .btn { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tasg .badge { max-width: 100%; white-space: normal; flex: none; }
+.tasg input, .tasg select, .tasg textarea { max-width: 100%; min-width: 0; }
+.tasg input, .tasg select { min-height: 2.75rem; }
+.tasg input[type="datetime-local"] { width: 100%; max-width: 16rem; }
+.tasg input.tasg-number { width: 100%; max-width: 9rem; }
+/* A tick and its words are one thing to press, as high as a finger. */
+.tasg label.tasg-tick { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 0.95rem; cursor: pointer; }
+.tasg label.tasg-tick > input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margin: 0; }
+.tasg label.tasg-tick > span { min-width: 0; }
+.tasg-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tasg-row > .tasg-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tasg-text { white-space: pre-wrap; margin: 0; }
+.tasg-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.9rem; color: var(--muted); }
+.tasg-facts > li { min-width: 0; }
+.tasg-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tasg-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tasg-ask > p { margin: 0; }
+.tasg-set, .tasg-works, .tasg-work, .tasg-earlier, .tasg-files { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tasg-set > *, .tasg-works > *, .tasg-work > *, .tasg-earlier > *, .tasg-files > * { margin: 0; min-width: 0; }
+.tasg-set, .tasg-works { border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+.tasg-work { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.6rem 0.75rem; }
+.tasg-work > .tasg-set { border-top: 0; padding-top: 0; }
+.tasg-earlier-one { border-inline-start: 3px solid var(--border); padding-inline-start: 0.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.tasg-earlier-one > * { margin: 0; min-width: 0; }
+.tasg-earlier-one ul:not(.tasg-facts) { margin: 0; padding-inline-start: 1.1rem; }
+.tasg-earlier-one a, .tasg-files a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 0; max-width: 100%; }
+.tasg-earlier-one a > *, .tasg-files a > * { min-width: 0; }
+.tasg-files > ul { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.tasg-files > ul > li { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: center; min-width: 0; font-size: 0.9rem; }
+.tasg-files > ul > li > * { min-width: 0; }
+.tasg-form > .tasg-acts { margin-top: 0.35rem; }
+.tasg-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because
    the Turkish for "Retired" is two words that are wider than a card on a

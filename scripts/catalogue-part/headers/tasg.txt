@@ -1,0 +1,65 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * A teacher's assignments for one course, `/teach/[courseId]/assignments`:
+ * making an assignment, opening it to learners, closing it, cancelling it,
+ * saying whether marked work may be revised, and marking what a learner
+ * handed in.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the rest of
+ * the teacher's side (`teach.ts`, `tcrs.ts`, `tcur.ts`, `tcls.ts`,
+ * `tros.ts`). **Written by the people who built the site and read by no
+ * speaker.** Several sentences say what a teacher can rely on, and a wrong
+ * one has a teacher doing something that cannot be undone: that an open
+ * assignment's words, deadline and points can no longer be changed
+ * (`tasg.newLede`); that an assignment closed or cancelled cannot be
+ * opened again (`tasg.closeSure`, `tasg.cancelSure`); that a mark cannot be
+ * changed once the work has gone back (`tasg.markHint`); that late work is
+ * refused unless the box is ticked (`tasg.fLateHint`); and that files are
+ * not scanned for malware (`tasg.filesNote`, `tasg.unscanned`), which is
+ * the sentence that keeps a teacher from trusting a file nobody checked.
+ * Nothing here enforces any of it: the database decides, whatever the
+ * sentence says. Those seven are the ones a speaker should read first, and
+ * after them the twenty-four that begin `tasg.e…` and `tasg.n…`, which
+ * are what a teacher reads after pressing something.
+ *
+ * The word for an assignment, for a class, for a version of the course and
+ * for a draft is the one each language already has on the learner's page
+ * (`assign.…`) and on the teacher's (`tcls.…`, `tcrs.…`). "To mark" and
+ * "to revise" are said many times here and in several languages there was
+ * no older sentence to take them from; a speaker may well want another
+ * word, and it would have to change in every sentence that has it.
+ *
+ * None of the eighty-six sentences says in English what an older sentence
+ * says. What already has a name is not named again: the page's title, the
+ * deadline, "no deadline", "late work accepted", the three states of a
+ * learner's work, its version, its mark, its files and everything said of
+ * one file are what the learner reads of the same assignment
+ * (`assign.…`); "{earned} of {possible}" is the quiz's (`assess.score`);
+ * the number of a version, the label of the version to choose, the clock
+ * the dates are on, "saving" and "keep it" are the teacher's course page's
+ * and the list of classes' (`tcrs.…`, `tcls.…`); a class's name is as it
+ * was typed. Five refusals are the course page's too (`tcrs.eSignedOut`,
+ * `tcrs.eNotYours`, `tcrs.eGone`, `tcrs.eRefused`, `tcrs.eUnsure`). The
+ * other side of that: a hold put on one of those parts for a language
+ * would leave those words English inside a page otherwise in that
+ * language.
+ *
+ * The seven sentences with a count, a moment, a code or a number of points
+ * end with it in every language, so that no language needs a number in the
+ * middle of a clause whose grammar depends on it. `{max}` in three
+ * refusals is a limit of the database's, in the reader's digits, and
+ * stands where the language wants it. A moment is drawn by the page on the
+ * reader's own clock; a piece of work is called by the first characters of
+ * its number (`tasg.work`), because the page is not told whose it is.
+ *
+ * Not here: the title and the instructions of an assignment, a learner's
+ * written work and the feedback a teacher wrote, which are as they were
+ * typed. Nothing the database says in its own words is here either: a
+ * refusal is one of the sentences of this part or of the course page's,
+ * and the database's sentence goes to the log.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tasg.txt`.
+ */
