@@ -522,6 +522,19 @@ jobs:
             node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Payout desk responsive test::${s}`)' "$RUNNER_TEMP/admin-payouts-responsive.log"
             exit 1
           fi
+      - name: Check a teacher's course page and its five small forms with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-course-route-smoke.mjs > "$RUNNER_TEMP/teach-course-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-course-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-course-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher course page responsive test::${s}`)' "$RUNNER_TEMP/teach-course-responsive.log"
+            exit 1
+          fi
       - name: Check the two discussion boards in three languages, and that a post is written, taken back and reported
         env:
           RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs

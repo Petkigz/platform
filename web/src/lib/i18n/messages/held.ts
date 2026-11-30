@@ -153,6 +153,7 @@ export const UNWRITTEN_WHILE_HELD: readonly string[] = [
   'vpan',
   'tmon',
   'apay',
+  'tcrs',
 ];
 
 /** Whether this sentence is deliberately absent from this language's file. */

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { en } from './i18n/messages/en.ts';
 import { playbackOf, previewOf, rowFor } from './lesson-preview.ts';
 
 /**
@@ -201,5 +202,7 @@ test('both preview screens are reachable from the editor', () => {
   // One lesson at a time from every row, the whole version from the top.
   assert.match(curriculum, /href=\{`\/teach\/\$\{courseId\}\/preview\/\$\{l\.id\}`\}/);
   assert.match(teachPage, /href=\{`\/teach\/\$\{row\.id\}\/preview`\}/);
-  assert.match(teachPage, /Rehearse the whole version/);
+  // The link's words are the catalogue's since the page was put into the reader's language.
+  assert.match(teachPage, /<Link className="btn" href=\{`\/teach\/\$\{row\.id\}\/preview`\}>\{t\('tcrs\.rehearse'\)\}<\/Link>/);
+  assert.equal(en['tcrs.rehearse'], 'Rehearse the whole version');
 });

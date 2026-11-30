@@ -402,6 +402,15 @@ for (const [file, key] of [
   ['apay.ts', 'apay.payWarn'],
   ['apay.ts', 'apay.eNothing'],
   ['apay.ts', 'apay.eUnsure'],
+  // A teacher's course page (2026-11-30). The five small forms are scripts
+  // and are handed the reader's words as properties; what rehearsing is,
+  // that part of the page is still English, that a rejection is not final
+  // and that the versions could not be read must be in the page of one
+  // language and in no script.
+  ['tcrs.ts', 'tcrs.rehearseNote'],
+  ['tcrs.ts', 'tcrs.english'],
+  ['tcrs.ts', 'tcrs.rejLede'],
+  ['tcrs.ts', 'tcrs.versionsUnread'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

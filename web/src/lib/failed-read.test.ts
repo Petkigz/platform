@@ -111,5 +111,7 @@ test('what is still open on the staff and teaching pages is counted, so it can o
   // That is wrong about why, and safe. The others are reads of a list or a
   // row on a staff or teaching page and are the ones still to look at.
   assert.equal(gates, 31);
-  assert.equal(others, 17);
+  // (Seventeen until 2026-11-30: `/teach/[courseId]` read its list of
+  // languages and dropped the error, and now says the list could not be read.)
+  assert.equal(others, 16);
 });

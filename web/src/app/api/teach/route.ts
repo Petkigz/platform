@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
-import { setCertificatePolicy } from '@/lib/certificates';
 import {
   activateAssessment, addAssessmentQuestion, createAssessment,
   markManualAssessmentResponse,
@@ -9,8 +8,7 @@ import {
 } from '@/lib/assessment';
 import {
   addLesson, addLessonResource, addSection, createCourse, createCourseVersionFrom,
-  importOutline, moveCourseContent, setAudience, setLanguage, setLessonPreview,
-  setSubjects,
+  importOutline, moveCourseContent, setLessonPreview,
   type MoveDirection, type ReorderableContentType,
   transitionVersion, validateAddResource, type AddResourceAccess, type ResourceType,
 } from '@/lib/authoring';
@@ -25,6 +23,10 @@ import {
  * One route with an `action`, because these authoring writes share the same
  * auth story: you are the author or you are not, and the policies decide which. Nothing here grants permission — it
  * forwards to the database and reports what came back.
+ *
+ * Who a course is for, its language, a version's subjects and what finishing
+ * it earns were four actions here until 2026-11-30. They are
+ * `/api/teach/settings` now, which answers by name and not with a sentence.
  */
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
@@ -395,94 +397,6 @@ export async function POST(request: Request) {
         versionId: b.versionId,
         to: b.to,
         actorId: user.id,
-      }),
-    );
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'set_subjects') {
-    if (!isUuid(b.versionId) || !Array.isArray(b.codes)) {
-      return NextResponse.json(
-        { ok: false, code: 'rejected', message: 'A version and a list of subject codes are required.' },
-        { status: 400 },
-      );
-    }
-    // Codes are validated against subject_areas in the database, so a typo is
-    // reported by name rather than becoming a foreign key violation on a uuid.
-    return json(
-      await setSubjects(supabase, {
-        versionId: b.versionId,
-        codes: (b.codes as unknown[]).filter((c): c is string => typeof c === 'string'),
-      }),
-    );
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'set_language') {
-    // Which language a course is taught in sits on the course, not the version,
-    // so — like who it is for — it is not blocked by a published version.
-    if (!isUuid(b.courseId) || typeof b.languageCode !== 'string') {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'rejected',
-          message: 'A course and a language code are required.',
-        },
-        { status: 400 },
-      );
-    }
-    return json(
-      await setLanguage(supabase, {
-        courseId: b.courseId,
-        languageCode: b.languageCode,
-      }),
-    );
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'set_certificate_policy') {
-    // Whether a version ends in a certificate belongs to the version, and the
-    // author is the one who knows what finishing it means. This had no button
-    // anywhere in the product: a certificate could be issued, and no author
-    // could ever ask for one, so the whole shelf was unreachable.
-    if (!isUuid(b.versionId) || typeof b.enabled !== 'boolean') {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'rejected',
-          message: 'A version and whether it ends in a certificate are required.',
-        },
-        { status: 400 },
-      );
-    }
-    return json(
-      await setCertificatePolicy(supabase, {
-        versionId: b.versionId,
-        enabled: b.enabled,
-        templateVersion: typeof b.templateVersion === 'string' ? b.templateVersion : null,
-      }),
-    );
-  }
-
-  // ---------------------------------------------------------------------
-  if (b.action === 'set_audience') {
-    // Who a course is for sits on the course, not the version, so this is not
-    // blocked by a published version the way every other write here is.
-    if (!isUuid(b.courseId) || typeof b.audience !== 'string' || !Array.isArray(b.ageBands)) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'rejected',
-          message: 'A course, an audience and a list of age bands are required.',
-        },
-        { status: 400 },
-      );
-    }
-    return json(
-      await setAudience(supabase, {
-        courseId: b.courseId,
-        audience: b.audience,
-        ageBands: (b.ageBands as unknown[]).filter((x): x is string => typeof x === 'string'),
       }),
     );
   }

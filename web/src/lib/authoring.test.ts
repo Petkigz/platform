@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import {
   addLessonResource, createCourseVersionFrom, fetchSubjects, fetchVersionSubjects,
-  moveCourseContent, setLessonPreview, setSubjects, validateAddResource,
+  moveCourseContent, setLessonPreview, validateAddResource,
 } from './authoring.ts';
 
 // ---------------------------------------------------------------------------
@@ -73,80 +73,6 @@ function stubChain(queries: { rows: unknown[]; error?: { message: string } | nul
   } as any;
   return { client, tables: () => seen, columns: () => columns };
 }
-
-// ---------------------------------------------------------------------------
-// setSubjects
-// ---------------------------------------------------------------------------
-
-test('an empty subject list is refused before the RPC', async () => {
-  const { client, calls } = stubRpc();
-
-  const res = await setSubjects(client, { versionId: 'v-1', codes: [] });
-
-  assert.equal(res.ok, false);
-  assert.equal(calls.length, 0, 'a course with no subject can never be found');
-  if (!res.ok) assert.match(res.message, /at least one subject/i);
-});
-
-test('the codes go through as an array', async () => {
-  const { client, calls } = stubRpc({ data: 2 });
-
-  const res = await setSubjects(client, {
-    versionId: 'v-1',
-    codes: ['quran', 'arabic'],
-  });
-
-  assert.equal(res.ok, true);
-  const args = one(calls, 'rpc call').args;
-  assert.deepEqual(args.p_subject_codes, ['quran', 'arabic']);
-  assert.equal(args.p_version_id, 'v-1');
-  if (res.ok) assert.equal(res.value.count, 2);
-});
-
-test('a D5 lock is reported as locked, with the remedy', async () => {
-  const { client } = stubRpc({
-    error: {
-      message:
-        'cannot modify subject mapping of course version 1234, which is published and therefore locked (D5)',
-    },
-  });
-
-  const res = await setSubjects(client, { versionId: 'v-1', codes: ['quran'] });
-
-  assert.equal(res.ok, false);
-  if (!res.ok) {
-    assert.equal(res.code, 'locked', 'this is not a validation failure');
-    assert.match(res.message, /new version/i);
-  }
-});
-
-test('an unknown subject code is reported by name', async () => {
-  const { client } = stubRpc({
-    error: { message: 'no such subject area(s): astrology' },
-  });
-
-  const res = await setSubjects(client, {
-    versionId: 'v-1',
-    codes: ['quran', 'astrology'],
-  });
-
-  assert.equal(res.ok, false);
-  if (!res.ok) {
-    assert.equal(res.code, 'rejected');
-    assert.match(res.message, /astrology/, 'the bad code must be named');
-  }
-});
-
-test('a non-author is told so rather than getting a bare error', async () => {
-  const { client } = stubRpc({
-    error: { message: 'only the author may tag this course version' },
-  });
-
-  const res = await setSubjects(client, { versionId: 'v-1', codes: ['quran'] });
-
-  assert.equal(res.ok, false);
-  if (!res.ok) assert.match(res.message, /only the author/i);
-});
 
 // ---------------------------------------------------------------------------
 // The taxonomy

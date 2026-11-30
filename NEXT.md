@@ -13102,3 +13102,103 @@ started: recitation correction, native apps, push notifications.
   `/api/admin/payouts` changed shape (`code` is now one of the eleven
   names); nothing else in this repository reads it. `/teach/[courseId]`
   and every page under it are still English.
+- **A teacher's course page, in the reader's language (2026-11-30).**
+  `/teach/[courseId]`: the frame of the page, the four cards about the
+  course (who it is for, the language it is taught in, its subjects, what
+  finishing it earns), the rejected versions and the appeal against one,
+  and the new route `/api/teach/settings`. The curriculum, the import of
+  an outline, the quiz drafts and the assessments on the same page are
+  **not** part of this and are still English.
+  *What was wrong.* The page was English for every reader. Nine reads
+  stood behind it and any one of them failing threw, so the teacher got
+  the site's error page; two more failed without a word: a list of
+  languages that could not be read was drawn as a control with nothing in
+  it, and when the page could not read whether an appeal was open it
+  offered a button that could only be refused. The five small forms
+  printed whatever sentence their route sent, and for a refusal nobody
+  had written a sentence for, that was the database's own. Four of them
+  were actions of `/api/teach` and the fifth was `/api/appeals`. The card
+  about certificates said a version sent for review or published was
+  frozen, and nothing held to that: the database refuses a retired
+  version and no other.
+  *What it does now.* `tcrs.` is 94 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tcrs.txt`); 13 of them in each
+  language are sentences older parts already use, and a test holds them
+  equal. **Each read stands on its own**: the versions, the curriculum
+  and assessments, what the version needs before it can publish, the
+  rejections, the list of languages, the subjects and what the version
+  promises are each said to be unread where they would have been, in the
+  reader's language, and the rest of the page is drawn. A course that
+  cannot be read at all is a page that says so; a course somebody else
+  wrote is not found and nothing else of it is read. The two panels under
+  "Before this can publish" are in the reader's language now that the
+  page around them is. The part that is still English is marked as
+  English for the browser and, for a reader of another language, sits
+  under a sentence that says so. **A refusal is one of sixteen names**
+  and what was done is one of seven (`web/src/lib/course-settings.ts`);
+  the route answers the name and never the database's words (401 signed
+  out, 403 not the author, 404 gone, 409 for a version that is no longer
+  a draft, a certificate somebody holds, a decision that is not a
+  rejection and an appeal already open, 422 for a field or a refusal
+  nobody named, 502 for an answer nobody could read, 400 for a request
+  the page could not have sent). Each of the twenty-six sentences the
+  five database functions raise is mapped to a name by a test that reads
+  them from the migrations and fails if a migration adds one; the trigger
+  that freezes a version's subjects and the index that allows one open
+  appeal are mapped too. The database's sentence goes to the server log.
+  An answer that does not say what was done is nobody knowing, and the
+  page says to look before doing it again. Before a certificate is saved
+  the route reads the version's state and refuses anything but a draft or
+  a rejected version as `locked`, so the card no longer says what nothing
+  holds to. Each form takes one request at a time, keeps what was typed
+  when it is refused, and reads the page again when it is done. The old
+  four actions and `/api/appeals` are removed.
+  *Checks.* `web/src/lib/course-settings.test.ts` (15 tests). `npm test`
+  3038; lint (1142 files), TypeScript and the build pass; the bundle
+  check looks for 3952 sentences (four of `tcrs.` in each language among
+  them) in 122 scripts and finds none.
+  `scripts/teach-course-route-smoke.mjs` is new, in both workflows: who
+  may see the page; the page over HTTP in English, Arabic, Persian and
+  French and in English for a language held for review, with no version,
+  with no draft and for each state a version can be in; sixteen tables
+  and functions unanswered one at a time and all at once; and the route
+  (sixteen requests refused before anybody is asked, twenty-nine answers
+  of the database each by name with none of its words in the reply). The
+  expected sentences are typed into the script and not imported, and four
+  that were typed from memory were wrong and were corrected against the
+  catalogue. With a browser it measures the translated part of the page
+  at 320 pixels in Arabic and English with a title, a subject, a
+  language, a design and a reviewer's words that have nowhere to break,
+  with three refusals showing and the appeal open, and at 768 and 1280;
+  and it presses all five forms in Arabic and two in Persian. **That part
+  was run here in a real browser** (Chromium with no Arabic font, so
+  widths were measured and no Arabic letter was looked at). It found that
+  the English part of the page makes it 729 pixels wide in a window of
+  320, because a lesson's row does not wrap. That is not fixed: the part
+  now scrolls sideways inside its own box, so the page keeps its width
+  and, in a page read from right to left, the overflow is not put where
+  nobody can scroll to. The check that a button pressed three times sends
+  one request was seen to fail with the guard taken out.
+  For a language with something held, `/language` now counts 192 of 4122
+  sentences, 4.66%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 2187 lines
+  written here (81 in each language; the other 13 are copies). In Arabic
+  this page says الإصدار for a version and the two panels below it say
+  النسخة; the other languages were not compared for the same. The
+  curriculum, the import, the quiz drafts and the assessments are still
+  English and still not laid out for a phone, and so is every page under
+  this one (`assignments`, `cohorts`, `live`, `reports`, `preview`). The
+  rule that a certificate cannot be changed once a version is sent for
+  review is the route's and not the database's: two requests at the same
+  moment can both pass it, and somebody who calls the database directly
+  is not asked it. The limit of 2000 characters on an appeal is the
+  site's as well; the database asks only that an appeal says something.
+  The number in that sentence is printed with its grouping mark
+  ("2,000"). A language's name in the list is the register's English name
+  beside its own, for every reader. When an appeal is filed the sentence
+  that says so is on the screen only until the page has been read again,
+  and then the rejection says an appeal is waiting. A version in a state
+  the site has no word for would still crash the curriculum; the
+  database's check allows only the six it has words for. In the smoke the
+  five functions were a stand-in's, so real Auth, RLS and the functions
+  themselves were not in it.

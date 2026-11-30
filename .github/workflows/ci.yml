@@ -225,6 +225,9 @@ jobs:
       - name: Finance's payout desk synthetic HTTP regression
         run: node scripts/admin-payouts-route-smoke.mjs
 
+      - name: Teacher's course page and its settings synthetic HTTP regression
+        run: node scripts/teach-course-route-smoke.mjs
+
       - name: Discussion boards synthetic HTTP regression
         run: node scripts/boards-route-smoke.mjs
 

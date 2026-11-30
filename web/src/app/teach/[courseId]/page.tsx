@@ -1,41 +1,86 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { cookies, headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
+
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
-import { fetchVersions } from '@/lib/authoring';
-import { Curriculum } from './curriculum';
+import { fetchSubjects, fetchVersionSubjects, fetchVersions } from '@/lib/authoring';
 import { fetchTranscripts } from '@/lib/transcripts';
+import { fetchAuthoredAssessments, fetchPendingManualResponses } from '@/lib/assessment';
+import { fetchRejections } from '@/lib/governance';
+import { fetchSubjectOptions } from '@/lib/review';
+import { fetchVersionReviewState } from '@/lib/review-requirements';
+import { fetchCertificatePolicy } from '@/lib/certificates';
+import { fetchVersionSources } from '@/lib/provenance';
+import { parseLanguages } from '@/lib/language';
+import { isFlagEnabled } from '@/lib/flags';
+import { versionPanelWords } from '@/lib/version-panels';
+import { readCourse, settingWords } from '@/lib/course-settings';
+import { coursePath } from '@/lib/course-address';
+import { LOCALE_COOKIE, chooseLocale, formatDay, formatNumber, languageShownFor, translator } from '@/lib/i18n';
+import { RequirementPanel } from '@/app/_shared/requirement-panel';
+import { VersionChecks } from '@/app/_shared/version-checks';
+import { Ending } from '@/app/_shared/ending';
+import { Curriculum } from './curriculum';
 import { ImportOutline } from './import-outline';
 import { AssessmentManager } from './assessment-manager';
 import { LocalQuiz } from './local-quiz';
-import { fetchAuthoredAssessments, fetchPendingManualResponses } from '@/lib/assessment';
-import { fetchRejections } from '@/lib/governance';
-import { AppealForm } from './appeal-form';
-import { fetchSubjects, fetchVersionSubjects } from '@/lib/authoring';
-import { fetchSubjectOptions } from '@/lib/review';
-import { fetchVersionReviewState } from '@/lib/review-requirements';
-import { RequirementPanel } from '@/app/_shared/requirement-panel';
-import { VersionChecks } from '@/app/_shared/version-checks';
-import { versionPanelWords } from '@/lib/version-panels';
-import { formatNumber, translator } from '@/lib/i18n';
-import { SubjectPicker } from './subject-picker';
-import { AudiencePicker } from './audience-picker';
-import { LanguagePicker } from './language-picker';
-import { CertificatePolicyCard } from './certificate-policy';
-import { fetchCertificatePolicy } from '@/lib/certificates';
-import { parseLanguages } from '@/lib/language';
-import { fetchVersionSources } from '@/lib/provenance';
-import { isFlagEnabled } from '@/lib/flags';
+import { AppealForm, AudienceCard, CertificateCard, LanguageCard, SubjectsCard } from './course-settings';
 
 export const dynamic = 'force-dynamic';
 
+/** The language this page is written in for this reader, and whether that is the one they chose. */
+async function readerLanguage() {
+  const jar = await cookies();
+  const hdrs = await headers();
+  const { code: locale } = chooseLocale({
+    chosen: jar.get(LOCALE_COOKIE)?.value ?? null,
+    acceptLanguage: hdrs.get('accept-language'),
+  });
+  return { locale, shown: languageShownFor(locale, 'tcrs') };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { shown } = await readerLanguage();
+  return { title: translator(shown.code)('tcrs.eyebrow') };
+}
+
+/** A read that failed is `null`, with the database's sentence left in the log. */
+async function readOrNull<T>(what: string, read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch (error) {
+    console.error(`teach course: ${what} could not be read: ${error instanceof Error ? error.message : String(error)}`);
+    return null;
+  }
+}
+
+/** The two kinds of review a rejection can come from. Another kind has no word here and is not named. */
+const SCOPE_KEY = { technical: 'tcrs.scopeTechnical', scholarly: 'tcrs.scopeScholarly' } as const;
+
 /**
- * One course's versions and their curricula.
+ * One course, for the teacher who wrote it: what it is, and the version
+ * being worked on.
  *
- * Versions are the unit of change here, not the course. A published version is
- * frozen (D5), so "edit this course" always means "edit its current draft" —
- * and when there is no draft, the honest answer is that there is nothing to
- * edit until a new version exists.
+ * Versions are the unit of change here, not the course. A published version
+ * is frozen, so "edit this course" always means "edit its current draft";
+ * when there is no draft, there is nothing to edit until a new version
+ * exists, and the page says so.
+ *
+ * **In the reader's language** since 2026-11-30 (`messages/tcrs.ts`): the
+ * frame of the page, the five small forms (who it is for, the language, the
+ * subjects, what finishing earns, the appeal) and, now that the page around
+ * them is, the two panels under "Before this can publish". **The curriculum,
+ * the import, the quiz drafts and the assessments are not yet**: they are
+ * drawn as English, marked as English, under a sentence that says so.
+ *
+ * **Each read stands on its own.** Until then any one of nine failing threw,
+ * and the teacher got the page that says the site broke; and two more (the
+ * list of languages, and whether a rejection has an appeal open) failed
+ * silently, as a control with nothing in it and as a button that could only
+ * be refused. What could not be read is now said to be unread, where it
+ * would have been, and the rest is drawn.
  */
 export default async function TeachCoursePage({
   params,
@@ -52,256 +97,247 @@ export default async function TeachCoursePage({
 
   if (!user) redirect(`/sign-in?next=/teach/${courseId}`);
 
-  const { data: course } = await supabase
+  const { locale, shown } = await readerLanguage();
+  const t = translator(shown.code);
+  const frame = shown.code !== locale ? { lang: shown.code, dir: shown.dir } : {};
+  const n = (value: number) => formatNumber(shown.code, value);
+
+  const found = await supabase
     .from('courses')
     .select('id, slug, title, created_by, audience, age_bands, language_code')
     .eq('id', courseId)
     .is('deleted_at', null)
-    .single();
+    .maybeSingle()
+    .then((r) => r, (error: unknown) => ({ data: null, error: { code: '', message: error instanceof Error ? error.message : String(error) } }));
 
-  const row = course as unknown as {
-    id: string;
-    slug: string;
-    title: string;
-    created_by: string;
-    audience: 'child' | 'adult' | 'both';
-    age_bands: string[] | null;
-    language_code: string | null;
-  } | null;
+  // An address that is not a course's id is no course: the database says so in its own way (22P02).
+  if (!found.error && !found.data) notFound();
+  if (found.error?.code === '22P02') notFound();
+
+  const row = found.error ? null : readCourse(found.data);
+  if (!row) {
+    console.error(`teach course: the course could not be read: ${found.error?.message ?? 'it was answered in a shape this page does not read'}`);
+    return (
+      <div className="container section tcrs-page" {...frame} data-tcrs="unread">
+        <p className="eyebrow"><Link href="/teach">{t('tcrs.eyebrow')}</Link></p>
+        <div className="notice warn" role="alert">{t('tcrs.unread')}</div>
+        <p className="tcrs-foot"><Link href="/teach">{t('tcrs.back')}</Link></p>
+      </div>
+    );
+  }
 
   // `courses_read` admits any active course to any signed-in user, so this
   // checks authorship explicitly. Without it, /teach/<anyone's course> would
   // render the curriculum editor for a course you do not own.
-  if (!row || row.created_by !== user.id) notFound();
+  if (row.createdBy !== user.id.toLowerCase()) notFound();
 
-  // The whole register for the picker: a teacher writing the first Arabic
-  // course must be able to say so, so this is not the chip row's list of
-  // languages somebody has already used.
-  const languageRegister = parseLanguages(
-    (await supabase.from('languages').select('code, native_name, english_name, direction')
-      .eq('is_available', true).order('sort_order'))
-      .data?.map((l) => ({
+  const words = settingWords(shown.code, t, n);
+  // The two panels shared with the staff's page and the reviewer's have their own part of the catalogue.
+  const panel = languageShownFor(locale, 'vpan');
+  const panelWords = versionPanelWords(panel.code, translator(panel.code), (value) => formatNumber(panel.code, value));
+  const panelFrame = panel.code !== shown.code ? { lang: panel.code, dir: panel.dir } : {};
+
+  const [versions, rejections, languages] = await Promise.all([
+    readOrNull('the versions', () => fetchVersions(supabase, row.id)),
+    // Rejections the author may contest. Authorship is established above,
+    // which is the check that makes this safe to show.
+    readOrNull('the rejections', () => fetchRejections(supabase, row.id)),
+    // The whole register for the list: a teacher writing the first course in
+    // a language must be able to say so, so this is not the catalogue's list
+    // of languages somebody has already used.
+    readOrNull('the languages', async () => {
+      const { data, error } = await supabase.from('languages').select('code, native_name, english_name, direction')
+        .eq('is_available', true).order('sort_order');
+      if (error) throw new Error(error.message);
+      return parseLanguages((data ?? []).map((l) => ({
         code: l.code,
         nativeName: l.native_name,
         englishName: l.english_name,
         direction: l.direction,
         courses: 0,
-      })) ?? [],
-  );
-
-  const quizDraftingEnabled = await isFlagEnabled(supabase, 'learning.ai_quiz_gen').catch(() => false);
-  const versions = await fetchVersions(supabase, courseId);
-  const draft = versions.find((v) => v.status === 'draft');
-  const current = draft ?? versions[0];
-
-  // Rejections the author is allowed to contest. The page has already
-  // established authorship above, which is the check that makes this safe to
-  // show.
-  const rejections = await fetchRejections(supabase, courseId);
-  const transcripts = current
-    ? await fetchTranscripts(supabase, current.sections.flatMap((s) => s.lessons.map((l) => l.id)))
-    : {};
-
-  // Subject tagging, and the taxonomy it draws from. Tagging is what makes a
-  // course findable in the catalogue.
-  const [subjects, currentSubjects, sourcesByLesson, previewsEnabled, assessments, manualResponses, reviewState, subjectOptions, certificatePolicy] = await Promise.all([
-    fetchSubjects(supabase),
-    current ? fetchVersionSubjects(supabase, current.id) : Promise.resolve<string[]>([]),
-    current ? fetchVersionSources(supabase, current.id) : Promise.resolve({}),
-    isFlagEnabled(supabase, 'learning.previews').catch(() => false),
-    current ? fetchAuthoredAssessments(supabase, current.id) : Promise.resolve([]),
-    fetchPendingManualResponses(supabase, courseId),
-    // What this version needs before it can publish, and what has been checked on it.
-    // The author may write requirements and record checks here; waiving one is a
-    // governance decision and lives on /admin/reviews.
-    current ? fetchVersionReviewState(supabase, current.id) : Promise.resolve(null),
-    fetchSubjectOptions(supabase),
-    // What this version promises whoever finishes it. Read from the version,
-    // because a new draft may promise something different from the version
-    // learners are already on.
-    current ? fetchCertificatePolicy(supabase, current.id) : Promise.resolve({ enabled: false, templateVersion: null }),
+      })));
+    }),
   ]);
 
-  // The two panels shared with the staff's page and the reviewer's are written in
-  // twenty-seven languages. This page is not yet: it is English for every reader,
-  // so the panels are handed English too, rather than one page in two languages.
-  // When this page is translated, give them the reader's language here.
-  const panelWords = versionPanelWords('en', translator('en'), (value) => formatNumber('en', value));
+  const draft = versions?.find((v) => v.status === 'draft');
+  const current = draft ?? versions?.[0] ?? null;
+
+  const [subjects, currentSubjects, certificatePolicy, reviewState, subjectOptions, editor] = current
+    ? await Promise.all([
+      // The subjects, and the register they are chosen from. This is what makes a course findable.
+      readOrNull('the subject register', () => fetchSubjects(supabase)),
+      readOrNull('the subjects of the version', () => fetchVersionSubjects(supabase, current.id)),
+      // What this version promises whoever finishes it. Read from the
+      // version, because a new draft may promise something different from
+      // the version learners are already on.
+      readOrNull('what the version finishes with', () => fetchCertificatePolicy(supabase, current.id)),
+      // What this version needs before it can publish, and what has been
+      // checked on it. The author may write requirements and record checks
+      // here; waiving one is a governance decision and lives on /admin/reviews.
+      readOrNull('what the version needs', () => fetchVersionReviewState(supabase, current.id)),
+      readOrNull('the subjects a requirement can name', () => fetchSubjectOptions(supabase)),
+      // What the four English parts are drawn from: one of them unread and none is drawn.
+      readOrNull('the curriculum and the assessments', async () => {
+        const [transcripts, sourcesByLesson, assessments, manualResponses, previewsEnabled, quizDraftingEnabled] = await Promise.all([
+          fetchTranscripts(supabase, current.sections.flatMap((s) => s.lessons.map((l) => l.id))),
+          fetchVersionSources(supabase, current.id),
+          fetchAuthoredAssessments(supabase, current.id),
+          fetchPendingManualResponses(supabase, row.id),
+          isFlagEnabled(supabase, 'learning.previews').catch(() => false),
+          isFlagEnabled(supabase, 'learning.ai_quiz_gen').catch(() => false),
+        ]);
+        return { transcripts, sourcesByLesson, assessments, manualResponses, previewsEnabled, quizDraftingEnabled };
+      }),
+    ])
+    : [null, null, null, null, null, null];
 
   return (
-    <div className="container section">
-      <p className="eyebrow">
-        <Link href="/teach">Teaching</Link>
-      </p>
-      <h1>{row.title}</h1>
-      <p className="lede">
-        {versions.length} version{versions.length === 1 ? '' : 's'} ·{' '}
-        <span className="meta">/{row.slug}</span>
-      </p>
+    <div className="container section tcrs-page" {...frame} data-tcrs="course">
+      <p className="eyebrow"><Link href="/teach">{t('tcrs.eyebrow')}</Link></p>
+      <h1 dir="auto">{row.title}</h1>
+      <ul className="muted tcrs-facts" data-tcrs-figures>
+        {versions !== null && <li data-tcrs-versions={versions.length}>{t('tcrs.versions', { count: n(versions.length) })}</li>}
+        <li><bdi dir="ltr" className="meta">/{row.slug}</bdi></li>
+      </ul>
 
-      {versions.length === 0 ? (
-        <div className="empty">
-          This course has no version yet, so it has nowhere to hold content.
-        </div>
+      {versions === null ? (
+        <div className="notice warn" role="alert" data-tcrs-unread="versions">{t('tcrs.versionsUnread')}</div>
       ) : !current ? (
-        <div className="empty">Nothing to edit.</div>
+        <div className="empty" data-tcrs-state="no-version">{t('tcrs.noVersion')}</div>
       ) : (
         <>
-          {!draft && (
-            <div className="notice" style={{ marginBottom: '1rem' }}>
-              There is no draft version. Creating one is how you make changes
-              without touching what learners are already studying.
-            </div>
-          )}
-          <div
-            className="row"
-            style={{ gap: '0.6rem', alignItems: 'baseline', marginBottom: '1rem', flexWrap: 'wrap' }}
-          >
-            <Link className="btn" href={`/teach/${row.id}/preview`}>
-              Rehearse the whole version
-            </Link>
-            <span className="muted" style={{ fontSize: '0.9rem' }}>
-              Every lesson, the way a learner meets it — what is empty, and what has nothing to
-              play. Notes, not a gate; submitting is still this page&apos;s business.
-            </span>
+          {!draft && <div className="notice" data-tcrs-state="no-draft">{t('tcrs.noDraft')}</div>}
+          <div className="tcrs-rehearse">
+            <Link className="btn" href={`/teach/${row.id}/preview`}>{t('tcrs.rehearse')}</Link>
+            <span className="muted">{t('tcrs.rehearseNote')}</span>
           </div>
 
-          <AudiencePicker
-            courseId={row.id}
-            initialAudience={row.audience}
-            initialBands={row.age_bands ?? []}
-          />
-          <LanguagePicker
-            courseId={row.id}
-            initialCode={row.language_code ?? 'en'}
-            languages={languageRegister}
-          />
-          <SubjectPicker
-            version={current}
+          <AudienceCard courseId={row.id} initialAudience={row.audience} initialBands={row.ageBands} words={words} />
+          <LanguageCard courseId={row.id} initialCode={row.languageCode} languages={languages} words={words} />
+          <SubjectsCard
+            versionId={current.id}
+            editable={current.status === 'draft'}
             subjects={subjects}
             initial={currentSubjects}
+            words={words}
           />
-          <CertificatePolicyCard
+          <CertificateCard
             versionId={current.id}
             versionNumber={current.versionNumber}
             versionStatus={current.status}
             policy={certificatePolicy}
-          />
-          <Curriculum
-            courseId={row.id}
-            version={current}
-            sourcesByLesson={sourcesByLesson}
-            transcriptsByLesson={transcripts}
-            previewsEnabled={previewsEnabled}
-            copyFromVersionId={!draft && current.status === 'published' ? current.id : null}
-          />
-          {/* Only on a draft. A published version is frozen (D5), and offering an
-              import into one would be offering a button that can only fail — the
-              database refuses it, and the teacher would have spent a minute
-              preparing a file to find out. */}
-          {current.status === 'draft' && <ImportOutline versionId={current.id} />}
-          <LocalQuiz courseId={row.id} enabled={quizDraftingEnabled}
-            transcripts={current.sections.flatMap((section) => section.lessons.flatMap((lesson) => {
-              const body = transcripts[lesson.id];
-              return body ? [{ lessonId: lesson.id, title: lesson.title, body }] : [];
-            }))} />
-          <AssessmentManager
-            version={current}
-            assessments={assessments}
-            manualResponses={manualResponses}
+            words={words}
           />
 
-          {reviewState && (
-            <section className="section" style={{ marginTop: '1.5rem' }}>
-              <div className="outline-h" style={{ marginTop: 0 }}>
-                <h2 style={{ margin: 0 }}>Before this can publish</h2>
-              </div>
-              <RequirementPanel
-                versionId={current.id}
-                requirements={reviewState.requirements}
-                subjects={subjectOptions}
-                openRequirements={reviewState.openRequirements}
-                unstaffedRequirements={reviewState.unstaffedRequirements}
-                approvalsSetAside={reviewState.approvalsSetAside}
-                recountFailed={reviewState.recountFailed}
-                canRequire
-                canWaive={false}
-                words={panelWords.requirement}
-              />
-              <div style={{ marginTop: '1rem' }}>
-                <VersionChecks
-                  versionId={current.id}
-                  latestChecks={reviewState.latestChecks}
-                  checks={reviewState.checks}
-                  assessments={reviewState.assessments}
-                  versions={versions.map((v) => ({ id: v.id, versionNumber: v.versionNumber }))}
-                  canCheck
-                  canAssess
-                  words={panelWords.checks}
+          {editor === null ? (
+            <div className="notice warn" role="alert" data-tcrs-unread="editor">{t('tcrs.editorUnread')}</div>
+          ) : (
+            <>
+              {shown.code !== 'en' && <div className="notice" data-tcrs-english-note>{t('tcrs.english')}</div>}
+              {/* Still English for every reader, and marked as English so that a
+                  browser reads, hyphenates and lays it out as such. */}
+              <div lang="en" dir="ltr" data-tcrs-english>
+                <Curriculum
+                  courseId={row.id}
+                  version={current}
+                  sourcesByLesson={editor.sourcesByLesson}
+                  transcriptsByLesson={editor.transcripts}
+                  previewsEnabled={editor.previewsEnabled}
+                  copyFromVersionId={!draft && current.status === 'published' ? current.id : null}
                 />
+                {/* Only on a draft. A published version is frozen, and offering an
+                    import into one would be offering a button that can only fail:
+                    the database refuses it, and the teacher would have spent a
+                    minute preparing a file to find out. */}
+                {current.status === 'draft' && <ImportOutline versionId={current.id} />}
+                <LocalQuiz
+                  courseId={row.id}
+                  enabled={editor.quizDraftingEnabled}
+                  transcripts={current.sections.flatMap((section) => section.lessons.flatMap((lesson) => {
+                    const body = editor.transcripts[lesson.id];
+                    return body ? [{ lessonId: lesson.id, title: lesson.title, body }] : [];
+                  }))}
+                />
+                <AssessmentManager version={current} assessments={editor.assessments} manualResponses={editor.manualResponses} />
               </div>
-            </section>
+            </>
           )}
+
+          <section className="tcrs-section" data-tcrs-section="before">
+            <h2>{t('tcrs.beforeTitle')}</h2>
+            {reviewState === null || subjectOptions === null ? (
+              <div className="notice warn" role="alert" data-tcrs-unread="before">{t('tcrs.beforeUnread')}</div>
+            ) : (
+              <div {...panelFrame}>
+                <RequirementPanel
+                  versionId={current.id}
+                  requirements={reviewState.requirements}
+                  subjects={subjectOptions}
+                  openRequirements={reviewState.openRequirements}
+                  unstaffedRequirements={reviewState.unstaffedRequirements}
+                  approvalsSetAside={reviewState.approvalsSetAside}
+                  recountFailed={reviewState.recountFailed}
+                  canRequire
+                  canWaive={false}
+                  words={panelWords.requirement}
+                />
+                <div className="tcrs-checks">
+                  <VersionChecks
+                    versionId={current.id}
+                    latestChecks={reviewState.latestChecks}
+                    checks={reviewState.checks}
+                    assessments={reviewState.assessments}
+                    versions={(versions ?? []).map((v) => ({ id: v.id, versionNumber: v.versionNumber }))}
+                    canCheck
+                    canAssess
+                    words={panelWords.checks}
+                  />
+                </div>
+              </div>
+            )}
+          </section>
         </>
       )}
 
-      {rejections.length > 0 && (
-        <section className="section" style={{ marginTop: '1.5rem' }}>
-          <div className="outline-h">
-            <h3>Rejected versions</h3>
-          </div>
-          <p className="muted">
-            A rejection is not final. If the review missed something, appeal it
-            — someone other than the reviewer who rejected it will decide.
-          </p>
-          <ul className="lessons" style={{ display: 'grid', gap: '1rem' }}>
-            {rejections.map((r) => (
-              <li key={r.decisionId}>
-                <p style={{ margin: 0 }}>
-                  <strong>
-                    {r.version_number === null
-                      ? 'A version'
-                      : `Version ${r.version_number}`}
-                  </strong>{' '}
-                  · {r.review_scope} review ·{' '}
-                  <span className="muted">
-                    {new Date(r.decided_at).toLocaleDateString()}
-                  </span>
-                </p>
-                {r.rationale && (
-                  <p className="muted" style={{ margin: '0.25rem 0 0.5rem' }}>
-                    {r.rationale}
+      {rejections === null ? (
+        <div className="notice warn" role="alert" data-tcrs-unread="rejections">{t('tcrs.rejUnread')}</div>
+      ) : rejections.length > 0 && (
+        <section className="tcrs-section" data-tcrs-section="rejected">
+          <h2>{t('tcrs.rejTitle')}</h2>
+          <p className="muted">{t('tcrs.rejLede')}</p>
+          <ul className="tcrs-rejections">
+            {rejections.map((r) => {
+              const scope = Object.hasOwn(SCOPE_KEY, r.review_scope) ? t(SCOPE_KEY[r.review_scope as keyof typeof SCOPE_KEY]) : null;
+              const day = formatDay(shown.code, r.decided_at);
+              return (
+                <li key={r.decisionId} data-tcrs-rejection={r.decisionId}>
+                  <p>
+                    <strong>{r.version_number === null ? t('tcrs.rejNoNumber') : t('tcrs.version', { number: n(r.version_number) })}</strong>
                   </p>
-                )}
-                {r.hasOpenAppeal ? (
-                  <p className="muted" style={{ margin: 0 }}>
-                    Appeal filed — waiting on a decision.
-                  </p>
-                ) : (
-                  <AppealForm
-                    decisionId={r.decisionId}
-                    versionNumber={r.version_number}
-                  />
-                )}
-              </li>
-            ))}
+                  <ul className="muted tcrs-facts">
+                    {scope ? <li>{t('tcrs.rejScope', { scope })}</li> : null}
+                    {day ? <li><Ending words={t('tcrs.rejOn')} gap="day" value={day} /></li> : null}
+                    {/* The reviewer's own words, as written, in their own direction. */}
+                    {r.rationale?.trim() ? <li><Ending words={t('tcrs.rejWhy')} gap="reason" value={r.rationale.trim()} /></li> : null}
+                  </ul>
+                  {r.hasOpenAppeal
+                    ? <p className="muted" data-tcrs-appealed>{t('tcrs.rejAppealed')}</p>
+                    : <AppealForm decisionId={r.decisionId} words={words} />}
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
 
-      <p style={{ marginTop: '1.5rem' }}>
-        <Link href={`/courses/${row.slug}`}>View the public page</Link>
-        {' · '}
-        <Link href={`/teach/${courseId}/assignments`}>Assignments</Link>
-        {' · '}
-        <Link href={`/teach/${courseId}/cohorts`}>Cohorts</Link>
-        {' · '}
-        <Link href={`/teach/${courseId}/live`}>Live classes</Link>
-        {' · '}
-        <Link href={`/teach/${courseId}/reports`}>Reports</Link>
-        {' · '}
-        <Link href="/teach">Back to my courses</Link>
-      </p>
+      <ul className="tcrs-foot" data-tcrs-links>
+        <li><Link href={coursePath(row.slug)}>{t('tcrs.toPublic')}</Link></li>
+        <li><Link href={`/teach/${row.id}/assignments`}>{t('tcrs.toAssignments')}</Link></li>
+        <li><Link href={`/teach/${row.id}/cohorts`}>{t('tcrs.toCohorts')}</Link></li>
+        <li><Link href={`/teach/${row.id}/live`}>{t('tcrs.toLive')}</Link></li>
+        <li><Link href={`/teach/${row.id}/reports`}>{t('tcrs.toReports')}</Link></li>
+        <li><Link href="/teach">{t('tcrs.back')}</Link></li>
+      </ul>
     </div>
   );
 }

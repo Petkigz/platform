@@ -1,0 +1,2565 @@
+### ar
+التدريس
+عدد الإصدارات: {count}
+تعذّرت قراءة هذه الدورة الآن. لم يتغيّر شيء. حمّل الصفحة من جديد.
+تعذّرت قراءة إصدارات هذه الدورة الآن، فلا يُعرض منها شيء. لم يتغيّر شيء. حمّل الصفحة من جديد.
+ليس لهذه الدورة إصدار بعد، فليس فيها مكان يحمل المحتوى.
+لا يوجد إصدار مسودة. إنشاء واحد هو طريقتك لإجراء التغييرات دون المساس بما يدرسه المتعلّمون الآن.
+جرّب الإصدار كله
+كل درس كما يلقاه المتعلّم: ما هو فارغ، وما ليس فيه شيء يُشغَّل. هذه ملاحظات لا حاجز؛ والإرسال ما زال يتم من هذه الصفحة.
+المنهج والاستيراد ومسودات الاختبارات والتقييمات أدناه ما زالت مكتوبة بالإنجليزية فقط.
+تعذّرت قراءة المنهج والتقييمات الآن، فلا تُعرض. لم يتغيّر شيء. حمّل الصفحة من جديد.
+قبل أن يُنشر هذا
+تعذّرت الآن قراءة ما يحتاجه هذا الإصدار قبل أن يُنشر. حمّل الصفحة من جديد.
+الإصدار: {number}
+جارٍ الحفظ…
+لمن هذه الدورة
+على أي رفّ تقف الدورة، والأعمار التي تشملها. كل تغيير يُسجَّل باسمك، فجواب «من قرّر هذا؟» شخص دائمًا.
+متعلّمون صغار
+دون {max}. تظهر خلف باب المتعلّمين الصغار.
+بالغون
+{min} فما فوق. تظهر خلف باب البالغين.
+كلاهما
+كُتبت لتُدرَّس لأيٍّ منهما. تظهر خلف البابين.
+الأعمار
+عدم اختيار شيء يعني كل الأعمار التي يسمح بها هذا الجمهور، وهو ما كانت تعنيه كل دورة قبل أن يُطرح هذا السؤال.
+احفظ لمن هي
+بأي لغة تُدرَّس
+لغة واحدة للدورة كلها. تظهر في صفحة الدورة وفي تصفية قائمة الدورات. لا تترجم شيئًا: تبقى الدورة باللغة التي تدرّسها بها.
+اللغة
+هذا الخط يُقرأ من اليمين إلى اليسار. العناوين والأوصاف تُرتَّب بحسب النص نفسه، فتظهر في اتجاهها الصحيح دون أن تغيّر شيئًا.
+احفظ اللغة
+تعذّرت قراءة قائمة اللغات الآن، فلا يمكن تغيير اللغة هنا. حمّل الصفحة من جديد.
+المواد
+هكذا يجد المتعلّمون الدورة. اختر مادة واحدة على الأقل: الدورة التي بلا مادة لا تظهر تحت أي مادة.
+الفروع
+احفظ المواد
+هذه ثابتة، لأن هذا الإصدار لم يعد مسودة. المواد المصنَّف تحتها: {count}
+هذا الإصدار بلا مواد ولم يعد مسودة، فلا يمكن تصنيفه تحت أي مادة. إصدار جديد هو ما يصلح ذلك.
+تعذّرت قراءة المواد الآن. حمّل الصفحة من جديد.
+ماذا يعني إتمام هذا
+الشهادة سجلّ بأن متعلّمًا مسمًّى أتمّ هذا الإصدار من هذه الدورة. يصدرها فريق العمل مرة واحدة، ولا تُعدَّل بعدها، ويستطيع كل من يحمل رقمها أن يتحقق منها دون تسجيل الدخول.
+المتعلّمون الذين يتمّون هذا الإصدار ينالون شهادة
+التصميم الذي تُطبع عليه
+اسم يُحفظ مع الشهادة. يبيّن أي تصميم استُعمل، فلا يعيد تغيير التصميم لاحقًا كتابة شهادات مُنحت من قبل.
+هذا الإصدار منشور ومجمَّد. إصدار جديد هو طريقتك لتغيير ما تعد به الدورة.
+أُرسل هذا الإصدار للمراجعة. ما يعد به جزء مما يُراجَع.
+هذا الإصدار متقاعد. لا يمكن تغيير ما يعد به.
+احفظ ما يعد به
+تعذّرت الآن قراءة ما يعد به هذا الإصدار. حمّل الصفحة من جديد.
+الإصدارات المرفوضة
+الرفض ليس نهائيًا. إن فات المراجعة شيء فتظلّم منه: سيقرّر شخص غير المراجع الذي رفضه.
+تعذّرت الآن قراءة هل رُفض إصدار. حمّل الصفحة من جديد.
+إصدار لم يُسجَّل له رقم
+نوع المراجعة: {scope}
+تقنية
+علمية
+تاريخ القرار: {day}
+ما كتبه المراجع: {reason}
+قُدّم تظلّم وهو ينتظر قرارًا.
+تظلّم من هذا الرفض
+التظلّم من الرفض
+قل ما فات المراجعة. سيقرّر شخص غير المراجع الذي رفضه: لا أحد يحكم في قراره هو.
+مِمَّ تتظلّم؟
+الاستشهاد في الحاشية الثانية؛ والصياغة مطابقة لطبعة المدينة
+قدّم التظلّم
+إلغاء
+حُفظ. هذا ما يراه المتعلّمون حين يصلون إلى الدورة.
+حُفظ. هذا ما يقرؤه المتعلّم قبل أن يفتح الدورة.
+حُفظ. المواد المصنَّف تحتها: {count}
+حُفظ. يمكن منح شهادة للمتعلّمين الذين يتمّون هذا الإصدار.
+حُفظ. هذا الإصدار لم يعد يعد بشهادة.
+لم يتغيّر شيء: كان يقول هذا من قبل.
+قُدّم التظلّم. سيقرّر شخص غير المراجع الذي رفضه.
+سجّل الدخول من جديد أولًا.
+لا يستطيع فعل ذلك إلا مؤلف هذه الدورة. لم يتغيّر شيء.
+ذلك لم يعد موجودًا. حمّل الصفحة من جديد.
+ذلك الإصدار لم يعد يمكن تغييره هنا، لأنه لم يعد مسودة. لم يتغيّر شيء. حمّل الصفحة من جديد لترى أين وصل.
+اختر المتعلّمين الصغار أو البالغين أو كليهما.
+أحد الأعمار المختارة ليس مما يمكن أن يكون لذلك الجمهور. ألغِ اختياره، أو غيّر لمن هي الدورة.
+اختر لغة من القائمة. إن كانت التي اخترتها قد زالت منها فحمّل الصفحة من جديد.
+اختر مادة واحدة على الأقل، وإلا لن يُعثر على الدورة أبدًا.
+إحدى تلك المواد لم تعد في السجل. حمّل الصفحة من جديد واختر مما هو موجود.
+سمِّ التصميم الذي تُطبع عليه الشهادة، بما لا يزيد على {max} حرفًا.
+هناك من يحمل شهادة من هذا الإصدار، فلا يمكنه أن يكفّ عن الوعد بها. لم يتغيّر شيء.
+قل مِمَّ تتظلّم، بما لا يزيد على {max} حرفًا.
+ذلك القرار ليس رفضًا، فلا شيء يُتظلَّم منه. حمّل الصفحة من جديد.
+هناك تظلّم مفتوح على هذا القرار من قبل.
+لم يُسجَّل ذلك. لم يتغيّر شيء.
+لا أحد يستطيع أن يقول هل حُفظ ذلك. حمّل الصفحة من جديد وانظر ما تعرضه قبل أن تفعله مرة ثانية.
+اعرض الصفحة العامة
+الواجبات
+الأفواج
+الحصص المباشرة
+التقارير
+العودة إلى دوراتي
+### ur
+تدریس
+نسخوں کی تعداد: {count}
+یہ کورس ابھی پڑھا نہیں جا سکا۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کورس کے نسخے ابھی پڑھے نہیں جا سکے، اس لیے اس کا کچھ بھی نہیں دکھایا جا رہا۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کورس کا ابھی کوئی نسخہ نہیں، اس لیے اس میں مواد رکھنے کی کوئی جگہ نہیں۔
+کوئی مسودہ نسخہ موجود نہیں۔ ایک نیا بنانا ہی وہ طریقہ ہے جس سے آپ اس چیز کو چھیڑے بغیر تبدیلیاں کرتے ہیں جو سیکھنے والے پہلے سے پڑھ رہے ہیں۔
+پورے نسخے کی مشق کریں
+ہر سبق ویسا جیسا سیکھنے والے کو ملتا ہے: کیا خالی ہے، اور کس میں چلانے کو کچھ نہیں۔ یہ نوٹس ہیں، رکاوٹ نہیں؛ جمع کرانا اب بھی اسی صفحے سے ہوتا ہے۔
+نیچے نصاب، درآمد، کوئز کے مسودے اور جائزے ابھی صرف انگریزی میں لکھے ہیں۔
+نصاب اور جائزے ابھی پڑھے نہیں جا سکے، اس لیے نہیں دکھائے جا رہے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کے شائع ہونے سے پہلے
+شائع ہونے سے پہلے اس نسخے کو کیا درکار ہے، یہ ابھی پڑھا نہیں جا سکا۔ صفحہ دوبارہ لوڈ کریں۔
+نسخہ: {number}
+محفوظ ہو رہا ہے…
+یہ کس کے لیے ہے
+کورس کس شیلف پر کھڑا ہے، اور اس میں کون سی عمریں آتی ہیں۔ ہر تبدیلی آپ کے نام کے ساتھ درج ہوتی ہے، اس لیے ”یہ کس نے طے کیا؟“ کا جواب ہمیشہ ایک شخص ہوتا ہے۔
+نوجوان سیکھنے والے
+{max} سے کم۔ نوجوان سیکھنے والوں کے دروازے کے پیچھے نظر آتا ہے۔
+بالغ افراد
+{min} اور اس سے زیادہ۔ بالغوں کے دروازے کے پیچھے نظر آتا ہے۔
+دونوں
+دونوں میں سے کسی کو بھی پڑھانے کے لیے لکھا گیا۔ دونوں دروازوں کے پیچھے نظر آتا ہے۔
+عمریں
+کچھ نہ چننے کا مطلب ہے ہر وہ عمر جس کی یہ سامعین اجازت دیتے ہیں، اور یہی ہر کورس کا مطلب تھا اس سوال کے پوچھے جانے سے پہلے۔
+محفوظ کریں کہ یہ کس کے لیے ہے
+یہ کس زبان میں پڑھایا جاتا ہے
+پورے کورس کے لیے ایک زبان۔ یہ کورس کے صفحے پر اور کورسز کی فہرست کے فلٹر میں نظر آتی ہے۔ یہ کسی چیز کا ترجمہ نہیں کرتی: کورس اسی زبان میں رہتا ہے جس میں آپ اسے پڑھاتے ہیں۔
+زبان
+یہ رسم الخط دائیں سے بائیں پڑھا جاتا ہے۔ عنوانات اور تفصیلات متن ہی کے مطابق ترتیب پاتی ہیں، اس لیے آپ کے کچھ بدلے بغیر درست سمت میں دکھائی دیتی ہیں۔
+زبان محفوظ کریں
+زبانوں کی فہرست ابھی پڑھی نہیں جا سکی، اس لیے یہاں زبان بدلی نہیں جا سکتی۔ صفحہ دوبارہ لوڈ کریں۔
+مضامین
+سیکھنے والے کورس کو اسی طرح ڈھونڈتے ہیں۔ کم از کم ایک چنیں: جس کورس کا کوئی مضمون نہ ہو وہ کسی مضمون کے تحت کبھی نظر نہیں آتا۔
+ذیلی شاخیں
+مضامین محفوظ کریں
+یہ طے شدہ ہیں، کیونکہ یہ نسخہ اب مسودہ نہیں رہا۔ جن مضامین کے تحت یہ درج ہے: {count}
+اس نسخے کا کوئی مضمون نہیں اور یہ اب مسودہ نہیں رہا، اس لیے اسے کسی مضمون کے تحت درج نہیں کیا جا سکتا۔ اسے درست کرنے کا طریقہ ایک نیا نسخہ ہے۔
+مضامین ابھی پڑھے نہیں جا سکے۔ صفحہ دوبارہ لوڈ کریں۔
+اسے مکمل کرنے کا مطلب کیا ہے
+سند اس بات کا ریکارڈ ہے کہ ایک نامزد سیکھنے والے نے اس کورس کا یہ نسخہ مکمل کیا۔ اسے عملہ ایک بار جاری کرتا ہے، بعد میں اس میں ترمیم نہیں ہو سکتی، اور جس کے پاس اس کا نمبر ہو وہ سائن ان کیے بغیر اس کی تصدیق کر سکتا ہے۔
+جو سیکھنے والے یہ نسخہ مکمل کریں انہیں سند ملتی ہے
+وہ ڈیزائن جس پر یہ چھپتی ہے
+ایک نام، جو سند کے ساتھ محفوظ رہتا ہے۔ یہ بتاتا ہے کہ کون سا ڈیزائن استعمال ہوا، تاکہ بعد میں ڈیزائن بدلنے سے پہلے دی جا چکی اسناد دوبارہ نہ لکھی جائیں۔
+یہ نسخہ شائع شدہ اور منجمد ہے۔ کورس جو وعدہ کرتا ہے اسے بدلنے کا طریقہ ایک نیا نسخہ ہے۔
+یہ نسخہ جائزے کے لیے بھیجا جا چکا ہے۔ یہ جو وعدہ کرتا ہے وہ اسی کا حصہ ہے جس کا جائزہ لیا جا رہا ہے۔
+یہ نسخہ ریٹائر ہو چکا ہے۔ یہ جو وعدہ کرتا ہے وہ بدلا نہیں جا سکتا۔
+محفوظ کریں کہ یہ کیا وعدہ کرتا ہے
+یہ نسخہ کیا وعدہ کرتا ہے، یہ ابھی پڑھا نہیں جا سکا۔ صفحہ دوبارہ لوڈ کریں۔
+مسترد شدہ نسخے
+مسترد ہونا حتمی نہیں۔ اگر جائزے سے کچھ رہ گیا ہو تو اس کے خلاف اپیل کریں: فیصلہ اس جائزہ لینے والے کے سوا کوئی اور کرے گا جس نے اسے مسترد کیا۔
+کوئی نسخہ مسترد ہوا یا نہیں، یہ ابھی پڑھا نہیں جا سکا۔ صفحہ دوبارہ لوڈ کریں۔
+ایسا نسخہ جس کا نمبر درج نہیں
+جائزے کی قسم: {scope}
+تکنیکی
+علمی
+فیصلے کی تاریخ: {day}
+جائزہ لینے والے نے جو لکھا: {reason}
+اپیل دائر ہو چکی ہے اور فیصلے کی منتظر ہے۔
+اس مسترد کیے جانے کے خلاف اپیل کریں
+مسترد کیے جانے کے خلاف اپیل
+بتائیں کہ جائزے سے کیا رہ گیا۔ فیصلہ اس جائزہ لینے والے کے سوا کوئی اور کرے گا جس نے اسے مسترد کیا: کوئی اپنے ہی فیصلے پر فیصلہ نہیں دیتا۔
+آپ کس بات پر اپیل کر رہے ہیں؟
+حوالہ دوسرے حاشیے میں ہے؛ عبارت مدینہ کے نسخے کے مطابق ہے
+اپیل دائر کریں
+منسوخ
+محفوظ ہو گیا۔ سیکھنے والے کورس پر پہنچ کر یہی دیکھتے ہیں۔
+محفوظ ہو گیا۔ سیکھنے والا کورس کھولنے سے پہلے یہی پڑھتا ہے۔
+محفوظ ہو گیا۔ جن مضامین کے تحت یہ درج ہے: {count}
+محفوظ ہو گیا۔ جو سیکھنے والے یہ نسخہ مکمل کریں انہیں سند دی جا سکتی ہے۔
+محفوظ ہو گیا۔ یہ نسخہ اب سند کا وعدہ نہیں کرتا۔
+کچھ نہیں بدلا: یہ پہلے ہی یہی کہتا تھا۔
+اپیل دائر ہو گئی۔ فیصلہ اس جائزہ لینے والے کے سوا کوئی اور کرے گا جس نے اسے مسترد کیا۔
+پہلے دوبارہ سائن ان کریں۔
+یہ صرف اس کورس کا مصنف کر سکتا ہے۔ کچھ نہیں بدلا۔
+وہ اب موجود نہیں۔ صفحہ دوبارہ لوڈ کریں۔
+وہ نسخہ اب یہاں بدلا نہیں جا سکتا، کیونکہ وہ اب مسودہ نہیں رہا۔ کچھ نہیں بدلا۔ یہ دیکھنے کے لیے کہ وہ کہاں کھڑا ہے صفحہ دوبارہ لوڈ کریں۔
+نوجوان سیکھنے والے، بالغ افراد، یا دونوں میں سے چنیں۔
+چنی گئی عمروں میں سے ایک ایسی ہے جو ان سامعین کی نہیں ہو سکتی۔ اسے ہٹا دیں، یا بدلیں کہ کورس کس کے لیے ہے۔
+فہرست میں سے ایک زبان چنیں۔ اگر آپ کی چنی ہوئی زبان اس سے ہٹ چکی ہے تو صفحہ دوبارہ لوڈ کریں۔
+کم از کم ایک مضمون چنیں، ورنہ کورس کبھی نہیں ملے گا۔
+ان مضامین میں سے ایک اب رجسٹر میں نہیں۔ صفحہ دوبارہ لوڈ کریں اور جو موجود ہے اس میں سے چنیں۔
+اس ڈیزائن کا نام لکھیں جس پر سند چھپتی ہے، زیادہ سے زیادہ {max} حروف میں۔
+کسی کے پاس اس نسخے کی سند پہلے سے ہے، اس لیے یہ اس کا وعدہ کرنا بند نہیں کر سکتا۔ کچھ نہیں بدلا۔
+بتائیں کہ آپ کس بات پر اپیل کر رہے ہیں، زیادہ سے زیادہ {max} حروف میں۔
+وہ فیصلہ مسترد کرنے کا نہیں، اس لیے اپیل کے لیے کچھ نہیں۔ صفحہ دوبارہ لوڈ کریں۔
+اس فیصلے پر ایک اپیل پہلے سے کھلی ہے۔
+یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔
+کوئی نہیں کہہ سکتا کہ وہ محفوظ ہوا یا نہیں۔ دوسری بار کرنے سے پہلے صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ وہ کیا دکھاتا ہے۔
+عوامی صفحہ دیکھیں
+اسائنمنٹس
+گروہ
+براہِ راست کلاسیں
+رپورٹیں
+میرے کورسز پر واپس
+### fa
+تدریس
+شمار نسخه‌ها: {count}
+این دوره اکنون خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+نسخه‌های این دوره اکنون خوانده نشد، پس چیزی از آن نشان داده نمی‌شود. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+این دوره هنوز نسخه‌ای ندارد، پس جایی برای نگه داشتن محتوا ندارد.
+نسخهٔ پیش‌نویسی وجود ندارد. ساختن یکی راهی است که با آن تغییر می‌دهید بی‌آنکه به آنچه آموزندگان هم‌اکنون می‌خوانند دست بزنید.
+تمرین کل نسخه
+هر درس، همان‌گونه که آموزنده با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ ارسال همچنان در همین صفحه انجام می‌شود.
+برنامهٔ درسی، درون‌ریزی، پیش‌نویس آزمونک‌ها و آزمون‌های زیر هنوز فقط به انگلیسی نوشته شده‌اند.
+برنامهٔ درسی و آزمون‌ها اکنون خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+پیش از آنکه این منتشر شود
+آنچه این نسخه پیش از انتشار نیاز دارد اکنون خوانده نشد. صفحه را دوباره بار کنید.
+نسخه: {number}
+در حال ذخیره…
+این برای کیست
+دوره در کدام قفسه می‌ایستد، و چه سن‌هایی را در بر می‌گیرد. هر تغییر به نام شما ثبت می‌شود، پس پاسخ «چه کسی این را تصمیم گرفت؟» همیشه یک شخص است.
+آموزندگان خردسال
+زیر {max}. پشت درِ آموزندگان خردسال نمایان می‌شود.
+بزرگسالان
+{min} و بالاتر. پشت درِ بزرگسالان نمایان می‌شود.
+هر دو
+برای آموزش به هر یک از این دو نوشته شده است. پشت هر دو در نمایان می‌شود.
+سنین
+اگر چیزی انتخاب نشود یعنی همهٔ سن‌هایی که این مخاطب اجازه می‌دهد، و این همان است که هر دوره پیش از پرسیده شدن این پرسش معنا می‌داد.
+ذخیرهٔ اینکه برای کیست
+به چه زبانی تدریس می‌شود
+یک زبان برای کل دوره. در صفحهٔ دوره و در پالایهٔ فهرست دوره‌ها نمایان می‌شود. چیزی را ترجمه نمی‌کند: دوره به همان زبانی می‌ماند که آن را تدریس می‌کنید.
+زبان
+این خط از راست به چپ خوانده می‌شود. عنوان‌ها و توضیح‌ها به پیروی از خودِ متن چیده می‌شوند، پس بی‌آنکه چیزی را تغییر دهید در جهت درست نمایش داده می‌شوند.
+ذخیرهٔ زبان
+فهرست زبان‌ها اکنون خوانده نشد، پس زبان را اینجا نمی‌توان تغییر داد. صفحه را دوباره بار کنید.
+موضوع‌ها
+آموزندگان دوره را این‌گونه پیدا می‌کنند. دست‌کم یکی را برگزینید: دوره‌ای که موضوعی ندارد زیر هیچ موضوعی نمایان نمی‌شود.
+زیرشاخه‌ها
+ذخیرهٔ موضوع‌ها
+این‌ها ثابت‌اند، چون این نسخه دیگر پیش‌نویس نیست. موضوع‌هایی که زیر آن‌ها ثبت شده: {count}
+این نسخه موضوعی ندارد و دیگر پیش‌نویس نیست، پس نمی‌توان آن را زیر هیچ موضوعی ثبت کرد. راه درست کردنش یک نسخهٔ تازه است.
+موضوع‌ها اکنون خوانده نشد. صفحه را دوباره بار کنید.
+به پایان رساندن این چه معنایی دارد
+گواهی سندی است که می‌گوید آموزنده‌ای با نام مشخص این نسخه از این دوره را به پایان رساند. کارکنان آن را یک بار صادر می‌کنند، پس از آن ویرایش‌پذیر نیست، و هر کس شماره‌اش را داشته باشد می‌تواند بدون ورود آن را بررسی کند.
+آموزندگانی که این نسخه را به پایان می‌رسانند گواهی می‌گیرند
+طرحی که روی آن چاپ می‌شود
+یک نام، که همراه گواهی نگه داشته می‌شود. می‌گوید کدام طرح به کار رفته است، تا تغییر طرح در آینده گواهی‌های پیش‌تر داده‌شده را بازنویسی نکند.
+این نسخه منتشرشده و ثابت است. راه تغییر دادن آنچه یک دوره وعده می‌دهد یک نسخهٔ تازه است.
+این نسخه برای بازبینی فرستاده شده است. آنچه وعده می‌دهد بخشی از همان چیزی است که بازبینی می‌شود.
+این نسخه بازنشسته شده است. آنچه وعده می‌دهد را نمی‌توان تغییر داد.
+ذخیرهٔ آنچه وعده می‌دهد
+آنچه این نسخه وعده می‌دهد اکنون خوانده نشد. صفحه را دوباره بار کنید.
+نسخه‌های ردشده
+رد شدن قطعی نیست. اگر چیزی از چشم بازبینی افتاده، به آن اعتراض کنید: کسی جز بازبینی که آن را رد کرد تصمیم خواهد گرفت.
+اینکه نسخه‌ای رد شده یا نه اکنون خوانده نشد. صفحه را دوباره بار کنید.
+نسخه‌ای که شماره‌ای برایش ثبت نشده
+نوع بازبینی: {scope}
+فنی
+علمی
+تاریخ تصمیم: {day}
+آنچه بازبین نوشت: {reason}
+اعتراضی ثبت شده و در انتظار تصمیم است.
+اعتراض به این رد
+اعتراض به رد
+بگویید چه چیزی از چشم بازبینی افتاد. کسی جز بازبینی که آن را رد کرد تصمیم خواهد گرفت: هیچ‌کس دربارهٔ تصمیم خودش داوری نمی‌کند.
+به چه چیزی اعتراض دارید؟
+ارجاع در پانوشت دوم است؛ عبارت با چاپ مدینه یکی است
+ثبت اعتراض
+لغو
+ذخیره شد. این همان است که آموزندگان هنگام رسیدن به دوره می‌بینند.
+ذخیره شد. این همان است که آموزنده پیش از باز کردن دوره می‌خواند.
+ذخیره شد. موضوع‌هایی که زیر آن‌ها ثبت شده: {count}
+ذخیره شد. به آموزندگانی که این نسخه را به پایان می‌رسانند می‌توان گواهی داد.
+ذخیره شد. این نسخه دیگر گواهی وعده نمی‌دهد.
+چیزی تغییر نکرد: پیش‌تر هم همین را می‌گفت.
+اعتراض ثبت شد. کسی جز بازبینی که آن را رد کرد تصمیم خواهد گرفت.
+نخست دوباره وارد شوید.
+فقط نویسندهٔ این دوره می‌تواند این کار را بکند. چیزی تغییر نکرد.
+آن دیگر وجود ندارد. صفحه را دوباره بار کنید.
+آن نسخه را دیگر نمی‌توان اینجا تغییر داد، چون دیگر پیش‌نویس نیست. چیزی تغییر نکرد. صفحه را دوباره بار کنید تا ببینید در چه وضعی است.
+آموزندگان خردسال، بزرگسالان، یا هر دو را برگزینید.
+یکی از سن‌های انتخاب‌شده از آنِ این مخاطب نمی‌تواند باشد. انتخابش را بردارید، یا تغییر دهید که دوره برای کیست.
+زبانی از فهرست برگزینید. اگر زبانی که برگزیدید از فهرست رفته است، صفحه را دوباره بار کنید.
+دست‌کم یک موضوع برگزینید، وگرنه دوره هرگز پیدا نمی‌شود.
+یکی از آن موضوع‌ها دیگر در دفتر ثبت نیست. صفحه را دوباره بار کنید و از آنچه هست برگزینید.
+نام طرحی را که گواهی روی آن چاپ می‌شود بنویسید، در حداکثر {max} نویسه.
+کسی هم‌اکنون گواهی‌ای از این نسخه دارد، پس نمی‌تواند از وعدهٔ آن دست بکشد. چیزی تغییر نکرد.
+بگویید به چه چیزی اعتراض دارید، در حداکثر {max} نویسه.
+آن تصمیم رد نیست، پس چیزی برای اعتراض نیست. صفحه را دوباره بار کنید.
+اعتراضی بر این تصمیم از پیش باز است.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس نمی‌تواند بگوید آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره بار کنید و ببینید چه نشان می‌دهد.
+دیدن صفحهٔ عمومی
+تکلیف‌ها
+گروه‌ها
+کلاس‌های زنده
+گزارش‌ها
+بازگشت به دوره‌های من
+### fa-af
+تدریس
+شمار نسخه‌ها: {count}
+این کورس حالا خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+نسخه‌های این کورس حالا خوانده نشد، پس چیزی از آن نشان داده نمی‌شود. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+این کورس هنوز نسخه‌ای ندارد، پس جایی برای نگه داشتن محتوا ندارد.
+نسخهٔ پیش‌نویسی وجود ندارد. ساختن یکی راهی است که با آن تغییر می‌آورید بی‌آنکه به آنچه شاگردان همین حالا می‌خوانند دست بزنید.
+تمرین تمام نسخه
+هر درس، همان‌طور که شاگرد با آن روبه‌رو می‌شود: چه چیزی خالی است، و چه چیزی هیچ ندارد که پخش شود. این‌ها یادداشت‌اند نه مانع؛ فرستادن هنوز هم در همین صفحه انجام می‌شود.
+نصاب درسی، وارد کردن، پیش‌نویس آزمونک‌ها و ارزیابی‌های زیر هنوز تنها به انگلیسی نوشته شده‌اند.
+نصاب درسی و ارزیابی‌ها حالا خوانده نشد، پس نشان داده نمی‌شوند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+پیش از آنکه این نشر شود
+آنچه این نسخه پیش از نشر ضرورت دارد حالا خوانده نشد. صفحه را دوباره باز کنید.
+نسخه: {number}
+در حال ذخیره…
+این برای کیست
+کورس در کدام قفسه می‌ایستد، و کدام سن‌ها را در بر می‌گیرد. هر تغییر به نام شما ثبت می‌شود، پس جواب «چه کسی این را تصمیم گرفت؟» همیشه یک شخص است.
+شاگردان جوان
+زیر {max}. پشت دروازهٔ شاگردان جوان دیده می‌شود.
+بزرگسالان
+{min} و بالاتر. پشت دروازهٔ بزرگسالان دیده می‌شود.
+هر دو
+برای تدریس به هر یک از این دو نوشته شده است. پشت هر دو دروازه دیده می‌شود.
+سنین
+اگر چیزی انتخاب نشود یعنی همه سن‌هایی که این مخاطب اجازه می‌دهد، و این همان است که هر کورس پیش از پرسیده شدن این پرسش معنا می‌داد.
+ذخیرهٔ اینکه برای کیست
+به کدام زبان تدریس می‌شود
+یک زبان برای تمام کورس. در صفحهٔ کورس و در فلتر فهرست کورس‌ها دیده می‌شود. چیزی را ترجمه نمی‌کند: کورس به همان زبانی می‌ماند که آن را تدریس می‌کنید.
+زبان
+این خط از راست به چپ خوانده می‌شود. عنوان‌ها و توضیحات به پیروی از خودِ متن چیده می‌شوند، پس بی‌آنکه چیزی را تغییر دهید در جهت درست نشان داده می‌شوند.
+ذخیرهٔ زبان
+فهرست زبان‌ها حالا خوانده نشد، پس زبان را اینجا نمی‌توان تغییر داد. صفحه را دوباره باز کنید.
+مضمون‌ها
+شاگردان کورس را همین‌طور پیدا می‌کنند. کم از کم یکی را انتخاب کنید: کورسی که مضمونی ندارد زیر هیچ مضمونی دیده نمی‌شود.
+زیرشاخه‌ها
+ذخیرهٔ مضمون‌ها
+این‌ها ثابت‌اند، چون این نسخه دیگر پیش‌نویس نیست. مضمون‌هایی که زیر آن‌ها ثبت شده: {count}
+این نسخه مضمونی ندارد و دیگر پیش‌نویس نیست، پس نمی‌توان آن را زیر هیچ مضمونی ثبت کرد. راه درست کردنش یک نسخهٔ نو است.
+مضمون‌ها حالا خوانده نشد. صفحه را دوباره باز کنید.
+به پایان رساندن این چه معنا دارد
+تصدیق‌نامه سندی است که می‌گوید شاگردی با نام مشخص این نسخه از این کورس را به پایان رساند. کارمندان آن را یک بار صادر می‌کنند، پس از آن ویرایش نمی‌شود، و هر کس شماره‌اش را داشته باشد می‌تواند بدون داخل شدن آن را بررسی کند.
+شاگردانی که این نسخه را به پایان می‌رسانند تصدیق‌نامه می‌گیرند
+طرحی که روی آن چاپ می‌شود
+یک نام، که همراه تصدیق‌نامه نگه داشته می‌شود. می‌گوید کدام طرح به کار رفته است، تا تغییر طرح در آینده تصدیق‌نامه‌های پیش‌تر داده‌شده را دوباره‌نویسی نکند.
+این نسخه نشرشده و ثابت است. راه تغییر دادن آنچه یک کورس وعده می‌دهد یک نسخهٔ نو است.
+این نسخه برای بازبینی فرستاده شده است. آنچه وعده می‌دهد بخشی از همان چیزی است که بازبینی می‌شود.
+این نسخه بازنشسته شده است. آنچه وعده می‌دهد را نمی‌توان تغییر داد.
+ذخیرهٔ آنچه وعده می‌دهد
+آنچه این نسخه وعده می‌دهد حالا خوانده نشد. صفحه را دوباره باز کنید.
+نسخه‌های ردشده
+رد شدن قطعی نیست. اگر چیزی از چشم بازبینی مانده، بر آن اعتراض کنید: کسی غیر از بازبینی که آن را رد کرد تصمیم خواهد گرفت.
+اینکه نسخه‌ای رد شده یا نه حالا خوانده نشد. صفحه را دوباره باز کنید.
+نسخه‌ای که شماره‌ای برایش ثبت نشده
+نوع بازبینی: {scope}
+تخنیکی
+علمی
+تاریخ تصمیم: {day}
+آنچه بازبین نوشت: {reason}
+اعتراضی ثبت شده و منتظر تصمیم است.
+اعتراض بر این رد
+اعتراض بر رد
+بگویید چه چیزی از چشم بازبینی ماند. کسی غیر از بازبینی که آن را رد کرد تصمیم خواهد گرفت: هیچ‌کس دربارهٔ تصمیم خودش قضاوت نمی‌کند.
+بر چه چیزی اعتراض دارید؟
+حواله در پاورقی دوم است؛ عبارت با چاپ مدینه یکی است
+ثبت اعتراض
+لغو
+ذخیره شد. این همان است که شاگردان هنگام رسیدن به کورس می‌بینند.
+ذخیره شد. این همان است که شاگرد پیش از باز کردن کورس می‌خواند.
+ذخیره شد. مضمون‌هایی که زیر آن‌ها ثبت شده: {count}
+ذخیره شد. به شاگردانی که این نسخه را به پایان می‌رسانند می‌توان تصدیق‌نامه داد.
+ذخیره شد. این نسخه دیگر تصدیق‌نامه وعده نمی‌دهد.
+چیزی تغییر نکرد: پیش‌تر هم همین را می‌گفت.
+اعتراض ثبت شد. کسی غیر از بازبینی که آن را رد کرد تصمیم خواهد گرفت.
+اول دوباره داخل شوید.
+تنها نویسندهٔ این کورس می‌تواند این کار را بکند. چیزی تغییر نکرد.
+آن دیگر وجود ندارد. صفحه را دوباره باز کنید.
+آن نسخه را دیگر نمی‌توان اینجا تغییر داد، چون دیگر پیش‌نویس نیست. چیزی تغییر نکرد. صفحه را دوباره باز کنید تا ببینید در چه حال است.
+شاگردان جوان، بزرگسالان، یا هر دو را انتخاب کنید.
+یکی از سن‌های انتخاب‌شده از این مخاطب بوده نمی‌تواند. انتخابش را بردارید، یا تغییر دهید که کورس برای کیست.
+زبانی از فهرست انتخاب کنید. اگر زبانی که انتخاب کردید از فهرست رفته است، صفحه را دوباره باز کنید.
+کم از کم یک مضمون انتخاب کنید، ورنه کورس هرگز پیدا نمی‌شود.
+یکی از آن مضمون‌ها دیگر در دفتر ثبت نیست. صفحه را دوباره باز کنید و از آنچه هست انتخاب کنید.
+نام طرحی را که تصدیق‌نامه روی آن چاپ می‌شود بنویسید، در حداکثر {max} حرف.
+کسی همین حالا تصدیق‌نامه‌ای از این نسخه دارد، پس نمی‌تواند از وعدهٔ آن دست بکشد. چیزی تغییر نکرد.
+بگویید بر چه چیزی اعتراض دارید، در حداکثر {max} حرف.
+آن تصمیم رد نیست، پس چیزی برای اعتراض نیست. صفحه را دوباره باز کنید.
+اعتراضی بر این تصمیم از پیش باز است.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس گفته نمی‌تواند که آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره باز کنید و ببینید چه نشان می‌دهد.
+دیدن صفحهٔ عمومی
+کارهای خانگی
+گروه‌ها
+صنف‌های زنده
+راپورها
+برگشت به کورس‌های من
+### tr
+Öğretim
+Sürüm sayısı: {count}
+Bu kurs şu anda okunamadı. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bu kursun sürümleri şu anda okunamadı, bu yüzden ondan hiçbir şey gösterilmiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bu kursun henüz bir sürümü yok, bu yüzden içerik koyacak bir yeri de yok.
+Taslak sürüm yok. Bir taslak oluşturmak, öğrencilerin şu anda çalıştığı şeye dokunmadan değişiklik yapmanın yoludur.
+Sürümün tamamını prova edin
+Her ders, öğrencinin karşılaştığı hâliyle: neyin boş olduğu ve nede oynatılacak bir şey bulunmadığı. Bunlar nottur, engel değil; gönderme yine bu sayfadan yapılır.
+Aşağıdaki müfredat, içe aktarma, kısa sınav taslakları ve değerlendirmeler hâlâ yalnızca İngilizce yazılıdır.
+Müfredat ve değerlendirmeler şu anda okunamadı, bu yüzden gösterilmiyor. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bu yayımlanmadan önce
+Bu sürümün yayımlanmadan önce neye ihtiyacı olduğu şu anda okunamadı. Sayfayı yeniden yükleyin.
+Sürüm: {number}
+Kaydediliyor…
+Bu kimin için
+Kursun hangi rafta durduğu ve içindeki yaşlar. Her değişiklik sizin adınıza kaydedilir, böylece “buna kim karar verdi?” sorusunun yanıtı her zaman bir kişidir.
+Genç öğrenciler
+{max} yaşın altı. Genç öğrencilerin kapısının ardında görünür.
+Yetişkinler
+{min} yaş ve üzeri. Yetişkinlerin kapısının ardında görünür.
+İkisi de
+İkisinden herhangi birine öğretilmek üzere yazıldı. Her iki kapının ardında görünür.
+Yaşlar
+Hiçbir şey işaretlenmemesi, bu kitlenin izin verdiği her yaş demektir; bu soru sorulmadan önce her kursun anlamı da buydu.
+Kimin için olduğunu kaydet
+Hangi dilde öğretiliyor
+Kursun tamamı için tek dil. Kurs sayfasında ve katalog filtresinde görünür. Hiçbir şeyi çevirmez: kurs, onu öğrettiğiniz dilde kalır.
+Dil
+Bu yazı sağdan sola okunur. Başlıklar ve açıklamalar metnin kendisine göre dizilir, böylece siz bir şey değiştirmeden doğru yönde görünür.
+Dili kaydet
+Dil listesi şu anda okunamadı, bu yüzden dil burada değiştirilemez. Sayfayı yeniden yükleyin.
+Konular
+Öğrenciler kursu böyle bulur. En az birini seçin: konusu olmayan bir kurs hiçbir konunun altında görünmez.
+Alt dallar
+Konuları kaydet
+Bunlar sabittir, çünkü bu sürüm artık taslak değil. Altında yer aldığı konular: {count}
+Bu sürümün konusu yok ve artık taslak değil, bu yüzden hiçbir konunun altına yerleştirilemez. Bunu düzeltmenin yolu yeni bir sürümdür.
+Konular şu anda okunamadı. Sayfayı yeniden yükleyin.
+Bunu bitirmek ne anlama gelir
+Sertifika, adı belirtilen bir öğrencinin bu kursun bu sürümünü bitirdiğinin kaydıdır. Ekip tarafından bir kez düzenlenir, sonradan değiştirilemez ve numarasını elinde tutan herkes oturum açmadan onu doğrulayabilir.
+Bu sürümü bitiren öğrenciler sertifika kazanır
+Üzerine basıldığı tasarım
+Sertifikayla birlikte saklanan bir ad. Hangi tasarımın kullanıldığını söyler, böylece tasarımın sonradan değişmesi önceden verilmiş sertifikaları yeniden yazmaz.
+Bu sürüm yayımlandı ve donduruldu. Bir kursun vaat ettiğini değiştirmenin yolu yeni bir sürümdür.
+Bu sürüm değerlendirmeye gönderildi. Vaat ettiği şey, değerlendirilenin bir parçasıdır.
+Bu sürüm kullanımdan kaldırıldı. Vaat ettiği şey değiştirilemez.
+Vaat ettiğini kaydet
+Bu sürümün ne vaat ettiği şu anda okunamadı. Sayfayı yeniden yükleyin.
+Reddedilen sürümler
+Ret kesin değildir. Değerlendirme bir şeyi gözden kaçırdıysa ona itiraz edin: kararı, onu reddeden değerlendiriciden başka biri verecek.
+Bir sürümün reddedilip reddedilmediği şu anda okunamadı. Sayfayı yeniden yükleyin.
+Numarası kaydedilmemiş bir sürüm
+Değerlendirme türü: {scope}
+Teknik
+İlmî
+Karar tarihi: {day}
+Değerlendiricinin yazdığı: {reason}
+Bir itiraz yapıldı ve karar bekliyor.
+Bu redde itiraz et
+Redde itiraz
+Değerlendirmenin neyi gözden kaçırdığını söyleyin. Kararı, onu reddeden değerlendiriciden başka biri verecek: kimse kendi kararı hakkında hüküm vermez.
+Neye itiraz ediyorsunuz?
+Atıf ikinci dipnotta; ifade Medine baskısıyla aynı
+İtirazı gönder
+İptal
+Kaydedildi. Öğrenciler kursa geldiklerinde bunu görür.
+Kaydedildi. Öğrenci kursu açmadan önce bunu okur.
+Kaydedildi. Altında yer aldığı konular: {count}
+Kaydedildi. Bu sürümü bitiren öğrencilere sertifika verilebilir.
+Kaydedildi. Bu sürüm artık sertifika vaat etmiyor.
+Hiçbir şey değişmedi: zaten bunu söylüyordu.
+İtiraz yapıldı. Kararı, onu reddeden değerlendiriciden başka biri verecek.
+Önce yeniden oturum açın.
+Bunu yalnızca bu kursun yazarı yapabilir. Hiçbir şey değişmedi.
+O artık yok. Sayfayı yeniden yükleyin.
+O sürüm artık burada değiştirilemez, çünkü artık taslak değil. Hiçbir şey değişmedi. Ne durumda olduğunu görmek için sayfayı yeniden yükleyin.
+Genç öğrencileri, yetişkinleri ya da ikisini de seçin.
+İşaretlenen yaşlardan biri o kitlenin sahip olabileceği bir yaş değil. İşaretini kaldırın ya da kursun kimin için olduğunu değiştirin.
+Listeden bir dil seçin. Seçtiğiniz dil listeden çıktıysa sayfayı yeniden yükleyin.
+En az bir konu seçin, yoksa kurs hiçbir zaman bulunamaz.
+O konulardan biri artık kayıtta yok. Sayfayı yeniden yükleyin ve orada olanlardan seçin.
+Sertifikanın üzerine basıldığı tasarımın adını en fazla {max} karakterle yazın.
+Birinin elinde zaten bu sürümden bir sertifika var, bu yüzden sürüm onu vaat etmeyi bırakamaz. Hiçbir şey değişmedi.
+Neye itiraz ettiğinizi en fazla {max} karakterle söyleyin.
+O karar bir ret değil, bu yüzden itiraz edilecek bir şey yok. Sayfayı yeniden yükleyin.
+Bu karar hakkında zaten açık bir itiraz var.
+Kaydedilmedi. Hiçbir şey değişmedi.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. İkinci kez yapmadan önce sayfayı yeniden yükleyin ve ne gösterdiğine bakın.
+Herkese açık sayfayı gör
+Ödevler
+Gruplar
+Canlı dersler
+Raporlar
+Kurslarıma dön
+### id
+Pengajaran
+Jumlah versi: {count}
+Kursus ini belum dapat dibaca saat ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Versi-versi kursus ini belum dapat dibaca saat ini, jadi tidak ada bagiannya yang ditampilkan. Tidak ada yang berubah. Muat ulang halaman ini.
+Kursus ini belum punya versi, jadi belum ada tempat untuk menampung isi.
+Tidak ada versi draf. Membuat satu adalah cara Anda mengubah sesuatu tanpa menyentuh apa yang sedang dipelajari para pelajar.
+Geladi seluruh versi
+Setiap pelajaran, sebagaimana pelajar menjumpainya: apa yang kosong, dan apa yang tidak punya apa pun untuk diputar. Ini catatan, bukan gerbang; pengajuan tetap dilakukan di halaman ini.
+Kurikulum, impor, draf kuis, dan penilaian di bawah ini masih ditulis dalam bahasa Inggris saja.
+Kurikulum dan penilaian belum dapat dibaca saat ini, jadi tidak ditampilkan. Tidak ada yang berubah. Muat ulang halaman ini.
+Sebelum ini dapat diterbitkan
+Apa yang dibutuhkan versi ini sebelum dapat diterbitkan belum dapat dibaca saat ini. Muat ulang halaman ini.
+Versi: {number}
+Menyimpan…
+Untuk siapa ini
+Di rak mana kursus ini berdiri, dan usia di dalamnya. Setiap perubahan dicatat atas nama Anda, sehingga jawaban atas “siapa yang memutuskan ini?” selalu seseorang.
+Pelajar muda
+Di bawah {max}. Muncul di balik pintu pelajar muda.
+Dewasa
+{min} ke atas. Muncul di balik pintu dewasa.
+Keduanya
+Ditulis untuk diajarkan kepada keduanya. Muncul di balik kedua pintu.
+Usia
+Tidak mencentang apa pun berarti setiap usia yang diizinkan audiens ini, dan itulah arti setiap kursus sebelum pertanyaan ini diajukan.
+Simpan untuk siapa ini
+Dalam bahasa apa ini diajarkan
+Satu bahasa untuk seluruh kursus. Bahasa ini muncul di halaman kursus dan di filter katalog. Ia tidak menerjemahkan apa pun: kursus tetap dalam bahasa yang Anda pakai untuk mengajarkannya.
+Bahasa
+Aksara ini dibaca dari kanan ke kiri. Judul dan deskripsi ditata mengikuti teksnya sendiri, sehingga tampil ke arah yang benar tanpa Anda mengubah apa pun.
+Simpan bahasa
+Daftar bahasa belum dapat dibaca saat ini, jadi bahasa tidak dapat diubah di sini. Muat ulang halaman ini.
+Bidang
+Begitulah pelajar menemukan kursus ini. Pilih setidaknya satu: kursus tanpa bidang tidak pernah muncul di bawah bidang mana pun.
+Cabang
+Simpan bidang
+Ini sudah tetap, karena versi ini bukan lagi draf. Bidang tempatnya digolongkan: {count}
+Versi ini tidak punya bidang dan bukan lagi draf, jadi tidak dapat digolongkan di bawah bidang mana pun. Versi baru adalah cara memperbaikinya.
+Bidang belum dapat dibaca saat ini. Muat ulang halaman ini.
+Apa arti menyelesaikan ini
+Sertifikat adalah catatan bahwa seorang pelajar yang disebut namanya menyelesaikan versi ini dari kursus ini. Sertifikat diterbitkan staf satu kali, tidak dapat disunting sesudahnya, dan siapa pun yang memegang nomornya dapat memeriksanya tanpa masuk.
+Pelajar yang menyelesaikan versi ini memperoleh sertifikat
+Desain tempat ia dicetak
+Sebuah nama, disimpan bersama sertifikat. Nama itu menyebut desain mana yang dipakai, sehingga perubahan desain kelak tidak menulis ulang sertifikat yang sudah diberikan.
+Versi ini sudah diterbitkan dan dibekukan. Versi baru adalah cara Anda mengubah apa yang dijanjikan sebuah kursus.
+Versi ini telah dikirim untuk ditinjau. Apa yang dijanjikannya adalah bagian dari apa yang sedang ditinjau.
+Versi ini sudah dipensiunkan. Apa yang dijanjikannya tidak dapat diubah.
+Simpan apa yang dijanjikannya
+Apa yang dijanjikan versi ini belum dapat dibaca saat ini. Muat ulang halaman ini.
+Versi yang ditolak
+Penolakan belum final. Jika tinjauan melewatkan sesuatu, ajukan banding: orang lain selain peninjau yang menolaknya yang akan memutuskan.
+Apakah suatu versi ditolak belum dapat dibaca saat ini. Muat ulang halaman ini.
+Versi yang nomornya tidak tercatat
+Jenis tinjauan: {scope}
+Teknis
+Keilmuan
+Diputuskan pada: {day}
+Yang ditulis peninjau: {reason}
+Banding telah diajukan dan sedang menunggu keputusan.
+Ajukan banding atas penolakan ini
+Banding atas penolakan
+Katakan apa yang terlewat oleh tinjauan. Orang lain selain peninjau yang menolaknya yang akan memutuskan: tidak seorang pun memutus perkara keputusannya sendiri.
+Apa yang Anda bandingkan?
+Kutipannya ada di catatan kaki kedua; redaksinya sama dengan edisi Madinah
+Ajukan banding
+Batal
+Tersimpan. Inilah yang dilihat pelajar ketika tiba di kursus ini.
+Tersimpan. Inilah yang dibaca pelajar sebelum membuka kursus ini.
+Tersimpan. Bidang tempatnya digolongkan: {count}
+Tersimpan. Pelajar yang menyelesaikan versi ini dapat diberi sertifikat.
+Tersimpan. Versi ini tidak lagi menjanjikan sertifikat.
+Tidak ada yang berubah: isinya sudah begitu.
+Banding telah diajukan. Orang lain selain peninjau yang menolaknya yang akan memutuskan.
+Masuk lagi terlebih dahulu.
+Hanya penulis kursus ini yang dapat melakukan itu. Tidak ada yang berubah.
+Itu sudah tidak ada. Muat ulang halaman ini.
+Versi itu tidak dapat lagi diubah di sini, karena bukan lagi draf. Tidak ada yang berubah. Muat ulang halaman ini untuk melihat keadaannya.
+Pilih pelajar muda, dewasa, atau keduanya.
+Salah satu usia yang dicentang bukan usia yang dapat dimiliki audiens itu. Hapus centangnya, atau ubah untuk siapa kursus ini.
+Pilih bahasa dari daftar. Jika bahasa yang Anda pilih sudah hilang dari daftar, muat ulang halaman ini.
+Pilih setidaknya satu bidang, atau kursus ini tidak akan pernah ditemukan.
+Salah satu bidang itu sudah tidak ada dalam daftar induk. Muat ulang halaman ini dan pilih dari yang ada.
+Sebutkan nama desain tempat sertifikat dicetak, paling banyak {max} karakter.
+Seseorang sudah memegang sertifikat dari versi ini, jadi versi ini tidak dapat berhenti menjanjikannya. Tidak ada yang berubah.
+Katakan apa yang Anda bandingkan, paling banyak {max} karakter.
+Keputusan itu bukan penolakan, jadi tidak ada yang dapat dibanding. Muat ulang halaman ini.
+Banding atas keputusan ini sudah terbuka.
+Tidak tercatat. Tidak ada yang berubah.
+Tidak ada yang dapat mengatakan apakah itu tersimpan. Muat ulang halaman ini dan lihat apa yang ditampilkannya sebelum Anda melakukannya untuk kedua kali.
+Lihat halaman publik
+Tugas
+Kelompok
+Kelas langsung
+Laporan
+Kembali ke kursus saya
+### ms
+Pengajaran
+Bilangan versi: {count}
+Kursus ini tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Versi-versi kursus ini tidak dapat dibaca sekarang, jadi tiada bahagiannya yang dipaparkan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Kursus ini belum mempunyai versi, jadi ia tiada tempat untuk menyimpan kandungan.
+Tiada versi draf. Mencipta satu ialah cara anda membuat perubahan tanpa menyentuh apa yang sedang dipelajari oleh pelajar.
+Raptai seluruh versi
+Setiap pelajaran, sebagaimana pelajar menemuinya: apa yang kosong, dan apa yang tiada apa-apa untuk dimainkan. Ini catatan, bukan sekatan; penghantaran masih dibuat di halaman ini.
+Kurikulum, import, draf kuiz dan penilaian di bawah masih ditulis dalam bahasa Inggeris sahaja.
+Kurikulum dan penilaian tidak dapat dibaca sekarang, jadi ia tidak dipaparkan. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Sebelum ini boleh diterbitkan
+Apa yang diperlukan oleh versi ini sebelum boleh diterbitkan tidak dapat dibaca sekarang. Muatkan halaman ini semula.
+Versi: {number}
+Menyimpan…
+Untuk siapa ini
+Di rak mana kursus ini berdiri, dan umur di dalamnya. Setiap perubahan direkodkan atas nama anda, maka jawapan kepada “siapa yang memutuskan ini?” sentiasa seorang manusia.
+Pelajar muda
+Bawah {max}. Muncul di sebalik pintu pelajar muda.
+Dewasa
+{min} dan ke atas. Muncul di sebalik pintu dewasa.
+Kedua-duanya
+Ditulis untuk diajar kepada mana-mana satu. Muncul di sebalik kedua-dua pintu.
+Umur
+Tidak menanda apa-apa bermaksud setiap umur yang dibenarkan oleh khalayak ini, dan itulah maksud setiap kursus sebelum soalan ini ditanya.
+Simpan untuk siapa ini
+Dalam bahasa apa ia diajar
+Satu bahasa untuk seluruh kursus. Ia muncul di halaman kursus dan dalam penapis katalog. Ia tidak menterjemah apa-apa: kursus kekal dalam bahasa yang anda gunakan untuk mengajarnya.
+Bahasa
+Tulisan ini dibaca dari kanan ke kiri. Tajuk dan huraian disusun mengikut teks itu sendiri, maka ia dipaparkan pada arah yang betul tanpa anda mengubah apa-apa.
+Simpan bahasa
+Senarai bahasa tidak dapat dibaca sekarang, jadi bahasa tidak boleh diubah di sini. Muatkan halaman ini semula.
+Subjek
+Beginilah pelajar menemui kursus ini. Pilih sekurang-kurangnya satu: kursus tanpa subjek tidak pernah muncul di bawah mana-mana subjek.
+Pecahan
+Simpan subjek
+Ini sudah tetap, kerana versi ini bukan lagi draf. Subjek tempat ia difailkan: {count}
+Versi ini tiada subjek dan bukan lagi draf, jadi ia tidak boleh difailkan di bawah mana-mana subjek. Versi baharu ialah cara membetulkannya.
+Subjek tidak dapat dibaca sekarang. Muatkan halaman ini semula.
+Apa maksud menamatkan ini
+Sijil ialah rekod bahawa seorang pelajar yang dinamakan telah menamatkan versi ini bagi kursus ini. Ia dikeluarkan oleh kakitangan sekali, tidak boleh disunting selepas itu, dan sesiapa yang memegang nombornya boleh menyemaknya tanpa log masuk.
+Pelajar yang menamatkan versi ini memperoleh sijil
+Reka bentuk tempat ia dicetak
+Satu nama, disimpan bersama sijil. Ia menyatakan reka bentuk mana yang digunakan, supaya perubahan reka bentuk kemudian tidak menulis semula sijil yang telah diberikan.
+Versi ini telah diterbitkan dan dibekukan. Versi baharu ialah cara anda mengubah apa yang dijanjikan oleh sesebuah kursus.
+Versi ini telah dihantar untuk semakan. Apa yang dijanjikannya ialah sebahagian daripada apa yang sedang disemak.
+Versi ini telah dibersarakan. Apa yang dijanjikannya tidak boleh diubah.
+Simpan apa yang dijanjikannya
+Apa yang dijanjikan oleh versi ini tidak dapat dibaca sekarang. Muatkan halaman ini semula.
+Versi yang ditolak
+Penolakan bukan muktamad. Jika semakan terlepas sesuatu, buat rayuan: orang lain selain penyemak yang menolaknya akan memutuskan.
+Sama ada sesuatu versi ditolak tidak dapat dibaca sekarang. Muatkan halaman ini semula.
+Versi yang nombornya tidak direkodkan
+Jenis semakan: {scope}
+Teknikal
+Keilmuan
+Diputuskan pada: {day}
+Apa yang ditulis oleh penyemak: {reason}
+Rayuan telah difailkan dan sedang menunggu keputusan.
+Rayu penolakan ini
+Rayuan terhadap penolakan
+Nyatakan apa yang terlepas oleh semakan. Orang lain selain penyemak yang menolaknya akan memutuskan: tiada sesiapa menghakimi keputusannya sendiri.
+Apa yang anda rayu?
+Petikan itu ada dalam nota kaki kedua; lafaznya sepadan dengan edisi Madinah
+Failkan rayuan
+Batal
+Disimpan. Inilah yang dilihat oleh pelajar apabila mereka tiba di kursus ini.
+Disimpan. Inilah yang dibaca oleh pelajar sebelum membuka kursus ini.
+Disimpan. Subjek tempat ia difailkan: {count}
+Disimpan. Pelajar yang menamatkan versi ini boleh diberi sijil.
+Disimpan. Versi ini tidak lagi menjanjikan sijil.
+Tiada apa-apa yang berubah: ia sudah pun menyatakan ini.
+Rayuan telah difailkan. Orang lain selain penyemak yang menolaknya akan memutuskan.
+Log masuk semula dahulu.
+Hanya pengarang kursus ini boleh berbuat demikian. Tiada apa-apa yang berubah.
+Itu sudah tiada. Muatkan halaman ini semula.
+Versi itu tidak lagi boleh diubah di sini, kerana ia bukan lagi draf. Tiada apa-apa yang berubah. Muatkan halaman ini semula untuk melihat kedudukannya.
+Pilih pelajar muda, dewasa, atau kedua-duanya.
+Salah satu umur yang ditanda bukan umur yang boleh dimiliki oleh khalayak itu. Buang tandanya, atau ubah untuk siapa kursus ini.
+Pilih bahasa daripada senarai. Jika bahasa yang anda pilih sudah tiada dalam senarai, muatkan halaman ini semula.
+Pilih sekurang-kurangnya satu subjek, atau kursus ini tidak akan dapat ditemui.
+Salah satu subjek itu sudah tiada dalam daftar. Muatkan halaman ini semula dan pilih daripada yang ada.
+Namakan reka bentuk tempat sijil dicetak, tidak lebih daripada {max} aksara.
+Seseorang sudah memegang sijil daripada versi ini, jadi ia tidak boleh berhenti menjanjikannya. Tiada apa-apa yang berubah.
+Nyatakan apa yang anda rayu, tidak lebih daripada {max} aksara.
+Keputusan itu bukan penolakan, jadi tiada apa-apa untuk dirayu. Muatkan halaman ini semula.
+Rayuan terhadap keputusan ini sudah pun terbuka.
+Itu tidak direkodkan. Tiada apa-apa yang berubah.
+Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini semula dan lihat apa yang dipaparkannya sebelum anda melakukannya kali kedua.
+Lihat halaman awam
+Tugasan
+Kohort
+Kelas langsung
+Laporan
+Kembali ke kursus saya
+### bn
+শিক্ষাদান
+সংস্করণের সংখ্যা: {count}
+এই কোর্সটি এখন পড়া যায়নি। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এই কোর্সের সংস্করণগুলো এখন পড়া যায়নি, তাই এর কিছুই দেখানো হচ্ছে না। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এই কোর্সের এখনো কোনো সংস্করণ নেই, তাই বিষয়বস্তু রাখার কোনো জায়গা নেই।
+কোনো খসড়া সংস্করণ নেই। একটি তৈরি করাই হলো শিক্ষার্থীরা এখন যা পড়ছে তা না ছুঁয়ে পরিবর্তন করার উপায়।
+পুরো সংস্করণটি মহড়া দিন
+প্রতিটি পাঠ, শিক্ষার্থী যেভাবে তা পায়: কোনটি ফাঁকা, আর কোনটিতে চালানোর মতো কিছু নেই। এগুলো টীকা, বাধা নয়; জমা দেওয়া এখনো এই পাতা থেকেই হয়।
+নিচের পাঠ্যক্রম, আমদানি, কুইজের খসড়া ও মূল্যায়ন এখনো শুধু ইংরেজিতে লেখা।
+পাঠ্যক্রম ও মূল্যায়ন এখন পড়া যায়নি, তাই দেখানো হচ্ছে না। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এটি প্রকাশের আগে
+প্রকাশের আগে এই সংস্করণের কী দরকার তা এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
+সংস্করণ: {number}
+সংরক্ষণ করা হচ্ছে…
+এটি কার জন্য
+কোর্সটি কোন তাকে দাঁড়ায়, আর তার ভেতরের বয়সগুলো। প্রতিটি পরিবর্তন আপনার নামে নথিভুক্ত হয়, তাই “এটি কে ঠিক করল?” প্রশ্নের উত্তর সব সময় একজন মানুষ।
+কিশোর শিক্ষার্থী
+{max}-এর নিচে। কিশোর শিক্ষার্থীদের দরজার পেছনে দেখা যায়।
+প্রাপ্তবয়স্ক
+{min} ও তার বেশি। প্রাপ্তবয়স্কদের দরজার পেছনে দেখা যায়।
+উভয়
+দুই দলের যেকোনোটিকে পড়ানোর জন্য লেখা। দুই দরজার পেছনেই দেখা যায়।
+বয়স
+কিছু টিক না দেওয়ার মানে এই শ্রোতা যত বয়স অনুমোদন করে তার সবই, আর এই প্রশ্ন করার আগে প্রতিটি কোর্সের মানে এটাই ছিল।
+এটি কার জন্য তা সংরক্ষণ করুন
+এটি কোন ভাষায় পড়ানো হয়
+পুরো কোর্সের জন্য একটি ভাষা। এটি কোর্সের পাতায় ও কোর্স তালিকার ফিল্টারে দেখা যায়। এটি কিছু অনুবাদ করে না: আপনি যে ভাষায় পড়ান কোর্সটি সেই ভাষাতেই থাকে।
+ভাষা
+এই লিপি ডান থেকে বামে পড়া হয়। শিরোনাম ও বিবরণ লেখাটিকেই অনুসরণ করে সাজানো হয়, তাই আপনি কিছু না বদলালেও সেগুলো ঠিক দিকে দেখায়।
+ভাষা সংরক্ষণ করুন
+ভাষার তালিকা এখন পড়া যায়নি, তাই এখানে ভাষা বদলানো যাচ্ছে না। পাতাটি আবার লোড করুন।
+বিষয়সমূহ
+শিক্ষার্থীরা এভাবেই কোর্সটি খুঁজে পায়। অন্তত একটি বেছে নিন: বিষয়হীন কোর্স কোনো বিষয়ের নিচেই দেখা যায় না।
+উপবিভাগ
+বিষয়গুলো সংরক্ষণ করুন
+এগুলো স্থির, কারণ এই সংস্করণ আর খসড়া নয়। যত বিষয়ের নিচে এটি রাখা আছে: {count}
+এই সংস্করণের কোনো বিষয় নেই এবং এটি আর খসড়া নয়, তাই একে কোনো বিষয়ের নিচে রাখা যায় না। এটি ঠিক করার উপায় একটি নতুন সংস্করণ।
+বিষয়গুলো এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
+এটি শেষ করার মানে কী
+সনদ হলো এই নথি যে নামোল্লিখিত একজন শিক্ষার্থী এই কোর্সের এই সংস্করণটি শেষ করেছেন। কর্মীরা এটি একবারই দেন, পরে এটি সম্পাদনা করা যায় না, আর যার কাছে এর নম্বর আছে তিনি সাইন ইন না করেই এটি যাচাই করতে পারেন।
+যে শিক্ষার্থীরা এই সংস্করণ শেষ করেন তাঁরা সনদ পান
+যে নকশায় এটি ছাপা হয়
+একটি নাম, যা সনদের সঙ্গে রাখা হয়। এটি বলে কোন নকশা ব্যবহার হয়েছিল, যাতে পরে নকশা বদলালে আগে দেওয়া সনদ নতুন করে লেখা না হয়।
+এই সংস্করণ প্রকাশিত এবং স্থির। একটি কোর্স যা প্রতিশ্রুতি দেয় তা বদলানোর উপায় একটি নতুন সংস্করণ।
+এই সংস্করণ পর্যালোচনার জন্য পাঠানো হয়েছে। এটি যা প্রতিশ্রুতি দেয় তা পর্যালোচনাধীন বিষয়েরই অংশ।
+এই সংস্করণ অবসরে গেছে। এটি যা প্রতিশ্রুতি দেয় তা বদলানো যায় না।
+এটি যা প্রতিশ্রুতি দেয় তা সংরক্ষণ করুন
+এই সংস্করণ কী প্রতিশ্রুতি দেয় তা এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
+প্রত্যাখ্যাত সংস্করণ
+প্রত্যাখ্যান চূড়ান্ত নয়। পর্যালোচনায় কিছু বাদ পড়ে থাকলে এর বিরুদ্ধে আপিল করুন: যে পর্যালোচক এটি প্রত্যাখ্যান করেছেন তিনি ছাড়া অন্য কেউ সিদ্ধান্ত নেবেন।
+কোনো সংস্করণ প্রত্যাখ্যাত হয়েছে কি না তা এখন পড়া যায়নি। পাতাটি আবার লোড করুন।
+এমন সংস্করণ যার নম্বর নথিভুক্ত নেই
+পর্যালোচনার ধরন: {scope}
+কারিগরি
+ইলমি
+সিদ্ধান্তের তারিখ: {day}
+পর্যালোচক যা লিখেছেন: {reason}
+একটি আপিল দাখিল হয়েছে এবং সিদ্ধান্তের অপেক্ষায় আছে।
+এই প্রত্যাখ্যানের বিরুদ্ধে আপিল করুন
+প্রত্যাখ্যানের বিরুদ্ধে আপিল
+পর্যালোচনায় কী বাদ পড়েছে তা বলুন। যে পর্যালোচক এটি প্রত্যাখ্যান করেছেন তিনি ছাড়া অন্য কেউ সিদ্ধান্ত নেবেন: কেউ নিজের সিদ্ধান্তের বিচার করেন না।
+আপনি কিসের বিরুদ্ধে আপিল করছেন?
+উদ্ধৃতিটি দ্বিতীয় পাদটীকায় আছে; শব্দচয়ন মদিনা সংস্করণের সঙ্গে মেলে
+আপিল দাখিল করুন
+বাতিল
+সংরক্ষিত হয়েছে। শিক্ষার্থীরা কোর্সে এসে এটাই দেখেন।
+সংরক্ষিত হয়েছে। শিক্ষার্থী কোর্স খোলার আগে এটাই পড়েন।
+সংরক্ষিত হয়েছে। যত বিষয়ের নিচে এটি রাখা আছে: {count}
+সংরক্ষিত হয়েছে। যে শিক্ষার্থীরা এই সংস্করণ শেষ করেন তাঁদের সনদ দেওয়া যাবে।
+সংরক্ষিত হয়েছে। এই সংস্করণ আর সনদের প্রতিশ্রুতি দেয় না।
+কিছুই বদলায়নি: এটি আগে থেকেই এ কথা বলছিল।
+আপিল দাখিল হয়েছে। যে পর্যালোচক এটি প্রত্যাখ্যান করেছেন তিনি ছাড়া অন্য কেউ সিদ্ধান্ত নেবেন।
+আগে আবার সাইন ইন করুন।
+এটি কেবল এই কোর্সের লেখকই করতে পারেন। কিছুই বদলায়নি।
+ওটি আর নেই। পাতাটি আবার লোড করুন।
+ওই সংস্করণ এখানে আর বদলানো যায় না, কারণ এটি আর খসড়া নয়। কিছুই বদলায়নি। এটি কোন অবস্থায় আছে দেখতে পাতাটি আবার লোড করুন।
+কিশোর শিক্ষার্থী, প্রাপ্তবয়স্ক, অথবা উভয় বেছে নিন।
+টিক দেওয়া বয়সগুলোর একটি ওই শ্রোতার হতে পারে না। সেটির টিক তুলে দিন, অথবা কোর্সটি কার জন্য তা বদলান।
+তালিকা থেকে একটি ভাষা বেছে নিন। আপনার বেছে নেওয়া ভাষাটি তালিকা থেকে সরে গিয়ে থাকলে পাতাটি আবার লোড করুন।
+অন্তত একটি বিষয় বেছে নিন, নইলে কোর্সটি কখনো খুঁজে পাওয়া যাবে না।
+ওই বিষয়গুলোর একটি আর নিবন্ধনে নেই। পাতাটি আবার লোড করুন এবং যা আছে তা থেকে বেছে নিন।
+যে নকশায় সনদ ছাপা হয় তার নাম লিখুন, সর্বোচ্চ {max} অক্ষরে।
+কারও কাছে এই সংস্করণের সনদ আগে থেকেই আছে, তাই এটি সনদের প্রতিশ্রুতি দেওয়া বন্ধ করতে পারে না। কিছুই বদলায়নি।
+আপনি কিসের বিরুদ্ধে আপিল করছেন তা বলুন, সর্বোচ্চ {max} অক্ষরে।
+ওই সিদ্ধান্ত প্রত্যাখ্যান নয়, তাই আপিল করার কিছু নেই। পাতাটি আবার লোড করুন।
+এই সিদ্ধান্তের বিরুদ্ধে একটি আপিল আগে থেকেই খোলা আছে।
+এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।
+ওটি সংরক্ষিত হয়েছে কি না কেউ বলতে পারে না। দ্বিতীয়বার করার আগে পাতাটি আবার লোড করুন এবং এটি কী দেখায় তা দেখুন।
+সর্বজনীন পাতাটি দেখুন
+অ্যাসাইনমেন্ট
+দল
+সরাসরি ক্লাস
+প্রতিবেদন
+আমার কোর্সে ফিরে যান
+### hi
+अध्यापन
+संस्करणों की संख्या: {count}
+यह कोर्स अभी पढ़ा नहीं जा सका। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इस कोर्स के संस्करण अभी पढ़े नहीं जा सके, इसलिए इसका कुछ भी नहीं दिखाया जा रहा। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इस कोर्स का अभी कोई संस्करण नहीं है, इसलिए इसमें सामग्री रखने की कोई जगह नहीं है।
+कोई ड्राफ़्ट संस्करण नहीं है। एक बनाना ही वह तरीका है जिससे आप उस चीज़ को छुए बिना बदलाव करते हैं जो शिक्षार्थी अभी पढ़ रहे हैं।
+पूरे संस्करण का पूर्वाभ्यास करें
+हर पाठ, जैसा शिक्षार्थी को मिलता है: क्या खाली है, और किसमें चलाने को कुछ नहीं है। ये टिप्पणियाँ हैं, रोक नहीं; जमा करना अब भी इसी पृष्ठ से होता है।
+नीचे का पाठ्यक्रम, आयात, क्विज़ के ड्राफ़्ट और मूल्यांकन अभी केवल अंग्रेज़ी में लिखे हैं।
+पाठ्यक्रम और मूल्यांकन अभी पढ़े नहीं जा सके, इसलिए नहीं दिखाए जा रहे। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इसके प्रकाशित होने से पहले
+प्रकाशित होने से पहले इस संस्करण को क्या चाहिए, यह अभी पढ़ा नहीं जा सका। पृष्ठ फिर से लोड करें।
+संस्करण: {number}
+सहेजा जा रहा है…
+यह किसके लिए है
+कोर्स किस शेल्फ़ पर खड़ा है, और उसके भीतर की आयु। हर बदलाव आपके नाम के साथ दर्ज होता है, इसलिए “यह किसने तय किया?” का उत्तर हमेशा एक व्यक्ति होता है।
+कम उम्र के शिक्षार्थी
+{max} से कम। कम उम्र के शिक्षार्थियों के दरवाज़े के पीछे दिखता है।
+वयस्क
+{min} और उससे अधिक। वयस्कों के दरवाज़े के पीछे दिखता है।
+दोनों
+दोनों में से किसी को भी पढ़ाने के लिए लिखा गया। दोनों दरवाज़ों के पीछे दिखता है।
+आयु
+कुछ न चुनने का अर्थ है हर वह आयु जिसकी यह दर्शक-वर्ग अनुमति देता है, और इस प्रश्न के पूछे जाने से पहले हर कोर्स का यही अर्थ था।
+सहेजें कि यह किसके लिए है
+यह किस भाषा में पढ़ाया जाता है
+पूरे कोर्स के लिए एक भाषा। यह कोर्स के पृष्ठ पर और कैटलॉग के फ़िल्टर में दिखती है। यह किसी चीज़ का अनुवाद नहीं करती: कोर्स उसी भाषा में रहता है जिसमें आप उसे पढ़ाते हैं।
+भाषा
+यह लिपि दाएँ से बाएँ पढ़ी जाती है। शीर्षक और विवरण पाठ के ही अनुसार सजाए जाते हैं, इसलिए आपके कुछ बदले बिना वे सही दिशा में दिखते हैं।
+भाषा सहेजें
+भाषाओं की सूची अभी पढ़ी नहीं जा सकी, इसलिए यहाँ भाषा बदली नहीं जा सकती। पृष्ठ फिर से लोड करें।
+विषय
+शिक्षार्थी कोर्स को इसी तरह ढूँढ़ते हैं। कम से कम एक चुनें: बिना विषय का कोर्स किसी विषय के नीचे कभी नहीं दिखता।
+उप-विभाग
+विषय सहेजें
+ये तय हैं, क्योंकि यह संस्करण अब ड्राफ़्ट नहीं है। जिन विषयों के नीचे यह दर्ज है: {count}
+इस संस्करण का कोई विषय नहीं है और यह अब ड्राफ़्ट नहीं है, इसलिए इसे किसी विषय के नीचे दर्ज नहीं किया जा सकता। इसे ठीक करने का तरीका एक नया संस्करण है।
+विषय अभी पढ़े नहीं जा सके। पृष्ठ फिर से लोड करें।
+इसे पूरा करने का क्या अर्थ है
+प्रमाणपत्र इस बात का अभिलेख है कि एक नामित शिक्षार्थी ने इस कोर्स का यह संस्करण पूरा किया। इसे स्टाफ़ एक बार जारी करता है, बाद में इसे संपादित नहीं किया जा सकता, और जिसके पास इसका नंबर है वह साइन इन किए बिना इसे जाँच सकता है।
+जो शिक्षार्थी यह संस्करण पूरा करते हैं उन्हें प्रमाणपत्र मिलता है
+वह डिज़ाइन जिस पर यह छपता है
+एक नाम, जो प्रमाणपत्र के साथ रखा जाता है। यह बताता है कि कौन-सा डिज़ाइन इस्तेमाल हुआ, ताकि बाद में डिज़ाइन बदलने से पहले दिए जा चुके प्रमाणपत्र दोबारा न लिखे जाएँ।
+यह संस्करण प्रकाशित और स्थिर है। कोर्स जो वादा करता है उसे बदलने का तरीका एक नया संस्करण है।
+यह संस्करण समीक्षा के लिए भेजा जा चुका है। यह जो वादा करता है वह उसी का हिस्सा है जिसकी समीक्षा हो रही है।
+यह संस्करण सेवानिवृत्त है। यह जो वादा करता है उसे बदला नहीं जा सकता।
+सहेजें कि यह क्या वादा करता है
+यह संस्करण क्या वादा करता है, यह अभी पढ़ा नहीं जा सका। पृष्ठ फिर से लोड करें।
+नामंज़ूर संस्करण
+नामंज़ूरी अंतिम नहीं है। अगर समीक्षा से कुछ छूट गया हो तो उसके विरुद्ध अपील करें: निर्णय उस समीक्षक के अलावा कोई और करेगा जिसने इसे नामंज़ूर किया।
+कोई संस्करण नामंज़ूर हुआ या नहीं, यह अभी पढ़ा नहीं जा सका। पृष्ठ फिर से लोड करें।
+ऐसा संस्करण जिसका नंबर दर्ज नहीं है
+समीक्षा का प्रकार: {scope}
+तकनीकी
+इल्मी
+निर्णय की तारीख़: {day}
+समीक्षक ने जो लिखा: {reason}
+अपील दायर हो चुकी है और निर्णय की प्रतीक्षा में है।
+इस नामंज़ूरी के विरुद्ध अपील करें
+नामंज़ूरी के विरुद्ध अपील
+बताएँ कि समीक्षा से क्या छूट गया। निर्णय उस समीक्षक के अलावा कोई और करेगा जिसने इसे नामंज़ूर किया: कोई अपने ही निर्णय पर फ़ैसला नहीं देता।
+आप किस बात पर अपील कर रहे हैं?
+हवाला दूसरे फ़ुटनोट में है; शब्द मदीना संस्करण से मेल खाते हैं
+अपील दायर करें
+रद्द करें
+सहेजा गया। शिक्षार्थी कोर्स पर पहुँचकर यही देखते हैं।
+सहेजा गया। शिक्षार्थी कोर्स खोलने से पहले यही पढ़ता है।
+सहेजा गया। जिन विषयों के नीचे यह दर्ज है: {count}
+सहेजा गया। जो शिक्षार्थी यह संस्करण पूरा करते हैं उन्हें प्रमाणपत्र दिया जा सकता है।
+सहेजा गया। यह संस्करण अब प्रमाणपत्र का वादा नहीं करता।
+कुछ नहीं बदला: यह पहले से यही कहता था।
+अपील दायर हो गई। निर्णय उस समीक्षक के अलावा कोई और करेगा जिसने इसे नामंज़ूर किया।
+पहले दोबारा साइन इन करें।
+यह केवल इस कोर्स का लेखक कर सकता है। कुछ नहीं बदला।
+वह अब नहीं है। पृष्ठ फिर से लोड करें।
+वह संस्करण अब यहाँ बदला नहीं जा सकता, क्योंकि वह अब ड्राफ़्ट नहीं है। कुछ नहीं बदला। वह किस स्थिति में है यह देखने के लिए पृष्ठ फिर से लोड करें।
+कम उम्र के शिक्षार्थी, वयस्क, या दोनों चुनें।
+चुनी गई आयु में से एक ऐसी है जो उस दर्शक-वर्ग की नहीं हो सकती। उसे हटाएँ, या बदलें कि कोर्स किसके लिए है।
+सूची में से एक भाषा चुनें। अगर आपकी चुनी हुई भाषा सूची से हट चुकी है तो पृष्ठ फिर से लोड करें।
+कम से कम एक विषय चुनें, नहीं तो कोर्स कभी नहीं मिलेगा।
+उन विषयों में से एक अब रजिस्टर में नहीं है। पृष्ठ फिर से लोड करें और जो मौजूद है उसमें से चुनें।
+उस डिज़ाइन का नाम लिखें जिस पर प्रमाणपत्र छपता है, अधिकतम {max} अक्षरों में।
+किसी के पास इस संस्करण का प्रमाणपत्र पहले से है, इसलिए यह उसका वादा करना बंद नहीं कर सकता। कुछ नहीं बदला।
+बताएँ कि आप किस बात पर अपील कर रहे हैं, अधिकतम {max} अक्षरों में।
+वह निर्णय नामंज़ूरी नहीं है, इसलिए अपील के लिए कुछ नहीं है। पृष्ठ फिर से लोड करें।
+इस निर्णय पर एक अपील पहले से खुली है।
+यह दर्ज नहीं हुआ। कुछ नहीं बदला।
+कोई नहीं कह सकता कि वह सहेजा गया या नहीं। दूसरी बार करने से पहले पृष्ठ फिर से लोड करें और देखें कि वह क्या दिखाता है।
+सार्वजनिक पृष्ठ देखें
+असाइनमेंट
+समूह
+लाइव कक्षाएँ
+रिपोर्टें
+मेरे कोर्स पर वापस जाएँ
+### fr
+Enseignement
+Nombre de versions : {count}
+Ce cours n’a pas pu être lu pour l’instant. Rien n’a été modifié. Rechargez la page.
+Les versions de ce cours n’ont pas pu être lues pour l’instant ; rien n’en est donc affiché. Rien n’a été modifié. Rechargez la page.
+Ce cours n’a pas encore de version ; il n’a donc nulle part où accueillir du contenu.
+Il n’y a pas de version brouillon. En créer une, c’est la façon de faire des changements sans toucher à ce que les apprenants étudient déjà.
+Répéter toute la version
+Chaque leçon, telle qu’un apprenant la découvre : ce qui est vide, et ce qui n’a rien à lire. Ce sont des notes et non une barrière ; l’envoi se fait toujours depuis cette page.
+Le programme, l’import, les brouillons de quiz et les évaluations ci-dessous ne sont encore rédigés qu’en anglais.
+Le programme et les évaluations n’ont pas pu être lus pour l’instant ; ils ne sont donc pas affichés. Rien n’a été modifié. Rechargez la page.
+Avant que ceci puisse être publié
+Ce dont cette version a besoin avant de pouvoir être publiée n’a pas pu être lu pour l’instant. Rechargez la page.
+Version : {number}
+Enregistrement…
+À qui ce cours s’adresse
+Sur quelle étagère se tient le cours, et les âges qu’il couvre. Chaque changement est enregistré à votre nom : la réponse à « qui a décidé cela ? » est donc toujours une personne.
+Jeunes apprenants
+Moins de {max} ans. Apparaît derrière la porte des jeunes apprenants.
+Adultes
+{min} ans et plus. Apparaît derrière la porte des adultes.
+Les deux
+Écrit pour être enseigné aux uns comme aux autres. Apparaît derrière les deux portes.
+Âges
+Ne rien cocher signifie tous les âges que ce public permet, ce que chaque cours signifiait avant que cette question soit posée.
+Enregistrer à qui il s’adresse
+Dans quelle langue il est enseigné
+Une seule langue pour tout le cours. Elle apparaît sur la page du cours et dans le filtre du catalogue. Elle ne traduit rien : le cours reste dans la langue dans laquelle vous l’enseignez.
+Langue
+Cette écriture se lit de droite à gauche. Les titres et les descriptions sont disposés selon le texte lui-même ; ils s’affichent donc dans le bon sens sans que vous changiez quoi que ce soit.
+Enregistrer la langue
+La liste des langues n’a pas pu être lue pour l’instant ; la langue ne peut donc pas être changée ici. Rechargez la page.
+Matières
+C’est ainsi que les apprenants trouvent le cours. Choisissez-en au moins une : un cours sans matière n’apparaît sous aucune.
+Sous-matières
+Enregistrer les matières
+Elles sont fixées, car cette version n’est plus un brouillon. Matières sous lesquelles elle est classée : {count}
+Cette version n’a pas de matière et n’est plus un brouillon ; elle ne peut donc être classée sous aucune. Une nouvelle version est la façon d’y remédier.
+Les matières n’ont pas pu être lues pour l’instant. Rechargez la page.
+Ce que signifie terminer ceci
+Un certificat atteste qu’un apprenant nommé a terminé cette version de ce cours. Il est délivré une seule fois par l’équipe, ne peut plus être modifié ensuite, et toute personne qui en détient le numéro peut le vérifier sans se connecter.
+Les apprenants qui terminent cette version obtiennent un certificat
+Modèle sur lequel il est imprimé
+Un nom, conservé avec le certificat. Il indique quel modèle a été utilisé : un changement de modèle ultérieur ne réécrit donc pas les certificats déjà remis.
+Cette version est publiée et figée. Une nouvelle version est la façon de changer ce qu’un cours promet.
+Cette version a été envoyée en relecture. Ce qu’elle promet fait partie de ce qui est relu.
+Cette version est retirée. Ce qu’elle promet ne peut plus changer.
+Enregistrer ce qu’elle promet
+Ce que cette version promet n’a pas pu être lu pour l’instant. Rechargez la page.
+Versions rejetées
+Un rejet n’est pas définitif. Si la relecture a manqué quelque chose, formez un recours : une autre personne que le relecteur qui l’a rejetée décidera.
+Il n’a pas été possible de lire pour l’instant si une version a été rejetée. Rechargez la page.
+Une version sans numéro enregistré
+Type de relecture : {scope}
+Technique
+Savante
+Décidé le : {day}
+Ce que le relecteur a écrit : {reason}
+Un recours a été déposé et attend une décision.
+Former un recours contre ce rejet
+Recours contre le rejet
+Dites ce que la relecture a manqué. Une autre personne que le relecteur qui l’a rejetée décidera : personne ne statue sur sa propre décision.
+Contre quoi formez-vous un recours ?
+La citation se trouve dans la deuxième note de bas de page ; la formulation correspond à l’édition de Médine
+Déposer le recours
+Annuler
+Enregistré. C’est ce que voient les apprenants en arrivant sur le cours.
+Enregistré. C’est ce que lit un apprenant avant d’ouvrir le cours.
+Enregistré. Matières sous lesquelles elle est classée : {count}
+Enregistré. Les apprenants qui terminent cette version peuvent recevoir un certificat.
+Enregistré. Cette version ne promet plus de certificat.
+Rien n’a changé : cela disait déjà la même chose.
+Le recours est déposé. Une autre personne que le relecteur qui l’a rejetée décidera.
+Reconnectez-vous d’abord.
+Seul l’auteur de ce cours peut faire cela. Rien n’a été modifié.
+Cela n’existe plus. Rechargez la page.
+Cette version ne peut plus être modifiée ici, car elle n’est plus un brouillon. Rien n’a été modifié. Rechargez la page pour voir où elle en est.
+Choisissez les jeunes apprenants, les adultes, ou les deux.
+L’un des âges cochés n’est pas un âge que ce public peut avoir. Décochez-le, ou changez à qui le cours s’adresse.
+Choisissez une langue dans la liste. Si celle que vous avez choisie en a disparu, rechargez la page.
+Choisissez au moins une matière, sinon le cours ne pourra jamais être trouvé.
+L’une de ces matières n’est plus dans le registre. Rechargez la page et choisissez parmi celles qui s’y trouvent.
+Nommez le modèle sur lequel le certificat est imprimé, en {max} caractères au plus.
+Quelqu’un détient déjà un certificat de cette version ; elle ne peut donc pas cesser d’en promettre un. Rien n’a été modifié.
+Dites contre quoi vous formez un recours, en {max} caractères au plus.
+Cette décision n’est pas un rejet ; il n’y a donc rien à contester. Rechargez la page.
+Un recours contre cette décision est déjà ouvert.
+Cela n’a pas été enregistré. Rien n’a été modifié.
+Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez ce qu’elle affiche avant de le faire une seconde fois.
+Voir la page publique
+Devoirs
+Cohortes
+Cours en direct
+Rapports
+Retour à mes cours
+### es
+Enseñanza
+Número de versiones: {count}
+Este curso no se ha podido leer ahora. No se cambió nada. Vuelva a cargar la página.
+Las versiones de este curso no se han podido leer ahora, así que no se muestra nada de él. No se cambió nada. Vuelva a cargar la página.
+Este curso aún no tiene ninguna versión, así que no tiene dónde guardar contenido.
+No hay ninguna versión en borrador. Crear una es la manera de hacer cambios sin tocar lo que los estudiantes ya están estudiando.
+Ensayar toda la versión
+Cada lección, tal como la encuentra un estudiante: lo que está vacío y lo que no tiene nada que reproducir. Son notas y no una barrera; el envío se sigue haciendo desde esta página.
+El plan de estudios, la importación, los borradores de cuestionarios y las evaluaciones de abajo siguen escritos solo en inglés.
+El plan de estudios y las evaluaciones no se han podido leer ahora, así que no se muestran. No se cambió nada. Vuelva a cargar la página.
+Antes de que esto pueda publicarse
+Lo que esta versión necesita antes de poder publicarse no se ha podido leer ahora. Vuelva a cargar la página.
+Versión: {number}
+Guardando…
+Para quién es
+En qué estante está el curso y las edades que abarca. Cada cambio se registra a su nombre, de modo que la respuesta a «¿quién decidió esto?» siempre es una persona.
+Estudiantes jóvenes
+Menores de {max} años. Aparece tras la puerta de los estudiantes jóvenes.
+Adultos
+De {min} años en adelante. Aparece tras la puerta de los adultos.
+Ambos
+Escrito para enseñarse a unos y a otros. Aparece tras ambas puertas.
+Edades
+No marcar nada significa todas las edades que este público admite, que es lo que significaba cada curso antes de que se hiciera esta pregunta.
+Guardar para quién es
+En qué idioma se enseña
+Un solo idioma para todo el curso. Aparece en la página del curso y en el filtro del catálogo. No traduce nada: el curso sigue en el idioma en que usted lo enseña.
+Idioma
+Esta escritura se lee de derecha a izquierda. Los títulos y las descripciones se disponen según el propio texto, así que se muestran en el sentido correcto sin que usted cambie nada.
+Guardar el idioma
+La lista de idiomas no se ha podido leer ahora, así que el idioma no puede cambiarse aquí. Vuelva a cargar la página.
+Materias
+Así es como los estudiantes encuentran el curso. Elija al menos una: un curso sin materia no aparece bajo ninguna.
+Subdivisiones
+Guardar las materias
+Están fijadas, porque esta versión ya no es un borrador. Materias bajo las que está clasificada: {count}
+Esta versión no tiene materias y ya no es un borrador, así que no puede clasificarse bajo ninguna. Una versión nueva es la manera de arreglarlo.
+Las materias no se han podido leer ahora. Vuelva a cargar la página.
+Qué significa terminar esto
+Un certificado es la constancia de que un estudiante con nombre terminó esta versión de este curso. Lo emite el personal una sola vez, no puede editarse después, y cualquiera que tenga su número puede comprobarlo sin iniciar sesión.
+Los estudiantes que terminan esta versión obtienen un certificado
+Diseño en el que se imprime
+Un nombre, que se guarda con el certificado. Dice qué diseño se usó, de modo que un cambio de diseño posterior no reescribe los certificados ya entregados.
+Esta versión está publicada y congelada. Una versión nueva es la manera de cambiar lo que un curso promete.
+Esta versión se ha enviado a revisión. Lo que promete forma parte de lo que se está revisando.
+Esta versión está retirada. Lo que promete ya no puede cambiar.
+Guardar lo que promete
+Lo que esta versión promete no se ha podido leer ahora. Vuelva a cargar la página.
+Versiones rechazadas
+Un rechazo no es definitivo. Si a la revisión se le escapó algo, recúrralo: decidirá alguien distinto del revisor que lo rechazó.
+No se ha podido leer ahora si se rechazó alguna versión. Vuelva a cargar la página.
+Una versión sin número registrado
+Tipo de revisión: {scope}
+Técnica
+Erudita
+Decidido el: {day}
+Lo que escribió el revisor: {reason}
+Se ha presentado un recurso y está a la espera de una decisión.
+Recurrir este rechazo
+Recurso contra el rechazo
+Diga qué se le escapó a la revisión. Decidirá alguien distinto del revisor que lo rechazó: nadie resuelve sobre su propia decisión.
+¿Qué está recurriendo?
+La cita está en la segunda nota al pie; la redacción coincide con la edición de Medina
+Presentar el recurso
+Cancelar
+Guardado. Esto es lo que ven los estudiantes al llegar al curso.
+Guardado. Esto es lo que lee un estudiante antes de abrir el curso.
+Guardado. Materias bajo las que está clasificada: {count}
+Guardado. A los estudiantes que terminan esta versión se les puede dar un certificado.
+Guardado. Esta versión ya no promete un certificado.
+No cambió nada: ya decía esto.
+El recurso está presentado. Decidirá alguien distinto del revisor que lo rechazó.
+Inicie sesión de nuevo primero.
+Solo el autor de este curso puede hacer eso. No se cambió nada.
+Eso ya no existe. Vuelva a cargar la página.
+Esa versión ya no puede cambiarse aquí, porque ya no es un borrador. No se cambió nada. Vuelva a cargar la página para ver en qué estado está.
+Elija estudiantes jóvenes, adultos o ambos.
+Una de las edades marcadas no es una que ese público pueda tener. Desmárquela, o cambie para quién es el curso.
+Elija un idioma de la lista. Si el que eligió ya no está en ella, vuelva a cargar la página.
+Elija al menos una materia, o el curso nunca podrá encontrarse.
+Una de esas materias ya no está en el registro. Vuelva a cargar la página y elija entre las que hay.
+Indique el nombre del diseño en el que se imprime el certificado, con un máximo de {max} caracteres.
+Alguien ya tiene un certificado de esta versión, así que no puede dejar de prometerlo. No se cambió nada.
+Diga qué está recurriendo, con un máximo de {max} caracteres.
+Esa decisión no es un rechazo, así que no hay nada que recurrir. Vuelva a cargar la página.
+Ya hay un recurso abierto sobre esta decisión.
+No se registró. No se cambió nada.
+Nadie puede decir si eso se guardó. Vuelva a cargar la página y mire lo que muestra antes de hacerlo por segunda vez.
+Ver la página pública
+Tareas
+Cohortes
+Clases en directo
+Informes
+Volver a mis cursos
+### pt
+Ensino
+Número de versões: {count}
+Não foi possível ler este curso agora. Nada foi alterado. Volte a carregar a página.
+Não foi possível ler as versões deste curso agora, pelo que nada dele é mostrado. Nada foi alterado. Volte a carregar a página.
+Este curso ainda não tem nenhuma versão, pelo que não tem onde guardar conteúdo.
+Não há nenhuma versão em rascunho. Criar uma é a forma de fazer alterações sem tocar no que os alunos já estão a estudar.
+Ensaiar a versão inteira
+Cada lição, tal como um aluno a encontra: o que está vazio e o que não tem nada para reproduzir. São notas e não uma barreira; o envio continua a fazer-se nesta página.
+O currículo, a importação, os rascunhos de questionários e as avaliações abaixo ainda estão escritos apenas em inglês.
+Não foi possível ler o currículo e as avaliações agora, pelo que não são mostrados. Nada foi alterado. Volte a carregar a página.
+Antes de isto poder ser publicado
+Não foi possível ler agora aquilo de que esta versão precisa antes de poder ser publicada. Volte a carregar a página.
+Versão: {number}
+A guardar…
+Para quem é
+Em que prateleira o curso está e as idades que abrange. Cada alteração fica registada em seu nome, pelo que a resposta a «quem decidiu isto?» é sempre uma pessoa.
+Alunos jovens
+Menos de {max} anos. Aparece atrás da porta dos alunos jovens.
+Adultos
+A partir dos {min} anos. Aparece atrás da porta dos adultos.
+Ambos
+Escrito para ser ensinado a uns e a outros. Aparece atrás das duas portas.
+Idades
+Não assinalar nada significa todas as idades que este público permite, que é o que cada curso significava antes de esta pergunta ser feita.
+Guardar para quem é
+Em que idioma é ensinado
+Um só idioma para o curso inteiro. Aparece na página do curso e no filtro do catálogo. Não traduz nada: o curso mantém-se no idioma em que o ensina.
+Idioma
+Esta escrita lê-se da direita para a esquerda. Os títulos e as descrições são dispostos de acordo com o próprio texto, pelo que aparecem no sentido certo sem que altere nada.
+Guardar o idioma
+Não foi possível ler a lista de idiomas agora, pelo que o idioma não pode ser alterado aqui. Volte a carregar a página.
+Matérias
+É assim que os alunos encontram o curso. Escolha pelo menos uma: um curso sem matéria não aparece em nenhuma.
+Subdivisões
+Guardar as matérias
+Estão fixas, porque esta versão já não é um rascunho. Matérias em que está classificada: {count}
+Esta versão não tem matérias e já não é um rascunho, pelo que não pode ser classificada em nenhuma. Uma nova versão é a forma de o corrigir.
+Não foi possível ler as matérias agora. Volte a carregar a página.
+O que significa terminar isto
+Um certificado é o registo de que um aluno identificado pelo nome terminou esta versão deste curso. É emitido pela equipa uma única vez, não pode ser editado depois, e quem tiver o seu número pode verificá-lo sem iniciar sessão.
+Os alunos que terminam esta versão obtêm um certificado
+Modelo em que é impresso
+Um nome, guardado com o certificado. Diz que modelo foi usado, pelo que uma mudança de modelo mais tarde não reescreve os certificados já entregues.
+Esta versão está publicada e congelada. Uma nova versão é a forma de alterar o que um curso promete.
+Esta versão foi enviada para revisão. O que promete faz parte do que está a ser revisto.
+Esta versão está retirada. O que promete já não pode ser alterado.
+Guardar o que promete
+Não foi possível ler agora o que esta versão promete. Volte a carregar a página.
+Versões rejeitadas
+Uma rejeição não é definitiva. Se a revisão deixou escapar alguma coisa, recorra: decidirá alguém que não o revisor que a rejeitou.
+Não foi possível ler agora se alguma versão foi rejeitada. Volte a carregar a página.
+Uma versão sem número registado
+Tipo de revisão: {scope}
+Técnica
+Erudita
+Decidido em: {day}
+O que o revisor escreveu: {reason}
+Foi apresentado um recurso, que aguarda decisão.
+Recorrer desta rejeição
+Recurso da rejeição
+Diga o que a revisão deixou escapar. Decidirá alguém que não o revisor que a rejeitou: ninguém decide sobre a sua própria decisão.
+De que está a recorrer?
+A citação está na segunda nota de rodapé; a redação corresponde à edição de Medina
+Apresentar o recurso
+Cancelar
+Guardado. É isto que os alunos veem ao chegar ao curso.
+Guardado. É isto que um aluno lê antes de abrir o curso.
+Guardado. Matérias em que está classificada: {count}
+Guardado. Pode ser dado um certificado aos alunos que terminam esta versão.
+Guardado. Esta versão já não promete um certificado.
+Nada mudou: já dizia isto.
+O recurso foi apresentado. Decidirá alguém que não o revisor que a rejeitou.
+Inicie sessão de novo primeiro.
+Só o autor deste curso pode fazer isso. Nada foi alterado.
+Isso já não existe. Volte a carregar a página.
+Essa versão já não pode ser alterada aqui, porque já não é um rascunho. Nada foi alterado. Volte a carregar a página para ver em que ponto está.
+Escolha alunos jovens, adultos ou ambos.
+Uma das idades assinaladas não é uma que esse público possa ter. Retire a marca, ou altere para quem é o curso.
+Escolha um idioma da lista. Se o que escolheu já lá não estiver, volte a carregar a página.
+Escolha pelo menos uma matéria, ou o curso nunca poderá ser encontrado.
+Uma dessas matérias já não está no registo. Volte a carregar a página e escolha entre as que lá estão.
+Indique o nome do modelo em que o certificado é impresso, com {max} caracteres no máximo.
+Alguém já tem um certificado desta versão, pelo que ela não pode deixar de o prometer. Nada foi alterado.
+Diga de que está a recorrer, com {max} caracteres no máximo.
+Essa decisão não é uma rejeição, pelo que não há nada de que recorrer. Volte a carregar a página.
+Já há um recurso aberto sobre esta decisão.
+Não foi registado. Nada foi alterado.
+Ninguém pode dizer se isso foi guardado. Volte a carregar a página e veja o que ela mostra antes de o fazer uma segunda vez.
+Ver a página pública
+Tarefas
+Turmas
+Aulas em direto
+Relatórios
+Voltar aos meus cursos
+### sw
+Ufundishaji
+Idadi ya matoleo: {count}
+Kozi hii haikuweza kusomwa sasa hivi. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Matoleo ya kozi hii hayakuweza kusomwa sasa hivi, kwa hiyo hakuna chochote chake kinachoonyeshwa. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Kozi hii bado haina toleo, kwa hiyo haina mahali pa kuweka maudhui.
+Hakuna toleo la rasimu. Kuunda moja ndiyo njia ya kufanya mabadiliko bila kugusa kile ambacho wanafunzi tayari wanasoma.
+Fanya mazoezi ya toleo zima
+Kila somo, jinsi mwanafunzi anavyolikuta: kilicho tupu, na kisicho na chochote cha kucheza. Haya ni maelezo, si kizuizi; kuwasilisha bado hufanyika kwenye ukurasa huu.
+Mtaala, uingizaji, rasimu za majaribio na tathmini zilizo hapa chini bado zimeandikwa kwa Kiingereza pekee.
+Mtaala na tathmini havikuweza kusomwa sasa hivi, kwa hiyo havionyeshwi. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Kabla hili halijachapishwa
+Kile ambacho toleo hili linahitaji kabla ya kuchapishwa hakikuweza kusomwa sasa hivi. Pakia ukurasa upya.
+Toleo: {number}
+Inahifadhi…
+Hii ni kwa ajili ya nani
+Kozi inasimama kwenye rafu ipi, na umri uliomo ndani yake. Kila badiliko hurekodiwa kwa jina lako, kwa hiyo jibu la “nani aliamua hili?” daima ni mtu.
+Wanafunzi wadogo
+Chini ya miaka {max}. Huonekana nyuma ya mlango wa wanafunzi wadogo.
+Watu wazima
+Miaka {min} na zaidi. Huonekana nyuma ya mlango wa watu wazima.
+Wote wawili
+Imeandikwa ifundishwe kwa yeyote kati yao. Huonekana nyuma ya milango yote miwili.
+Umri
+Kutochagua chochote kunamaanisha kila umri ambao hadhira hii inaruhusu, na ndivyo kila kozi ilivyomaanisha kabla swali hili halijaulizwa.
+Hifadhi ni kwa ajili ya nani
+Inafundishwa kwa lugha gani
+Lugha moja kwa kozi nzima. Huonekana kwenye ukurasa wa kozi na kwenye kichujio cha orodha ya kozi. Haitafsiri chochote: kozi hubaki katika lugha unayoifundishia.
+Lugha
+Maandishi haya husomwa kutoka kulia kwenda kushoto. Vichwa na maelezo hupangwa kufuata maandishi yenyewe, kwa hiyo huonekana upande sahihi bila wewe kubadilisha chochote.
+Hifadhi lugha
+Orodha ya lugha haikuweza kusomwa sasa hivi, kwa hiyo lugha haiwezi kubadilishwa hapa. Pakia ukurasa upya.
+Masomo
+Hivi ndivyo wanafunzi wanavyoipata kozi. Chagua angalau moja: kozi isiyo na somo haionekani chini ya somo lolote.
+Vijitawi
+Hifadhi masomo
+Haya hayabadiliki, kwa sababu toleo hili si rasimu tena. Masomo ambayo limewekwa chini yake: {count}
+Toleo hili halina masomo na si rasimu tena, kwa hiyo haliwezi kuwekwa chini ya somo lolote. Toleo jipya ndiyo njia ya kurekebisha hilo.
+Masomo hayakuweza kusomwa sasa hivi. Pakia ukurasa upya.
+Kumaliza hili kunamaanisha nini
+Cheti ni rekodi kwamba mwanafunzi aliyetajwa kwa jina alimaliza toleo hili la kozi hii. Hutolewa na wafanyakazi mara moja, hakiwezi kuhaririwa baadaye, na yeyote aliye na namba yake anaweza kukihakiki bila kuingia.
+Wanafunzi wanaomaliza toleo hili hupata cheti
+Muundo ambao kinachapishwa juu yake
+Jina, linalohifadhiwa pamoja na cheti. Linasema ni muundo upi uliotumika, ili badiliko la muundo baadaye lisiandike upya vyeti vilivyokwisha kutolewa.
+Toleo hili limechapishwa na limefungwa. Toleo jipya ndiyo njia ya kubadilisha kile ambacho kozi inaahidi.
+Toleo hili limetumwa kwa ukaguzi. Kile linachoahidi ni sehemu ya kinachokaguliwa.
+Toleo hili limestaafishwa. Kile linachoahidi hakiwezi kubadilishwa.
+Hifadhi kile linachoahidi
+Kile ambacho toleo hili linaahidi hakikuweza kusomwa sasa hivi. Pakia ukurasa upya.
+Matoleo yaliyokataliwa
+Kukataliwa si mwisho. Ikiwa ukaguzi ulikosa jambo, kata rufaa: mtu mwingine asiye mkaguzi aliyelikataa ndiye atakayeamua.
+Kama toleo lilikataliwa hakukuweza kusomwa sasa hivi. Pakia ukurasa upya.
+Toleo lisilo na namba iliyorekodiwa
+Aina ya ukaguzi: {scope}
+Kiufundi
+Kielimu
+Iliamuliwa tarehe: {day}
+Alichoandika mkaguzi: {reason}
+Rufaa imewasilishwa na inasubiri uamuzi.
+Kata rufaa dhidi ya kukataliwa huku
+Rufaa dhidi ya kukataliwa
+Sema ukaguzi ulikosa nini. Mtu mwingine asiye mkaguzi aliyelikataa ndiye atakayeamua: hakuna anayehukumu uamuzi wake mwenyewe.
+Unakata rufaa kuhusu nini?
+Nukuu iko kwenye tanbihi ya pili; maneno yanalingana na chapa ya Madina
+Wasilisha rufaa
+Ghairi
+Imehifadhiwa. Hiki ndicho wanafunzi wanachoona wanapofika kwenye kozi.
+Imehifadhiwa. Hiki ndicho mwanafunzi anachosoma kabla ya kufungua kozi.
+Imehifadhiwa. Masomo ambayo limewekwa chini yake: {count}
+Imehifadhiwa. Wanafunzi wanaomaliza toleo hili wanaweza kupewa cheti.
+Imehifadhiwa. Toleo hili haliahidi cheti tena.
+Hakuna kilichobadilika: tayari ilisema hivi.
+Rufaa imewasilishwa. Mtu mwingine asiye mkaguzi aliyelikataa ndiye atakayeamua.
+Ingia tena kwanza.
+Ni mwandishi wa kozi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.
+Hicho hakipo tena. Pakia ukurasa upya.
+Toleo hilo haliwezi kubadilishwa hapa tena, kwa sababu si rasimu tena. Hakuna kilichobadilishwa. Pakia ukurasa upya uone lilipofikia.
+Chagua wanafunzi wadogo, watu wazima, au wote wawili.
+Mojawapo ya umri uliochaguliwa si umri ambao hadhira hiyo inaweza kuwa nao. Uondoe, au badilisha kozi ni kwa ajili ya nani.
+Chagua lugha kutoka kwenye orodha. Ikiwa uliyochagua imeondoka humo, pakia ukurasa upya.
+Chagua angalau somo moja, la sivyo kozi haitapatikana kamwe.
+Mojawapo ya masomo hayo halipo tena kwenye rejista. Pakia ukurasa upya uchague kati ya yaliyopo.
+Taja muundo ambao cheti kinachapishwa juu yake, kwa herufi zisizozidi {max}.
+Tayari kuna mtu aliye na cheti cha toleo hili, kwa hiyo haliwezi kuacha kukiahidi. Hakuna kilichobadilishwa.
+Sema unakata rufaa kuhusu nini, kwa herufi zisizozidi {max}.
+Uamuzi huo si wa kukataa, kwa hiyo hakuna cha kukatia rufaa. Pakia ukurasa upya.
+Tayari kuna rufaa iliyo wazi kuhusu uamuzi huu.
+Hilo halikurekodiwa. Hakuna kilichobadilishwa.
+Hakuna anayeweza kusema kama hilo lilihifadhiwa. Pakia ukurasa upya uangalie unachoonyesha kabla ya kulifanya mara ya pili.
+Tazama ukurasa wa umma
+Mazoezi
+Makundi
+Madarasa ya moja kwa moja
+Ripoti
+Rudi kwenye kozi zangu
+### af
+Onderrig
+Aantal weergawes: {count}
+Hierdie kursus kon nie nou gelees word nie. Niks is verander nie. Laai die bladsy weer.
+Die weergawes van hierdie kursus kon nie nou gelees word nie, dus word niks daarvan gewys nie. Niks is verander nie. Laai die bladsy weer.
+Hierdie kursus het nog geen weergawe nie, dus het dit nêrens om inhoud te hou nie.
+Daar is geen konsepweergawe nie. Om een te skep is hoe jy veranderinge maak sonder om aan te raak wat leerders reeds bestudeer.
+Oefen die hele weergawe
+Elke les, soos ’n leerder dit teëkom: wat leeg is, en wat niks het om te speel nie. Dit is notas en nie ’n hek nie; indiening word steeds op hierdie bladsy gedoen.
+Die kurrikulum, die invoer, die vasvrakonsepte en die assesserings hieronder is nog net in Engels geskryf.
+Die kurrikulum en die assesserings kon nie nou gelees word nie, dus word hulle nie gewys nie. Niks is verander nie. Laai die bladsy weer.
+Voordat dit gepubliseer kan word
+Wat hierdie weergawe nodig het voordat dit gepubliseer kan word, kon nie nou gelees word nie. Laai die bladsy weer.
+Weergawe: {number}
+Stoor tans…
+Vir wie dit is
+Op watter rak die kursus staan, en die ouderdomme daarin. Elke verandering word teen jou naam aangeteken, dus is die antwoord op “wie het dit besluit?” altyd ’n mens.
+Jong leerders
+Onder {max}. Verskyn agter die jong leerders se deur.
+Volwassenes
+{min} en ouer. Verskyn agter die volwassenes se deur.
+Albei
+Geskryf om vir enigeen van die twee aangebied te word. Verskyn agter albei deure.
+Ouderdomme
+Niks gemerk nie beteken elke ouderdom wat hierdie gehoor toelaat, en dit is wat elke kursus beteken het voordat hierdie vraag gevra is.
+Stoor vir wie dit is
+In watter taal dit aangebied word
+Een taal vir die hele kursus. Dit verskyn op die kursusbladsy en in die katalogusfilter. Dit vertaal niks nie: die kursus bly in die taal waarin jy dit aanbied.
+Taal
+Hierdie skrif word van regs na links gelees. Titels en beskrywings word volgens die teks self uitgelê, dus vertoon hulle in die regte rigting sonder dat jy iets verander.
+Stoor die taal
+Die lys tale kon nie nou gelees word nie, dus kan die taal nie hier verander word nie. Laai die bladsy weer.
+Vakke
+Dit is hoe leerders die kursus vind. Kies ten minste een: ’n kursus sonder ’n vak verskyn nooit onder enige vak nie.
+Onderafdelings
+Stoor die vakke
+Hulle is vas, omdat hierdie weergawe nie meer ’n konsep is nie. Vakke waaronder dit geplaas is: {count}
+Hierdie weergawe het geen vakke nie en is nie meer ’n konsep nie, dus kan dit onder geen vak geplaas word nie. ’n Nuwe weergawe is hoe dit reggestel word.
+Die vakke kon nie nou gelees word nie. Laai die bladsy weer.
+Wat dit beteken om dit te voltooi
+’n Sertifikaat is ’n rekord dat ’n genoemde leerder hierdie weergawe van hierdie kursus voltooi het. Dit word een keer deur personeel uitgereik, kan nie daarna gewysig word nie, en enigeen wat die nommer het, kan dit nagaan sonder om aan te meld.
+Leerders wat hierdie weergawe voltooi, verdien ’n sertifikaat
+Ontwerp waarop dit gedruk word
+’n Naam, wat saam met die sertifikaat gehou word. Dit sê watter ontwerp gebruik is, sodat ’n latere verandering van ontwerp nie sertifikate wat reeds gegee is, herskryf nie.
+Hierdie weergawe is gepubliseer en gevries. ’n Nuwe weergawe is hoe jy verander wat ’n kursus belowe.
+Hierdie weergawe is vir beoordeling gestuur. Wat dit belowe, is deel van wat beoordeel word.
+Hierdie weergawe is afgetree. Wat dit belowe, kan nie verander word nie.
+Stoor wat dit belowe
+Wat hierdie weergawe belowe, kon nie nou gelees word nie. Laai die bladsy weer.
+Verwerpte weergawes
+’n Verwerping is nie finaal nie. As die beoordeling iets misgekyk het, appelleer daarteen: iemand anders as die beoordelaar wat dit verwerp het, sal besluit.
+Of ’n weergawe verwerp is, kon nie nou gelees word nie. Laai die bladsy weer.
+’n Weergawe sonder ’n aangetekende nommer
+Soort beoordeling: {scope}
+Tegnies
+Geleerd
+Besluit op: {day}
+Wat die beoordelaar geskryf het: {reason}
+’n Appèl is ingedien en wag op ’n besluit.
+Appelleer teen hierdie verwerping
+Appèl teen die verwerping
+Sê wat die beoordeling misgekyk het. Iemand anders as die beoordelaar wat dit verwerp het, sal besluit: niemand beslis oor sy eie besluit nie.
+Waarteen appelleer jy?
+Die aanhaling is in die tweede voetnoot; die bewoording stem ooreen met die Madina-uitgawe
+Dien die appèl in
+Kanselleer
+Gestoor. Dit is wat leerders sien wanneer hulle by die kursus aankom.
+Gestoor. Dit is wat ’n leerder lees voordat die kursus oopgemaak word.
+Gestoor. Vakke waaronder dit geplaas is: {count}
+Gestoor. Leerders wat hierdie weergawe voltooi, kan ’n sertifikaat kry.
+Gestoor. Hierdie weergawe belowe nie meer ’n sertifikaat nie.
+Niks het verander nie: dit het dit reeds gesê.
+Die appèl is ingedien. Iemand anders as die beoordelaar wat dit verwerp het, sal besluit.
+Meld eers weer aan.
+Net die outeur van hierdie kursus kan dit doen. Niks is verander nie.
+Dit bestaan nie meer nie. Laai die bladsy weer.
+Daardie weergawe kan nie meer hier verander word nie, omdat dit nie meer ’n konsep is nie. Niks is verander nie. Laai die bladsy weer om te sien waar dit staan.
+Kies jong leerders, volwassenes, of albei.
+Een van die gemerkte ouderdomme is nie een wat daardie gehoor kan hê nie. Ontmerk dit, of verander vir wie die kursus is.
+Kies ’n taal uit die lys. As die een wat jy gekies het daaruit verdwyn het, laai die bladsy weer.
+Kies ten minste een vak, anders kan die kursus nooit gevind word nie.
+Een van daardie vakke is nie meer in die register nie. Laai die bladsy weer en kies uit wat daar is.
+Noem die ontwerp waarop die sertifikaat gedruk word, in hoogstens {max} karakters.
+Iemand hou reeds ’n sertifikaat van hierdie weergawe, dus kan dit nie ophou om een te belowe nie. Niks is verander nie.
+Sê waarteen jy appelleer, in hoogstens {max} karakters.
+Daardie besluit is nie ’n verwerping nie, dus is daar niks om teen te appelleer nie. Laai die bladsy weer.
+’n Appèl oor hierdie besluit is reeds oop.
+Dit is nie aangeteken nie. Niks is verander nie.
+Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys voordat jy dit ’n tweede keer doen.
+Bekyk die openbare bladsy
+Opdragte
+Groepe
+Regstreekse klasse
+Verslae
+Terug na my kursusse
+### zh-hans
+教学
+版本数：{count}
+现在无法读取这门课程。没有任何更改。请重新加载页面。
+现在无法读取这门课程的版本，因此不显示其中任何内容。没有任何更改。请重新加载页面。
+这门课程还没有版本，因此没有地方存放内容。
+没有草稿版本。创建一个草稿，就可以在不影响学习者正在学习的内容的情况下进行修改。
+预演整个版本
+每一课时，按学习者看到的样子呈现：哪些是空的，哪些没有可播放的内容。这些是提示，不是关卡；提交仍在本页进行。
+下面的课程大纲、导入、小测验草稿和测评仍然只有英文。
+现在无法读取课程大纲和测评，因此不予显示。没有任何更改。请重新加载页面。
+发布之前
+现在无法读取这个版本在发布前还需要什么。请重新加载页面。
+版本：{number}
+正在保存…
+面向谁
+课程放在哪个书架上，以及其中的年龄段。每次更改都记在你的名下，因此“这是谁决定的？”的答案始终是一个人。
+少年学习者
+{max} 岁以下。显示在少年学习者的门后。
+成人
+{min} 岁及以上。显示在成人的门后。
+两者
+为两者都可教授而编写。显示在两扇门后。
+年龄
+什么都不勾选，表示这类受众允许的所有年龄，这也是提出这个问题之前每门课程的含义。
+保存面向谁
+用什么语言教授
+整门课程使用一种语言。它显示在课程页面和课程目录的筛选中。它不翻译任何内容：课程保持你教授时所用的语言。
+语言
+这种文字从右向左阅读。标题和简介按文字本身排版，因此无需你做任何更改就会以正确的方向显示。
+保存语言
+现在无法读取语言列表，因此不能在这里更改语言。请重新加载页面。
+学科
+学习者就是这样找到课程的。至少选择一个：没有学科的课程不会出现在任何学科之下。
+细分
+保存学科
+这些已固定，因为这个版本不再是草稿。它归入的学科数：{count}
+这个版本没有学科，也不再是草稿，因此无法归入任何学科。解决办法是创建新版本。
+现在无法读取学科。请重新加载页面。
+完成它意味着什么
+证书是一份记录，表明具名的学习者完成了这门课程的这个版本。它由工作人员签发一次，之后不能修改，任何持有其编号的人无需登录即可核验。
+完成这个版本的学习者可获得证书
+证书所用的设计
+一个名称，与证书一同保存。它说明使用了哪种设计，这样以后更换设计也不会改写已经颁发的证书。
+这个版本已发布并冻结。要更改课程的承诺，需要创建新版本。
+这个版本已送交审阅。它的承诺是审阅内容的一部分。
+这个版本已停用。它的承诺不能更改。
+保存它的承诺
+现在无法读取这个版本的承诺。请重新加载页面。
+被否决的版本
+否决并非最终结果。如果审阅遗漏了什么，请提出申诉：将由否决它的审阅者以外的人来决定。
+现在无法读取是否有版本被否决。请重新加载页面。
+未记录编号的版本
+审阅类型：{scope}
+技术
+学术
+决定日期：{day}
+审阅者所写：{reason}
+申诉已提交，正在等待决定。
+对这次否决提出申诉
+对否决的申诉
+请说明审阅遗漏了什么。将由否决它的审阅者以外的人来决定：没有人裁定自己的决定。
+你要申诉什么？
+引文在第二条脚注中；措辞与麦地那版一致
+提交申诉
+取消
+已保存。这就是学习者来到课程时看到的内容。
+已保存。这就是学习者打开课程前读到的内容。
+已保存。它归入的学科数：{count}
+已保存。完成这个版本的学习者可以获发证书。
+已保存。这个版本不再承诺证书。
+没有任何变化：原本就是这样。
+申诉已提交。将由否决它的审阅者以外的人来决定。
+请先重新登录。
+只有这门课程的作者才能这样做。没有任何更改。
+它已不存在。请重新加载页面。
+那个版本已不能在这里更改，因为它不再是草稿。没有任何更改。请重新加载页面查看它的状态。
+请选择少年学习者、成人，或两者。
+勾选的年龄中有一个不属于该受众。请取消勾选，或更改课程面向谁。
+请从列表中选择一种语言。如果你选的语言已从列表中消失，请重新加载页面。
+请至少选择一个学科，否则课程永远无法被找到。
+其中一个学科已不在登记册中。请重新加载页面，并从现有的学科中选择。
+请填写证书所用设计的名称，最多 {max} 个字符。
+已有人持有这个版本的证书，因此它不能停止承诺证书。没有任何更改。
+请说明你要申诉什么，最多 {max} 个字符。
+那项决定不是否决，因此没有可申诉的内容。请重新加载页面。
+针对这项决定的申诉已在处理中。
+未记录。没有任何更改。
+没有人能确定那是否已保存。请重新加载页面，先看它显示什么，再做第二次。
+查看公开页面
+作业
+班组
+直播课
+报告
+返回我的课程
+### zh-hant
+教學
+版本數：{count}
+現在無法讀取這門課程。沒有任何變更。請重新載入頁面。
+現在無法讀取這門課程的版本，因此不顯示其中任何內容。沒有任何變更。請重新載入頁面。
+這門課程還沒有版本，因此沒有地方存放內容。
+沒有草稿版本。建立一個草稿，就可以在不影響學習者正在學習的內容的情況下進行修改。
+預演整個版本
+每一課堂，按學習者看到的樣子呈現：哪些是空的，哪些沒有可播放的內容。這些是提示，不是關卡；提交仍在本頁進行。
+下面的課程大綱、匯入、小測驗草稿和測驗仍然只有英文。
+現在無法讀取課程大綱和測驗，因此不予顯示。沒有任何變更。請重新載入頁面。
+發布之前
+現在無法讀取這個版本在發布前還需要什麼。請重新載入頁面。
+版本：{number}
+正在儲存…
+對象是誰
+課程放在哪個書架上，以及其中的年齡層。每次變更都記在你的名下，因此「這是誰決定的？」的答案始終是一個人。
+青少年學習者
+{max} 歲以下。顯示在青少年學習者的門後。
+成人
+{min} 歲及以上。顯示在成人的門後。
+兩者
+為兩者都可教授而編寫。顯示在兩扇門後。
+年齡
+什麼都不勾選，表示這類對象允許的所有年齡，這也是提出這個問題之前每門課程的含義。
+儲存對象是誰
+用什麼語言教授
+整門課程使用一種語言。它顯示在課程頁面和課程目錄的篩選中。它不翻譯任何內容：課程保持你教授時所用的語言。
+語言
+這種文字從右向左閱讀。標題和簡介按文字本身排版，因此無需你做任何變更就會以正確的方向顯示。
+儲存語言
+現在無法讀取語言清單，因此不能在這裡變更語言。請重新載入頁面。
+學科
+學習者就是這樣找到課程的。至少選擇一個：沒有學科的課程不會出現在任何學科之下。
+細分
+儲存學科
+這些已固定，因為這個版本不再是草稿。它歸入的學科數：{count}
+這個版本沒有學科，也不再是草稿，因此無法歸入任何學科。解決辦法是建立新版本。
+現在無法讀取學科。請重新載入頁面。
+完成它代表什麼
+證書是一份紀錄，表明具名的學習者完成了這門課程的這個版本。它由工作人員簽發一次，之後不能修改，任何持有其編號的人無需登入即可查驗。
+完成這個版本的學習者可獲得證書
+證書所用的設計
+一個名稱，與證書一同保存。它說明使用了哪種設計，這樣以後更換設計也不會改寫已經頒發的證書。
+這個版本已發布並凍結。要變更課程的承諾，需要建立新版本。
+這個版本已送交審閱。它的承諾是審閱內容的一部分。
+這個版本已停用。它的承諾不能變更。
+儲存它的承諾
+現在無法讀取這個版本的承諾。請重新載入頁面。
+被否決的版本
+否決並非最終結果。如果審閱遺漏了什麼，請提出申訴：將由否決它的審閱者以外的人來決定。
+現在無法讀取是否有版本被否決。請重新載入頁面。
+未記錄編號的版本
+審閱類型：{scope}
+技術
+學術
+決定日期：{day}
+審閱者所寫：{reason}
+申訴已提交，正在等待決定。
+對這次否決提出申訴
+對否決的申訴
+請說明審閱遺漏了什麼。將由否決它的審閱者以外的人來決定：沒有人裁定自己的決定。
+你要申訴什麼？
+引文在第二條註腳中；措辭與麥地那版一致
+提交申訴
+取消
+已儲存。這就是學習者來到課程時看到的內容。
+已儲存。這就是學習者開啟課程前讀到的內容。
+已儲存。它歸入的學科數：{count}
+已儲存。完成這個版本的學習者可以獲發證書。
+已儲存。這個版本不再承諾證書。
+沒有任何變化：原本就是這樣。
+申訴已提交。將由否決它的審閱者以外的人來決定。
+請先重新登入。
+只有這門課程的作者才能這樣做。沒有任何變更。
+它已不存在。請重新載入頁面。
+那個版本已不能在這裡變更，因為它不再是草稿。沒有任何變更。請重新載入頁面查看它的狀態。
+請選擇青少年學習者、成人，或兩者。
+勾選的年齡中有一個不屬於該對象。請取消勾選，或變更課程的對象。
+請從清單中選擇一種語言。如果你選的語言已從清單中消失，請重新載入頁面。
+請至少選擇一個學科，否則課程永遠無法被找到。
+其中一個學科已不在登記冊中。請重新載入頁面，並從現有的學科中選擇。
+請填寫證書所用設計的名稱，最多 {max} 個字元。
+已有人持有這個版本的證書，因此它不能停止承諾證書。沒有任何變更。
+請說明你要申訴什麼，最多 {max} 個字元。
+那項決定不是否決，因此沒有可申訴的內容。請重新載入頁面。
+針對這項決定的申訴已在處理中。
+未記錄。沒有任何變更。
+沒有人能確定那是否已儲存。請重新載入頁面，先看它顯示什麼，再做第二次。
+查看公開頁面
+作業
+班組
+直播課
+報告
+返回我的課程
+### vi
+Giảng dạy
+Số phiên bản: {count}
+Hiện chưa đọc được khoá học này. Không có gì bị thay đổi. Hãy tải lại trang.
+Hiện chưa đọc được các phiên bản của khoá học này, nên không phần nào của nó được hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
+Khoá học này chưa có phiên bản nào, nên chưa có chỗ để chứa nội dung.
+Không có phiên bản nháp. Tạo một bản nháp là cách để bạn thay đổi mà không đụng tới những gì học viên đang học.
+Diễn tập toàn bộ phiên bản
+Từng bài học, đúng như học viên gặp: cái gì còn trống, và cái gì không có gì để phát. Đây là ghi chú, không phải rào chắn; việc gửi duyệt vẫn thực hiện ở trang này.
+Chương trình học, phần nhập, các bản nháp bài kiểm tra ngắn và bài đánh giá bên dưới hiện vẫn chỉ được viết bằng tiếng Anh.
+Hiện chưa đọc được chương trình học và bài đánh giá, nên chúng không được hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
+Trước khi có thể xuất bản
+Hiện chưa đọc được phiên bản này cần gì trước khi có thể xuất bản. Hãy tải lại trang.
+Phiên bản: {number}
+Đang lưu…
+Dành cho ai
+Khoá học đứng trên kệ nào, và các độ tuổi trong đó. Mỗi thay đổi đều được ghi lại theo tên bạn, nên câu trả lời cho “ai đã quyết định việc này?” luôn là một con người.
+Học viên nhỏ tuổi
+Dưới {max} tuổi. Xuất hiện sau cánh cửa của học viên nhỏ tuổi.
+Người lớn
+Từ {min} tuổi trở lên. Xuất hiện sau cánh cửa của người lớn.
+Cả hai
+Được viết để dạy cho cả hai nhóm. Xuất hiện sau cả hai cánh cửa.
+Độ tuổi
+Không đánh dấu gì có nghĩa là mọi độ tuổi mà nhóm đối tượng này cho phép, và đó cũng là ý nghĩa của mọi khoá học trước khi câu hỏi này được đặt ra.
+Lưu khoá học dành cho ai
+Được dạy bằng ngôn ngữ nào
+Một ngôn ngữ cho toàn bộ khoá học. Nó xuất hiện trên trang khoá học và trong bộ lọc của danh mục khoá học. Nó không dịch gì cả: khoá học vẫn ở ngôn ngữ mà bạn dùng để dạy.
+Ngôn ngữ
+Chữ viết này đọc từ phải sang trái. Tiêu đề và phần mô tả được sắp theo chính văn bản, nên chúng hiển thị đúng chiều mà bạn không cần thay đổi gì.
+Lưu ngôn ngữ
+Hiện chưa đọc được danh sách ngôn ngữ, nên không thể đổi ngôn ngữ ở đây. Hãy tải lại trang.
+Môn học
+Đây là cách học viên tìm thấy khoá học. Hãy chọn ít nhất một môn: khoá học không có môn học sẽ không xuất hiện dưới môn nào.
+Phân nhánh
+Lưu môn học
+Các môn này đã cố định, vì phiên bản này không còn là bản nháp. Số môn học mà nó được xếp vào: {count}
+Phiên bản này không có môn học và không còn là bản nháp, nên không thể xếp vào môn nào. Cách khắc phục là tạo một phiên bản mới.
+Hiện chưa đọc được các môn học. Hãy tải lại trang.
+Hoàn thành khoá này có ý nghĩa gì
+Chứng chỉ là bản ghi rằng một học viên có tên cụ thể đã hoàn thành phiên bản này của khoá học này. Nó do nhân viên cấp một lần, không thể sửa sau đó, và bất kỳ ai có số của nó đều có thể kiểm tra mà không cần đăng nhập.
+Học viên hoàn thành phiên bản này sẽ nhận chứng chỉ
+Mẫu thiết kế dùng để in
+Một cái tên, được lưu cùng chứng chỉ. Nó cho biết mẫu thiết kế nào đã được dùng, để việc đổi mẫu sau này không viết lại các chứng chỉ đã cấp.
+Phiên bản này đã xuất bản và bị đóng băng. Tạo phiên bản mới là cách để thay đổi điều mà khoá học cam kết.
+Phiên bản này đã được gửi đi duyệt. Điều nó cam kết là một phần của nội dung đang được duyệt.
+Phiên bản này đã ngừng sử dụng. Điều nó cam kết không thể thay đổi.
+Lưu điều nó cam kết
+Hiện chưa đọc được điều mà phiên bản này cam kết. Hãy tải lại trang.
+Các phiên bản bị bác bỏ
+Việc bác bỏ chưa phải là cuối cùng. Nếu việc duyệt đã bỏ sót điều gì, hãy khiếu nại: một người khác với người duyệt đã bác bỏ sẽ quyết định.
+Hiện chưa đọc được liệu có phiên bản nào bị bác bỏ hay không. Hãy tải lại trang.
+Một phiên bản không được ghi số
+Loại duyệt: {scope}
+Kỹ thuật
+Học thuật
+Ngày quyết định: {day}
+Điều người duyệt đã viết: {reason}
+Một khiếu nại đã được nộp và đang chờ quyết định.
+Khiếu nại việc bác bỏ này
+Khiếu nại việc bác bỏ
+Hãy nói việc duyệt đã bỏ sót điều gì. Một người khác với người duyệt đã bác bỏ sẽ quyết định: không ai phán xét quyết định của chính mình.
+Bạn khiếu nại điều gì?
+Trích dẫn nằm ở chú thích thứ hai; câu chữ khớp với ấn bản Madinah
+Nộp khiếu nại
+Huỷ
+Đã lưu. Đây là điều học viên thấy khi đến với khoá học.
+Đã lưu. Đây là điều học viên đọc trước khi mở khoá học.
+Đã lưu. Số môn học mà nó được xếp vào: {count}
+Đã lưu. Học viên hoàn thành phiên bản này có thể được cấp chứng chỉ.
+Đã lưu. Phiên bản này không còn cam kết cấp chứng chỉ.
+Không có gì thay đổi: nó vốn đã như vậy.
+Khiếu nại đã được nộp. Một người khác với người duyệt đã bác bỏ sẽ quyết định.
+Hãy đăng nhập lại trước.
+Chỉ tác giả của khoá học này mới làm được việc đó. Không có gì bị thay đổi.
+Mục đó không còn nữa. Hãy tải lại trang.
+Không thể thay đổi phiên bản đó ở đây nữa, vì nó không còn là bản nháp. Không có gì bị thay đổi. Hãy tải lại trang để xem nó đang ở trạng thái nào.
+Hãy chọn học viên nhỏ tuổi, người lớn, hoặc cả hai.
+Một trong các độ tuổi đã đánh dấu không phải là độ tuổi mà nhóm đối tượng đó có thể có. Hãy bỏ đánh dấu, hoặc đổi khoá học dành cho ai.
+Hãy chọn một ngôn ngữ trong danh sách. Nếu ngôn ngữ bạn chọn đã không còn trong đó, hãy tải lại trang.
+Hãy chọn ít nhất một môn học, nếu không sẽ không bao giờ tìm thấy khoá học.
+Một trong các môn học đó không còn trong sổ đăng ký. Hãy tải lại trang và chọn trong những môn hiện có.
+Hãy ghi tên mẫu thiết kế dùng để in chứng chỉ, tối đa {max} ký tự.
+Đã có người giữ chứng chỉ của phiên bản này, nên nó không thể ngừng cam kết cấp chứng chỉ. Không có gì bị thay đổi.
+Hãy nói bạn khiếu nại điều gì, tối đa {max} ký tự.
+Quyết định đó không phải là bác bỏ, nên không có gì để khiếu nại. Hãy tải lại trang.
+Đã có một khiếu nại đang mở về quyết định này.
+Việc đó chưa được ghi lại. Không có gì bị thay đổi.
+Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải lại trang và xem nó hiển thị gì trước khi làm lần thứ hai.
+Xem trang công khai
+Bài tập
+Nhóm lớp
+Lớp học trực tiếp
+Báo cáo
+Quay lại khoá học của tôi
+### th
+การสอน
+จำนวนฉบับ: {count}
+ตอนนี้ยังอ่านหลักสูตรนี้ไม่ได้ ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+ตอนนี้ยังอ่านฉบับต่าง ๆ ของหลักสูตรนี้ไม่ได้ จึงไม่แสดงส่วนใดของหลักสูตร ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+หลักสูตรนี้ยังไม่มีฉบับใดเลย จึงยังไม่มีที่สำหรับเก็บเนื้อหา
+ไม่มีฉบับร่าง การสร้างฉบับร่างคือวิธีแก้ไขโดยไม่แตะสิ่งที่ผู้เรียนกำลังเรียนอยู่
+ซ้อมทั้งฉบับ
+ทุกบทเรียนตามที่ผู้เรียนจะได้พบ: อะไรว่างอยู่ และอะไรไม่มีสิ่งให้เล่น สิ่งเหล่านี้เป็นหมายเหตุ ไม่ใช่ด่านกั้น การส่งยังคงทำที่หน้านี้
+เนื้อหาหลักสูตร การนำเข้า ฉบับร่างแบบทดสอบ และแบบประเมินด้านล่างยังเขียนเป็นภาษาอังกฤษเท่านั้น
+ตอนนี้ยังอ่านเนื้อหาหลักสูตรและแบบประเมินไม่ได้ จึงไม่แสดง ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+ก่อนที่ฉบับนี้จะเผยแพร่ได้
+ตอนนี้ยังอ่านไม่ได้ว่าฉบับนี้ต้องมีอะไรก่อนจะเผยแพร่ได้ โปรดโหลดหน้านี้ใหม่
+ฉบับที่: {number}
+กำลังบันทึก…
+หลักสูตรนี้สำหรับใคร
+หลักสูตรตั้งอยู่บนชั้นใด และช่วงอายุภายในนั้น การเปลี่ยนแปลงทุกครั้งถูกบันทึกไว้ในชื่อของคุณ คำตอบของคำถาม “ใครเป็นคนตัดสินใจเรื่องนี้” จึงเป็นบุคคลเสมอ
+ผู้เรียนวัยเยาว์
+อายุต่ำกว่า {max} ปี ปรากฏหลังประตูของผู้เรียนวัยเยาว์
+ผู้ใหญ่
+อายุ {min} ปีขึ้นไป ปรากฏหลังประตูของผู้ใหญ่
+ทั้งสองกลุ่ม
+เขียนขึ้นเพื่อสอนได้ทั้งสองกลุ่ม ปรากฏหลังประตูทั้งสองบาน
+ช่วงอายุ
+การไม่เลือกอะไรเลยหมายถึงทุกช่วงอายุที่กลุ่มผู้เรียนนี้อนุญาต ซึ่งเป็นความหมายของทุกหลักสูตรก่อนจะมีคำถามนี้
+บันทึกว่าหลักสูตรนี้สำหรับใคร
+สอนเป็นภาษาอะไร
+ภาษาเดียวสำหรับทั้งหลักสูตร ภาษานี้ปรากฏในหน้าหลักสูตรและในตัวกรองของรายการหลักสูตร ภาษานี้ไม่ได้แปลอะไร: หลักสูตรยังคงเป็นภาษาที่คุณใช้สอน
+ภาษา
+อักษรนี้อ่านจากขวาไปซ้าย ชื่อเรื่องและคำอธิบายจัดวางตามตัวข้อความเอง จึงแสดงในทิศทางที่ถูกต้องโดยที่คุณไม่ต้องเปลี่ยนอะไร
+บันทึกภาษา
+ตอนนี้ยังอ่านรายการภาษาไม่ได้ จึงเปลี่ยนภาษาที่นี่ไม่ได้ โปรดโหลดหน้านี้ใหม่
+วิชา
+ผู้เรียนค้นพบหลักสูตรด้วยวิธีนี้ โปรดเลือกอย่างน้อยหนึ่งวิชา: หลักสูตรที่ไม่มีวิชาจะไม่ปรากฏภายใต้วิชาใดเลย
+หมวดย่อย
+บันทึกวิชา
+รายการนี้คงที่แล้ว เพราะฉบับนี้ไม่ใช่ฉบับร่างอีกต่อไป จำนวนวิชาที่ฉบับนี้จัดอยู่: {count}
+ฉบับนี้ไม่มีวิชาและไม่ใช่ฉบับร่างอีกต่อไป จึงจัดไว้ภายใต้วิชาใดไม่ได้ วิธีแก้คือสร้างฉบับใหม่
+ตอนนี้ยังอ่านวิชาไม่ได้ โปรดโหลดหน้านี้ใหม่
+การเรียนจบหลักสูตรนี้หมายถึงอะไร
+ประกาศนียบัตรคือบันทึกว่าผู้เรียนที่ระบุชื่อได้เรียนจบฉบับนี้ของหลักสูตรนี้ เจ้าหน้าที่ออกให้ครั้งเดียว แก้ไขภายหลังไม่ได้ และใครก็ตามที่มีหมายเลขของประกาศนียบัตรสามารถตรวจสอบได้โดยไม่ต้องเข้าสู่ระบบ
+ผู้เรียนที่เรียนจบฉบับนี้จะได้รับประกาศนียบัตร
+แบบที่ใช้พิมพ์
+ชื่อที่เก็บไว้กับประกาศนียบัตร ชื่อนี้บอกว่าใช้แบบใด เพื่อให้การเปลี่ยนแบบในภายหลังไม่เขียนทับประกาศนียบัตรที่มอบไปแล้ว
+ฉบับนี้เผยแพร่แล้วและถูกตรึงไว้ การสร้างฉบับใหม่คือวิธีเปลี่ยนสิ่งที่หลักสูตรสัญญาไว้
+ฉบับนี้ถูกส่งไปตรวจทานแล้ว สิ่งที่ฉบับนี้สัญญาไว้เป็นส่วนหนึ่งของสิ่งที่กำลังตรวจทาน
+ฉบับนี้ถูกปลดระวางแล้ว สิ่งที่ฉบับนี้สัญญาไว้เปลี่ยนไม่ได้
+บันทึกสิ่งที่ฉบับนี้สัญญาไว้
+ตอนนี้ยังอ่านไม่ได้ว่าฉบับนี้สัญญาอะไรไว้ โปรดโหลดหน้านี้ใหม่
+ฉบับที่ไม่อนุมัติ
+การไม่อนุมัติยังไม่ถือเป็นที่สิ้นสุด หากการตรวจทานพลาดบางอย่างไป โปรดอุทธรณ์: ผู้ที่ไม่ใช่ผู้ตรวจทานที่ไม่อนุมัติฉบับนั้นจะเป็นผู้ตัดสิน
+ตอนนี้ยังอ่านไม่ได้ว่ามีฉบับใดไม่ได้รับอนุมัติหรือไม่ โปรดโหลดหน้านี้ใหม่
+ฉบับที่ไม่มีหมายเลขบันทึกไว้
+ประเภทการตรวจทาน: {scope}
+ด้านเทคนิค
+ด้านวิชาการศาสนา
+วันที่ตัดสิน: {day}
+สิ่งที่ผู้ตรวจทานเขียน: {reason}
+มีการยื่นคำอุทธรณ์แล้วและกำลังรอคำตัดสิน
+อุทธรณ์การไม่อนุมัตินี้
+คำอุทธรณ์ต่อการไม่อนุมัติ
+โปรดบอกว่าการตรวจทานพลาดอะไรไป ผู้ที่ไม่ใช่ผู้ตรวจทานที่ไม่อนุมัติฉบับนั้นจะเป็นผู้ตัดสิน: ไม่มีใครตัดสินคำตัดสินของตนเอง
+คุณอุทธรณ์เรื่องอะไร
+ข้อความอ้างอิงอยู่ในเชิงอรรถที่สอง ถ้อยคำตรงกับฉบับพิมพ์มะดีนะฮ์
+ยื่นคำอุทธรณ์
+ยกเลิก
+บันทึกแล้ว นี่คือสิ่งที่ผู้เรียนเห็นเมื่อมาถึงหลักสูตร
+บันทึกแล้ว นี่คือสิ่งที่ผู้เรียนอ่านก่อนเปิดหลักสูตร
+บันทึกแล้ว จำนวนวิชาที่ฉบับนี้จัดอยู่: {count}
+บันทึกแล้ว ผู้เรียนที่เรียนจบฉบับนี้สามารถได้รับประกาศนียบัตร
+บันทึกแล้ว ฉบับนี้ไม่สัญญาว่าจะมีประกาศนียบัตรอีกต่อไป
+ไม่มีอะไรเปลี่ยน: เป็นเช่นนี้อยู่แล้ว
+ยื่นคำอุทธรณ์แล้ว ผู้ที่ไม่ใช่ผู้ตรวจทานที่ไม่อนุมัติฉบับนั้นจะเป็นผู้ตัดสิน
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+มีเพียงผู้เขียนหลักสูตรนี้เท่านั้นที่ทำเช่นนั้นได้ ไม่มีอะไรถูกเปลี่ยน
+สิ่งนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่
+ฉบับนั้นเปลี่ยนที่นี่ไม่ได้อีกแล้ว เพราะไม่ใช่ฉบับร่างอีกต่อไป ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่เพื่อดูว่าฉบับนั้นอยู่ในสถานะใด
+โปรดเลือกผู้เรียนวัยเยาว์ ผู้ใหญ่ หรือทั้งสองกลุ่ม
+ช่วงอายุที่เลือกไว้ช่วงหนึ่งไม่ใช่ช่วงอายุที่กลุ่มผู้เรียนนั้นมีได้ โปรดยกเลิกการเลือก หรือเปลี่ยนว่าหลักสูตรนี้สำหรับใคร
+โปรดเลือกภาษาจากรายการ หากภาษาที่คุณเลือกหายไปจากรายการแล้ว โปรดโหลดหน้านี้ใหม่
+โปรดเลือกอย่างน้อยหนึ่งวิชา มิฉะนั้นจะไม่มีใครค้นพบหลักสูตรนี้ได้เลย
+วิชาหนึ่งในนั้นไม่อยู่ในทะเบียนแล้ว โปรดโหลดหน้านี้ใหม่และเลือกจากที่มีอยู่
+โปรดระบุชื่อแบบที่ใช้พิมพ์ประกาศนียบัตร ไม่เกิน {max} อักขระ
+มีผู้ถือประกาศนียบัตรจากฉบับนี้อยู่แล้ว ฉบับนี้จึงหยุดสัญญาว่าจะมีประกาศนียบัตรไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+โปรดบอกว่าคุณอุทธรณ์เรื่องอะไร ไม่เกิน {max} อักขระ
+คำตัดสินนั้นไม่ใช่การไม่อนุมัติ จึงไม่มีอะไรให้อุทธรณ์ โปรดโหลดหน้านี้ใหม่
+มีคำอุทธรณ์ต่อคำตัดสินนี้เปิดอยู่แล้ว
+ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าหน้านี้แสดงอะไรก่อนทำเป็นครั้งที่สอง
+ดูหน้าสาธารณะ
+งานที่มอบหมาย
+กลุ่มเรียน
+ชั้นเรียนสด
+รายงาน
+กลับไปยังหลักสูตรของฉัน
+### fil
+Pagtuturo
+Bilang ng mga bersyon: {count}
+Hindi mabasa ang kursong ito ngayon. Walang nabago. I-load muli ang pahina.
+Hindi mabasa ang mga bersyon ng kursong ito ngayon, kaya walang ipinapakita mula rito. Walang nabago. I-load muli ang pahina.
+Wala pang bersyon ang kursong ito, kaya wala itong mapaglalagyan ng nilalaman.
+Walang draft na bersyon. Ang paggawa ng isa ang paraan para makapagbago ka nang hindi ginagalaw ang pinag-aaralan na ng mga mag-aaral.
+I-ensayo ang buong bersyon
+Bawat aralin, gaya ng pagdating dito ng mag-aaral: kung ano ang walang laman, at kung ano ang walang mapapatugtog. Mga tala ito at hindi harang; sa pahinang ito pa rin ginagawa ang pagsusumite.
+Ang kurikulum, ang pag-import, ang mga draft ng maikling pagsusulit, at ang mga pagtatasa sa ibaba ay nakasulat pa rin sa Ingles lamang.
+Hindi mabasa ang kurikulum at ang mga pagtatasa ngayon, kaya hindi ipinapakita ang mga ito. Walang nabago. I-load muli ang pahina.
+Bago ito mailathala
+Hindi mabasa ngayon kung ano ang kailangan ng bersyong ito bago ito mailathala. I-load muli ang pahina.
+Bersyon: {number}
+Sine-save…
+Para kanino ito
+Kung saang istante nakatayo ang kurso, at ang mga edad sa loob nito. Bawat pagbabago ay itinatala sa pangalan mo, kaya ang sagot sa “sino ang nagpasya nito?” ay palaging isang tao.
+Mga batang mag-aaral
+Wala pang {max} taong gulang. Lumilitaw sa likod ng pinto ng mga batang mag-aaral.
+Matatanda
+{min} taong gulang pataas. Lumilitaw sa likod ng pinto ng matatanda.
+Pareho
+Isinulat para ituro sa alinman sa dalawa. Lumilitaw sa likod ng dalawang pinto.
+Mga edad
+Ang walang nilagyan ng tsek ay nangangahulugang lahat ng edad na pinapayagan ng audience na ito, at iyon ang kahulugan ng bawat kurso bago itinanong ito.
+I-save kung para kanino ito
+Sa anong wika ito itinuturo
+Isang wika para sa buong kurso. Lumilitaw ito sa pahina ng kurso at sa filter ng katalogo. Wala itong isinasalin: nananatili ang kurso sa wikang ginagamit mo sa pagtuturo nito.
+Wika
+Binabasa ang sulat na ito mula kanan pakaliwa. Inaayos ang mga pamagat at paglalarawan ayon sa mismong teksto, kaya tama ang direksyon ng mga ito nang wala kang binabago.
+I-save ang wika
+Hindi mabasa ang listahan ng mga wika ngayon, kaya hindi mababago rito ang wika. I-load muli ang pahina.
+Mga paksa
+Ganito natatagpuan ng mga mag-aaral ang kurso. Pumili ng kahit isa: ang kursong walang paksa ay hindi lumilitaw sa ilalim ng alinmang paksa.
+Mga sangay
+I-save ang mga paksa
+Nakapirmi na ang mga ito, dahil hindi na draft ang bersyong ito. Mga paksang kinabibilangan nito: {count}
+Walang paksa ang bersyong ito at hindi na ito draft, kaya hindi ito mailalagay sa ilalim ng alinmang paksa. Bagong bersyon ang paraan para maayos iyon.
+Hindi mabasa ang mga paksa ngayon. I-load muli ang pahina.
+Ano ang ibig sabihin ng pagtatapos nito
+Ang sertipiko ay tala na natapos ng isang pinangalanang mag-aaral ang bersyong ito ng kursong ito. Isang beses itong iniisyu ng staff, hindi na mae-edit pagkatapos, at masusuri ito ng sinumang may hawak ng numero nito nang hindi nagsa-sign in.
+Nagkakamit ng sertipiko ang mga mag-aaral na nakatapos ng bersyong ito
+Disenyong pinaglilimbagan nito
+Isang pangalan, na itinatago kasama ng sertipiko. Sinasabi nito kung aling disenyo ang ginamit, para hindi muling maisulat ng pagpapalit ng disenyo sa hinaharap ang mga sertipikong naibigay na.
+Nailathala na at naka-freeze ang bersyong ito. Bagong bersyon ang paraan para mabago ang ipinapangako ng isang kurso.
+Naipadala na ang bersyong ito para sa pagsusuri. Bahagi ng sinusuri ang ipinapangako nito.
+Retirado na ang bersyong ito. Hindi na mababago ang ipinapangako nito.
+I-save ang ipinapangako nito
+Hindi mabasa ngayon kung ano ang ipinapangako ng bersyong ito. I-load muli ang pahina.
+Mga bersyong hindi inaprubahan
+Hindi pinal ang hindi pag-apruba. Kung may nakaligtaan ang pagsusuri, iapela ito: iba sa tagasuring hindi nag-apruba nito ang magpapasya.
+Hindi mabasa ngayon kung may bersyong hindi inaprubahan. I-load muli ang pahina.
+Isang bersyong walang nakatalang numero
+Uri ng pagsusuri: {scope}
+Teknikal
+Pang-iskolar
+Petsa ng pasya: {day}
+Ang isinulat ng tagasuri: {reason}
+May naihain nang apela at naghihintay ito ng pasya.
+Iapela ang hindi pag-aprubang ito
+Apela sa hindi pag-apruba
+Sabihin kung ano ang nakaligtaan ng pagsusuri. Iba sa tagasuring hindi nag-apruba nito ang magpapasya: walang humahatol sa sarili niyang pasya.
+Ano ang iniaapela mo?
+Nasa ikalawang talababa ang sipi; tugma ang pananalita sa edisyon ng Madinah
+Ihain ang apela
+Kanselahin
+Na-save. Ito ang nakikita ng mga mag-aaral pagdating nila sa kurso.
+Na-save. Ito ang binabasa ng mag-aaral bago buksan ang kurso.
+Na-save. Mga paksang kinabibilangan nito: {count}
+Na-save. Maaaring bigyan ng sertipiko ang mga mag-aaral na nakatapos ng bersyong ito.
+Na-save. Hindi na nangangako ng sertipiko ang bersyong ito.
+Walang nagbago: ganito na ang sinasabi nito.
+Naihain na ang apela. Iba sa tagasuring hindi nag-apruba nito ang magpapasya.
+Mag-sign in muna ulit.
+Ang may-akda lamang ng kursong ito ang makagagawa niyan. Walang nabago.
+Wala na iyon. I-load muli ang pahina.
+Hindi na mababago rito ang bersyong iyon, dahil hindi na ito draft. Walang nabago. I-load muli ang pahina para makita kung nasaan na ito.
+Pumili ng mga batang mag-aaral, matatanda, o pareho.
+Isa sa mga edad na may tsek ay hindi maaaring taglayin ng audience na iyon. Alisin ang tsek nito, o baguhin kung para kanino ang kurso.
+Pumili ng wika mula sa listahan. Kung wala na roon ang pinili mo, i-load muli ang pahina.
+Pumili ng kahit isang paksa, kung hindi ay hindi kailanman matatagpuan ang kurso.
+Wala na sa rehistro ang isa sa mga paksang iyon. I-load muli ang pahina at pumili mula sa naroon.
+Pangalanan ang disenyong pinaglilimbagan ng sertipiko, sa hindi hihigit sa {max} character.
+May humahawak na ng sertipiko mula sa bersyong ito, kaya hindi ito maaaring tumigil sa pangangako nito. Walang nabago.
+Sabihin kung ano ang iniaapela mo, sa hindi hihigit sa {max} character.
+Hindi isang hindi pag-apruba ang pasyang iyon, kaya walang maiaapela. I-load muli ang pahina.
+May bukas nang apela tungkol sa pasyang ito.
+Hindi iyon naitala. Walang nabago.
+Walang makapagsasabi kung na-save iyon. I-load muli ang pahina at tingnan kung ano ang ipinapakita nito bago mo gawin sa ikalawang pagkakataon.
+Tingnan ang pampublikong pahina
+Mga takdang-aralin
+Mga pangkat
+Mga live na klase
+Mga ulat
+Bumalik sa aking mga kurso
+### uz
+Oʻqitish
+Versiyalar soni: {count}
+Bu kursni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Bu kursning versiyalarini hozir oʻqib boʻlmadi, shuning uchun undan hech narsa koʻrsatilmayapti. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Bu kursning hali versiyasi yoʻq, shuning uchun mazmunni joylaydigan joyi ham yoʻq.
+Qoralama versiya yoʻq. Uni yaratish — oʻquvchilar hozir oʻrganayotgan narsaga tegmasdan oʻzgartirish kiritish yoʻlidir.
+Butun versiyani mashq qilib koʻrish
+Har bir dars, oʻquvchi uni qanday uchratsa, shunday: nima boʻsh va nimada ijro etiladigan narsa yoʻq. Bular toʻsiq emas, eslatmalar; yuborish hali ham shu sahifada bajariladi.
+Quyidagi oʻquv dasturi, import, qisqa test qoralamalari va baholashlar hozircha faqat ingliz tilida yozilgan.
+Oʻquv dasturi va baholashlarni hozir oʻqib boʻlmadi, shuning uchun ular koʻrsatilmayapti. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Bu nashr etilishidan oldin
+Bu versiyaga nashr etilishidan oldin nima kerakligini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
+Versiya: {number}
+Saqlanmoqda…
+Bu kim uchun
+Kurs qaysi javonda turishi va undagi yoshlar. Har bir oʻzgarish sizning nomingizga qayd etiladi, shuning uchun “buni kim hal qildi?” degan savolning javobi doim bir kishi boʻladi.
+Yosh oʻquvchilar
+{max} yoshdan kichik. Yosh oʻquvchilar eshigi ortida koʻrinadi.
+Kattalar
+{min} yosh va undan katta. Kattalar eshigi ortida koʻrinadi.
+Ikkalasi
+Ikkalasidan istalganiga oʻqitish uchun yozilgan. Ikkala eshik ortida ham koʻrinadi.
+Yoshlar
+Hech narsa belgilanmasa, bu auditoriya ruxsat beradigan barcha yoshlar tushuniladi; bu savol soʻralishidan oldin har bir kurs shuni anglatgan.
+Kim uchunligini saqlash
+Qaysi tilda oʻqitiladi
+Butun kurs uchun bitta til. U kurs sahifasida va katalog filtrida koʻrinadi. U hech narsani tarjima qilmaydi: kurs siz oʻqitadigan tilda qoladi.
+Til
+Bu yozuv oʻngdan chapga oʻqiladi. Sarlavha va tavsiflar matnning oʻziga qarab joylashtiriladi, shuning uchun siz hech narsani oʻzgartirmasangiz ham toʻgʻri yoʻnalishda koʻrinadi.
+Tilni saqlash
+Tillar roʻyxatini hozir oʻqib boʻlmadi, shuning uchun tilni bu yerda oʻzgartirib boʻlmaydi. Sahifani qayta yuklang.
+Fanlar
+Oʻquvchilar kursni shu orqali topadi. Kamida bittasini tanlang: fani yoʻq kurs hech qaysi fan ostida koʻrinmaydi.
+Boʻlimlar
+Fanlarni saqlash
+Ular qatʼiy belgilangan, chunki bu versiya endi qoralama emas. U joylashtirilgan fanlar soni: {count}
+Bu versiyaning fani yoʻq va u endi qoralama emas, shuning uchun uni hech qaysi fan ostiga joylab boʻlmaydi. Buni tuzatish yoʻli — yangi versiya.
+Fanlarni hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
+Buni tugatish nimani anglatadi
+Sertifikat — nomi koʻrsatilgan oʻquvchi shu kursning shu versiyasini tugatgani haqidagi yozuv. Uni xodimlar bir marta beradi, keyin uni tahrirlab boʻlmaydi va raqamini bilgan har kim uni tizimga kirmasdan tekshira oladi.
+Bu versiyani tugatgan oʻquvchilar sertifikat oladi
+U bosiladigan dizayn
+Sertifikat bilan birga saqlanadigan nom. U qaysi dizayn ishlatilganini bildiradi, shunda dizayn keyinroq oʻzgarsa ham, avval berilgan sertifikatlar qayta yozilmaydi.
+Bu versiya nashr etilgan va muzlatilgan. Kurs vaʼda qilgan narsani oʻzgartirish yoʻli — yangi versiya.
+Bu versiya taqrizga yuborilgan. U vaʼda qilgan narsa taqriz qilinayotgan narsaning bir qismidir.
+Bu versiya isteʼmoldan chiqarilgan. U vaʼda qilgan narsani oʻzgartirib boʻlmaydi.
+Vaʼda qilingan narsani saqlash
+Bu versiya nimani vaʼda qilishini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
+Rad etilgan versiyalar
+Rad etish yakuniy emas. Agar taqriz biror narsani eʼtibordan chetda qoldirgan boʻlsa, unga apellyatsiya bering: qarorni uni rad etgan taqrizchidan boshqa kishi chiqaradi.
+Biror versiya rad etilgan-etilmaganini hozir oʻqib boʻlmadi. Sahifani qayta yuklang.
+Raqami qayd etilmagan versiya
+Taqriz turi: {scope}
+Texnik
+Ilmiy
+Qaror sanasi: {day}
+Taqrizchi yozgani: {reason}
+Apellyatsiya berilgan va qaror kutilmoqda.
+Bu rad etishga apellyatsiya berish
+Rad etishga apellyatsiya
+Taqriz nimani eʼtibordan chetda qoldirganini ayting. Qarorni uni rad etgan taqrizchidan boshqa kishi chiqaradi: hech kim oʻz qarori ustidan hukm chiqarmaydi.
+Nimaga apellyatsiya beryapsiz?
+Iqtibos ikkinchi izohda; matni Madina nashriga mos keladi
+Apellyatsiyani berish
+Bekor qilish
+Saqlandi. Oʻquvchilar kursga kelganda shuni koʻradi.
+Saqlandi. Oʻquvchi kursni ochishdan oldin shuni oʻqiydi.
+Saqlandi. U joylashtirilgan fanlar soni: {count}
+Saqlandi. Bu versiyani tugatgan oʻquvchilarga sertifikat berilishi mumkin.
+Saqlandi. Bu versiya endi sertifikat vaʼda qilmaydi.
+Hech narsa oʻzgarmadi: u avvaldan shunday edi.
+Apellyatsiya berildi. Qarorni uni rad etgan taqrizchidan boshqa kishi chiqaradi.
+Avval qayta kiring.
+Buni faqat shu kursning muallifi qila oladi. Hech narsa oʻzgarmadi.
+U endi mavjud emas. Sahifani qayta yuklang.
+U versiyani endi bu yerda oʻzgartirib boʻlmaydi, chunki u endi qoralama emas. Hech narsa oʻzgarmadi. Uning holatini koʻrish uchun sahifani qayta yuklang.
+Yosh oʻquvchilar, kattalar yoki ikkalasini tanlang.
+Belgilangan yoshlardan biri u auditoriyada boʻlishi mumkin boʻlgan yosh emas. Belgini olib tashlang yoki kurs kim uchunligini oʻzgartiring.
+Roʻyxatdan tilni tanlang. Agar siz tanlagan til roʻyxatdan chiqib ketgan boʻlsa, sahifani qayta yuklang.
+Kamida bitta fanni tanlang, aks holda kursni hech qachon topib boʻlmaydi.
+U fanlardan biri endi reyestrda yoʻq. Sahifani qayta yuklang va mavjudlaridan tanlang.
+Sertifikat bosiladigan dizayn nomini koʻpi bilan {max} ta belgi bilan yozing.
+Kimdadir bu versiyadan sertifikat allaqachon bor, shuning uchun u sertifikat vaʼda qilishni toʻxtata olmaydi. Hech narsa oʻzgarmadi.
+Nimaga apellyatsiya berayotganingizni koʻpi bilan {max} ta belgi bilan ayting.
+U qaror rad etish emas, shuning uchun apellyatsiya beradigan narsa yoʻq. Sahifani qayta yuklang.
+Bu qaror boʻyicha apellyatsiya allaqachon ochiq.
+Bu qayd etilmadi. Hech narsa oʻzgarmadi.
+Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin u nimani koʻrsatayotganiga qarang.
+Ommaviy sahifani koʻrish
+Topshiriqlar
+Guruhlar
+Jonli darslar
+Hisobotlar
+Kurslarimga qaytish
+### kk
+Оқыту
+Нұсқалар саны: {count}
+Бұл курсты қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Бұл курстың нұсқаларын қазір оқу мүмкін болмады, сондықтан одан ештеңе көрсетілмейді. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Бұл курстың әлі нұсқасы жоқ, сондықтан мазмұнды сақтайтын жері де жоқ.
+Жоба нұсқа жоқ. Оны жасау — оқушылар қазір оқып жатқан нәрсеге тимей өзгеріс енгізудің жолы.
+Бүкіл нұсқаны сынап көру
+Әр сабақ оқушы оны қалай кездестірсе, солай: не бос және неде ойнатылатын ештеңе жоқ. Бұлар кедергі емес, ескертпелер; жіберу әлі де осы бетте жасалады.
+Төмендегі оқу бағдарламасы, импорт, қысқа тест жобалары мен бағалаулар әзірге тек ағылшын тілінде жазылған.
+Оқу бағдарламасы мен бағалауларды қазір оқу мүмкін болмады, сондықтан олар көрсетілмейді. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Бұл жарияланғанға дейін
+Бұл нұсқаға жарияланғанға дейін не қажет екенін қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
+Нұсқа: {number}
+Сақталуда…
+Бұл кімге арналған
+Курс қай сөреде тұр және ондағы жастар. Әр өзгеріс сіздің атыңызға жазылады, сондықтан «мұны кім шешті?» деген сұрақтың жауабы әрқашан бір адам болады.
+Жас оқушылар
+{max} жасқа дейін. Жас оқушылар есігінің артында көрінеді.
+Ересектер
+{min} жас және одан үлкен. Ересектер есігінің артында көрінеді.
+Екеуі де
+Екеуінің кез келгеніне оқыту үшін жазылған. Екі есіктің де артында көрінеді.
+Жастар
+Ештеңе белгіленбесе, бұл аудитория рұқсат ететін барлық жас деген сөз; бұл сұрақ қойылғанға дейін әр курстың мағынасы осы болған.
+Кімге арналғанын сақтау
+Қай тілде оқытылады
+Бүкіл курсқа бір тіл. Ол курс бетінде және каталог сүзгісінде көрінеді. Ол ештеңені аудармайды: курс сіз оқытатын тілде қалады.
+Тіл
+Бұл жазу оңнан солға қарай оқылады. Тақырыптар мен сипаттамалар мәтіннің өзіне қарай орналастырылады, сондықтан сіз ештеңе өзгертпесеңіз де дұрыс бағытта көрінеді.
+Тілді сақтау
+Тілдер тізімін қазір оқу мүмкін болмады, сондықтан тілді мұнда өзгерту мүмкін емес. Бетті қайта жүктеңіз.
+Пәндер
+Оқушылар курсты осылай табады. Кемінде біреуін таңдаңыз: пәні жоқ курс ешбір пәннің астында көрінбейді.
+Тармақтар
+Пәндерді сақтау
+Олар бекітілген, өйткені бұл нұсқа енді жоба емес. Ол орналастырылған пәндер саны: {count}
+Бұл нұсқаның пәні жоқ және ол енді жоба емес, сондықтан оны ешбір пәннің астына орналастыру мүмкін емес. Мұны түзетудің жолы — жаңа нұсқа.
+Пәндерді қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
+Мұны аяқтау нені білдіреді
+Сертификат — аты аталған оқушының осы курстың осы нұсқасын аяқтағаны туралы жазба. Оны қызметкерлер бір рет береді, кейін оны өңдеу мүмкін емес және нөмірін білетін кез келген адам оны жүйеге кірмей тексере алады.
+Бұл нұсқаны аяқтаған оқушылар сертификат алады
+Ол басылатын дизайн
+Сертификатпен бірге сақталатын атау. Ол қай дизайн қолданылғанын айтады, сонда дизайн кейін өзгерсе де, бұрын берілген сертификаттар қайта жазылмайды.
+Бұл нұсқа жарияланған және қатырылған. Курс уәде еткен нәрсені өзгертудің жолы — жаңа нұсқа.
+Бұл нұсқа рецензияға жіберілген. Ол уәде еткен нәрсе рецензияланып жатқан нәрсенің бір бөлігі.
+Бұл нұсқа қолданыстан шығарылған. Ол уәде еткен нәрсені өзгерту мүмкін емес.
+Уәде етілген нәрсені сақтау
+Бұл нұсқаның не уәде ететінін қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
+Қабылданбаған нұсқалар
+Қабылдамау түпкілікті емес. Егер рецензия бір нәрсені байқамай қалса, оған апелляция беріңіз: шешімді оны қабылдамаған рецензенттен басқа адам шығарады.
+Қандай да бір нұсқаның қабылданбағанын қазір оқу мүмкін болмады. Бетті қайта жүктеңіз.
+Нөмірі жазылмаған нұсқа
+Рецензия түрі: {scope}
+Техникалық
+Ғылыми
+Шешім күні: {day}
+Рецензенттің жазғаны: {reason}
+Апелляция берілді және шешім күтілуде.
+Бұл қабылдамауға апелляция беру
+Қабылдамауға апелляция
+Рецензия нені байқамай қалғанын айтыңыз. Шешімді оны қабылдамаған рецензенттен басқа адам шығарады: ешкім өз шешіміне өзі төрелік етпейді.
+Неге апелляция беріп жатырсыз?
+Дәйексөз екінші сілтемеде; мәтіні Мәдина басылымына сәйкес келеді
+Апелляцияны беру
+Болдырмау
+Сақталды. Оқушылар курсқа келгенде осыны көреді.
+Сақталды. Оқушы курсты ашпас бұрын осыны оқиды.
+Сақталды. Ол орналастырылған пәндер саны: {count}
+Сақталды. Бұл нұсқаны аяқтаған оқушыларға сертификат берілуі мүмкін.
+Сақталды. Бұл нұсқа енді сертификат уәде етпейді.
+Ештеңе өзгерген жоқ: ол бұрыннан осылай еді.
+Апелляция берілді. Шешімді оны қабылдамаған рецензенттен басқа адам шығарады.
+Алдымен қайта кіріңіз.
+Мұны тек осы курстың авторы ғана істей алады. Ештеңе өзгерген жоқ.
+Ол енді жоқ. Бетті қайта жүктеңіз.
+Ол нұсқаны енді мұнда өзгерту мүмкін емес, өйткені ол енді жоба емес. Ештеңе өзгерген жоқ. Оның қандай күйде екенін көру үшін бетті қайта жүктеңіз.
+Жас оқушыларды, ересектерді немесе екеуін де таңдаңыз.
+Белгіленген жастардың бірі ол аудиторияда болуы мүмкін жас емес. Белгіні алып тастаңыз немесе курстың кімге арналғанын өзгертіңіз.
+Тізімнен тілді таңдаңыз. Егер сіз таңдаған тіл тізімнен шығып қалса, бетті қайта жүктеңіз.
+Кемінде бір пәнді таңдаңыз, әйтпесе курсты ешқашан табу мүмкін болмайды.
+Ол пәндердің бірі енді тізілімде жоқ. Бетті қайта жүктеп, барларының ішінен таңдаңыз.
+Сертификат басылатын дизайнның атауын ең көбі {max} таңбамен жазыңыз.
+Біреуде осы нұсқадан сертификат бұрыннан бар, сондықтан ол сертификат уәде етуді тоқтата алмайды. Ештеңе өзгерген жоқ.
+Неге апелляция беріп жатқаныңызды ең көбі {max} таңбамен айтыңыз.
+Ол шешім қабылдамау емес, сондықтан апелляция беретін ештеңе жоқ. Бетті қайта жүктеңіз.
+Бұл шешім бойынша апелляция бұрыннан ашық.
+Бұл жазылмады. Ештеңе өзгерген жоқ.
+Мұның сақталған-сақталмағанын ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын оның не көрсетіп тұрғанын қараңыз.
+Жалпыға ашық бетті көру
+Тапсырмалар
+Топтар
+Тікелей сабақтар
+Есептер
+Курстарыма оралу
+### az
+Tədris
+Versiyaların sayı: {count}
+Bu kursu indi oxumaq mümkün olmadı. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bu kursun versiyalarını indi oxumaq mümkün olmadı, ona görə ondan heç nə göstərilmir. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bu kursun hələ versiyası yoxdur, ona görə məzmunu saxlamağa yeri də yoxdur.
+Qaralama versiya yoxdur. Onu yaratmaq öyrənənlərin hazırda oxuduğuna toxunmadan dəyişiklik etməyin yoludur.
+Bütün versiyanı məşq et
+Hər dərs, öyrənənin onunla rastlaşdığı kimi: nəyin boş olduğu və nədə oxudulacaq bir şey olmadığı. Bunlar maneə deyil, qeydlərdir; göndərmə yenə bu səhifədə edilir.
+Aşağıdakı tədris proqramı, idxal, qısa test qaralamaları və qiymətləndirmələr hələ yalnız ingilis dilində yazılıb.
+Tədris proqramını və qiymətləndirmələri indi oxumaq mümkün olmadı, ona görə onlar göstərilmir. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bu dərc olunmazdan əvvəl
+Bu versiyaya dərc olunmazdan əvvəl nə lazım olduğunu indi oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
+Versiya: {number}
+Yadda saxlanılır…
+Bu kimin üçündür
+Kursun hansı rəfdə durduğu və içindəki yaşlar. Hər dəyişiklik sizin adınıza qeydə alınır, ona görə “bunu kim qərara aldı?” sualının cavabı həmişə bir insandır.
+Gənc öyrənənlər
+{max} yaşdan aşağı. Gənc öyrənənlərin qapısının arxasında görünür.
+Böyüklər
+{min} yaş və yuxarı. Böyüklərin qapısının arxasında görünür.
+Hər ikisi
+Hər ikisindən istənilən birinə öyrədilmək üçün yazılıb. Hər iki qapının arxasında görünür.
+Yaşlar
+Heç nəyin işarələnməməsi bu auditoriyanın icazə verdiyi bütün yaşlar deməkdir; bu sual verilməzdən əvvəl hər kursun mənası da belə idi.
+Kimin üçün olduğunu yadda saxla
+Hansı dildə tədris olunur
+Bütün kurs üçün bir dil. O, kurs səhifəsində və kataloq filtrində görünür. O, heç nəyi tərcümə etmir: kurs onu tədris etdiyiniz dildə qalır.
+Dil
+Bu yazı sağdan sola oxunur. Başlıqlar və təsvirlər mətnin özünə görə düzülür, ona görə siz heç nəyi dəyişmədən düzgün istiqamətdə görünür.
+Dili yadda saxla
+Dillərin siyahısını indi oxumaq mümkün olmadı, ona görə dili burada dəyişmək olmur. Səhifəni yenidən yükləyin.
+Fənlər
+Öyrənənlər kursu belə tapır. Ən azı birini seçin: fənni olmayan kurs heç bir fənnin altında görünmür.
+Bölmələr
+Fənləri yadda saxla
+Bunlar sabitdir, çünki bu versiya artıq qaralama deyil. Onun yerləşdirildiyi fənlərin sayı: {count}
+Bu versiyanın fənni yoxdur və o artıq qaralama deyil, ona görə onu heç bir fənnin altına yerləşdirmək olmur. Bunu düzəltməyin yolu yeni versiyadır.
+Fənləri indi oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
+Bunu bitirmək nə deməkdir
+Sertifikat adı çəkilən öyrənənin bu kursun bu versiyasını bitirdiyinə dair qeyddir. Onu əməkdaşlar bir dəfə verir, sonradan redaktə etmək olmur və nömrəsini bilən hər kəs onu daxil olmadan yoxlaya bilər.
+Bu versiyanı bitirən öyrənənlər sertifikat qazanır
+Onun çap olunduğu dizayn
+Sertifikatla birlikdə saxlanılan ad. O, hansı dizaynın istifadə edildiyini bildirir ki, dizaynın sonradan dəyişməsi artıq verilmiş sertifikatları yenidən yazmasın.
+Bu versiya dərc olunub və dondurulub. Kursun vəd etdiyini dəyişməyin yolu yeni versiyadır.
+Bu versiya rəyə göndərilib. Onun vəd etdiyi rəy verilən şeyin bir hissəsidir.
+Bu versiya istifadədən çıxarılıb. Onun vəd etdiyini dəyişmək olmur.
+Vəd etdiyini yadda saxla
+Bu versiyanın nə vəd etdiyini indi oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
+Rədd edilmiş versiyalar
+Rədd qəti deyil. Rəy nəyisə gözdən qaçırıbsa, ondan apellyasiya verin: qərarı onu rədd edən rəyçidən başqa biri verəcək.
+Hər hansı versiyanın rədd edilib-edilmədiyini indi oxumaq mümkün olmadı. Səhifəni yenidən yükləyin.
+Nömrəsi qeydə alınmamış versiya
+Rəyin növü: {scope}
+Texniki
+Elmi
+Qərarın tarixi: {day}
+Rəyçinin yazdığı: {reason}
+Apellyasiya verilib və qərar gözləyir.
+Bu rəddən apellyasiya ver
+Rəddən apellyasiya
+Rəyin nəyi gözdən qaçırdığını deyin. Qərarı onu rədd edən rəyçidən başqa biri verəcək: heç kim öz qərarı barədə hökm vermir.
+Nədən apellyasiya verirsiniz?
+Sitat ikinci haşiyədədir; ifadə Mədinə nəşri ilə üst-üstə düşür
+Apellyasiyanı ver
+Ləğv et
+Yadda saxlanıldı. Öyrənənlər kursa gələndə bunu görür.
+Yadda saxlanıldı. Öyrənən kursu açmazdan əvvəl bunu oxuyur.
+Yadda saxlanıldı. Onun yerləşdirildiyi fənlərin sayı: {count}
+Yadda saxlanıldı. Bu versiyanı bitirən öyrənənlərə sertifikat verilə bilər.
+Yadda saxlanıldı. Bu versiya artıq sertifikat vəd etmir.
+Heç nə dəyişmədi: o artıq belə idi.
+Apellyasiya verildi. Qərarı onu rədd edən rəyçidən başqa biri verəcək.
+Əvvəlcə yenidən daxil olun.
+Bunu yalnız bu kursun müəllifi edə bilər. Heç nə dəyişmədi.
+O artıq yoxdur. Səhifəni yenidən yükləyin.
+Həmin versiyanı artıq burada dəyişmək olmur, çünki o artıq qaralama deyil. Heç nə dəyişmədi. Onun hansı vəziyyətdə olduğunu görmək üçün səhifəni yenidən yükləyin.
+Gənc öyrənənləri, böyükləri və ya hər ikisini seçin.
+İşarələnmiş yaşlardan biri həmin auditoriyanın ola biləcəyi yaş deyil. İşarəni götürün və ya kursun kimin üçün olduğunu dəyişin.
+Siyahıdan bir dil seçin. Seçdiyiniz dil siyahıdan çıxıbsa, səhifəni yenidən yükləyin.
+Ən azı bir fənn seçin, yoxsa kursu heç vaxt tapmaq olmayacaq.
+Həmin fənlərdən biri artıq reyestrdə yoxdur. Səhifəni yenidən yükləyin və orada olanlardan seçin.
+Sertifikatın çap olunduğu dizaynın adını ən çoxu {max} simvolla yazın.
+Kimdəsə bu versiyadan artıq sertifikat var, ona görə o, sertifikat vəd etməyi dayandıra bilməz. Heç nə dəyişmədi.
+Nədən apellyasiya verdiyinizi ən çoxu {max} simvolla deyin.
+Həmin qərar rədd deyil, ona görə apellyasiya veriləcək bir şey yoxdur. Səhifəni yenidən yükləyin.
+Bu qərarla bağlı apellyasiya artıq açıqdır.
+Bu qeydə alınmadı. Heç nə dəyişmədi.
+Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl onun nə göstərdiyinə baxın.
+İctimai səhifəyə bax
+Tapşırıqlar
+Qruplar
+Canlı dərslər
+Hesabatlar
+Kurslarıma qayıt
+### tg
+Таълим
+Шумораи нусхаҳо: {count}
+Ин курсро ҳозир хондан муяссар нашуд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Нусхаҳои ин курсро ҳозир хондан муяссар нашуд, бинобар ин аз он чизе нишон дода намешавад. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Ин курс ҳанӯз нусха надорад, бинобар ин барои нигоҳ доштани мундариҷа ҷой надорад.
+Нусхаи сиёҳнавис нест. Сохтани он роҳи ворид кардани тағйирот аст, бе он ки ба чизе ки хонандагон ҳозир меомӯзанд, даст расонед.
+Тамоми нусхаро машқ кардан
+Ҳар дарс, чунон ки хонанда онро мебинад: чӣ холӣ аст ва дар чӣ чизе барои пахш нест. Инҳо қайданд, на монеа; ирсол ҳамоно дар ҳамин саҳифа анҷом меёбад.
+Барномаи таълимӣ, воридот, сиёҳнависҳои санҷиши кӯтоҳ ва арзёбиҳои поён ҳанӯз танҳо ба забони англисӣ навишта шудаанд.
+Барномаи таълимӣ ва арзёбиҳоро ҳозир хондан муяссар нашуд, бинобар ин онҳо нишон дода намешаванд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Пеш аз он ки ин нашр шавад
+Ҳозир хондан муяссар нашуд, ки ин нусха пеш аз нашр ба чӣ ниёз дорад. Саҳифаро аз нав бор кунед.
+Нусха: {number}
+Нигоҳ дошта мешавад…
+Ин барои кист
+Курс дар кадом раф меистад ва синну соли дохили он. Ҳар тағйирот ба номи шумо сабт мешавад, бинобар ин ҷавоби саволи «инро кӣ қарор дод?» ҳамеша як шахс аст.
+Хонандагони хурдсол
+То {max}-сола. Дар паси дари хонандагони хурдсол намоён мешавад.
+Калонсолон
+Аз {min}-сола боло. Дар паси дари калонсолон намоён мешавад.
+Ҳарду
+Барои таълим ба ҳар кадоми онҳо навишта шудааст. Дар паси ҳарду дар намоён мешавад.
+Синну сол
+Агар чизе интихоб нашавад, ин маънои ҳамаи синну солеро дорад, ки ин шунавандагон иҷозат медиҳанд; пеш аз пурсида шудани ин савол ҳар курс ҳамин маъноро дошт.
+Нигоҳ доштани он ки ин барои кист
+Ба кадом забон таълим дода мешавад
+Як забон барои тамоми курс. Он дар саҳифаи курс ва дар филтри феҳрист намоён мешавад. Он чизеро тарҷума намекунад: курс ба ҳамон забоне мемонад, ки шумо бо он таълим медиҳед.
+Забон
+Ин хат аз рост ба чап хонда мешавад. Сарлавҳаҳо ва тавсифҳо аз рӯи худи матн ҷойгир карда мешаванд, бинобар ин бе он ки шумо чизеро тағйир диҳед, ба самти дуруст намоён мешаванд.
+Нигоҳ доштани забон
+Рӯйхати забонҳоро ҳозир хондан муяссар нашуд, бинобар ин забонро дар ин ҷо тағйир додан мумкин нест. Саҳифаро аз нав бор кунед.
+Фанҳо
+Хонандагон курсро ҳамин тавр меёбанд. Ақаллан якеро интихоб кунед: курси бе фан дар зери ягон фан намоён намешавад.
+Зербахшҳо
+Нигоҳ доштани фанҳо
+Онҳо собитанд, зеро ин нусха дигар сиёҳнавис нест. Шумораи фанҳое, ки он дар зерашон ҷойгир аст: {count}
+Ин нусха фан надорад ва дигар сиёҳнавис нест, бинобар ин онро дар зери ягон фан ҷойгир кардан мумкин нест. Роҳи ислоҳи ин нусхаи нав аст.
+Фанҳоро ҳозир хондан муяссар нашуд. Саҳифаро аз нав бор кунед.
+Анҷом додани ин чӣ маъно дорад
+Шаҳодатнома сабтест дар бораи он ки хонандаи номбаршуда ин нусхаи ин курсро анҷом додааст. Онро кормандон як бор медиҳанд, баъдан онро таҳрир кардан мумкин нест ва ҳар касе ки рақами онро дорад, метавонад онро бе ворид шудан тафтиш кунад.
+Хонандагоне, ки ин нусхаро анҷом медиҳанд, шаҳодатнома мегиранд
+Тарҳе, ки он дар рӯяш чоп мешавад
+Номе, ки бо шаҳодатнома нигоҳ дошта мешавад. Он мегӯяд, ки кадом тарҳ истифода шудааст, то тағйири минбаъдаи тарҳ шаҳодатномаҳои аллакай додашударо аз нав нанависад.
+Ин нусха нашр шудааст ва собит карда шудааст. Роҳи тағйир додани ваъдаи курс нусхаи нав аст.
+Ин нусха барои бознигарӣ фиристода шудааст. Он чи ваъда медиҳад, қисми он чизест, ки бознигарӣ мешавад.
+Ин нусха аз истифода бароварда шудааст. Он чи ваъда медиҳад, тағйир дода намешавад.
+Нигоҳ доштани он чи ваъда медиҳад
+Ҳозир хондан муяссар нашуд, ки ин нусха чӣ ваъда медиҳад. Саҳифаро аз нав бор кунед.
+Нусхаҳои радшуда
+Рад кардан ниҳоӣ нест. Агар бознигарӣ чизеро аз назар дур карда бошад, ба он эътироз кунед: қарорро шахси дигаре мебарорад, на бознигаре, ки онро рад кардааст.
+Ҳозир хондан муяссар нашуд, ки оё ягон нусха рад шудааст. Саҳифаро аз нав бор кунед.
+Нусхае, ки рақамаш сабт нашудааст
+Навъи бознигарӣ: {scope}
+Техникӣ
+Илмӣ
+Санаи қарор: {day}
+Он чи бознигар навиштааст: {reason}
+Эътироз пешниҳод шудааст ва мунтазири қарор аст.
+Ба ин радкунӣ эътироз кардан
+Эътироз ба радкунӣ
+Бигӯед, ки бознигарӣ чиро аз назар дур кардааст. Қарорро шахси дигаре мебарорад, на бознигаре, ки онро рад кардааст: ҳеҷ кас дар бораи қарори худ ҳукм намекунад.
+Шумо ба чӣ эътироз мекунед?
+Иқтибос дар поварақи дуюм аст; ибора ба нашри Мадина мувофиқ аст
+Пешниҳоди эътироз
+Бекор кардан
+Нигоҳ дошта шуд. Хонандагон ҳангоми омадан ба курс ҳаминро мебинанд.
+Нигоҳ дошта шуд. Хонанда пеш аз кушодани курс ҳаминро мехонад.
+Нигоҳ дошта шуд. Шумораи фанҳое, ки он дар зерашон ҷойгир аст: {count}
+Нигоҳ дошта шуд. Ба хонандагоне, ки ин нусхаро анҷом медиҳанд, шаҳодатнома додан мумкин аст.
+Нигоҳ дошта шуд. Ин нусха дигар шаҳодатнома ваъда намедиҳад.
+Чизе тағйир наёфт: он аллакай ҳамин тавр буд.
+Эътироз пешниҳод шуд. Қарорро шахси дигаре мебарорад, на бознигаре, ки онро рад кардааст.
+Аввал аз нав ворид шавед.
+Инро танҳо муаллифи ҳамин курс карда метавонад. Чизе тағйир наёфт.
+Он дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.
+Он нусхаро дигар дар ин ҷо тағйир додан мумкин нест, зеро он дигар сиёҳнавис нест. Чизе тағйир наёфт. Барои дидани ҳолати он саҳифаро аз нав бор кунед.
+Хонандагони хурдсол, калонсолон ё ҳардуро интихоб кунед.
+Яке аз синну соли интихобшуда синну соле нест, ки он шунавандагон дошта метавонанд. Интихоби онро бардоред ё тағйир диҳед, ки курс барои кист.
+Аз рӯйхат забонеро интихоб кунед. Агар забони интихобкардаи шумо аз рӯйхат рафта бошад, саҳифаро аз нав бор кунед.
+Ақаллан як фанро интихоб кунед, вагарна курс ҳеҷ гоҳ ёфт намешавад.
+Яке аз он фанҳо дигар дар феҳристи расмӣ нест. Саҳифаро аз нав бор кунед ва аз мавҷудаҳо интихоб кунед.
+Номи тарҳеро, ки шаҳодатнома дар рӯяш чоп мешавад, на бештар аз {max} аломат нависед.
+Касе аллакай аз ин нусха шаҳодатнома дорад, бинобар ин он наметавонад ваъдаи шаҳодатномаро қатъ кунад. Чизе тағйир наёфт.
+Бигӯед, ки ба чӣ эътироз мекунед, на бештар аз {max} аломат.
+Он қарор радкунӣ нест, бинобар ин чизе барои эътироз нест. Саҳифаро аз нав бор кунед.
+Оид ба ин қарор аллакай эътирози кушода ҳаст.
+Ин сабт нашуд. Чизе тағйир наёфт.
+Ҳеҷ кас гуфта наметавонад, ки ин нигоҳ дошта шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм иҷро кардан бинед, ки он чӣ нишон медиҳад.
+Дидани саҳифаи оммавӣ
+Супоришҳо
+Гурӯҳҳо
+Дарсҳои мустақим
+Ҳисоботҳо
+Бозгашт ба курсҳои ман
+### ky
+Окутуу
+Версиялардын саны: {count}
+Бул курсту азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Бул курстун версияларын азыр окуу мүмкүн болгон жок, ошондуктан андан эч нерсе көрсөтүлбөйт. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Бул курстун азырынча версиясы жок, ошондуктан мазмунду сактай турган жери да жок.
+Каралама версия жок. Аны түзүү — окуучулар азыр окуп жаткан нерсеге тийбестен өзгөртүү киргизүүнүн жолу.
+Бүт версияны машыгып көрүү
+Ар бир сабак окуучу аны кандай жолуктурса, ошондой: эмне бош жана эмнеде ойнотула турган эч нерсе жок. Булар тоскоолдук эмес, эскертмелер; жөнөтүү дагы эле ушул баракта жасалат.
+Төмөндөгү окуу программасы, импорт, кыска тест караламалары жана баалоолор азырынча англис тилинде гана жазылган.
+Окуу программасын жана баалоолорду азыр окуу мүмкүн болгон жок, ошондуктан алар көрсөтүлбөйт. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Бул жарыяланганга чейин
+Бул версияга жарыяланганга чейин эмне керек экенин азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
+Версия: {number}
+Сакталууда…
+Бул ким үчүн
+Курс кайсы текчеде турат жана андагы жаштар. Ар бир өзгөртүү сиздин атыңызга жазылат, ошондуктан «муну ким чечти?» деген суроонун жообу ар дайым бир адам болот.
+Жаш окуучулар
+{max} жашка чейин. Жаш окуучулардын эшигинин артында көрүнөт.
+Чоңдор
+{min} жаш жана андан улуу. Чоңдордун эшигинин артында көрүнөт.
+Экөө тең
+Экөөнүн каалаганына окутуу үчүн жазылган. Эки эшиктин тең артында көрүнөт.
+Жаштар
+Эч нерсе белгиленбесе, бул аудитория уруксат берген бардык жаштар дегенди билдирет; бул суроо берилгенге чейин ар бир курстун мааниси ушундай болчу.
+Ким үчүн экенин сактоо
+Кайсы тилде окутулат
+Бүт курс үчүн бир тил. Ал курстун барагында жана каталогдун чыпкасында көрүнөт. Ал эч нерсени которбойт: курс сиз окуткан тилде калат.
+Тил
+Бул жазуу оңдон солго окулат. Аталыштар жана сүрөттөмөлөр тексттин өзүнө жараша жайгаштырылат, ошондуктан сиз эч нерсе өзгөртпөсөңүз да туура багытта көрүнөт.
+Тилди сактоо
+Тилдердин тизмесин азыр окуу мүмкүн болгон жок, ошондуктан тилди бул жерден өзгөртүүгө болбойт. Баракты кайра жүктөңүз.
+Предметтер
+Окуучулар курсту ушинтип табышат. Жок дегенде бирөөнү тандаңыз: предмети жок курс эч бир предметтин астында көрүнбөйт.
+Бөлүмчөлөр
+Предметтерди сактоо
+Алар бекитилген, анткени бул версия эми каралама эмес. Ал жайгаштырылган предметтердин саны: {count}
+Бул версиянын предмети жок жана ал эми каралама эмес, ошондуктан аны эч бир предметтин астына жайгаштырууга болбойт. Муну оңдоонун жолу — жаңы версия.
+Предметтерди азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
+Муну бүтүрүү эмнени билдирет
+Сертификат — аты аталган окуучунун ушул курстун ушул версиясын бүтүргөнү тууралуу жазуу. Аны кызматкерлер бир жолу беришет, кийин аны оңдоого болбойт жана номерин билген ар бир адам аны системага кирбестен текшере алат.
+Бул версияны бүтүргөн окуучулар сертификат алышат
+Ал басыла турган дизайн
+Сертификат менен бирге сакталуучу аталыш. Ал кайсы дизайн колдонулганын айтат, ошондо дизайн кийин өзгөрсө да, мурда берилген сертификаттар кайра жазылбайт.
+Бул версия жарыяланган жана тоңдурулган. Курс убада кылган нерсени өзгөртүүнүн жолу — жаңы версия.
+Бул версия рецензияга жөнөтүлгөн. Ал убада кылган нерсе рецензияланып жаткан нерсенин бир бөлүгү.
+Бул версия колдонуудан чыгарылган. Ал убада кылган нерсени өзгөртүүгө болбойт.
+Убада кылынган нерсени сактоо
+Бул версия эмнени убада кыларын азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
+Четке кагылган версиялар
+Четке кагуу акыркы чечим эмес. Эгер рецензия бир нерсени байкабай калса, ага апелляция бериңиз: чечимди аны четке каккан рецензенттен башка адам чыгарат.
+Кайсы бир версия четке кагылганын азыр окуу мүмкүн болгон жок. Баракты кайра жүктөңүз.
+Номери жазылбаган версия
+Рецензиянын түрү: {scope}
+Техникалык
+Илимий
+Чечимдин күнү: {day}
+Рецензент жазганы: {reason}
+Апелляция берилди жана чечим күтүп жатат.
+Бул четке кагууга апелляция берүү
+Четке кагууга апелляция
+Рецензия эмнени байкабай калганын айтыңыз. Чечимди аны четке каккан рецензенттен башка адам чыгарат: эч ким өз чечимине өзү сот болбойт.
+Эмнеге апелляция берип жатасыз?
+Цитата экинчи шилтемеде; тексти Мадина басылмасына дал келет
+Апелляцияны берүү
+Жокко чыгаруу
+Сакталды. Окуучулар курска келгенде ушуну көрүшөт.
+Сакталды. Окуучу курсту ачардан мурда ушуну окуйт.
+Сакталды. Ал жайгаштырылган предметтердин саны: {count}
+Сакталды. Бул версияны бүтүргөн окуучуларга сертификат берилиши мүмкүн.
+Сакталды. Бул версия эми сертификат убада кылбайт.
+Эч нерсе өзгөргөн жок: ал мурдатан эле ушундай болчу.
+Апелляция берилди. Чечимди аны четке каккан рецензенттен башка адам чыгарат.
+Адегенде кайра кириңиз.
+Муну ушул курстун автору гана жасай алат. Эч нерсе өзгөргөн жок.
+Ал эми жок. Баракты кайра жүктөңүз.
+Ал версияны эми бул жерден өзгөртүүгө болбойт, анткени ал эми каралама эмес. Эч нерсе өзгөргөн жок. Анын кандай абалда экенин көрүү үчүн баракты кайра жүктөңүз.
+Жаш окуучуларды, чоңдорду же экөөнү тең тандаңыз.
+Белгиленген жаштардын бири ал аудиторияда боло турган жаш эмес. Белгини алып салыңыз же курс ким үчүн экенин өзгөртүңүз.
+Тизмеден тилди тандаңыз. Эгер сиз тандаган тил тизмеден чыгып калса, баракты кайра жүктөңүз.
+Жок дегенде бир предметти тандаңыз, антпесе курсту эч качан табуу мүмкүн болбойт.
+Ал предметтердин бири эми реестрде жок. Баракты кайра жүктөп, барларынын ичинен тандаңыз.
+Сертификат басыла турган дизайндын аталышын эң көп дегенде {max} белги менен жазыңыз.
+Кимдир бирөөдө бул версиядан сертификат мурдатан эле бар, ошондуктан ал сертификат убада кылууну токтото албайт. Эч нерсе өзгөргөн жок.
+Эмнеге апелляция берип жатканыңызды эң көп дегенде {max} белги менен айтыңыз.
+Ал чечим четке кагуу эмес, ошондуктан апелляция бере турган эч нерсе жок. Баракты кайра жүктөңүз.
+Бул чечим боюнча апелляция мурдатан эле ачык.
+Бул жазылган жок. Эч нерсе өзгөргөн жок.
+Мунун сакталганын же сакталбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасаардан мурда анын эмнени көрсөтүп турганын караңыз.
+Жалпыга ачык баракты көрүү
+Тапшырмалар
+Топтор
+Түз сабактар
+Отчёттор
+Курстарыма кайтуу
+### tk
+Okatmak
+Wersiýalaryň sany: {count}
+Bu kursy häzir okap bolmady. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bu kursuň wersiýalaryny häzir okap bolmady, şonuň üçin ondan hiç zat görkezilmeýär. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bu kursuň entek wersiýasy ýok, şonuň üçin mazmuny saklara ýeri hem ýok.
+Garalama wersiýa ýok. Ony döretmek okuwçylaryň häzir okaýan zadyna degmän üýtgeşme girizmegiň ýoludyr.
+Tutuş wersiýany türgenleşip görmek
+Her sapak, okuwçynyň ony nähili görşi ýaly: näme boş we nämede oýnadyljak zat ýok. Bular böwet däl-de, bellikdir; ibermek henizem şu sahypada edilýär.
+Aşakdaky okuw meýilnamasy, import, gysga synag garalamalary we bahalandyrmalar entek diňe iňlis dilinde ýazylan.
+Okuw meýilnamasyny we bahalandyrmalary häzir okap bolmady, şonuň üçin olar görkezilmeýär. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bu çap edilmezden öň
+Bu wersiýa çap edilmezden öň näme gerekdigini häzir okap bolmady. Sahypany täzeden ýükläň.
+Wersiýa: {number}
+Saklanýar…
+Bu kim üçin
+Kursuň haýsy tekjede durýandygy we ondaky ýaşlar. Her üýtgeşme siziň adyňyza ýazylýar, şonuň üçin “muny kim çözdi?” diýen soragyň jogaby hemişe bir adamdyr.
+Ýaş okuwçylar
+{max} ýaşdan kiçi. Ýaş okuwçylaryň gapysynyň aňyrsynda görünýär.
+Ulular
+{min} ýaş we ondan uly. Ulularyň gapysynyň aňyrsynda görünýär.
+Ikisi hem
+Ikisiniň islendigine okatmak üçin ýazylan. Iki gapynyň hem aňyrsynda görünýär.
+Ýaşlar
+Hiç zat bellenmese, bu diňleýjileriň rugsat berýän ähli ýaşlary diýmekdir; bu sorag berilmezden öň her kursuň manysy şeýledi.
+Kim üçindigini saklamak
+Haýsy dilde okadylýar
+Tutuş kurs üçin bir dil. Ol kursuň sahypasynda we katalogyň süzgüjinde görünýär. Ol hiç zady terjime etmeýär: kurs siziň okadýan diliňizde galýar.
+Dil
+Bu ýazuw sagdan çepe okalýar. Sözbaşylar we beýanlar tekstiň özüne görä ýerleşdirilýär, şonuň üçin siz hiç zat üýtgetmeseňiz hem dogry ugurda görünýär.
+Dili saklamak
+Dilleriň sanawyny häzir okap bolmady, şonuň üçin dili şu ýerde üýtgedip bolmaýar. Sahypany täzeden ýükläň.
+Dersler
+Okuwçylar kursy şeýdip tapýar. Iň bolmanda birini saýlaň: dersi ýok kurs hiç bir dersiň aşagynda görünmeýär.
+Bölümçeler
+Dersleri saklamak
+Bular üýtgewsiz, sebäbi bu wersiýa indi garalama däl. Onuň ýerleşdirilen dersleriniň sany: {count}
+Bu wersiýanyň dersi ýok we ol indi garalama däl, şonuň üçin ony hiç bir dersiň aşagyna ýerleşdirip bolmaýar. Muny düzetmegiň ýoly täze wersiýadyr.
+Dersleri häzir okap bolmady. Sahypany täzeden ýükläň.
+Muny tamamlamak nämäni aňladýar
+Şahadatnama ady görkezilen okuwçynyň şu kursuň şu wersiýasyny tamamlandygy baradaky ýazgydyr. Ony işgärler bir gezek berýär, soň ony redaktirläp bolmaýar we belgisini bilýän her kim ony ulgama girmezden barlap bilýär.
+Bu wersiýany tamamlan okuwçylar şahadatnama alýar
+Onuň çap edilýän dizaýny
+Şahadatnama bilen bile saklanýan at. Ol haýsy dizaýnyň ulanylandygyny aýdýar, şeýdip dizaýn soň üýtgese-de, öň berlen şahadatnamalar täzeden ýazylmaýar.
+Bu wersiýa çap edilen we doňdurylan. Kursuň wada berýän zadyny üýtgetmegiň ýoly täze wersiýadyr.
+Bu wersiýa syna iberilen. Onuň wada berýän zady syn edilýän zadyň bir bölegidir.
+Bu wersiýa ulanyşdan aýrylan. Onuň wada berýän zadyny üýtgedip bolmaýar.
+Wada berilýän zady saklamak
+Bu wersiýanyň näme wada berýändigini häzir okap bolmady. Sahypany täzeden ýükläň.
+Makullanmadyk wersiýalar
+Makullanmazlyk gutarnykly däl. Eger syn bir zady gözden sypdyran bolsa, oňa şikaýat ediň: karary ony makullamadyk synçydan başga biri çykarar.
+Haýsydyr bir wersiýanyň makullanmandygyny häzir okap bolmady. Sahypany täzeden ýükläň.
+Belgisi ýazylmadyk wersiýa
+Synyň görnüşi: {scope}
+Tehniki
+Ylmy
+Kararyň senesi: {day}
+Synçynyň ýazany: {reason}
+Şikaýat berildi we karara garaşýar.
+Bu makullanmazlyga şikaýat etmek
+Makullanmazlyga şikaýat
+Synyň nämäni gözden sypdyrandygyny aýdyň. Karary ony makullamadyk synçydan başga biri çykarar: hiç kim öz karary barada höküm çykarmaýar.
+Nämä şikaýat edýärsiňiz?
+Sitata ikinji çykgytda; sözleri Medine neşirine gabat gelýär
+Şikaýaty bermek
+Ýatyrmak
+Saklandy. Okuwçylar kursa gelenlerinde şuny görýärler.
+Saklandy. Okuwçy kursy açmazdan öň şuny okaýar.
+Saklandy. Onuň ýerleşdirilen dersleriniň sany: {count}
+Saklandy. Bu wersiýany tamamlan okuwçylara şahadatnama berlip bilner.
+Saklandy. Bu wersiýa indi şahadatnama wada bermeýär.
+Hiç zat üýtgemedi: ol öňden hem şeýledi.
+Şikaýat berildi. Karary ony makullamadyk synçydan başga biri çykarar.
+Ilki täzeden giriň.
+Muny diňe şu kursuň awtory edip biler. Hiç zat üýtgemedi.
+Ol indi ýok. Sahypany täzeden ýükläň.
+Şol wersiýany indi şu ýerde üýtgedip bolmaýar, sebäbi ol indi garalama däl. Hiç zat üýtgemedi. Onuň nähili ýagdaýdadygyny görmek üçin sahypany täzeden ýükläň.
+Ýaş okuwçylary, ululary ýa-da ikisini hem saýlaň.
+Bellenen ýaşlaryň biri şol diňleýjileriň bolup biljek ýaşy däl. Belligini aýryň ýa-da kursuň kim üçindigini üýtgediň.
+Sanawdan bir dil saýlaň. Eger saýlan diliňiz sanawdan çykan bolsa, sahypany täzeden ýükläň.
+Iň bolmanda bir ders saýlaň, ýogsam kursy hiç haçan tapyp bolmaz.
+Şol dersleriň biri indi sanawnamada ýok. Sahypany täzeden ýükläň we bar bolanlardan saýlaň.
+Şahadatnamanyň çap edilýän dizaýnynyň adyny iň köp {max} nyşan bilen ýazyň.
+Kimdir birinde bu wersiýadan şahadatnama eýýäm bar, şonuň üçin ol şahadatnama wada bermegi bes edip bilmeýär. Hiç zat üýtgemedi.
+Nämä şikaýat edýändigiňizi iň köp {max} nyşan bilen aýdyň.
+Şol karar makullanmazlyk däl, şonuň üçin şikaýat etjek zat ýok. Sahypany täzeden ýükläň.
+Bu karar barada şikaýat eýýäm açyk.
+Bu ýazylmady. Hiç zat üýtgemedi.
+Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň onuň näme görkezýändigine serediň.
+Köpçülige açyk sahypany görmek
+Ýumuşlar
+Toparlar
+Göni sapaklar
+Hasabatlar
+Kurslaryma dolanmak
+### ta
+கற்பித்தல்
+பதிப்புகளின் எண்ணிக்கை: {count}
+இந்தப் பாடநெறியை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பாடநெறியின் பதிப்புகளை இப்போது படிக்க முடியவில்லை, எனவே அதிலிருந்து எதுவும் காட்டப்படவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்தப் பாடநெறிக்கு இன்னும் பதிப்பு இல்லை, எனவே உள்ளடக்கத்தை வைக்க இடம் இல்லை.
+வரைவுப் பதிப்பு இல்லை. ஒன்றை உருவாக்குவதே, கற்பவர்கள் இப்போது படித்துக்கொண்டிருப்பதைத் தொடாமல் மாற்றங்கள் செய்யும் வழி.
+முழுப் பதிப்பையும் ஒத்திகை பாருங்கள்
+ஒவ்வொரு பாடமும், கற்பவர் அதைக் காணும் விதத்தில்: எது காலியாக உள்ளது, எதில் இயக்க எதுவும் இல்லை. இவை குறிப்புகளே, தடை அல்ல; சமர்ப்பித்தல் இன்னும் இந்தப் பக்கத்திலேயே நடக்கும்.
+கீழே உள்ள பாடத்திட்டம், இறக்குமதி, வினாடி வினா வரைவுகள், மதிப்பீடுகள் ஆகியவை இன்னும் ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளன.
+பாடத்திட்டத்தையும் மதிப்பீடுகளையும் இப்போது படிக்க முடியவில்லை, எனவே அவை காட்டப்படவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இது வெளியிடப்படும் முன்
+வெளியிடப்படும் முன் இந்தப் பதிப்புக்கு என்ன தேவை என்பதை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+பதிப்பு: {number}
+சேமிக்கப்படுகிறது…
+இது யாருக்கானது
+பாடநெறி எந்த அலமாரியில் நிற்கிறது, அதற்குள் உள்ள வயதுகள். ஒவ்வொரு மாற்றமும் உங்கள் பெயரில் பதிவாகிறது, எனவே “இதை யார் முடிவு செய்தார்?” என்பதற்கான பதில் எப்போதும் ஒரு நபரே.
+இளம் கற்பவர்கள்
+{max} வயதுக்குக் கீழ். இளம் கற்பவர்களின் கதவுக்குப் பின்னால் தோன்றும்.
+பெரியவர்கள்
+{min} வயதும் அதற்கு மேலும். பெரியவர்களின் கதவுக்குப் பின்னால் தோன்றும்.
+இரண்டும்
+இருவரில் யாருக்கும் கற்பிக்க எழுதப்பட்டது. இரண்டு கதவுகளுக்குப் பின்னாலும் தோன்றும்.
+வயதுகள்
+எதையும் தேர்வு செய்யாமல் இருப்பது இந்தப் பார்வையாளர் பிரிவு அனுமதிக்கும் எல்லா வயதுகளையும் குறிக்கும்; இந்தக் கேள்வி கேட்கப்படும் முன் ஒவ்வொரு பாடநெறியும் அதையே குறித்தது.
+இது யாருக்கானது என்பதைச் சேமி
+எந்த மொழியில் கற்பிக்கப்படுகிறது
+முழுப் பாடநெறிக்கும் ஒரே மொழி. அது பாடநெறிப் பக்கத்திலும் பாடநெறிப் பட்டியலின் வடிகட்டியிலும் தோன்றும். அது எதையும் மொழிபெயர்ப்பதில்லை: நீங்கள் கற்பிக்கும் மொழியிலேயே பாடநெறி இருக்கும்.
+மொழி
+இந்த எழுத்துமுறை வலமிருந்து இடமாகப் படிக்கப்படுகிறது. தலைப்புகளும் விளக்கங்களும் உரையையே பின்பற்றி அமைக்கப்படுகின்றன, எனவே நீங்கள் எதையும் மாற்றாமலேயே அவை சரியான திசையில் காட்டப்படும்.
+மொழியைச் சேமி
+மொழிகளின் பட்டியலை இப்போது படிக்க முடியவில்லை, எனவே இங்கே மொழியை மாற்ற முடியாது. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+பாடப் பிரிவுகள்
+கற்பவர்கள் பாடநெறியை இப்படித்தான் கண்டுபிடிக்கிறார்கள். குறைந்தது ஒன்றைத் தேர்ந்தெடுங்கள்: பாடப் பிரிவு இல்லாத பாடநெறி எந்தப் பிரிவின் கீழும் தோன்றாது.
+உட்பிரிவுகள்
+பாடப் பிரிவுகளைச் சேமி
+இவை நிலையானவை, ஏனெனில் இந்தப் பதிப்பு இனி வரைவு அல்ல. இது வைக்கப்பட்டுள்ள பாடப் பிரிவுகளின் எண்ணிக்கை: {count}
+இந்தப் பதிப்புக்குப் பாடப் பிரிவு இல்லை, இது இனி வரைவும் அல்ல, எனவே இதை எந்தப் பிரிவின் கீழும் வைக்க முடியாது. இதைச் சரிசெய்யும் வழி புதிய பதிப்பே.
+பாடப் பிரிவுகளை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இதை முடிப்பது எதைக் குறிக்கிறது
+சான்றிதழ் என்பது பெயர் குறிப்பிடப்பட்ட கற்பவர் இந்தப் பாடநெறியின் இந்தப் பதிப்பை முடித்தார் என்பதற்கான பதிவு. அதைப் பணியாளர்கள் ஒரு முறை வழங்குகிறார்கள், பின்னர் அதைத் திருத்த முடியாது, அதன் எண்ணை வைத்திருக்கும் எவரும் உள்நுழையாமலேயே அதைச் சரிபார்க்கலாம்.
+இந்தப் பதிப்பை முடிக்கும் கற்பவர்கள் சான்றிதழ் பெறுவார்கள்
+அது அச்சிடப்படும் வடிவமைப்பு
+சான்றிதழுடன் வைக்கப்படும் ஒரு பெயர். எந்த வடிவமைப்பு பயன்படுத்தப்பட்டது என்பதை அது சொல்கிறது, எனவே பின்னர் வடிவமைப்பு மாறினாலும் ஏற்கெனவே வழங்கப்பட்ட சான்றிதழ்கள் மீண்டும் எழுதப்படாது.
+இந்தப் பதிப்பு வெளியிடப்பட்டு உறைநிலையில் உள்ளது. ஒரு பாடநெறி வாக்களிப்பதை மாற்றும் வழி புதிய பதிப்பே.
+இந்தப் பதிப்பு மதிப்பாய்வுக்கு அனுப்பப்பட்டுள்ளது. அது வாக்களிப்பது மதிப்பாய்வு செய்யப்படுவதன் ஒரு பகுதி.
+இந்தப் பதிப்பு ஓய்வுபெற்றது. அது வாக்களிப்பதை மாற்ற முடியாது.
+அது வாக்களிப்பதைச் சேமி
+இந்தப் பதிப்பு என்ன வாக்களிக்கிறது என்பதை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+நிராகரிக்கப்பட்ட பதிப்புகள்
+நிராகரிப்பு இறுதியானது அல்ல. மதிப்பாய்வு எதையாவது தவறவிட்டிருந்தால் அதற்கு மேல்முறையீடு செய்யுங்கள்: அதை நிராகரித்த மதிப்பாய்வாளர் அல்லாத வேறொருவர் முடிவு செய்வார்.
+ஏதேனும் பதிப்பு நிராகரிக்கப்பட்டதா என்பதை இப்போது படிக்க முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+எண் பதிவாகாத ஒரு பதிப்பு
+மதிப்பாய்வின் வகை: {scope}
+தொழில்நுட்பம்
+மார்க்க அறிவு
+முடிவு செய்யப்பட்ட நாள்: {day}
+மதிப்பாய்வாளர் எழுதியது: {reason}
+மேல்முறையீடு தாக்கல் செய்யப்பட்டு முடிவுக்காகக் காத்திருக்கிறது.
+இந்த நிராகரிப்புக்கு மேல்முறையீடு செய்
+நிராகரிப்புக்கு எதிரான மேல்முறையீடு
+மதிப்பாய்வு எதைத் தவறவிட்டது என்று சொல்லுங்கள். அதை நிராகரித்த மதிப்பாய்வாளர் அல்லாத வேறொருவர் முடிவு செய்வார்: தம் சொந்த முடிவின் மீது யாரும் தீர்ப்பளிப்பதில்லை.
+எதற்கு மேல்முறையீடு செய்கிறீர்கள்?
+மேற்கோள் இரண்டாவது அடிக்குறிப்பில் உள்ளது; சொற்கள் மதீனா பதிப்புடன் பொருந்துகின்றன
+மேல்முறையீட்டைத் தாக்கல் செய்
+ரத்து செய்
+சேமிக்கப்பட்டது. கற்பவர்கள் பாடநெறிக்கு வரும்போது இதையே பார்க்கிறார்கள்.
+சேமிக்கப்பட்டது. கற்பவர் பாடநெறியைத் திறக்கும் முன் இதையே படிக்கிறார்.
+சேமிக்கப்பட்டது. இது வைக்கப்பட்டுள்ள பாடப் பிரிவுகளின் எண்ணிக்கை: {count}
+சேமிக்கப்பட்டது. இந்தப் பதிப்பை முடிக்கும் கற்பவர்களுக்குச் சான்றிதழ் வழங்கப்படலாம்.
+சேமிக்கப்பட்டது. இந்தப் பதிப்பு இனி சான்றிதழை வாக்களிக்காது.
+எதுவும் மாறவில்லை: அது ஏற்கெனவே இதையே சொன்னது.
+மேல்முறையீடு தாக்கல் செய்யப்பட்டது. அதை நிராகரித்த மதிப்பாய்வாளர் அல்லாத வேறொருவர் முடிவு செய்வார்.
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+இந்தப் பாடநெறியின் ஆசிரியர் மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
+அது இப்போது இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அந்தப் பதிப்பை இனி இங்கே மாற்ற முடியாது, ஏனெனில் அது இனி வரைவு அல்ல. எதுவும் மாற்றப்படவில்லை. அது எந்த நிலையில் உள்ளது என்று பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இளம் கற்பவர்கள், பெரியவர்கள் அல்லது இரண்டையும் தேர்ந்தெடுங்கள்.
+தேர்வு செய்யப்பட்ட வயதுகளில் ஒன்று அந்தப் பார்வையாளர் பிரிவுக்கு இருக்க முடியாதது. அதன் தேர்வை நீக்குங்கள், அல்லது பாடநெறி யாருக்கானது என்பதை மாற்றுங்கள்.
+பட்டியலிலிருந்து ஒரு மொழியைத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுத்த மொழி பட்டியலிலிருந்து நீங்கியிருந்தால் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+குறைந்தது ஒரு பாடப் பிரிவைத் தேர்ந்தெடுங்கள், இல்லையெனில் பாடநெறியை ஒருபோதும் கண்டுபிடிக்க முடியாது.
+அந்தப் பாடப் பிரிவுகளில் ஒன்று இனி பதிவேட்டில் இல்லை. பக்கத்தை மீண்டும் ஏற்றி, அங்கு உள்ளவற்றிலிருந்து தேர்ந்தெடுங்கள்.
+சான்றிதழ் அச்சிடப்படும் வடிவமைப்பின் பெயரை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.
+யாரோ ஒருவர் ஏற்கெனவே இந்தப் பதிப்பின் சான்றிதழை வைத்திருக்கிறார், எனவே அது சான்றிதழை வாக்களிப்பதை நிறுத்த முடியாது. எதுவும் மாற்றப்படவில்லை.
+எதற்கு மேல்முறையீடு செய்கிறீர்கள் என்பதை அதிகபட்சம் {max} எழுத்துகளில் சொல்லுங்கள்.
+அந்த முடிவு நிராகரிப்பு அல்ல, எனவே மேல்முறையீடு செய்ய எதுவும் இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்த முடிவின் மீது ஒரு மேல்முறையீடு ஏற்கெனவே திறந்துள்ளது.
+அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது சேமிக்கப்பட்டதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாவது முறை செய்யும் முன் அது என்ன காட்டுகிறது என்று பாருங்கள்.
+பொதுப் பக்கத்தைப் பார்
+ஒப்படைப்புகள்
+குழுக்கள்
+நேரலை வகுப்புகள்
+அறிக்கைகள்
+என் பாடநெறிகளுக்குத் திரும்பு
+### ne
+शिक्षण
+संस्करणहरूको सङ्ख्या: {count}
+यो कोर्स अहिले पढ्न सकिएन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यस कोर्सका संस्करणहरू अहिले पढ्न सकिएन, त्यसैले यसको केही पनि देखाइएको छैन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यस कोर्सको अझै कुनै संस्करण छैन, त्यसैले सामग्री राख्ने ठाउँ पनि छैन।
+कुनै मस्यौदा संस्करण छैन। एउटा बनाउनु नै सिकारुहरूले अहिले पढिरहेको कुरा नछोई परिवर्तन गर्ने तरिका हो।
+पूरै संस्करणको पूर्वाभ्यास गर्नुहोस्
+हरेक पाठ, सिकारुले जसरी भेट्छन् त्यसरी नै: के खाली छ, र केमा बजाउने कुरा केही छैन। यी टिप्पणी हुन्, अवरोध होइनन्; पेस गर्ने काम अझै यही पृष्ठबाट हुन्छ।
+तलका पाठ्यक्रम, आयात, क्विजका मस्यौदा र मूल्याङ्कनहरू अझै अङ्ग्रेजीमा मात्र लेखिएका छन्।
+पाठ्यक्रम र मूल्याङ्कनहरू अहिले पढ्न सकिएन, त्यसैले ती देखाइएका छैनन्। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो प्रकाशित हुनुअघि
+प्रकाशित हुनुअघि यस संस्करणलाई के चाहिन्छ भन्ने अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+संस्करण: {number}
+सुरक्षित गरिँदै छ…
+यो कसका लागि हो
+कोर्स कुन तखतामा उभिएको छ, र त्यसभित्रका उमेरहरू। हरेक परिवर्तन तपाईंको नाममा अभिलेख हुन्छ, त्यसैले “यो कसले निर्णय गर्‍यो?” को उत्तर सधैँ एक व्यक्ति हुन्छ।
+साना सिकारु
+{max} वर्षभन्दा कम। साना सिकारुको ढोकापछाडि देखिन्छ।
+वयस्कहरू
+{min} वर्ष र माथि। वयस्कहरूको ढोकापछाडि देखिन्छ।
+दुवै
+दुवैमध्ये जसलाई पनि सिकाउन लेखिएको। दुवै ढोकापछाडि देखिन्छ।
+उमेरहरू
+केही पनि नछान्नुको अर्थ यो दर्शक वर्गले अनुमति दिने हरेक उमेर हो, र यो प्रश्न सोधिनुअघि हरेक कोर्सको अर्थ यही थियो।
+यो कसका लागि हो भन्ने सुरक्षित गर्नुहोस्
+यो कुन भाषामा सिकाइन्छ
+पूरै कोर्सका लागि एउटा भाषा। यो कोर्सको पृष्ठमा र कोर्स सूचीको फिल्टरमा देखिन्छ। यसले केही अनुवाद गर्दैन: कोर्स तपाईंले सिकाउने भाषामै रहन्छ।
+भाषा
+यो लिपि दायाँबाट बायाँ पढिन्छ। शीर्षक र विवरणहरू पाठ आफैँअनुसार मिलाइन्छन्, त्यसैले तपाईंले केही नफेरे पनि ती सही दिशामा देखिन्छन्।
+भाषा सुरक्षित गर्नुहोस्
+भाषाहरूको सूची अहिले पढ्न सकिएन, त्यसैले यहाँ भाषा फेर्न सकिँदैन। पृष्ठ फेरि लोड गर्नुहोस्।
+विषयहरू
+सिकारुहरूले कोर्स यसरी नै भेट्टाउँछन्। कम्तीमा एउटा छान्नुहोस्: विषय नभएको कोर्स कुनै विषयअन्तर्गत देखिँदैन।
+उपविभाजनहरू
+विषयहरू सुरक्षित गर्नुहोस्
+यी स्थिर छन्, किनभने यो संस्करण अब मस्यौदा होइन। यो राखिएका विषयहरूको सङ्ख्या: {count}
+यस संस्करणको कुनै विषय छैन र यो अब मस्यौदा होइन, त्यसैले यसलाई कुनै विषयअन्तर्गत राख्न सकिँदैन। यसलाई सच्याउने तरिका नयाँ संस्करण हो।
+विषयहरू अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो पूरा गर्नुको अर्थ के हो
+प्रमाणपत्र भनेको नाम तोकिएका सिकारुले यस कोर्सको यो संस्करण पूरा गर्नुभएको अभिलेख हो। यो कर्मचारीले एक पटक जारी गर्नुहुन्छ, पछि सम्पादन गर्न सकिँदैन, र यसको नम्बर भएका जोसुकैले साइन इन नगरी यसलाई जाँच्न सक्नुहुन्छ।
+यो संस्करण पूरा गर्ने सिकारुहरूले प्रमाणपत्र पाउनुहुन्छ
+यो छापिने डिजाइन
+प्रमाणपत्रसँगै राखिने एउटा नाम। यसले कुन डिजाइन प्रयोग भयो भन्छ, जसले गर्दा पछि डिजाइन फेरिँदा पहिल्यै दिइएका प्रमाणपत्रहरू फेरि लेखिँदैनन्।
+यो संस्करण प्रकाशित र स्थिर गरिएको छ। कोर्सले गर्ने वाचा फेर्ने तरिका नयाँ संस्करण हो।
+यो संस्करण समीक्षाका लागि पठाइएको छ। यसले गर्ने वाचा समीक्षा भइरहेको कुराकै अंश हो।
+यो संस्करण सेवाबाट हटाइएको छ। यसले गर्ने वाचा फेर्न सकिँदैन।
+यसले गर्ने वाचा सुरक्षित गर्नुहोस्
+यस संस्करणले के वाचा गर्छ भन्ने अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+अस्वीकृत संस्करणहरू
+अस्वीकृति अन्तिम होइन। समीक्षाले केही छुटाएको भए त्यसविरुद्ध पुनरावेदन गर्नुहोस्: यसलाई अस्वीकार गर्ने समीक्षकबाहेक अरू कसैले निर्णय गर्नुहुनेछ।
+कुनै संस्करण अस्वीकृत भयो कि भएन भन्ने अहिले पढ्न सकिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+नम्बर अभिलेख नभएको संस्करण
+समीक्षाको प्रकार: {scope}
+प्राविधिक
+इल्मी
+निर्णय भएको मिति: {day}
+समीक्षकले लेख्नुभएको: {reason}
+पुनरावेदन दर्ता भएको छ र निर्णय पर्खिरहेको छ।
+यस अस्वीकृतिविरुद्ध पुनरावेदन गर्नुहोस्
+अस्वीकृतिविरुद्धको पुनरावेदन
+समीक्षाले के छुटायो भन्नुहोस्। यसलाई अस्वीकार गर्ने समीक्षकबाहेक अरू कसैले निर्णय गर्नुहुनेछ: कसैले पनि आफ्नै निर्णयमाथि फैसला गर्दैन।
+तपाईं केविरुद्ध पुनरावेदन गर्दै हुनुहुन्छ?
+उद्धरण दोस्रो पादटिप्पणीमा छ; शब्दहरू मदिना संस्करणसँग मिल्छन्
+पुनरावेदन दर्ता गर्नुहोस्
+रद्द गर्नुहोस्
+सुरक्षित भयो। सिकारुहरूले कोर्समा आइपुग्दा यही देख्नुहुन्छ।
+सुरक्षित भयो। सिकारुले कोर्स खोल्नुअघि यही पढ्नुहुन्छ।
+सुरक्षित भयो। यो राखिएका विषयहरूको सङ्ख्या: {count}
+सुरक्षित भयो। यो संस्करण पूरा गर्ने सिकारुहरूलाई प्रमाणपत्र दिन सकिन्छ।
+सुरक्षित भयो। यो संस्करणले अब प्रमाणपत्रको वाचा गर्दैन।
+केही फेरिएन: यसले पहिल्यै यही भनेको थियो।
+पुनरावेदन दर्ता भयो। यसलाई अस्वीकार गर्ने समीक्षकबाहेक अरू कसैले निर्णय गर्नुहुनेछ।
+पहिले फेरि साइन इन गर्नुहोस्।
+त्यो यस कोर्सका लेखकले मात्र गर्न सक्नुहुन्छ। केही फेरिएन।
+त्यो अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+त्यो संस्करण अब यहाँ फेर्न सकिँदैन, किनभने त्यो अब मस्यौदा होइन। केही फेरिएन। त्यो कुन अवस्थामा छ हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
+साना सिकारु, वयस्कहरू, वा दुवै छान्नुहोस्।
+छानिएका उमेरमध्ये एउटा त्यो दर्शक वर्गको हुन नसक्ने उमेर हो। त्यसलाई हटाउनुहोस्, वा कोर्स कसका लागि हो भन्ने फेर्नुहोस्।
+सूचीबाट एउटा भाषा छान्नुहोस्। तपाईंले छानेको भाषा सूचीबाट हटिसकेको भए पृष्ठ फेरि लोड गर्नुहोस्।
+कम्तीमा एउटा विषय छान्नुहोस्, नत्र कोर्स कहिल्यै भेटिने छैन।
+ती विषयमध्ये एउटा अब दर्ता किताबमा छैन। पृष्ठ फेरि लोड गर्नुहोस् र त्यहाँ भएकाबाट छान्नुहोस्।
+प्रमाणपत्र छापिने डिजाइनको नाम बढीमा {max} अक्षरमा लेख्नुहोस्।
+कसैसँग यस संस्करणको प्रमाणपत्र पहिल्यै छ, त्यसैले यसले प्रमाणपत्रको वाचा गर्न छोड्न सक्दैन। केही फेरिएन।
+तपाईं केविरुद्ध पुनरावेदन गर्दै हुनुहुन्छ भन्ने बढीमा {max} अक्षरमा भन्नुहोस्।
+त्यो निर्णय अस्वीकृति होइन, त्यसैले पुनरावेदन गर्ने केही छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+यस निर्णयबारे एउटा पुनरावेदन पहिल्यै खुला छ।
+त्यो अभिलेख भएन। केही फेरिएन।
+त्यो सुरक्षित भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि त्यसले के देखाउँछ हेर्नुहोस्।
+सार्वजनिक पृष्ठ हेर्नुहोस्
+गृहकार्यहरू
+समूहहरू
+प्रत्यक्ष कक्षाहरू
+प्रतिवेदनहरू
+मेरा कोर्सहरूमा फर्कनुहोस्

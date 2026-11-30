@@ -291,60 +291,6 @@ export async function resolveReport(
   return { ok: true };
 }
 
-export type AppealInput = {
-  decisionId?: unknown;
-  reason?: unknown;
-};
-
-export type AppealResult =
-  | { ok: true; appealId: string }
-  | { ok: false; status: number; error: string };
-
-/**
- * Contest a reviewer's rejection of a course version.
- *
- * Without this a reviewer's word is final and unreviewable, which concentrates a
- * lot of consequence in one person's judgement. A gate with no appeal is not a
- * scholarly gate, it is just a refusal.
- */
-export async function appealDecision(
-  supabase: SupabaseClient,
-  input: AppealInput,
-): Promise<AppealResult> {
-  const decisionId = typeof input.decisionId === 'string' ? input.decisionId : '';
-  const reason = typeof input.reason === 'string' ? input.reason.trim() : '';
-
-  if (!decisionId) return { ok: false, status: 400, error: 'decisionId is required.' };
-  if (!reason) return { ok: false, status: 400, error: 'Say what you are appealing.' };
-  if (reason.length > DESCRIPTION_MAX) {
-    return { ok: false, status: 400, error: `Please keep it under ${DESCRIPTION_MAX} characters.` };
-  }
-
-  const { data, error } = await supabase.rpc('appeal_review_decision', {
-    p_decision_id: decisionId,
-    p_reason: reason,
-  });
-  if (error) {
-    const msg = error.message.toLowerCase();
-    if (msg.includes('only the author')) {
-      return { ok: false, status: 403, error: 'Only the author of that course can appeal.' };
-    }
-    if (msg.includes('nothing to appeal')) {
-      return { ok: false, status: 409, error: 'That decision was not a rejection.' };
-    }
-    if (msg.includes('duplicate key')) {
-      return {
-        ok: false,
-        status: 409,
-        error: 'You already have an appeal open on this decision.',
-      };
-    }
-    return { ok: false, status: 400, error: error.message };
-  }
-
-  return { ok: true, appealId: String(data) };
-}
-
 export type QueueAppeal = {
   id: string;
   appeal_reason: string;
@@ -504,10 +450,16 @@ export async function fetchRejections(
 
   // One appeal per decision is what the database allows while one is open, so
   // knowing whether an appeal exists decides whether the button belongs here.
-  const { data: appeals } = await supabase
+  //
+  // This read failing used to be read as "no appeal is open", and the page
+  // offered a button that could only be refused. It is a failure now, as the
+  // two reads above are, and the page says the rejections could not be read.
+  const { data: appeals, error: aErr } = await supabase
     .from('governance_appeals')
     .select('id, related_decision_id, status')
     .in('related_decision_id', decisionsRows.map((d) => d.id));
+
+  if (aErr) throw new Error(aErr.message);
 
   const open = new Set(
     ((appeals ?? []) as unknown as { related_decision_id: string; status: string }[])

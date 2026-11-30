@@ -7,7 +7,6 @@ import {
   fetchCertificateShelfStanding,
   issueCertificate,
   revokeCertificate,
-  setCertificatePolicy,
 } from './certificates.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -80,60 +79,6 @@ test('the shelf standing is six numbers, and a missing one is zero', async () =>
 test('a shelf that cannot explain itself still lists what is there', async () => {
   const { client } = rpcClient({ data: null, error: { message: 'permission denied' } });
   assert.equal(await fetchCertificateShelfStanding(client), null);
-});
-
-test('an author turns certificates on for a version, and sends no actor id', async () => {
-  const { client, calls } = rpcClient({
-    data: { enabled: true, templateVersion: 'standard-v1', changed: true },
-    error: null,
-  });
-  const result = await setCertificatePolicy(client, {
-    versionId: 'version-1',
-    enabled: true,
-    templateVersion: '  standard-v1  ',
-  });
-  assert.deepEqual(result, {
-    ok: true,
-    enabled: true,
-    templateVersion: 'standard-v1',
-    changed: true,
-  });
-  assert.deepEqual(calls, [{
-    fn: 'set_course_certificate_policy',
-    args: { p_version_id: 'version-1', p_enabled: true, p_template_version: 'standard-v1' },
-  }]);
-});
-
-test('turning it off sends no design name, and keeps the answer that nothing changed', async () => {
-  const { client, calls } = rpcClient({
-    data: { enabled: false, templateVersion: 'standard-v1', changed: false },
-    error: null,
-  });
-  const result = await setCertificatePolicy(client, { versionId: 'version-1', enabled: false });
-  assert.equal(result.ok, true);
-  assert.equal(result.ok && result.changed, false);
-  assert.deepEqual(calls[0]?.args, {
-    p_version_id: 'version-1',
-    p_enabled: false,
-    p_template_version: null,
-  });
-});
-
-test('somebody else\'s version is refused in a sentence a person can read', async () => {
-  const { client } = rpcClient({
-    data: null,
-    error: { message: 'only the author of this version may decide what it finishes with' },
-  });
-  const result = await setCertificatePolicy(client, { versionId: 'version-1', enabled: true });
-  assert.equal(result.ok, false);
-  assert.equal(result.ok === false && result.code, 'not_author');
-});
-
-test('withdrawing a certificate already held is refused with the database\'s own words', async () => {
-  const message = '1 learner is already holding a certificate from this version; turning it off would withdraw what they were given';
-  const { client } = rpcClient({ data: null, error: { message } });
-  const result = await setCertificatePolicy(client, { versionId: 'version-1', enabled: false });
-  assert.deepEqual(result, { ok: false, code: 'rejected', message });
 });
 
 test('a version that has never said anything promises nothing', async () => {

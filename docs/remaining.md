@@ -741,8 +741,9 @@ written: not a held draft, nothing.
   who may review a subject and about a change in a course's religious
   content; the words for "waive" in the Turkic languages, Tajik,
   Afrikaans and Filipino are the ones a speaker should look at first.
-  The teacher's course page, `/teach/[courseId]`, shows the same panels
-  in English because that whole page is still English.
+  The teacher's course page, `/teach/[courseId]`, showed the same panels
+  in English until its own frame was translated the same day (below);
+  they are in the reader's language there too now.
   And, the same day, a teacher's money (`tmon.`, 87 sentences,
   unreviewed): `/teach/earnings` and `/teach/payouts`, the form that asks
   to be paid and what it is refused with. One of them is the sentence
@@ -758,9 +759,21 @@ written: not a held draft, nothing.
   knows whether it was recorded (`apay.eUnsure`), are the first a speaker
   should read. In Persian the title says معلمان and the page under it
   مدرسان; the other languages were not checked for the same.
+  And, the same day, a teacher's page for one course (`tcrs.`, 94
+  sentences, 81 of them written for it and unreviewed):
+  `/teach/[courseId]`, its four cards, the rejected versions and the
+  appeal. The sentence for when nobody knows whether something was saved
+  (`tcrs.eUnsure`) and the one that says a rejection is not final
+  (`tcrs.rejLede`) are the first a speaker should read. In Arabic the
+  page says الإصدار for a version and the panels under it say النسخة.
+  **Still English on that page:** the curriculum, the import of an
+  outline, the quiz drafts and the assessments, marked as English and
+  said to be; they are also not laid out for a phone and scroll sideways
+  inside their own box at 320 pixels. Every page under it (`assignments`,
+  `cohorts`, `live`, `reports`, `preview`) is still English.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 4028 sentences shown, 4.77%, and prints 5% where it
-  printed 6% (3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 4122 sentences shown, 4.66%, and prints 5% where it
+  printed 6% (4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of

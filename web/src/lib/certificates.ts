@@ -275,57 +275,6 @@ export async function fetchCertificatePolicy(
   };
 }
 
-export type CertificatePolicyOutcome =
-  | { ok: true; enabled: boolean; templateVersion: string | null; changed: boolean }
-  | { ok: false; code: 'not_author' | 'rejected'; message: string };
-
-/**
- * Turn certificates on or off for one version.
- *
- * `set_course_certificate_policy()` is the only writer: `course_completion_policies`
- * has read and insert policies and no update policy, because switching the
- * promise off after somebody has been given a certificate is a decision that
- * needs a reason and a count, not a row update. The function restates both.
- */
-export async function setCertificatePolicy(
-  supabase: SupabaseClient,
-  args: { versionId: string; enabled: boolean; templateVersion?: string | null },
-): Promise<CertificatePolicyOutcome> {
-  const { data, error } = await supabase.rpc('set_course_certificate_policy', {
-    p_version_id: args.versionId,
-    p_enabled: args.enabled,
-    p_template_version: args.templateVersion?.trim() || null,
-  });
-  if (error) {
-    const m = error.message;
-    if (/only the author/i.test(m)) {
-      return {
-        ok: false,
-        code: 'not_author',
-        message: 'Only the author of this version can decide what it finishes with.',
-      };
-    }
-    if (/holding a certificate/i.test(m)) {
-      return { ok: false, code: 'rejected', message: m };
-    }
-    if (/design it was made from/i.test(m)) {
-      return { ok: false, code: 'rejected', message: 'Name the design the certificate is made from.' };
-    }
-    return { ok: false, code: 'rejected', message: m };
-  }
-  const row = data as unknown as {
-    enabled: boolean;
-    templateVersion: string | null;
-    changed: boolean;
-  };
-  return {
-    ok: true,
-    enabled: row.enabled === true,
-    templateVersion: row.templateVersion ?? null,
-    changed: row.changed === true,
-  };
-}
-
 export type IssueOutcome =
   | { ok: true; certificateNumber: string }
   | { ok: false; code: 'not_privileged' | 'not_eligible' | 'rejected'; message: string };

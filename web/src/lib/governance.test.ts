@@ -9,7 +9,6 @@ import {
   REPORT_DESCRIPTION_MAX,
   fetchReportQueue,
   resolveReport,
-  appealDecision,
   decideAppeal,
   fetchRejections,
   REPORT_CATEGORIES,
@@ -282,42 +281,6 @@ test('a non-privileged actor gets a 403 back', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// Appealing
-// ---------------------------------------------------------------------------
-
-test('an appeal with no reason is refused', async () => {
-  const { client, calls } = stubRpc();
-
-  const res = await appealDecision(client, { decisionId: 'd-1', reason: '  ' });
-
-  assert.equal(res.ok, false);
-  assert.equal(calls.length, 0);
-});
-
-test('an appeal passes its reason through untouched', async () => {
-  const { client, calls } = stubRpc({ data: 'appeal-1' });
-
-  const res = await appealDecision(client, {
-    decisionId: 'd-1',
-    reason: 'The citation is in footnote two.',
-  });
-
-  assert.equal(res.ok, true);
-  const args = one(calls, 'rpc call').args;
-  assert.equal(args.p_decision_id, 'd-1');
-  assert.equal(args.p_reason, 'The citation is in footnote two.');
-});
-
-test('appealing something that was not rejected is a 409', async () => {
-  const { client } = stubRpc({ error: { message: 'that decision was an approval; there is nothing to appeal' } });
-
-  const res = await appealDecision(client, { decisionId: 'd-1', reason: 'Please look again.' });
-
-  assert.equal(res.ok, false);
-  if (!res.ok) assert.equal(res.status, 409);
-});
-
-// ---------------------------------------------------------------------------
 // Deciding an appeal
 // ---------------------------------------------------------------------------
 
@@ -463,6 +426,30 @@ test('a decided appeal does not block a fresh one', async () => {
     false,
     'an upheld appeal is finished; treating it as open would hide the door permanently',
   );
+});
+
+test('an appeals read that fails is a failure, not "no appeal is open"', async () => {
+  // Read as "no appeal", it drew a button under a decision that already has an
+  // appeal open, and pressing it could only be refused.
+  const { client, tables } = stubChain([
+    { rows: [{ id: 'v-1', version_number: 2 }] },
+    {
+      rows: [
+        {
+          id: 'd-1',
+          course_version_id: 'v-1',
+          review_scope: 'scholarly',
+          rationale: 'Not up to standard.',
+          decided_at: '2026-10-01T00:00:00Z',
+          decided_by: 'rev-1',
+        },
+      ],
+    },
+    { rows: [], error: { message: 'SYNTHETIC appeals read refused' } },
+  ]);
+
+  await assert.rejects(() => fetchRejections(client, 'course-1'), /SYNTHETIC appeals read refused/u);
+  assert.deepEqual(tables(), ['course_versions', 'content_review_decisions', 'governance_appeals']);
 });
 
 test('a course with no rejected version makes no further queries', async () => {

@@ -1,0 +1,56 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * A teacher's page for one course, `/teach/[courseId]`: who the course is
+ * for, the language it is taught in, the subjects it is found under, whether
+ * finishing a version earns a certificate, the versions that were rejected
+ * with what the reviewer wrote and the form that appeals one, and the links
+ * at the foot. Every refusal of one of those is said by name.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the rest of
+ * the teacher's side (`teach.ts`, `tmon.ts`). **Written by the people who
+ * built the site and read by no speaker.** Several sentences say what a
+ * teacher can rely on: that a subject is how a course is found, that a
+ * certificate cannot be edited once issued and can be checked by anybody
+ * holding its number, that a version which is no longer a draft cannot be
+ * changed here, that somebody other than the reviewer who rejected a version
+ * decides an appeal, and what to do when nobody can say whether something
+ * was saved. A wrong one of those has a teacher waiting for something that
+ * will not happen, or saving twice. Nothing here enforces any of it: the
+ * database decides, whatever the sentence says. `tcrs.rejLede`,
+ * `tcrs.apLede`, `tcrs.certLede`, `tcrs.eLocked` and `tcrs.eUnsure` are the
+ * ones a speaker should read first.
+ *
+ * Thirteen of the ninety-four sentences say in English exactly what an older
+ * sentence says ("Teaching", the version's number, "Saving…", the two
+ * audiences, "Language", "Cancel", two of the refusals, the two kinds of
+ * review, "Assignments" and "Live classes"), and are that sentence's
+ * translation copied, so that one thing keeps one name across the pages. The
+ * other eighty-one were written here, with the words the older pages use:
+ * `rasg.ts` for a reviewer, `vpan.ts` for a review, `teach.ts` for a draft,
+ * `policy.versionNo` for a version, `rreg.ts` for a subject, the
+ * certificates pages for a certificate, `staff.ts` for an appeal. "Cohorts"
+ * and "Reports" had no older sentence and were named here.
+ *
+ * A sentence that ends in a count, a date, a kind of review or what a
+ * reviewer wrote ends with it in every language, so that no language needs
+ * it in the middle of a clause whose grammar depends on it. The two age
+ * limits (`tcrs.audChildHint`, `tcrs.audAdultHint`) and the two length
+ * limits (`tcrs.eDesign`, `tcrs.eReason`) are the exceptions: a number that
+ * the code fixes and that does not change with what is counted.
+ *
+ * Not here: the course's title, a subject's name, a language's own name,
+ * the name of a certificate's design, what a reviewer wrote when rejecting a
+ * version and what a teacher writes when appealing, which are somebody's own
+ * words in whatever language they were typed. Nothing the database says in
+ * its own words is here either: a refusal reaches the reader as one of the
+ * `tcrs.e…` sentences or not at all. The sentence the route sends beside a
+ * refusal's name is English and is for whoever reads the network log; the
+ * page does not show it. The curriculum, the import, the quiz drafts and the
+ * assessments lower on the same page are still English only, and
+ * `tcrs.english` says so above them.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tcrs.txt`.
+ */

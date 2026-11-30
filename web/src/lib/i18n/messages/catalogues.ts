@@ -101,6 +101,7 @@ import { RASG } from './rasg.ts';
 import { VPAN } from './vpan.ts';
 import { TMON } from './tmon.ts';
 import { APAY } from './apay.ts';
+import { TCRS } from './tcrs.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -990,6 +991,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   TMON,
   // Finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold, on the same rule.
   APAY,
+  // A teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection, on the same rule.
+  TCRS,
 );
 
 /**

@@ -429,11 +429,21 @@ test('the three pages hand the panels their words, and none says they are Englis
   for (const [path, language] of [
     ['../app/admin/reviews/page.tsx', /versionPanelWords\(shown\.code, t, n\)/u],
     ['../app/review/[assignmentId]/page.tsx', /versionPanelWords\(shown\.code, t, n\)/u],
-    // Not translated yet as a page, so its panels are English with it rather than one page in two languages.
-    ['../app/teach/[courseId]/page.tsx', /versionPanelWords\('en', translator\('en'\), \(value\) => formatNumber\('en', value\)\)/u],
+    // In the reader's language since 2026-11-30, as the page around them is. The panels have a part of the
+    // catalogue of their own, so the page asks which language that part is shown in and frames them in it.
+    ['../app/teach/[courseId]/page.tsx', /versionPanelWords\(panel\.code, translator\(panel\.code\), \(value\) => formatNumber\(panel\.code, value\)\)/u],
   ] as const) {
-    const page = strip(read(path));
-    assert.match(page, language, path);
+    const whole = strip(read(path));
+    // The teacher's page still has a block that is English (the curriculum and the assessments), marked as
+    // English and announced by `tcrs.english`. The panels are below it and not inside it.
+    const teacher = path === '../app/teach/[courseId]/page.tsx';
+    const page = teacher ? whole.slice(whole.indexOf('<section className="tcrs-section" data-tcrs-section="before">')) : whole;
+    if (teacher) {
+      assert.ok(page.length > 0 && page.length < whole.length, path);
+      assert.match(whole, /const panel = languageShownFor\(locale, 'vpan'\);/u);
+      assert.match(page, /<div \{\.\.\.panelFrame\}>\s+<RequirementPanel/u);
+    }
+    assert.match(whole, language, path);
     assert.match(page, /<RequirementPanel[^>]*words=\{panelWords\.requirement\}\s*\/>/u, path);
     assert.match(page, /<VersionChecks\s[\s\S]{0,600}?words=\{panelWords\.checks\}\s*\/>/u, path);
     assert.match(page, /unstaffedRequirements=\{[a-zA-Z]+\.unstaffedRequirements\}/u, path);
