@@ -186,12 +186,13 @@ async function hasLesson(supabase: SupabaseClient, versionId: string): Promise<b
 /** One of the two moves a teacher makes, in the teacher's own name: the database refuses any other. */
 async function moveVersion(supabase: SupabaseClient, versionId: string, userId: string, to: 'submitted' | 'draft'): Promise<CurriculumOutcome> {
   const what = to === 'submitted' ? 'sending a version for review' : 'returning a version to draft';
+  // The reason is kept on the record of the version, where staff read English.
+  const reason = to === 'submitted' ? 'Submitted for review' : 'Returned to draft';
   const { data, error } = await supabase.rpc('set_course_version_status', {
     p_version_id: versionId,
     p_new_status: to,
     p_actor_id: userId,
-    // Kept on the version's record, where staff read English.
-    p_reason: to === 'submitted' ? 'Submitted for review' : 'Returned to draft',
+    p_reason: reason,
   }).then((r) => r, unanswered);
   if (error) return refusedBy(what, error);
   // The function answers the version as it now is. One that is somewhere else is not what was asked for.

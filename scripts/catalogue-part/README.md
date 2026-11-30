@@ -53,3 +53,27 @@ with 107 keys and was wired with 82:
   out of `en.ts` and `data/<part>.txt`, the part is made again with
   `gen.py`, and the counts `wire.py` wrote are changed by hand in the
   tests that hold them; `wire.py` is not run again.
+
+## Before a unit is pushed
+
+`npm test`, lint, TypeScript, the build, the bundle check, `repo-check`
+and the unit's smoke do not read everything that reads `web/src`. Three
+suites of the database's tests do, and they take seconds on their own:
+
+```
+DB_SUITES="rpc contract,register truth,preconditions proved" node supabase/tests/run.mjs
+```
+
+- **`rpc contract`** reads every `.rpc('name', { … })` in `web/src` and
+  holds each key against the function's parameters. It reads the braces
+  as text: an apostrophe in a comment inside the braces sends it on to
+  the next call's keys. Put the comment above the call.
+- **`register truth`** holds the flag register (rows of the database,
+  written by migrations) against what exists: a route, a function or a
+  setting a row names in backticks has to be there. A route a row names
+  is not deleted without a migration that rewords the row
+  (`/api/teach/provenance` is kept for that reason).
+- **`preconditions proved`** reads a few files of `web/src` by name.
+
+The curriculum builder's unit was pushed without them and the hosted
+run failed on the first two.

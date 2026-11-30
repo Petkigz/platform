@@ -13252,13 +13252,23 @@ started: recitation correction, native apps, push notifications.
   sentence that says why, and nothing greyed out. "Withdraw" is gone;
   **"Return to draft" is offered for a rejected version.** Removing a
   source is asked about in the page. The arrows are drawn and not typed
-  (see below), and each is 44 pixels square. The old eight actions of
-  `/api/teach`, `/api/teach/provenance` and the two components that used
-  it are removed; `/api/teach` keeps making a course, the import and the
-  assessments.
+  (see below), and each is at least 44 pixels each way. The old eight
+  actions of `/api/teach` and the two components that used
+  `/api/teach/provenance` are removed; `/api/teach` keeps making a
+  course, the import and the assessments. **`/api/teach/provenance` is
+  kept as an address and nothing more**: the flag register's row for
+  `learning.provenance` says that it adds and removes a source, that row
+  is in the database by a migration already applied, and
+  `supabase/tests/register_truth.test.mjs` fails when the register names
+  a route that is not there (it did, on the first push of this unit).
+  The address hands `source` and `unsource` to the builder's route and
+  answers anything else as an action it does not have; the page does not
+  use it. The next migration written for another reason should reword
+  that row to name `/api/teach/curriculum`, and the address can go with
+  it.
   *Checks.* `web/src/lib/curriculum-edit.test.ts` (14 tests). `npm test`
   3029 (fewer than before: the tests of the old writers went with them);
-  lint (1143 files), TypeScript and the build pass; the bundle check
+  lint (1144 files), TypeScript and the build pass; the bundle check
   looks for 4089 sentences (six of `tcur.` in each language among them)
   in 122 scripts and finds none.
   `scripts/teach-curriculum-route-smoke.mjs` is new, in both workflows:
@@ -13266,7 +13276,10 @@ started: recitation correction, native apps, push notifications.
   English for a language held for review, for a draft, a draft with
   nothing in it and each of the five other states; the route's eleven
   actions done, with what each sends to the database; thirty-six
-  requests that end before anything is written; thirty-seven answers of the
+  requests that end before anything is written; the kept address
+  `/api/teach/provenance` adding a source and removing one with the
+  builder's answers and refusing ten other requests; thirty-seven
+  answers of the
   database each by name with none of its words in the reply; and, for
   each of the ten writers, a sentence nobody has a name for, a gateway's
   page and an answer in no shape. With a browser it measures the builder

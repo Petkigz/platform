@@ -639,11 +639,41 @@ try {
     const out = await send({ action: 'section', versionId: DRAFT, title: 'Synthetic' }, {});
     assert.equal(out.status, 401); assert.deepEqual(out.json, { ok: false, code: 'signedOut', message: SAID.signedOut });
     assert.deepEqual(written(), []);
-    // The route that took a source until 2026-11-30 is not there, and the old one no longer builds a curriculum.
-    assert.equal((await fetch(`${origin}/api/teach/provenance`, { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'add', versionId: DRAFT, lessonId: L1, title: 'Synthetic' }) })).status, 404);
+    // The address the flag register names for a source is kept and has no rule of its own: it adds one and removes
+    // one through this route, with this route's answers, and anything else sent to it is an action it does not have.
+    const kept = async (body, headers = { cookie }) => {
+      const response = await fetch(`${origin}/api/teach/provenance`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body), signal: AbortSignal.timeout(120000) });
+      const text = await response.text();
+      let json = null; try { json = JSON.parse(text); } catch { /* not JSON */ }
+      return { status: response.status, json };
+    };
+    state = fresh(); calls.length = 0;
+    const keptAdd = await kept({ action: 'source', versionId: DRAFT, lessonId: L2, kind: 'quran', title: ' Synthetic surah ' });
+    assert.equal(keptAdd.status, 200); assert.deepEqual(keptAdd.json, { ok: true, note: 'source' });
+    assert.deepEqual(written().map((c) => c.name), ['add_content_source_for_lesson']);
+    assert.equal(written()[0].payload.p_title, 'Synthetic surah');
+    calls.length = 0;
+    const keptRemove = await kept({ action: 'unsource', sourceId: SOURCE });
+    assert.equal(keptRemove.status, 200); assert.deepEqual(keptRemove.json, { ok: true, note: 'sourceGone' });
+    assert.deepEqual(written().map((c) => c.name), ['remove_content_source']);
+    calls.length = 0;
+    const keptLong = await kept({ action: 'source', versionId: DRAFT, lessonId: L2, kind: 'quran', title: 'م'.repeat(301) });
+    assert.equal(keptLong.status, 422); assert.deepEqual(keptLong.json, { ok: false, code: 'sourceTitle', message: SAID.sourceTitle });
+    for (const body of [{ action: 'section', versionId: DRAFT, title: 'Synthetic' }, { action: 'add', versionId: DRAFT, lessonId: L1, title: 'Synthetic' }, { action: 'remove', sourceId: SOURCE }, { action: 'submit', versionId: DRAFT }, [], 'null']) {
+      const other = await kept(body);
+      assert.equal(other.status, 400, JSON.stringify(body)); assert.deepEqual(other.json, { ok: false, code: 'refused', message: 'Unsupported action.' }, JSON.stringify(body));
+    }
+    const keptNot = await kept('not json');
+    assert.equal(keptNot.status, 400); assert.deepEqual(keptNot.json, { ok: false, code: 'refused', message: 'Expected a JSON body.' });
+    for (const body of [{ action: 'source', versionId: DRAFT, lessonId: L2, kind: 'quran', title: 'Synthetic surah' }, { action: 'section', versionId: DRAFT, title: 'Synthetic' }]) {
+      const keptOut = await kept(body, {});
+      assert.equal(keptOut.status, 401); assert.deepEqual(keptOut.json, { ok: false, code: 'signedOut', message: SAID.signedOut });
+    }
+    assert.deepEqual(written(), []);
+    // The old route no longer builds a curriculum.
     const old = await fetch(`${origin}/api/teach`, { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'add_section', versionId: DRAFT, title: 'Synthetic' }) });
     assert.equal(old.status, 400); assert.deepEqual(written(), []);
-    console.log('Teach curriculum route, refused before anybody is asked: a title, a name, a link, a transcript and a source’s title and link past what each may be, by name; what no form could send, as not recorded; a version with no lesson not sent, nor one whose lessons could not be read; not JSON, no action and the old route’s actions a 400; signed out a 401; /api/teach/provenance gone. Nothing reached the database for any of them.');
+    console.log('Teach curriculum route, refused before anybody is asked: a title, a name, a link, a transcript and a source’s title and link past what each may be, by name; what no form could send, as not recorded; a version with no lesson not sent, nor one whose lessons could not be read; not JSON, no action and the old route’s actions a 400; signed out a 401. Nothing reached the database for any of them. /api/teach/provenance, the address the flag register names, adds a source and removes one through this route and with its answers, and has no other action.');
 
     // ---- refused by the database: its sentence read as a name, and kept out of the reply.
     const V = DRAFT;

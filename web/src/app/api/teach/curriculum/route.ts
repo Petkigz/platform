@@ -18,7 +18,10 @@ import {
  * and what was done by name too (`note`): the page says both in the reader's
  * language. Until 2026-11-30 eight of these were actions of `/api/teach` and
  * the other two were `/api/teach/provenance`; each sent an English sentence,
- * and for a refusal nobody had a sentence for, the database's own. The
+ * and for a refusal nobody had a sentence for, the database's own.
+ * `/api/teach/provenance` is still an address, because the flag register
+ * names it: it hands `source` and `unsource` to this route and does nothing
+ * else. The
  * `message` beside a name is this route's own English, for somebody reading
  * the reply by hand; the page prints none of it, and it is never the
  * database's. An answer with no state (a gateway's page, a connection that

@@ -1115,9 +1115,17 @@ test('the builder runs in the browser, is handed everything it says, and takes o
   assert.match(builder, /aria-describedby=\{hasLesson \? undefined : `\$\{id\}-empty`\}/u);
 
   // The files this replaced are gone, and nothing imports them.
-  for (const gone of ['../app/teach/[courseId]/source-form.tsx', '../app/teach/[courseId]/transcript-editor.tsx', '../app/api/teach/provenance/route.ts']) {
+  for (const gone of ['../app/teach/[courseId]/source-form.tsx', '../app/teach/[courseId]/transcript-editor.tsx']) {
     assert.equal(existsSync(new URL(gone, import.meta.url)), false, gone);
   }
+  // The address the flag register names for a source is kept, with no rule, writer or sentence of its own:
+  // it hands the two things it does to the builder's route and nothing else.
+  const kept = strip(readFileSync(new URL('../app/api/teach/provenance/route.ts', import.meta.url), 'utf8'));
+  assert.match(kept, /^import \{ POST as curriculum \} from '\.\.\/curriculum\/route';$/mu);
+  assert.equal([...kept.matchAll(/^import /gmu)].length, 1);
+  assert.match(kept, /const MINE = new Set<unknown>\(\['source', 'unsource'\]\);/u);
+  assert.match(kept, /const body = !readable \|\| MINE\.has\(action\) \? text : '\{\}';/u);
+  assert.doesNotMatch(kept, /supabase|NextResponse|\.rpc\(|\.from\(|message/u);
   assert.doesNotMatch(builder, /source-form|transcript-editor|\/api\/teach\/provenance|'\/api\/teach'/u);
 });
 
