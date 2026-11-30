@@ -82,9 +82,10 @@ async function readOrNull<T>(what: string, read: () => Promise<T>): Promise<T | 
  * learning from is waiting for a fresh review. A published version stays
  * published throughout; taking it down is a decision for a person.
  *
- * **In the reader's language** since 2026-11-29 (`messages/rasg.ts`), apart
- * from the two panels inside each version, which are marked as English and
- * said to be, to a reader of another language. A course's title and
+ * **In the reader's language** since 2026-11-29 (`messages/rasg.ts`), and
+ * since 2026-11-30 the two panels inside each version as well
+ * (`messages/vpan.ts`; before, they were marked as English and said to be,
+ * to a reader of another language). A course's title and
  * a reviewer's name are somebody's own words and are shown as written, each
  * in its own direction. A count follows a colon and is in the reader's
  * digits.

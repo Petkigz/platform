@@ -99,6 +99,7 @@ import { CRQ } from './crq.ts';
 import { IDIR } from './idir.ts';
 import { RASG } from './rasg.ts';
 import { VPAN } from './vpan.ts';
+import { TMON } from './tmon.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -984,6 +985,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   RASG,
   // The two panels under a version of a course, shared by three pages, on the same rule.
   VPAN,
+  // A teacher's money: what the courses earned, and asking to be paid, on the same rule.
+  TMON,
 );
 
 /**

@@ -3098,6 +3098,28 @@ p.support-small { margin: 0; }
 .staff-page [data-staff-switchboard] [role="alert"],
 .staff-page [data-staff-switchboard] [data-switch-retention] { overflow-wrap: anywhere; }
 
+/* A teacher's money (`/teach/earnings` and `/teach/payouts`, 2026-11-30),
+   laid out as the staff desks are: one card for each currency, then rows.
+   Every fact is a line of its own that ends in its figure, so nothing has
+   to sit beside anything at 320 pixels, and an amount keeps to one line
+   where it can. A destination or a reason somebody typed may break anywhere
+   rather than widen the page. */
+.tmon-page .tmon-code { font-size: 1rem; letter-spacing: 0.04em; margin: 0; }
+.tmon-page .tmon-figure { font-size: 1.2rem; font-weight: 700; }
+.tmon-page .tmon-facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.tmon-page .tmon-head { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.tmon-page .tmon-rows { max-width: 52rem; margin: 0; overflow-wrap: anywhere; }
+.tmon-page .tmon-rows > li > .tmon-facts { margin-top: 0.35rem; }
+.tmon-page .tmon-rows > li > .pcon-act { margin-top: 0.5rem; }
+.tmon-page .tmon-note { max-width: 48rem; margin-top: 0.75rem; }
+.tmon-page .tmon-form { max-width: 34rem; margin-top: 1.5rem; }
+.tmon-page .tmon-form .tmon-head { margin-top: 0; }
+.tmon-page .tmon-form > .notice + .notice, .tmon-page .tmon-form > .notice + p { margin-top: 0.5rem; }
+.tmon-page .pcon-fields > label.tmon-agree { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; min-width: 0; }
+.tmon-page .tmon-agree > input { width: auto; padding: 0; flex: none; }
+.tmon-page .tmon-agree > span { min-width: 0; }
+.tmon-page .badge { max-width: 100%; white-space: normal; }
+
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because
    the Turkish for "Retired" is two words that are wider than a card on a

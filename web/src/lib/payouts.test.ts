@@ -1,33 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {
-  describePayoutStatus,
-  mapPayoutError,
-  validatePayoutRequest,
-} from './payouts.ts';
+import { describePayoutStatus, mapPayoutError } from './payouts.ts';
 
-test('a request needs a currency, a destination a human could act on, and an acknowledgement', () => {
-  const ok = validatePayoutRequest({
-    currency: 'ugx',
-    destination: 'MTN MoMo 0772 000 000',
-    acknowledgeTax: true,
-  });
-  assert.equal(ok.ok, true);
-
-  assert.equal(validatePayoutRequest({ currency: 'X', destination: 'a place', acknowledgeTax: true }).ok, false);
-  assert.equal(validatePayoutRequest({ currency: 'UGX', destination: '  ', acknowledgeTax: true }).ok, false);
-  assert.equal(validatePayoutRequest({ currency: 'UGX', destination: 'MoMo 0772', acknowledgeTax: false }).ok, false);
-});
-
-test('a long destination is refused rather than truncated', () => {
-  const result = validatePayoutRequest({
-    currency: 'UGX',
-    destination: 'x'.repeat(301),
-    acknowledgeTax: true,
-  });
-  assert.equal(result.ok, false);
-});
-
+// What a teacher's request must carry is in `teacher-money.test.ts` since 2026-11-30: the teacher's side
+// answers by name. What is left here is what the finance desk, which is still English, is told.
 test('the refusals say what a person needs to do next', () => {
   const off = mapPayoutError('payouts are not switched on yet: there is no provider');
   assert.equal(off.ok, false);

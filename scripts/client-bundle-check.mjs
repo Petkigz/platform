@@ -382,6 +382,16 @@ for (const [file, key] of [
   ['vpan.ts', 'vpan.needRecountFailed'],
   ['vpan.ts', 'vpan.eWaivedByStaff'],
   ['vpan.ts', 'vpan.eUnsure'],
+  // A teacher's money (2026-11-30). The form that asks to be paid and the
+  // button that cancels are a script and are handed the reader's words as
+  // properties; what the statement is, the sentence about tax a teacher
+  // ticks, that a request is already waiting and what to do when nobody
+  // knows whether one was recorded must be in the page of one language and
+  // in no script.
+  ['tmon.ts', 'tmon.earnLede'],
+  ['tmon.ts', 'tmon.formTax'],
+  ['tmon.ts', 'tmon.eWaiting'],
+  ['tmon.ts', 'tmon.eUnsure'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

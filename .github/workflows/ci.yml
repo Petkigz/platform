@@ -219,6 +219,9 @@ jobs:
       - name: Teacher's dashboard and a new course synthetic HTTP regression
         run: node scripts/teach-route-smoke.mjs
 
+      - name: Teacher's earnings and payout requests synthetic HTTP regression
+        run: node scripts/teach-money-route-smoke.mjs
+
       - name: Discussion boards synthetic HTTP regression
         run: node scripts/boards-route-smoke.mjs
 

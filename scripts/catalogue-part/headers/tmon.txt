@@ -1,0 +1,61 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * A teacher's money: `/teach/earnings` (what the courses have earned, in
+ * each currency, and the sales behind it) and `/teach/payouts` (what can be
+ * asked for, the request form, the earlier requests), with every refusal of
+ * a request or of a cancellation said by name.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the other
+ * `/teach` pages. **Written by the people who built the site and read by no
+ * speaker.** These sentences are about somebody's income, and several say
+ * what a teacher can rely on: that nothing has been paid and the page cannot
+ * pay, that an earning waits so that a refund can come first, that the
+ * amount on a request is an estimate and what is paid is what the ledger
+ * owes on the day it is sent, that cancelling moves no money, that
+ * declaring the income is the teacher's own responsibility and the platform
+ * withholds no tax, and what to do when nobody can say whether something
+ * was recorded. A wrong one misdescribes money. Nothing here enforces any of
+ * it: the database decides, whatever the sentence says. The sentence the
+ * teacher ticks about tax is the one a speaker, and somebody who knows the
+ * tax law of the country, should read first.
+ *
+ * An "earning" is said with each language's word for money earned from
+ * work, as `teach.lEarnings` says it. "Reversed" is said as taken back or
+ * turned back, and never with the word for a refund, which is what causes
+ * it: the teacher is not refunded anything. The "hold" is said as
+ * `teach.nPayouts` says it. "Finance" is the people who send the money; in
+ * most languages that is "the finance section" so that it cannot be read as
+ * the subject of study. The "ledger" is each language's word for a book of
+ * accounts.
+ *
+ * Every count and every amount is a name, a colon and a gap, so that no
+ * language needs a plural form and an amount, which is written in Latin
+ * letters and digits ("USD 19.99"), always stands at the end of its line.
+ * `{count}`, `{percent}`, `{min}`, `{max}` and `{day}` arrive in the
+ * reader's digits and calendar; `{amount}` and `{reference}` in Latin
+ * letters; `{destination}` and `{reason}` are somebody's own words.
+ *
+ * French puts a no-break space before `:`, `;` and `?`. Uzbek writes oʻ and
+ * gʻ with U+02BB and the glottal mark with U+02BC. Thai has no full stops.
+ * Chinese never says 您. Dari is the Persian with the words the older parts
+ * use in Afghanistan (among them the word for an earning and the word for a
+ * currency).
+ *
+ * Eight sentences are copies, letter for letter, of what older parts say in
+ * every one of the languages: "Teaching", "Apply to teach", "Paid", "Getting
+ * paid", "Working…", the refusal for somebody signed out, "That was not
+ * recorded. Nothing was changed." and "Cancelled". They are copied rather
+ * than borrowed so that this part is whole on its own.
+ *
+ * Not here: a course's title, where the teacher said the money should go,
+ * and what finance wrote when a payout did not go through, which are
+ * somebody's own words in whatever language they were typed. Nothing the
+ * database says in its own words is here either: a refusal reaches the
+ * reader as one of the `tmon.e…` sentences or not at all. `/admin/payouts`,
+ * where finance works the queue, is not in this part and is still English.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tmon.txt`.
+ */

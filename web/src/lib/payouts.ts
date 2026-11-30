@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { checkPayoutAsk, checkPayoutCancel, moneyRefusalOf, type MoneyFailure, type MoneyOutcome } from './teacher-money.ts';
 
 /**
  * Asking to be paid.
@@ -13,49 +14,6 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 export type PayoutOutcome =
   | { ok: true; message: string; id?: string }
   | { ok: false; code: 'invalid' | 'not_authorized' | 'rejected'; message: string };
-
-export type PayoutRequest = {
-  currency: string;
-  destination: string;
-  acknowledgeTax: boolean;
-};
-
-const CURRENCY = /^[A-Z]{3}$/;
-
-/**
- * The checks a person can be told about before they press the button. The
- * database enforces the same rules; this exists so the refusal arrives without
- * a round trip and in the same words.
- */
-export function validatePayoutRequest(input: Partial<PayoutRequest>): PayoutOutcome {
-  const currency =
-    typeof input.currency === 'string' ? input.currency.trim().toUpperCase() : '';
-  if (!CURRENCY.test(currency)) {
-    return { ok: false, code: 'invalid', message: 'Choose the currency you want to be paid in.' };
-  }
-
-  const destination = typeof input.destination === 'string' ? input.destination.trim() : '';
-  if (destination.length < 3) {
-    return {
-      ok: false,
-      code: 'invalid',
-      message: 'Say where the money should go — a number, an account, whatever a person would need.',
-    };
-  }
-  if (destination.length > 300) {
-    return { ok: false, code: 'invalid', message: 'Keep the destination under 300 characters.' };
-  }
-
-  if (input.acknowledgeTax !== true) {
-    return {
-      ok: false,
-      code: 'invalid',
-      message: 'Confirm that declaring this income is your own responsibility.',
-    };
-  }
-
-  return { ok: true, message: 'Ready to request.' };
-}
 
 export function mapPayoutError(message: string): PayoutOutcome {
   if (/only a finance admin or platform admin/i.test(message)) {
@@ -99,36 +57,59 @@ export function mapPayoutError(message: string): PayoutOutcome {
   return { ok: false, code: 'rejected', message };
 }
 
-export async function requestPayout(
-  supabase: SupabaseClient,
-  input: PayoutRequest,
-): Promise<PayoutOutcome> {
-  const valid = validatePayoutRequest(input);
-  if (!valid.ok) return valid;
+/** A request that could not be made at all is not an answer: nobody can say what came of it. */
+const unanswered = () => ({ data: null, error: { code: '', message: 'the request could not be made' } });
 
-  const { data, error } = await supabase.rpc('request_instructor_payout', {
-    p_currency: input.currency.trim().toUpperCase(),
-    p_destination: input.destination.trim(),
-    p_acknowledge_tax: true,
-  });
-  if (error) return mapPayoutError(error.message);
-
-  return {
-    ok: true,
-    id: typeof data === 'string' ? data : undefined,
-    message:
-      'Requested. No money has moved — finance sees it in the queue, and the amount is whatever the ledger owes when it is paid.',
-  };
+/** What the database refused, as a name. Only what has no name of its own is a fault worth a line in the log. */
+function refusedBy(what: string, error: { code?: string | null; message?: string | null }): MoneyFailure {
+  const failure = moneyRefusalOf({ message: error.message, state: error.code });
+  if (failure.code === 'refused' || failure.code === 'unsure') {
+    console.error(`teacher payouts: ${what} was ${failure.code}: ${error.message}`);
+  }
+  return failure;
 }
 
-export async function cancelPayout(
-  supabase: SupabaseClient,
-  payoutId: string,
-): Promise<PayoutOutcome> {
-  if (!payoutId) return { ok: false, code: 'invalid', message: 'No payout was chosen.' };
-  const { error } = await supabase.rpc('cancel_instructor_payout', { p_payout_id: payoutId });
-  if (error) return mapPayoutError(error.message);
-  return { ok: true, message: 'Cancelled. Nothing had moved, so nothing is reversed.' };
+/**
+ * A teacher asks to be paid. What is sent is the currency, where the money
+ * should go and that the tax sentence was agreed to; the amount is the
+ * database's to work out, from what is out of its refund hold that day.
+ *
+ * The answer is a name (`teacher-money.ts`): since 2026-11-30 no sentence
+ * goes back to the browser from here.
+ */
+export async function requestPayout(supabase: SupabaseClient, raw: unknown): Promise<MoneyOutcome> {
+  const checked = checkPayoutAsk(raw);
+  if (!checked.ok) return checked;
+
+  const { data, error } = await supabase.rpc('request_instructor_payout', {
+    p_currency: checked.value.currency,
+    p_destination: checked.value.destination,
+    p_acknowledge_tax: true,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a request', error);
+  // The function answers the id of the request it wrote. No id is no answer.
+  if (typeof data !== 'string' || data === '') {
+    console.error('teacher payouts: a request was sent and no id came back');
+    return { ok: false, code: 'unsure' };
+  }
+  return { ok: true, note: 'requested' };
+}
+
+/** A teacher cancels a request that finance has not begun to send. */
+export async function cancelPayout(supabase: SupabaseClient, raw: unknown): Promise<MoneyOutcome> {
+  const checked = checkPayoutCancel(raw);
+  if (!checked.ok) return checked;
+
+  const { data, error } = await supabase.rpc('cancel_instructor_payout', {
+    p_payout_id: checked.value.payoutId,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a cancellation', error);
+  const reply = (data && typeof data === 'object' ? data : {}) as { status?: unknown };
+  if (reply.status !== 'cancelled') {
+    console.error('teacher payouts: a cancellation was sent and the answer did not say it was cancelled');
+    return { ok: false, code: 'unsure' };
+  }
+  return { ok: true, note: 'cancelled' };
 }
 
 export async function completePayout(

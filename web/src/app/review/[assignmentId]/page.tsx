@@ -100,9 +100,9 @@ const NEXT_KEY = {
  * moment, which is why this page says so rather than showing an empty player.
  *
  * **In the reader's language** since 2026-11-28 (`messages/review-assignment.ts`),
- * except the two panels shared with the author's and the staff's pages
- * (what the version needs, and what has been checked), which are still
- * English and are marked as English. The two forms run in the browser and
+ * and since 2026-11-30 the two panels shared with the author's and the
+ * staff's pages as well (what the version needs, and what has been checked;
+ * `messages/vpan.ts`). The two forms run in the browser and
  * are handed their words. A course's, a section's, a lesson's and a file's
  * name are shown as written, each in its own direction.
  *

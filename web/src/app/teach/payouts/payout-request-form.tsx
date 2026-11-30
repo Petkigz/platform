@@ -1,178 +1,229 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useId, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+
+import {
+  DESTINATION_MAX,
+  checkPayoutAsk,
+  moneyOutcomeOf,
+  type MoneyNote,
+  type MoneyOutcome,
+  type MoneyRefusal,
+  type MoneyWords,
+  type PayableCurrency,
+} from '@/lib/teacher-money';
+
+/**
+ * One request to `/api/teach/payouts`, and what came of it as a name. A
+ * reply nobody can read, and a request that never came back, are `unsure`:
+ * a request for money may have been recorded, and saying "it failed" would
+ * invite a second one.
+ */
+async function send(payload: Record<string, unknown>): Promise<MoneyOutcome> {
+  try {
+    const response = await fetch('/api/teach/payouts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return moneyOutcomeOf(response.status, await response.json().catch(() => null));
+  } catch {
+    return { ok: false, code: 'unsure' };
+  }
+}
 
 /**
  * The request form.
  *
- * It shows what is payable and what is still inside its refund hold *before*
- * the button, because "why can I not withdraw this" is the question a teacher
- * actually has. Disabled while payouts are off, with the reason stated rather
- * than hidden.
+ * It carries no sentence of its own: the page hands it `words` in the
+ * reader's language, and each currency with its amount already written out.
+ * Disabled while payouts are off, with the reason stated rather than hidden.
+ *
+ * A refusal is said by its name. Until 2026-11-30 the route's English
+ * sentence was printed, or the database's; a request that never came back
+ * threw inside the handler and the form said nothing at all; nothing stopped
+ * a second press while the first was on its way (two requests for money, or a
+ * request and a refusal that says one is already waiting: the one just made);
+ * and when the currency just
+ * asked for was the only one, the page reloaded under the reader, the form
+ * was replaced by "nothing can be requested" and the sentence that said the
+ * request was recorded went with it. What was done now stays above whatever
+ * the form has become.
  */
-export type PayoutCurrency = {
-  currency: string;
-  eligibleLabel: string;
-  eligibleEntries: number;
-  heldLabel: string;
-  heldEntries: number;
-  nextEligibleLabel: string | null;
-  openPayoutLabel: string | null;
-};
-
 export function PayoutRequestForm({
   currencies,
   enabled,
-  holdDays,
+  words,
 }: {
-  currencies: PayoutCurrency[];
+  currencies: PayableCurrency[];
   enabled: boolean;
-  holdDays: number;
+  words: MoneyWords;
 }) {
   const router = useRouter();
-  const payable = currencies.filter((c) => c.eligibleEntries > 0 && !c.openPayoutLabel);
-  const [currency, setCurrency] = useState(payable[0]?.currency ?? '');
+  const id = useId();
+  const [currency, setCurrency] = useState(currencies[0]?.currency ?? '');
   const [destination, setDestination] = useState('');
   const [acknowledge, setAcknowledge] = useState(false);
-  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<MoneyRefusal | null>(null);
+  const [done, setDone] = useState<MoneyNote | null>(null);
+  const [, startTransition] = useTransition();
+  // From the press until its answer the form takes no second one. `busy` greys
+  // the button out, but only once the page has drawn again: Enter held down
+  // asks twice before that.
+  const inFlight = useRef(false);
 
-  const chosen = payable.find((c) => c.currency === currency);
+  // The currency chosen may have left the list when the page was read again.
+  const chosen = currencies.find((c) => c.currency === currency) ?? currencies[0] ?? null;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage(null);
-    const response = await fetch('/api/teach/payouts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'request', currency, destination, acknowledgeTax: acknowledge }),
-    });
-    const result = (await response.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
-    if (!response.ok || result?.ok !== true) {
-      setMessage({ ok: false, text: result?.message ?? 'The request could not be recorded.' });
+    if (inFlight.current || !chosen) return;
+    setRefusal(null);
+    setDone(null);
+    const payload = { action: 'request', currency: chosen.currency, destination, acknowledgeTax: acknowledge };
+    // What a person can put right is said without asking anybody.
+    const checked = checkPayoutAsk(payload);
+    if (!checked.ok) {
+      setRefusal(checked.code);
       return;
     }
-    setMessage({ ok: true, text: result.message ?? 'Requested.' });
+    inFlight.current = true;
+    setBusy(true);
+    const outcome = await send(payload);
+    inFlight.current = false;
+    setBusy(false);
+    if (!outcome.ok) {
+      setRefusal(outcome.code);
+      // What nobody knows, and what somebody else changed, are both answered by reading the page again.
+      if (outcome.code === 'unsure' || outcome.code === 'waiting' || outcome.code === 'nothing' || outcome.code === 'off') {
+        startTransition(() => router.refresh());
+      }
+      return;
+    }
+    setDone(outcome.note);
     setDestination('');
     setAcknowledge(false);
     startTransition(() => router.refresh());
   }
 
+  const said = (
+    <>
+      {done && (
+        <div className="notice" role="status" data-tmon-done={done}>
+          {words.notes[done]}
+        </div>
+      )}
+      {refusal && (
+        <div className="notice error" role="alert" data-tmon-refusal={refusal}>
+          {words.refusals[refusal]}
+        </div>
+      )}
+    </>
+  );
+
   if (!enabled) {
     return (
-      <div className="notice warn">
-        <strong>Requesting a payout is switched off.</strong> The request, the queue and the refund hold are
-        built, but sending money needs a payout provider, destination details for each teacher, and a tax
-        treatment for each country. Until those exist this form would only collect promises, so it is inert.
+      <div className="tmon-form" data-tmon-form="off">
+        {said}
+        <div className="notice warn">
+          <p><strong>{words.off}</strong></p>
+          <p>{words.offBody}</p>
+        </div>
       </div>
     );
   }
 
-  if (payable.length === 0) {
+  if (!chosen) {
     return (
-      <p className="empty">
-        Nothing can be requested right now. Earnings wait {holdDays} day(s) before they are payable, so a
-        refund can land first.
-      </p>
+      <div className="tmon-form" data-tmon-form="nothing">
+        {said}
+        <p className="muted">{words.nothing}</p>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="card" style={{ padding: '1.25rem', display: 'grid', gap: '0.9rem' }}>
-      <div className="outline-h" style={{ marginTop: 0 }}>
-        <h3>Ask to be paid</h3>
-      </div>
+    <form onSubmit={submit} className="card pcon-fields tmon-form" data-tmon-form="open" noValidate>
+      <h2 className="tmon-head">{words.ask}</h2>
 
-      <label>
-        Currency
-        <select value={currency} onChange={(e) => setCurrency(e.target.value)} required>
-          {payable.map((c) => (
-            <option key={c.currency} value={c.currency}>
-              {c.currency} — {c.eligibleLabel} payable
-            </option>
-          ))}
-        </select>
+      <label htmlFor={`${id}-currency`}>{words.currency}</label>
+      <select id={`${id}-currency`} value={chosen.currency} onChange={(e) => setCurrency(e.target.value)} dir="ltr" disabled={busy}>
+        {currencies.map((c) => (
+          <option key={c.currency} value={c.currency}>
+            {c.amount}
+          </option>
+        ))}
+      </select>
+      <p className="muted pcon-small">{words.estimate}</p>
+
+      <label htmlFor={`${id}-where`}>{words.where}</label>
+      <textarea
+        id={`${id}-where`}
+        value={destination}
+        onChange={(e) => setDestination(e.target.value)}
+        rows={2}
+        maxLength={DESTINATION_MAX}
+        dir="auto"
+        aria-describedby={`${id}-where-hint`}
+        disabled={busy}
+      />
+      <p className="muted pcon-small" id={`${id}-where-hint`}>{words.whereHint}</p>
+
+      <label className="tmon-agree">
+        <input type="checkbox" checked={acknowledge} onChange={(e) => setAcknowledge(e.target.checked)} disabled={busy} />
+        <span>{words.tax}</span>
       </label>
 
-      {chosen && (
-        <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-          {chosen.eligibleEntries} earning(s) are out of their refund hold. This is an estimate: entries that
-          reverse while the request waits drop out, so the amount paid is whatever the ledger owes on the day
-          finance sends it.
-        </p>
-      )}
+      {said}
 
-      <label>
-        Where should the money go?
-        <textarea
-          value={destination}
-          onChange={(e) => setDestination(e.target.value)}
-          rows={2}
-          maxLength={300}
-          placeholder="Mobile money number, bank account, or whatever a person would need to send it"
-          required
-        />
-      </label>
-
-      <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
-        <input
-          type="checkbox"
-          checked={acknowledge}
-          onChange={(e) => setAcknowledge(e.target.checked)}
-          style={{ marginTop: '0.3rem' }}
-        />
-        <span>
-          I understand that declaring this income is my own responsibility in the country where I live, and
-          that the platform is not withholding tax for me.
-        </span>
-      </label>
-
-      {message && (
-        <div className={message.ok ? 'notice' : 'notice error'} role={message.ok ? 'status' : 'alert'}>
-          {message.text}
-        </div>
-      )}
-
-      <div>
-        <button className="btn" type="submit" disabled={pending || !acknowledge}>
-          Request a payout
-        </button>
-      </div>
+      <button className="btn" type="submit" disabled={busy}>
+        {busy ? words.working : words.submit}
+      </button>
     </form>
   );
 }
 
-export function CancelPayoutButton({ payoutId }: { payoutId: string }) {
+/** Cancel a request finance has not begun to send. The row it sits in is read again afterwards. */
+export function CancelPayoutButton({
+  payoutId,
+  words,
+}: {
+  payoutId: string;
+  words: { cancel: string; working: string; refusals: Record<MoneyRefusal, string> };
+}) {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<MoneyRefusal | null>(null);
+  const [, startTransition] = useTransition();
+  const inFlight = useRef(false);
 
   async function cancel() {
-    setError(null);
-    const response = await fetch('/api/teach/payouts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'cancel', payoutId }),
-    });
-    const result = (await response.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
-    if (!response.ok || result?.ok !== true) {
-      setError(result?.message ?? 'Could not cancel.');
-      return;
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setRefusal(null);
+    setBusy(true);
+    const outcome = await send({ action: 'cancel', payoutId });
+    inFlight.current = false;
+    setBusy(false);
+    if (!outcome.ok) setRefusal(outcome.code);
+    // Whatever was answered, the row may no longer be what it says: cancelled, taken up by finance, or nobody knows.
+    if (outcome.ok || outcome.code === 'unsure' || outcome.code === 'tooLate' || outcome.code === 'gone') {
+      startTransition(() => router.refresh());
     }
-    startTransition(() => router.refresh());
   }
 
   return (
-    <span>
-      <button className="outline-h" type="button" onClick={cancel} disabled={pending} style={{ cursor: 'pointer' }}>
-        Cancel
+    <div className="pcon-act" data-tmon-cancel={payoutId}>
+      <button className="btn tiny ghost" type="button" onClick={cancel} disabled={busy}>
+        {busy ? words.working : words.cancel}
       </button>
-      {error && (
-        <span className="muted" style={{ display: 'block', fontSize: '0.85rem' }}>
-          {error}
-        </span>
+      {refusal && (
+        <div className="notice error" role="alert" data-tmon-refusal={refusal}>
+          {words.refusals[refusal]}
+        </div>
       )}
-    </span>
+    </div>
   );
 }

@@ -12937,3 +12937,78 @@ started: recitation correction, native apps, push notifications.
   there is no browser; the reviewer's page is measured at 320 pixels in CI,
   and the staff page is not measured anywhere. `/teach/[courseId]` and
   every page under it are still English.
+- **A teacher's money, in the reader's language (2026-11-30).**
+  `/teach/earnings` (what the courses earned) and `/teach/payouts` (asking
+  to be paid), the form on the second and the route `/api/teach/payouts`.
+  *What was wrong.* Both pages were English for every reader, with their
+  dates in the English calendar. When the database could not be read,
+  either page threw, and the teacher got the site's error page with
+  nothing about their money on it. The form printed whatever sentence the
+  route sent, and for a refusal the route had no words for, that was the
+  database's own sentence. A reply nobody could read said "The request
+  could not be recorded", though nobody knew that. A request that never
+  came back threw inside the handler and the form said nothing at all.
+  Nothing stopped a second press while the first was on its way: two
+  requests for money, or a request and a refusal saying one is already
+  waiting, which was the one just made. A figure the database left out
+  was printed as nought.
+  *What it does now.* `tmon.` is 87 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tmon.txt`). What the three
+  database functions answer is read field by field in
+  `web/src/lib/teacher-money.ts`: a figure that is missing is not drawn
+  (it is never nought), a state the page has no word for says so, and an
+  answer that cannot be read is a notice in the reader's language with no
+  figure in it, saying nothing was changed. On `/teach/payouts` the two
+  readings fail apart: with what can be requested unread there is no form
+  and the requests are still listed; with the requests unread the form is
+  still there. **A refusal is one of twelve names** and what was done is
+  one of two; the route answers the name and never the database's words
+  (401 signed out, 403 switched off or not yours, 404 gone, 409 nothing
+  payable, one already waiting or too late to cancel, 422 a field, 502
+  for an answer nobody could read), and each of the eleven sentences the
+  two database functions raise is mapped to a name by a test that reads
+  them from the migrations. The database's sentence goes to the server
+  log. A request that did not come back says nobody knows whether it was
+  recorded, and to look at the requests before asking a second time. The
+  form takes no second press until the first is answered. Text that is
+  not an id is refused before the database is asked. Amounts are written
+  as the ledger has them (`UGX 150000`, `USD 9.99`), left to right in
+  every language; a rate, a count and a day are in the reader's digits
+  and calendar. What a teacher typed (where to send the money) and what
+  finance wrote are shown as written, in their own direction.
+  *Checks.* `web/src/lib/teacher-money.test.ts` (13 tests). `npm test`
+  3022; lint (1140 files), TypeScript and the build pass; the bundle
+  check looks for 3771 sentences (four of `tmon.` in each language among
+  them) in 122 scripts and finds none.
+  `scripts/teach-money-route-smoke.mjs` is new, in both workflows: the
+  two pages over HTTP in English, Arabic and Persian and in English for a
+  language held for review, each way of being unread, and the route (each
+  answer of the database by name with none of its words in the reply).
+  With a browser it measures both pages at 320 pixels in Arabic and
+  English with a title and a destination that have nowhere to break,
+  presses the form in Arabic (nothing typed, no tick, a gateway's page, a
+  refusal, asked twice in one instant, a cancellation refused and then
+  done) and checks that what was typed is kept. **That part was run here
+  in a real browser** (Chromium 158 from the npm registry, which has no
+  Arabic font, so widths were measured but no Arabic letter was looked
+  at); the double-press check was seen to fail with the guard taken out.
+  For a language with something held, `/language` now counts 192 of 3935
+  sentences, 4.88%, and still prints 5%.
+  **Not done, and not seen:** no speaker has read any of the 2262
+  translated lines. They are sentences about money and one about tax:
+  `tmon.formTax`, the sentence a teacher ticks ("declaring this income is
+  my own responsibility … the platform is not withholding tax for me"),
+  is the one to have read first, in every language, by somebody who can
+  say what it commits a person to. Filipino keeps the English words
+  *finance*, *ledger* and *payout*; Kazakh and Dari were noted while
+  writing as using more than one word for the same thing, and were not
+  gone back to. One misspelt Dari word was found by chance while writing
+  this entry and corrected, which says there may be others.
+  `teaching.payouts` is off, so on the real site the form is not
+  drawn and nobody has asked to be paid; the database functions were a
+  stand-in's in the smoke, so real Auth, RLS and the functions themselves
+  were not in it (the database suite tests the functions; it does not go
+  through the route). `/admin/payouts`, where finance works the queue, is
+  still English and still prints the database's sentence. The sentence
+  on `/teach` that links here (`teach.nEarnings`) still says "nothing is
+  paid out yet" whether or not payouts are on.

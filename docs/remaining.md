@@ -743,9 +743,17 @@ written: not a held draft, nothing.
   Afrikaans and Filipino are the ones a speaker should look at first.
   The teacher's course page, `/teach/[courseId]`, shows the same panels
   in English because that whole page is still English.
+  And, the same day, a teacher's money (`tmon.`, 87 sentences,
+  unreviewed): `/teach/earnings` and `/teach/payouts`, the form that asks
+  to be paid and what it is refused with. One of them is the sentence
+  about tax that a teacher ticks before asking (`tmon.formTax`); it is
+  the first a speaker should read, in every language, and the form it
+  belongs to is not drawn while `teaching.payouts` is off. Filipino keeps
+  three English words (*finance*, *ledger*, *payout*). `/admin/payouts`,
+  finance's side of the same requests, is still English.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 3848 sentences shown, 4.99%, and prints 5% where it
-  printed 6% (3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 3935 sentences shown, 4.88%, and prints 5% where it
+  printed 6% (3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of
