@@ -87,10 +87,14 @@ test('the class page carries the door, next to the list it copies', () => {
     page,
     /href=\{`\/api\/teach\/courses\/\$\{courseId\}\/cohorts\/\$\{cohortId\}\/roster`\}/,
   );
-  assert.match(page, /Take this list into a spreadsheet/);
+  // The page is in the reader's language since 2026-11-30, so the door and
+  // the empty class are found by the names of their sentences.
+  assert.match(page, /t\('tros\.sheet'\)/);
   // Offered only where there is something to offer: the link sits inside the
   // branch that already knows the roster is readable and non-empty.
-  const link = page.indexOf('Take this list into a spreadsheet');
-  const emptyBranch = page.indexOf('Nobody is in this class yet');
+  const link = page.indexOf("t('tros.sheet')");
+  const emptyBranch = page.indexOf("t('tros.none')");
   assert(emptyBranch > -1 && link > emptyBranch, 'the link is offered for an empty class');
+  // And the file is English whatever the page is in, which the page says beside the door.
+  assert.match(page, /t\('tros\.sheetNote'\)/);
 });

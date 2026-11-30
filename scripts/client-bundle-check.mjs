@@ -434,6 +434,16 @@ for (const [file, key] of [
   ['tcls.ts', 'tcls.closeSure'],
   ['tcls.ts', 'tcls.sizeHint'],
   ['tcls.ts', 'tcls.eTooSmall'],
+  // The page of one class for its teacher (2026-11-30). It is drawn on the
+  // server and the one script on it draws a moment: what the page shows and
+  // does not show of a learner, what becomes of a copy, that nobody can be
+  // put into a class, that the list is switched off and what the file is
+  // must be in the page of one language and in no script.
+  ['tros.ts', 'tros.what'],
+  ['tros.ts', 'tros.copy'],
+  ['tros.ts', 'tros.none'],
+  ['tros.ts', 'tros.off'],
+  ['tros.ts', 'tros.sheetNote'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

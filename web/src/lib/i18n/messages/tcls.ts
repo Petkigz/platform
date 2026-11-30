@@ -51,7 +51,7 @@ import type { Messages } from './en.ts';
  * of the `tcls.e…` or `tcrs.e…` sentences or not at all. The sentence the
  * route sends beside a refusal's name is English and is for whoever reads
  * the network log; the page does not show it. The page of one class (who is
- * in it and how they are getting on) is still English only.
+ * in it and how they are getting on) has its own part, `tros.`.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tcls.txt`.

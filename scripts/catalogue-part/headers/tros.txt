@@ -1,0 +1,64 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The page of one class for the teacher who made it,
+ * `/teach/[courseId]/cohorts/[cohortId]`: who is in the class, where each
+ * of them stands in the version the class studies, and the door to the
+ * file of that list.
+ *
+ * Written on 2026-11-30, in the same twenty-seven languages as the rest of
+ * the teacher's side (`teach.ts`, `tcrs.ts`, `tcur.ts`, `tcls.ts`).
+ * **Written by the people who built the site and read by no speaker.** The
+ * page is mostly about children, and several sentences say what a teacher
+ * can rely on: that the page shows names and lesson progress and not a
+ * family, an account or contact details; that somebody who leaves the
+ * class leaves the page; that a learner who took the course without a
+ * class is not there; that a teacher cannot put anybody into a class; that
+ * a copy of the list is recorded against the teacher's account and stays
+ * wherever it was put; and that the file is in English. A wrong one of
+ * those has a teacher believing a file is forgotten when it is recorded,
+ * or looking here for a learner who was never going to be shown. Nothing
+ * here enforces any of it: the database decides who is shown, whatever the
+ * sentence says. `tros.what`, `tros.copy`, `tros.none`, `tros.off` and
+ * `tros.sheetNote` are the ones a speaker should read first.
+ *
+ * Five sentences say where a learner stands (`tros.pNotEnrolled`,
+ * `tros.pStalled`, `tros.pNotStarted`, `tros.pWorking`, `tros.pFinished`).
+ * They are said of a person whose sex the page does not know, and in the
+ * languages that mark it they were written in the form the rest of the
+ * site uses for a learner; a speaker may well want another. They are not
+ * the words an older part has for a lesson or an enrolment that is "not
+ * started" or "finished", because those agree with a lesson, not a person.
+ * For the same reason "last opened a lesson" (`tros.seen`) is this part's
+ * own and not the sentence a device has for when it was last seen.
+ *
+ * None of the twenty-six sentences says in English what an older sentence
+ * says. What already has a name is not named again: a class's four states,
+ * its two dates and "no end date" are what a learner reads of the same
+ * class (`course.cohort…`, `cparts.classNoEnd`); the version's number, the
+ * course that could not be read and the way back are the teacher's course
+ * page's (`tcrs.…`); the classes that could not be read and the page's
+ * title are the list of classes' (`tcls.unread`, `tcls.toRoster`); an age
+ * band is the family page's (`family.ages`, `family.bandAdult`); "{done}
+ * of {total} lessons" and the four states of an enrolment worth saying are
+ * the learner's own list's (`learn.lessonsDone`, `learn.status…`). The
+ * other side of that: a hold put on one of those parts for a language
+ * would leave those words English inside a page otherwise in that
+ * language.
+ *
+ * The five sentences with a gap end with it in every language (a count, a
+ * moment, a state), so that no language needs a number in the middle of a
+ * clause whose grammar depends on it. A moment is drawn by the page on the
+ * reader's own clock.
+ *
+ * Not here: the name of the class, of the course and of each learner, which
+ * are as they were typed. Nothing the database says in its own words is
+ * here either: a list that could not be read is one of `tros.off`,
+ * `tros.notYours` and `tros.unread` or nothing. The file a teacher
+ * downloads from the page is English, headings and all
+ * (`lib/cohort-csv.ts`); the page says so beside the link.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tros.txt`.
+ */

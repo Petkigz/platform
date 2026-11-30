@@ -5554,6 +5554,46 @@ export const en = {
   'tcls.eJoinBy': 'Joining has to close later than now, and no later than the class ends.',
   'tcls.eMoved': 'This class is no longer as this page showed it. Nothing was changed. Load the page again.',
   'tcls.eLate': 'This class was due to start before now, so it cannot be opened. Make a new one.',
+
+  // The page of one class, for the teacher who made it
+  // (`/teach/[courseId]/cohorts/[cohortId]`): who is in it and how far each
+  // has got. `{date}` is a moment on the reader's clock and `{count}` a
+  // number in the reader's digits, each at the end of its sentence;
+  // `{status}` is a state of an enrolment in the reader's words
+  // (`learn.status…`). The class's own facts, an age band and the line
+  // "{done} of {total} lessons" are asked for where they already are
+  // (`course.cohort…`, `cparts.class…`, `tcrs.version`, `family.…`,
+  // `learn.…`).
+  'tros.lede': 'Who is in this class, and how far each of them has got in the version the class studies.',
+  'tros.off':
+    'This list is switched off on this site now, so nobody in this class is shown here. The dates and the state above belong to the class and do not depend on it.',
+  'tros.unread': 'The people in this class could not be read just now. Nothing was changed. Load the page again.',
+  'tros.notYours': 'Only the teacher who made this class is shown who is in it.',
+  'tros.none':
+    'Nobody is in this class yet. A learner joins it themselves, or a guardian joins a child. You cannot put anybody into it.',
+  'tros.fewer': 'People in this class who are not shown here: {count}',
+  'tros.sIn': 'In the class',
+  'tros.sNudge': 'May need a reminder',
+  'tros.sAverage': 'Completed on average',
+  'tros.pFinished': 'Has finished',
+  'tros.pWorking': 'Working through it',
+  'tros.pNotStarted': 'Has not started',
+  'tros.sheet': 'Download this list as a spreadsheet',
+  'tros.sheetNote': 'The same rows as on this page and nothing more. The file is in English.',
+  'tros.joined': 'Joined: {date}',
+  'tros.pNotEnrolled': 'Not enrolled yet',
+  'tros.pStalled': 'Days with no activity: {count}',
+  'tros.notInVersion': 'Not enrolled in the version this class studies',
+  'tros.noLessons': 'This version has no lessons',
+  'tros.open': 'Lessons begun and not finished: {count}',
+  'tros.seen': 'Last opened a lesson: {date}',
+  'tros.neverSeen': 'No lesson opened yet',
+  'tros.enrolment': 'Enrolment: {status}',
+  'tros.what':
+    'This page shows the names and the lesson progress of the people in this class, in the version the class studies, while they are in it. It does not show the family, the account or the contact details of a learner. Somebody who leaves the class leaves this page with it, and a learner who took the course without a class is not here at all.',
+  'tros.copy':
+    'A copy that has left the site stays where you put it, so treat the file as you would a paper register. Every copy is recorded against your account, with the date and how many learners it held.',
+  'tros.back': 'Back to the classes',
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -516,11 +516,14 @@ try {
     // the reviewer register. Nothing a Hausa reader is shown got smaller.
     // 3551 later that day, one sentence more in `ra.`: still 5.41%; then
     // 3553, two more for what a suspension does: 5.40%.)
-    assert.ok(settings.includes('5%'), 'the language page does not show the lower number');
-    assert.ok(!settings.includes('5% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
+    // (2026-11-30: 192 of 4280, which is 4% (4.49%), with the page of one
+    // class for its teacher. It had stayed 5% through eight parts since.
+    // Nothing a Hausa reader is shown got smaller; what is counted grew.)
+    assert.ok(settings.includes('4%'), 'the language page does not show the lower number');
+    assert.ok(!settings.includes('4% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
     assert.deepEqual(reader.pageErrors, []);
     await reader.context.close();
-    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 5% in Hausa.`);
+    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 4% in Hausa.`);
   }
 
   // ------------------------------------------------------ 6. withheld whole

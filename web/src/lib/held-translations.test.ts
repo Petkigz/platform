@@ -80,6 +80,7 @@ import { TPUB } from './i18n/messages/teacher-page.ts';
 import { PANEL } from './i18n/messages/panel.ts';
 import { REVIEW } from './i18n/messages/review.ts';
 import { REVIEW_ASSIGNMENT } from './i18n/messages/review-assignment.ts';
+import { TROS } from './i18n/messages/tros.ts';
 import { TCLS } from './i18n/messages/tcls.ts';
 import { TCUR } from './i18n/messages/tcur.ts';
 import { TCRS } from './i18n/messages/tcrs.ts';
@@ -474,7 +475,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // Owner's decision, 2026-11-16: a language the builder cannot write properly
   // falls back to English until a speaker has reviewed it. For a new screen
   // that means not writing it — a held draft would be the same guess, kept.
-  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon', 'apay', 'tcrs', 'tcur', 'tcls']);
+  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon', 'apay', 'tcrs', 'tcur', 'tcls', 'tros']);
   // Thirty-seven for the dashboard (the learner-profile prompt is seven of
   // them), twenty-eight for the course page (twelve are the list of dated
   // classes), a hundred and thirteen for the lesson page (its frame, the
@@ -564,7 +565,9 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // (Ninety-four more on 2026-11-30: a teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection.)
   // (Eighty-two more on 2026-11-30: the curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review.)
   // (Fifty more on 2026-11-30: a teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes.)
-  assert.equal(unwrittenKeys.length, 3982);
+  // (Twenty-six more on 2026-11-30: the page of one class for its teacher: who is in it and where each of them stands.)
+  assert.equal(unwrittenKeys.length, 4008);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('tros.')).length, 26);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcls.')).length, 50);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcur.')).length, 82);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcrs.')).length, 94);
@@ -706,6 +709,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.deepEqual(Object.keys(TCRS).sort(), written);
   assert.deepEqual(Object.keys(TCUR).sort(), written);
   assert.deepEqual(Object.keys(TCLS).sort(), written);
+  assert.deepEqual(Object.keys(TROS).sort(), written);
   const expected = LOCALES.map((l) => l.code)
     .filter((code) => code !== 'en' && !Object.hasOwn(HELD_FOR_REVIEW, code))
     .sort();
@@ -769,6 +773,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
       ...TCRS[code],
       ...TCUR[code],
       ...TCLS[code],
+      ...TROS[code],
     };
     assert.deepEqual(Object.keys(own).sort(), [...unwrittenKeys].sort(), `${code} is short a dashboard, course, lesson, assessment or assignment sentence`);
     for (const key of unwrittenKeys) {
@@ -806,7 +811,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 4254 sentences, which is 5%. Nothing holds a floor under
+  // 192 of 4280 sentences, which is 4%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -891,12 +896,13 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // ninety-three for finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold (4.77%, still 5%), then
   // ninety-four for a teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection (4.66%, still 5%), then
   // eighty-two for the curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review (4.57%, still 5%), then
-  // fifty for a teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes (4.51%, still 5%).
+  // fifty for a teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes (4.51%, still 5%), then
+  // twenty-six for the page of one class for its teacher: who is in it and where each of them stands (4.49%, now 4%).
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 4254);
-    assert.equal(coverageOf(code).percent, 5, code);
+    assert.equal(coverageOf(code).total, 4280);
+    assert.equal(coverageOf(code).percent, 4, code);
   }
   // The browser check of the language page types this number, and twice
   // (2026-11-27 and 2026-11-28) it went stale and failed in CI after a push

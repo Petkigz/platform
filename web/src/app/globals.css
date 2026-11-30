@@ -3256,6 +3256,32 @@ p.support-small { margin: 0; }
 .tcls-form > .tcls-acts { margin-top: 0.35rem; }
 .tcls-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
 
+/* The page of one class (/teach/[courseId]/cohorts/[cohortId]): who is in it
+   and how far each has got. Nothing in it is wider than the window, with a
+   learner's name or a class's name that has no place to break. */
+.tros-page > h1, .tros-page > .lede, .tros-page > .eyebrow { overflow-wrap: anywhere; }
+.tros-page > .notice, .tros-page > .empty, .tros-page > .tros-copy { max-width: 48rem; overflow-wrap: anywhere; }
+.tros-page > .notice { margin: 1rem 0; }
+.tros-page > .tros-copy { font-size: 0.9rem; }
+.tros-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; align-items: center; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+.tros-facts > li { min-width: 0; }
+.tros-page .badge { max-width: 100%; white-space: normal; flex: none; }
+.tros-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.75rem 1.5rem; max-width: 48rem; margin: 1.5rem 0 0; overflow-wrap: anywhere; }
+.tros-stats > div { display: flex; flex-direction: column-reverse; min-width: 0; }
+.tros-stats dt { font-size: 0.82rem; color: var(--muted); }
+.tros-stats dd { margin: 0; font-size: 1.6rem; font-weight: 700; color: var(--green-800); line-height: 1.2; }
+.tros-sheet { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; max-width: 48rem; margin: 1.25rem 0 0; overflow-wrap: anywhere; }
+.tros-sheet > p { margin: 0; min-width: 0; flex: 1 1 14rem; font-size: 0.9rem; }
+/* A finger finds the one thing to press here whatever font its words are drawn in. */
+.tros-sheet > .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tros-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tros-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tros-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tros-card p.muted { font-size: 0.85rem; }
+.tros-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tros-row > .tros-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tros-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
 /* The teacher's dashboard (`/teach`), in the reader's language since
    2026-11-28. A badge is one line everywhere else; here it may wrap, because
    the Turkish for "Retired" is two words that are wider than a card on a

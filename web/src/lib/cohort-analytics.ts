@@ -63,7 +63,10 @@ export type CohortLearnerProgress = {
 
 export type CohortAnalyticsResult =
   | { ok: true; rows: CohortLearnerProgress[] }
-  | { ok: false; status: number; message: string };
+  // `said` is what the database answered, for the server's log. It is never
+  // for a page or a reply: `message` is English of this file's own, and a
+  // page in the reader's language says neither.
+  | { ok: false; status: number; message: string; said: string };
 
 export type CohortSummary = {
   learners: number;
@@ -165,14 +168,24 @@ export function isStalled(row: Pick<CohortLearnerProgress,
  * are they in, are they done, have they gone quiet, are they working, or have
  * they not begun?
  */
+/** Where a learner stands, as a name: the page says it in the reader's language, the file in English. */
+export type Pace = 'notEnrolled' | 'finished' | 'stalled' | 'inProgress' | 'notStarted';
+
+/** A learner's standing, and for one who has stalled, the whole days since they were last seen. */
+export function paceOf(row: CohortLearnerProgress, now: Date = new Date()): { pace: Pace; days: number } {
+  if (!row.enrolmentId) return { pace: 'notEnrolled', days: 0 };
+  if (isFinished(row)) return { pace: 'finished', days: 0 };
+  if (isStalled(row, now)) return { pace: 'stalled', days: daysSince(row.lastSeenAt, now) ?? STALL_DAYS };
+  if (hasStarted(row)) return { pace: 'inProgress', days: 0 };
+  return { pace: 'notStarted', days: 0 };
+}
+
 export function paceLabel(row: CohortLearnerProgress, now: Date = new Date()): string {
-  if (!row.enrolmentId) return 'Not enrolled yet';
-  if (isFinished(row)) return 'Finished';
-  if (isStalled(row, now)) {
-    const days = daysSince(row.lastSeenAt, now) ?? STALL_DAYS;
-    return `No activity for ${days} day${days === 1 ? '' : 's'}`;
-  }
-  if (hasStarted(row)) return 'In progress';
+  const { pace, days } = paceOf(row, now);
+  if (pace === 'notEnrolled') return 'Not enrolled yet';
+  if (pace === 'finished') return 'Finished';
+  if (pace === 'stalled') return `No activity for ${days} day${days === 1 ? '' : 's'}`;
+  if (pace === 'inProgress') return 'In progress';
   return 'Not started';
 }
 
@@ -257,7 +270,7 @@ export async function fetchCohortProgress(
   cohortId: string,
 ): Promise<CohortAnalyticsResult> {
   const { data, error } = await client.rpc('cohort_learner_progress', { p_cohort_id: cohortId });
-  if (error) return { ok: false, ...mapAnalyticsError(error) };
+  if (error) return { ok: false, ...mapAnalyticsError(error), said: String(error.message ?? '') };
   const rows = (data ?? []) as unknown as CohortLearnerProgressRow[];
   return { ok: true, rows: rows.map(mapCohortLearnerRow) };
 }

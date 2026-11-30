@@ -104,6 +104,7 @@ import { APAY } from './apay.ts';
 import { TCRS } from './tcrs.ts';
 import { TCUR } from './tcur.ts';
 import { TCLS } from './tcls.ts';
+import { TROS } from './tros.ts';
 import type { Messages } from './en.ts';
 
 /**
@@ -999,6 +1000,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   TCUR,
   // A teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes, on the same rule.
   TCLS,
+  // The page of one class for its teacher: who is in it and where each of them stands, on the same rule.
+  TROS,
 );
 
 /**

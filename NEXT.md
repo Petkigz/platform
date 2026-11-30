@@ -13465,3 +13465,119 @@ started: recitation correction, native apps, push notifications.
   `assignments`, `live`, `reports` and `preview` under a course; the
   import of an outline, the quiz drafts and the assessments on the
   course page.
+- **The page of one class, in the reader's language and on a phone
+  (2026-11-30).** `/teach/[courseId]/cohorts/[cohortId]`: who is in a
+  class and how far each of them has got. The page only: the file a
+  teacher downloads from it is still English, and the page says so.
+  *What was wrong.* It was English for every reader. A class's state and
+  a learner's enrolment were printed as the database's words for them
+  ("Status: draft", "enrolment suspended"), an age band as its code
+  ("8-10"), and a refusal as whatever sentence came back. Every date was
+  written on the server, in the server's language and on its clock, with
+  no zone named. **With the list switched off it showed the teacher the
+  names of the two settings** (`learning.cohorts`,
+  `delivery.analytics`), which a teacher cannot change and has no word
+  for. **A class whose people the database would not show was called
+  empty** ("Nobody is in this class yet"), the one sentence that is
+  false there. The page threw when the course or the classes could not
+  be read. Its layout was written into the page line by line and was
+  never measured on a phone.
+  *What it does now.* `tros.` is 26 sentences in the twenty-seven
+  languages (`scripts/catalogue-part/data/tros.txt`), all written for
+  it; twenty-two more are borrowed (`tcls.`, `tcrs.`, `cparts.`,
+  `course.`, `learn.`, `family.`, `live.`): the class's state and dates,
+  a learner's enrolment, an age band, "3 of 10 lessons". The class says
+  its state, its version, when it starts and when it ends. Then five
+  numbers, a door to the file with what the file is, and one card for
+  each learner: the name, where they stand (not enrolled, days with no
+  activity, not started, working, finished: in that order, the ones a
+  teacher should look at first), an age band or "adult", the day they
+  joined, an enrolment that is not the ordinary one, lessons done with a
+  bar, lessons begun and not finished, and the last lesson opened. A
+  version with no lessons says so and draws no bar. Under the list the
+  page says what it shows and does not show of a learner, and what
+  becomes of a copy. Every moment is drawn by the piece that draws
+  moments everywhere else. **Each read stands on its own:** a course or
+  classes that cannot be read are said to be unread on a page with a way
+  back; a version number that cannot be read is left out; a switch that
+  cannot be read counts as off. The people are asked for only when both
+  switches are on; otherwise the page says the list is off, in a
+  sentence with no setting's name in it. A refusal is one of three
+  sentences (off, not this teacher's, unread) and **none of the
+  database's words reach the page**; they go to the server's log. That
+  log used to get this site's own English sentence in place of what the
+  database said; `fetchCohortProgress()` now hands back both, and the
+  page logs the database's. **A class that counts more people than the
+  list shows says how many are not shown,** and is called empty only
+  when the count agrees that it is. Where a learner stands is a name
+  from `paceOf()` (new, in `cohort-analytics.ts`) and the page finds the
+  sentence; `paceLabel()` keeps its English for the file.
+  *Checks.* `web/src/lib/class-roster.test.ts` (9 tests). `npm test`
+  3045; lint (1152 files), TypeScript and the build pass; the bundle
+  check looks for 4338 sentences (five of `tros.` in each language among
+  them) in 123 scripts and finds none.
+  `scripts/teach-roster-route-smoke.mjs` is new, in both workflows: the
+  page over HTTP in English with the markup typed out, five invented
+  learners, one in each place a learner can stand; either switch off or
+  unread, with the people never asked for; a gateway's page, a sentence
+  the database raised, a session that ran out and a policy, each said by
+  one of the three sentences; an empty class, and one that counts people
+  the list does not show; Arabic with nothing left in Latin letters but
+  a name and a zone, Persian in its own digits, and English for a
+  language held for review; the file, with its English headings, recorded
+  once before it is handed over and not made when it cannot be recorded.
+  With a browser it measures the page at 320 pixels in Arabic and
+  English with a course, a class and two learners whose names have
+  nowhere to break (one in Latin letters, one in Arabic ones) and
+  numbers of six digits, the five other states of the page at 320, and
+  768 and 1280; on a device three hours ahead of the server it reads
+  every moment on that clock; it presses the door once and counts one
+  file and one record. **That part was run here in a real browser**
+  (Chromium with no Arabic font: widths were measured, and no Arabic
+  letter was looked at; the Arabic name is an empty space in the
+  pictures taken here). The first run of it ran the development server
+  out of memory: the script had given the class two thousand million
+  members and the stand-in sends a row for each. That was the script's
+  doing and it now uses 1,239; **the page does read one row for each
+  member to count them** (`fetchCohortMemberCounts()`, as the classes
+  page does), which is nothing for a class and would be something for a
+  class of very many. The second run failed on a line the development
+  server copies from the server's log into the browser's console, which
+  the script now leaves out by its first words. The five numbers stood
+  four and one at 1280; they now stand in one row there and at 768. The
+  width check was seen to fail, naming the class's name, with the rules
+  that let the heading break and a name's box shrink taken out; the
+  check that the people are not asked for was seen to fail with the
+  page asking regardless. **Taking out the rule that lets a word break
+  inside the list did not fail anything**: the rule on a card's children
+  already does it, so that line of CSS is not shown to be needed.
+  For a language with something held, `/language` now counts 192 of 4280
+  sentences, 4.49%, and **prints 4% where it printed 5%**. Nothing such
+  a reader is shown got smaller; what is counted grew. The browser check
+  of that page (`scripts/companion-browser-smoke.mjs`) looked for 5% and
+  now looks for 4%; the unit test that reads that script caught it
+  before a push.
+  **Not done, and not seen:** no speaker has read any of the 702 lines
+  written here. The ones a speaker should read first are `tros.what`,
+  `copy`, `off`, `notYours`, `fewer` and `sheetNote`: each says
+  something a teacher will rely on about children's names. The file is
+  English in every language (its headings, "Adult or child", "Where
+  they are"), and so are the route's answers when it refuses. **What a
+  teacher sees when a copy cannot be recorded was not looked at:** the
+  door is a link with `download` on it and the route answers 409 with
+  English in JSON, so it is whatever the browser does with a download
+  that failed, and nothing on the page. A link also means two quick
+  presses are two files and two records; that was not tried. Only the
+  button is
+  measured against a finger; the two links at the foot and the one in
+  the line above the heading are a line of text high, as on the classes
+  page. The hosted browser has a
+  font for Arabic and measured the classes page differently from this
+  one; whether it measures this page differently is known only after
+  the push. In the smoke the function and the switches were a
+  stand-in's, so real Auth, RLS and `cohort_learner_progress()` itself
+  were not in it; the database suite tests that function and was not
+  changed.
+  Still English on the teacher's side: `assignments`, `live`, `reports`
+  and `preview` under a course; the import of an outline, the quiz
+  drafts and the assessments on the course page.

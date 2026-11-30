@@ -234,6 +234,9 @@ jobs:
       - name: Teacher's dated classes synthetic HTTP regression
         run: node scripts/teach-classes-route-smoke.mjs
 
+      - name: Teacher's page of one class synthetic HTTP regression
+        run: node scripts/teach-roster-route-smoke.mjs
+
       - name: Discussion boards synthetic HTTP regression
         run: node scripts/boards-route-smoke.mjs
 

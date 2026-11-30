@@ -787,16 +787,27 @@ written: not a held draft, nothing.
   `cparts.` for them, so a hold on either for a language shows those
   words in English inside it. The field a teacher fills in says "Joining
   closes" and the fact under a class says "Registration closes".
+  And, the same day, the page of one class (`tros.`, 26 sentences, all
+  written for it and unreviewed): `/teach/[courseId]/cohorts/[cohortId]`,
+  who is in the class and how far each of them has got; laid out for a
+  phone of 320 pixels. The first a speaker should read are `tros.what`,
+  `copy`, `off`, `notYours`, `fewer` and `sheetNote`. A class's state and
+  dates, a learner's enrolment, an age band and the count of lessons are
+  not copies: the page asks `course.`, `cparts.`, `learn.` and `family.`
+  for them. **The file a teacher downloads from that page is English in
+  every language,** and so is what its route answers when it refuses;
+  the page says the file is English. What a teacher sees when a copy
+  cannot be recorded has not been looked at.
   **Still English on that page:** the import of an outline, the quiz
-  drafts and the assessments, marked as English and said to be. The page
-  of one class (`cohorts/[cohortId]`) and every other page under a course
-  (`assignments`, `live`, `reports`, `preview`) are still English.
+  drafts and the assessments, marked as English and said to be. Every
+  other page under a course (`assignments`, `live`, `reports`,
+  `preview`) is still English.
   **Nothing on the site edits or deletes** a section, a lesson or a
   content once it is made, or renames, re-dates or deletes a class; the
   database has no function for it.
   For each of the nineteen languages that have something held, `/language`
-  now counts 192 of 4254 sentences shown, 4.51%, and prints 5% where it
-  printed 6% (4204 before a teacher's dated classes; 4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
+  now counts 192 of 4280 sentences shown, 4.49%, and prints 4% where it
+  printed 5% (4254 before the page of one class, when it was 4.51% and still printed 5%; 4204 before a teacher's dated classes; 4122 before the curriculum builder; 4028 before a teacher's course page; 3935 before finance's desk; 3848 before a teacher's money; 3747 before the two panels; 3696 before the page that assigns reviews; 3588 before the desk for institutions; 3553 before the queue; 3550 before the one sentence added to `ra.` that day, 3551
   before the two that say what a suspension does); with the staff page for panels it was 5.57% of 3445, with
   the desk for codes 5.74% of 3346, with
   the administrators' cards 5.84% of 3287, with `/teach` 5.96% of

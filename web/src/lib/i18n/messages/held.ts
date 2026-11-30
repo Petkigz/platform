@@ -156,6 +156,7 @@ export const UNWRITTEN_WHILE_HELD: readonly string[] = [
   'tcrs',
   'tcur',
   'tcls',
+  'tros',
 ];
 
 /** Whether this sentence is deliberately absent from this language's file. */
