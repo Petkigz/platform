@@ -20,7 +20,7 @@ import {
   testedFactsMatch,
 } from './hosted-migration-380.mjs';
 import { chainHash, unsafeInsideTransaction } from './hosted-migration-advance.mjs';
-import { localMigrations } from './api-role-privileges.mjs';
+import { INVENTORY, PRIVILEGES, localMigrations } from './api-role-privileges.mjs';
 
 const migrationsDir = new URL('../supabase/migrations/', import.meta.url);
 const sqlOf = (name) => readFileSync(new URL(name, migrationsDir), 'utf8');
@@ -149,6 +149,91 @@ test('the checked-in before/after facts are exactly what the real migration chai
   assert.ok(facts.after.facts.includes('effective-table-privilege|authenticated|insert|false'));
   assert.ok(facts.after.facts.includes('effective-table-privilege|authenticated|update|false'));
   assert.ok(facts.after.facts.includes('effective-table-privilege|authenticated|delete|false'));
+});
+
+test('monthly partition names normalize, while each distinct schema, grant, RLS and policy state remains checked', async () => {
+  const { PGlite } = await import('@electric-sql/pglite');
+  const db = new PGlite();
+  try {
+    await db.exec(`
+      create role anon;
+      create role authenticated;
+      create table public.analytics_events (
+        occurred_at timestamptz not null,
+        event_code text not null
+      ) partition by range (occurred_at);
+      create table public.analytics_events_2026_11 partition of public.analytics_events
+        for values from ('2026-11-01 00:00:00+00') to ('2026-12-01 00:00:00+00');
+      alter table public.analytics_events enable row level security;
+      alter table public.analytics_events_2026_11 enable row level security;
+      grant select on public.analytics_events to authenticated;
+      grant select, insert, update, delete on public.analytics_events_2026_11 to authenticated;
+    `);
+    const lines = async (sql) => (await db.query(sql)).rows.map(({ line }) => line);
+    const read = async () => ({ inventory: await lines(INVENTORY), privileges: await lines(PRIVILEGES) });
+    const baseline = await read();
+    assert.ok(baseline.inventory.includes('relation|p|analytics_events'));
+    assert.ok(baseline.inventory.includes('column|analytics_events.event_code'));
+    assert.ok(baseline.inventory.some((line) => line.startsWith('partitioned|analytics_events|strategy=r|key=')));
+    assert.ok(baseline.inventory.includes('partition-security|analytics_events|child|kind=r|rls=true|forced=false|bound=monthly-utc|name-matches=true|policies=none'));
+    assert.ok(baseline.inventory.includes('partition-security|analytics_events|root|kind=p|rls=true|forced=false|bound=not-applicable|name-matches=not-applicable|policies=none'));
+    assert.ok(baseline.privileges.includes('table|authenticated|analytics_events|select'));
+    assert.ok(baseline.privileges.includes('partition|analytics_events|authenticated|table=delete,insert,select,update|column='));
+    assert.equal(baseline.inventory.some((line) => line.includes('analytics_events_2026_11')), false);
+    assert.equal(baseline.privileges.some((line) => line.includes('analytics_events_2026_11')), false);
+
+    await db.exec(`
+      drop table public.analytics_events_2026_11;
+      create table public.analytics_events_2026_12 partition of public.analytics_events
+        for values from ('2026-12-01 00:00:00+00') to ('2027-01-01 00:00:00+00');
+      alter table public.analytics_events_2026_12 enable row level security;
+      grant select, insert, update, delete on public.analytics_events_2026_12 to authenticated;
+    `);
+    assert.deepEqual(await read(), baseline, 'the physical month name and bounds are normalized to a monthly UTC shape');
+
+    await db.exec(`
+      create table public.analytics_events_2027_01 partition of public.analytics_events
+        for values from ('2027-01-01 00:00:00+00') to ('2027-02-01 00:00:00+00');
+      alter table public.analytics_events_2027_01 enable row level security;
+      grant select, insert, update, delete on public.analytics_events_2027_01 to authenticated;
+    `);
+    assert.deepEqual(await read(), baseline, 'another uniformly secured month does not change the logical inventory');
+
+    await db.exec(`
+      create table public.analytics_events_wrong_name partition of public.analytics_events
+        for values from ('2027-03-01 00:00:00+00') to ('2027-04-01 00:00:00+00');
+      alter table public.analytics_events_wrong_name enable row level security;
+      grant select, insert, update, delete on public.analytics_events_wrong_name to authenticated;
+    `);
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a partition name that disagrees with its month is still detected');
+    await db.exec('drop table public.analytics_events_wrong_name');
+
+    await db.exec(`
+      create table public.analytics_events_2027_02 partition of public.analytics_events
+        for values from ('2027-02-01 00:00:00+00') to ('2027-04-01 00:00:00+00');
+      alter table public.analytics_events_2027_02 enable row level security;
+      grant select, insert, update, delete on public.analytics_events_2027_02 to authenticated;
+    `);
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a non-monthly partition bound is still detected');
+    await db.exec('drop table public.analytics_events_2027_02');
+
+    await db.exec('alter table public.analytics_events_2027_01 disable row level security');
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a child with RLS disabled is still detected');
+    await db.exec('alter table public.analytics_events_2027_01 enable row level security');
+    await db.exec(`create policy partition_test on public.analytics_events_2027_01 for select to authenticated using (true)`);
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a child policy difference is still detected');
+    await db.exec('drop policy partition_test on public.analytics_events_2027_01');
+    await db.exec('create policy partition_root_test on public.analytics_events for select to authenticated using (true)');
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a partitioned-parent policy difference is still detected');
+    await db.exec('drop policy partition_root_test on public.analytics_events');
+    await db.exec('revoke delete on public.analytics_events_2027_01 from authenticated');
+    assert.notDeepEqual((await read()).privileges, baseline.privileges, 'a child grant difference is still detected');
+    await db.exec('grant delete on public.analytics_events_2027_01 to authenticated');
+    await db.exec('alter table public.analytics_events add column properties jsonb');
+    assert.notDeepEqual((await read()).inventory, baseline.inventory, 'a parent-column change remains name-exact');
+  } finally {
+    await db.close();
+  }
 });
 
 test('a clean rehearsal, dry-run and apply are ordered, then all 380 versions and state are verified', async () => {
