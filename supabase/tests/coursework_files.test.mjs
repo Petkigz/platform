@@ -27,7 +27,7 @@ export async function run(ctx) {
   const {
     q, test, assert, committed,
     newUser, newProfile, bootstrapAdmin, newInstructor, newReviewer, satisfyReview,
-    newCourse, newVersion, newSection, newLesson,
+    newCourse, newVersion, newSection, newLesson, newPlayableAsset,
   } = ctx;
 
   // These integration suites share a database in some runs. Preserve the flags
@@ -747,10 +747,9 @@ export async function run(ctx) {
 
     // The learner's own file is available — and is still refused as lesson
     // content, because the trigger asks what it *is*, not whether it is ready.
-    const lesson = (await scalar(
-      `select l.id from public.lessons l
-         join public.course_sections cs on cs.id = l.section_id
-        where cs.course_version_id = $1 limit 1`, [version])).id;
+    // Use a draft so the version lock does not mask the coursework boundary.
+    const draftVersion = await newVersion(course, teacher, { version_number: 160 + seq });
+    const lesson = await newLesson(await newSection(draftVersion));
     await refused(teacher,
       `insert into public.lesson_resources
          (lesson_id, resource_type, media_asset_id, display_name, access_classification)
@@ -761,17 +760,13 @@ export async function run(ctx) {
   await test('a library file already used in a lesson cannot be attached as coursework', async () => {
     const who = await learner('Teachable library', { course, version });
     const submission = await draft(who.userId, assignment, who.learnerId);
-    const asset = (await q(
-      `insert into public.media_assets
-         (storage_backend, master_bucket, master_key, checksum, mime_type, byte_size, status, uploaded_by)
-       values ('r2','masters',$1,$2,'image/jpeg',1000,'available',$3) returning id`,
-      [`teachable/${crypto.randomUUID()}`, digest(), who.userId])).rows[0].id;
+    const asset = await newPlayableAsset(who.userId, admin, { mime_type: 'audio/mp4' });
     const draftVersion = await newVersion(course, teacher, { version_number: 180 + seq });
     const section = await newSection(draftVersion);
     const lesson = await newLesson(section);
-    await asActor(teacher, () => q(
+    await asActor(admin, () => q(
       `insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, access_classification)
-       values ($1,'document',$2,'Library page','enrolled')`, [lesson, asset]));
+       values ($1,'audio',$2,'Library recitation','enrolled')`, [lesson, asset]));
     await refused(who.userId, 'select public.attach_assignment_asset($1,$2)',
       [submission, asset], /must be declared coursework/i);
   });
@@ -839,7 +834,7 @@ export async function run(ctx) {
     const draftVersion = await newVersion(course, teacher, { version_number: 280 + seq });
     const section = await newSection(draftVersion);
     const lesson = await newLesson(section);
-    await asActor(teacher, () => q(`insert into public.lesson_resources
+    await asActor(admin, () => q(`insert into public.lesson_resources
       (lesson_id, resource_type, media_asset_id, display_name, access_classification)
       values ($1,'audio',$2,'Old mixed file','enrolled')`, [lesson, asset]));
     assert((await call(teacher, 'select public.may_play_rendition($1) as ok', [rendition])).ok === true);
@@ -1019,29 +1014,34 @@ export async function run(ctx) {
     await q('delete from public.coursework_retention_holds where asset_id=$1', [held.asset_id]);
   });
 
-  await test('a library file is still refused to a lesson until staff confirm it', async () => {
+  await test('a library video is not attachable until staff verify both the master and a playable rendition', async () => {
     const row = await q(
       `insert into public.media_assets
          (storage_backend, master_bucket, master_key, checksum, mime_type, byte_size, status, uploaded_by, display_name)
-       values ('r2','masters',$1,$2,'application/pdf',1000,'pending',$3,'Worksheet') returning id`,
+       values ('r2','masters',$1,$2,'video/mp4',1000,'pending',$3,'Lesson recording') returning id`,
       [`library/${crypto.randomUUID()}`, digest(), teacher]);
+    const asset = row.rows[0].id;
     // A draft version, because a published one is frozen (D5) and would refuse
     // the insert for a reason that has nothing to do with this test.
     const draftVersion = await newVersion(course, teacher, { version_number: 90 + seq });
     const section = await newSection(draftVersion);
     const lesson = await newLesson(section);
+    const insert = `insert into public.lesson_resources
+      (lesson_id, resource_type, media_asset_id, display_name, access_classification)
+      values ($1,'video',$2,'Lesson recording','enrolled')`;
 
-    // A pending library file is teachable from the moment it is confirmed, and
-    // the trigger does not change that. What must not change is who confirms it.
-    await call(admin, 'select public.confirm_media_upload($1) as ok', [row.rows[0].id]);
-    await asActor(teacher,
-      () => q(`insert into public.lesson_resources
-                 (lesson_id, resource_type, media_asset_id, display_name, access_classification)
-               values ($1,'document',$2,'Worksheet','enrolled')`, [lesson, row.rows[0].id]));
+    await refused(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
+    await call(admin, 'select public.confirm_media_upload($1) as ok', [asset]);
+    await refused(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
+
+    const rendition = (await call(admin,
+      'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+      [asset, '480p', 'video/mp4', 1048576, 854, 480, 1200, 600, null])).rendition_id;
+    await call(admin, 'select public.confirm_media_rendition($1)', [rendition]);
+    await asActor(teacher, () => q(insert, [lesson, asset]));
     const used = (await scalar(
-      `select count(*)::int n from public.lesson_resources where media_asset_id = $1`,
-      [row.rows[0].id])).n;
-    assert(used === 1, 'a confirmed library file could not be taught from');
+      `select count(*)::int n from public.lesson_resources where media_asset_id = $1`, [asset])).n;
+    assert(used === 1, 'a confirmed playable library video could not be taught from');
   });
 
   // -------------------------------------------------------------------------

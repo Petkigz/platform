@@ -202,16 +202,12 @@ export async function run(ctx) {
   // -------------------------------------------------------------------
   // The transition table
   // -------------------------------------------------------------------
-  await test('an empty version cannot be published', async () => {
+  await test('an empty draft cannot be sent for review', async () => {
     const c = await newCourse(teacher, { status: 'active' });
     const v = await newVersion(c, teacher);
-    await transition(v, 'submitted', teacher);
-    await transition(v, 'approved', reviewer);
-    await satisfyReview(v, reviewer, admin);
 
-    await rejects(() => transition(v, 'published', admin),
-      'a version with no lessons was published');
-    assert((await statusOf(v)) === 'approved', 'the status moved anyway');
+    await rejects(() => transition(v, 'submitted', teacher), /has no lessons and cannot be sent for review/);
+    assert((await statusOf(v)) === 'draft', 'the empty draft moved anyway');
   });
 
   await test('an author cannot approve or publish their own course', async () => {

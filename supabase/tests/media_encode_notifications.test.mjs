@@ -12,7 +12,7 @@
 export async function run(ctx) {
   const {
     q, test, assert, rejects, bootstrapAdmin, newUser, newProfile, newInstructor,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newLegacyLessonResource,
   } = ctx;
 
   const admin = await bootstrapAdmin('encode-notify-admin@example.com');
@@ -76,10 +76,20 @@ export async function run(ctx) {
     const version = await newVersion(course, teacher);
     const section = await newSection(version);
     const lesson = await newLesson(section);
-    const asset = await newAsset(over.uploadedBy ?? uploader, { status: over.assetStatus ?? 'available' });
+    const asset = await newAsset(over.uploadedBy ?? uploader, { status: 'available' });
     await q(`update public.media_assets set display_name = 'Recorded lesson' where id = $1`, [asset]);
-    await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
-             values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);
+    // Notification cases intentionally cover historical resources whose encode
+    // state may be pending or failed before the picker eligibility gate.
+    await newLegacyLessonResource(lesson, asset, {
+      resource_type: 'video', display_name: 'Recorded lesson', position: 1,
+    });
+    if (over.assetStatus === 'pending') {
+      await asActor(admin, "update public.media_assets set status='pending' where id=$1", [asset]);
+    } else if (over.assetStatus === 'quarantined') {
+      await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [asset, 'fixture: encode notification state']);
+    } else if (over.assetStatus !== undefined && over.assetStatus !== 'available') {
+      throw new Error(`unsupported fixture asset status: ${over.assetStatus}`);
+    }
     return { course, version, section, lesson, asset };
   }
 
@@ -137,8 +147,9 @@ export async function run(ctx) {
     const secondVersion = await newVersion(secondCourse, other);
     const secondSection = await newSection(secondVersion);
     const secondLesson = await newLesson(secondSection);
-    await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
-             values ($1,'video',$2,'Shared recording',1)`, [secondLesson, first.asset]);
+    await newLegacyLessonResource(secondLesson, first.asset, {
+      resource_type: 'video', display_name: 'Shared recording', position: 1,
+    });
 
     const copy = await pendingCopy(first.asset);
     await fail(copy);
@@ -246,8 +257,9 @@ export async function run(ctx) {
     const secondSection = await newSection(secondVersion);
     const secondLesson = await newLesson(secondSection);
     const secondAsset = await newAsset(uploader, { status: 'available' });
-    await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
-             values ($1,'video',$2,'Second recording',1)`, [secondLesson, secondAsset]);
+    await newLegacyLessonResource(secondLesson, secondAsset, {
+      resource_type: 'video', display_name: 'Second recording', position: 1,
+    });
     const secondCopy = await pendingCopy(secondAsset);
     await fail(secondCopy);
 
@@ -298,8 +310,9 @@ export async function run(ctx) {
     const lesson = await newLesson(section);
     const asset = await newAsset(quiet, { status: 'available' });
     await q(`update public.media_assets set display_name = 'Quiet recording' where id = $1`, [asset]);
-    await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
-             values ($1,'video',$2,'Quiet recording',1)`, [lesson, asset]);
+    await newLegacyLessonResource(lesson, asset, {
+      resource_type: 'video', display_name: 'Quiet recording', position: 1,
+    });
 
     await asActor(quiet, "select public.set_notification_preference('media_encode_failed', false)");
 

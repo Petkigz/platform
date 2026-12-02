@@ -314,25 +314,30 @@ export async function run(ctx) {
     assert(declined.reason === 'I would like it back', 'the customer reason was dropped');
   });
 
-  await test('a bank dispute is listed, and the record says it has no entry for it', async () => {
+  await test('a lost dispute stays outside the balance until a chargeback writer exists', async () => {
     const { userId, account } = await newAccount('Statement Disputed');
     const order = await paidOrder(account, { totalMinor: 50000 });
     const capture = (await scalar(
       `select id from public.financial_transactions
         where order_id = $1 and transaction_type = 'capture' limit 1`, [order])).id;
-    await q(
-      `insert into public.payment_disputes
-         (financial_transaction_id, order_id, dispute_type, provider,
-          disputed_amount_minor, currency_code, status)
-       values ($1,$2,'chargeback','mtn',50000,'UGX','open')`,
-      [capture, order]);
+    const disputeId = (await asActor(admin,
+      `select public.open_payment_dispute($1,$2,'chargeback',50000,'UGX',null) id`,
+      [capture, order])).rows[0].id;
+    await asActor(admin, `select public.update_payment_dispute($1,'under_review','Finance reviewed the notice')`, [disputeId]);
+    await asActor(admin, `select public.update_payment_dispute($1,'lost','Provider upheld the chargeback')`, [disputeId]);
+
+    const chargebacks = await one(
+      `select count(*)::int n from public.financial_transactions
+        where order_id = $1 and transaction_type = 'chargeback'`, [order]);
+    assert(chargebacks === 0, 'a dispute resolution wrote a chargeback without a writer');
 
     const ugx = currencyOf(await statementFor(userId), 'UGX');
-    assert(ugx.netMinor === '50000', 'an open dispute moved the balance');
+    assert(ugx.netMinor === '50000', 'a lost dispute moved the balance without a ledger entry');
     const dispute = ugx.notYetMoney.find((w) => w.kind === 'dispute');
-    assert(dispute, 'the dispute is not listed at all');
+    assert(dispute, 'the decided dispute is not listed at all');
+    assert(dispute.status === 'lost', `dispute status ${dispute.status}`);
     assert(dispute.amountMinor === '50000', `dispute amount ${dispute.amountMinor}`);
-    assert(/nothing has moved/i.test(dispute.says), `it said ${dispute.says}`);
+    assert(/record has no entry/i.test(dispute.says), `it did not name the ledger gap: ${dispute.says}`);
   });
 
   // -------------------------------------------------------------------------

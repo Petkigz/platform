@@ -14,7 +14,7 @@ export async function run(ctx) {
   const {
     q, test, assert, asAnon, committed,
     bootstrapAdmin, newUser, newProfile, newInstructor, newReviewer, ensureReviewerProfile,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newLegacyLessonResource,
   } = ctx;
 
   const admin = await bootstrapAdmin('master-admin@example.com');
@@ -80,30 +80,30 @@ export async function run(ctx) {
   const version = await newVersion(course, teacher);
   const section = await newSection(version);
   const lesson = await newLesson(section, { title: 'The lesson under review' });
+  // This suite exercises who can read legacy lesson references as media state
+  // changes. New media writes, including their playable-rendition gate, are
+  // exercised with the guard enabled in media.test.mjs.
   const asset = await newAsset(teacher, { status: 'available' });
-  await q(
-    `insert into public.lesson_resources
-       (lesson_id, resource_type, media_asset_id, display_name, position)
-     values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);
+  await newLegacyLessonResource(lesson, asset, {
+    resource_type: 'video', display_name: 'Recorded lesson', position: 1,
+  });
 
   // A master somebody else uploaded, attached to the same teacher's lesson: the
   // case where the person who teaches the version is not the person who made the
   // file.
   const staffUploaded = await newAsset(admin, { status: 'pending' });
-  await q(
-    `insert into public.lesson_resources
-       (lesson_id, resource_type, media_asset_id, display_name, position)
-     values ($1,'video',$2,'Uploaded by staff',2)`, [lesson, staffUploaded]);
+  await newLegacyLessonResource(lesson, staffUploaded, {
+    resource_type: 'video', display_name: 'Uploaded by staff', position: 2,
+  });
 
   // A different course, so a reviewer of one cannot reach the other.
   const otherCourse = await newCourse(teacher, { status: 'active' });
   const otherVersion = await newVersion(otherCourse, teacher, { version_number: 1 });
   const otherLesson = await newLesson(await newSection(otherVersion));
   const otherAsset = await newAsset(teacher, { status: 'available' });
-  await q(
-    `insert into public.lesson_resources
-       (lesson_id, resource_type, media_asset_id, display_name, position)
-     values ($1,'video',$2,'Another course',1)`, [otherLesson, otherAsset]);
+  await newLegacyLessonResource(otherLesson, otherAsset, {
+    resource_type: 'video', display_name: 'Another course', position: 1,
+  });
 
   const activeAssignment = await assign(version, reviewer, 'accepted');
   await assign(version, finishedReviewer, 'completed');
@@ -157,10 +157,9 @@ export async function run(ctx) {
       'a version author could watch a pending master they did not upload');
 
     const staffReady = await newAsset(admin, { status: 'available' });
-    await q(
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position)
-       values ($1,'video',$2,'Uploaded by staff, verified',3)`, [lesson, staffReady]);
+    await newLegacyLessonResource(lesson, staffReady, {
+      resource_type: 'video', display_name: 'Uploaded by staff, verified', position: 3,
+    });
     assert(await mayWatch(teacher, staffReady) === true,
       'a version author could not watch an available master attached to their lesson');
     assert(await mayWatch(outsider, staffReady) === false,
@@ -200,10 +199,9 @@ export async function run(ctx) {
 
   await test('quarantine leaves the file with its uploader and with moderation, and takes it from the course', async () => {
     const held = await newAsset(admin, { status: 'available' });
-    await q(
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position)
-       values ($1,'video',$2,'Held lesson',4)`, [lesson, held]);
+    await newLegacyLessonResource(lesson, held, {
+      resource_type: 'video', display_name: 'Held lesson', position: 4,
+    });
     // The teacher did not upload it, so before quarantine their access comes from
     // the version-author branch alone.
     assert(await mayWatch(teacher, held) === true, 'the premise failed: the author could not watch it');
@@ -339,10 +337,9 @@ export async function run(ctx) {
   async function taughtRendition() {
     const heldLesson = await newLesson(section, { title: 'Held lesson', position: 2 });
     const heldAsset = await newAsset(teacher, { status: 'available' });
-    await q(
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position)
-       values ($1,'video',$2,'Recorded lesson',1)`, [heldLesson, heldAsset]);
+    await newLegacyLessonResource(heldLesson, heldAsset, {
+      resource_type: 'video', display_name: 'Recorded lesson', position: 1,
+    });
     const id = (await asActor(admin,
       `select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
       [heldAsset, '720p', 'video/mp4', 5_242_880, 1280, 720, 1200, 600, null])).rows[0].rendition_id;

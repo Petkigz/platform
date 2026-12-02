@@ -23,6 +23,7 @@ import { run as family } from './family.test.mjs';
 import { run as authoring } from './authoring.test.mjs';
 import { run as courseVersionCopy } from './course_version_copy.test.mjs';
 import { run as courseContentReordering } from './course_content_reordering.test.mjs';
+import { run as draftCurriculumEditRemove } from './draft_curriculum_edit_remove.test.mjs';
 import { run as assessmentGradingWorkflow } from './assessment_grading_workflow.test.mjs';
 import { run as certificates } from './certificates.test.mjs';
 import { run as review } from './review.test.mjs';
@@ -260,6 +261,7 @@ for (const [name, fn] of [
   ['authoring', authoring],
   ['course version copy', courseVersionCopy],
   ['course content reordering', courseContentReordering],
+  ['draft curriculum edit/remove', draftCurriculumEditRemove],
   ['assessment grading workflow', assessmentGradingWorkflow],
   ['certificates', certificates],
   ['review', review],

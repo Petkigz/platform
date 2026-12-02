@@ -19,10 +19,14 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects,
     asUser, newUser, newProfile, newInstructor, bootstrapAdmin,
+    newCourse, newVersion, newSection, newLesson,
   } = ctx;
 
   const admin    = await bootstrapAdmin('media-admin@example.com');
   const teacher  = await newInstructor('media-teacher@example.com', admin);
+  await newProfile(teacher, 'Teacher');
+  const otherTeacher = await newInstructor('media-other-teacher@example.com', admin);
+  await newProfile(otherTeacher, 'Other Teacher');
 
   const SHA = 'a'.repeat(64);
 
@@ -55,6 +59,27 @@ export async function run(ctx) {
       opts.duration ?? 600,
       opts.backend ?? 'r2',
     ]);
+
+  async function readyAsset(who = teacher, { mime = 'video/mp4', name = 'Lesson recording' } = {}) {
+    const master = (await register(who, { mime, name })).rows[0];
+    await asActor(admin, 'select public.confirm_media_upload($1)', [master.asset_id]);
+    const profile = mime.toLowerCase().startsWith('audio/') ? 'audio' : '480p';
+    const width = profile === 'audio' ? null : 854;
+    const height = profile === 'audio' ? null : 480;
+    const rendition = (await asActor(admin,
+      'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+      [master.asset_id, profile, mime, 1048576, width, height, 1200, 600, null])).rows[0];
+    await asActor(admin, 'select public.confirm_media_rendition($1)', [rendition.rendition_id]);
+    return { ...master, rendition_id: rendition.rendition_id, profile };
+  }
+
+  async function lessonFor(author = teacher) {
+    const course = await newCourse(author, { status: 'active' });
+    const version = await newVersion(course, author);
+    const section = await newSection(version);
+    const lesson = await newLesson(section);
+    return { course, version, section, lesson };
+  }
 
   const statusOf = async (assetId) =>
     (await q('select status, deleted_at, master_key, master_bucket from public.media_assets where id=$1',
@@ -419,59 +444,139 @@ export async function run(ctx) {
   });
 
   // -------------------------------------------------------------------
-  console.log('\nIt can now be attached to a lesson');
+  console.log('\nThe lesson media library');
   // -------------------------------------------------------------------
 
-  await test('a confirmed upload can be the source of a lesson resource', async () => {
-    // This is the join that was impossible before: lesson_resources allows
-    // exactly one of media_asset_id or external_url, and media_asset_id had
-    // nothing to point at.
-    const { newCourse, newVersion, newSection, newLesson } = ctx;
-    const course  = await newCourse(teacher, { status: 'active' });
-    const version = await newVersion(course, teacher);
-    const section = await newSection(version);
-    const lesson  = await newLesson(section);
+  await test('the picker lists only caller-visible playable audio and video, without storage coordinates', async () => {
+    const video = await readyAsset(teacher, { name: 'My video' });
+    const audio = await readyAsset(teacher, { mime: 'audio/mp4', name: 'My recitation' });
+    const privateVideo = await readyAsset(otherTeacher, { name: 'Another teacher’s video' });
+    const staffVideo = await readyAsset(admin, { name: 'Staff video' });
+    const pending = (await register(teacher, { name: 'Still uploading' })).rows[0];
+    const unrendered = (await register(teacher, { name: 'No playable rendition' })).rows[0];
+    await asActor(admin, 'select public.confirm_media_upload($1)', [unrendered.asset_id]);
 
-    const r = (await register(teacher)).rows[0];
-    await asActor(admin, 'select public.confirm_media_upload($1)', [r.asset_id]);
+    const mine = (await asActor(teacher, 'select * from public.list_attachable_lesson_media()')).rows;
+    const ids = mine.map((row) => row.asset_id);
+    assert(ids.includes(video.asset_id) && ids.includes(audio.asset_id), 'my playable video or audio was hidden');
+    assert(!ids.includes(privateVideo.asset_id), 'another teacher’s private upload was exposed');
+    assert(!ids.includes(staffVideo.asset_id), 'staff media was exposed to an ordinary teacher');
+    assert(!ids.includes(pending.asset_id), 'a pending master was offered');
+    assert(!ids.includes(unrendered.asset_id), 'a verified master without an available rendition was offered');
+    assert(mine.every((row) => Object.keys(row).sort().join(',') === 'asset_id,display_name,mime_type'),
+      'the picker response included fields other than the id, display name and MIME type');
+    assert(mine.some((row) => row.asset_id === video.asset_id && row.mime_type === 'video/mp4'));
+    assert(mine.some((row) => row.asset_id === audio.asset_id && row.mime_type === 'audio/mp4'));
 
-    await asActor(teacher,
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position, access_classification)
-       values ($1,'video',$2,'The recorded lesson',1,'enrolled')`,
-      [lesson, r.asset_id]);
-
-    const row = (await q(
-      `select resource_type, display_name, media_asset_id, external_url
-         from public.lesson_resources where lesson_id = $1`, [lesson])).rows[0];
-
-    assert(row.media_asset_id === r.asset_id, 'the resource does not point at the upload');
-    assert(row.external_url === null, 'the single-source rule was bypassed');
-    assert(row.display_name === 'The recorded lesson');
+    const staffRows = (await asActor(admin, 'select * from public.list_attachable_lesson_media()')).rows;
+    const staffIds = staffRows.map((row) => row.asset_id);
+    assert(staffIds.includes(privateVideo.asset_id) && staffIds.includes(staffVideo.asset_id),
+      'privileged staff could not see the assets they are allowed to moderate');
   });
 
-  await test('a pending upload is refused as a lesson source only by convention, not by the database', async () => {
-    // Recorded rather than papered over: nothing in the schema stops a pending
-    // asset from being attached, so the check has to live in the application
-    // layer. Stated here so the gap is visible instead of assumed closed.
-    const { newCourse, newVersion, newSection, newLesson } = ctx;
-    const course  = await newCourse(teacher, { status: 'active' });
-    const version = await newVersion(course, teacher);
-    const section = await newSection(version);
-    const lesson  = await newLesson(section);
+  await test('the atomic writer appends matching audio/video, while HTTPS resources remain available', async () => {
+    const { lesson } = await lessonFor();
+    const video = await readyAsset(teacher, { name: 'Video master' });
+    const audio = await readyAsset(teacher, { mime: 'audio/mp4', name: 'Audio master' });
 
-    const r = (await register(teacher)).rows[0];
-    assert((await statusOf(r.asset_id)).status === 'pending', 'precondition: still pending');
+    const videoId = (await asActor(teacher,
+      'select public.attach_lesson_media_asset($1,$2,$3,$4,$5) as id',
+      [lesson, video.asset_id, 'video', '  Recorded lesson  ', 'enrolled'])).rows[0].id;
+    const audioId = (await asActor(teacher,
+      'select public.attach_lesson_media_asset($1,$2,$3,$4,$5) as id',
+      [lesson, audio.asset_id, 'audio', 'Recitation', 'public_preview'])).rows[0].id;
+    const linkId = (await asActor(teacher,
+      'select public.add_lesson_resource($1,$2,$3,$4,$5) as id',
+      [lesson, 'link', 'https://example.com/lesson', 'External lesson', 'enrolled'])).rows[0].id;
 
-    let landed = false;
+    const rows = (await q(
+      `select id, position, resource_type, media_asset_id, external_url, display_name, access_classification
+         from public.lesson_resources where lesson_id=$1 order by position`, [lesson])).rows;
+    assert(rows.length === 3 && rows[0].id === videoId && rows[1].id === audioId && rows[2].id === linkId,
+      'media and external resources did not share one append order');
+    assert(rows[0].position === 1 && rows[1].position === 2 && rows[2].position === 3);
+    assert(rows[0].resource_type === 'video' && rows[0].media_asset_id === video.asset_id && rows[0].external_url === null);
+    assert(rows[0].display_name === 'Recorded lesson' && rows[0].access_classification === 'enrolled');
+    assert(rows[1].resource_type === 'audio' && rows[1].media_asset_id === audio.asset_id && rows[1].access_classification === 'public_preview');
+    assert(rows[2].external_url === 'https://example.com/lesson', 'the external-URL path was removed');
+
+    const directAsset = await readyAsset(teacher, { name: 'Direct-write recording' });
     await asActor(teacher,
       `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position, access_classification)
-       values ($1,'video',$2,'Unconfirmed',1,'enrolled')`, [lesson, r.asset_id])
-      .then(() => { landed = true; });
+         (lesson_id, resource_type, media_asset_id, display_name, position)
+       values ($1,'video',$2,'Direct-write recording',4)`, [lesson, directAsset.asset_id]);
+    assert((await q('select count(*)::int n from public.lesson_resources where lesson_id=$1', [lesson])).rows[0].n === 4,
+      'a direct write with an eligible asset was refused');
+  });
 
-    assert(landed === true,
-      'expected the database to allow this — the application layer must filter on status');
+  await test('the attachment RPC and direct-write guard refuse ineligible and unplayable media', async () => {
+    const { lesson } = await lessonFor();
+    const insert = `insert into public.lesson_resources
+      (lesson_id, resource_type, media_asset_id, display_name, position)
+      values ($1,$2,$3,'Rejected fixture',1)`;
+    const attach = `select public.attach_lesson_media_asset($1,$2,$3,$4,$5)`;
+
+    const pending = (await register(teacher, { name: 'Pending video' })).rows[0];
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', pending.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, pending.asset_id, 'video', 'Pending video', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const noRendition = (await register(teacher, { name: 'Confirmed master only' })).rows[0];
+    await asActor(admin, 'select public.confirm_media_upload($1)', [noRendition.asset_id]);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', noRendition.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, noRendition.asset_id, 'video', 'Master only', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const encoding = (await register(teacher, { name: 'Rendition not confirmed' })).rows[0];
+    await asActor(admin, 'select public.confirm_media_upload($1)', [encoding.asset_id]);
+    await asActor(admin,
+      'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+      [encoding.asset_id, '480p', 'video/mp4', 1048576, 854, 480, 1200, 600, null]);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', encoding.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, encoding.asset_id, 'video', 'Unconfirmed rendition', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const posterOnly = (await register(teacher, { name: 'Poster only' })).rows[0];
+    await asActor(admin, 'select public.confirm_media_upload($1)', [posterOnly.asset_id]);
+    const poster = (await asActor(admin,
+      'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+      [posterOnly.asset_id, 'poster', 'image/jpeg', 1000, 854, 480, 1200, 600, null])).rows[0].rendition_id;
+    await asActor(admin, 'select public.confirm_media_rendition($1)', [poster]);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', posterOnly.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, posterOnly.asset_id, 'video', 'Poster only', 'enrolled']), /media asset is not available for lesson use/i);
+  });
+
+  await test('media kind, resource type, availability, ownership and direct updates are guarded', async () => {
+    const { lesson } = await lessonFor();
+    const video = await readyAsset(teacher, { name: 'Video' });
+    const audio = await readyAsset(teacher, { mime: 'audio/mp4', name: 'Audio' });
+    const insert = `insert into public.lesson_resources
+      (lesson_id, resource_type, media_asset_id, display_name, position)
+      values ($1,$2,$3,'Wrong kind',1)`;
+    const attach = `select public.attach_lesson_media_asset($1,$2,$3,$4,$5) as id`;
+
+    await rejects(() => asActor(teacher, insert, [lesson, 'audio', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, video.asset_id, 'audio', 'Video as audio', 'enrolled']), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', audio.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, audio.asset_id, 'video', 'Audio as video', 'enrolled']), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, insert, [lesson, 'document', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, video.asset_id, 'document', 'Document', 'enrolled']), /unsupported resource type/i);
+
+    const held = await readyAsset(teacher, { name: 'Held video' });
+    await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [held.asset_id, 'fixture: test refusal']);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', held.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, held.asset_id, 'video', 'Held', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const deleted = await readyAsset(teacher, { name: 'Withdrawn video' });
+    await asActor(teacher, 'select public.delete_media_asset($1,$2)', [deleted.asset_id, 'fixture: test refusal']);
+    await rejects(() => asActor(teacher, insert, [lesson, 'video', deleted.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(teacher, attach, [lesson, deleted.asset_id, 'video', 'Withdrawn', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const otherLesson = await lessonFor(otherTeacher);
+    await rejects(() => asActor(otherTeacher, insert, [otherLesson.lesson, 'video', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asActor(otherTeacher, attach, [otherLesson.lesson, video.asset_id, 'video', 'Not theirs', 'enrolled']), /media asset is not available for lesson use/i);
+
+    const attached = (await asActor(teacher, attach, [lesson, video.asset_id, 'video', 'Valid video', 'enrolled'])).rows[0];
+    await rejects(() => asActor(teacher,
+      'update public.lesson_resources set resource_type=$2 where id=$1', [attached.id, 'audio']),
+      /media asset is not available for lesson use/i);
   });
 
   // -------------------------------------------------------------------

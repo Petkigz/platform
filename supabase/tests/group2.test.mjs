@@ -11,7 +11,7 @@ export async function run(ctx) {
     asUser, asAnon, committed,
     newUser, newProfile,
     bootstrapAdmin, newInstructor, newReviewer,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newPlayableAsset,
     satisfyReview,
   } = ctx;
 
@@ -112,8 +112,8 @@ export async function run(ctx) {
 
   await test('a lesson resource needs exactly one source: asset or https URL', async () => {
     const { lesson } = await scaffold();
-    const asset = await newAsset(teacher);
-    // Both valid shapes: our own asset, or an approved https URL.
+    const asset = await newPlayableAsset(teacher, admin);
+    // Both valid shapes: our own playable asset, or an approved https URL.
     await q(`insert into public.lesson_resources
                (lesson_id, resource_type, media_asset_id, external_url, display_name, position)
              values ($1,'video',$2,null,'Ours',1)`, [lesson, asset]);
@@ -180,7 +180,7 @@ export async function run(ctx) {
 
   await test('a published version cannot be edited through its children', async () => {
     const s = await scaffold();
-    const asset = await newAsset(teacher);
+    const asset = await newPlayableAsset(teacher, admin);
     await q(`insert into public.lesson_resources
                (lesson_id, resource_type, media_asset_id, display_name)
              values ($1,'video',$2,'Lecture')`, [s.lesson, asset]);
@@ -250,12 +250,10 @@ export async function run(ctx) {
     assert(await versionStatus(s.version) === 'published', 'admin publication did not take effect');
   });
 
-  await test('an empty version cannot be published', async () => {
+  await test('an empty draft cannot be sent for review', async () => {
     const s = await scaffold({ withLesson: false });
-    await setStatus(s.version, 'submitted', teacher);
-    await setStatus(s.version, 'approved', reviewer);
-    await rejects(() => setStatus(s.version, 'published', admin),
-      'a version with no lessons was published');
+    await rejects(() => setStatus(s.version, 'submitted', teacher), /has no lessons and cannot be sent for review/);
+    assert(await versionStatus(s.version) === 'draft', 'the empty version moved anyway');
   });
 
   await test('illegal transitions are refused', async () => {

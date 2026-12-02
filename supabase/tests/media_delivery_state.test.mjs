@@ -14,7 +14,7 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects, asAnon, committed,
     bootstrapAdmin, newUser, newProfile, newInstructor, newReviewer, ensureReviewerProfile,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newLegacyLessonResource,
   } = ctx;
 
   const admin = await bootstrapAdmin('delivery-admin@example.com');
@@ -73,11 +73,13 @@ export async function run(ctx) {
     return { course, version, section, lesson };
   }
 
+  // These delivery-state reads also cover resources that were attached before
+  // the playable-rendition gate existed. New lesson writes are covered separately
+  // with the guard enabled in media.test.mjs.
   async function attach(lessonId, assetId, position = 1) {
-    const id = (await q(
-      `insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
-       values ($1,'video',$2,'Recorded lesson',$3) returning id`, [lessonId, assetId, position])).rows[0].id;
-    return id;
+    return newLegacyLessonResource(lessonId, assetId, {
+      resource_type: 'video', display_name: 'Recorded lesson', position,
+    });
   }
 
   async function assignReviewer(versionId, reviewerUserId) {
@@ -194,9 +196,10 @@ export async function run(ctx) {
     // Quarantining does not delete the copies; it stops them being served. The
     // report has to show both facts or a teacher will ask why a copy that is
     // "available" is not playing.
-    const asset = await newAsset(teacher, { status: 'quarantined' });
+    const asset = await newAsset(teacher, { status: 'available' });
     await attach(lesson, asset);
     await copyOf(asset, '720p', 'available');
+    await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [asset, 'fixture: state coverage']);
 
     const row = (await versionState(teacher, version))[0];
     assert(row.asset_status === 'quarantined');
@@ -208,7 +211,7 @@ export async function run(ctx) {
     const asset = await newAsset(teacher, { status: 'available' });
     await attach(lesson, asset);
     await copyOf(asset, '720p', 'available');
-    await q(`update public.media_assets set deleted_at = now() where id = $1`, [asset]);
+    await asActor(teacher, 'select public.delete_media_asset($1,$2)', [asset, 'fixture: state coverage']);
 
     const rows = await versionState(teacher, version);
     assert(rows.length === 0, 'D7: a tombstoned master is gone from every path, this one included');

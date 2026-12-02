@@ -10,7 +10,7 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects, asAnon,
     bootstrapAdmin, newUser, newProfile, newInstructor, newReviewer, satisfyReview,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newLegacyLessonResource, transitionMediaStatus,
   } = ctx;
 
   const admin = await bootstrapAdmin('standing-admin@example.com');
@@ -63,12 +63,20 @@ export async function run(ctx) {
     const version = await newVersion(course, teacher);
     const section = await newSection(version);
     const lesson = await newLesson(section, { is_preview: over.preview ?? false });
-    const asset = await newAsset(teacher, { status: over.assetStatus ?? 'available' });
-    const resource = (await q(
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position, access_classification)
-       values ($1,'video',$2,'Recorded lesson',1,$3) returning id`,
-      [lesson, asset, over.access ?? 'enrolled'])).rows[0].id;
+    const asset = await newAsset(teacher, { status: 'available' });
+    const resource = await newLegacyLessonResource(lesson, asset, {
+      resource_type: 'video', display_name: 'Recorded lesson', position: 1,
+      access_classification: over.access ?? 'enrolled',
+    });
+    // These rows represent the historical pre-gate state machine. Start from a
+    // valid master and use the staff transition path for later holds.
+    if (over.assetStatus === 'pending') {
+      await transitionMediaStatus(asset, 'pending');
+    } else if (over.assetStatus === 'quarantined') {
+      await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [asset, 'fixture: state coverage']);
+    } else if (over.assetStatus !== undefined && over.assetStatus !== 'available') {
+      throw new Error(`unsupported fixture asset status: ${over.assetStatus}`);
+    }
 
     if (over.published) {
       await q('select id from public.set_course_version_status($1,$2,$3,$4)',
@@ -146,8 +154,7 @@ export async function run(ctx) {
   });
 
   await test('a held master is unavailable even with a playable copy', async () => {
-    const { lesson } = await taught({ assetStatus: 'quarantined' });
-    const asset = await newAsset(teacher, { status: 'quarantined' });
+    const { lesson, asset } = await taught({ assetStatus: 'quarantined' });
     await copyOf(asset, '720p', 'available');
     assert((await standing(teacher, lesson))[0].state === 'unavailable');
   });
@@ -165,7 +172,7 @@ export async function run(ctx) {
   await test('a withdrawn master is reported as nothing, not as unavailable', async () => {
     const { lesson, asset } = await taught();
     await copyOf(asset, '720p', 'available');
-    await q(`update public.media_assets set deleted_at = now() where id = $1`, [asset]);
+    await asActor(teacher, 'select public.delete_media_asset($1,$2)', [asset, 'fixture: state coverage']);
     assert((await standing(teacher, lesson)).length === 0);
   });
 

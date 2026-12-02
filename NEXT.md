@@ -703,10 +703,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 377 migrations and 189 suites. An earlier tree passed 2 653 database assertions in
-its 170 suites across eight separate PGlite databases. An earlier web tree passed 2 175 tests. Lint, TypeScript,
-`check:repo` and build passed. Hosted deployment and real concurrent PostgreSQL
-and storage behavior remain unverified.**
+Verification: **The branch contains 380 migrations and 190 suites.** The repository structure check and migration-380 guarded-plan suite pass locally; the latter is 10/10. The hosted test project's last verified history is through migration 379 (`20261281172000_draft_curriculum_edit_remove.sql`); migration 380 has not been applied, and no Vercel deployment occurred.
 
 ## Today's sentence
 

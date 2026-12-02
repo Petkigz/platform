@@ -3,7 +3,10 @@
 // existing privileged manual-evidence path; live callbacks still require P12.
 
 export async function run(ctx) {
-  const { q, test, assert, rejects, bootstrapAdmin, newUser, newProfile } = ctx;
+  const {
+    q, test, assert, rejects, bootstrapAdmin, newUser, newProfile,
+    newCourse, newVersion, newSection, newLesson,
+  } = ctx;
   const admin = await bootstrapAdmin('sub-admin@example.com');
   const payer = await newUser('sub-payer@example.com');
   await newProfile(payer, 'Payer');
@@ -47,7 +50,35 @@ export async function run(ctx) {
   const child2 = (await asActor(payer,
     'select public.add_child_to_family($1,$2,$3) id', [family,'Child Two','11-13'])).rows[0].id;
 
+  // Removal follows billing-account membership, not the separate permission
+  // to cancel the whole plan.
+  const removalMember = await newUser('sub-removal-member@example.com');
+  await newProfile(removalMember, 'Removal Member');
+  await q(`insert into public.billing_account_memberships
+    (billing_account_id,user_id,can_view_invoices,can_manage_payment_methods,
+     can_cancel_subscriptions,status,granted_by)
+    values ($1,$2,false,false,false,'active',$3)`, [account,removalMember,payer]);
+
   const subject = (await q("select id from public.subject_areas where code='quran' limit 1")).rows[0].id;
+
+  // An unrelated entitlement and a real progress row make preservation
+  // observable when the subscription's grant is revoked.
+  const progressCourse = await newCourse(admin, { title: 'Progress survives plan removal' });
+  const progressVersion = await newVersion(progressCourse, admin);
+  const progressSection = await newSection(progressVersion);
+  const progressLesson = await newLesson(progressSection);
+  const childEnrolment = (await q(`insert into public.course_enrolments
+    (learner_profile_id,course_id,course_version_id,source,status)
+    values ($1,$2,$3,'free','active') returning id`,
+    [child1,progressCourse,progressVersion])).rows[0].id;
+  const progressId = (await q(`insert into public.lesson_progress
+    (course_enrolment_id,lesson_id,status,progress_percent,last_video_position,started_at)
+    values ($1,$2,'in_progress',42.50,13,now()) returning id`,
+    [childEnrolment,progressLesson])).rows[0].id;
+  const independentGrantId = (await q(`insert into public.entitlement_grants
+    (learner_profile_id,scope_type,subject_area_id,source_type,source_id,status)
+    values ($1,'subject',$2,'admin_grant',gen_random_uuid(),'active') returning id`,
+    [child1,subject])).rows[0].id;
 
   async function makePlan(code, { adults=1, children=1, interval='month' } = {}) {
     // Plus, because these plans carry the offline-download feature and a Basic
@@ -171,6 +202,90 @@ export async function run(ctx) {
     assert(grants.length===2,`child received ${grants.length} plan grants, expected 2`);
   });
 
+  await test('billing members cannot mutate allocation rows outside the audited writers', async () => {
+    assert(subscription, 'preceding payment did not establish its premise');
+    await rejects(() => asActor(payer,
+      "update public.family_plan_allocations set status='released', effective_until=now() where subscription_id=$1 and learner_profile_id=$2",
+      [subscription,child1]), /permission denied for table family_plan_allocations/i);
+    await rejects(() => asActor(payer,
+      'delete from public.family_plan_allocations where subscription_id=$1 and learner_profile_id=$2',
+      [subscription,child1]), /permission denied for table family_plan_allocations/i);
+    await rejects(() => asActor(payer,
+      `insert into public.family_plan_allocations (subscription_id,learner_profile_id,slot_type)
+       values ($1,$2,'child')`, [subscription,child2]),
+      /permission denied for table family_plan_allocations/i);
+  });
+
+  await test('a billing-account member can remove one learner without cancellation authority, and other access and progress stay', async () => {
+    assert(subscription, 'preceding payment did not establish its premise');
+    await rejects(() => asActor(removalMember,
+      "select public.cancel_subscription($1,'A removal member cannot cancel the plan')", [subscription]),
+      /you do not have permission to cancel this subscription/i);
+
+    const before=(await q('select status,current_period_end from public.subscriptions where id=$1',[subscription])).rows[0];
+    const allocation=(await q(`select id from public.family_plan_allocations
+      where subscription_id=$1 and learner_profile_id=$2 and status='active'`,[subscription,child1])).rows[0].id;
+    const changed=(await asActor(removalMember,
+      'select public.remove_subscription_learner($1,$2) changed',[subscription,child1])).rows[0].changed;
+    assert(changed===true, 'the active learner was not removed');
+
+    const after=(await q('select status,current_period_end from public.subscriptions where id=$1',[subscription])).rows[0];
+    assert(after.status==='active' &&
+      new Date(after.current_period_end).getTime()===new Date(before.current_period_end).getTime(),
+      'removing one learner changed the plan status or paid-through date');
+    const released=(await q(`select status,effective_from,effective_until
+      from public.family_plan_allocations where id=$1`,[allocation])).rows[0];
+    assert(released.status==='released' && released.effective_until!==null &&
+      new Date(released.effective_until).getTime()>=new Date(released.effective_from).getTime(),
+      'the allocation was not released with a valid end time');
+    const childGrants=(await q(`select status,revoked_by,revocation_reason from public.entitlement_grants
+      where learner_profile_id=$1 and source_type='subscription' and source_id=$2`,[child1,subscription])).rows;
+    assert(childGrants.length===2 && childGrants.every(g=>g.status==='revoked' &&
+      g.revoked_by===removalMember && g.revocation_reason),
+      'only the removed learner’s plan grants should be revoked with a reason and actor');
+    const independent=(await q(`select source_type,status,revoked_at from public.entitlement_grants
+      where id=$1`,[independentGrantId])).rows[0];
+    assert(independent.source_type==='admin_grant' && independent.status==='active' && independent.revoked_at===null,
+      'the learner lost access granted by another source');
+    const progress=(await q(`select status,progress_percent,last_video_position
+      from public.lesson_progress where id=$1`,[progressId])).rows[0];
+    assert(progress.status==='in_progress' && Number(progress.progress_percent)===42.5 &&
+      progress.last_video_position===13, 'removing the learner changed course progress');
+    const adultGrants=(await q(`select status from public.entitlement_grants
+      where learner_profile_id=$1 and source_type='subscription' and source_id=$2`,[adult,subscription])).rows;
+    assert(adultGrants.length===2 && adultGrants.every(g=>g.status==='active'),
+      'removing one learner changed another learner’s grants');
+    const entitlementEvents=(await q(`select e.event_type,e.from_status,e.to_status,e.reason,e.performed_by
+      from public.entitlement_events e join public.entitlement_grants g on g.id=e.entitlement_grant_id
+      where g.learner_profile_id=$1 and g.source_type='subscription' and g.source_id=$2
+        and g.status='revoked'`,[child1,subscription])).rows;
+    assert(entitlementEvents.length===2 && entitlementEvents.every(e=>e.event_type==='revoked' &&
+      e.from_status==='active' && e.to_status==='revoked' && e.reason && e.performed_by===removalMember),
+      'the grant revocations did not retain their entitlement-event history');
+    const audit=(await q(`select actor,detail from public.governance_audit_events
+      where action='subscription.learner_removed' and target_id=$1`,[subscription])).rows;
+    assert(audit.length===1 && audit[0].actor===removalMember && audit[0].detail.learner_profile_id===child1 &&
+      audit[0].detail.allocation_id===allocation && audit[0].detail.grants_revoked===2,
+      'the per-learner removal was not audited with its scoped changes');
+    const retry=(await asActor(removalMember,
+      'select public.remove_subscription_learner($1,$2) changed',[subscription,child1])).rows[0].changed;
+    assert(retry===false, 'repeating removal should be a no-op');
+    const auditCount=(await q(`select count(*)::int n from public.governance_audit_events
+      where action='subscription.learner_removed' and target_id=$1`,[subscription])).rows[0].n;
+    assert(auditCount===1, 'a repeat-safe no-op wrote a duplicate removal audit event');
+
+    // The slot and grants may be created again while the paid plan is active;
+    // the prior allocation and revoked grant history remain intact.
+    const replacement=(await asActor(payer,
+      'select public.allocate_subscription_learner($1,$2) id',[subscription,child1])).rows[0].id;
+    assert(replacement && replacement!==allocation, 're-allocation did not create a new slot history row');
+    const regranted=(await q(`select status from public.entitlement_grants
+      where learner_profile_id=$1 and source_type='subscription' and source_id=$2`,[child1,subscription])).rows;
+    assert(regranted.length===4 && regranted.filter(g=>g.status==='active').length===2 &&
+      regranted.filter(g=>g.status==='revoked').length===2,
+      're-allocation should grant fresh access without erasing revocation history');
+  });
+
   await test('an allocation cannot exceed the child allowance', async () => {
     assert(subscription, 'preceding payment did not establish its premise');
     await rejects(() => asActor(payer,
@@ -189,6 +304,9 @@ export async function run(ctx) {
     await rejects(() => asActor(stranger,
       'select public.allocate_subscription_learner($1,$2)',[subscription,child2]),
       /not a member of this billing account/i);
+    await rejects(() => asActor(stranger,
+      'select public.remove_subscription_learner($1,$2)',[subscription,child1]),
+      /not a member of this billing account/i);
   });
 
   await test('cancellation preserves access through the already-paid period', async () => {
@@ -200,10 +318,38 @@ export async function run(ctx) {
     assert(sub.status==='cancelled' && sub.cancelled_at!==null);
     assert(new Date(sub.current_period_end).getTime()===new Date(end).getTime());
     const grants=(await q(`select status,effective_until from public.entitlement_grants
-      where source_type='subscription' and source_id=$1`,[subscription])).rows;
-    assert(grants.length===4,'two allocated learners should retain two grants each');
-    assert(grants.every(g=>g.status==='active' && new Date(g.effective_until).getTime()===new Date(end).getTime()),
+      where source_type='subscription' and source_id=$1 and status='active'`,[subscription])).rows;
+    assert(grants.length===4,'two allocated learners should retain two active grants each');
+    assert(grants.every(g=>new Date(g.effective_until).getTime()===new Date(end).getTime()),
       'cancellation must not claw back already-paid access');
+  });
+
+  await test('a cancelled plan can still remove one learner before its paid period ends', async () => {
+    assert(subscription, 'preceding cancellation did not establish its premise');
+    const before=(await q('select status,current_period_end from public.subscriptions where id=$1',[subscription])).rows[0];
+    const changed=(await asActor(removalMember,
+      'select public.remove_subscription_learner($1,$2) changed',[subscription,child1])).rows[0].changed;
+    assert(changed===true, 'the cancelled but paid-through plan did not release the learner');
+    const sub=(await q('select status,current_period_end from public.subscriptions where id=$1',[subscription])).rows[0];
+    assert(sub.status==='cancelled' && new Date(sub.current_period_end)>new Date() &&
+      new Date(sub.current_period_end).getTime()===new Date(before.current_period_end).getTime(),
+      'removing a learner changed or ended the cancelled plan’s paid period');
+    const child=(await q(`select status from public.entitlement_grants
+      where learner_profile_id=$1 and source_type='subscription' and source_id=$2`,[child1,subscription])).rows;
+    assert(child.length===4 && child.filter(g=>g.status==='active').length===0 &&
+      child.filter(g=>g.status==='revoked').length===4,
+      'all and only this learner’s plan grants should be revoked');
+    const independent=(await q(`select status,revoked_at from public.entitlement_grants where id=$1`,[independentGrantId])).rows[0];
+    assert(independent.status==='active' && independent.revoked_at===null,
+      'removing a learner from a cancelled plan revoked access from another source');
+    const progress=(await q(`select status,progress_percent,last_video_position
+      from public.lesson_progress where id=$1`,[progressId])).rows[0];
+    assert(progress.status==='in_progress' && Number(progress.progress_percent)===42.5 &&
+      progress.last_video_position===13, 'removing the learner from a cancelled plan changed course progress');
+    const adultGrants=(await q(`select status from public.entitlement_grants
+      where learner_profile_id=$1 and source_type='subscription' and source_id=$2`,[adult,subscription])).rows;
+    assert(adultGrants.length===2 && adultGrants.every(g=>g.status==='active'),
+      'the other learner lost paid access when the plan was cancelled');
   });
 
   await test('cancellation requires a reason and is idempotent', async () => {
@@ -261,5 +407,23 @@ export async function run(ctx) {
       `history was ${rows.map(x=>x.to_status).join(',')}`);
     assert(rows[0].changed_by===payer && rows[2].changed_by===payer,
       'user-initiated history entries must retain the user actor');
+  });
+
+  await test('removal is refused after the paid period ends', async () => {
+    assert(subscription, 'preceding checkout did not establish its premise');
+    await q('begin');
+    try {
+      await q("select set_config('app.subscription_writer','on',true)");
+      await q(`update public.subscriptions
+        set current_period_end=current_period_start where id=$1`, [subscription]);
+      await q(`select set_config('request.jwt.claims',$1,true)`, [
+        JSON.stringify({ sub: payer, role: 'authenticated' }),
+      ]);
+      await q('set local role authenticated');
+      await rejects(() => q('select public.remove_subscription_learner($1,$2)', [subscription,adult]),
+        /that subscription is not paid through/i);
+    } finally {
+      await q('rollback');
+    }
   });
 }

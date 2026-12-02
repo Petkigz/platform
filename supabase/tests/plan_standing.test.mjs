@@ -16,7 +16,7 @@ export async function run(ctx) {
   const {
     q, test, assert,
     bootstrapAdmin, newUser, newProfile, newInstructor, committed,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newPlayableAsset,
   } = ctx;
 
   const admin = await bootstrapAdmin('standing-admin@example.com');
@@ -59,7 +59,7 @@ export async function run(ctx) {
     const section = await newSection(version);
     const lesson = await newLesson(section);
     if (media) {
-      const asset = await newAsset(teacher, { status: 'available' });
+      const asset = await newPlayableAsset(teacher, admin);
       await q(`insert into public.lesson_resources
                  (lesson_id, resource_type, media_asset_id, display_name, position)
                values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);

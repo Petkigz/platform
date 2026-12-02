@@ -196,9 +196,42 @@ error.
 
 ### 1.3 Apply the migrations
 
-377 files in `supabase/migrations/`, applied in filename order — the 14-digit
+380 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
-before it exists.
+before it exists. The latest local file is
+`20261281173000_subscription_learner_removal.sql`: it lets a billing-account
+member remove one learner from an active or still-paid cancelled subscription,
+releases only that learner's allocation, revokes only their grants sourced by
+that subscription, and records audit history without changing the subscription's
+status or paid-through date. Progress, other learners and grants from other
+sources remain untouched; a full-plan refund remains separate. The preceding
+`20261281172000_draft_curriculum_edit_remove.sql` adds audited draft-only section,
+lesson and resource edits/removals, serializes outline writes and dependent writes,
+and blocks submission of an empty draft. The earlier
+`20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
+and supports external URLs.
+
+**Migration state:** the latest verified hosted test-project history has 379
+entries through `20261281172000_draft_curriculum_edit_remove.sql`. The new
+subscription-removal migration is local and has not been applied there; apply and
+verify it before deploying code that calls its RPC.
+
+**Run migration 380 from GitHub:** the one-time workflow is
+`.github/workflows/supabase-test-380.yml`. It only starts on this branch when a
+pushed commit message begins `test: apply ayahspring test migration 380`; normal
+pushes do not apply it. Before using it, ensure GitHub environment
+`ayahspring-test-migration-apply` allows only this branch and has a required
+reviewer configured; the existing test-project URL and raw database password
+secrets are present; and both
+`AYAHSPRING_TEST_APPLY_READY` and `AYAHSPRING_TEST_MIGRATION_380_READY` are set
+to `yes` as environment variables. The workflow checks the local 380-file chain,
+runs the plan tests and privilege-reference build without secrets, then invokes
+the guarded runner. That runner requires the test project to match its exact 379-
+migration, schema, Auth/data and audit baseline; it rehearses and rolls back,
+requires the CLI dry-run to name only migration 380, applies, and verifies the
+result. If the baseline differs or the run outcome is uncertain, stop and inspect;
+do not bypass a refusal or blindly retry. This is test-project-only, not a
+production workflow.
 
 **Test project status:** owner-approved GitHub run `43611493767` applied the
 initial chain to `glhxtsgrhhvtbsnlxgxu` and completed its version/name history

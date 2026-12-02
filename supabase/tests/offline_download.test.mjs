@@ -13,7 +13,7 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects, asAnon,
     bootstrapAdmin, newUser, newProfile, newInstructor,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newPlayableAsset, transitionMediaStatus,
   } = ctx;
 
   const admin = await bootstrapAdmin('offline-admin@example.com');
@@ -60,9 +60,18 @@ export async function run(ctx) {
       await q(`insert into public.lesson_resources (lesson_id, resource_type, external_url, display_name, position)
                values ($1,'video','https://example.com/lesson.mp4','Hotlinked lesson',1)`, [lesson]);
     } else {
-      const asset = await newAsset(teacher, { status: assetStatus });
+      // The attachment must be playable when written. Later status changes
+      // model a staff hold or ingest reversal on an already-existing resource.
+      const asset = await newPlayableAsset(teacher, admin);
       await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
                values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);
+      if (assetStatus === 'pending') {
+        await transitionMediaStatus(asset, 'pending');
+      } else if (assetStatus === 'quarantined') {
+        await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [asset, 'fixture: test media withdrawal']);
+      } else if (assetStatus !== 'available') {
+        throw new Error(`unsupported fixture asset status: ${assetStatus}`);
+      }
     }
     return { course, version, lesson };
   }

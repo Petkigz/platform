@@ -13,7 +13,7 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects, asAnon,
     bootstrapAdmin, newUser, newProfile, newInstructor,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, transitionMediaStatus,
   } = ctx;
 
   const admin = await bootstrapAdmin('rendition-admin@example.com');
@@ -63,9 +63,20 @@ export async function run(ctx) {
     const version = await newVersion(course, teacher);
     const section = await newSection(version);
     const lesson = await newLesson(section, { is_preview: preview });
-    const asset = await newAsset(teacher, { status: assetStatus });
+    const asset = await newAsset(teacher, { status: 'available' });
+    const playable = (await register(admin, asset, '480p')).rows[0].rendition_id;
+    await asActor(admin, 'select public.confirm_media_rendition($1)', [playable]);
     await q(`insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, position)
              values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);
+    // State tests begin from a valid, already-attached lesson and then exercise
+    // the platform's hold or rollback of its media state.
+    if (assetStatus === 'pending') {
+      await transitionMediaStatus(asset, 'pending');
+    } else if (assetStatus === 'quarantined') {
+      await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [asset, 'fixture: test media withdrawal']);
+    } else if (assetStatus !== 'available') {
+      throw new Error(`unsupported fixture asset status: ${assetStatus}`);
+    }
     return { course, version, lesson, asset };
   }
 
@@ -262,7 +273,7 @@ export async function run(ctx) {
     await q(`insert into public.learner_profiles (display_name, learner_type, age_band, linked_user_id)
              values ('Preview Watcher','adult','18+',$1)`, [previewLearner]);
 
-    const id = (await register(admin, preview.asset, '480p')).rows[0].rendition_id;
+    const id = (await register(admin, preview.asset, '720p')).rows[0].rendition_id;
     await asActor(admin, 'select public.confirm_media_rendition($1)', [id]);
 
     await q("update public.platform_settings set value_text='true' where key='learning.previews'");
@@ -376,7 +387,7 @@ export async function run(ctx) {
 
   await test('a retry needs a written reason', async () => {
     const t = await freshTaught();
-    const id = (await register(admin, t.asset, '480p')).rows[0].rendition_id;
+    const id = (await register(admin, t.asset, '720p')).rows[0].rendition_id;
     await asActor(admin, 'select public.fail_media_rendition($1,$2)', [id, 'bucket unreachable']);
     await rejects(() => asActor(admin, RETRY, [id, '   ']), /needs a written reason/);
     assert((await renditionState(id)).status === 'failed', 'a reasonless retry changed the row');
@@ -461,7 +472,7 @@ export async function run(ctx) {
 
   await test('a failed row cannot be re-measured; a person retries it first', async () => {
     const t = await freshTaught();
-    const id = (await register(admin, t.asset, '360p', { byteSize: 1_000 })).rows[0].rendition_id;
+    const id = (await register(admin, t.asset, '720p', { byteSize: 1_000 })).rows[0].rendition_id;
     await asActor(admin, 'select public.fail_media_rendition($1,$2)', [id, 'encode crashed']);
     await rejects(() => record(admin, id, { byteSize: 2_000 }),
       /the measurements of a rendition that is failed are history/);
@@ -473,7 +484,7 @@ export async function run(ctx) {
 
   await test('re-measuring refuses the same nonsense registering refuses', async () => {
     const t = await freshTaught();
-    const id = (await register(admin, t.asset, '480p', { byteSize: 10 })).rows[0].rendition_id;
+    const id = (await register(admin, t.asset, '720p', { byteSize: 10 })).rows[0].rendition_id;
     await rejects(() => record(admin, id, { mimeType: '  ' }), /needs a type/);
     await rejects(() => record(admin, id, { byteSize: -1 }), /needs a size in bytes/);
     await rejects(() => record(admin, id, { width: 854, height: null }),
@@ -489,7 +500,7 @@ export async function run(ctx) {
     // hex, so re-measuring must too: two writers with different ideas of a digest
     // is how a takedown ends up matched against the wrong bytes.
     const t = await freshTaught();
-    const id = (await register(admin, t.asset, '360p', { byteSize: 11 })).rows[0].rendition_id;
+    const id = (await register(admin, t.asset, '720p', { byteSize: 11 })).rows[0].rendition_id;
     await rejects(() => record(admin, id, { checksum: 'C'.repeat(64) }),
       /64-character lowercase hex/);
     const digest = 'a'.repeat(64);

@@ -11,7 +11,7 @@ export async function run(ctx) {
   const {
     q, test, assert, rejects,
     bootstrapAdmin, newUser, newProfile, newInstructor,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newPlayableAsset,
   } = ctx;
 
   const admin = await bootstrapAdmin('saved-admin@example.com');
@@ -56,7 +56,7 @@ export async function run(ctx) {
       [version, subject]);
     const section = await newSection(version);
     const lesson = await newLesson(section);
-    const asset = await newAsset(teacher, { status: 'available' });
+    const asset = await newPlayableAsset(teacher, admin);
     await q(`insert into public.lesson_resources
                (lesson_id, resource_type, media_asset_id, display_name, position)
              values ($1,'video',$2,'Recorded lesson',1)`, [lesson, asset]);
@@ -134,7 +134,7 @@ export async function run(ctx) {
     await rejects(()=>asActor(me.userId,'select public.save_offline_lesson_before_coursework_guard($1,$2,$3)',
       [lesson.lesson,'device-abcdefghijklmnop','Phone']),/permission denied/i);
     // A later ordinary resource in the same lesson remains saveable too.
-    const safe=await newAsset(teacher,{status:'available'});
+    const safe=await newPlayableAsset(teacher,admin);
     await q(`insert into public.lesson_resources(lesson_id,resource_type,media_asset_id,display_name,position)
       values($1,'video',$2,'Another lesson file',2)`,[lesson.lesson,safe]);
     const mixedLessonSave=await save(me.userId,lesson.lesson);
@@ -151,7 +151,7 @@ export async function run(ctx) {
     await grantAccess(me.learnerId,lesson.version);
     await grantFeature(me.learnerId);
     const first=(await scalar('select id from public.lesson_resources where lesson_id=$1 and media_asset_id=$2',[lesson.lesson,lesson.asset])).id;
-    const secondAsset=await newAsset(teacher,{status:'available'});
+    const secondAsset=await newPlayableAsset(teacher,admin);
     const second=(await scalar(`insert into public.lesson_resources(lesson_id,resource_type,media_asset_id,display_name,position)
       values($1,'video',$2,'Second resource',2) returning id`,[lesson.lesson,secondAsset])).id;
     const resourceSave=async resource=>(await asActor(me.userId,'select public.save_offline_lesson_for_resource($1,$2,$3,$4) as r',

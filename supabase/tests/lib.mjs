@@ -343,12 +343,88 @@ export async function createHarness() {
       `insert into public.media_assets
          (storage_backend, master_bucket, master_key, checksum, mime_type,
           byte_size, status, uploaded_by)
-       values ('r2', $1, $2, $3, 'video/mp4', 1048576, $4, $5) returning id`,
+       values ('r2', $1, $2, $3, $4, $5, $6, $7) returning id`,
       [over.bucket ?? 'masters',
        over.key ?? `${crypto.randomUUID()}.mp4`,
        over.checksum ?? crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '').slice(0, 32),
+       over.mime_type ?? 'video/mp4', over.byte_size ?? 1048576,
        over.status ?? 'available', uploadedBy]);
     return r.rows[0].id;
+  }
+
+  // A lesson media fixture that could really be shown to a learner: a verified
+  // master plus a confirmed, type-matched rendition. Directly attaching a bare
+  // master is intentionally no longer possible after the lesson library guard.
+  async function newPlayableAsset(uploadedBy, staffUserId, over = {}) {
+    const mimeType = over.mime_type ?? 'video/mp4';
+    const profile = over.profile ?? (mimeType.toLowerCase().startsWith('audio/') ? 'audio' : '480p');
+    const height = over.height === undefined
+      ? (profile === 'audio' || profile === 'poster' || profile === 'manifest'
+        ? null : Number.parseInt(profile, 10))
+      : over.height;
+    const width = over.width === undefined
+      ? (height === null ? null : Math.round(height * 16 / 9))
+      : over.width;
+    const assetId = await newAsset(uploadedBy, {
+      ...over, mime_type: mimeType, status: 'available',
+    });
+
+    await q('begin');
+    await q("select set_config('request.jwt.claims',$1,true)", [
+      JSON.stringify({ sub: staffUserId, role: 'authenticated' }),
+    ]);
+    await q('set local role authenticated');
+    try {
+      const result = await q(
+        `select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+        [assetId, profile, over.rendition_mime_type ?? mimeType,
+         over.rendition_byte_size ?? 1048576, width, height,
+         over.bitrate_kbps ?? 1200, over.duration_seconds ?? 600, over.rendition_checksum ?? null]);
+      await q('select public.confirm_media_rendition($1)', [result.rows[0].rendition_id]);
+      await q('commit');
+    } catch (error) {
+      await q('rollback');
+      throw error;
+    }
+    return assetId;
+  }
+
+  // Only suites that test how a resource which predates the eligibility guard
+  // is read may synthesize one of these rows. New writes are tested with the
+  // trigger enabled (and must use a playable asset). The `finally` is essential:
+  // a failed fixture must not disable protection for a later suite.
+  async function newLegacyLessonResource(lessonId, assetId, over = {}) {
+    await q('alter table public.lesson_resources disable trigger lesson_resources_library_only');
+    try {
+      const row = await q(
+        `insert into public.lesson_resources
+           (lesson_id, resource_type, media_asset_id, display_name, position, access_classification)
+         values ($1,$2,$3,$4,$5,$6) returning id`,
+        [lessonId, over.resource_type ?? 'video', assetId,
+         over.display_name ?? 'Legacy lesson media', over.position ?? 1,
+         over.access_classification ?? 'enrolled']);
+      return row.rows[0].id;
+    } finally {
+      await q('alter table public.lesson_resources enable trigger lesson_resources_library_only');
+    }
+  }
+
+  // Exercise the same transaction-local flag used by platform-controlled
+  // lifecycle writers when a legacy-state suite needs an already-attached
+  // master to move to `pending` (there is no public available-to-pending RPC).
+  async function transitionMediaStatus(assetId, status) {
+    if (!['pending', 'available', 'quarantined'].includes(status)) {
+      throw new Error(`unsupported fixture media status: ${status}`);
+    }
+    await q('begin');
+    try {
+      await q("select set_config('app.media_status_transition','on',true)");
+      await q('update public.media_assets set status=$2 where id=$1', [assetId, status]);
+      await q('commit');
+    } catch (error) {
+      await q('rollback');
+      throw error;
+    }
   }
 
   const count = async (sql, params = []) => (await q(sql, params)).rows[0].n;
@@ -363,7 +439,8 @@ export async function createHarness() {
     newUser, newProfile, grantRole, bootstrapAdmin, newInstructor, newReviewer,
     verifyGuardian,
     ensureReviewerProfile, satisfyReview,
-    newCourse, newVersion, newSection, newLesson, newAsset,
+    newCourse, newVersion, newSection, newLesson, newAsset, newPlayableAsset,
+    newLegacyLessonResource, transitionMediaStatus,
     summary, close,
   };
 }
