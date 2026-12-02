@@ -2,9 +2,16 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import {
   checkContent,
+  checkEditContent,
+  checkLibraryContent,
   checkLesson,
   checkMove,
   checkPreview,
+  checkRemoveContent,
+  checkRemoveLesson,
+  checkRemoveSection,
+  checkRenameLesson,
+  checkRenameSection,
   checkSection,
   checkSource,
   checkTranscript,
@@ -17,8 +24,8 @@ import {
 } from './curriculum-edit.ts';
 
 // ---------------------------------------------------------------------------
-// The eleven things the curriculum on a teacher's course page asks for, asked
-// of the database.
+// The eighteen curriculum writes a teacher can make from the course page,
+// asked of the database.
 //
 // Each is checked first (`curriculum-edit.ts`), sent, and answered by a name:
 // what was done, or what it was refused with. The database's sentence is read
@@ -117,6 +124,32 @@ export async function addLesson(supabase: SupabaseClient, raw: unknown): Promise
   return added.ok ? { ok: true, note: 'lesson' } : added;
 }
 
+/** Rename a section in the caller's draft. */
+export async function editSectionTitle(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkRenameSection(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('set_draft_section_title', {
+    p_section_id: checked.value.sectionId,
+    p_title: checked.value.title,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('renaming a section', error);
+  if (typeof data !== 'boolean') return unsure('renaming a section');
+  return { ok: true, note: data ? 'updated' : 'same' };
+}
+
+/** Rename a lesson in the caller's draft. */
+export async function editLessonTitle(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkRenameLesson(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('set_draft_lesson_title', {
+    p_lesson_id: checked.value.lessonId,
+    p_title: checked.value.title,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('renaming a lesson', error);
+  if (typeof data !== 'boolean') return unsure('renaming a lesson');
+  return { ok: true, note: data ? 'updated' : 'same' };
+}
+
 /** Whether a lesson is a free preview. The database answers whether that changed anything. */
 export async function setPreview(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
   const checked = checkPreview(raw);
@@ -147,6 +180,36 @@ export async function addContent(supabase: SupabaseClient, raw: unknown): Promis
   return { ok: true, note: 'content' };
 }
 
+/** A media-library asset, checked and attached by the database in one transaction. */
+export async function addLibraryContent(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkLibraryContent(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('attach_lesson_media_asset', {
+    p_lesson_id: checked.value.lessonId,
+    p_asset_id: checked.value.assetId,
+    p_resource_type: checked.value.kind,
+    p_display_name: checked.value.name,
+    p_access: checked.value.access,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('a new library content', error);
+  if (typeof data !== 'string' || !data) return unsure('a new library content');
+  return { ok: true, note: 'content' };
+}
+
+/** Edit only the display name and external URL, preserving any library asset. */
+export async function editContent(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkEditContent(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('edit_draft_lesson_resource', {
+    p_resource_id: checked.value.resourceId,
+    p_display_name: checked.value.name,
+    p_external_url: checked.value.link,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('editing lesson content', error);
+  if (typeof data !== 'boolean') return unsure('editing lesson content');
+  return { ok: true, note: data ? 'updated' : 'same' };
+}
+
 /** What the database calls each of the three things that can be moved. */
 const MOVED_AS = { section: 'section', lesson: 'lesson', content: 'resource' } as const;
 
@@ -167,11 +230,11 @@ export async function moveOne(supabase: SupabaseClient, raw: unknown): Promise<C
 /**
  * Whether a version has a lesson.
  *
- * The page says a version needs one before it can be sent for review. The
- * database asks for one only when a version is published, so this is the
- * route's rule and not the database's: somebody with the database's own
- * address is not asked it, and a lesson cannot be deleted from here, so
- * nothing races it. What cannot be read is no reason to send.
+ * The page says a version needs one before it can be sent for review. This
+ * preflight lets the page explain that before the write. The database checks
+ * again under the same version-row lock as draft removals, so a concurrent
+ * removal cannot race an empty version into review. What cannot be read is no
+ * reason to send.
  */
 async function hasLesson(supabase: SupabaseClient, versionId: string): Promise<boolean | CurriculumFailure> {
   const sections = await supabase.from('course_sections').select('id').eq('course_version_id', versionId).then((r) => r, unanswered);
@@ -275,4 +338,43 @@ export async function removeSource(supabase: SupabaseClient, raw: unknown): Prom
   if (data === false) return { ok: false, code: 'gone' };
   if (data !== true) return unsure('removing a source');
   return { ok: true, note: 'sourceGone' };
+}
+
+/** Remove an uncited content row; a media-library master is never removed. */
+export async function removeContent(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkRemoveContent(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('remove_draft_lesson_resource', {
+    p_resource_id: checked.value.resourceId,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('removing lesson content', error);
+  if (data === false) return { ok: false, code: 'gone' };
+  if (data !== true) return unsure('removing lesson content');
+  return { ok: true, note: 'removed' };
+}
+
+/** Remove a lesson only after all dependent material and history is cleared. */
+export async function removeLesson(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkRemoveLesson(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('remove_draft_lesson', {
+    p_lesson_id: checked.value.lessonId,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('removing a lesson', error);
+  if (data === false) return { ok: false, code: 'gone' };
+  if (data !== true) return unsure('removing a lesson');
+  return { ok: true, note: 'removed' };
+}
+
+/** Remove a section only when it has no lessons. */
+export async function removeSection(supabase: SupabaseClient, raw: unknown): Promise<CurriculumOutcome> {
+  const checked = checkRemoveSection(raw);
+  if (!checked.ok) return checked;
+  const { data, error } = await supabase.rpc('remove_draft_section', {
+    p_section_id: checked.value.sectionId,
+  }).then((r) => r, unanswered);
+  if (error) return refusedBy('removing a section', error);
+  if (data === false) return { ok: false, code: 'gone' };
+  if (data !== true) return unsure('removing a section');
+  return { ok: true, note: 'removed' };
 }

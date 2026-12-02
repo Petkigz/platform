@@ -6,6 +6,14 @@ import { throwUnlessWrongAddress } from '@/lib/read-failed';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { ageBandLabel } from '@/lib/age-band';
+import { isFlagEnabled } from '@/lib/flags';
+import { one, type Embedded } from '@/lib/embed';
+import {
+  summarizeLearningPathsProgress,
+  type LearnerAudience,
+  type LearningPathForProgress,
+  type PathAudience,
+} from '@/lib/learning-paths';
 import {
   certificateLine,
   groupLearnerCourses,
@@ -20,6 +28,7 @@ import {
   chooseLocale,
   countLabel,
   formatNumber,
+  formatPercent,
   languageShownFor,
   pluralForm,
   translator,
@@ -54,6 +63,19 @@ type Learner = {
   family_id: string | null;
 };
 
+type FamilyPathRow = {
+  id: string;
+  title: string;
+  slug: string;
+  audience: PathAudience;
+  learning_path_items: {
+    required: boolean;
+    courses: Embedded<{ id: string; status: string }>;
+  }[] | null;
+};
+
+const isolate = (value: string) => `\u2068${value}\u2069`;
+
 /**
  * One learner's own page — screen 11, the child's home.
  *
@@ -77,8 +99,8 @@ type Learner = {
  *
  * **In the reader's language**, on the same rule as `/family`
  * (`messages/family.ts`): twenty-seven languages have it, and a language held
- * for review reads it in English, whole. The sentences about one course are
- * chosen by `lib/learner-courses.ts` and said with this page's words.
+ * for review reads it in English, whole. Course progress is described by `lib/learner-courses.ts`; the optional path
+ * summary reuses `paths.*` copy and this page's family progress label.
  */
 export default async function ChildHomePage({
   params,
@@ -141,6 +163,43 @@ export default async function ChildHomePage({
   const { active, finished, stopped } = groupLearnerCourses(courses);
   const everything = [...active, ...finished, ...stopped];
 
+  const learnerAudience: LearnerAudience | null =
+    learner.learner_type === 'child' || learner.learner_type === 'adult'
+      ? learner.learner_type
+      : null;
+  let pathProgress: ReturnType<typeof summarizeLearningPathsProgress> = [];
+  if (learnerAudience && await isFlagEnabled(supabase, 'learning.paths')) {
+    const { data: pathData, error: pathError } = await supabase
+      .from('learning_paths')
+      .select('id,title,slug,audience,learning_path_items(required,courses(id,status))')
+      .eq('status', 'active')
+      .is('deleted_at', null)
+      .order('title');
+    if (pathError) throw new Error(pathError.message);
+    const pathRows = (pathData ?? []) as unknown as FamilyPathRow[];
+    const pathsForProgress: LearningPathForProgress[] = pathRows.map((path) => ({
+      id: path.id,
+      title: path.title,
+      slug: path.slug,
+      audience: path.audience,
+      items: (path.learning_path_items ?? []).flatMap((item) => {
+        const course = one(item.courses);
+        return course?.status === 'active' ? [{ courseId: course.id, required: item.required }] : [];
+      }),
+    }));
+    const courseProgress = new Map<string, { status: string; percentComplete: number }>();
+    for (const course of courses) {
+      // `learner_across_courses()` sorts by recent activity; keep its first row
+      // when the same learner has more than one enrolment for a course.
+      if (courseProgress.has(course.courseId)) continue;
+      courseProgress.set(course.courseId, {
+        status: course.status,
+        percentComplete: course.percentComplete,
+      });
+    }
+    pathProgress = summarizeLearningPathsProgress(pathsForProgress, courseProgress, learnerAudience);
+  }
+
   const band = learner.age_band
     ? ageBandLabel(learner.age_band, {
         ages: (from, to) => t('family.ages', { from: num(from), to: num(to) }),
@@ -164,6 +223,37 @@ export default async function ChildHomePage({
         {finished.length > 0 ? ` · ${t('family.finishedCount', { count: num(finished.length) })}` : ''}
         {stopped.length > 0 ? ` · ${t('family.stoppedCount', { count: num(stopped.length) })}` : ''}
       </p>
+
+      {pathProgress.length > 0 && (
+        <section className="card" style={{ marginTop: '1.5rem' }}>
+          <h2 style={{ marginTop: 0 }}>{t('paths.title')}</h2>
+          <div className="grid cols-2">
+            {pathProgress.map((path) => (
+              <article className="card" key={path.id}>
+                <h3 style={{ marginTop: 0 }} dir="auto">{path.title}</h3>
+                <p className="muted">
+                  {t('paths.done', { done: num(path.completedRequired), total: num(path.requiredCount) })}
+                  {' · '}
+                  {t('paths.percent', { percent: formatPercent(shown.code, path.percentComplete) })}
+                </p>
+                <div
+                  className="progress"
+                  role="progressbar"
+                  aria-valuenow={path.percentComplete}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={t('family.progressLabel', {
+                    name: isolate(learner.display_name),
+                    course: isolate(path.title),
+                  })}
+                >
+                  <span style={{ width: `${path.percentComplete}%` }} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {everything.length === 0 ? (
         <div className="card" style={{ marginTop: '1.5rem' }}>

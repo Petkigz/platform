@@ -18,11 +18,18 @@ import {
   chooseLocale,
   countLabel,
   formatNumber,
+  formatPercent,
   languageShownFor,
   translator,
   type Translate,
 } from '@/lib/i18n';
-import { loadLearnerDashboardExtras } from '@/lib/learner-dashboard-work';
+import { loadLearnerDashboardExtras, ownLearnerDashboardRows } from '@/lib/learner-dashboard-work';
+import {
+  summarizeLearningPathsProgress,
+  type LearnerAudience,
+  type LearningPathForProgress,
+  type PathAudience,
+} from '@/lib/learning-paths';
 import { one, type Embedded } from '@/lib/embed';
 
 export const dynamic = 'force-dynamic';
@@ -36,11 +43,23 @@ type Enrolment = {
   status: string;
   enrolled_at: string;
   learner_profile_id: string;
+  course_id: string;
   /** The pinned version — what the carry-on card reads the outline from. */
   course_version_id: string;
   learner_profiles: Embedded<{ display_name: string; learner_type: string }>;
   courses: Embedded<{ title: string; slug: string }>;
   course_versions: Embedded<{ version_number: number; language: string }>;
+};
+
+type DashboardPathRow = {
+  id: string;
+  title: string;
+  slug: string;
+  audience: PathAudience;
+  learning_path_items: {
+    required: boolean;
+    courses: Embedded<{ id: string; status: string }>;
+  }[] | null;
 };
 
 const courseTitle = (e: Enrolment, t: Translate): string =>
@@ -129,24 +148,25 @@ export default async function LearnPage() {
   // request-scoped client, preserving RLS and avoiding shared user caches.
   const [
     profileResult, enrolmentResult, learnerResult, savedResult,
-    liveOn, streaksOn, progressOn, hifzOn, counterOn, hijriOn, prayerTimesOn,
+    liveOn, streaksOn, progressOn, pathsOn, hifzOn, counterOn, hijriOn, prayerTimesOn,
     studentBoardOn, teacherBoardOn,
   ] = await Promise.all([
     supabase.from('user_profiles').select('display_name').eq('user_id', user.id).maybeSingle(),
     supabase.from('course_enrolments')
       .select(
-        'id, status, enrolled_at, learner_profile_id, course_version_id, ' +
+        'id, status, enrolled_at, learner_profile_id, course_id, course_version_id, ' +
           'learner_profiles ( display_name, learner_type ), ' +
           'courses ( title, slug ), course_versions ( version_number, language )',
       )
       .is('deleted_at', null)
       .order('enrolled_at', { ascending: false }),
-    supabase.from('learner_profiles').select('id').eq('linked_user_id', user.id)
+    supabase.from('learner_profiles').select('id, learner_type').eq('linked_user_id', user.id)
       .is('deleted_at', null).maybeSingle(),
     supabase.from('course_wishlist').select('id', { count: 'exact', head: true }),
     isFlagEnabled(supabase, 'delivery.live_classes').catch(() => false),
     isFlagEnabled(supabase, 'learning.streaks').catch(() => false),
     isFlagEnabled(supabase, 'learning.progress').catch(() => false),
+    isFlagEnabled(supabase, 'learning.paths').catch(() => false),
     isFlagEnabled(supabase, 'learning.hifz').catch(() => false),
     isFlagEnabled(supabase, 'companion.dhikr_counter').catch(() => false),
     isFlagEnabled(supabase, 'companion.hijri_date').catch(() => false),
@@ -162,22 +182,67 @@ export default async function LearnPage() {
   const { data: enrolments, error } = enrolmentResult;
   // The string-built select cannot be inferred precisely by PostgREST types.
   const rows = (enrolments ?? []) as unknown as Enrolment[];
-  const myProfileId = ((learnerResult.data as unknown as { id: string } | null)?.id) ?? null;
+  const ownLearner = (learnerResult.data as unknown as { id: string; learner_type: string } | null);
+  const myProfileId = ownLearner?.id ?? null;
+  const learnerAudience: LearnerAudience | null =
+    ownLearner?.learner_type === 'child' || ownLearner?.learner_type === 'adult'
+      ? ownLearner.learner_type
+      : null;
+  const ownRows = ownLearnerDashboardRows(rows, myProfileId);
   const savedCount = savedResult.count ?? 0;
   const distinctLearners = new Set(rows.map((r) => learnerName(r, myProfileId, t)));
   const showLearner = distinctLearners.size > 1;
 
-  // Summaries, gated extras and carry-on are independent once the initial reads
-  // are complete. Failed summaries retain their existing fallback; optional
-  // features are never queried when their flag or prerequisite is absent.
+  // Summaries and gated extras are independent once the initial reads are
+  // complete. Household course cards keep every enrolment RLS returned, while
+  // the carry-on card is selected only from the signed-in learner's rows.
   const { summaries, liveSessions, engagement, lead } = await loadLearnerDashboardExtras({
-    rows, myProfileId, liveOn, streaksOn, progressOn,
+    rows, leadRows: ownRows, myProfileId, liveOn, streaksOn, progressOn,
     summary: (row) => fetchSummary(supabase, row.id),
     summaryFallback: () => ({ lessonsTotal: 0, lessonsDone: 0, percentComplete: 0 }),
     live: async () => (((await supabase.rpc('my_live_sessions', { p_course_id: null })).data ?? []) as unknown as LiveSession[]),
     engagement: (id) => fetchEngagement(supabase, id),
     lead: (enrolments) => fetchCarryOn(supabase, enrolments, { t, number: num }),
   });
+
+  // The path summary belongs to the signed-in learner, not to every learner
+  // whose household course cards are visible here. The flag is checked before
+  // this catalogue read, and course progress is sourced only from ownRows.
+  let pathProgress: ReturnType<typeof summarizeLearningPathsProgress> = [];
+  if (pathsOn && learnerAudience && myProfileId && !error) {
+    const { data: pathData, error: pathError } = await supabase
+      .from('learning_paths')
+      .select('id,title,slug,audience,learning_path_items(required,courses(id,status))')
+      .eq('status', 'active')
+      .is('deleted_at', null)
+      .order('title');
+    if (pathError) throw new Error(pathError.message);
+    const pathRows = (pathData ?? []) as unknown as DashboardPathRow[];
+    const pathsForProgress: LearningPathForProgress[] = pathRows.map((path) => ({
+      id: path.id,
+      title: path.title,
+      slug: path.slug,
+      audience: path.audience,
+      items: (path.learning_path_items ?? []).flatMap((item) => {
+        const course = one(item.courses);
+        return course?.status === 'active' ? [{ courseId: course.id, required: item.required }] : [];
+      }),
+    }));
+    const summaryByEnrolment = new Map(rows.map((row, index) => [row.id, summaries[index]!] as const));
+    const courseProgress = new Map<string, { status: string; percentComplete: number }>();
+    // The enrolment query is newest-first. Keep its first row if a learner has
+    // an older, replaced enrolment for the same course.
+    for (const row of ownRows) {
+      if (courseProgress.has(row.course_id)) continue;
+      const summary = summaryByEnrolment.get(row.id);
+      if (!summary) continue;
+      courseProgress.set(row.course_id, {
+        status: row.status,
+        percentComplete: summary.percentComplete,
+      });
+    }
+    pathProgress = summarizeLearningPathsProgress(pathsForProgress, courseProgress, learnerAudience);
+  }
 
   // The identity line with the address isolated: the sentence is split around
   // its `{identity}` placeholder rather than the address being pasted into it,
@@ -227,6 +292,34 @@ export default async function LearnPage() {
         <div style={{ marginTop: '1.25rem' }}>
           <CarryOn enrolmentId={lead.enrolmentId} point={lead.point} copy={lead.copy} />
         </div>
+      )}
+
+      {pathProgress.length > 0 && (
+        <section className="card" style={{ marginTop: '1.25rem' }} data-learning-paths>
+          <h2 style={{ marginTop: 0 }}>{t('paths.title')}</h2>
+          <div className="grid cols-2">
+            {pathProgress.map((path) => (
+              <article className="card" key={path.id}>
+                <h3 style={{ marginTop: 0 }} dir="auto">{path.title}</h3>
+                <p className="muted">
+                  {t('paths.done', { done: num(path.completedRequired), total: num(path.requiredCount) })}
+                  {' · '}
+                  {t('paths.percent', { percent: formatPercent(shown.code, path.percentComplete) })}
+                </p>
+                <div
+                  className="progress"
+                  role="progressbar"
+                  aria-valuenow={path.percentComplete}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={t('paths.progressLabel')}
+                >
+                  <span style={{ width: `${path.percentComplete}%` }} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
 
       {liveSessions.length > 0 && (

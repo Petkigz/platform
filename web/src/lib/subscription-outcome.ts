@@ -5,14 +5,14 @@
  * picked its status by searching that sentence for words, and the page
  * printed it: English, for every reader, and the database's own, with a plan
  * version's id inside when a place was full. A course, a pledge and a plan
- * order already had names; this is the same for the two things a subscriber
- * can do: put a learner on a plan, and cancel.
+ * order already had names; this is the same for the three things a subscriber
+ * can do: put a learner on a plan, remove one learner, and cancel.
  *
- * **The writers name nothing.** `cancel_subscription()` and
- * `allocate_subscription_learner()` refuse in prose, and so do the function
- * and the trigger they call. A refusal is recognised by its words, and a test
- * reads every `raise exception` out of the migrations and requires each to be
- * recognised here.
+ * **The writers name nothing.** `cancel_subscription()`,
+ * `allocate_subscription_learner()` and `remove_subscription_learner()` refuse
+ * in prose, and so do the functions and triggers they call. A refusal is
+ * recognised by its words, and a test reads every `raise exception` out of the
+ * migrations and requires each to be recognised here.
  *
  * Kept free of queries and of the catalogue, so the forms in the browser can
  * import it.
@@ -46,9 +46,9 @@ export function subscriptionStatusOf(reason: SubscriptionOutcome): number {
 }
 
 /**
- * The words the two writers raise, and the name for each.
+ * The words the subscription writers raise, and the name for each.
  *
- * A subscription that does not exist and one the caller may not cancel are
+ * A subscription that does not exist and one the caller may not change are
  * one name, and so are a learner profile that does not exist and one that is
  * somebody else's: a reply that told them apart would be telling a stranger
  * that something with that id exists.
@@ -66,6 +66,9 @@ const WRITER_SENTENCES: readonly (readonly [RegExp, SubscriptionOutcome])[] = [
   [/learner profile is not available/iu, 'learner_not_yours'],
   [/adult slot may only be assigned to your own learner profile/iu, 'learner_not_yours'],
   [/only an active family member may select this child/iu, 'learner_not_yours'],
+  // remove_subscription_learner()
+  [/sign in to remove a learner/iu, 'not_signed_in'],
+  [/that subscription is not paid through/iu, 'not_running'],
   // grant_subscription_plan_entitlements(), which the allocation calls
   [/only an active subscription can grant plan access/iu, 'not_running'],
   // enforce_family_slot_capacity(), the trigger on an allocation
@@ -81,7 +84,7 @@ export function subscriptionSentenceReason(message: string | null | undefined): 
 type DatabaseError = { code?: string | null; message?: string | null };
 
 /**
- * The reason behind a database error from either writer.
+ * The reason behind a database error from any subscription writer.
  *
  * A five-character SQLSTATE outside class 08 is the database's answer, and
  * whatever was being written was rolled back with it. Anything else is not

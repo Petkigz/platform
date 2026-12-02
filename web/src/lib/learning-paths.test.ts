@@ -8,6 +8,7 @@ import {
   removeLearningPathItem,
   retireLearningPath,
   summarizeLearningPathProgress,
+  summarizeLearningPathsProgress,
   validatePath,
 } from './learning-paths.ts';
 
@@ -49,6 +50,60 @@ test('an empty or optional-only path does not claim completion', () => {
     [{ courseId: 'optional', required: false }],
     new Map([['optional', { status: 'completed', percentComplete: 100 }]]),
   ), { requiredCount: 0, completedRequired: 0, percentComplete: 0 });
+});
+
+test('dashboard summaries are audience-matched and use only active required-course progress', () => {
+  const paths = [
+    {
+      id: 'child', title: 'A child path', slug: 'child-path', audience: 'child' as const,
+      items: [{ courseId: 'child-done', required: true }],
+    },
+    {
+      id: 'adult', title: 'An adult path', slug: 'adult-path', audience: 'adult' as const,
+      items: [
+        { courseId: 'adult-done', required: true },
+        { courseId: 'adult-active', required: true },
+        { courseId: 'adult-paused', required: true },
+        { courseId: 'adult-optional', required: false },
+      ],
+    },
+    {
+      id: 'both', title: 'A shared path', slug: 'shared-path', audience: 'both' as const,
+      items: [{ courseId: 'not-enrolled', required: true }],
+    },
+    {
+      id: 'optional-only', title: 'Optional only', slug: 'optional-only', audience: 'both' as const,
+      items: [{ courseId: 'adult-optional', required: false }],
+    },
+  ];
+  const courses = new Map([
+    ['child-done', { status: 'completed', percentComplete: 10 }],
+    ['adult-done', { status: 'completed', percentComplete: 10 }],
+    ['adult-active', { status: 'active', percentComplete: 51.6 }],
+    ['adult-paused', { status: 'suspended', percentComplete: 80 }],
+    ['adult-optional', { status: 'active', percentComplete: 100 }],
+  ]);
+
+  assert.deepEqual(summarizeLearningPathsProgress(paths, courses, 'adult'), [
+    {
+      id: 'adult', title: 'An adult path', slug: 'adult-path', audience: 'adult',
+      requiredCount: 3, completedRequired: 1, percentComplete: 51,
+    },
+    {
+      id: 'both', title: 'A shared path', slug: 'shared-path', audience: 'both',
+      requiredCount: 1, completedRequired: 0, percentComplete: 0,
+    },
+  ]);
+  assert.deepEqual(summarizeLearningPathsProgress(paths, courses, 'child'), [
+    {
+      id: 'child', title: 'A child path', slug: 'child-path', audience: 'child',
+      requiredCount: 1, completedRequired: 1, percentComplete: 100,
+    },
+    {
+      id: 'both', title: 'A shared path', slug: 'shared-path', audience: 'both',
+      requiredCount: 1, completedRequired: 0, percentComplete: 0,
+    },
+  ]);
 });
 
 test('path titles, slugs and audiences are validated', () => {

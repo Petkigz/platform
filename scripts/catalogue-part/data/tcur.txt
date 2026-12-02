@@ -20,12 +20,19 @@
 المحتويات: {count}
 لا محتوى بعد
 شاهده كما يراه المتعلّم
+تعديل
 مفتوح للجميع
 أضف محتوى
 نوع المحتوى
 الاسم الذي يراه المتعلّمون
 رابطه
 لا يمكن رفع الملفات هنا بعد، فيؤخذ هنا رابط. يجب أن يبدأ بـ {scheme}.
+مصدر المحتوى
+رابط خارجي
+اختر ملف وسائط
+لا توجد ملفات قابلة للتشغيل تطابق الاختيار في مكتبة الوسائط.
+تعذّرت قراءة مكتبة الوسائط. حاول مرة أخرى.
+جارٍ تحميل مكتبة الوسائط…
 من يستطيع فتحه
 المتعلّمون المسجَّلون فقط
 الجميع، ما دامت المعاينات المجانية مشغَّلة
@@ -49,7 +56,8 @@
 ملاحظات عن السياق أو الترجمة، إن وُجدت
 أضف المصدر
 إزالة
-أتزيل هذا المصدر من المسودة؟
+إزالة هذا العنصر من المسودة؟
+لا يُزال القسم إلا إذا كان خاليًا. قبل إزالة الدرس، أزل مواده ونصه المكتوب ومصادره وتقييماته؛ كما تمنع سجلات المتعلمين إزالته. لا يُزال المورد إذا كان له استشهاد أو موضع محفوظ. تبقى نسخة مكتبة الوسائط الأصلية؛ ولا يُحذف شيء آخر.
 أُضيف القسم.
 أُضيف الدرس.
 هذا الدرس صار معاينة مجانية.
@@ -64,6 +72,8 @@
 أُزيل النص المكتوب.
 أُضيف المصدر.
 أُزيل المصدر.
+حُفظت التغييرات.
+أُزيل العنصر من المسودة.
 سجّل الدخول من جديد أولًا.
 لا يستطيع فعل ذلك إلا مؤلف هذه الدورة. لم يتغيّر شيء.
 ذلك لم يعد موجودًا. حمّل الصفحة من جديد.
@@ -72,6 +82,7 @@
 اكتب له عنوانًا، بما لا يزيد على {max} حرفًا.
 اكتب الاسم الذي سيراه المتعلّمون، بما لا يزيد على {max} حرفًا.
 اكتب رابطه. يجب أن يبدأ الرابط بـ {scheme}.
+لا يمكن إرفاق ملف الوسائط هذا بهذا الدرس. لم يتغير شيء.
 اكتب عنوان المصدر، بما لا يزيد على {max} حرفًا.
 رابط المصدر يجب أن يبدأ بـ {scheme}. اتركه فارغًا إن لم يكن له رابط.
 النص المكتوب لا يزيد على {max} حرفًا. لم يُحفظ شيء.
@@ -79,6 +90,7 @@
 يحتاج الإصدار إلى درس واحد على الأقل قبل إرساله للمراجعة.
 لهذه الدورة مسودة أو إصدار قيد المراجعة أصلًا. حمّل الصفحة من جديد لتراه.
 هذه الدورة متقاعدة ولا يمكن أن يُعطى لها إصدار جديد.
+أزل أولًا ما يرتبط بهذا العنصر من محتوى واستشهادات ونص مكتوب وتقييمات أو سجلات للمتعلمين. لم يُحذف شيء.
 لم يُسجَّل ذلك. لم يتغيّر شيء.
 لا أحد يستطيع أن يقول هل حُفظ ذلك. حمّل الصفحة من جديد وانظر ما تعرضه قبل أن تفعله مرة ثانية.
 ### ur
@@ -103,12 +115,19 @@
 مواد: {count}
 ابھی کوئی مواد نہیں
 اسے متعلم کی طرح دیکھیں
+ترمیم
 سب کے لیے کھلا
 مواد شامل کریں
 مواد کی قسم
 وہ نام جو سیکھنے والے دیکھتے ہیں
 اس کا لنک
 یہاں ابھی فائلیں اپ لوڈ نہیں ہو سکتیں، اس لیے یہاں لنک دیا جاتا ہے۔ اسے {scheme} سے شروع ہونا چاہیے۔
+مواد کا ذریعہ
+بیرونی لنک
+میڈیا فائل منتخب کریں
+آپ کی میڈیا لائبریری میں اس سے ملتی کوئی قابلِ پلے فائل موجود نہیں۔
+میڈیا لائبریری نہیں پڑھی جا سکی۔ دوبارہ کوشش کریں۔
+میڈیا لائبریری لوڈ ہو رہی ہے…
 اسے کون کھول سکتا ہے
 صرف اندراج شدہ سیکھنے والے
 ہر کوئی، جب تک مفت پیش نظارے چالو ہیں
@@ -132,7 +151,8 @@
 سیاق یا ترجمے پر نوٹ، اگر ہوں
 ماخذ شامل کریں
 ہٹائیں
-یہ ماخذ مسودے سے ہٹا دیں؟
+مسودے سے یہ چیز ہٹا دیں؟
+صرف خالی حصہ ہٹایا جا سکتا ہے۔ سبق ہٹانے سے پہلے اس کا مواد، تحریری متن، ماخذ اور جائزے ہٹائیں؛ سیکھنے والوں کے ریکارڈ بھی اسے ہٹانے سے روکتے ہیں۔ حوالہ یا محفوظ مقام رکھنے والا مواد نہیں ہٹایا جا سکتا۔ میڈیا لائبریری کی اصل فائل برقرار رہتی ہے؛ اس کے سوا کچھ حذف نہیں ہوتا۔
 حصہ شامل ہو گیا۔
 سبق شامل ہو گیا۔
 یہ سبق اب مفت پیش نظارہ ہے۔
@@ -147,6 +167,8 @@
 تحریری متن ہٹا دیا گیا۔
 ماخذ شامل ہو گیا۔
 ماخذ ہٹا دیا گیا۔
+تبدیلیاں محفوظ ہو گئیں۔
+مسودے کی چیز ہٹا دی گئی۔
 پہلے دوبارہ سائن ان کریں۔
 یہ صرف اس کورس کا مصنف کر سکتا ہے۔ کچھ نہیں بدلا۔
 وہ اب موجود نہیں۔ صفحہ دوبارہ لوڈ کریں۔
@@ -155,6 +177,7 @@
 اسے ایک عنوان دیں، زیادہ سے زیادہ {max} حروف میں۔
 وہ نام لکھیں جو سیکھنے والے دیکھیں گے، زیادہ سے زیادہ {max} حروف میں۔
 اس کا لنک دیں۔ لنک کو {scheme} سے شروع ہونا چاہیے۔
+اس میڈیا فائل کو اس سبق کے ساتھ نہیں لگایا جا سکتا۔ کچھ تبدیل نہیں ہوا۔
 ماخذ کا عنوان لکھیں، زیادہ سے زیادہ {max} حروف میں۔
 ماخذ کے لنک کو {scheme} سے شروع ہونا چاہیے۔ اگر کوئی لنک نہیں تو اسے خالی چھوڑ دیں۔
 تحریری متن میں زیادہ سے زیادہ {max} حروف آتے ہیں۔ کچھ محفوظ نہیں ہوا۔
@@ -162,6 +185,7 @@
 جائزے کے لیے بھیجے جانے سے پہلے نسخے میں کم از کم ایک سبق ہونا ضروری ہے۔
 اس کورس کا پہلے سے ایک مسودہ یا جائزے میں ایک نسخہ موجود ہے۔ اسے دیکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔
 یہ کورس ریٹائر ہو چکا ہے اور اسے نیا نسخہ نہیں دیا جا سکتا۔
+پہلے اس چیز سے منسلک مواد، حوالہ جات، تحریری متن، جائزے یا سیکھنے والوں کے ریکارڈ ہٹائیں۔ کچھ حذف نہیں ہوا۔
 یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔
 کوئی نہیں کہہ سکتا کہ وہ محفوظ ہوا یا نہیں۔ دوسری بار کرنے سے پہلے صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ وہ کیا دکھاتا ہے۔
 ### fa
@@ -186,12 +210,19 @@
 محتواها: {count}
 هنوز محتوایی نیست
 آن را مثل یادگیرنده ببینید
+ویرایش
 باز برای همه
 افزودن محتوا
 نوع محتوا
 نامی که آموزندگان می‌بینند
 پیوند آن
 هنوز نمی‌توان اینجا پرونده بارگذاری کرد، پس اینجا پیوند گرفته می‌شود. باید با {scheme} آغاز شود.
+منبع محتوا
+پیوند بیرونی
+یک پروندهٔ رسانه انتخاب کنید
+هیچ پروندهٔ قابل پخشِ سازگاری در کتابخانهٔ رسانه نیست.
+خواندن کتابخانهٔ رسانه ممکن نشد. دوباره تلاش کنید.
+کتابخانهٔ رسانه در حال بارگذاری است…
 چه کسی می‌تواند بازش کند
 فقط آموزندگان ثبت‌نام‌شده
 همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند
@@ -215,7 +246,8 @@
 یادداشت دربارهٔ زمینه یا ترجمه، اگر هست
 افزودن منبع
 حذف
-این منبع از پیش‌نویس حذف شود؟
+این مورد از پیش‌نویس برداشته شود؟
+فقط بخشی که خالی است برداشته می‌شود. پیش از برداشتن درس، منابع، متن، منابع استنادی و ارزیابی‌هایش را پاک کنید؛ سوابق یادگیرندگان هم مانع حذف می‌شوند. منبعی که ارجاع یا جای ذخیره‌شده دارد حذف نمی‌شود. نسخه اصلی کتابخانه رسانه باقی می‌ماند و چیز دیگری حذف نمی‌شود.
 بخش افزوده شد.
 درس افزوده شد.
 این درس اکنون پیش‌نمایش رایگان است.
@@ -230,6 +262,8 @@
 متن نوشتاری حذف شد.
 منبع افزوده شد.
 منبع حذف شد.
+تغییرها ذخیره شد.
+مورد از پیش‌نویس برداشته شد.
 نخست دوباره وارد شوید.
 فقط نویسندهٔ این دوره می‌تواند این کار را بکند. چیزی تغییر نکرد.
 آن دیگر وجود ندارد. صفحه را دوباره بار کنید.
@@ -238,6 +272,7 @@
 عنوانی برایش بنویسید، در حداکثر {max} نویسه.
 نامی را که آموزندگان خواهند دید بنویسید، در حداکثر {max} نویسه.
 پیوند آن را بدهید. پیوند باید با {scheme} آغاز شود.
+این پروندهٔ رسانه را نمی‌توان به این درس پیوست. چیزی تغییر نکرد.
 عنوان منبع را بنویسید، در حداکثر {max} نویسه.
 پیوند منبع باید با {scheme} آغاز شود. اگر پیوندی نیست خالی‌اش بگذارید.
 متن نوشتاری بیش از {max} نویسه جا ندارد. چیزی ذخیره نشد.
@@ -245,6 +280,7 @@
 نسخه پیش از فرستاده شدن برای بازبینی دست‌کم یک درس می‌خواهد.
 این دوره از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره بار کنید.
 این دوره بازنشسته شده است و نمی‌توان نسخهٔ تازه‌ای به آن داد.
+ابتدا محتوای پیوست‌شده، ارجاع‌ها، متن، ارزیابی‌ها یا سوابق یادگیرندگان این مورد را پاک کنید. چیزی حذف نشد.
 ثبت نشد. چیزی تغییر نکرد.
 هیچ‌کس نمی‌تواند بگوید آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره بار کنید و ببینید چه نشان می‌دهد.
 ### fa-af
@@ -269,12 +305,19 @@
 محتواها: {count}
 هنوز محتوایی نیست
 آن را مانند یادگیرنده ببینید
+ویرایش
 باز برای همه
 افزودن محتوا
 نوع محتوا
 نامی که شاگردان می‌بینند
 لینک آن
 هنوز نمی‌توان اینجا فایل بارگذاری کرد، پس اینجا لینک گرفته می‌شود. باید با {scheme} آغاز شود.
+منبع محتوا
+پیوند بیرونی
+یک فایل رسانه‌ای انتخاب کنید
+هیچ فایل پخش‌شدنیِ سازگاری در کتابخانه رسانه شما نیست.
+کتابخانه رسانه خوانده نشد. دوباره کوشش کنید.
+کتابخانه رسانه در حال بارگیری است…
 چه کسی می‌تواند بازش کند
 تنها شاگردان ثبت‌نام‌شده
 همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند
@@ -298,7 +341,8 @@
 یادداشت دربارهٔ زمینه یا ترجمه، اگر است
 افزودن منبع
 حذف
-این منبع از پیش‌نویس حذف شود؟
+این مورد از پیش‌نویس برداشته شود؟
+فقط بخشی که خالی باشد برداشته می‌شود. پیش از برداشتن درس، منابع، متن، منابع استنادی و ارزیابی‌هایش را پاک کنید؛ سوابق شاگردان هم مانع حذف می‌شوند. منبعی که ارجاع یا جای ذخیره‌شده دارد حذف نمی‌شود. نسخه اصلی کتابخانه رسانه باقی می‌ماند و چیز دیگری حذف نمی‌شود.
 بخش افزوده شد.
 درس افزوده شد.
 این درس حالا پیش‌نمایش رایگان است.
@@ -313,6 +357,8 @@
 متن نوشتاری حذف شد.
 منبع افزوده شد.
 منبع حذف شد.
+تغییرها ذخیره شد.
+مورد از پیش‌نویس برداشته شد.
 اول دوباره داخل شوید.
 تنها نویسندهٔ این کورس می‌تواند این کار را بکند. چیزی تغییر نکرد.
 آن دیگر وجود ندارد. صفحه را دوباره باز کنید.
@@ -321,6 +367,7 @@
 عنوانی برایش بنویسید، در حداکثر {max} حرف.
 نامی را که شاگردان خواهند دید بنویسید، در حداکثر {max} حرف.
 لینک آن را بدهید. لینک باید با {scheme} آغاز شود.
+این فایل رسانه‌ای به این درس وصل نمی‌شود. هیچ چیزی تغییر نکرد.
 عنوان منبع را بنویسید، در حداکثر {max} حرف.
 لینک منبع باید با {scheme} آغاز شود. اگر لینکی نیست خالی‌اش بگذارید.
 متن نوشتاری بیش از {max} حرف جا ندارد. چیزی ذخیره نشد.
@@ -328,6 +375,7 @@
 نسخه پیش از فرستاده شدن برای بازبینی دست‌کم یک درس می‌خواهد.
 این کورس از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره باز کنید.
 این کورس بازنشسته شده است و نمی‌توان نسخهٔ نوی به آن داد.
+ابتدا محتوای پیوست‌شده، ارجاع‌ها، متن، ارزیابی‌ها یا سوابق شاگردان این مورد را پاک کنید. چیزی حذف نشد.
 ثبت نشد. چیزی تغییر نکرد.
 هیچ‌کس گفته نمی‌تواند که آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره باز کنید و ببینید چه نشان می‌دهد.
 ### tr
@@ -352,12 +400,19 @@ Aşağı taşı: {title}
 İçerikler: {count}
 Henüz içerik yok
 Öğrenen gibi gör
+Düzenle
 Herkese açık
 İçerik ekle
 İçeriğin türü
 Öğrencilerin gördüğü ad
 Bağlantısı
 Buraya henüz dosya yüklenemiyor, bu yüzden bağlantı alınır. {scheme} ile başlamalıdır.
+İçeriğin kaynağı
+Dış bağlantı
+Bir medya dosyası seçin
+Medya kitaplığınızda eşleşen oynatılabilir dosya yok.
+Medya kitaplığı okunamadı. Yeniden deneyin.
+Medya kitaplığı yükleniyor…
 Kimler açabilir
 Yalnızca kayıtlı öğrenciler
 Herkes, ücretsiz önizlemeler açık olduğu sürece
@@ -381,7 +436,8 @@ Kaynağın bağlantısı, varsa
 Bağlam veya çeviri üzerine notlar, varsa
 Kaynağı ekle
 Kaldır
-Bu kaynak taslaktan kaldırılsın mı?
+Bu taslak öğe kaldırılsın mı?
+Yalnızca boş bir bölüm kaldırılabilir. Bir dersi kaldırmadan önce kaynaklarını, dökümünü, kaynakçalarını ve değerlendirmelerini temizleyin; öğrenci kayıtları da kaldırmayı engeller. Atıf veya kayıtlı konum içeren kaynak kaldırılamaz. Medya kitaplığındaki ana dosya korunur; başka hiçbir şey silinmez.
 Bölüm eklendi.
 Ders eklendi.
 Bu ders artık ücretsiz önizleme.
@@ -396,6 +452,8 @@ Yazılı metin kaydedildi.
 Yazılı metin kaldırıldı.
 Kaynak eklendi.
 Kaynak kaldırıldı.
+Değişiklikler kaydedildi.
+Taslak öğe kaldırıldı.
 Önce yeniden oturum açın.
 Bunu yalnızca bu kursun yazarı yapabilir. Hiçbir şey değişmedi.
 O artık yok. Sayfayı yeniden yükleyin.
@@ -404,6 +462,7 @@ Bu sürüm artık bu sayfanın gösterdiği yerde değil. Hiçbir şey değişme
 Ona en fazla {max} karakterle bir başlık verin.
 Öğrencilerin göreceği adı en fazla {max} karakterle yazın.
 Bağlantısını verin. Bağlantı {scheme} ile başlamalıdır.
+Bu medya dosyası bu derse eklenemiyor. Hiçbir şey değişmedi.
 Kaynağın başlığını en fazla {max} karakterle yazın.
 Bir kaynağın bağlantısı {scheme} ile başlamalıdır. Yoksa boş bırakın.
 Yazılı metin en fazla {max} karakter alır. Hiçbir şey kaydedilmedi.
@@ -411,6 +470,7 @@ Bulunduğu yerde zaten ilk veya son. Sayfayı yeniden yükleyin.
 Bir sürümün değerlendirmeye gönderilebilmesi için en az bir dersi olmalıdır.
 Bu kursun zaten bir taslağı veya değerlendirmede bir sürümü var. Görmek için sayfayı yeniden yükleyin.
 Bu kurs kullanımdan kaldırıldı ve ona yeni bir sürüm verilemez.
+Önce bu öğeye bağlı içeriği, atıfları, dökümü, değerlendirmeleri veya öğrenci kayıtlarını temizleyin. Hiçbir şey silinmedi.
 Kaydedilmedi. Hiçbir şey değişmedi.
 Bunun kaydedilip kaydedilmediğini kimse söyleyemez. İkinci kez yapmadan önce sayfayı yeniden yükleyin ve ne gösterdiğine bakın.
 ### id
@@ -435,12 +495,19 @@ Pratinjau gratis
 Isi: {count}
 Belum ada isi
 Lihat sebagai pelajar
+Ubah
 Terbuka untuk semua orang
 Tambahkan isi
 Jenis isi
 Nama yang dilihat pelajar
 Tautannya
 Berkas belum dapat diunggah di sini, jadi yang diminta adalah tautan. Tautan harus diawali {scheme}.
+Sumber konten
+Tautan luar
+Pilih berkas media
+Tidak ada berkas yang cocok dan dapat diputar di pustaka media Anda.
+Pustaka media tidak dapat dibaca. Coba lagi.
+Memuat pustaka media…
 Siapa yang dapat membukanya
 Hanya pelajar yang terdaftar
 Semua orang, selama pratinjau gratis dinyalakan
@@ -464,7 +531,8 @@ Tautan ke sumber, jika ada
 Catatan tentang konteks atau terjemahan, jika ada
 Tambahkan sumber
 Hapus
-Hapus sumber ini dari draf?
+Hapus item draf ini?
+Hanya bagian yang kosong yang dapat dihapus. Sebelum menghapus pelajaran, hapus konten, transkrip, sumber, dan penilaiannya; catatan pelajar juga menghalangi penghapusan. Konten dengan kutipan atau posisi tersimpan tidak dapat dihapus. Master di pustaka media tetap disimpan; tidak ada yang lain yang dihapus.
 Bagian ditambahkan.
 Pelajaran ditambahkan.
 Pelajaran ini sekarang pratinjau gratis.
@@ -479,6 +547,8 @@ Transkrip disimpan.
 Transkrip dihapus.
 Sumber ditambahkan.
 Sumber dihapus.
+Perubahan disimpan.
+Item draf dihapus.
 Masuk lagi terlebih dahulu.
 Hanya penulis kursus ini yang dapat melakukan itu. Tidak ada yang berubah.
 Itu sudah tidak ada. Muat ulang halaman ini.
@@ -487,6 +557,7 @@ Versi ini tidak lagi berada di tempat yang ditunjukkan halaman ini. Tidak ada ya
 Beri judul, paling banyak {max} karakter.
 Tuliskan nama yang akan dilihat pelajar, paling banyak {max} karakter.
 Berikan tautannya. Tautan harus diawali {scheme}.
+Berkas media ini tidak dapat ditambahkan ke pelajaran ini. Tidak ada yang berubah.
 Tuliskan judul sumber, paling banyak {max} karakter.
 Tautan ke sumber harus diawali {scheme}. Kosongkan jika tidak ada.
 Transkrip memuat paling banyak {max} karakter. Tidak ada yang disimpan.
@@ -494,6 +565,7 @@ Ini sudah yang pertama atau terakhir di tempatnya. Muat ulang halaman ini.
 Sebuah versi memerlukan setidaknya satu pelajaran sebelum dapat dikirim untuk ditinjau.
 Kursus ini sudah mempunyai draf atau versi yang sedang ditinjau. Muat ulang halaman ini untuk melihatnya.
 Kursus ini sudah dipensiunkan dan tidak dapat diberi versi baru.
+Hapus dahulu konten, kutipan, transkrip, penilaian, atau catatan pelajar yang terkait dengan item ini. Tidak ada yang dihapus.
 Tidak tercatat. Tidak ada yang berubah.
 Tidak ada yang dapat mengatakan apakah itu tersimpan. Muat ulang halaman ini dan lihat apa yang ditampilkannya sebelum Anda melakukannya untuk kedua kali.
 ### ms
@@ -518,12 +590,19 @@ Pratonton percuma
 Kandungan: {count}
 Belum ada kandungan
 Lihat sebagai pelajar
+Sunting
 Terbuka kepada semua
 Tambah kandungan
 Jenis kandungan
 Nama yang dilihat pelajar
 Pautannya
 Fail belum boleh dimuat naik di sini, jadi pautan yang diminta. Ia mesti bermula dengan {scheme}.
+Sumber kandungan
+Pautan luar
+Pilih fail media
+Tiada fail sepadan yang boleh dimainkan dalam pustaka media anda.
+Pustaka media tidak dapat dibaca. Cuba lagi.
+Pustaka media sedang dimuatkan…
 Siapa yang boleh membukanya
 Pelajar berdaftar sahaja
 Semua orang, selagi pratonton percuma dihidupkan
@@ -547,7 +626,8 @@ Pautan ke sumber, jika ada
 Catatan tentang konteks atau terjemahan, jika ada
 Tambah sumber
 Buang
-Buang sumber ini daripada draf?
+Buang item draf ini?
+Hanya bahagian kosong boleh dibuang. Sebelum membuang pelajaran, kosongkan kandungan, transkrip, sumber dan penilaiannya; rekod pelajar juga menghalang pembuangan. Kandungan yang mempunyai petikan atau kedudukan tersimpan tidak boleh dibuang. Fail induk dalam pustaka media kekal; tiada apa-apa yang lain dipadamkan.
 Bahagian ditambah.
 Pelajaran ditambah.
 Pelajaran ini kini pratonton percuma.
@@ -562,6 +642,8 @@ Transkrip disimpan.
 Transkrip dibuang.
 Sumber ditambah.
 Sumber dibuang.
+Perubahan disimpan.
+Item draf dibuang.
 Log masuk semula dahulu.
 Hanya pengarang kursus ini boleh berbuat demikian. Tiada apa-apa yang berubah.
 Itu sudah tiada. Muatkan halaman ini semula.
@@ -570,6 +652,7 @@ Versi ini tidak lagi berada di tempat yang ditunjukkan halaman ini. Tiada apa-ap
 Berikan tajuk, tidak lebih daripada {max} aksara.
 Tuliskan nama yang akan dilihat pelajar, tidak lebih daripada {max} aksara.
 Berikan pautannya. Pautan mesti bermula dengan {scheme}.
+Fail media ini tidak dapat dilampirkan pada pelajaran ini. Tiada apa-apa berubah.
 Tuliskan tajuk sumber, tidak lebih daripada {max} aksara.
 Pautan ke sumber mesti bermula dengan {scheme}. Biarkan kosong jika tiada.
 Transkrip memuatkan tidak lebih daripada {max} aksara. Tiada apa-apa yang disimpan.
@@ -577,6 +660,7 @@ Ia sudah yang pertama atau terakhir di tempatnya. Muatkan halaman ini semula.
 Sesuatu versi memerlukan sekurang-kurangnya satu pelajaran sebelum boleh dihantar untuk semakan.
 Kursus ini sudah mempunyai draf atau versi dalam semakan. Muatkan halaman ini semula untuk melihatnya.
 Kursus ini telah dibersarakan dan tidak boleh diberi versi baharu.
+Kosongkan dahulu kandungan, petikan, transkrip, penilaian atau rekod pelajar yang dikaitkan dengan item ini. Tiada apa-apa dipadamkan.
 Itu tidak direkodkan. Tiada apa-apa yang berubah.
 Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini semula dan lihat apa yang dipaparkannya sebelum anda melakukannya kali kedua.
 ### bn
@@ -601,12 +685,19 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 বিষয়বস্তু: {count}
 এখনো কোনো বিষয়বস্তু নেই
 শিক্ষার্থীর মতো করে দেখুন
+সম্পাদনা
 সবার জন্য খোলা
 বিষয়বস্তু যোগ করুন
 বিষয়বস্তুর ধরন
 শিক্ষার্থীরা যে নাম দেখে
 এর লিংক
 এখানে এখনো ফাইল আপলোড করা যায় না, তাই এখানে লিংক নেওয়া হয়। এটি {scheme} দিয়ে শুরু হতে হবে।
+বিষয়বস্তুর উৎস
+বাহ্যিক লিংক
+একটি মিডিয়া ফাইল বেছে নিন
+আপনার মিডিয়া লাইব্রেরিতে মিলে যায় এমন চালানো যায় এমন ফাইল নেই।
+মিডিয়া লাইব্রেরি পড়া যায়নি। আবার চেষ্টা করুন।
+মিডিয়া লাইব্রেরি লোড হচ্ছে…
 কে এটি খুলতে পারে
 শুধু ভর্তি হওয়া শিক্ষার্থীরা
 সবাই, যতক্ষণ বিনামূল্যের প্রিভিউ চালু থাকে
@@ -630,7 +721,8 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 প্রসঙ্গ বা অনুবাদ নিয়ে টীকা, যদি থাকে
 উৎসটি যোগ করুন
 সরান
-এই উৎসটি খসড়া থেকে সরাবেন?
+খসড়া থেকে এই বিষয়টি সরাবেন?
+শুধু খালি বিভাগ সরানো যায়। পাঠ সরানোর আগে এর উপকরণ, প্রতিলিপি, উৎস ও মূল্যায়ন সরান; শিক্ষার্থীর রেকর্ডও সরানো আটকায়। উদ্ধৃতি বা সংরক্ষিত অবস্থান থাকা উপকরণ সরানো যায় না। মিডিয়া লাইব্রেরির মূল ফাইলটি থাকবে; অন্য কিছু মুছে যাবে না।
 অংশটি যোগ হয়েছে।
 পাঠটি যোগ হয়েছে।
 এই পাঠ এখন বিনামূল্যের প্রিভিউ।
@@ -645,6 +737,8 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 লিখিত প্রতিলিপি সরানো হয়েছে।
 উৎসটি যোগ হয়েছে।
 উৎসটি সরানো হয়েছে।
+পরিবর্তন সংরক্ষিত হয়েছে।
+খসড়ার বিষয়টি সরানো হয়েছে।
 আগে আবার সাইন ইন করুন।
 এটি কেবল এই কোর্সের লেখকই করতে পারেন। কিছুই বদলায়নি।
 ওটি আর নেই। পাতাটি আবার লোড করুন।
@@ -653,6 +747,7 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 এর একটি শিরোনাম দিন, সর্বোচ্চ {max} অক্ষরে।
 শিক্ষার্থীরা যে নাম দেখবে তা লিখুন, সর্বোচ্চ {max} অক্ষরে।
 এর লিংক দিন। লিংক {scheme} দিয়ে শুরু হতে হবে।
+এই মিডিয়া ফাইলটি এই পাঠে যোগ করা যায় না। কিছুই বদলায়নি।
 উৎসের শিরোনাম লিখুন, সর্বোচ্চ {max} অক্ষরে।
 উৎসের লিংক {scheme} দিয়ে শুরু হতে হবে। না থাকলে ফাঁকা রাখুন।
 লিখিত প্রতিলিপিতে সর্বোচ্চ {max} অক্ষর ধরে। কিছুই সংরক্ষিত হয়নি।
@@ -660,6 +755,7 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 পর্যালোচনার জন্য পাঠানোর আগে একটি সংস্করণে অন্তত একটি পাঠ থাকা দরকার।
 এই কোর্সের আগে থেকেই একটি খসড়া বা পর্যালোচনাধীন একটি সংস্করণ আছে। সেটি দেখতে পাতাটি আবার লোড করুন।
 এই কোর্স অবসরে গেছে এবং একে নতুন সংস্করণ দেওয়া যায় না।
+আগে এই বিষয়ের সঙ্গে যুক্ত উপকরণ, উদ্ধৃতি, প্রতিলিপি, মূল্যায়ন বা শিক্ষার্থীর রেকর্ড সরান। কিছুই মুছে ফেলা হয়নি।
 এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।
 ওটি সংরক্ষিত হয়েছে কি না কেউ বলতে পারে না। দ্বিতীয়বার করার আগে পাতাটি আবার লোড করুন এবং এটি কী দেখায় তা দেখুন।
 ### hi
@@ -684,12 +780,19 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 सामग्री: {count}
 अभी कोई सामग्री नहीं
 इसे सीखने वाले की तरह देखें
+बदलें
 सबके लिए खुला
 सामग्री जोड़ें
 सामग्री का प्रकार
 वह नाम जो शिक्षार्थी देखते हैं
 इसका लिंक
 यहाँ अभी फ़ाइलें अपलोड नहीं हो सकतीं, इसलिए यहाँ लिंक लिया जाता है। उसे {scheme} से शुरू होना चाहिए।
+सामग्री का स्रोत
+बाहरी लिंक
+मीडिया फ़ाइल चुनें
+आपकी मीडिया लाइब्रेरी में मेल खाती चलाने योग्य फ़ाइल नहीं है।
+मीडिया लाइब्रेरी पढ़ी नहीं जा सकी। फिर कोशिश करें।
+मीडिया लाइब्रेरी लोड हो रही है…
 इसे कौन खोल सकता है
 केवल नामांकित शिक्षार्थी
 हर कोई, जब तक निःशुल्क पूर्वावलोकन चालू हैं
@@ -713,7 +816,8 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 संदर्भ या अनुवाद पर टिप्पणियाँ, यदि हों
 स्रोत जोड़ें
 हटाएँ
-यह स्रोत ड्राफ़्ट से हटाएँ?
+क्या इस मसौदे की चीज़ हटाएँ?
+केवल खाली अनुभाग हटाया जा सकता है। पाठ हटाने से पहले उसकी सामग्री, प्रतिलेख, स्रोत और आकलन हटाएँ; शिक्षार्थियों के रिकॉर्ड भी हटाने से रोकते हैं। उद्धरण या सहेजी हुई जगह वाली सामग्री नहीं हटाई जा सकती। मीडिया लाइब्रेरी की मूल फ़ाइल बनी रहती है; इसके अलावा कुछ नहीं मिटता।
 खंड जुड़ गया।
 पाठ जुड़ गया।
 यह पाठ अब निःशुल्क पूर्वावलोकन है।
@@ -728,6 +832,8 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 लिखित पाठ हटा दिया गया।
 स्रोत जुड़ गया।
 स्रोत हटा दिया गया।
+बदलाव सहेज दिए गए।
+मसौदे की चीज़ हटा दी गई।
 पहले दोबारा साइन इन करें।
 यह केवल इस कोर्स का लेखक कर सकता है। कुछ नहीं बदला।
 वह अब नहीं है। पृष्ठ फिर से लोड करें।
@@ -736,6 +842,7 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 इसे एक शीर्षक दें, अधिकतम {max} अक्षरों में।
 वह नाम लिखें जो शिक्षार्थी देखेंगे, अधिकतम {max} अक्षरों में।
 इसका लिंक दें। लिंक को {scheme} से शुरू होना चाहिए।
+यह मीडिया फ़ाइल इस पाठ में नहीं जोड़ी जा सकती। कुछ नहीं बदला।
 स्रोत का शीर्षक लिखें, अधिकतम {max} अक्षरों में।
 स्रोत के लिंक को {scheme} से शुरू होना चाहिए। यदि कोई नहीं है तो खाली छोड़ दें।
 लिखित पाठ में अधिकतम {max} अक्षर आते हैं। कुछ नहीं सहेजा गया।
@@ -743,6 +850,7 @@ Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini 
 समीक्षा के लिए भेजे जाने से पहले संस्करण में कम से कम एक पाठ होना चाहिए।
 इस कोर्स का पहले से एक ड्राफ़्ट या समीक्षा में एक संस्करण है। उसे देखने के लिए पृष्ठ फिर से लोड करें।
 यह कोर्स सेवानिवृत्त है और इसे नया संस्करण नहीं दिया जा सकता।
+पहले इस चीज़ से जुड़ी सामग्री, उद्धरण, प्रतिलेख, आकलन या शिक्षार्थियों के रिकॉर्ड हटाएँ। कुछ भी नहीं मिटाया गया।
 यह दर्ज नहीं हुआ। कुछ नहीं बदला।
 कोई नहीं कह सकता कि वह सहेजा गया या नहीं। दूसरी बार करने से पहले पृष्ठ फिर से लोड करें और देखें कि वह क्या दिखाता है।
 ### fr
@@ -767,12 +875,19 @@ Aperçu gratuit
 Contenus : {count}
 Pas encore de contenu
 La voir comme un apprenant
+Modifier
 Ouvert à tous
 Ajouter un contenu
 Type de contenu
 Nom que voient les apprenants
 Son lien
 Il n’est pas encore possible de téléverser des fichiers ici, on indique donc un lien. Il doit commencer par {scheme}.
+Source du contenu
+Lien externe
+Choisir un fichier média
+Aucun fichier lisible correspondant dans votre bibliothèque média.
+La bibliothèque média n’a pas pu être lue. Réessayez.
+Chargement de la bibliothèque média…
 Qui peut l’ouvrir
 Apprenants inscrits uniquement
 Tout le monde, tant que les aperçus gratuits sont activés
@@ -796,7 +911,8 @@ Lien vers la source, s’il y en a un
 Notes sur le contexte ou la traduction, s’il y en a
 Ajouter la source
 Retirer
-Retirer cette source du brouillon ?
+Retirer cet élément du brouillon ?
+Seule une section vide peut être retirée. Avant de retirer une leçon, videz ses ressources, sa transcription, ses sources et ses évaluations ; les dossiers des apprenants bloquent aussi son retrait. Une ressource citée ou avec une position enregistrée ne peut pas être retirée. Le fichier maître de la médiathèque est conservé ; rien d’autre n’est supprimé.
 La section est ajoutée.
 La leçon est ajoutée.
 Cette leçon est maintenant un aperçu gratuit.
@@ -811,6 +927,8 @@ La transcription est enregistrée.
 La transcription est retirée.
 La source est ajoutée.
 La source est retirée.
+Modifications enregistrées.
+L’élément du brouillon est retiré.
 Reconnectez-vous d’abord.
 Seul l’auteur de ce cours peut faire cela. Rien n’a été modifié.
 Cela n’existe plus. Rechargez la page.
@@ -819,6 +937,7 @@ Cette version n’est plus là où cette page la montre. Rien n’a été modifi
 Donnez-lui un titre, en {max} caractères au plus.
 Donnez le nom que verront les apprenants, en {max} caractères au plus.
 Donnez son lien. Un lien doit commencer par {scheme}.
+Ce fichier média ne peut pas être ajouté à cette leçon. Rien n’a changé.
 Donnez à la source son titre, en {max} caractères au plus.
 Le lien d’une source doit commencer par {scheme}. Laissez-le vide s’il n’y en a pas.
 Une transcription contient {max} caractères au plus. Rien n’a été enregistré.
@@ -826,6 +945,7 @@ C’est déjà le premier ou le dernier là où il est. Rechargez la page.
 Une version a besoin d’au moins une leçon avant de pouvoir être envoyée en relecture.
 Ce cours a déjà un brouillon ou une version en relecture. Rechargez la page pour le voir.
 Ce cours est retiré et ne peut pas recevoir de nouvelle version.
+Retirez d’abord le contenu lié à cet élément, ses citations, sa transcription, ses évaluations ou les dossiers des apprenants. Rien n’a été supprimé.
 Cela n’a pas été enregistré. Rien n’a été modifié.
 Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez ce qu’elle affiche avant de le faire une seconde fois.
 ### es
@@ -850,12 +970,19 @@ Vista previa gratuita
 Contenidos: {count}
 Todavía sin contenido
 Verla como un estudiante
+Editar
 Abierto a todos
 Añadir contenido
 Tipo de contenido
 Nombre que ven los estudiantes
 Su enlace
 Aquí todavía no se pueden subir archivos, así que se pide un enlace. Tiene que empezar por {scheme}.
+Origen del contenido
+Enlace externo
+Elige un archivo multimedia
+No hay archivos reproducibles que coincidan en tu biblioteca multimedia.
+No se pudo leer la biblioteca multimedia. Inténtalo de nuevo.
+Cargando la biblioteca multimedia…
 Quién puede abrirlo
 Solo estudiantes inscritos
 Todos, mientras las vistas previas gratuitas estén activadas
@@ -879,7 +1006,8 @@ Enlace a la fuente, si lo hay
 Notas sobre el contexto o la traducción, si las hay
 Añadir la fuente
 Quitar
-¿Quitar esta fuente del borrador?
+¿Quitar este elemento del borrador?
+Solo se puede quitar una sección vacía. Antes de quitar una lección, borra sus recursos, transcripción, fuentes y evaluaciones; los registros de aprendizaje también impiden quitarla. No se puede quitar un recurso con citas o posiciones guardadas. El archivo maestro de la biblioteca multimedia se conserva; no se borra nada más.
 La sección está añadida.
 La lección está añadida.
 Esta lección es ahora una vista previa gratuita.
@@ -894,6 +1022,8 @@ La transcripción está guardada.
 La transcripción está quitada.
 La fuente está añadida.
 La fuente está quitada.
+Cambios guardados.
+Se quitó el elemento del borrador.
 Inicie sesión de nuevo primero.
 Solo el autor de este curso puede hacer eso. No se cambió nada.
 Eso ya no existe. Vuelva a cargar la página.
@@ -902,6 +1032,7 @@ Esta versión ya no está donde esta página la muestra. No se cambió nada. Vue
 Póngale un título, con un máximo de {max} caracteres.
 Indique el nombre que verán los estudiantes, con un máximo de {max} caracteres.
 Indique su enlace. Un enlace tiene que empezar por {scheme}.
+Este archivo multimedia no se puede añadir a esta lección. No se cambió nada.
 Indique el título de la fuente, con un máximo de {max} caracteres.
 El enlace a una fuente tiene que empezar por {scheme}. Déjelo vacío si no hay ninguno.
 Una transcripción admite un máximo de {max} caracteres. No se guardó nada.
@@ -909,6 +1040,7 @@ Ya es el primero o el último donde está. Vuelva a cargar la página.
 Una versión necesita al menos una lección antes de poder enviarse a revisión.
 Este curso ya tiene un borrador o una versión en revisión. Vuelva a cargar la página para verlo.
 Este curso está retirado y no puede recibir una versión nueva.
+Primero quita el contenido, las citas, la transcripción, las evaluaciones o los registros de aprendizaje vinculados a este elemento. No se borró nada.
 No se registró. No se cambió nada.
 Nadie puede decir si eso se guardó. Vuelva a cargar la página y mire lo que muestra antes de hacerlo por segunda vez.
 ### pt
@@ -933,12 +1065,19 @@ Pré-visualização gratuita
 Conteúdos: {count}
 Ainda sem conteúdo
 Ver como um aluno
+Editar
 Aberto a todos
 Adicionar conteúdo
 Tipo de conteúdo
 Nome que os alunos veem
 A ligação
 Ainda não é possível carregar ficheiros aqui, por isso pede-se uma ligação. Tem de começar por {scheme}.
+Origem do conteúdo
+Link externo
+Escolha um arquivo de mídia
+Não há arquivos reproduzíveis correspondentes na sua biblioteca de mídia.
+Não foi possível ler a biblioteca de mídia. Tente novamente.
+Carregando a biblioteca de mídia…
 Quem o pode abrir
 Apenas alunos inscritos
 Todos, enquanto as pré-visualizações gratuitas estiverem ligadas
@@ -962,7 +1101,8 @@ Ligação para a fonte, se houver
 Notas sobre o contexto ou a tradução, se houver
 Adicionar a fonte
 Remover
-Remover esta fonte do rascunho?
+Remover este item do rascunho?
+Só é possível remover uma secção vazia. Antes de remover uma aula, limpe os seus recursos, transcrição, fontes e avaliações; os registos dos alunos também impedem a remoção. Não é possível remover um recurso com citações ou posições guardadas. O ficheiro mestre da biblioteca multimédia é mantido; nada mais é eliminado.
 A secção foi adicionada.
 A lição foi adicionada.
 Esta lição é agora uma pré-visualização gratuita.
@@ -977,6 +1117,8 @@ A transcrição foi guardada.
 A transcrição foi removida.
 A fonte foi adicionada.
 A fonte foi removida.
+Alterações guardadas.
+O item do rascunho foi removido.
 Inicie sessão de novo primeiro.
 Só o autor deste curso pode fazer isso. Nada foi alterado.
 Isso já não existe. Volte a carregar a página.
@@ -985,6 +1127,7 @@ Esta versão já não está onde esta página a mostra. Nada foi alterado. Volte
 Dê-lhe um título, com {max} caracteres no máximo.
 Indique o nome que os alunos vão ver, com {max} caracteres no máximo.
 Indique a ligação. Uma ligação tem de começar por {scheme}.
+Este arquivo de mídia não pode ser anexado a esta aula. Nada foi alterado.
 Indique o título da fonte, com {max} caracteres no máximo.
 A ligação para uma fonte tem de começar por {scheme}. Deixe-a vazia se não houver.
 Uma transcrição tem {max} caracteres no máximo. Nada foi guardado.
@@ -992,6 +1135,7 @@ Já é o primeiro ou o último onde está. Volte a carregar a página.
 Uma versão precisa de pelo menos uma lição antes de poder ser enviada para revisão.
 Este curso já tem um rascunho ou uma versão em revisão. Volte a carregar a página para o ver.
 Este curso está retirado e não pode receber uma nova versão.
+Remova primeiro o conteúdo associado, as citações, a transcrição, as avaliações ou os registos dos alunos deste item. Nada foi eliminado.
 Não foi registado. Nada foi alterado.
 Ninguém pode dizer se isso foi guardado. Volte a carregar a página e veja o que ela mostra antes de o fazer uma segunda vez.
 ### sw
@@ -1016,12 +1160,19 @@ Onyesho la bure
 Maudhui: {count}
 Bado hakuna maudhui
 Litazame kama mwanafunzi
+Hariri
 Wazi kwa kila mtu
 Ongeza maudhui
 Aina ya maudhui
 Jina ambalo wanafunzi wanaliona
 Kiungo chake
 Faili haziwezi kupakiwa hapa bado, kwa hiyo hapa kinatakiwa kiungo. Lazima kianze na {scheme}.
+Chanzo cha maudhui
+Kiungo cha nje
+Chagua faili la midia
+Hakuna faili linaloweza kuchezwa linalolingana katika maktaba yako ya midia.
+Maktaba ya midia haikuweza kusomwa. Jaribu tena.
+Maktaba ya midia inapakiwa…
 Nani anaweza kuyafungua
 Wanafunzi waliojiandikisha pekee
 Kila mtu, maadamu maonyesho ya bure yamewashwa
@@ -1045,7 +1196,8 @@ Kiungo cha chanzo, kama kipo
 Maelezo kuhusu muktadha au tafsiri, kama yapo
 Ongeza chanzo
 Ondoa
-Ondoa chanzo hiki kwenye rasimu?
+Uondoe kipengee hiki cha rasimu?
+Sehemu tupu pekee ndiyo inaweza kuondolewa. Kabla ya kuondoa somo, ondoa nyenzo, nakala ya maandishi, vyanzo na tathmini zake; rekodi za wanafunzi pia huzuia uondoaji. Nyenzo yenye marejeo au mahali palipohifadhiwa haiwezi kuondolewa. Faili kuu hubaki kwenye maktaba ya media; hakuna kingine kinachofutwa.
 Sehemu imeongezwa.
 Somo limeongezwa.
 Somo hili sasa ni onyesho la bure.
@@ -1060,6 +1212,8 @@ Nakala ya maandishi imehifadhiwa.
 Nakala ya maandishi imeondolewa.
 Chanzo kimeongezwa.
 Chanzo kimeondolewa.
+Mabadiliko yamehifadhiwa.
+Kipengee cha rasimu kimeondolewa.
 Ingia tena kwanza.
 Ni mwandishi wa kozi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.
 Hicho hakipo tena. Pakia ukurasa upya.
@@ -1068,6 +1222,7 @@ Toleo hili haliko tena pale ukurasa huu unapolionyesha. Hakuna kilichobadilishwa
 Andika kichwa, kwa herufi zisizozidi {max}.
 Andika jina ambalo wanafunzi wataliona, kwa herufi zisizozidi {max}.
 Toa kiungo chake. Kiungo lazima kianze na {scheme}.
+Faili hili la midia haliwezi kuongezwa kwenye somo hili. Hakuna kilichobadilika.
 Andika kichwa cha chanzo, kwa herufi zisizozidi {max}.
 Kiungo cha chanzo lazima kianze na {scheme}. Kiache tupu kama hakipo.
 Nakala ya maandishi inabeba herufi zisizozidi {max}. Hakuna kilichohifadhiwa.
@@ -1075,6 +1230,7 @@ Tayari ni cha kwanza au cha mwisho mahali kilipo. Pakia ukurasa upya.
 Toleo linahitaji angalau somo moja kabla ya kutumwa kwa ukaguzi.
 Kozi hii tayari ina rasimu au toleo lililo katika ukaguzi. Pakia ukurasa upya ulione.
 Kozi hii imestaafishwa na haiwezi kupewa toleo jipya.
+Ondoa kwanza nyenzo, marejeo, nakala ya maandishi, tathmini au rekodi za mwanafunzi zilizounganishwa na kipengee hiki. Hakuna kilichofutwa.
 Hilo halikurekodiwa. Hakuna kilichobadilishwa.
 Hakuna anayeweza kusema kama hilo lilihifadhiwa. Pakia ukurasa upya uangalie unachoonyesha kabla ya kulifanya mara ya pili.
 ### af
@@ -1099,12 +1255,19 @@ Gratis voorskou
 Inhoud: {count}
 Nog geen inhoud nie
 Sien dit soos ’n leerder
+Wysig
 Oop vir almal
 Voeg inhoud by
 Soort inhoud
 Naam wat leerders sien
 Skakel daarheen
 Lêers kan nog nie hier opgelaai word nie, dus word ’n skakel gevra. Dit moet met {scheme} begin.
+Bron van inhoud
+Eksterne skakel
+Kies ’n medialêer
+Geen ooreenstemmende speelbare lêers is in jou mediabiblioteek beskikbaar nie.
+Die mediabiblioteek kon nie gelees word nie. Probeer weer.
+Die mediabiblioteek laai…
 Wie dit kan oopmaak
 Slegs ingeskrewe leerders
 Almal, solank gratis voorskoue aangeskakel is
@@ -1128,7 +1291,8 @@ Skakel na die bron, as daar een is
 Notas oor konteks of vertaling, indien enige
 Voeg die bron by
 Verwyder
-Verwyder hierdie bron uit die konsep?
+Verwyder hierdie konsepitem?
+Slegs ’n leë afdeling kan verwyder word. Verwyder eers ’n les se hulpbronne, transkripsie, bronne en assesserings; leerderrekords verhinder ook verwydering. ’n Hulpbron met aanhalings of ’n gestoorde posisie kan nie verwyder word nie. Die meesterslêer in die mediabiblioteek bly behoue; niks anders word uitgevee nie.
 Die afdeling is bygevoeg.
 Die les is bygevoeg.
 Hierdie les is nou ’n gratis voorskou.
@@ -1143,6 +1307,8 @@ Die transkripsie is gestoor.
 Die transkripsie is verwyder.
 Die bron is bygevoeg.
 Die bron is verwyder.
+Veranderinge is gestoor.
+Die konsepitem is verwyder.
 Meld eers weer aan.
 Net die outeur van hierdie kursus kan dit doen. Niks is verander nie.
 Dit bestaan nie meer nie. Laai die bladsy weer.
@@ -1151,6 +1317,7 @@ Hierdie weergawe is nie meer waar hierdie bladsy dit wys nie. Niks is verander n
 Gee dit ’n titel, in hoogstens {max} karakters.
 Gee die naam wat leerders sal sien, in hoogstens {max} karakters.
 Gee die skakel daarheen. ’n Skakel moet met {scheme} begin.
+Hierdie medialêer kan nie by hierdie les gevoeg word nie. Niks het verander nie.
 Gee die bron sy titel, in hoogstens {max} karakters.
 ’n Skakel na ’n bron moet met {scheme} begin. Los dit leeg as daar nie een is nie.
 ’n Transkripsie hou hoogstens {max} karakters. Niks is gestoor nie.
@@ -1158,6 +1325,7 @@ Dit is reeds eerste of laaste waar dit is. Laai die bladsy weer.
 ’n Weergawe het minstens een les nodig voordat dit vir beoordeling gestuur kan word.
 Hierdie kursus het reeds ’n konsep of ’n weergawe in beoordeling. Laai die bladsy weer om dit te sien.
 Hierdie kursus is afgetree en kan nie ’n nuwe weergawe kry nie.
+Verwyder eers die inhoud, aanhalings, transkripsie, assesserings of leerderrekords wat aan hierdie item gekoppel is. Niks is uitgevee nie.
 Dit is nie aangeteken nie. Niks is verander nie.
 Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys voordat jy dit ’n tweede keer doen.
 ### zh-hans
@@ -1182,12 +1350,19 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 内容数：{count}
 还没有内容
 以学习者的视角查看
+编辑
 对所有人开放
 添加内容
 内容类型
 学习者看到的名称
 它的链接
 这里还不能上传文件，所以要填写链接。链接必须以 {scheme} 开头。
+内容来源
+外部链接
+选择媒体文件
+媒体库中没有匹配的可播放文件。
+无法读取媒体库，请重试。
+正在加载媒体库…
 谁可以打开
 仅限已报名的学习者
 所有人（在免费试看开启期间）
@@ -1211,7 +1386,8 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 关于背景或翻译的备注（如有）
 添加来源
 移除
-要从草稿中移除这个来源吗？
+要从草稿中移除此项吗？
+只有空章节可以移除。移除课时前，请先清除它的资源、文字稿、来源和测验；学习记录也会阻止移除。带有引用或已保存位置的资源不能移除。媒体库中的主文件会保留；不会连带删除其他内容。
 章节已添加。
 课时已添加。
 这个课时现在是免费试看。
@@ -1226,6 +1402,8 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 文字稿已移除。
 来源已添加。
 来源已移除。
+更改已保存。
+已从草稿中移除此项。
 请先重新登录。
 只有这门课程的作者才能这样做。没有任何更改。
 它已不存在。请重新加载页面。
@@ -1234,6 +1412,7 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 请填写标题，最多 {max} 个字符。
 请填写学习者将看到的名称，最多 {max} 个字符。
 请填写它的链接。链接必须以 {scheme} 开头。
+此媒体文件无法添加到本课。没有任何更改。
 请填写来源的标题，最多 {max} 个字符。
 来源的链接必须以 {scheme} 开头。没有的话请留空。
 文字稿最多 {max} 个字符。没有保存任何内容。
@@ -1241,6 +1420,7 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 版本至少要有一个课时才能送交审阅。
 这门课程已经有一个草稿或一个正在审阅的版本。请重新加载页面查看。
 这门课程已停用，不能再有新版本。
+请先清除与此项关联的内容、引用、文字稿、测验或学习记录。没有删除任何内容。
 未记录。没有任何更改。
 没有人能确定那是否已保存。请重新加载页面，先看它显示什么，再做第二次。
 ### zh-hant
@@ -1265,12 +1445,19 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 內容數：{count}
 還沒有內容
 以學習者的視角查看
+編輯
 對所有人開放
 新增內容
 內容類型
 學習者看到的名稱
 它的連結
 這裡還不能上傳檔案，所以要填寫連結。連結必須以 {scheme} 開頭。
+內容來源
+外部連結
+選擇媒體檔案
+媒體庫中沒有相符且可播放的檔案。
+無法讀取媒體庫，請再試一次。
+正在載入媒體庫…
 誰可以開啟
 僅限已報名的學習者
 所有人（在免費試看開啟期間）
@@ -1294,7 +1481,8 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 關於背景或翻譯的備註（如有）
 新增來源
 移除
-要從草稿中移除這個來源嗎？
+要從草稿中移除此項嗎？
+只有空章節可以移除。移除課時前，請先清除它的資源、文字稿、來源和測驗；學習紀錄也會阻止移除。帶有引用或已儲存位置的資源不能移除。媒體庫中的主檔會保留；不會連帶刪除其他內容。
 章節已新增。
 課堂已新增。
 這個課堂現在是免費試看。
@@ -1309,6 +1497,8 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 文字稿已移除。
 來源已新增。
 來源已移除。
+變更已儲存。
+已從草稿中移除此項。
 請先重新登入。
 只有這門課程的作者才能這樣做。沒有任何變更。
 它已不存在。請重新載入頁面。
@@ -1317,6 +1507,7 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 請填寫標題，最多 {max} 個字元。
 請填寫學習者將看到的名稱，最多 {max} 個字元。
 請填寫它的連結。連結必須以 {scheme} 開頭。
+此媒體檔案無法加入這堂課，沒有任何變更。
 請填寫來源的標題，最多 {max} 個字元。
 來源的連結必須以 {scheme} 開頭。沒有的話請留空。
 文字稿最多 {max} 個字元。沒有儲存任何內容。
@@ -1324,6 +1515,7 @@ Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys v
 版本至少要有一個課堂才能送交審閱。
 這門課程已經有一個草稿或一個正在審閱的版本。請重新載入頁面查看。
 這門課程已停用，不能再有新版本。
+請先清除與此項關聯的內容、引用、文字稿、測驗或學習紀錄。沒有刪除任何內容。
 未記錄。沒有任何變更。
 沒有人能確定那是否已儲存。請重新載入頁面，先看它顯示什麼，再做第二次。
 ### vi
@@ -1348,12 +1540,19 @@ Xem thử miễn phí
 Số nội dung: {count}
 Chưa có nội dung
 Xem như người học
+Sửa
 Mở cho mọi người
 Thêm nội dung
 Loại nội dung
 Tên mà học viên nhìn thấy
 Liên kết tới nội dung
 Chưa thể tải tệp lên ở đây, nên cần một liên kết. Liên kết phải bắt đầu bằng {scheme}.
+Nguồn nội dung
+Liên kết bên ngoài
+Chọn tệp đa phương tiện
+Không có tệp phát được phù hợp trong thư viện của bạn.
+Không thể đọc thư viện đa phương tiện. Hãy thử lại.
+Đang tải thư viện đa phương tiện…
 Ai có thể mở
 Chỉ học viên đã ghi danh
 Mọi người, khi xem thử miễn phí đang bật
@@ -1377,7 +1576,8 @@ Liên kết tới nguồn, nếu có
 Ghi chú về ngữ cảnh hoặc bản dịch, nếu có
 Thêm nguồn
 Gỡ bỏ
-Gỡ bỏ nguồn này khỏi bản nháp?
+Xóa mục nháp này?
+Chỉ có thể xóa một mục khi không còn gì bên trong. Trước khi xóa bài học, hãy gỡ tài nguyên, bản ghi, nguồn và bài đánh giá; hồ sơ người học cũng ngăn việc xóa. Không thể xóa tài nguyên có trích dẫn hoặc vị trí đã lưu. Tệp gốc trong thư viện phương tiện vẫn được giữ; không có gì khác bị xóa.
 Đã thêm phần.
 Đã thêm bài học.
 Bài học này giờ là xem thử miễn phí.
@@ -1392,6 +1592,8 @@ Phiên bản đã trở lại là bản nháp và có thể thay đổi.
 Đã gỡ bỏ bản ghi lời.
 Đã thêm nguồn.
 Đã gỡ bỏ nguồn.
+Đã lưu thay đổi.
+Đã xóa mục khỏi bản nháp.
 Hãy đăng nhập lại trước.
 Chỉ tác giả của khoá học này mới làm được việc đó. Không có gì bị thay đổi.
 Mục đó không còn nữa. Hãy tải lại trang.
@@ -1400,6 +1602,7 @@ Phiên bản này không còn ở trạng thái mà trang này hiển thị. Kh�
 Hãy đặt tiêu đề, tối đa {max} ký tự.
 Hãy ghi tên mà học viên sẽ nhìn thấy, tối đa {max} ký tự.
 Hãy ghi liên kết tới nội dung. Liên kết phải bắt đầu bằng {scheme}.
+Không thể đính kèm tệp đa phương tiện này vào bài học. Không có gì thay đổi.
 Hãy ghi tiêu đề của nguồn, tối đa {max} ký tự.
 Liên kết tới nguồn phải bắt đầu bằng {scheme}. Hãy để trống nếu không có.
 Bản ghi lời chứa tối đa {max} ký tự. Không có gì được lưu.
@@ -1407,6 +1610,7 @@ Nó đã ở vị trí đầu hoặc cuối tại chỗ của nó. Hãy tải l�
 Một phiên bản cần ít nhất một bài học trước khi có thể gửi đi duyệt.
 Khoá học này đã có một bản nháp hoặc một phiên bản đang được duyệt. Hãy tải lại trang để xem.
 Khoá học này đã ngừng sử dụng và không thể nhận phiên bản mới.
+Trước tiên hãy gỡ nội dung, trích dẫn, bản ghi, bài đánh giá hoặc hồ sơ người học gắn với mục này. Không có gì bị xóa.
 Việc đó chưa được ghi lại. Không có gì bị thay đổi.
 Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải lại trang và xem nó hiển thị gì trước khi làm lần thứ hai.
 ### th
@@ -1431,12 +1635,19 @@ Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải l�
 จำนวนเนื้อหา: {count}
 ยังไม่มีเนื้อหา
 ดูแบบที่ผู้เรียนเห็น
+แก้ไข
 เปิดให้ทุกคน
 เพิ่มเนื้อหา
 ประเภทเนื้อหา
 ชื่อที่ผู้เรียนเห็น
 ลิงก์ของเนื้อหา
 ยังอัปโหลดไฟล์ที่นี่ไม่ได้ จึงต้องใส่ลิงก์ ลิงก์ต้องขึ้นต้นด้วย {scheme}
+แหล่งที่มาของเนื้อหา
+ลิงก์ภายนอก
+เลือกไฟล์สื่อ
+ไม่มีไฟล์ที่เล่นได้ตรงกันในคลังสื่อของคุณ
+อ่านคลังสื่อไม่ได้ ลองอีกครั้ง
+กำลังโหลดคลังสื่อ…
 ใครเปิดได้
 เฉพาะผู้เรียนที่ลงทะเบียนแล้ว
 ทุกคน ตราบที่เปิดใช้ตัวอย่างฟรีอยู่
@@ -1460,7 +1671,8 @@ Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải l�
 หมายเหตุเกี่ยวกับบริบทหรือคำแปล ถ้ามี
 เพิ่มแหล่งที่มา
 นำออก
-นำแหล่งที่มานี้ออกจากฉบับร่างใช่ไหม
+นำรายการร่างนี้ออกหรือไม่?
+นำออกได้เฉพาะหมวดที่ว่าง ก่อนนำบทเรียนออก ให้ลบทรัพยากร บทถอดความ แหล่งข้อมูล และแบบประเมินก่อน ประวัติผู้เรียนก็ขัดขวางการนำออกได้ ทรัพยากรที่มีการอ้างอิงหรือตำแหน่งที่บันทึกไว้จะนำออกไม่ได้ ไฟล์ต้นฉบับในคลังสื่อยังคงอยู่ และจะไม่มีสิ่งอื่นถูกลบตามไปด้วย
 เพิ่มส่วนแล้ว
 เพิ่มบทเรียนแล้ว
 บทเรียนนี้เป็นตัวอย่างฟรีแล้ว
@@ -1475,6 +1687,8 @@ Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải l�
 นำบทถอดความออกแล้ว
 เพิ่มแหล่งที่มาแล้ว
 นำแหล่งที่มาออกแล้ว
+บันทึกการเปลี่ยนแปลงแล้ว
+นำรายการออกจากฉบับร่างแล้ว
 โปรดเข้าสู่ระบบอีกครั้งก่อน
 มีเพียงผู้เขียนหลักสูตรนี้เท่านั้นที่ทำเช่นนั้นได้ ไม่มีอะไรถูกเปลี่ยน
 สิ่งนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่
@@ -1483,6 +1697,7 @@ Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải l�
 โปรดตั้งชื่อ ไม่เกิน {max} อักขระ
 โปรดระบุชื่อที่ผู้เรียนจะเห็น ไม่เกิน {max} อักขระ
 โปรดใส่ลิงก์ของเนื้อหา ลิงก์ต้องขึ้นต้นด้วย {scheme}
+เพิ่มไฟล์สื่อนี้ในบทเรียนไม่ได้ ไม่มีการเปลี่ยนแปลง
 โปรดระบุชื่อแหล่งที่มา ไม่เกิน {max} อักขระ
 ลิงก์ไปยังแหล่งที่มาต้องขึ้นต้นด้วย {scheme} หากไม่มีให้เว้นว่างไว้
 บทถอดความมีได้ไม่เกิน {max} อักขระ ไม่มีอะไรถูกบันทึก
@@ -1490,6 +1705,7 @@ Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải l�
 ฉบับต้องมีบทเรียนอย่างน้อยหนึ่งบทก่อนจะส่งไปตรวจทานได้
 หลักสูตรนี้มีฉบับร่างหรือฉบับที่กำลังตรวจทานอยู่แล้ว โปรดโหลดหน้านี้ใหม่เพื่อดู
 หลักสูตรนี้ถูกปลดระวางแล้วและรับฉบับใหม่ไม่ได้
+โปรดลบเนื้อหา การอ้างอิง บทถอดความ แบบประเมิน หรือประวัติผู้เรียนที่เชื่อมโยงกับรายการนี้ก่อน ไม่มีสิ่งใดถูกลบ
 ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน
 ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าหน้านี้แสดงอะไรก่อนทำเป็นครั้งที่สอง
 ### fil
@@ -1514,12 +1730,19 @@ Libreng preview
 Mga nilalaman: {count}
 Wala pang nilalaman
 Tingnan gaya ng mag-aaral
+Baguhin
 Bukas sa lahat
 Magdagdag ng nilalaman
 Uri ng nilalaman
 Pangalang nakikita ng mga mag-aaral
 Link nito
 Hindi pa maaaring mag-upload ng file dito, kaya link ang hinihingi. Dapat itong magsimula sa {scheme}.
+Pinagmulan ng nilalaman
+Panlabas na link
+Pumili ng media file
+Walang tugmang file na maaaring patugtugin sa iyong media library.
+Hindi mabasa ang media library. Subukan muli.
+Nilo-load ang media library…
 Sino ang makakapagbukas nito
 Mga naka-enroll na mag-aaral lamang
 Lahat, habang naka-on ang mga libreng preview
@@ -1543,7 +1766,8 @@ Link sa pinagmulan, kung mayroon
 Mga tala tungkol sa konteksto o salin, kung mayroon
 Idagdag ang pinagmulan
 Alisin
-Alisin ang pinagmulang ito sa draft?
+Alisin ang item na ito sa draft?
+Tanging walang laman na seksyon ang maaaring alisin. Bago alisin ang aralin, alisin muna ang mga resource, transcript, source at assessment nito; hadlang din ang mga tala ng mag-aaral. Hindi maaalis ang resource na may sipi o naka-save na posisyon. Mananatili ang master file sa media library; walang ibang buburahin.
 Naidagdag ang bahagi.
 Naidagdag ang aralin.
 Libreng preview na ngayon ang araling ito.
@@ -1558,6 +1782,8 @@ Na-save ang transcript.
 Naalis ang transcript.
 Naidagdag ang pinagmulan.
 Naalis ang pinagmulan.
+Nai-save ang mga pagbabago.
+Inalis ang item sa draft.
 Mag-sign in muna ulit.
 Ang may-akda lamang ng kursong ito ang makagagawa niyan. Walang nabago.
 Wala na iyon. I-load muli ang pahina.
@@ -1566,6 +1792,7 @@ Wala na ang bersyong ito sa kalagayang ipinapakita ng pahinang ito. Walang nabag
 Bigyan ito ng pamagat, sa hindi hihigit sa {max} character.
 Ibigay ang pangalang makikita ng mga mag-aaral, sa hindi hihigit sa {max} character.
 Ibigay ang link nito. Dapat magsimula ang link sa {scheme}.
+Hindi maidagdag ang media file na ito sa araling ito. Walang binago.
 Ibigay ang pamagat ng pinagmulan, sa hindi hihigit sa {max} character.
 Dapat magsimula sa {scheme} ang link sa isang pinagmulan. Iwanang walang laman kung wala.
 Hanggang {max} character lamang ang kasya sa transcript. Walang na-save.
@@ -1573,6 +1800,7 @@ Una o huli na ito sa kinalalagyan nito. I-load muli ang pahina.
 Kailangan ng bersyon ng kahit isang aralin bago ito maipadala para sa pagsusuri.
 May draft na o bersyong sinusuri na ang kursong ito. I-load muli ang pahina para makita ito.
 Retirado na ang kursong ito at hindi na mabibigyan ng bagong bersyon.
+Alisin muna ang nakakabit na content, mga sipi, transcript, assessment o tala ng mag-aaral para sa item na ito. Walang binura.
 Hindi iyon naitala. Walang nabago.
 Walang makapagsasabi kung na-save iyon. I-load muli ang pahina at tingnan kung ano ang ipinapakita nito bago mo gawin sa ikalawang pagkakataon.
 ### uz
@@ -1597,12 +1825,19 @@ Bepul koʻrib chiqish
 Mazmun soni: {count}
 Hali mazmun yoʻq
 Oʻquvchi koʻzi bilan koʻrish
+Tahrirlash
 Hammaga ochiq
 Mazmun qoʻshish
 Mazmun turi
 Oʻquvchilar koʻradigan nom
 Uning havolasi
 Bu yerga hozircha fayl yuklab boʻlmaydi, shuning uchun havola kerak. U {scheme} bilan boshlanishi shart.
+Kontent manbasi
+Tashqi havola
+Media faylni tanlang
+Media kutubxonangizda mos ijro etiladigan fayl yoʻq.
+Media kutubxonasini oʻqib boʻlmadi. Yana urinib koʻring.
+Media kutubxonasi yuklanmoqda…
 Kim ocha oladi
 Faqat kursga yozilgan oʻquvchilar
 Hamma, bepul koʻrib chiqish yoqilgan paytda
@@ -1626,7 +1861,8 @@ Manba havolasi, agar boʻlsa
 Kontekst yoki tarjima haqida izohlar, agar boʻlsa
 Manbani qoʻshish
 Olib tashlash
-Bu manba qoralamadan olib tashlansinmi?
+Bu qoralama bandini olib tashlaysizmi?
+Faqat bosh bolim olib tashlanadi. Darsni olib tashlashdan oldin uning materiallari, matni, manbalari va baholashlarini tozalang; oquvchi yozuvlari ham bunga tosiq boladi. Iqtibos yoki saqlangan joyi bor material olib tashlanmaydi. Media kutubxonasidagi asosiy fayl saqlanadi; boshqa hech narsa ochirilmaydi.
 Boʻlim qoʻshildi.
 Dars qoʻshildi.
 Bu dars endi bepul koʻrib chiqish.
@@ -1641,6 +1877,8 @@ Yozma matn saqlandi.
 Yozma matn olib tashlandi.
 Manba qoʻshildi.
 Manba olib tashlandi.
+Tuzatishlar saqlandi.
+Qoralama bandi olib tashlandi.
 Avval qayta kiring.
 Buni faqat shu kursning muallifi qila oladi. Hech narsa oʻzgarmadi.
 U endi mavjud emas. Sahifani qayta yuklang.
@@ -1649,6 +1887,7 @@ Bu versiya endi bu sahifa koʻrsatayotgan holatda emas. Hech narsa oʻzgarmadi. 
 Unga koʻpi bilan {max} ta belgidan iborat sarlavha bering.
 Oʻquvchilar koʻradigan nomni koʻpi bilan {max} ta belgi bilan yozing.
 Uning havolasini kiriting. Havola {scheme} bilan boshlanishi shart.
+Bu media faylni ushbu darsga biriktirib boʻlmaydi. Hech narsa oʻzgarmadi.
 Manba sarlavhasini koʻpi bilan {max} ta belgi bilan yozing.
 Manba havolasi {scheme} bilan boshlanishi shart. Agar yoʻq boʻlsa, boʻsh qoldiring.
 Yozma matnga koʻpi bilan {max} ta belgi sigʻadi. Hech narsa saqlanmadi.
@@ -1656,6 +1895,7 @@ U oʻz joyida allaqachon birinchi yoki oxirgi. Sahifani qayta yuklang.
 Versiyani taqrizga yuborishdan oldin unda kamida bitta dars boʻlishi kerak.
 Bu kursda allaqachon qoralama yoki taqrizdagi versiya bor. Uni koʻrish uchun sahifani qayta yuklang.
 Bu kurs isteʼmoldan chiqarilgan va unga yangi versiya berib boʻlmaydi.
+Avval bu bandga boglangan material, iqtibos, matn, baholash yoki oquvchi yozuvlarini olib tashlang. Hech narsa ochirilmadi.
 Bu qayd etilmadi. Hech narsa oʻzgarmadi.
 Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin u nimani koʻrsatayotganiga qarang.
 ### kk
@@ -1680,12 +1920,19 @@ Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikk
 Мазмұн саны: {count}
 Әзірге мазмұн жоқ
 Оқушы көзімен қарау
+Өңдеу
 Барлығына ашық
 Мазмұн қосу
 Мазмұн түрі
 Оқушылар көретін атау
 Оның сілтемесі
 Мұнда әзірге файл жүктеу мүмкін емес, сондықтан сілтеме қажет. Ол {scheme} деп басталуы тиіс.
+Мазмұн көзі
+Сыртқы сілтеме
+Медиафайлды таңдаңыз
+Медиа кітапханаңызда сәйкес ойнатылатын файл жоқ.
+Медиа кітапханасын оқу мүмкін болмады. Қайталап көріңіз.
+Медиа кітапханасы жүктелуде…
 Кім аша алады
 Тек курсқа тіркелген оқушылар
 Барлығы, тегін алдын ала қарау қосулы кезде
@@ -1709,7 +1956,8 @@ Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikk
 Контекст немесе аударма туралы ескертпелер, егер бар болса
 Дереккөзді қосу
 Алып тастау
-Бұл дереккөзді жобадан алып тастау керек пе?
+Осы жоба тармағын алып тастайсыз ба?
+Тек бос бөлімді алып тастауға болады. Сабақты алып тастамас бұрын оның ресурстарын, мәтінін, дереккөздерін және бағалауларын өшіріңіз; білім алушы жазбалары да бұған кедергі болады. Дәйексөзі немесе сақталған орны бар ресурс алынбайды. Медиа кітапханадағы негізгі файл сақталады; басқа ештеңе бірге жойылмайды.
 Бөлім қосылды.
 Сабақ қосылды.
 Бұл сабақ енді тегін алдын ала қарау.
@@ -1724,6 +1972,8 @@ Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikk
 Жазбаша мәтін алып тасталды.
 Дереккөз қосылды.
 Дереккөз алып тасталды.
+Өзгерістер сақталды.
+Жоба тармағы алынды.
 Алдымен қайта кіріңіз.
 Мұны тек осы курстың авторы ғана істей алады. Ештеңе өзгерген жоқ.
 Ол енді жоқ. Бетті қайта жүктеңіз.
@@ -1732,6 +1982,7 @@ Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikk
 Оған ең көбі {max} таңбадан тұратын тақырып беріңіз.
 Оқушылар көретін атауды ең көбі {max} таңбамен жазыңыз.
 Оның сілтемесін енгізіңіз. Сілтеме {scheme} деп басталуы тиіс.
+Бұл медиафайлды осы сабаққа тіркеу мүмкін емес. Ештеңе өзгерген жоқ.
 Дереккөздің атауын ең көбі {max} таңбамен жазыңыз.
 Дереккөзге сілтеме {scheme} деп басталуы тиіс. Егер жоқ болса, бос қалдырыңыз.
 Жазбаша мәтінге ең көбі {max} таңба сыяды. Ештеңе сақталған жоқ.
@@ -1739,6 +1990,7 @@ Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikk
 Нұсқаны рецензияға жіберу үшін онда кемінде бір сабақ болуы керек.
 Бұл курста жоба немесе рецензиядағы нұсқа бар. Оны көру үшін бетті қайта жүктеңіз.
 Бұл курс қолданыстан шығарылған және оған жаңа нұсқа беру мүмкін емес.
+Алдымен осы тармаққа тіркелген мазмұнды, дәйексөздерді, мәтінді, бағалауларды немесе білім алушы жазбаларын өшіріңіз. Ештеңе жойылған жоқ.
 Бұл жазылмады. Ештеңе өзгерген жоқ.
 Мұның сақталған-сақталмағанын ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын оның не көрсетіп тұрғанын қараңыз.
 ### az
@@ -1763,12 +2015,19 @@ Pulsuz baxış
 Məzmun sayı: {count}
 Hələ məzmun yoxdur
 Öyrənən kimi bax
+Redaktə et
 Hamıya açıq
 Məzmun əlavə et
 Məzmunun növü
 Öyrənənlərin gördüyü ad
 Onun keçidi
 Bura hələ fayl yükləmək olmur, ona görə keçid lazımdır. O, {scheme} ilə başlamalıdır.
+Məzmunun mənbəyi
+Xarici keçid
+Media faylı seçin
+Media kitabxananızda uyğun oynadıla bilən fayl yoxdur.
+Media kitabxanası oxunmadı. Yenidən cəhd edin.
+Media kitabxanası yüklənir…
 Kim aça bilər
 Yalnız kursa yazılmış öyrənənlər
 Hamı, pulsuz baxış yandırılmış olduqda
@@ -1792,7 +2051,8 @@ Mənbəyə keçid, əgər varsa
 Kontekst və ya tərcümə haqqında qeydlər, əgər varsa
 Mənbəni əlavə et
 Sil
-Bu mənbə qaralamadan silinsin?
+Bu qaralama elementini silmək istəyirsiniz?
+Yalnız boş bölmə silinə bilər. Dərsi silməzdən əvvəl onun materiallarını, transkriptini, mənbələrini və qiymətləndirmələrini təmizləyin; öyrənən qeydləri də silinməyə mane olur. Sitatı və ya yadda saxlanmış mövqeyi olan material silinə bilməz. Media kitabxanasındakı əsas fayl saxlanılır; başqa heç nə silinmir.
 Bölmə əlavə edildi.
 Dərs əlavə edildi.
 Bu dərs indi pulsuz baxışdır.
@@ -1807,6 +2067,8 @@ Yazılı mətn yadda saxlanıldı.
 Yazılı mətn silindi.
 Mənbə əlavə edildi.
 Mənbə silindi.
+Dəyişikliklər yadda saxlanıldı.
+Qaralama elementi silindi.
 Əvvəlcə yenidən daxil olun.
 Bunu yalnız bu kursun müəllifi edə bilər. Heç nə dəyişmədi.
 O artıq yoxdur. Səhifəni yenidən yükləyin.
@@ -1815,6 +2077,7 @@ Bu versiya artıq bu səhifənin göstərdiyi vəziyyətdə deyil. Heç nə dəy
 Ona ən çoxu {max} simvoldan ibarət başlıq verin.
 Öyrənənlərin görəcəyi adı ən çoxu {max} simvolla yazın.
 Onun keçidini daxil edin. Keçid {scheme} ilə başlamalıdır.
+Bu media faylı bu dərsə əlavə edilə bilmir. Heç nə dəyişmədi.
 Mənbənin başlığını ən çoxu {max} simvolla yazın.
 Mənbəyə keçid {scheme} ilə başlamalıdır. Əgər yoxdursa, boş saxlayın.
 Yazılı mətnə ən çoxu {max} simvol sığır. Heç nə yadda saxlanılmadı.
@@ -1822,6 +2085,7 @@ O, olduğu yerdə artıq birinci və ya sonuncudur. Səhifəni yenidən yükləy
 Versiyanı rəyə göndərməzdən əvvəl onda ən azı bir dərs olmalıdır.
 Bu kursun artıq qaralaması və ya rəydə olan versiyası var. Onu görmək üçün səhifəni yenidən yükləyin.
 Bu kurs istifadədən çıxarılıb və ona yeni versiya vermək olmur.
+Əvvəlcə bu elementə bağlı məzmunu, sitatları, transkripti, qiymətləndirmələri və ya öyrənən qeydlərini təmizləyin. Heç nə silinmədi.
 Bu qeydə alınmadı. Heç nə dəyişmədi.
 Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl onun nə göstərdiyinə baxın.
 ### tg
@@ -1846,12 +2110,19 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Шумораи мӯҳтаво: {count}
 Ҳанӯз мӯҳтаво нест
 Чун омӯзанда дидан
+Таҳрир
 Барои ҳама кушода
 Илова кардани мӯҳтаво
 Навъи мӯҳтаво
 Номе, ки хонандагон мебинанд
 Пайванди он
 Дар ин ҷо ҳанӯз файл бор кардан мумкин нест, бинобар ин пайванд лозим аст. Он бояд бо {scheme} оғоз шавад.
+Манбаи муҳтаво
+Пайванди беруна
+Файли расонаиро интихоб кунед
+Дар китобхонаи расонаии шумо файли мувофиқи пахшшаванда нест.
+Китобхонаи расонаиро хонда натавонистем. Бори дигар кӯшиш кунед.
+Китобхонаи расонаӣ бор шуда истодааст…
 Кӣ кушода метавонад
 Танҳо хонандагони ба курс сабти ном шуда
 Ҳама, то пешнамоиши ройгон фаъол аст
@@ -1875,7 +2146,8 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Қайдҳо дар бораи замина ё тарҷума, агар бошанд
 Илова кардани манбаъ
 Хориҷ кардан
-Ин манбаъ аз сиёҳнавис хориҷ карда шавад?
+Ин банди лоиҳаро хориҷ мекунед?
+Танҳо фасли холиро хориҷ кардан мумкин аст. Пеш аз хориҷ кардани дарс, мавод, матн, манбаъҳо ва арзёбиҳои онро тоза кунед; сабтҳои омӯзандагон низ монеъ мешаванд. Манбаи дорои иқтибос ё ҷойи сабтшуда хориҷ намешавад. Файли аслии китобхонаи расонаҳо мемонад; чизи дигар нест карда намешавад.
 Боб илова шуд.
 Дарс илова шуд.
 Ин дарс акнун пешнамоиши ройгон аст.
@@ -1890,6 +2162,8 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Матни хаттӣ хориҷ карда шуд.
 Манбаъ илова шуд.
 Манбаъ хориҷ карда шуд.
+Тағйирот сабт шуд.
+Банди лоиҳа хориҷ шуд.
 Аввал аз нав ворид шавед.
 Инро танҳо муаллифи ҳамин курс карда метавонад. Чизе тағйир наёфт.
 Он дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.
@@ -1898,6 +2172,7 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Ба он унвоне диҳед, ки на бештар аз {max} аломат дошта бошад.
 Номеро, ки хонандагон мебинанд, на бештар аз {max} аломат нависед.
 Пайванди онро ворид кунед. Пайванд бояд бо {scheme} оғоз шавад.
+Ин файли расонаиро ба ин дарс илова кардан мумкин нест. Ҳеҷ чиз тағйир наёфт.
 Унвони манбаъро на бештар аз {max} аломат нависед.
 Пайванд ба манбаъ бояд бо {scheme} оғоз шавад. Агар набошад, холӣ гузоред.
 Матни хаттӣ на бештар аз {max} аломат мегунҷонад. Чизе нигоҳ дошта нашуд.
@@ -1905,6 +2180,7 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Нусха пеш аз фиристодан барои бознигарӣ бояд ҳадди ақал як дарс дошта бошад.
 Ин курс аллакай сиёҳнавис ё нусхаи дар бознигарӣ дорад. Барои дидани он саҳифаро аз нав бор кунед.
 Ин курс аз истифода бароварда шудааст ва ба он нусхаи нав додан мумкин нест.
+Аввал мавод, иқтибосҳо, матн, арзёбиҳо ё сабтҳои омӯзандагони вобаста ба ин бандро тоза кунед. Ҳеҷ чиз нест карда нашуд.
 Ин сабт нашуд. Чизе тағйир наёфт.
 Ҳеҷ кас гуфта наметавонад, ки ин нигоҳ дошта шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм иҷро кардан бинед, ки он чӣ нишон медиҳад.
 ### ky
@@ -1929,12 +2205,19 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Мазмундун саны: {count}
 Азырынча мазмун жок
 Окуучунун көзү менен көрүү
+Түзөтүү
 Баарына ачык
 Мазмун кошуу
 Мазмундун түрү
 Окуучулар көрө турган аталыш
 Анын шилтемеси
 Бул жерге азырынча файл жүктөөгө болбойт, ошондуктан шилтеме керек. Ал {scheme} менен башталышы керек.
+Мазмундун булагы
+Тышкы шилтеме
+Медиа файлды тандаңыз
+Медиа китепканада дал келген ойнотула турган файл жок.
+Медиа китепкананы окуу мүмкүн болгон жок. Кайра аракет кылыңыз.
+Медиа китепкана жүктөлүүдө…
 Ким ача алат
 Курска катталган окуучулар гана
 Баары, акысыз алдын ала көрүү күйгүзүлүп турганда
@@ -1958,7 +2241,8 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Контекст же котормо жөнүндө эскертүүлөр, эгер бар болсо
 Булакты кошуу
 Алып салуу
-Бул булак караламадан алып салынсынбы?
+Бул долбоор бөлүгүн алып саласызбы?
+Бош бөлүктү гана алып салууга болот. Сабакты алып салуудан мурун анын материалдарын, текстин, булактарын жана баалоолорун тазалаңыз; окуучулардын жазуулары да алып салууга тоскоол болот. Шилтемеси же сакталган орду бар материал алынбайт. Медиа китепканадагы баштапкы файл сакталат; башка эч нерсе кошо өчүрүлбөйт.
 Бөлүм кошулду.
 Сабак кошулду.
 Бул сабак эми акысыз алдын ала көрүү.
@@ -1973,6 +2257,8 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Жазуу түрүндөгү текст алып салынды.
 Булак кошулду.
 Булак алып салынды.
+Өзгөртүүлөр сакталды.
+Долбоор бөлүгү алынды.
 Адегенде кайра кириңиз.
 Муну ушул курстун автору гана жасай алат. Эч нерсе өзгөргөн жок.
 Ал эми жок. Баракты кайра жүктөңүз.
@@ -1981,6 +2267,7 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Ага эң көп дегенде {max} белгиден турган аталыш бериңиз.
 Окуучулар көрө турган аталышты эң көп дегенде {max} белги менен жазыңыз.
 Анын шилтемесин киргизиңиз. Шилтеме {scheme} менен башталышы керек.
+Бул медиа файлды бул сабакка тиркөөгө болбойт. Эч нерсе өзгөргөн жок.
 Булактын аталышын эң көп дегенде {max} белги менен жазыңыз.
 Булакка шилтеме {scheme} менен башталышы керек. Эгер жок болсо, бош калтырыңыз.
 Жазуу түрүндөгү текстке эң көп дегенде {max} белги батат. Эч нерсе сакталган жок.
@@ -1988,6 +2275,7 @@ Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifən
 Версияны рецензияга жөнөтүүдөн мурун анда жок дегенде бир сабак болушу керек.
 Бул курста каралама же рецензиядагы версия бар. Аны көрүү үчүн баракты кайра жүктөңүз.
 Бул курс колдонуудан чыгарылган жана ага жаңы версия берүүгө болбойт.
+Адегенде бул бөлүккө байланышкан мазмунду, шилтемелерди, текстти, баалоолорду же окуучулардын жазууларын тазалаңыз. Эч нерсе өчүрүлгөн жок.
 Бул жазылган жок. Эч нерсе өзгөргөн жок.
 Мунун сакталганын же сакталбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасаардан мурда анын эмнени көрсөтүп турганын караңыз.
 ### tk
@@ -2012,12 +2300,19 @@ Mugt deslapky syn
 Mazmun sany: {count}
 Entek mazmun ýok
 Okuwçynyň gözi bilen görmek
+Düzet
 Hemmelere açyk
 Mazmun goş
 Mazmunyň görnüşi
 Okuwçylaryň görýän ady
 Onuň baglanyşygy
 Bu ýere entek faýl ýükläp bolmaýar, şonuň üçin baglanyşyk gerek. Ol {scheme} bilen başlamaly.
+Mazmunyň çeşmesi
+Daşarky baglanyşyk
+Media faýly saýlaň
+Media kitaphanaňyzda gabat gelýän görkezilýän faýl ýok.
+Media kitaphanasyny okap bolmady. Täzeden synanyşyň.
+Media kitaphanasy ýüklenýär…
 Kim açyp bilýär
 Diňe kursa ýazylan okuwçylar
 Hemmeler, mugt deslapky syn açyk durka
@@ -2041,7 +2336,8 @@ Sapak ony nirede ulanýar: abzas ýa-da minut
 Kontekst ýa-da terjime barada bellikler, eger bar bolsa
 Çeşmäni goş
 Aýyr
-Bu çeşme garalamadan aýrylsynmy?
+Bu taslama bölegini aýyrmalymy?
+Diňe boş bölümi aýryp bolýar. Sapagy aýyrmazdan öň onuň çeşmelerini, ýazgysyny, salgylanmalaryny we bahalandyrmalaryny aýryň; okuwçy ýazgylary hem aýyrmaga päsgel berýär. Salgylanmasy ýa-da saklanan ýeri bolan serişde aýrylmaýar. Media kitaphanasyndaky esasy faýl saklanýar; başga zat aýrylmaýar.
 Bölüm goşuldy.
 Sapak goşuldy.
 Bu sapak indi mugt deslapky syn.
@@ -2056,6 +2352,8 @@ Täze garalama başlandy. Onuň belgisi: {number}
 Ýazuw teksti aýryldy.
 Çeşme goşuldy.
 Çeşme aýryldy.
+Üýtgetmeler saklandy.
+Taslama bölegi aýryldy.
 Ilki täzeden giriň.
 Muny diňe şu kursuň awtory edip biler. Hiç zat üýtgemedi.
 Ol indi ýok. Sahypany täzeden ýükläň.
@@ -2064,6 +2362,7 @@ Bu wersiýa indi bu sahypanyň görkezýän ýagdaýynda däl. Hiç zat üýtgem
 Oňa iň köp {max} nyşandan ybarat at beriň.
 Okuwçylaryň görjek adyny iň köp {max} nyşan bilen ýazyň.
 Onuň baglanyşygyny giriziň. Baglanyşyk {scheme} bilen başlamaly.
+Bu media faýlyny şu sapaga goşup bolmaýar. Hiç zat üýtgemedi.
 Çeşmäniň adyny iň köp {max} nyşan bilen ýazyň.
 Çeşmä baglanyşyk {scheme} bilen başlamaly. Eger ýok bolsa, boş goýuň.
 Ýazuw tekstine iň köp {max} nyşan sygýar. Hiç zat saklanmady.
@@ -2071,6 +2370,7 @@ Ol öz ýerinde eýýäm birinji ýa-da iň soňky. Sahypany täzeden ýükläň
 Wersiýany syna ibermezden öň onda iň azyndan bir sapak bolmaly.
 Bu kursuň eýýäm garalamasy ýa-da syndaky wersiýasy bar. Ony görmek üçin sahypany täzeden ýükläň.
 Bu kurs ulanyşdan aýrylan we oňa täze wersiýa berip bolmaýar.
+Ilki bu bölege bagly mazmuny, salgylanmalary, ýazgyny, bahalandyrmalary ýa-da okuwçy ýazgylaryny aýyryň. Hiç zat pozulmady.
 Bu ýazylmady. Hiç zat üýtgemedi.
 Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň onuň näme görkezýändigine serediň.
 ### ta
@@ -2095,12 +2395,19 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 உள்ளடக்கங்கள்: {count}
 இன்னும் உள்ளடக்கம் இல்லை
 கற்பவர் பார்ப்பது போலப் பார்
+திருத்து
 அனைவருக்கும் திறந்தது
 உள்ளடக்கம் சேர்
 உள்ளடக்க வகை
 கற்பவர்கள் பார்க்கும் பெயர்
 அதன் இணைப்பு
 இங்கே இன்னும் கோப்புகளைப் பதிவேற்ற முடியாது, எனவே இணைப்பு தேவை. அது {scheme} என்று தொடங்க வேண்டும்.
+உள்ளடக்கத்தின் மூலம்
+வெளிப்புற இணைப்பு
+ஊடகக் கோப்பைத் தேர்ந்தெடுக்கவும்
+உங்கள் ஊடக நூலகத்தில் பொருந்தும் இயக்கக்கூடிய கோப்புகள் இல்லை.
+ஊடக நூலகத்தைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.
+ஊடக நூலகம் ஏற்றப்படுகிறது…
 யார் திறக்கலாம்
 பாடநெறியில் சேர்ந்த கற்பவர்கள் மட்டும்
 அனைவரும், இலவச முன்னோட்டங்கள் இயக்கத்தில் இருக்கும் வரை
@@ -2124,7 +2431,8 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 சூழல் அல்லது மொழிபெயர்ப்பு பற்றிய குறிப்புகள், இருந்தால்
 ஆதாரத்தைச் சேர்
 நீக்கு
-இந்த ஆதாரத்தை வரைவிலிருந்து நீக்கவா?
+இந்த வரைவு உருப்படியை அகற்றவா?
+காலியான பிரிவை மட்டுமே அகற்றலாம். பாடத்தை அகற்றும் முன் அதன் வளங்கள், எழுத்துப் பதிவு, ஆதாரங்கள் மற்றும் மதிப்பீடுகளை நீக்கவும்; கற்றவர்களின் பதிவுகளும் அகற்றுவதைத் தடுக்கும். மேற்கோள் அல்லது சேமித்த இடம் உள்ள வளத்தை அகற்ற முடியாது. ஊடக நூலகத்தின் முதன்மைக் கோப்பு பாதுகாக்கப்படும்; வேறு எதுவும் நீக்கப்படாது.
 பிரிவு சேர்க்கப்பட்டது.
 பாடம் சேர்க்கப்பட்டது.
 இந்தப் பாடம் இப்போது இலவச முன்னோட்டம்.
@@ -2139,6 +2447,8 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 எழுத்துப் படிவம் நீக்கப்பட்டது.
 ஆதாரம் சேர்க்கப்பட்டது.
 ஆதாரம் நீக்கப்பட்டது.
+மாற்றங்கள் சேமிக்கப்பட்டன.
+வரைவிலிருந்து உருப்படி அகற்றப்பட்டது.
 முதலில் மீண்டும் உள்நுழையுங்கள்.
 இந்தப் பாடநெறியின் ஆசிரியர் மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
 அது இப்போது இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
@@ -2147,6 +2457,7 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 இதற்கு அதிகபட்சம் {max} எழுத்துகளில் ஒரு தலைப்பு கொடுங்கள்.
 கற்பவர்கள் பார்க்கப்போகும் பெயரை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.
 அதன் இணைப்பைக் கொடுங்கள். இணைப்பு {scheme} என்று தொடங்க வேண்டும்.
+இந்த ஊடகக் கோப்பை இந்தப் பாடத்தில் இணைக்க முடியாது. எதுவும் மாற்றப்படவில்லை.
 ஆதாரத்தின் தலைப்பை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.
 ஆதாரத்துக்கான இணைப்பு {scheme} என்று தொடங்க வேண்டும். இல்லையென்றால் வெறுமையாக விடுங்கள்.
 எழுத்துப் படிவத்தில் அதிகபட்சம் {max} எழுத்துகள் இடம்பெறலாம். எதுவும் சேமிக்கப்படவில்லை.
@@ -2154,6 +2465,7 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 மதிப்பாய்வுக்கு அனுப்பும் முன் பதிப்பில் குறைந்தது ஒரு பாடம் இருக்க வேண்டும்.
 இந்தப் பாடநெறிக்கு ஏற்கனவே ஒரு வரைவு அல்லது மதிப்பாய்வில் உள்ள பதிப்பு இருக்கிறது. அதைப் பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
 இந்தப் பாடநெறி ஓய்வுபெற்றது; இதற்குப் புதிய பதிப்பு வழங்க முடியாது.
+இந்த உருப்படியுடன் இணைக்கப்பட்ட உள்ளடக்கம், மேற்கோள்கள், எழுத்துப் பதிவு, மதிப்பீடுகள் அல்லது கற்றவர் பதிவுகளை முதலில் நீக்கவும். எதுவும் நீக்கப்படவில்லை.
 அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.
 அது சேமிக்கப்பட்டதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாவது முறை செய்யும் முன் அது என்ன காட்டுகிறது என்று பாருங்கள்.
 ### ne
@@ -2178,12 +2490,19 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 सामग्री सङ्ख्या: {count}
 अहिलेसम्म सामग्री छैन
 सिकारुले जस्तै हेर्नुहोस्
+सम्पादन गर्नुहोस्
 सबैका लागि खुला
 सामग्री थप्नुहोस्
 सामग्रीको प्रकार
 सिकारुहरूले देख्ने नाम
 यसको लिङ्क
 यहाँ अझै फाइल अपलोड गर्न सकिँदैन, त्यसैले लिङ्क चाहिन्छ। त्यो {scheme} बाट सुरु हुनुपर्छ।
+सामग्रीको स्रोत
+बाहिरी लिङ्क
+मिडिया फाइल छान्नुहोस्
+तपाईंको मिडिया पुस्तकालयमा मिल्ने चलाउन सकिने फाइल छैन।
+मिडिया पुस्तकालय पढ्न सकिएन। फेरि प्रयास गर्नुहोस्।
+मिडिया पुस्तकालय लोड हुँदैछ…
 कसले खोल्न सक्छ
 भर्ना भएका सिकारुहरू मात्र
 सबै जना, निःशुल्क पूर्वावलोकन खुला रहुन्जेल
@@ -2207,7 +2526,8 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 सन्दर्भ वा अनुवादबारे टिप्पणी, भएमा
 स्रोत थप्नुहोस्
 हटाउनुहोस्
-यो स्रोत मस्यौदाबाट हटाउने हो?
+यो मस्यौदा वस्तु हटाउने?
+खाली खण्ड मात्र हटाउन सकिन्छ। पाठ हटाउनुअघि त्यसका सामग्री, प्रतिलिपि, स्रोत र मूल्याङ्कन हटाउनुहोस्; सिक्ने व्यक्तिका अभिलेखले पनि हटाउन रोक्छन्। उद्धरण वा सुरक्षित स्थान भएको सामग्री हटाउन मिल्दैन। मिडिया पुस्तकालयको मूल फाइल राखिन्छ; अरू केही मेटिँदैन।
 खण्ड थपियो।
 पाठ थपियो।
 यो पाठ अब निःशुल्क पूर्वावलोकन हो।
@@ -2222,6 +2542,8 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 लिखित पाठ हटाइयो।
 स्रोत थपियो।
 स्रोत हटाइयो।
+परिवर्तनहरू सुरक्षित गरियो।
+मस्यौदाको वस्तु हटाइयो।
 पहिले फेरि साइन इन गर्नुहोस्।
 त्यो यस कोर्सका लेखकले मात्र गर्न सक्नुहुन्छ। केही फेरिएन।
 त्यो अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
@@ -2230,6 +2552,7 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 यसलाई बढीमा {max} अक्षरको शीर्षक दिनुहोस्।
 सिकारुहरूले देख्ने नाम बढीमा {max} अक्षरमा लेख्नुहोस्।
 यसको लिङ्क दिनुहोस्। लिङ्क {scheme} बाट सुरु हुनुपर्छ।
+यो मिडिया फाइल यस पाठमा जोड्न सकिँदैन। केही परिवर्तन भएन।
 स्रोतको शीर्षक बढीमा {max} अक्षरमा लेख्नुहोस्।
 स्रोतको लिङ्क {scheme} बाट सुरु हुनुपर्छ। नभएमा खाली छोड्नुहोस्।
 लिखित पाठमा बढीमा {max} अक्षर अटाउँछन्। केही सुरक्षित भएन।
@@ -2237,5 +2560,6 @@ Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany t�
 समीक्षाका लागि पठाउनुअघि संस्करणमा कम्तीमा एउटा पाठ हुनुपर्छ।
 यो पाठ्यक्रमको पहिल्यै एउटा मस्यौदा वा समीक्षामा रहेको संस्करण छ। त्यो हेर्न पृष्ठ फेरि लोड गर्नुहोस्।
 यो पाठ्यक्रम सेवाबाट हटाइएको छ र यसलाई नयाँ संस्करण दिन सकिँदैन।
+पहिले यस वस्तुसँग जोडिएका सामग्री, उद्धरण, प्रतिलिपि, मूल्याङ्कन वा सिक्ने व्यक्तिका अभिलेख हटाउनुहोस्। केही मेटिएको छैन।
 त्यो अभिलेख भएन। केही फेरिएन।
 त्यो सुरक्षित भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि त्यसले के देखाउँछ हेर्नुहोस्।

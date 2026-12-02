@@ -4,8 +4,8 @@
 // RLS, the lock triggers, or the rules inside move_course_content(),
 // create_course_version_from(), set_lesson_preview(),
 // set_course_version_status(), add_lesson_resource(),
-// save_lesson_transcript(), add_content_source_for_lesson() or
-// remove_content_source(): the stand-in does what it is asked, and refuses
+// save_lesson_transcript(), add_content_source_for_lesson(),
+// remove_content_source() or a draft edit/removal writer: the stand-in does what it is asked, and refuses
 // only when this script tells it to, in a sentence this script hands it. No
 // real teacher, course, lesson or source is in it; every name and sentence
 // here is invented.
@@ -14,8 +14,8 @@
 // and in English for a language held for review; that nothing in it is
 // English for an Arabic reader but a name, an address and what somebody
 // typed; what is drawn and what is offered for each state a version can be
-// in; what the route sends for each of its eleven actions and what it
-// answers to each refusal, by name, with none of the database's words in
+// in; what the route sends for each of its eighteen writes, including the six
+// draft edit/removal actions, and what it answers to each refusal, by name, with none of the database's words in
 // the reply; and, in a browser, that a phone 320 wide shows all of it with
 // titles that have no place to break, that one press sends one request, and
 // that a refusal leaves what was typed where it was.
@@ -51,6 +51,8 @@ const R1 = id(701);
 const R2 = id(702);
 const R3 = id(703);
 const SOURCE = id(801);
+const VIDEO_ASSET = id(901);
+const AUDIO_ASSET = id(902);
 const NOBODYS = id(999);
 const TITLE = 'Synthetic course مقرّر اصطناعي';
 
@@ -127,6 +129,11 @@ const fake = createServer(async (req, res) => {
   if (state.down.has(name)) return gateway();
   if (path === '/rest/v1/rpc/has_role') return send(false);
   if (path === '/rest/v1/rpc/notification_badge') return send(0);
+  if (name === 'list_attachable_lesson_media') return send([
+    { asset_id: VIDEO_ASSET, display_name: 'Synthetic video', mime_type: 'video/mp4', master_key: 'must not reach the picker' },
+    { asset_id: AUDIO_ASSET, display_name: 'Synthetic recitation', mime_type: 'audio/mp4', master_bucket: 'private' },
+    { asset_id: id(903), display_name: 'Not media', mime_type: 'application/pdf' },
+  ]);
   const ordered = (rows) => {
     const sorted = [...rows].sort((a, b) => a.position - b.position);
     if (q('order')?.endsWith('.desc')) sorted.reverse();
@@ -164,6 +171,67 @@ const fake = createServer(async (req, res) => {
       return { id: row.id };
     });
   }
+  if (name === 'set_draft_section_title') {
+    return answer(() => {
+      const section = state.sections.find((s) => s.id === payload.p_section_id);
+      if (!section) return false;
+      const changed = section.title !== payload.p_title;
+      section.title = payload.p_title;
+      return changed;
+    });
+  }
+  if (name === 'remove_draft_section') {
+    return answer(() => {
+      const section = state.sections.find((s) => s.id === payload.p_section_id);
+      if (!section || state.lessons.some((l) => l.section_id === section.id)) return false;
+      state.sections = state.sections.filter((s) => s.id !== section.id);
+      state.sections.filter((s) => s.course_version_id === section.course_version_id)
+        .sort((a, b) => a.position - b.position).forEach((s, i) => { s.position = i + 1; });
+      return true;
+    });
+  }
+  if (name === 'set_draft_lesson_title') {
+    return answer(() => {
+      const lesson = state.lessons.find((l) => l.id === payload.p_lesson_id);
+      if (!lesson) return false;
+      const changed = lesson.title !== payload.p_title;
+      lesson.title = payload.p_title;
+      return changed;
+    });
+  }
+  if (name === 'remove_draft_lesson') {
+    return answer(() => {
+      const lesson = state.lessons.find((l) => l.id === payload.p_lesson_id);
+      if (!lesson) return false;
+      if (state.resources.some((r) => r.lesson_id === lesson.id)
+          || state.sources.some((s) => s.lesson_id === lesson.id)
+          || state.transcripts[lesson.id]) return false;
+      state.lessons = state.lessons.filter((l) => l.id !== lesson.id);
+      state.lessons.filter((l) => l.section_id === lesson.section_id)
+        .sort((a, b) => a.position - b.position).forEach((l, i) => { l.position = i + 1; });
+      return true;
+    });
+  }
+  if (name === 'edit_draft_lesson_resource') {
+    return answer(() => {
+      const resource = state.resources.find((r) => r.id === payload.p_resource_id);
+      if (!resource) return false;
+      const changed = resource.display_name !== payload.p_display_name || resource.external_url !== payload.p_external_url;
+      resource.display_name = payload.p_display_name;
+      resource.external_url = payload.p_external_url;
+      return changed;
+    });
+  }
+  if (name === 'remove_draft_lesson_resource') {
+    return answer(() => {
+      const resource = state.resources.find((r) => r.id === payload.p_resource_id);
+      if (!resource || state.sources.some((s) => s.lesson_id === resource.lesson_id && s.resource_id === resource.id)) return false;
+      state.resources = state.resources.filter((r) => r.id !== resource.id);
+      state.resources.filter((r) => r.lesson_id === resource.lesson_id)
+        .sort((a, b) => a.position - b.position).forEach((r, i) => { r.position = i + 1; });
+      return true;
+    });
+  }
   if (name === 'set_lesson_preview') {
     return answer(() => {
       const lesson = state.lessons.find((l) => l.id === payload.p_lesson_id);
@@ -178,6 +246,14 @@ const fake = createServer(async (req, res) => {
     return answer(() => {
       const place = state.resources.filter((r) => r.lesson_id === payload.p_lesson_id).length + 1;
       const row = { id: id(state.made += 1), lesson_id: payload.p_lesson_id, display_name: payload.p_display_name, resource_type: payload.p_resource_type, external_url: payload.p_external_url, media_asset_id: null, access_classification: payload.p_access, position: place };
+      state.resources.push(row);
+      return row.id;
+    });
+  }
+  if (name === 'attach_lesson_media_asset') {
+    return answer(() => {
+      const place = state.resources.filter((r) => r.lesson_id === payload.p_lesson_id).length + 1;
+      const row = { id: id(state.made += 1), lesson_id: payload.p_lesson_id, display_name: payload.p_display_name, resource_type: payload.p_resource_type, external_url: null, media_asset_id: payload.p_asset_id, access_classification: payload.p_access, position: place };
       state.resources.push(row);
       return row.id;
     });
@@ -232,7 +308,7 @@ const fake = createServer(async (req, res) => {
 await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const root = resolve(import.meta.dirname, '..');
 const asked = (name) => calls.filter((c) => c.name === name);
-const WRITES = ['set_lesson_preview', 'add_lesson_resource', 'move_course_content', 'set_course_version_status', 'create_course_version_from', 'save_lesson_transcript', 'add_content_source_for_lesson', 'remove_content_source'];
+const WRITES = ['set_draft_section_title', 'remove_draft_section', 'set_draft_lesson_title', 'remove_draft_lesson', 'edit_draft_lesson_resource', 'remove_draft_lesson_resource', 'set_lesson_preview', 'add_lesson_resource', 'attach_lesson_media_asset', 'move_course_content', 'set_course_version_status', 'create_course_version_from', 'save_lesson_transcript', 'add_content_source_for_lesson', 'remove_content_source'];
 const written = () => calls.filter((c) => WRITES.includes(c.name) || (c.method !== 'GET' && (c.name === 'course_sections' || c.name === 'lessons')));
 
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
@@ -268,6 +344,7 @@ const SAID = {
   title: 'Give a title, in no more than 120 characters.',
   name: 'Give the name learners will see, in no more than 200 characters.',
   link: 'Give a link that begins with https://.',
+  asset: 'That file is not available to add to this lesson. Nothing was changed.',
   sourceTitle: 'Give the source a title, in no more than 300 characters.',
   sourceLink: 'A link to a source begins with https://.',
   transcript: 'A transcript holds no more than 100000 characters.',
@@ -275,10 +352,11 @@ const SAID = {
   empty: 'A version needs at least one lesson before it is sent for review.',
   draftOpen: 'This course already has a draft or a version in review.',
   retired: 'A retired course cannot be given a new version.',
+  dependent: 'Remove attached content, citations, transcripts or assessments first. Nothing was changed.',
   refused: 'It was not recorded.',
   unsure: 'The answer could not be read.',
 };
-const HTTP = { signedOut: 401, notYours: 403, gone: 404, locked: 409, moved: 409, edge: 409, empty: 409, draftOpen: 409, retired: 409, unsure: 502, title: 422, name: 422, link: 422, sourceTitle: 422, sourceLink: 422, transcript: 422, refused: 422 };
+const HTTP = { signedOut: 401, notYours: 403, gone: 404, locked: 409, moved: 409, asset: 409, edge: 409, empty: 409, draftOpen: 409, retired: 409, dependent: 409, unsure: 502, title: 422, name: 422, link: 422, sourceTitle: 422, sourceLink: 422, transcript: 422, refused: 422 };
 
 let browser;
 try {
@@ -332,15 +410,19 @@ try {
       '<section class="tcrs-section tcur" data-tcur="builder" data-tcur-status="draft"><h2>Curriculum</h2><div class="tcur-head"><p class="tcur-version"><strong>Version: 3</strong> <span class="badge neutral">Draft</span></p><div class="tcur-acts"><button type="button" class="btn" data-tcur-act="submit">Send for review</button></div></div>',
       // The site shows no free previews just now: said once, above the sections.
       '<div class="notice warn" data-tcur-previews="off">Free previews are switched off on this site just now. A lesson can still be marked as one; nobody is shown it until they are switched on.</div>',
-      // A section: its number, its title as somebody typed it, and the two arrows named for what they move. The first cannot go up.
-      `<div class="card tcur-section" data-tcur-section="${S1}"><div class="tcur-row"><h3 class="tcur-name"><span class="tcur-no">1.</span> <bdi>Synthetic section one</bdi></h3><span class="tcur-arrows"><button type="button" class="btn secondary" aria-label="Move up: Synthetic section one" data-tcur-act="up" disabled="">${UP}</button><button type="button" class="btn secondary" aria-label="Move down: Synthetic section one" data-tcur-act="down">${DOWN}</button></span></div>`,
+      '<p class="muted tcur-note" data-tcur-remove-hint="true">Only an empty section can be removed. Before removing a lesson, clear its resources, transcript, sources and assessments; learner records also block removal. A resource with citations or saved positions cannot be removed. Its media-library master is kept; nothing else is deleted.</p>',
+      // A section: its number and name, edit/remove actions, and the two arrows named for what they move. The first cannot go up.
+      `<div class="card tcur-section" data-tcur-section="${S1}"><div class="tcur-row"><h3 class="tcur-name"><span class="tcur-no">1.</span> <bdi>Synthetic section one</bdi></h3><button type="button" class="btn ghost" aria-label="Edit: Synthetic section one" data-tcur-act="edit-section">Edit</button><button type="button" class="btn ghost" aria-label="Remove: Synthetic section one" data-tcur-act="remove-section">Remove</button><span class="tcur-arrows"><button type="button" class="btn secondary" aria-label="Move up: Synthetic section one" data-tcur-act="up" disabled="">${UP}</button><button type="button" class="btn secondary" aria-label="Move down: Synthetic section one" data-tcur-act="down">${DOWN}</button></span></div>`,
+      '<button type="button" class="btn ghost" aria-label="Edit: Synthetic lesson one" data-tcur-act="edit-lesson">Edit</button><button type="button" class="btn ghost" aria-label="Remove: Synthetic lesson one" data-tcur-act="remove-lesson">Remove</button>',
+
       // A lesson: the tick that makes it a free preview, how much it holds, and the way to see it as a learner does.
       `<ul class="tcur-lessons"><li data-tcur-lesson="${L1}"><div class="tcur-row"><span class="tcur-name"`,
       '<span class="tcur-no">1.</span> <bdi>Synthetic lesson one</bdi></span>',
       'data-tcur-act="preview"/><span>Free preview</span></label><span class="badge neutral" data-tcur-contents="2">Contents: 2</span><a class="tcur-see"',
       `href="/teach/${COURSE}/preview/${L1}">See it as a learner</a></div>`,
       // What it holds: the kind in the reader's words, the name as typed, and the arrows.
-      `<ul class="tcur-contents"><li class="tcur-row" data-tcur-content="${R1}"><span class="tcur-name">Video · <bdi>Synthetic recording</bdi></span><span class="tcur-arrows"><button type="button" class="btn secondary" aria-label="Move up: Synthetic recording" data-tcur-act="up" disabled="">${UP}</button>`,
+      `<ul class="tcur-contents"><li class="tcur-row" data-tcur-content="${R1}"><span class="tcur-name">Video · <bdi>Synthetic recording</bdi></span><button type="button" class="btn ghost" aria-label="Edit: Synthetic recording" data-tcur-act="edit-content">Edit</button><button type="button" class="btn ghost" aria-label="Remove: Synthetic recording" data-tcur-act="remove-content">Remove</button><span class="tcur-arrows"><button type="button" class="btn secondary" aria-label="Move up: Synthetic recording" data-tcur-act="up" disabled="">${UP}</button>`,
+      'data-tcur-act="edit-content">Edit</button><button type="button" class="btn ghost" aria-label="Remove: Synthetic recording" data-tcur-act="remove-content">Remove</button>',
       `<li class="tcur-row" data-tcur-content="${R2}"><span class="tcur-name">Worksheet · <bdi>Synthetic worksheet</bdi></span>`,
       // The form for another is closed until asked for.
       '<button type="button" class="btn ghost tcur-open" data-tcur-act="open-content">Add content</button>',
@@ -411,7 +493,7 @@ try {
         `href="/teach/${COURSE}/preview/${L2}">See it as a learner</a>`,
       ], 'a published version');
       // Nothing that changes it is drawn, greyed out or not; and nothing is said of a transcript or a source that is not there.
-      lacks(frozen, ['data-tcur-act="up"', 'data-tcur-act="down"', 'data-tcur-act="preview"', 'data-tcur-act="open-content"', 'data-tcur-act="submit"', 'data-tcur-act="reopen"', 'data-tcur-act="ask-unsource"', 'data-tcur-form', '<textarea', '<input', 'data-tcur-transcript="none"', 'data-tcur-sources="0"', 'data-tcur-contents="0"', 'data-tcur-empty'], 'a published version');
+      lacks(frozen, ['data-tcur-act="up"', 'data-tcur-act="down"', 'data-tcur-act="edit-section"', 'data-tcur-act="remove-section"', 'data-tcur-act="edit-lesson"', 'data-tcur-act="remove-lesson"', 'data-tcur-act="edit-content"', 'data-tcur-act="remove-content"', 'data-tcur-act="preview"', 'data-tcur-act="open-content"', 'data-tcur-act="submit"', 'data-tcur-act="reopen"', 'data-tcur-act="ask-unsource"', 'data-tcur-form', '<textarea', '<input', 'data-tcur-transcript="none"', 'data-tcur-sources="0"', 'data-tcur-contents="0"', 'data-tcur-empty'], 'a published version');
       // A lesson is called a free preview only while the site shows them.
       assert.equal(count(frozen, 'data-tcur-preview="true">Free preview</span>'), previews ? 1 : 0);
       assert.equal(count(frozen, 'data-tcur-previews="off"'), previews ? 0 : 1);
@@ -428,7 +510,7 @@ try {
       state = fresh(); state.versions = [{ id: DRAFT, version_number: 3, version_status: status }];
       const other = (await page()).builder;
       has(other, [`data-tcur-status="${status}"><h2>Curriculum</h2><div class="tcur-head"><p class="tcur-version"><strong>Version: 3</strong> <span class="badge neutral">${badge}</span></p>`, `<div class="notice" data-tcur-locked="${status}">${sentence}</div>`], `a version that is ${status}`);
-      lacks(other, ['data-tcur-act="submit"', 'data-tcur-act="newDraft"', 'data-tcur-act="up"', 'data-tcur-form', '<textarea', 'Withdraw'], `a version that is ${status}`);
+      lacks(other, ['data-tcur-act="submit"', 'data-tcur-act="newDraft"', 'data-tcur-act="up"', 'data-tcur-act="edit-section"', 'data-tcur-act="remove-section"', 'data-tcur-act="edit-lesson"', 'data-tcur-act="remove-lesson"', 'data-tcur-act="edit-content"', 'data-tcur-act="remove-content"', 'data-tcur-form', '<textarea', 'Withdraw'], `a version that is ${status}`);
       if (status === 'rejected') has(other, ['<div class="tcur-acts"><button type="button" class="btn" data-tcur-act="reopen">Return to draft</button></div>'], 'a rejected version');
       else lacks(other, ['data-tcur-act="reopen"', '<button'], `a version that is ${status}`);
       clean(other, `a version that is ${status}`);
@@ -539,7 +621,21 @@ try {
     };
     const last = (name, method) => calls.filter((c) => c.name === name && (!method || c.method === method)).at(-1);
 
-    // ---- each of the eleven, done: what is sent to the database, and the name it is answered with.
+    // The picker read exposes only display names, MIME types and IDs, never storage coordinates.
+    state = fresh(); calls.length = 0;
+    const library = await send({ action: 'mediaLibrary' });
+    assert.equal(library.status, 200, library.text);
+    assert.deepEqual(library.json, {
+      ok: true,
+      assets: [
+        { id: VIDEO_ASSET, displayName: 'Synthetic video', mimeType: 'video/mp4' },
+        { id: AUDIO_ASSET, displayName: 'Synthetic recitation', mimeType: 'audio/mp4' },
+      ],
+    });
+    assert.equal(JSON.stringify(library.json).includes('master_key'), false);
+    assert.deepEqual(last('list_attachable_lesson_media').payload, {});
+
+    // ---- each of the eighteen writes, done: what is sent to the database, and the name it is answered with.
     state = fresh(); calls.length = 0;
     await done({ action: 'section', versionId: DRAFT.toUpperCase(), title: '  Synthetic new section  ' }, { note: 'section' }, 'a new section');
     assert.deepEqual(last('course_sections', 'POST').payload, { title: 'Synthetic new section', course_version_id: DRAFT, position: 3 }, 'a section goes to the end of its version, with its title trimmed');
@@ -548,6 +644,37 @@ try {
     assert.deepEqual(last('lessons', 'POST').payload, { title: 'درس اصطناعي', is_preview: true, section_id: S1, position: 3 });
     await done({ action: 'lesson', sectionId: S2, title: 'Synthetic first' }, { note: 'lesson' }, 'a first lesson');
     assert.deepEqual(last('lessons', 'POST').payload, { title: 'Synthetic first', is_preview: false, section_id: S2, position: 1 }, 'a first lesson is first, and is no preview unless it is said to be');
+
+    // The six draft edit/removal actions: each guarded writer gets one checked payload and one named answer.
+    const scratchSection = state.sections.find((s) => s.title === 'Synthetic new section');
+    assert.ok(scratchSection, 'the section used to exercise removals was not added');
+    await done({ action: 'editSection', sectionId: scratchSection.id.toUpperCase(), title: '  Synthetic renamed section  ' }, { note: 'updated' }, 'a section renamed');
+    assert.deepEqual(last('set_draft_section_title').payload, { p_section_id: scratchSection.id, p_title: 'Synthetic renamed section' });
+    await done({ action: 'editSection', sectionId: scratchSection.id, title: 'Synthetic renamed section' }, { note: 'same' }, 'a section left unchanged');
+
+    await done({ action: 'lesson', sectionId: scratchSection.id, title: 'Scratch lesson' }, { note: 'lesson' }, 'a lesson for the removal checks');
+    const scratchLesson = state.lessons.find((l) => l.section_id === scratchSection.id);
+    assert.ok(scratchLesson, 'the lesson used to exercise edits and removals was not added');
+    await done({ action: 'editLesson', lessonId: scratchLesson.id.toUpperCase(), title: '  Synthetic renamed lesson  ' }, { note: 'updated' }, 'a lesson renamed');
+    assert.deepEqual(last('set_draft_lesson_title').payload, { p_lesson_id: scratchLesson.id, p_title: 'Synthetic renamed lesson' });
+    await done({ action: 'editLesson', lessonId: scratchLesson.id, title: 'Synthetic renamed lesson' }, { note: 'same' }, 'a lesson left unchanged');
+
+    await done({ action: 'content', lessonId: scratchLesson.id, kind: 'document', name: 'Scratch reading', link: 'https://media.synthetic.example/scratch' }, { note: 'content' }, 'content for the edit and removal checks');
+    const scratchResource = state.resources.find((r) => r.lesson_id === scratchLesson.id);
+    assert.ok(scratchResource, 'the content used to exercise edits and removals was not added');
+    await done({ action: 'editContent', resourceId: scratchResource.id.toUpperCase(), name: '  Revised reading  ', link: ' https://media.synthetic.example/revised ' }, { note: 'updated' }, 'content renamed and relinked');
+    assert.deepEqual(last('edit_draft_lesson_resource').payload, { p_resource_id: scratchResource.id, p_display_name: 'Revised reading', p_external_url: 'https://media.synthetic.example/revised' });
+    await done({ action: 'removeContent', resourceId: scratchResource.id }, { note: 'removed' }, 'content removed');
+    assert.deepEqual(last('remove_draft_lesson_resource').payload, { p_resource_id: scratchResource.id });
+    await refusedAs({ action: 'removeContent', resourceId: scratchResource.id }, 'gone', 'content removed twice');
+
+    await done({ action: 'removeLesson', lessonId: scratchLesson.id }, { note: 'removed' }, 'an empty lesson removed');
+    assert.deepEqual(last('remove_draft_lesson').payload, { p_lesson_id: scratchLesson.id });
+    await refusedAs({ action: 'removeLesson', lessonId: scratchLesson.id }, 'gone', 'a lesson removed twice');
+    await done({ action: 'removeSection', sectionId: scratchSection.id }, { note: 'removed' }, 'an empty section removed');
+    assert.deepEqual(last('remove_draft_section').payload, { p_section_id: scratchSection.id });
+    await refusedAs({ action: 'removeSection', sectionId: scratchSection.id }, 'gone', 'a section removed twice');
+
     // A title of exactly the limit, counted in characters and not in what a script stores them as.
     await done({ action: 'section', versionId: DRAFT, title: 'ق'.repeat(120) }, { note: 'section' }, 'a title of 120 Arabic letters');
     await done({ action: 'section', versionId: DRAFT, title: '😀'.repeat(120) }, { note: 'section' }, 'a title of 120 characters outside the first plane');
@@ -561,6 +688,11 @@ try {
     assert.deepEqual(last('add_lesson_resource').payload, { p_lesson_id: L1, p_resource_type: 'document', p_external_url: 'https://media.synthetic.example/four', p_display_name: 'Synthetic reading', p_access: 'enrolled' }, 'a content is for enrolled learners unless it is said otherwise');
     await done({ action: 'content', lessonId: L2, kind: 'video', name: 'Synthetic open', link: 'https://media.synthetic.example/five', access: 'public_preview' }, { note: 'content' }, 'a content open to everyone');
     assert.equal(last('add_lesson_resource').payload.p_access, 'public_preview');
+    await done({ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'video', name: 'Synthetic library recording' }, { note: 'content' }, 'a playable library file');
+    assert.deepEqual(last('attach_lesson_media_asset').payload, {
+      p_lesson_id: L1, p_asset_id: VIDEO_ASSET, p_resource_type: 'video',
+      p_display_name: 'Synthetic library recording', p_access: 'enrolled',
+    });
 
     for (const [what, moved, as] of [['section', S1, 'section'], ['lesson', L1, 'lesson'], ['content', R1, 'resource']]) {
       await done({ action: 'move', what, id: moved, direction: 'down' }, { note: 'moved' }, `a ${what} moved`);
@@ -586,15 +718,24 @@ try {
     assert.deepEqual(last('set_course_version_status').payload, { p_version_id: REJECTED, p_new_status: 'draft', p_actor_id: user.id, p_reason: 'Returned to draft' });
     await done({ action: 'newDraft', versionId: PUBLISHED }, { note: 'newDraft', number: 4 }, 'a new draft');
     assert.deepEqual(last('create_course_version_from').payload, { p_source_version_id: PUBLISHED });
-    console.log('Teach curriculum route, done: a section and a lesson at the end of their lists with the title trimmed, 120 letters counted as letters; a preview on, off and unchanged; a content for enrolled learners unless said otherwise; a section, a lesson and a content moved; a transcript saved, saved empty and at exactly its limit; a source with what was left empty sent as nothing; a source removed, and removed twice said as gone; a version sent, returned and copied in the name of whoever is signed in. Each answered by name.');
+    console.log('Teach curriculum route, done: the safe media-library list and attachment beside the retained external URL; six guarded draft edit/removal actions with normalized payloads, no-op renames, position compaction in the stand-in, and repeat removals said as gone; sections and lessons appended with titles trimmed and character limits counted correctly; a preview on, off and unchanged; content for enrolled learners unless said otherwise; each kind of content moved; a transcript saved, saved empty and at exactly its limit; sources added and removed; a version sent, returned and copied in the name of whoever is signed in. All eighteen writes answered by name.');
 
     // ---- refused before anybody is asked: nothing reaches the database.
     const unsent = async (body, code, what) => { state = fresh(); calls.length = 0; await refusedAs(body, code, what); assert.deepEqual(written(), [], `${what}: something was sent`); };
     await unsent({ action: 'section', versionId: DRAFT, title: '   ' }, 'title', 'a section with no title');
     await unsent({ action: 'section', versionId: DRAFT, title: 'x'.repeat(121) }, 'title', 'a section with a title of 121');
     await unsent({ action: 'lesson', sectionId: S1 }, 'title', 'a lesson with no title');
+    await unsent({ action: 'editSection', sectionId: S1, title: '   ' }, 'title', 'a section renamed to nothing');
+    await unsent({ action: 'editLesson', lessonId: L1, title: 'x'.repeat(121) }, 'title', 'a lesson renamed past 120 characters');
+    await unsent({ action: 'removeSection', sectionId: 'not-an-id' }, 'refused', 'a section removed with no UUID');
+    await unsent({ action: 'removeLesson', lessonId: 'not-an-id' }, 'refused', 'a lesson removed with no UUID');
     await unsent({ action: 'content', lessonId: L1, kind: 'video', name: '', link: 'https://media.synthetic.example/a' }, 'name', 'a content with no name');
     await unsent({ action: 'content', lessonId: L1, kind: 'video', name: 'x'.repeat(201), link: 'https://media.synthetic.example/a' }, 'name', 'a content with a name of 201');
+    await unsent({ action: 'editContent', resourceId: R1, name: 'Synthetic', link: 'http://media.synthetic.example/a' }, 'link', 'content relinked to HTTP');
+    await unsent({ action: 'removeContent', resourceId: 'not-an-id' }, 'refused', 'content removed with no UUID');
+    await unsent({ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'document', name: 'Synthetic file' }, 'refused', 'a library asset used as a document');
+    await unsent({ action: 'mediaContent', lessonId: L1, assetId: 'not-an-id', kind: 'video', name: 'Synthetic file' }, 'refused', 'a library asset with no UUID');
+    await unsent({ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'video', name: ' ' }, 'name', 'a library asset with no learner-facing name');
     for (const link of ['', 'http://media.synthetic.example/a', 'https://', 'https://media.synthetic.example/a b', 'javascript:alert(1)', `https://${'a'.repeat(2000)}`]) await unsent({ action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link }, 'link', `a content with the link "${link.slice(0, 40)}"`);
     await unsent({ action: 'transcript', lessonId: L1, text: 'x'.repeat(100001) }, 'transcript', 'a transcript of 100001');
     await unsent({ action: 'source', versionId: DRAFT, lessonId: L1, kind: 'book', title: ' ' }, 'sourceTitle', 'a source with no title');
@@ -638,6 +779,14 @@ try {
     calls.length = 0;
     const out = await send({ action: 'section', versionId: DRAFT, title: 'Synthetic' }, {});
     assert.equal(out.status, 401); assert.deepEqual(out.json, { ok: false, code: 'signedOut', message: SAID.signedOut });
+    assert.deepEqual(written(), []);
+    const listOut = await send({ action: 'mediaLibrary' }, {});
+    assert.equal(listOut.status, 401);
+    assert.equal(asked('list_attachable_lesson_media').length, 0, 'a signed-out picker reached the database');
+    state = fresh(); state.down.add('list_attachable_lesson_media'); calls.length = 0;
+    const listFailed = await send({ action: 'mediaLibrary' });
+    assert.equal(listFailed.status, 502);
+    assert.deepEqual(listFailed.json, { ok: false, assets: [] }, 'an unread library must not look like an empty one');
     assert.deepEqual(written(), []);
     // The address the flag register names for a source is kept and has no rule of its own: it adds one and removes
     // one through this route, with this route's answers, and anything else sent to it is an action it does not have.
@@ -687,12 +836,21 @@ try {
       [{ action: 'move', what: 'section', id: S1, direction: 'down' }, 'move_course_content', refusal(400, '55000', 'only draft course content can be reordered'), 'locked'],
       [{ action: 'move', what: 'section', id: S1, direction: 'up' }, 'move_course_content', refusal(400, '22023', 'content is already at the start of its list'), 'edge'],
       [{ action: 'move', what: 'section', id: S1, direction: 'down' }, 'move_course_content', refusal(400, '22023', 'content is already at the end of its list'), 'edge'],
+      [{ action: 'editSection', sectionId: S1, title: 'Synthetic section' }, 'set_draft_section_title', refusal(400, 'P0002', `section ${S1} not found`), 'gone'],
+      [{ action: 'removeSection', sectionId: S1 }, 'remove_draft_section', refusal(409, '23514', 'section still contains lessons'), 'dependent'],
+      [{ action: 'editLesson', lessonId: L1, title: 'Synthetic lesson' }, 'set_draft_lesson_title', refusal(400, 'P0002', `lesson ${L1} not found`), 'gone'],
+      [{ action: 'removeLesson', lessonId: L1 }, 'remove_draft_lesson', refusal(409, '23514', 'lesson still has attached content, citations, transcript, assessments or learner records'), 'dependent'],
+      [{ action: 'editContent', resourceId: R1, name: 'Synthetic recording', link: 'https://media.synthetic.example/a' }, 'edit_draft_lesson_resource', refusal(409, '23514', 'a media-library resource cannot be changed to an external URL here'), 'asset'],
+      [{ action: 'removeContent', resourceId: R1 }, 'remove_draft_lesson_resource', refusal(409, '23514', 'lesson resource still has citations or saved learner positions'), 'dependent'],
       [{ action: 'preview', lessonId: L1, isPreview: true }, 'set_lesson_preview', refusal(400, '55000', 'preview settings are locked with the course version (D5)'), 'locked'],
       [{ action: 'preview', lessonId: L1, isPreview: true }, 'set_lesson_preview', refusal(403, '42501', 'only the course author may change preview settings'), 'notYours'],
       [{ action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link: 'https://media.synthetic.example/a' }, 'add_lesson_resource', refusal(403, '42501', 'only the author may add content to this lesson'), 'notYours'],
       [{ action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link: 'https://media.synthetic.example/a' }, 'add_lesson_resource', refusal(400, '22023', 'lesson content needs a name learners will see'), 'name'],
       [{ action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link: 'https://media.synthetic.example/a' }, 'add_lesson_resource', refusal(400, '22023', 'lesson content must be served over https, got http://media.synthetic.example/a'), 'link'],
       [{ action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link: 'https://media.synthetic.example/a' }, 'add_lesson_resource', refusal(400, 'P0001', `cannot modify lesson resources of course version ${V}, which is published and therefore locked (D5)`), 'locked'],
+      [{ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'video', name: 'Synthetic' }, 'attach_lesson_media_asset', refusal(400, 'P0002', 'media asset is not available for lesson use'), 'asset'],
+      [{ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'audio', name: 'Synthetic' }, 'attach_lesson_media_asset', refusal(403, '42501', 'only the author may add content to this lesson'), 'notYours'],
+      [{ action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'video', name: 'Synthetic' }, 'attach_lesson_media_asset', refusal(400, '42501', `cannot modify lesson resources of course version ${V}, which is published and therefore locked (D5)`), 'locked'],
       [{ action: 'section', versionId: V, title: 'Synthetic' }, 'course_sections', refusal(400, 'P0001', `cannot modify sections of course version ${V}, which is submitted and therefore locked (D5)`), 'locked'],
       [{ action: 'section', versionId: V, title: 'Synthetic' }, 'course_sections', refusal(403, '42501', 'new row violates row-level security policy for table "course_sections"'), 'notYours'],
       [{ action: 'section', versionId: V, title: 'Synthetic' }, 'course_sections', refusal(409, '23503', 'insert or update on table "course_sections" violates foreign key constraint "course_sections_course_version_id_fkey"'), 'gone'],
@@ -726,8 +884,15 @@ try {
     const SAMPLE = {
       course_sections: { action: 'section', versionId: V, title: 'Synthetic' },
       lessons: { action: 'lesson', sectionId: S1, title: 'Synthetic' },
+      set_draft_section_title: { action: 'editSection', sectionId: S1, title: 'Synthetic' },
+      remove_draft_section: { action: 'removeSection', sectionId: S2 },
+      set_draft_lesson_title: { action: 'editLesson', lessonId: L1, title: 'Synthetic' },
+      remove_draft_lesson: { action: 'removeLesson', lessonId: L1 },
+      edit_draft_lesson_resource: { action: 'editContent', resourceId: R1, name: 'Synthetic', link: 'https://media.synthetic.example/a' },
+      remove_draft_lesson_resource: { action: 'removeContent', resourceId: R1 },
       set_lesson_preview: { action: 'preview', lessonId: L1, isPreview: true },
       add_lesson_resource: { action: 'content', lessonId: L1, kind: 'video', name: 'Synthetic', link: 'https://media.synthetic.example/a' },
+      attach_lesson_media_asset: { action: 'mediaContent', lessonId: L1, assetId: VIDEO_ASSET, kind: 'video', name: 'Synthetic' },
       move_course_content: { action: 'move', what: 'lesson', id: L1, direction: 'down' },
       set_course_version_status: { action: 'submit', versionId: V },
       create_course_version_from: { action: 'newDraft', versionId: PUBLISHED },
@@ -762,7 +927,7 @@ try {
     state = fresh(); state.write.course_sections = [TAKEN, TAKEN, 'ok']; calls.length = 0;
     await refusedAs({ action: 'section', versionId: DRAFT, title: 'Synthetic' }, 'refused', 'a section whose place was taken twice');
     assert.equal(asked('course_sections').filter((c) => c.method === 'POST').length, 2);
-    console.log(`Teach curriculum route, refused by the database: ${CASES.length} sentences of the eight functions, the three lock triggers, a policy and four constraints, each answered by its name and its status with the route’s own English beside it and none of the database’s; a sentence nobody has a name for, a gateway’s page and an answer in no shape, for each of the ten writers; a new draft with no number and a version moved elsewhere than asked, as unsure; a place taken once asked again, and taken twice not a third time.`);
+    console.log(`Teach curriculum route, refused by the database: ${CASES.length} refusal cases across the curriculum writers, including all six draft edit/removal actions, each answered by its name and status with the route’s own English beside it and none of the database’s; a sentence nobody has a name for, a gateway’s page and an answer in no shape, for each of ${Object.keys(SAMPLE).length} write paths; a new draft with no number and a version moved elsewhere than asked, as unsure; a place taken once asked again, and taken twice not a third time.`);
   }
 
   // ----------------------------------------------------------- in a browser
@@ -929,6 +1094,8 @@ try {
       await tab.waitForFunction(() => document.querySelectorAll('[data-tcur-section]').length === 3);
       assert.equal(await form.locator('input[name="title"]').inputValue(), '');
       assert.equal(await builder(tab).locator('[data-tcur-section]').nth(2).locator('h3 bdi').textContent(), 'قسم اصطناعي جديد');
+      const temporarySectionId = await builder(tab).locator('[data-tcur-section]').nth(2).getAttribute('data-tcur-section');
+      assert.ok(temporarySectionId, 'the temporary section has no id');
 
       // Refused by the database: said by name in Arabic where it was asked, and what was typed is still there.
       sent.length = 0;
@@ -1006,6 +1173,38 @@ try {
       await tab.waitForFunction((l) => document.querySelector(`[data-tcur-lesson="${l}"] [data-tcur-contents]`)?.getAttribute('data-tcur-contents') === '3', L1);
       assert.equal(await lesson(tab, L1).locator('[data-tcur-form="content"]').count(), 0);
 
+      // A library read that fails is not an empty library; retrying it reveals only the compatible type.
+      sent.length = 0;
+      await lesson(tab, L1).locator('[data-tcur-act="open-content"]').click();
+      const libraryForm = lesson(tab, L1).locator('[data-tcur-form="content"]');
+      state.down.add('list_attachable_lesson_media');
+      reply = answered(tab); await libraryForm.locator('select[name="source"]').selectOption('library'); await reply;
+      await libraryForm.locator('[role="alert"]').waitFor();
+      assert.equal(await libraryForm.locator('[role="alert"]').textContent(), 'تعذّرت قراءة مكتبة الوسائط. حاول مرة أخرى. Try again');
+      assert.deepEqual(sent, [{ action: 'mediaLibrary' }]);
+      state.down.delete('list_attachable_lesson_media');
+      reply = answered(tab); await libraryForm.locator('[data-tcur-act="retry-library"]').click(); await reply;
+      const media = libraryForm.locator('select[name="mediaFile"]');
+      await media.waitFor();
+      await tab.waitForFunction((selector) => [...document.querySelectorAll(`${selector} option`)].some((option) => option.value !== ''), '[data-tcur-lesson="' + L1 + '"] [data-tcur-form="content"] select[name="mediaFile"]');
+      const optionValues = async () => media.locator('option').evaluateAll((options) => options.map((option) => option.value));
+      assert.deepEqual(await optionValues(), ['', AUDIO_ASSET], 'an audio lesson offered a video asset');
+      await libraryForm.locator('select[name="kind"]').selectOption('video');
+      assert.deepEqual(await optionValues(), ['', VIDEO_ASSET], 'a video lesson offered an audio asset');
+      await libraryForm.locator('select[name="kind"]').selectOption('audio');
+      await media.selectOption(AUDIO_ASSET);
+      assert.equal(await libraryForm.locator('input[name="name"]').inputValue(), 'Synthetic recitation', 'the chosen file did not fill its learner-facing name');
+      await libraryForm.locator('select[name="who"]').selectOption('public_preview');
+      reply = answered(tab); await libraryForm.locator('[data-tcur-act="mediaContent"]').click(); await reply;
+      assert.equal(await doneAt(tab, 'content', `lesson:${L1}`).textContent(), 'أُضيف المحتوى.');
+      assert.deepEqual(sent, [
+        { action: 'mediaLibrary' },
+        { action: 'mediaLibrary' },
+        { action: 'mediaContent', lessonId: L1, assetId: AUDIO_ASSET, kind: 'audio', name: 'Synthetic recitation', access: 'public_preview' },
+      ]);
+      await tab.waitForFunction((l) => document.querySelector(`[data-tcur-lesson="${l}"] [data-tcur-contents]`)?.getAttribute('data-tcur-contents') === '4', L1);
+      assert.equal(await lesson(tab, L1).locator('[data-tcur-form="content"]').count(), 0);
+
       // A transcript: nothing to save until something is typed; saved; and saved empty, which removes it.
       sent.length = 0;
       await lesson(tab, L1).locator('[data-tcur-transcript] summary').click();
@@ -1056,6 +1255,69 @@ try {
       assert.equal(await doneAt(tab, 'sourceGone', `sources:${L1}`).textContent(), 'أُزيل المصدر.');
       assert.deepEqual(sent, [{ action: 'unsource', sourceId: SOURCE }]);
       await tab.waitForFunction((l) => document.querySelector(`[data-tcur-lesson="${l}"] [data-tcur-sources]`)?.getAttribute('data-tcur-sources') === '0', L1);
+
+      // The six new controls, in Arabic: rename a section and a lesson, edit a resource's name and URL, and
+      // confirm removal of an empty resource, lesson and section. The last three each ask first.
+      sent.length = 0;
+      const temporarySection = section(tab, temporarySectionId);
+      await temporarySection.locator('[data-tcur-act="edit-section"]').click();
+      const sectionEditor = temporarySection.locator('[data-tcur-form="edit-section"]');
+      await sectionEditor.locator('input').fill('قسم مُعدَّل');
+      reply = answered(tab); await sectionEditor.locator('button[type="submit"]').click(); await reply;
+      await doneAt(tab, 'updated', `section:${temporarySectionId}`).waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'editSection', sectionId: temporarySectionId, title: 'قسم مُعدَّل' });
+      await tab.waitForFunction(([s, title]) => document.querySelector(`[data-tcur-section="${s}"] h3 bdi`)?.textContent === title, [temporarySectionId, 'قسم مُعدَّل']);
+
+      await temporarySection.locator('[data-tcur-form="lesson"] input[name="title"]').fill('درس مؤقت');
+      reply = answered(tab); await temporarySection.locator('[data-tcur-act="lesson"]').click(); await reply;
+      await doneAt(tab, 'lesson', `section:${temporarySectionId}`).waitFor();
+      const temporaryLessonId = state.lessons.find((l) => l.section_id === temporarySectionId)?.id;
+      assert.ok(temporaryLessonId, 'the temporary lesson was not written');
+      const temporaryLesson = lesson(tab, temporaryLessonId);
+      await temporaryLesson.locator('[data-tcur-act="edit-lesson"]').click();
+      const lessonEditor = temporaryLesson.locator('[data-tcur-form="edit-lesson"]');
+      await lessonEditor.locator('input').fill('درس مُعدَّل');
+      reply = answered(tab); await lessonEditor.locator('button[type="submit"]').click(); await reply;
+      await doneAt(tab, 'updated', `lesson:${temporaryLessonId}`).waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'editLesson', lessonId: temporaryLessonId, title: 'درس مُعدَّل' });
+      await tab.waitForFunction(([l, title]) => document.querySelector(`[data-tcur-lesson="${l}"] .tcur-name bdi`)?.textContent === title, [temporaryLessonId, 'درس مُعدَّل']);
+
+      await temporaryLesson.locator('[data-tcur-act="open-content"]').click();
+      const temporaryContent = temporaryLesson.locator('[data-tcur-form="content"]');
+      await temporaryContent.locator('input[name="name"]').fill('قراءة مؤقتة');
+      await temporaryContent.locator('input[name="link"]').fill('https://media.synthetic.example/temporary');
+      reply = answered(tab); await temporaryContent.locator('[data-tcur-act="content"]').click(); await reply;
+      await doneAt(tab, 'content', `lesson:${temporaryLessonId}`).waitFor();
+      const temporaryResourceId = state.resources.find((r) => r.lesson_id === temporaryLessonId)?.id;
+      assert.ok(temporaryResourceId, 'the temporary resource was not written');
+      const temporaryResource = tab.locator(`[data-tcur-content="${temporaryResourceId}"]`);
+      await temporaryResource.locator('[data-tcur-act="edit-content"]').click();
+      const resourceEditor = temporaryResource.locator('[data-tcur-form="edit-content"]');
+      await resourceEditor.locator('input').nth(0).fill('قراءة مُعدَّلة');
+      await resourceEditor.locator('input').nth(1).fill('https://media.synthetic.example/revised');
+      reply = answered(tab); await resourceEditor.locator('button[type="submit"]').click(); await reply;
+      await doneAt(tab, 'updated', `lesson:${temporaryLessonId}`).waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'editContent', resourceId: temporaryResourceId, name: 'قراءة مُعدَّلة', link: 'https://media.synthetic.example/revised' });
+
+      await temporaryResource.locator('[data-tcur-act="remove-content"]').click();
+      await temporaryResource.locator('[data-tcur-confirm="remove-content"]').waitFor();
+      const beforeCancel = sent.length;
+      await temporaryResource.locator('.tcur-remove-confirm button.ghost').click();
+      assert.equal(sent.length, beforeCancel, 'cancelling a content removal sent it');
+      await temporaryResource.locator('[data-tcur-act="remove-content"]').click();
+      reply = answered(tab); await temporaryResource.locator('[data-tcur-confirm="remove-content"]').click(); await reply;
+      await doneAt(tab, 'removed', `lesson:${temporaryLessonId}`).waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'removeContent', resourceId: temporaryResourceId });
+
+      await temporaryLesson.locator('[data-tcur-act="remove-lesson"]').click();
+      reply = answered(tab); await temporaryLesson.locator('[data-tcur-confirm="remove-lesson"]').click(); await reply;
+      await doneAt(tab, 'removed', `section:${temporarySectionId}`).waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'removeLesson', lessonId: temporaryLessonId });
+      await temporarySection.locator('[data-tcur-act="remove-section"]').click();
+      reply = answered(tab); await temporarySection.locator('[data-tcur-confirm="remove-section"]').click(); await reply;
+      await doneAt(tab, 'removed', 'foot').waitFor();
+      assert.deepEqual(sent.at(-1), { action: 'removeSection', sectionId: temporarySectionId });
+      assert.deepEqual(sent.map((entry) => entry.action), ['editSection', 'lesson', 'editLesson', 'content', 'editContent', 'removeContent', 'removeLesson', 'removeSection']);
       await fits(tab, 'the builder in ar at 320 after everything was done to it');
 
       // Sent for review: said, and the page read again is a version that cannot be changed, with nothing to press.
@@ -1112,7 +1374,7 @@ try {
       assert.deepEqual(errors, []);
       await context.close();
     }
-    console.log('Teach curriculum in a browser: nothing of the builder outside a window of 320 in Arabic or English with titles, names, a source and a transcript that cannot break, in Latin letters and in Arabic ones, with every fold and form open, a source being asked about and a refusal under a lesson, a section and the foot, nor for a published version, nor at 768 or 1280; each arrow 44 by 44; two presses send one request and nothing else can be pressed meanwhile; a section, a lesson, a move, a preview on and off, a content, a transcript saved and removed, a source added and removed, a version sent, returned and copied, each sent as chosen and said by name in Arabic where it was pressed, with the page read again showing it; a refusal by its own check sends nothing, and one from the database or from no answer at all leaves what was typed; a new draft’s number in Persian digits; no dialog of the browser’s, nothing asked of the database from the browser, and no error on the console.');
+    console.log('Teach curriculum in a browser: nothing of the builder outside a window of 320 in Arabic or English with titles, names, a source and a transcript that cannot break, in Latin letters and in Arabic ones, with every fold and form open, a source being asked about and a refusal under a lesson, a section and the foot, nor for a published version, nor at 768 or 1280; each arrow 44 by 44; two presses send one request and nothing else can be pressed meanwhile; all six guarded edit/removal controls are exercised, with three confirmations and a cancelled removal sending nothing; a section, a lesson, a move, a preview on and off, content, a transcript saved and removed, a source added and removed, a version sent, returned and copied, each sent as chosen and said by name in Arabic where it was pressed, with the page read again showing it; a refusal by its own check sends nothing, and one from the database or from no answer at all leaves what was typed; a new draft’s number in Persian digits; no dialog of the browser’s, nothing asked of the database from the browser, and no error on the console.');
   } else {
     console.log('Teach curriculum in a browser: SKIPPED (RESPONSIVE_PLAYWRIGHT and RESPONSIVE_CHROME are not set).');
   }

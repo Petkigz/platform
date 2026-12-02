@@ -1,7 +1,8 @@
 // Real Next /subscriptions page and /api/subscriptions route against an
 // entirely synthetic loopback Auth/REST API. This is not evidence about
 // hosted Supabase, JWT validation, RLS, or the rules inside
-// cancel_subscription() and allocate_subscription_learner(): the stand-in
+// cancel_subscription(), allocate_subscription_learner() and
+// remove_subscription_learner(): the stand-in
 // answers whatever it is asked, and refuses only when this script tells it
 // to. No money exists here.
 //
@@ -10,8 +11,9 @@
 // said as unread at status 200 and is not "no plan" or a broken page; that
 // anything else unread leaves the cards drawn and says part is missing;
 // that what is said about a plan comes from its status and its date and is
-// never the stored word; who is offered for a free place; the name and
-// status the route gives each of the two writers' refusals; that the
+// never the stored word; who is offered for a free place; who can be removed
+// while the paid period is still live; the name and status the route gives
+// each writer's refusals; that the
 // database's own sentences reach nobody; and that an order never paid is
 // cancelled with no reason asked while a paid plan needs one. The expected
 // sentences are typed here rather than imported, so this fails if a
@@ -95,8 +97,8 @@ const fresh = () => ({
   learners: [aisha, bilal, own, spouse],
   // Paths that answer with a database error.
   broken: new Set(),
-  // What each writer answers: 'ok', false (cancel only), or [status, body].
-  cancel: 'ok', allocate: 'ok',
+  // What each writer answers: 'ok', false for idempotent changes, or [status, body].
+  cancel: 'ok', allocate: 'ok', remove: 'ok',
   // How long a writer takes.
   delay: 0,
 });
@@ -142,6 +144,17 @@ const fake = createServer(async (req, res) => {
       send('00000000-0000-4000-8000-000000000001');
     } else { res.writeHead(state.allocate[0]); send(state.allocate[1]); }
   }
+  else if (path === '/rest/v1/rpc/remove_subscription_learner') {
+    if (state.delay) await new Promise((r) => setTimeout(r, state.delay));
+    if (state.remove === 'ok') {
+      const sub = state.subscriptions.find((s) => s.id === payload.p_subscription_id);
+      const allocation = sub?.family_plan_allocations.find((a) =>
+        a.learner_profile_id === payload.p_learner_profile_id && a.status === 'active');
+      if (allocation) allocation.status = 'released';
+      send(Boolean(allocation));
+    } else if (state.remove === false) send(false);
+    else { res.writeHead(state.remove[0]); send(state.remove[1]); }
+  }
   else if (path === '/rest/v1/rpc/cancel_subscription') {
     if (state.delay) await new Promise((r) => setTimeout(r, state.delay));
     if (state.cancel === 'ok') {
@@ -183,7 +196,7 @@ const date = (code, iso) => new Intl.DateTimeFormat(code, { year: 'numeric', mon
 const card = (html, id) => { const from = html.indexOf(`data-sub="${id}"`); assert.ok(from > 0, `no card for ${id}`); return html.slice(from, html.indexOf('</article>', from)); };
 // English a translated page must not hold. (`Basic` and `Plus` are the
 // shelves' names and are marked as English; a plan's own name is its own.)
-const ENGLISH_ONLY = ['VIP package', 'opens the lessons', 'Your plans', 'Each plan', 'could not be read', 'no plan', 'no longer on sale', 'Waiting for payment', 'Runs until', 'Ended', 'Cancelled', 'Paid for', 'Learning on', 'Nobody', 'A learner', 'Add a learner', 'Add to this plan', 'Every place', 'Cancel this', 'Cancelling', 'Why are you', 'Places for', 'What it opens', 'Every course', 'Saving lessons', 'Choose a learner', '(child)', 'Subscriptions', 'My family', '>Plans<', 'In a place', 'comes with', 'Compare the plans', 'Ages ', '· Adult'];
+const ENGLISH_ONLY = ['VIP package', 'opens the lessons', 'Your plans', 'Each plan', 'could not be read', 'no plan', 'no longer on sale', 'Waiting for payment', 'Runs until', 'Ended', 'Cancelled', 'Paid for', 'Learning on', 'Nobody', 'A learner', 'Add a learner', 'Add to this plan', 'Remove ', 'Remove {name} from this plan', 'Remove from plan', 'This ends only the access', 'The plan and its paid-through date do not change', 'This plan is no longer paid through', 'Every place', 'Cancel this', 'Cancelling', 'Why are you', 'Places for', 'What it opens', 'Every course', 'Saving lessons', 'Choose a learner', '(child)', 'Subscriptions', 'My family', '>Plans<', 'In a place', 'comes with', 'Compare the plans', 'Ages ', '· Adult'];
 // What the database calls things. None of it is a sentence.
 const STORED = ['offline_downloads', 'something_new', 'catalogue', 'SYNTHETIC-DATABASE', 'pending', 'past_due', 'trialing', '>active', 'active<', 'cancelled', 'expired', 'released', 'Bilal</bdi>'];
 const PAGE = '/subscriptions';
@@ -293,6 +306,10 @@ try {
     `<label for="sub-add-${RUN}" class="eyebrow">Add a learner</label>`,
     `<option value="" selected="">Choose a learner</option><option value="${BILAL}">\u2068Bilal\u2069 (child) · Ages 11–13</option></select>`,
     '>Add to this plan</button>',
+    `data-sub-remove="${OWN}"`, `data-sub-remove="${AISHA}"`,
+    'Remove <bdi>Aisha</bdi><span class="muted"> · Ages 8–10</span> from this plan',
+    'This ends only the access this plan gives <bdi>Aisha</bdi> now. Their progress and access from other sources stay as they are. The plan and its paid-through date do not change.',
+    '>Remove from plan</button>',
     '<details class="sub-cancel" data-sub-cancel="plan"><summary>Cancel this plan</summary>',
     `Cancelling returns no money and does not end the plan early. Nothing is taken again whether you cancel or not. After cancelling, nobody else can be added to it. This plan is paid for until: <bdi>${later}</bdi>`,
     `<label for="sub-reason-${RUN}" class="eyebrow">Why are you cancelling?</label>`,
@@ -307,10 +324,10 @@ try {
   // Not paid for: no paid period has begun.
   hasNot(wait, ['Paid for from', 'sub-from', '<textarea', 'Why are you cancelling?', 'data-sub-add', 'Cancel this plan'], 'the order waiting');
 
-  // Cancelled after it was paid: what was paid for is still dated, and nothing can be done to it.
+  // Cancelled after it was paid: nobody else can be added, but the allocated learner can still be removed during paid time.
   const stop = card(en, STOP);
-  has(stop, ['data-standing="stopped"', `<p class="sub-standing">Cancelled. Paid for until: <bdi>${later}</bdi></p><p class="muted sub-from">Paid for from: <bdi>${start}</bdi></p>`, '<li>In a place for an adult: A learner whose name is not shown to you</li>'], 'the cancelled plan');
-  hasNot(stop, ['data-sub-plus', 'data-sub-forms', '<button'], 'the cancelled plan');
+  has(stop, ['data-standing="stopped"', `<p class="sub-standing">Cancelled. Paid for until: <bdi>${later}</bdi></p><p class="muted sub-from">Paid for from: <bdi>${start}</bdi></p>`, '<li>In a place for an adult: A learner whose name is not shown to you</li>', `data-sub-remove="${HIDDEN}"`, 'This ends only the access this plan gives <bdi>A learner whose name is not shown to you</bdi> now.'], 'the cancelled plan');
+  hasNot(stop, ['data-sub-plus', 'data-sub-add', 'data-sub-cancel="plan"'], 'the cancelled plan');
 
   // The period is over, whatever the row says.
   const end = card(en, END);
@@ -417,12 +434,16 @@ try {
     '<p class="muted sub-plus" data-sub-plus="true">حفظ الدروس داخل التطبيق لمشاهدتها بلا اتصال متاح مع: <bdi lang="en" dir="ltr">Plus</bdi> <a href="/plans">قارن بين الخطط</a></p>',
     `<option value="${OWN}">Synthetic learner · بالغ</option>`,
     '>أضف إلى هذه الخطة</button>',
+    `إزالة <bdi>Aisha</bdi><span class="muted"> · الأعمار 8–10</span> من هذه الخطة`,
+    'ينتهي الآن فقط الوصول الذي تتيحه هذه الخطة لـ <bdi>Aisha</bdi>. يبقى التقدّم وحق الوصول من المصادر الأخرى كما هما. ولا تتغير حالة الخطة أو تاريخ انتهاء مدتها المدفوعة.',
+    '>إزالة من الخطة</button>',
     '<summary>إلغاء هذه الخطة</summary>',
     `الإلغاء لا يعيد أي مبلغ ولا ينهي الخطة قبل موعدها. لا يُخصم شيء مرة أخرى سواء ألغيت أم لا. بعد الإلغاء لا يمكن إضافة أحد آخر إليها. هذه الخطة مدفوعة حتى: <bdi>${laterAr}</bdi>`,
     'لماذا تلغي؟',
     '<p class="sub-standing">في انتظار الدفع. لم تبدأ بعد.</p>', 'لا أحد يتعلّم على هذه الخطة بعد.',
     'هذا يلغي الطلب قبل دفعه لتتمكّن من البدء من جديد. إذا كان طلب دفع ما زال ينتظر على هاتف، فلا توافق عليه.', '>إلغاء هذا الطلب</button>',
     `<p class="sub-standing">أُلغيت. مدفوعة حتى: <bdi>${laterAr}</bdi></p>`, '<li>في مكان للبالغين: متعلّم لا يظهر لك اسمه</li>',
+    `إزالة <bdi>متعلّم لا يظهر لك اسمه</bdi><span class="muted"> · بالغ</span> من هذه الخطة`,
     `<p class="sub-standing">انتهت في: <bdi>${date('ar', EARLIER)}</bdi></p>`,
     '<p class="sub-standing">أُلغيت قبل أن تُدفع.</p>',
     '<a href="/plans">الخطط</a> · <a href="/family">عائلتي</a>',
@@ -436,7 +457,7 @@ try {
   // A language held for review reads this part in English, and the page says so.
   const ha = await page({ 'accept-language': 'ha' });
   has(ha, ['<div class="page" lang="en" dir="ltr">', '<h1>Your plans</h1>', 'Waiting for payment. It has not started.'], 'the page for a held language');
-  console.log('Subscriptions page in Arabic: every sentence, the two forms’ words and the dates in Arabic with no English and no stored word; a held language reads it in English, marked.');
+  console.log('Subscriptions page in Arabic: every sentence, the add/remove/cancel words and the dates in Arabic with no English and no stored word; a held language reads it in English, marked.');
 
   // ---------------------------------------------------------------- the route
   // Shape first: none of these reaches a writer.
@@ -447,11 +468,13 @@ try {
   expect(await send({ action: 'cancel', subscriptionId: 'sub-1', reason: 'x' }), 400, 'malformed', 'an id that is not one');
   expect(await send({ action: 'allocate', subscriptionId: RUN }), 400, 'malformed', 'nobody to add');
   expect(await send({ action: 'allocate', subscriptionId: RUN, learnerProfileId: 'aisha' }), 400, 'malformed', 'a learner id that is not one');
+  expect(await send({ action: 'remove', subscriptionId: RUN }), 400, 'malformed', 'nobody to remove');
+  expect(await send({ action: 'remove', subscriptionId: RUN, learnerProfileId: 'aisha' }), 400, 'malformed', 'a removal learner id that is not one');
   expect(await send({ action: 'cancel', subscriptionId: RUN, reason: 5 }), 400, 'malformed', 'a reason that is not text');
   expect(await send({ action: 'cancel', subscriptionId: RUN, reason: 'x'.repeat(501) }), 400, 'reason_required', 'a reason too long to keep');
-  assert.equal(rpcs('cancel_subscription').length + rpcs('allocate_subscription_learner').length, 0, 'a request with the wrong shape reached a writer');
+  assert.equal(rpcs('cancel_subscription').length + rpcs('allocate_subscription_learner').length + rpcs('remove_subscription_learner').length, 0, 'a request with the wrong shape reached a writer');
 
-  // Every sentence the two writers, the function and the trigger raise.
+  // Every sentence the writers, the grant helper and the allocation trigger raise.
   const ADD = { action: 'allocate', subscriptionId: RUN, learnerProfileId: BILAL };
   for (const [code, sentence, status, reason] of [
     ['42501', 'sign in to allocate a learner', 401, 'not_signed_in'],
@@ -476,6 +499,30 @@ try {
   let answer = await send(ADD);
   assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, changed: true });
   assert.deepEqual(rpcs('allocate_subscription_learner').map((c) => c.payload), [{ p_subscription_id: RUN, p_learner_profile_id: BILAL }]);
+  state = fresh();
+
+  // Removing one learner is separate from cancelling the plan, and uses the
+  // paid-through period rather than the full-refund path.
+  const REMOVE = { action: 'remove', subscriptionId: RUN, learnerProfileId: AISHA };
+  for (const [code, sentence, status, reason] of [
+    ['42501', 'sign in to remove a learner', 401, 'not_signed_in'],
+    ['P0002', `subscription ${RUN} not found`, 403, 'not_yours'],
+    ['42501', 'you are not a member of this billing account', 403, 'not_yours'],
+    ['23514', 'that subscription is not paid through', 409, 'not_running'],
+    ['XX000', DATABASE_SENTENCE, 500, 'refused'],
+  ]) {
+    state.remove = refusal(400, code, sentence);
+    expect(await send(REMOVE), status, reason, sentence);
+  }
+  state.remove = noAnswer;
+  expect(await send(REMOVE), 502, 'unconfirmed', 'no answer from the removal writer');
+  state.remove = false;
+  answer = await send(REMOVE);
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, changed: false });
+  state = fresh(); calls.length = 0;
+  answer = await send(REMOVE);
+  assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, changed: true });
+  assert.deepEqual(rpcs('remove_subscription_learner').map((c) => c.payload), [{ p_subscription_id: RUN, p_learner_profile_id: AISHA }]);
   state = fresh();
 
   const STOPPING = { action: 'cancel', subscriptionId: RUN, reason: '  SYNTHETIC reason for leaving  ' };
@@ -519,7 +566,7 @@ try {
   assert.equal(answer.status, 200); assert.deepEqual(answer.json, { ok: true, changed: true });
   assert.deepEqual(rpcs('cancel_subscription').map((c) => c.payload), [{ p_subscription_id: WAIT, p_reason: UNPAID }]);
   state = fresh();
-  console.log('Subscriptions route: signed out and seven wrong shapes reach no writer; each of the writers’ twelve sentences answered by name and status with nothing of the database’s in the reply; an unnamed refusal 500, no answer 502; already cancelled is a success that changed nothing; an unpaid order is cancelled with no reason asked and a paid plan is not.');
+  console.log('Subscriptions route: signed out and wrong shapes reach no writer; every named refusal from add, remove and cancel has its own status and reply; an unnamed refusal 500, no answer 502; removal and cancellation repeat safely; an unpaid order is cancelled with no reason asked and a paid plan is not.');
 
   // ----------------------------------------------------------- in a browser
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
@@ -622,6 +669,31 @@ try {
       assert.equal(await add.count(), 0);
       state.delay = 0;
 
+      // A learner's access can be removed without ending the paid plan. The
+      // confirmation says progress and other access stay, and a stale period
+      // is refused by name before the button is usable again.
+      const standingBeforeRemoval = await running.locator('.sub-standing').first().textContent();
+      let removeDetails = running.locator(`[data-sub-remove="${AISHA}"]`);
+      await removeDetails.locator('summary').click();
+      await removeDetails.getByText('ينتهي الآن فقط الوصول الذي تتيحه هذه الخطة لـ Aisha. يبقى التقدّم وحق الوصول من المصادر الأخرى كما هما. ولا تتغير حالة الخطة أو تاريخ انتهاء مدتها المدفوعة.').waitFor();
+      state.remove = refusal(400, '23514', 'that subscription is not paid through');
+      await removeDetails.locator('[data-sub-remove-button]').click();
+      await alert('انتهت المدة المدفوعة لهذه الخطة، لذلك لا يمكن إزالة متعلّم منها.');
+      state.remove = 'ok'; sent.length = 0; calls.length = 0;
+      removeDetails = running.locator(`[data-sub-remove="${AISHA}"]`);
+      await removeDetails.locator('summary').click();
+      await removeDetails.locator('[data-sub-remove-button]').click();
+      await removeDetails.waitFor({ state: 'detached' });
+      assert.deepEqual(sent, [{ subscriptionId: RUN, action: 'remove', learnerProfileId: AISHA }]);
+      assert.equal(await running.locator('[data-sub-learners] li').count(), 2, 'removal changed the wrong learner list');
+      await running.locator('[data-sub-learners] li').filter({ hasText: 'Synthetic learner' }).waitFor();
+      await running.locator('[data-sub-learners] li').filter({ hasText: 'Bilal' }).waitFor();
+      assert.equal(await running.locator('[data-sub-learners] li').filter({ hasText: 'Aisha' }).count(), 0);
+      assert.equal(await running.locator('[data-sub-cancel="plan"]').count(), 1, 'removing a learner cancelled the whole plan');
+      assert.equal(await running.getAttribute('data-standing'), 'running', 'removing a learner changed the plan status');
+      assert.equal(await running.locator('.sub-standing').first().textContent(), standingBeforeRemoval,
+        'removing a learner changed the plan’s paid-through date');
+
       // The order that was never paid: one press, no question, and the card says so.
       const waiting = tab.locator(`[data-sub="${WAIT}"]`);
       sent.length = 0; calls.length = 0;
@@ -651,15 +723,17 @@ try {
       await stopIt.click();
       await running.getByText('أُلغيت. مدفوعة حتى:').waitFor();
       assert.deepEqual(sent, [{ subscriptionId: RUN, action: 'cancel', reason: 'SYNTHETIC سبب' }]);
-      // Cancelled: nobody else can be added, and nothing is left to press.
-      assert.equal(await running.locator('button').count(), 0);
-      assert.equal(await running.locator('summary').count(), 0);
+      // Cancelled: nobody else can be added or cancel again, while per-learner removal remains available through paid time.
+      assert.equal(await running.locator('[data-sub-add]').count(), 0, 'a cancelled plan still offers another learner');
+      assert.equal(await running.locator('[data-sub-cancel="plan"]').count(), 0, 'a cancelled plan still offers cancellation');
+      assert.equal(await running.locator('[data-sub-remove-button]').count(), 2, 'paid-through learners cannot be removed after cancellation');
+      assert.equal(await running.locator('summary').count(), 2, 'only the per-learner removal disclosures should remain');
       assert.ok(await fits(tab));
       await shot(tab, 'subscriptions-ar-390-cancelled');
       assert.deepEqual(errors, []);
       await context.close();
     }
-    console.log('Subscription forms in Arabic at 390: nobody chosen and no reason written each said without a request; six refusals said in Arabic with nothing of the database’s; a place taken first reads the page again; pressed twice, one request; an unpaid order cancelled with one press; a paid plan cancelled with the subscriber’s words, after which nothing is left to press.');
+    console.log('Subscription forms in Arabic at 390: nobody chosen and no reason written each said without a request; six refusals said in Arabic with nothing of the database’s; a place taken first reads the page again; pressed twice, one request; an unpaid order cancelled with one press; a paid plan cancelled with the subscriber’s words, after which only paid-through per-learner removal remains available.');
   }
   console.log('Subscriptions HTTP smoke passed. Not real Auth, RLS or the writers’ own rules; no money.');
 } catch (e) { console.error(seen.logs.slice(-4000)); throw e; }

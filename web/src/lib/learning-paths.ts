@@ -1,9 +1,24 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type PathAudience = 'child' | 'adult' | 'both';
+export type LearnerAudience = Exclude<PathAudience, 'both'>;
 export type LearningPathActionResult = { ok: true; id: string } | { ok: false; message: string };
 
 export type PathCourseProgress = { status: string; percentComplete: number };
+
+export type LearningPathForProgress = {
+  id: string;
+  title: string;
+  slug: string;
+  audience: PathAudience;
+  items: { courseId: string; required: boolean }[];
+};
+
+export type LearningPathProgress = Omit<LearningPathForProgress, 'items'> & {
+  requiredCount: number;
+  completedRequired: number;
+  percentComplete: number;
+};
 
 /** Aggregate only required courses; optional courses never block pathway completion. */
 export function summarizeLearningPathProgress(
@@ -27,6 +42,24 @@ export function summarizeLearningPathProgress(
     completedRequired,
     percentComplete: Math.round(percent / required.length),
   };
+}
+
+/** Summarize published paths intended for one learner type. */
+export function summarizeLearningPathsProgress(
+  paths: readonly LearningPathForProgress[],
+  courses: ReadonlyMap<string, PathCourseProgress>,
+  learnerAudience: LearnerAudience,
+): LearningPathProgress[] {
+  return paths
+    .filter((path) => path.audience === 'both' || path.audience === learnerAudience)
+    .map((path) => ({
+      id: path.id,
+      title: path.title,
+      slug: path.slug,
+      audience: path.audience,
+      ...summarizeLearningPathProgress(path.items, courses),
+    }))
+    .filter((path) => path.requiredCount > 0);
 }
 
 export function validatePath(title: string, slug: string, audience: string): LearningPathActionResult {

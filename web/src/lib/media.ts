@@ -26,10 +26,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
  *     exists and its digest matches.
  *
  * So an upload reaches `pending` and stops there until something trustworthy
- * says otherwise. `attachMediaAsset()` therefore refuses anything that is not
- * `available`, because the database does not: nothing in the schema stops a
- * pending asset from being attached, and a lesson pointing at a file that was
- * never uploaded is worse than a lesson with no file.
+ * says otherwise. Lesson-library choices go through database RPCs that list only
+ * available, type-matched assets with an available learner rendition and attach
+ * under the course-version lock. A direct row insert is guarded by the same
+ * eligibility and playback rules.
  */
 
 export type MediaUploadTarget = {
@@ -240,25 +240,60 @@ export async function fetchMediaAssets(
   });
 }
 
+/** A picker-safe asset: the database has already checked ownership, availability and library eligibility. */
+export type LibraryMediaAsset = { id: string; displayName: string; mimeType: string };
+export type LibraryMediaKind = 'video' | 'audio';
+
+const LIBRARY_ASSET_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
+
+/** Parse the safe, picker-shaped result; reject bad ids, object coordinates or a non-media MIME. */
+export function parseAttachableMediaAssets(raw: unknown): LibraryMediaAsset[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((value) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+    const row = value as Record<string, unknown>;
+    const id = typeof row.asset_id === 'string' ? row.asset_id : typeof row.id === 'string' ? row.id : '';
+    const displayName = typeof row.display_name === 'string'
+      ? row.display_name.trim()
+      : typeof row.displayName === 'string' ? row.displayName.trim() : '';
+    const mimeType = typeof row.mime_type === 'string'
+      ? row.mime_type.trim().toLowerCase()
+      : typeof row.mimeType === 'string' ? row.mimeType.trim().toLowerCase() : '';
+    if (!LIBRARY_ASSET_ID.test(id) || !displayName || (!mimeType.startsWith('video/') && !mimeType.startsWith('audio/'))) return [];
+    return [{ id: id.toLowerCase(), displayName, mimeType }];
+  });
+}
+
+/** The database's picker RPC returns names and MIME types, never storage coordinates. */
+export async function fetchAttachableMediaAssets(client: SupabaseClient): Promise<LibraryMediaAsset[]> {
+  const { data, error } = await client.rpc('list_attachable_lesson_media', {});
+  if (error) throw new Error(error.message);
+  if (!Array.isArray(data)) throw new Error('The attachable media list was not a list.');
+  return parseAttachableMediaAssets(data);
+}
+
+/** A library choice must match the learner resource's actual media kind. */
+export function compatibleLibraryAssets(
+  assets: readonly LibraryMediaAsset[],
+  kind: LibraryMediaKind,
+): LibraryMediaAsset[] {
+  const prefix = `${kind}/`;
+  return assets.filter((asset) => asset.mimeType.trim().toLowerCase().startsWith(prefix));
+}
+
 export type AttachMediaInput = {
   lessonId: string;
   assetId: string;
   name: string;
-  resourceType?: 'video' | 'audio' | 'document' | 'worksheet' | 'other';
+  resourceType?: LibraryMediaKind;
+  access?: 'enrolled' | 'public_preview';
 };
 
 export type AttachMediaResult =
   | { ok: true }
   | { ok: false; message: string };
 
-/**
- * Attach an uploaded file to a lesson.
- *
- * The status check lives here and not in the database: nothing in the schema
- * stops a `pending` asset from being attached. Without this, a teacher could
- * attach a file whose upload never completed, and the learner would get a
- * lesson with a dead source.
- */
+/** Use the same atomic, authoritative writer as the curriculum route. */
 export async function attachMediaAsset(
   client: SupabaseClient,
   input: AttachMediaInput,
@@ -267,62 +302,29 @@ export async function attachMediaAsset(
   if (!input.assetId) return { ok: false, message: 'Pick a file to attach.' };
 
   const name = input.name.trim();
-  if (name.length === 0)
-    return { ok: false, message: 'Give it a name learners will see.' };
-  if (name.length > 200)
-    return { ok: false, message: 'Keep the name under 200 characters.' };
+  if (name.length === 0) return { ok: false, message: 'Give it a name learners will see.' };
+  if (name.length > 200) return { ok: false, message: 'Keep the name under 200 characters.' };
 
-  const { data, error } = await client
-    .from('media_assets')
-    .select('status')
-    .eq('id', input.assetId)
-    .maybeSingle();
-
-  if (error) return { ok: false, message: error.message };
-
-  if (!data) return { ok: false, message: 'That file is not one of yours.' };
-
-  const status = String(data.status);
-  if (status !== 'available') {
-    return {
-      ok: false,
-      message:
-        status === 'pending'
-          ? 'That upload has not been confirmed yet, so there is nothing to attach.'
-          : status === 'quarantined'
-            ? 'That upload was quarantined and cannot be used.'
-            : 'That upload has been deleted.',
-    };
-  }
-
-  // lesson_resources has no RPC for the media path: it is a plain insert under
-  // the authorship policy, with the single-source CHECK enforcing that exactly
-  // one of media_asset_id and external_url is set.
-  const { error: insertError } = await client.from('lesson_resources').insert({
-    lesson_id: input.lessonId,
-    resource_type: input.resourceType ?? 'video',
-    media_asset_id: input.assetId,
-    display_name: name,
-    access_classification: 'enrolled',
+  const { data, error } = await client.rpc('attach_lesson_media_asset', {
+    p_lesson_id: input.lessonId,
+    p_asset_id: input.assetId,
+    p_resource_type: input.resourceType ?? 'video',
+    p_display_name: name,
+    p_access: input.access ?? 'enrolled',
   });
-
-  if (insertError) {
-    const m = insertError.message;
-    if (/locked \(D5\)/i.test(m))
-      return {
-        ok: false,
-        message:
-          'That version is published and frozen. Create a new version to change it.',
-      };
-    if (/row-level security/i.test(m))
-      return { ok: false, message: 'Only the author can change this lesson.' };
-    if (/single_source/i.test(m))
-      return { ok: false, message: 'A resource is either a file or a link, not both.' };
-    if (/position/i.test(m))
-      return { ok: false, message: 'That lesson already has content at this position.' };
-    return { ok: false, message: m };
+  if (error) {
+    if (/media asset is not available for lesson use|coursework cannot be taught from/i.test(error.message)) {
+      return { ok: false, message: 'That file is not available to add to this lesson.' };
+    }
+    if (/locked \(D5\)/i.test(error.message)) {
+      return { ok: false, message: 'That version is published and frozen. Create a new version to change it.' };
+    }
+    if (/only the author/i.test(error.message)) return { ok: false, message: 'Only the author can change this lesson.' };
+    return { ok: false, message: error.message };
   }
-
+  if (typeof data !== 'string' || data.length === 0) {
+    return { ok: false, message: 'The database did not confirm that the file was attached.' };
+  }
   return { ok: true };
 }
 

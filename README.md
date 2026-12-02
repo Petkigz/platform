@@ -8,7 +8,7 @@ Global Islamic e-learning platform for children and adults.
 |---|---|
 | `NEXT.md` | The one current milestone, and a **half-built ledger** — what exists, what does not, and which decision each piece waits on. Read this first. |
 | `DECISIONS.md` | What is settled, and the nine irreversible decisions |
-| `ROADMAP.md` | All 53 tasks with completion gates |
+| `ROADMAP.md` | All 59 tasks with completion gates |
 | `IRREVERSIBLE.md` | The nine decisions that are expensive to reverse |
 | `FLAGS.md` | Every feature, behind a flag, with its precondition |
 | `SCREENS.md` | 53 distinct screens; 12 ready to design |
@@ -624,7 +624,7 @@ direct PostgREST call is refused while the flag is off. Ownership is taken from
 the session, not the request body, and the row must point at an enrolment the
 caller may act for whose pinned version actually contains that lesson — a note
 cannot be attached to a version the learner never accessed. Transcripts, which
-the old flag description bundled in, are not built and are no longer claimed.
+the old flag description bundled in, are a separate built feature: the notes/bookmarks flag gates only those two kinds of private study data, while transcripts remain limited to readers entitled or otherwise authorized to read them.
 
 A teacher marking a written answer can say something as well as award a number.
 Feedback is written in the same statement as the mark, inside the window the
@@ -700,9 +700,13 @@ prices. Activation refuses a plan version with no entitlement or no live price.
 The customer path is now wired too: `/plans` starts a pending order from the
 server-resolved price and selected learner; only payment confirmation activates
 the subscription and grants time-bounded access. `/subscriptions` allocates
-additional household learners and cancels with a reason; cancellation keeps
-already-paid access through the period end. Live provider credentials and
-renewal processing remain separate preconditions (P12).
+additional household learners, lets a billing-account member remove one learner
+during the paid-through period, and cancels with a reason. Removal releases only
+that learner's slot and revokes only this subscription's grants; course progress,
+other access sources, the subscription status and its paid-through date remain
+unchanged. Full-plan refunds remain a separate operation. Cancelling the plan
+itself keeps already-paid access through the period end. Live provider
+credentials and renewal processing remain separate preconditions (P12).
 
 The teacher revenue share is configurable from the admin dashboard by a
 finance or platform admin, with a required written reason and audit entry. It
@@ -717,7 +721,11 @@ uniform-or-per-teacher terms are still open.
 Finance can record and review dispute cases from `/admin/disputes`. Amounts
 must match the internal transaction's currency and not exceed its value; status
 changes require notes and follow a fixed review path. This is an internal case
-log, not a provider evidence submission.
+log, not a provider evidence submission. The payer-facing `/billing` statement
+shows confirmed charges and completed refunds by account and currency, with
+pending refunds and disputes separate from money moved. It does not expose the
+staff-only `financial_transactions` ledger. A dispute outcome does not post a
+chargeback there; no chargeback-outcome writer exists yet.
 
 Teachers can curate ordered learning paths in `/teach/paths`. Publishing
 requires at least one active course with a published version; changes to

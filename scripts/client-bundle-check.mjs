@@ -457,6 +457,16 @@ for (const [file, key] of [
   ['tasg.ts', 'tasg.revHint'],
   ['tasg.ts', 'tasg.markHint'],
   ['tasg.ts', 'tasg.eMoved'],
+  // The teacher's live-classes page (2026-12-01) draws these words on the
+  // server and hands the forms only their language's copy. No translation
+  // sentence from the new part belongs in what the browser downloads.
+  ['tliv.ts', 'tliv.lede'],
+  ['tliv.ts', 'tliv.unread'],
+  ['tliv.ts', 'tliv.cancelWarn'],
+  ['tliv.ts', 'tliv.audienceLimit'],
+  ['tliv.ts', 'tliv.recordingHelp'],
+  ['tliv.ts', 'tliv.removeWarning'],
+  ['tliv.ts', 'tliv.eNoRecording'],
 ]) {
   const path = join(messages, file);
   if (!existsSync(path)) fail(`${relative(root, path)} is missing; this check reads its sentences from it.`);

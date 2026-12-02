@@ -3190,6 +3190,8 @@ p.support-small { margin: 0; }
 .tcur .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
 .tcur .badge { max-width: 100%; white-space: normal; }
 .tcur-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tcur-library-error { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-library-error > span { min-width: 0; }
 .tcur-section { margin-bottom: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .tcur-section > * { margin: 0; min-width: 0; }
 .tcur-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
@@ -3198,6 +3200,9 @@ p.support-small { margin: 0; }
 .tcur-arrows { display: inline-flex; gap: 0.25rem; flex: none; }
 .tcur-arrows > .btn { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem; display: inline-flex; align-items: center; justify-content: center; }
 .tcur-arrows svg { flex: none; }
+.tcur-inline-edit { flex: 1 1 100%; width: min(100%, 40rem); margin-top: 0.15rem; }
+.tcur-remove-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; min-width: 0; }
+.tcur-remove-confirm > span:first-child { flex: 1 1 100%; min-width: 0; }
 .tcur-facts { font-size: 0.85rem; margin-top: 0.35rem; }
 .tcur-tick { display: inline-flex; gap: 0.35rem; align-items: baseline; margin: 0; font-weight: 400; min-width: 0; }
 .tcur-tick > input { width: auto; padding: 0; margin: 0; flex: none; }
@@ -3281,6 +3286,106 @@ p.support-small { margin: 0; }
 .tros-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
 .tros-row > .tros-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
 .tros-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* A teacher's live classes for one course (/teach/[courseId]/live): the room
+   schedule, the people a cancellation would reach, and a teacher-only
+   recording. The list and every form stay one column on a phone; names,
+   addresses and translated button text may break rather than widening it. */
+.tliv-page > h1, .tliv-page > .lede, .tliv-page > .eyebrow { overflow-wrap: anywhere; }
+.tliv-page > .notice, .tliv-page > .empty { max-width: 50rem; overflow-wrap: anywhere; }
+.tliv-page > .notice { margin-block: 0 1rem; }
+.tliv-receipt { border-inline-start-width: 4px; }
+.tliv-page .notice > p { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+.tliv-page .notice > :last-child { margin-block-end: 0; }
+.tliv-page > .tliv-section { margin-block: 1rem 0; max-width: 56rem; min-width: 0; }
+.tliv-section > h2:first-child { margin-block: 0 0.75rem; overflow-wrap: anywhere; }
+.tliv-page > .tliv-section > :last-child { margin-block-end: 0; }
+.tliv-form, .tliv-grid, .tliv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; max-width: 100%; }
+.tliv-form { max-width: 48rem; }
+.tliv-grid > *, .tliv-stack > * { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.tliv-grid > label, .tliv-stack > label { font-size: 0.88rem; font-weight: 600; }
+.tliv-grid input, .tliv-grid textarea, .tliv-stack input, .tliv-stack textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.tliv-grid input, .tliv-stack input { min-height: 2.75rem; }
+.tliv-grid textarea, .tliv-stack textarea { resize: vertical; }
+.tliv-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; }
+.tliv-fields > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; min-width: 0; }
+.tliv-fields label { font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+.tliv-number { max-width: 10rem !important; }
+.tliv-zone { direction: ltr; text-align: start; }
+.tliv-hint, .tliv-note { margin: 0; max-width: 72ch; overflow-wrap: anywhere; }
+.tliv-form > .notice { margin: 0; }
+.tliv-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; }
+.tliv-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.7rem 1rem;
+  min-width: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border-soft);
+  overflow-wrap: anywhere;
+}
+.tliv-item:first-child { border-top: 0; padding-top: 0; }
+.tliv-item-main { flex: 1 1 18rem; min-width: 0; max-width: 100%; }
+.tliv-item-main > * { min-width: 0; max-width: 100%; }
+.tliv-heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.65rem; min-width: 0; }
+.tliv-item-main h3 { flex: 1 1 10rem; min-width: 0; margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.tliv-status { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tliv-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.45rem; margin: 0.3rem 0 0; min-width: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
+.tliv-facts > * { min-width: 0; overflow-wrap: anywhere; }
+.tliv-written { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.45rem 0 0; }
+.tliv-cancelled { overflow-wrap: anywhere; }
+.tliv-actions { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-width: 0; max-width: 100%; }
+.tliv-page .btn, .tliv-inline-form .btn {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tliv-page .btn.tiny { min-height: 2.75rem; }
+.tliv-actions > a.btn, .tliv-actions > button.btn { flex: 0 1 auto; }
+.tliv-actions > a.btn { min-width: 0; }
+.tliv-inline-form {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.tliv-stack { gap: 0.55rem; }
+.tliv-stack > h3 { font-size: 1rem; }
+.tliv-stack > .notice { margin: 0; }
+.tliv-stack > .muted { font-size: 0.85rem; }
+.tliv-check { display: flex; align-items: flex-start; gap: 0.55rem; min-width: 0; font-weight: 400 !important; }
+.tliv-check > input[type="checkbox"] { width: auto; min-height: auto; flex: none; margin-block-start: 0.2rem; }
+.tliv-recording-control { display: grid; gap: 0.55rem; min-width: 0; max-width: 100%; }
+.tliv-result { min-width: 0; max-width: 100%; padding-inline-start: 0.65rem; border-inline-start: 3px solid var(--green-600); overflow-wrap: anywhere; }
+.tliv-result > p { margin: 0.15rem 0; }
+.tliv-recording-badge { display: inline-flex; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tliv-foot { margin-block: 1.5rem 0; overflow-wrap: anywhere; }
+.tliv-page :is(input, textarea, button, a) { min-width: 0; }
+.tliv-page input[type="date"], .tliv-page input[type="time"] { width: 100%; max-width: 100%; }
+.tliv-item:has([data-tliv-form]) > .tliv-actions { flex-basis: 100%; }
+@media (min-width: 42rem) {
+  .tliv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tliv-item:not(:has([data-tliv-form])) { flex-wrap: nowrap; justify-content: space-between; }
+  .tliv-item:not(:has([data-tliv-form])) > .tliv-actions { flex: 0 1 auto; justify-content: flex-end; }
+  .tliv-item:has([data-tliv-form]) > .tliv-item-main { flex: 1 1 100%; }
+}
 
 /* A teacher's assignments for one course (/teach/[courseId]/assignments):
    nothing in it is wider than the window, with a title, a file's name or a

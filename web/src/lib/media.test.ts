@@ -3,8 +3,12 @@ import test from 'node:test';
 
 import {
   MAX_UPLOAD_BYTES,
+  attachMediaAsset,
+  compatibleLibraryAssets,
   describeQuotaRefusal,
+  fetchAttachableMediaAssets,
   formatBytes,
+  parseAttachableMediaAssets,
   parseUploadAllowance,
   validateRegisterUpload,
 } from './media.ts';
@@ -162,6 +166,68 @@ function stubRpc(result: { data?: unknown; error?: { message: string } } = { dat
 }
 
 const assetId = '4f30fd1d-6f2c-4c1e-9a5b-0d2f6c8a1b23';
+const videoAssetId = '5f30fd1d-6f2c-4c1e-9a5b-0d2f6c8a1b23';
+
+test('the curriculum picker reads only a safe list of named audio and video files', async () => {
+  const { client, calls } = stubRpc({
+    data: [
+      { asset_id: assetId, display_name: 'Recitation', mime_type: ' AUDIO/MP4 ' },
+      { asset_id: videoAssetId, display_name: 'Lesson', mime_type: 'video/mp4', master_key: 'never returned' },
+      { asset_id: 'doc-1', display_name: 'Worksheet', mime_type: 'application/pdf' },
+      { asset_id: 'blank-1', display_name: '  ', mime_type: 'audio/mpeg' },
+      null,
+    ],
+  });
+  const assets = await fetchAttachableMediaAssets(client);
+  assert.deepEqual(assets, [
+    { id: assetId, displayName: 'Recitation', mimeType: 'audio/mp4' },
+    { id: videoAssetId, displayName: 'Lesson', mimeType: 'video/mp4' },
+  ]);
+  assert.deepEqual(calls, [{ fn: 'list_attachable_lesson_media', args: {} }]);
+  assert.deepEqual(compatibleLibraryAssets(assets, 'audio'), [assets[0]]);
+  assert.deepEqual(compatibleLibraryAssets(assets, 'video'), [assets[1]]);
+});
+
+test('the client parser accepts the picker API shape and discards malformed rows', () => {
+  assert.deepEqual(parseAttachableMediaAssets([
+    { id: assetId, displayName: 'Audio', mimeType: 'Audio/MP4' },
+    { id: '', displayName: 'No id', mimeType: 'video/mp4' },
+    { id: 'x', displayName: 'Bad id', mimeType: 'video/mp4' },
+    { id: videoAssetId, displayName: 'No type', mimeType: 'application/pdf' },
+    { id: videoAssetId, displayName: '   ', mimeType: 'video/mp4' },
+  ]), [{ id: assetId, displayName: 'Audio', mimeType: 'audio/mp4' }]);
+});
+
+test('the legacy media helper delegates to the same atomic attachment RPC', async () => {
+  const { client, calls } = stubRpc({ data: 'a1000000-0000-4000-8000-000000000007' });
+  assert.deepEqual(await attachMediaAsset(client, {
+    lessonId: 'b0000000-0000-4000-8000-000000000002',
+    assetId,
+    name: '  Recitation  ',
+    resourceType: 'audio',
+    access: 'public_preview',
+  }), { ok: true });
+  assert.deepEqual(calls, [{
+    fn: 'attach_lesson_media_asset',
+    args: {
+      p_lesson_id: 'b0000000-0000-4000-8000-000000000002',
+      p_asset_id: assetId,
+      p_resource_type: 'audio',
+      p_display_name: 'Recitation',
+      p_access: 'public_preview',
+    },
+  }]);
+
+  const rejected = stubRpc({ error: { message: 'media asset is not available for lesson use' } });
+  assert.deepEqual(await attachMediaAsset(rejected.client, {
+    lessonId: 'b0000000-0000-4000-8000-000000000002', assetId, name: 'Recitation',
+  }), { ok: false, message: 'That file is not available to add to this lesson.' });
+  const invalid = stubRpc({ data: null });
+  assert.equal((await attachMediaAsset(invalid.client, {
+    lessonId: 'b0000000-0000-4000-8000-000000000002', assetId, name: '   ',
+  })).ok, false);
+  assert.equal(invalid.calls.length, 0, 'a missing name reached the database');
+});
 
 test('quarantining sends the reason, trimmed, to the function that requires it', async () => {
   const { client, calls } = stubRpc();

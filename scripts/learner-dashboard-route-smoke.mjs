@@ -14,18 +14,45 @@ const token = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ sub: user.id, 
 const session = { access_token: token, refresh_token: 'fake-refresh', token_type: 'bearer', expires_in: 3600, expires_at: exp, user };
 const cookie = `sb-127-auth-token=base64-${encode(session)}`;
 const rows = [
-  { id: 'own-enrolment', status: 'active', enrolled_at: '2026-01-01T00:00:00Z', learner_profile_id: 'own', course_version_id: 'v1', learner_profiles: { display_name: 'Adult', learner_type: 'adult' }, courses: { title: 'Synthetic adult course', slug: 'adult-course' }, course_versions: { version_number: 1, language: 'en' } },
-  { id: 'child-enrolment', status: 'active', enrolled_at: '2026-01-01T00:00:00Z', learner_profile_id: 'child', course_version_id: 'v2', learner_profiles: { display_name: 'Synthetic child', learner_type: 'child' }, courses: { title: 'Synthetic child course', slug: 'child-course' }, course_versions: { version_number: 2, language: 'en' } },
+  { id: 'own-enrolment', status: 'active', enrolled_at: '2026-01-01T00:00:00Z', learner_profile_id: 'own', course_id: 'adult-course-id', course_version_id: 'v1', learner_profiles: { display_name: 'Adult', learner_type: 'adult' }, courses: { title: 'Synthetic adult course', slug: 'adult-course' }, course_versions: { version_number: 1, language: 'en' } },
+  { id: 'child-enrolment', status: 'active', enrolled_at: '2026-01-01T00:00:00Z', learner_profile_id: 'child', course_id: 'child-course-id', course_version_id: 'v2', learner_profiles: { display_name: 'Synthetic child', learner_type: 'child' }, courses: { title: 'Synthetic child course', slug: 'child-course' }, course_versions: { version_number: 2, language: 'en' } },
+];
+const pathRows = [
+  {
+    id: 'adult-path', title: 'Synthetic adult pathway', slug: 'synthetic-adult-pathway', audience: 'adult',
+    learning_path_items: [{ required: true, courses: { id: 'adult-course-id', status: 'active' } }],
+  },
+  {
+    id: 'shared-path', title: 'Synthetic shared pathway', slug: 'synthetic-shared-pathway', audience: 'both',
+    learning_path_items: [
+      { required: true, courses: { id: 'adult-course-id', status: 'active' } },
+      { required: true, courses: { id: 'child-course-id', status: 'active' } },
+      { required: false, courses: { id: 'child-course-id', status: 'active' } },
+    ],
+  },
+  {
+    id: 'child-path', title: 'Synthetic child-only pathway', slug: 'synthetic-child-pathway', audience: 'child',
+    learning_path_items: [{ required: true, courses: { id: 'child-course-id', status: 'active' } }],
+  },
 ];
 let enabled = false; let flagOutage = false; let profileOutage = false; let newcomer = false;
+let ownLearnerId = 'own'; let ownLearnerType = 'adult'; let childEnrolmentStatus = 'active';
 // Off for the original three states, which pin that an empty outline makes no
 // carry-on card; on for the language checks, which need the card to read.
 let outline = false;
-const sections = [{ course_version_id: 'v1', id: 's1', title: 'Synthetic section', position: 1, lessons: [
-  { id: 'l1', title: 'Synthetic lesson one', position: 1 }, { id: 'l2', title: 'Synthetic lesson two', position: 2 }, { id: 'l3', title: 'Synthetic lesson three', position: 3 }] }];
+const sections = [
+  { course_version_id: 'v1', id: 's1', title: 'Synthetic section', position: 1, lessons: [
+    { id: 'l1', title: 'Synthetic lesson one', position: 1 }, { id: 'l2', title: 'Synthetic lesson two', position: 2 }, { id: 'l3', title: 'Synthetic lesson three', position: 3 }] },
+  { course_version_id: 'v2', id: 's2', title: 'Synthetic child section', position: 1, lessons: [
+    { id: 'child-l1', title: 'Synthetic child lesson one', position: 1 }, { id: 'child-l2', title: 'Synthetic child lesson two', position: 2 }] },
+];
 const progress = [
   { course_enrolment_id: 'own-enrolment', lesson_id: 'l1', status: 'completed', last_seen_at: '2026-01-02T00:00:00Z' },
-  { course_enrolment_id: 'own-enrolment', lesson_id: 'l2', status: 'in_progress', last_seen_at: '2026-01-03T00:00:00Z' }];
+  { course_enrolment_id: 'own-enrolment', lesson_id: 'l2', status: 'in_progress', last_seen_at: '2026-01-03T00:00:00Z' },
+  // The child is warmer than the adult. If the carry-on is not narrowed to the
+  // signed-in learner, this would put the child's course above the adult's.
+  { course_enrolment_id: 'child-enrolment', lesson_id: 'child-l1', status: 'completed', last_seen_at: '2026-01-05T00:00:00Z' },
+];
 let active = 0; let maximum = 0; const calls = [];
 const fake = createServer(async (req, res) => {
   res.setHeader('content-type', 'application/json');
@@ -51,12 +78,13 @@ const fake = createServer(async (req, res) => {
   await new Promise((r) => setTimeout(r, 40));
   if (path === '/rest/v1/rpc/setting_bool') {
     if (flagOutage) { res.writeHead(503); res.end('{"message":"simulated outage"}'); }
-    else res.end(JSON.stringify(enabled && ['learning.progress', 'companion.calculated_prayer_times'].includes(payload.p_key)));
+    else res.end(JSON.stringify(enabled && ['learning.progress', 'learning.paths', 'companion.calculated_prayer_times'].includes(payload.p_key)));
   } else if (path === '/rest/v1/user_profiles') {
     if (profileOutage) { res.writeHead(503); res.end('{"message":"simulated profile failure"}'); }
     else res.end(JSON.stringify([{ display_name: 'Synthetic learner' }]));
-  } else if (path === '/rest/v1/learner_profiles') res.end(JSON.stringify(newcomer ? [] : [{ id: 'own' }]));
-  else if (path === '/rest/v1/course_enrolments') res.end(JSON.stringify(newcomer ? [] : rows));
+  } else if (path === '/rest/v1/learner_profiles') res.end(JSON.stringify(newcomer ? [] : [{ id: ownLearnerId, learner_type: ownLearnerType }]));
+  else if (path === '/rest/v1/course_enrolments') res.end(JSON.stringify(newcomer ? [] : rows.map((row) => row.id === 'child-enrolment' ? { ...row, status: childEnrolmentStatus } : row)));
+  else if (path === '/rest/v1/learning_paths') res.end(JSON.stringify(pathRows));
   else if (path === '/rest/v1/course_wishlist') { res.setHeader('content-range', '*/0'); res.end(); }
   else if (path === '/rest/v1/rpc/enrolment_progress_summary') {
     res.end(JSON.stringify({ lessons_total: 4, lessons_done: payload.p_enrolment_id === 'own-enrolment' ? 1 : 0, percent_complete: payload.p_enrolment_id === 'own-enrolment' ? 25 : 0 }));
@@ -84,6 +112,7 @@ try {
     next.once('exit', (code) => { clearTimeout(timeout); reject(new Error(`Next exited ${code}\n${logs}`)); });
   });
   const request = (headers = {}) => fetch(`http://localhost:${port}/learn`, { headers, redirect: 'manual', signal: AbortSignal.timeout(30000) });
+  const pathSection = (html) => html.match(/<section[^>]*data-learning-paths[\s\S]*?<\/section>/)?.[0] ?? '';
   const anonymous = await request();
   assert.equal(anonymous.status, 307);
   const redirect = new URL(anonymous.headers.get('location'), `http://localhost:${port}`);
@@ -97,6 +126,17 @@ try {
     assert.match(html, /Synthetic child/); assert.match(html, /Me/);
     assert.equal(html.includes('aria-label="Synthetic adult course progress"'), state === 'on');
     assert.equal(html.includes('Open prayer times'), state === 'on');
+    assert.equal(html.includes('Synthetic adult pathway'), state === 'on');
+    assert.equal(html.includes('Synthetic shared pathway'), state === 'on');
+    assert.equal(html.includes('Synthetic child-only pathway'), false, `${state}: an adult saw a child-only path`);
+    assert.equal(calls.some((c) => c.path === '/rest/v1/learning_paths'), state === 'on');
+    if (state === 'on') {
+      const pathCard = pathSection(html);
+      assert.ok(pathCard, 'the enabled dashboard did not render path progress');
+      assert.match(pathCard, /Required courses completed: 0 of 1[\s\S]*?Completed: 25%/);
+      assert.match(pathCard, /Required courses completed: 0 of 2[\s\S]*?Completed: 13%/);
+      assert.doesNotMatch(pathCard, /Completed: 63%/, 'a child course was counted in the adult’s shared-path progress');
+    }
     assert.equal(html.includes('Could not load your profile.'), state === 'outage');
     assert.equal(calls.filter((c) => c.path === '/rest/v1/rpc/enrolment_progress_summary').length, 2);
     assert.equal(calls.some((c) => c.path === '/rest/v1/rpc/my_live_sessions'), false);
@@ -118,20 +158,24 @@ try {
   const page = async (headers) => { const response = await request({ cookie, ...headers }); assert.equal(response.status, 200); return response.text(); };
 
   const english = await page({ 'accept-language': 'en' });
-  for (const sentence of ['Assalamu alaikum, Synthetic learner', 'Signed in as ', 'Learning shortcuts', 'Account settings', 'Saved courses', 'On this device', 'Ask about a lesson', 'Sign out', 'Your courses', 'In progress', '1 of 4 lessons · 25%', '0 of 4 lessons · 0%', 'Start course', 'Carry on where you stopped', 'Continue lesson 2', 'Lesson 2 of 3', 'Synthetic lesson two', 'Browse the catalogue']) {
+  for (const sentence of ['Assalamu alaikum, Synthetic learner', 'Signed in as ', 'Learning shortcuts', 'Account settings', 'Saved courses', 'On this device', 'Ask about a lesson', 'Sign out', 'Your courses', 'In progress', '1 of 4 lessons · 25%', '0 of 4 lessons · 0%', 'Start course', 'Carry on where you stopped', 'Continue lesson 2', 'Lesson 2 of 3', 'Synthetic lesson two', 'Learning paths', 'Synthetic adult pathway', 'Synthetic shared pathway', 'Required courses completed: 0 of 1', 'Completed: 25%', 'Required courses completed: 0 of 2', 'Completed: 13%', 'Browse the catalogue']) {
     assert.ok(english.includes(sentence), `English dashboard lost "${sentence}"`);
   }
   assert.equal(wrapper(english), '', 'an English page marks its own dashboard as a different language');
+  const carryOn = english.match(/<div class="card carry-on">[\s\S]*?<\/div><\/div>/)?.[0] ?? '';
+  assert.ok(carryOn, 'the warmer own course did not produce a carry-on card');
+  assert.match(carryOn, /href="\/learn\/own-enrolment\/lesson\/l2"/);
+  assert.doesNotMatch(carryOn, /href="\/learn\/child-enrolment/, 'the child’s warmer course became the adult’s carry-on');
   assert.match(english, /<bdi dir="ltr">probe@example\.invalid<\/bdi>/);
 
   const two = digits('ar', 2); const three = digits('ar', 3);
   const arabic = await page({ 'accept-language': 'ar' });
   assert.match(root(arabic), /lang="ar"/); assert.match(root(arabic), /dir="rtl"/);
   assert.equal(wrapper(arabic), '', 'the Arabic dashboard is Arabic and needs no wrapper');
-  for (const sentence of ['السلام عليكم، Synthetic learner', 'تم تسجيل الدخول باسم ', 'aria-label="اختصارات التعلّم"', 'إعدادات الحساب', 'الدورات المحفوظة', 'على هذا الجهاز', 'السؤال عن درس', 'تسجيل الخروج', 'دوراتك', 'قيد التقدّم', `الدروس: ${digits('ar', 1)} من ${digits('ar', 4)} · ${digits('ar', 25)}%`, 'بدء الدورة', 'aria-label="التقدّم في Synthetic adult course"', 'المتابعة من حيث توقفت', `متابعة الدرس ${two}`, `الدرس ${two} من ${three}`, 'Synthetic lesson two', 'Synthetic section', 'أنا']) {
+  for (const sentence of ['السلام عليكم، Synthetic learner', 'تم تسجيل الدخول باسم ', 'aria-label="اختصارات التعلّم"', 'إعدادات الحساب', 'الدورات المحفوظة', 'على هذا الجهاز', 'السؤال عن درس', 'تسجيل الخروج', 'دوراتك', 'قيد التقدّم', `الدروس: ${digits('ar', 1)} من ${digits('ar', 4)} · ${digits('ar', 25)}%`, 'بدء الدورة', 'aria-label="التقدّم في Synthetic adult course"', 'المتابعة من حيث توقفت', `متابعة الدرس ${two}`, `الدرس ${two} من ${three}`, 'Synthetic lesson two', 'Synthetic section', 'مسارات التعلّم', 'Synthetic adult pathway', 'Synthetic shared pathway', `الدورات الإلزامية المكتملة: ${digits('ar', 0)} من ${digits('ar', 1)}`, 'المكتمل: 25', `الدورات الإلزامية المكتملة: ${digits('ar', 0)} من ${digits('ar', 2)}`, 'المكتمل: 13', 'أنا']) {
     assert.ok(arabic.includes(sentence), `Arabic dashboard lacks "${sentence}"`);
   }
-  for (const sentence of ['Your courses', 'Signed in as', 'Learning shortcuts', 'Account settings', 'In progress', 'Start course', 'Continue lesson', 'Carry on where', 'Lesson 2 of 3', 'of 4 lessons', '{']) {
+  for (const sentence of ['Your courses', 'Signed in as', 'Learning shortcuts', 'Account settings', 'In progress', 'Start course', 'Continue lesson', 'Carry on where', 'Lesson 2 of 3', 'of 4 lessons', 'Learning paths', 'Required courses completed', 'Completed:', '{']) {
     assert.ok(!arabic.slice(arabic.indexOf('learner-dashboard'), arabic.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g, '').includes(sentence), `Arabic dashboard still says "${sentence}"`);
   }
   // The address keeps its own direction inside the Arabic sentence.
@@ -140,16 +184,30 @@ try {
   // The reader's own choice from /language outranks the device.
   const french = await page({ 'accept-language': 'ar', cookie: `${cookie}; ayahspring_locale=fr` });
   assert.match(root(french), /lang="fr"/);
-  for (const sentence of ['Assalamou alaykoum, Synthetic learner', 'Vos cours', 'Reprenez là où vous en étiez', 'Continuer la leçon 2', 'Leçon 2 sur 3', '1 sur 4 leçons · 25 %']) {
+  for (const sentence of ['Assalamou alaykoum, Synthetic learner', 'Vos cours', 'Reprenez là où vous en étiez', 'Continuer la leçon 2', 'Leçon 2 sur 3', '1 sur 4 leçons · 25 %', 'Parcours d’apprentissage', 'Synthetic adult pathway', 'Synthetic shared pathway', 'Cours obligatoires terminés : 0 sur 1', 'Terminé : 25', 'Cours obligatoires terminés : 0 sur 2', 'Terminé : 13']) {
     assert.ok(french.includes(sentence), `French dashboard lacks "${sentence}"`);
   }
+
+  // Child progress can be complete and warmer than the adult's; it must not
+  // change the adult's shared-path summary. When the signed-in profile is the
+  // child, the audience-matched child path and that child's completion appear.
+  childEnrolmentStatus = 'completed';
+  const adultWithCompletedChild = pathSection(await page({ 'accept-language': 'en' }));
+  assert.match(adultWithCompletedChild, /Required courses completed: 0 of 2[\s\S]*?Completed: 13%/);
+  assert.doesNotMatch(adultWithCompletedChild, /Completed: 63%/);
+  ownLearnerId = 'child'; ownLearnerType = 'child';
+  const childOwn = pathSection(await page({ 'accept-language': 'en' }));
+  assert.match(childOwn, /Synthetic child-only pathway/);
+  assert.doesNotMatch(childOwn, /Synthetic adult pathway/);
+  assert.match(childOwn, /Required courses completed: 1 of 1[\s\S]*?Completed: 100%/);
+  ownLearnerId = 'own'; ownLearnerType = 'adult'; childEnrolmentStatus = 'active';
 
   // Hausa has its companion text held, so this screen was not written for it:
   // Hausa frame, English dashboard, and the dashboard says it is English.
   const hausa = await page({ 'accept-language': 'ha' });
   assert.match(root(hausa), /lang="ha"/);
   assert.equal(wrapper(hausa), ' lang="en" dir="ltr"');
-  for (const sentence of ['Your courses', 'Carry on where you stopped', 'Lesson 2 of 3', '1 of 4 lessons · 25%', 'Open prayer times']) assert.ok(hausa.includes(sentence), `Hausa reader's dashboard lacks English "${sentence}"`);
+  for (const sentence of ['Your courses', 'Carry on where you stopped', 'Lesson 2 of 3', '1 of 4 lessons · 25%', 'Learning paths', 'Synthetic adult pathway', 'Open prayer times']) assert.ok(hausa.includes(sentence), `Hausa reader's dashboard lacks English "${sentence}"`);
 
   // Pashto is right-to-left with the same hold: the English must not inherit it.
   const pashto = await page({ 'accept-language': 'ps' });
@@ -161,8 +219,10 @@ try {
   // a language that has no dashboard of its own.
   newcomer = true;
   {
+    calls.length = 0;
     const inner = (html) => html.slice(html.indexOf('learner-empty'), html.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g, '');
     const en = inner(await page({ 'accept-language': 'en' }));
+    assert.equal(calls.some((call) => call.path === '/rest/v1/learning_paths'), false, 'a new account without a learner profile queried path progress');
     for (const sentence of ['Enrolling needs a learner profile, and this account does not have one yet.', 'Learn on this account', 'A course is always for a named learner. This makes you one on this account.']) assert.ok(en.includes(sentence), `English prompt lost "${sentence}"`);
     assert.equal(en.includes('lang="en"'), false);
     const ar = inner(await page({ 'accept-language': 'ar' }));

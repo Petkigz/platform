@@ -8,8 +8,10 @@ import { fill, formatNumber } from '@/lib/i18n/format';
 import type { LocaleCode } from '@/lib/i18n/locales';
 import type { AuthoredLesson, AuthoredSection, AuthoredVersion } from '@/lib/authoring';
 import type { LessonSource } from '@/lib/provenance';
+import { compatibleLibraryAssets, parseAttachableMediaAssets, type LibraryMediaAsset } from '@/lib/media';
 import {
   CONTENT_KINDS,
+  MEDIA_CONTENT_KINDS,
   NAME_MAX,
   SOURCE_FIELD_MAX,
   SOURCE_KINDS,
@@ -19,7 +21,14 @@ import {
   TITLE_MAX,
   TRANSCRIPT_MAX,
   checkContent,
+  checkEditContent,
+  checkLibraryContent,
   checkLesson,
+  checkRemoveContent,
+  checkRemoveLesson,
+  checkRemoveSection,
+  checkRenameLesson,
+  checkRenameSection,
   checkSection,
   checkSource,
   checkTranscript,
@@ -143,6 +152,154 @@ function Arrows({ edit, at, what, id, title, first, last }: {
 
 /** What a button says: its own words, or that its request is on its way. */
 const saying = (edit: Edit, at: string, words: string) => (edit.busy === at ? edit.words.saving : words);
+
+/** Edit one existing section or lesson title through its guarded draft writer. */
+function RenameControl({ edit, at, what, id, initial }: {
+  edit: Edit; at: string; what: 'section' | 'lesson'; id: string; initial: string;
+}) {
+  const fieldId = useId();
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState(initial);
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    if (what === 'section') {
+      const payload = { action: 'editSection', sectionId: id, title };
+      const outcome = await edit.run(at, payload, checkRenameSection(payload));
+      if (outcome?.ok) { setTitle(title.trim()); setOpen(false); }
+    } else {
+      const payload = { action: 'editLesson', lessonId: id, title };
+      const outcome = await edit.run(at, payload, checkRenameLesson(payload));
+      if (outcome?.ok) { setTitle(title.trim()); setOpen(false); }
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className="btn ghost"
+        aria-label={`${edit.words.edit}: ${initial}`}
+        data-tcur-act={`edit-${what}`}
+        disabled={edit.busy !== null}
+        onClick={() => { setTitle(initial); setOpen(true); }}
+      >{edit.words.edit}</button>
+    );
+  }
+
+  return (
+    <form onSubmit={save} className="tcur-form tcur-inline-edit" data-tcur-form={`edit-${what}`}>
+      <label htmlFor={fieldId}>{edit.words.edit} · <bdi>{initial}</bdi></label>
+      <input id={fieldId} aria-label={`${edit.words.edit}: ${initial}`} value={title} onChange={(event) => setTitle(event.target.value)} maxLength={TITLE_MAX} dir="auto" />
+      <div className="tcur-acts">
+        <button type="submit" className="btn secondary" disabled={edit.busy !== null}>{saying(edit, at, edit.words.save)}</button>
+        <button type="button" className="btn ghost" disabled={edit.busy !== null} onClick={() => setOpen(false)}>{edit.words.cancel}</button>
+      </div>
+    </form>
+  );
+}
+
+type RemovalKind = 'section' | 'lesson' | 'content';
+
+/** Ask for confirmation, then let the database refuse anything with dependants. */
+function RemoveControl({ edit, at, what, id, label }: {
+  edit: Edit; at: string; what: RemovalKind; id: string; label: string;
+}) {
+  const [confirm, setConfirm] = useState(false);
+
+  async function remove() {
+    if (what === 'section') {
+      const payload = { action: 'removeSection', sectionId: id };
+      const outcome = await edit.run(at, payload, checkRemoveSection(payload));
+      if (outcome?.ok) setConfirm(false);
+    } else if (what === 'lesson') {
+      const payload = { action: 'removeLesson', lessonId: id };
+      const outcome = await edit.run(at, payload, checkRemoveLesson(payload));
+      if (outcome?.ok) setConfirm(false);
+    } else {
+      const payload = { action: 'removeContent', resourceId: id };
+      const outcome = await edit.run(at, payload, checkRemoveContent(payload));
+      if (outcome?.ok) setConfirm(false);
+    }
+  }
+
+  if (!confirm) {
+    return (
+      <button
+        type="button"
+        className="btn ghost"
+        aria-label={`${edit.words.sources.remove}: ${label}`}
+        data-tcur-act={`remove-${what}`}
+        disabled={edit.busy !== null}
+        onClick={() => setConfirm(true)}
+      >{edit.words.sources.remove}</button>
+    );
+  }
+
+  return (
+    <span className="tcur-remove-confirm" role="group" aria-label={edit.words.sources.sure}>
+      <span>{edit.words.sources.sure}</span>
+      <button type="button" className="btn secondary" data-tcur-confirm={`remove-${what}`} disabled={edit.busy !== null} onClick={() => void remove()}>
+        {saying(edit, at, edit.words.sources.remove)}
+      </button>
+      <button type="button" className="btn ghost" disabled={edit.busy !== null} onClick={() => setConfirm(false)}>{edit.words.cancel}</button>
+    </span>
+  );
+}
+
+/** Edit only a resource's learner-visible name and external URL; library identity, kind and access stay fixed. */
+function ResourceEditor({ edit, resource, at }: {
+  edit: Edit; resource: AuthoredLesson['resources'][number]; at: string;
+}) {
+  const id = useId();
+  const w = edit.words.content;
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState(resource.resourceName);
+  const [link, setLink] = useState(resource.externalUrl ?? '');
+  const libraryAsset = resource.mediaAssetId !== null;
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    const payload = { action: 'editContent', resourceId: resource.id, name, link: libraryAsset ? null : link };
+    const outcome = await edit.run(at, payload, checkEditContent(payload));
+    if (outcome?.ok) {
+      setName(name.trim());
+      setLink(link.trim());
+      setOpen(false);
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className="btn ghost"
+        aria-label={`${edit.words.edit}: ${resource.resourceName}`}
+        data-tcur-act="edit-content"
+        disabled={edit.busy !== null}
+        onClick={() => { setName(resource.resourceName); setLink(resource.externalUrl ?? ''); setOpen(true); }}
+      >{edit.words.edit}</button>
+    );
+  }
+
+  return (
+    <form onSubmit={save} className="tcur-form tcur-inline-edit" data-tcur-form="edit-content">
+      <label htmlFor={`${id}-name`}>{w.name}</label>
+      <input id={`${id}-name`} value={name} onChange={(event) => setName(event.target.value)} maxLength={NAME_MAX} dir="auto" />
+      {!libraryAsset && (
+        <>
+          <label htmlFor={`${id}-link`}>{w.link}</label>
+          <input id={`${id}-link`} value={link} onChange={(event) => setLink(event.target.value)} inputMode="url" dir="ltr" placeholder="https://" aria-describedby={`${id}-hint`} />
+          <p className="muted" id={`${id}-hint`}>{w.linkHint}</p>
+        </>
+      )}
+      <div className="tcur-acts">
+        <button type="submit" className="btn secondary" disabled={edit.busy !== null}>{saying(edit, at, edit.words.save)}</button>
+        <button type="button" className="btn ghost" disabled={edit.busy !== null} onClick={() => setOpen(false)}>{edit.words.cancel}</button>
+      </div>
+    </form>
+  );
+}
 
 /** A lesson's transcript: read on a version that is frozen, written on a draft. */
 function Transcript({ edit, lesson, initial, editable }: { edit: Edit; lesson: AuthoredLesson; initial: string; editable: boolean }) {
@@ -282,15 +439,62 @@ function Sources({ edit, versionId, lesson, sources, editable }: {
   );
 }
 
-/** The form that gives a lesson something to hold. Closed until asked for, so that a long course is not a wall of forms. */
+/** A lesson's content: an existing library file or the existing external-link path. */
 function ContentForm({ edit, lesson, at }: { edit: Edit; lesson: AuthoredLesson; at: string }) {
   const id = useId();
   const w = edit.words.content;
   const [open, setOpen] = useState(false);
+  const [source, setSource] = useState<'external' | 'library'>('external');
   const [kind, setKind] = useState<ContentKind>('video');
   const [name, setName] = useState('');
   const [link, setLink] = useState('');
   const [access, setAccess] = useState<ContentAccess>('enrolled');
+  const [assetId, setAssetId] = useState('');
+  const [libraryAssets, setLibraryAssets] = useState<LibraryMediaAsset[] | null>(null);
+  const [libraryLoading, setLibraryLoading] = useState(false);
+  const [libraryFailed, setLibraryFailed] = useState(false);
+  const libraryRequest = useRef(false);
+
+  const mediaOptions = kind === 'video' || kind === 'audio'
+    ? compatibleLibraryAssets(libraryAssets ?? [], kind)
+    : [];
+
+  async function readLibrary(retry = false) {
+    if (libraryRequest.current || (!retry && libraryAssets !== null)) return;
+    libraryRequest.current = true;
+    setLibraryLoading(true);
+    setLibraryFailed(false);
+    try {
+      const response = await fetch('/api/teach/curriculum', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'mediaLibrary' }),
+      });
+      const raw: unknown = await response.json().catch(() => null);
+      if (response.ok && raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        const reply = raw as { ok?: unknown; assets?: unknown };
+        if (reply.ok === true && Array.isArray(reply.assets)) {
+          setLibraryAssets(parseAttachableMediaAssets(reply.assets));
+          return;
+        }
+      }
+      setLibraryFailed(true);
+    } catch {
+      setLibraryFailed(true);
+    } finally {
+      libraryRequest.current = false;
+      setLibraryLoading(false);
+    }
+  }
+
+  function chooseSource(value: 'external' | 'library') {
+    setSource(value);
+    setAssetId('');
+    if (value === 'library') {
+      if (kind !== 'video' && kind !== 'audio') setKind('video');
+      void readLibrary();
+    }
+  }
 
   if (!open) {
     return (
@@ -301,7 +505,20 @@ function ContentForm({ edit, lesson, at }: { edit: Edit; lesson: AuthoredLesson;
   async function add(event: React.FormEvent) {
     event.preventDefault();
     // Only a lesson anybody may open can hold something anybody may open.
-    const payload = { action: 'content', lessonId: lesson.id, kind, name, link, access: lesson.isPreview ? access : 'enrolled' };
+    const who = lesson.isPreview ? access : 'enrolled';
+    if (source === 'library') {
+      const payload = { action: 'mediaContent', lessonId: lesson.id, assetId, kind, name, access: who };
+      const outcome = await edit.run(at, payload, checkLibraryContent(payload));
+      if (outcome?.ok) {
+        setName('');
+        setAssetId('');
+        setAccess('enrolled');
+        setOpen(false);
+      }
+      return;
+    }
+
+    const payload = { action: 'content', lessonId: lesson.id, kind, name, link, access: who };
     const outcome = await edit.run(at, payload, checkContent(payload));
     if (outcome?.ok) {
       setName('');
@@ -313,46 +530,107 @@ function ContentForm({ edit, lesson, at }: { edit: Edit; lesson: AuthoredLesson;
 
   return (
     <form onSubmit={add} className="tcur-form" data-tcur-form="content">
-      <label htmlFor={`${id}-kind`}>{w.kind}</label>
-      <select id={`${id}-kind`} value={kind} onChange={(event) => setKind(event.target.value as ContentKind)}>
-        {CONTENT_KINDS.map((value) => <option key={value} value={value}>{edit.words.kinds[value]}</option>)}
+      <label htmlFor={`${id}-source`}>{w.source}</label>
+      <select
+        id={`${id}-source`}
+        name="source"
+        value={source}
+        onChange={(event) => chooseSource(event.target.value as 'external' | 'library')}
+      >
+        <option value="external">{w.external}</option>
+        <option value="library">{w.library}</option>
       </select>
+      <label htmlFor={`${id}-kind`}>{w.kind}</label>
+      <select
+        id={`${id}-kind`}
+        name="kind"
+        value={kind}
+        onChange={(event) => {
+          setKind(event.target.value as ContentKind);
+          if (source === 'library') setAssetId('');
+        }}
+      >
+        {(source === 'library' ? MEDIA_CONTENT_KINDS : CONTENT_KINDS).map((value) => (
+          <option key={value} value={value}>{edit.words.kinds[value]}</option>
+        ))}
+      </select>
+      {source === 'library' ? (
+        <>
+          <label htmlFor={`${id}-media`}>{w.mediaFile}</label>
+          {!libraryLoading && !libraryFailed && libraryAssets !== null && mediaOptions.length > 0 ? (
+            <select
+              id={`${id}-media`}
+              name="mediaFile"
+              value={assetId}
+              onChange={(event) => {
+                const selected = mediaOptions.find((asset) => asset.id === event.target.value);
+                setAssetId(event.target.value);
+                if (selected) setName(selected.displayName);
+              }}
+            >
+              <option value="">{w.mediaFile}</option>
+              {mediaOptions.map((asset) => (
+                <option key={asset.id} value={asset.id}>{asset.displayName} · {asset.mimeType}</option>
+              ))}
+            </select>
+          ) : null}
+          {libraryLoading && <p className="muted" role="status">{w.libraryLoading}</p>}
+          {!libraryLoading && libraryFailed && (
+            <div role="alert" className="tcur-library-error">
+              <span>{w.libraryUnread}</span>{' '}
+              <button type="button" className="btn ghost" data-tcur-act="retry-library" onClick={() => void readLibrary(true)}>{w.libraryRetry}</button>
+            </div>
+          )}
+          {!libraryLoading && !libraryFailed && libraryAssets !== null && mediaOptions.length === 0 && (
+            <p className="muted" role="status">{w.noMedia}</p>
+          )}
+        </>
+      ) : (
+        <>
+          <label htmlFor={`${id}-link`}>{w.link}</label>
+          <input
+            id={`${id}-link`}
+            name="link"
+            value={link}
+            onChange={(event) => setLink(event.target.value)}
+            inputMode="url"
+            dir="ltr"
+            placeholder="https://"
+            aria-describedby={`${id}-hint`}
+          />
+          <p className="muted" id={`${id}-hint`}>{w.linkHint}</p>
+        </>
+      )}
       <label htmlFor={`${id}-name`}>{w.name}</label>
       <input id={`${id}-name`} name="name" value={name} onChange={(event) => setName(event.target.value)} maxLength={NAME_MAX} dir="auto" />
-      <label htmlFor={`${id}-link`}>{w.link}</label>
-      <input
-        id={`${id}-link`}
-        name="link"
-        value={link}
-        onChange={(event) => setLink(event.target.value)}
-        inputMode="url"
-        dir="ltr"
-        placeholder="https://"
-        aria-describedby={`${id}-hint`}
-      />
-      <p className="muted" id={`${id}-hint`}>{w.linkHint}</p>
       {lesson.isPreview && (
         <>
           <label htmlFor={`${id}-who`}>{w.who}</label>
-          <select id={`${id}-who`} value={access} onChange={(event) => setAccess(event.target.value as ContentAccess)}>
+          <select id={`${id}-who`} name="who" value={access} onChange={(event) => setAccess(event.target.value as ContentAccess)}>
             <option value="enrolled">{w.enrolled}</option>
             <option value="public_preview">{w.everyone}</option>
           </select>
         </>
       )}
       <div className="tcur-acts">
-        <button type="submit" className="btn secondary" data-tcur-act="content" disabled={edit.busy !== null}>{saying(edit, at, w.add)}</button>
+        <button
+          type="submit"
+          className="btn secondary"
+          data-tcur-act={source === 'library' ? 'mediaContent' : 'content'}
+          disabled={edit.busy !== null || (source === 'library' && (libraryLoading || !assetId))}
+        >{saying(edit, at, w.add)}</button>
         <button type="button" className="btn ghost" disabled={edit.busy !== null} onClick={() => setOpen(false)}>{edit.words.cancel}</button>
       </div>
     </form>
   );
 }
 
-function LessonRow({ edit, courseId, versionId, lesson, index, count, editable, previewsEnabled, sources, transcript }: {
+function LessonRow({ edit, courseId, versionId, lesson, index, count, editable, previewsEnabled, sources, transcript, sectionAt }: {
   edit: Edit;
   courseId: string;
   versionId: string;
   lesson: AuthoredLesson;
+  sectionAt: string;
   index: number;
   count: number;
   editable: boolean;
@@ -369,7 +647,11 @@ function LessonRow({ edit, courseId, versionId, lesson, index, count, editable, 
         <span className="tcur-name" id={`${id}-title`}>
           <span className="tcur-no">{edit.number(lesson.position)}.</span> <bdi>{lesson.title}</bdi>
         </span>
-        {editable && <Arrows edit={edit} at={at} what="lesson" id={lesson.id} title={lesson.title} first={index === 0} last={index === count - 1} />}
+        {editable && <>
+          <RenameControl edit={edit} at={at} what="lesson" id={lesson.id} initial={lesson.title} />
+          <RemoveControl edit={edit} at={sectionAt} what="lesson" id={lesson.id} label={lesson.title} />
+          <Arrows edit={edit} at={at} what="lesson" id={lesson.id} title={lesson.title} first={index === 0} last={index === count - 1} />
+        </>}
       </div>
       <div className="tcur-row tcur-facts">
         {editable ? (
@@ -404,6 +686,10 @@ function LessonRow({ edit, courseId, versionId, lesson, index, count, editable, 
                 <bdi>{resource.resourceName}</bdi>
                 {resource.access === 'public_preview' && <> <span className="badge">{w.openToAll}</span></>}
               </span>
+              {editable && <>
+                <ResourceEditor edit={edit} resource={resource} at={at} />
+                <RemoveControl edit={edit} at={at} what="content" id={resource.id} label={resource.resourceName} />
+              </>}
               {editable && (
                 <Arrows
                   edit={edit}
@@ -462,7 +748,11 @@ function SectionCard({ edit, courseId, versionId, section, index, count, editabl
         <h3 className="tcur-name">
           <span className="tcur-no">{edit.number(section.position)}.</span> <bdi>{section.title}</bdi>
         </h3>
-        {editable && <Arrows edit={edit} at={at} what="section" id={section.id} title={section.title} first={index === 0} last={index === count - 1} />}
+        {editable && <>
+          <RenameControl edit={edit} at={at} what="section" id={section.id} initial={section.title} />
+          <RemoveControl edit={edit} at="foot" what="section" id={section.id} label={section.title} />
+          <Arrows edit={edit} at={at} what="section" id={section.id} title={section.title} first={index === 0} last={index === count - 1} />
+        </>}
       </div>
 
       {section.lessons.length === 0 ? (
@@ -476,6 +766,7 @@ function SectionCard({ edit, courseId, versionId, section, index, count, editabl
               courseId={courseId}
               versionId={versionId}
               lesson={lesson}
+              sectionAt={at}
               index={lessonIndex}
               count={section.lessons.length}
               editable={editable}
@@ -624,6 +915,7 @@ export function Curriculum({
 
       {status && status !== 'draft' && <div className="notice" data-tcur-locked={status}>{words.locked[status]}</div>}
       {!previewsEnabled && <div className="notice warn" data-tcur-previews="off">{words.previewsOff}</div>}
+      {editable && <p className="muted tcur-note" data-tcur-remove-hint>{words.removeHint}</p>}
 
       {version.sections.length === 0 ? (
         <div className="empty" data-tcur-sections="0">{words.noSections}</div>

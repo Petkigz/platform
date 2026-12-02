@@ -4,10 +4,21 @@ import type { Messages } from './en.ts';
 /**
  * The curriculum builder on a teacher's page for one course,
  * `/teach/[courseId]`: a version's sections, lessons and what a lesson
- * holds, moving them, marking a lesson as a free preview, a lesson's
- * transcript and its sources, sending a version for review, returning a
- * rejected one to draft, and starting a new draft from a version. Every
- * refusal of one of those is said by name.
+ * holds; adding and renaming draft sections, lessons and resources; moving
+ * them; marking a lesson as a free preview; editing a resource's learner-
+ * visible name and external URL; conservatively removing uncited resources,
+ * empty lessons and empty sections; a lesson's transcript and sources; choosing
+ * a file already in the teacher's media library or keeping the external-link
+ * path; sending a version for review, returning a rejected one to draft, and
+ * starting a new draft from a version. Every refusal is said by name.
+ *
+ * Removal is checked by the database, not only the page. A lesson's resources,
+ * transcript, sources, assessments and learner records must be cleared first;
+ * a section must be empty; a resource with citations or saved positions stays.
+ * Nothing is cascaded away, and a media-library master is retained. The picker
+ * lists only a caller-visible master with a confirmed, type-matched rendition.
+ * The worker is implemented but not deployed, so a missing rendition cannot
+ * be made in the current environment.
  *
  * Written on 2026-11-30, in the same twenty-seven languages as the rest of
  * the teacher's side (`teach.ts`, `tcrs.ts`). **Written by the people who
@@ -20,29 +31,31 @@ import type { Messages } from './en.ts';
  * previews are switched off, that sources are fixed once a version is not a
  * draft, and what to do when nobody can say whether something was saved. A
  * wrong one of those has a teacher waiting for something that will not
- * happen, or publishing to people they did not mean to. Nothing here
- * enforces any of it: the database decides, whatever the sentence says.
- * `tcur.newDraftNote`, `tcur.lockedPublished`, `tcur.previewsOff`,
- * `tcur.trHint`, `tcur.nPreviewOff`, `tcur.srcLede` and `tcur.eLocked` are
- * the ones a speaker should read first.
+ * happen, or publishing to people they did not mean to. The database decides
+ * what is allowed; these sentences do not enforce it. `tcur.newDraftNote`,
+ * `tcur.lockedPublished`, `tcur.previewsOff`, `tcur.trHint`,
+ * `tcur.nPreviewOff`, `tcur.srcLede`, `tcur.removeHint` and `tcur.eLocked`
+ * are the ones a speaker should read first.
  *
- * Twelve of the eighty-two sentences say in English exactly what an older
+ * Twelve of the ninety-four sentences say in English exactly what an older
  * sentence says (the version's number, "Saving…", "Free preview", "See it
  * as a learner", "Cancel", "Remove", and six of the notes and refusals), and
  * are that sentence's translation copied, so that one thing keeps one name
- * across the pages. The other seventy were written here, with the words the
- * older pages use: `teach.ts` and `tcrs.ts` for a section, a lesson, a draft
+ * across the pages. The other eighty-two were written here, with the words
+ * the older pages use: `teach.ts` and `tcrs.ts` for a section, a lesson, a draft
  * and a version, `vpan.ts` for a review, the lesson page for a transcript, a
  * source and a link, the course page for a free preview, and the verb of
- * `assign.fileRemove` for removing a source or a transcript.
+ * `assign.fileRemove` for removal.
  *
  * What already has a name is not named again here. The seven kinds of
  * content, the ten kinds of source and the word "Transcript" are the lesson
- * page's (`lesson.type…`, `lesson.source…`, `lesson.transcript`), and a
- * version's six states are `pcon.v…`; the builder asks for them from there.
- * A teacher and a learner read one word for one thing, and a speaker who
- * corrects it corrects it once. The other side of that: a hold put on
- * `lesson.` or `pcon.` for a language would leave those words English inside
+ * page's (`lesson.type…`, `lesson.source…`, `lesson.transcript`); a
+ * version's six states are `pcon.v…`; the media-library label and retry
+ * action are `teach.lMedia` and `player.tryAgain`; and saving uses
+ * `action.save`. The builder asks for all of them from there. A teacher and a
+ * learner read one word for one thing, and a speaker who corrects it corrects
+ * it once. The other side of that: a hold put on `lesson.`, `pcon.`, `teach.`
+ * or `player.` for a language would leave those borrowed words English inside
  * a builder that is otherwise in that language.
  *
  * A sentence that ends in a title, a count or a number ends with it in every
@@ -53,15 +66,14 @@ import type { Messages } from './en.ts';
  * what is counted. The scheme a link has to begin with is a gap too
  * (`{scheme}`), so that it is typed by the code and by no translator.
  *
- * Not here: the title of a section or a lesson, the name of a piece of
- * content, a transcript, and what is written about a source, which are the
- * teacher's own words in whatever language they were typed. Nothing the
- * database says in its own words is here either: a refusal reaches the
- * reader as one of the `tcur.e…` sentences or not at all. The sentence the
- * route sends beside a refusal's name is English and is for whoever reads
- * the network log; the page does not show it. The import, the quiz drafts
- * and the assessments lower on the same page are still English only, and
- * `tcrs.english` says so above them.
+ * The titles of sections and lessons, resource names and external URLs,
+ * transcripts and source details are the teacher's own words in whatever
+ * language they were typed. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `tcur.e…` sentences
+ * or not at all. The sentence the route sends beside a refusal's name is
+ * English and is for whoever reads the network log; the page does not show
+ * it. The import, the quiz drafts and the assessments lower on the same page
+ * are still English only, and `tcrs.english` says so above them.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tcur.txt`.
@@ -93,12 +105,19 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'المحتويات: {count}',
     'tcur.noContent': 'لا محتوى بعد',
     'tcur.see': 'شاهده كما يراه المتعلّم',
+    'tcur.edit': 'تعديل',
     'tcur.openToAll': 'مفتوح للجميع',
     'tcur.addContent': 'أضف محتوى',
     'tcur.cKind': 'نوع المحتوى',
     'tcur.cName': 'الاسم الذي يراه المتعلّمون',
     'tcur.cLink': 'رابطه',
     'tcur.cLinkHint': 'لا يمكن رفع الملفات هنا بعد، فيؤخذ هنا رابط. يجب أن يبدأ بـ {scheme}.',
+    'tcur.cSource': 'مصدر المحتوى',
+    'tcur.cExternal': 'رابط خارجي',
+    'tcur.cMediaFile': 'اختر ملف وسائط',
+    'tcur.cNoMedia': 'لا توجد ملفات قابلة للتشغيل تطابق الاختيار في مكتبة الوسائط.',
+    'tcur.cLibraryUnread': 'تعذّرت قراءة مكتبة الوسائط. حاول مرة أخرى.',
+    'tcur.cLibraryLoading': 'جارٍ تحميل مكتبة الوسائط…',
     'tcur.cWho': 'من يستطيع فتحه',
     'tcur.cEnrolled': 'المتعلّمون المسجَّلون فقط',
     'tcur.cPublic': 'الجميع، ما دامت المعاينات المجانية مشغَّلة',
@@ -124,7 +143,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'ملاحظات عن السياق أو الترجمة، إن وُجدت',
     'tcur.srcAdd': 'أضف المصدر',
     'tcur.srcRemove': 'إزالة',
-    'tcur.srcSure': 'أتزيل هذا المصدر من المسودة؟',
+    'tcur.srcSure': 'إزالة هذا العنصر من المسودة؟',
+    'tcur.removeHint':
+      'لا يُزال القسم إلا إذا كان خاليًا. قبل إزالة الدرس، أزل مواده ونصه المكتوب ومصادره وتقييماته؛ كما تمنع سجلات المتعلمين إزالته. لا يُزال المورد إذا كان له استشهاد أو موضع محفوظ. تبقى نسخة مكتبة الوسائط الأصلية؛ ولا يُحذف شيء آخر.',
     'tcur.nSection': 'أُضيف القسم.',
     'tcur.nLesson': 'أُضيف الدرس.',
     'tcur.nPreviewOn': 'هذا الدرس صار معاينة مجانية.',
@@ -140,6 +161,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'أُزيل النص المكتوب.',
     'tcur.nSource': 'أُضيف المصدر.',
     'tcur.nSourceGone': 'أُزيل المصدر.',
+    'tcur.nUpdated': 'حُفظت التغييرات.',
+    'tcur.nRemoved': 'أُزيل العنصر من المسودة.',
     'tcur.eSignedOut': 'سجّل الدخول من جديد أولًا.',
     'tcur.eNotYours': 'لا يستطيع فعل ذلك إلا مؤلف هذه الدورة. لم يتغيّر شيء.',
     'tcur.eGone': 'ذلك لم يعد موجودًا. حمّل الصفحة من جديد.',
@@ -149,6 +172,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'اكتب له عنوانًا، بما لا يزيد على {max} حرفًا.',
     'tcur.eName': 'اكتب الاسم الذي سيراه المتعلّمون، بما لا يزيد على {max} حرفًا.',
     'tcur.eLink': 'اكتب رابطه. يجب أن يبدأ الرابط بـ {scheme}.',
+    'tcur.eAsset': 'لا يمكن إرفاق ملف الوسائط هذا بهذا الدرس. لم يتغير شيء.',
     'tcur.eSourceTitle': 'اكتب عنوان المصدر، بما لا يزيد على {max} حرفًا.',
     'tcur.eSourceLink': 'رابط المصدر يجب أن يبدأ بـ {scheme}. اتركه فارغًا إن لم يكن له رابط.',
     'tcur.eTranscript': 'النص المكتوب لا يزيد على {max} حرفًا. لم يُحفظ شيء.',
@@ -156,6 +180,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eEmpty': 'يحتاج الإصدار إلى درس واحد على الأقل قبل إرساله للمراجعة.',
     'tcur.eDraftOpen': 'لهذه الدورة مسودة أو إصدار قيد المراجعة أصلًا. حمّل الصفحة من جديد لتراه.',
     'tcur.eRetired': 'هذه الدورة متقاعدة ولا يمكن أن يُعطى لها إصدار جديد.',
+    'tcur.eDependent':
+      'أزل أولًا ما يرتبط بهذا العنصر من محتوى واستشهادات ونص مكتوب وتقييمات أو سجلات للمتعلمين. لم يُحذف شيء.',
     'tcur.eRefused': 'لم يُسجَّل ذلك. لم يتغيّر شيء.',
     'tcur.eUnsure':
       'لا أحد يستطيع أن يقول هل حُفظ ذلك. حمّل الصفحة من جديد وانظر ما تعرضه قبل أن تفعله مرة ثانية.',
@@ -188,6 +214,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'مواد: {count}',
     'tcur.noContent': 'ابھی کوئی مواد نہیں',
     'tcur.see': 'اسے متعلم کی طرح دیکھیں',
+    'tcur.edit': 'ترمیم',
     'tcur.openToAll': 'سب کے لیے کھلا',
     'tcur.addContent': 'مواد شامل کریں',
     'tcur.cKind': 'مواد کی قسم',
@@ -195,6 +222,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'اس کا لنک',
     'tcur.cLinkHint':
       'یہاں ابھی فائلیں اپ لوڈ نہیں ہو سکتیں، اس لیے یہاں لنک دیا جاتا ہے۔ اسے {scheme} سے شروع ہونا چاہیے۔',
+    'tcur.cSource': 'مواد کا ذریعہ',
+    'tcur.cExternal': 'بیرونی لنک',
+    'tcur.cMediaFile': 'میڈیا فائل منتخب کریں',
+    'tcur.cNoMedia': 'آپ کی میڈیا لائبریری میں اس سے ملتی کوئی قابلِ پلے فائل موجود نہیں۔',
+    'tcur.cLibraryUnread': 'میڈیا لائبریری نہیں پڑھی جا سکی۔ دوبارہ کوشش کریں۔',
+    'tcur.cLibraryLoading': 'میڈیا لائبریری لوڈ ہو رہی ہے…',
     'tcur.cWho': 'اسے کون کھول سکتا ہے',
     'tcur.cEnrolled': 'صرف اندراج شدہ سیکھنے والے',
     'tcur.cPublic': 'ہر کوئی، جب تک مفت پیش نظارے چالو ہیں',
@@ -220,7 +253,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'سیاق یا ترجمے پر نوٹ، اگر ہوں',
     'tcur.srcAdd': 'ماخذ شامل کریں',
     'tcur.srcRemove': 'ہٹائیں',
-    'tcur.srcSure': 'یہ ماخذ مسودے سے ہٹا دیں؟',
+    'tcur.srcSure': 'مسودے سے یہ چیز ہٹا دیں؟',
+    'tcur.removeHint':
+      'صرف خالی حصہ ہٹایا جا سکتا ہے۔ سبق ہٹانے سے پہلے اس کا مواد، تحریری متن، ماخذ اور جائزے ہٹائیں؛ سیکھنے والوں کے ریکارڈ بھی اسے ہٹانے سے روکتے ہیں۔ حوالہ یا محفوظ مقام رکھنے والا مواد نہیں ہٹایا جا سکتا۔ میڈیا لائبریری کی اصل فائل برقرار رہتی ہے؛ اس کے سوا کچھ حذف نہیں ہوتا۔',
     'tcur.nSection': 'حصہ شامل ہو گیا۔',
     'tcur.nLesson': 'سبق شامل ہو گیا۔',
     'tcur.nPreviewOn': 'یہ سبق اب مفت پیش نظارہ ہے۔',
@@ -236,6 +271,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'تحریری متن ہٹا دیا گیا۔',
     'tcur.nSource': 'ماخذ شامل ہو گیا۔',
     'tcur.nSourceGone': 'ماخذ ہٹا دیا گیا۔',
+    'tcur.nUpdated': 'تبدیلیاں محفوظ ہو گئیں۔',
+    'tcur.nRemoved': 'مسودے کی چیز ہٹا دی گئی۔',
     'tcur.eSignedOut': 'پہلے دوبارہ سائن ان کریں۔',
     'tcur.eNotYours': 'یہ صرف اس کورس کا مصنف کر سکتا ہے۔ کچھ نہیں بدلا۔',
     'tcur.eGone': 'وہ اب موجود نہیں۔ صفحہ دوبارہ لوڈ کریں۔',
@@ -246,6 +283,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'اسے ایک عنوان دیں، زیادہ سے زیادہ {max} حروف میں۔',
     'tcur.eName': 'وہ نام لکھیں جو سیکھنے والے دیکھیں گے، زیادہ سے زیادہ {max} حروف میں۔',
     'tcur.eLink': 'اس کا لنک دیں۔ لنک کو {scheme} سے شروع ہونا چاہیے۔',
+    'tcur.eAsset': 'اس میڈیا فائل کو اس سبق کے ساتھ نہیں لگایا جا سکتا۔ کچھ تبدیل نہیں ہوا۔',
     'tcur.eSourceTitle': 'ماخذ کا عنوان لکھیں، زیادہ سے زیادہ {max} حروف میں۔',
     'tcur.eSourceLink':
       'ماخذ کے لنک کو {scheme} سے شروع ہونا چاہیے۔ اگر کوئی لنک نہیں تو اسے خالی چھوڑ دیں۔',
@@ -255,6 +293,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'اس کورس کا پہلے سے ایک مسودہ یا جائزے میں ایک نسخہ موجود ہے۔ اسے دیکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔',
     'tcur.eRetired': 'یہ کورس ریٹائر ہو چکا ہے اور اسے نیا نسخہ نہیں دیا جا سکتا۔',
+    'tcur.eDependent':
+      'پہلے اس چیز سے منسلک مواد، حوالہ جات، تحریری متن، جائزے یا سیکھنے والوں کے ریکارڈ ہٹائیں۔ کچھ حذف نہیں ہوا۔',
     'tcur.eRefused': 'یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔',
     'tcur.eUnsure':
       'کوئی نہیں کہہ سکتا کہ وہ محفوظ ہوا یا نہیں۔ دوسری بار کرنے سے پہلے صفحہ دوبارہ لوڈ کریں اور دیکھیں کہ وہ کیا دکھاتا ہے۔',
@@ -286,6 +326,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'محتواها: {count}',
     'tcur.noContent': 'هنوز محتوایی نیست',
     'tcur.see': 'آن را مثل یادگیرنده ببینید',
+    'tcur.edit': 'ویرایش',
     'tcur.openToAll': 'باز برای همه',
     'tcur.addContent': 'افزودن محتوا',
     'tcur.cKind': 'نوع محتوا',
@@ -293,6 +334,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'پیوند آن',
     'tcur.cLinkHint':
       'هنوز نمی‌توان اینجا پرونده بارگذاری کرد، پس اینجا پیوند گرفته می‌شود. باید با {scheme} آغاز شود.',
+    'tcur.cSource': 'منبع محتوا',
+    'tcur.cExternal': 'پیوند بیرونی',
+    'tcur.cMediaFile': 'یک پروندهٔ رسانه انتخاب کنید',
+    'tcur.cNoMedia': 'هیچ پروندهٔ قابل پخشِ سازگاری در کتابخانهٔ رسانه نیست.',
+    'tcur.cLibraryUnread': 'خواندن کتابخانهٔ رسانه ممکن نشد. دوباره تلاش کنید.',
+    'tcur.cLibraryLoading': 'کتابخانهٔ رسانه در حال بارگذاری است…',
     'tcur.cWho': 'چه کسی می‌تواند بازش کند',
     'tcur.cEnrolled': 'فقط آموزندگان ثبت‌نام‌شده',
     'tcur.cPublic': 'همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند',
@@ -318,7 +365,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'یادداشت دربارهٔ زمینه یا ترجمه، اگر هست',
     'tcur.srcAdd': 'افزودن منبع',
     'tcur.srcRemove': 'حذف',
-    'tcur.srcSure': 'این منبع از پیش‌نویس حذف شود؟',
+    'tcur.srcSure': 'این مورد از پیش‌نویس برداشته شود؟',
+    'tcur.removeHint':
+      'فقط بخشی که خالی است برداشته می‌شود. پیش از برداشتن درس، منابع، متن، منابع استنادی و ارزیابی‌هایش را پاک کنید؛ سوابق یادگیرندگان هم مانع حذف می‌شوند. منبعی که ارجاع یا جای ذخیره‌شده دارد حذف نمی‌شود. نسخه اصلی کتابخانه رسانه باقی می‌ماند و چیز دیگری حذف نمی‌شود.',
     'tcur.nSection': 'بخش افزوده شد.',
     'tcur.nLesson': 'درس افزوده شد.',
     'tcur.nPreviewOn': 'این درس اکنون پیش‌نمایش رایگان است.',
@@ -334,6 +383,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'متن نوشتاری حذف شد.',
     'tcur.nSource': 'منبع افزوده شد.',
     'tcur.nSourceGone': 'منبع حذف شد.',
+    'tcur.nUpdated': 'تغییرها ذخیره شد.',
+    'tcur.nRemoved': 'مورد از پیش‌نویس برداشته شد.',
     'tcur.eSignedOut': 'نخست دوباره وارد شوید.',
     'tcur.eNotYours': 'فقط نویسندهٔ این دوره می‌تواند این کار را بکند. چیزی تغییر نکرد.',
     'tcur.eGone': 'آن دیگر وجود ندارد. صفحه را دوباره بار کنید.',
@@ -344,6 +395,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'عنوانی برایش بنویسید، در حداکثر {max} نویسه.',
     'tcur.eName': 'نامی را که آموزندگان خواهند دید بنویسید، در حداکثر {max} نویسه.',
     'tcur.eLink': 'پیوند آن را بدهید. پیوند باید با {scheme} آغاز شود.',
+    'tcur.eAsset': 'این پروندهٔ رسانه را نمی‌توان به این درس پیوست. چیزی تغییر نکرد.',
     'tcur.eSourceTitle': 'عنوان منبع را بنویسید، در حداکثر {max} نویسه.',
     'tcur.eSourceLink': 'پیوند منبع باید با {scheme} آغاز شود. اگر پیوندی نیست خالی‌اش بگذارید.',
     'tcur.eTranscript': 'متن نوشتاری بیش از {max} نویسه جا ندارد. چیزی ذخیره نشد.',
@@ -352,6 +404,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'این دوره از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره بار کنید.',
     'tcur.eRetired': 'این دوره بازنشسته شده است و نمی‌توان نسخهٔ تازه‌ای به آن داد.',
+    'tcur.eDependent':
+      'ابتدا محتوای پیوست‌شده، ارجاع‌ها، متن، ارزیابی‌ها یا سوابق یادگیرندگان این مورد را پاک کنید. چیزی حذف نشد.',
     'tcur.eRefused': 'ثبت نشد. چیزی تغییر نکرد.',
     'tcur.eUnsure':
       'هیچ‌کس نمی‌تواند بگوید آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره بار کنید و ببینید چه نشان می‌دهد.',
@@ -383,6 +437,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'محتواها: {count}',
     'tcur.noContent': 'هنوز محتوایی نیست',
     'tcur.see': 'آن را مانند یادگیرنده ببینید',
+    'tcur.edit': 'ویرایش',
     'tcur.openToAll': 'باز برای همه',
     'tcur.addContent': 'افزودن محتوا',
     'tcur.cKind': 'نوع محتوا',
@@ -390,6 +445,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'لینک آن',
     'tcur.cLinkHint':
       'هنوز نمی‌توان اینجا فایل بارگذاری کرد، پس اینجا لینک گرفته می‌شود. باید با {scheme} آغاز شود.',
+    'tcur.cSource': 'منبع محتوا',
+    'tcur.cExternal': 'پیوند بیرونی',
+    'tcur.cMediaFile': 'یک فایل رسانه‌ای انتخاب کنید',
+    'tcur.cNoMedia': 'هیچ فایل پخش‌شدنیِ سازگاری در کتابخانه رسانه شما نیست.',
+    'tcur.cLibraryUnread': 'کتابخانه رسانه خوانده نشد. دوباره کوشش کنید.',
+    'tcur.cLibraryLoading': 'کتابخانه رسانه در حال بارگیری است…',
     'tcur.cWho': 'چه کسی می‌تواند بازش کند',
     'tcur.cEnrolled': 'تنها شاگردان ثبت‌نام‌شده',
     'tcur.cPublic': 'همه، تا وقتی پیش‌نمایش‌های رایگان روشن‌اند',
@@ -415,7 +476,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'یادداشت دربارهٔ زمینه یا ترجمه، اگر است',
     'tcur.srcAdd': 'افزودن منبع',
     'tcur.srcRemove': 'حذف',
-    'tcur.srcSure': 'این منبع از پیش‌نویس حذف شود؟',
+    'tcur.srcSure': 'این مورد از پیش‌نویس برداشته شود؟',
+    'tcur.removeHint':
+      'فقط بخشی که خالی باشد برداشته می‌شود. پیش از برداشتن درس، منابع، متن، منابع استنادی و ارزیابی‌هایش را پاک کنید؛ سوابق شاگردان هم مانع حذف می‌شوند. منبعی که ارجاع یا جای ذخیره‌شده دارد حذف نمی‌شود. نسخه اصلی کتابخانه رسانه باقی می‌ماند و چیز دیگری حذف نمی‌شود.',
     'tcur.nSection': 'بخش افزوده شد.',
     'tcur.nLesson': 'درس افزوده شد.',
     'tcur.nPreviewOn': 'این درس حالا پیش‌نمایش رایگان است.',
@@ -431,6 +494,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'متن نوشتاری حذف شد.',
     'tcur.nSource': 'منبع افزوده شد.',
     'tcur.nSourceGone': 'منبع حذف شد.',
+    'tcur.nUpdated': 'تغییرها ذخیره شد.',
+    'tcur.nRemoved': 'مورد از پیش‌نویس برداشته شد.',
     'tcur.eSignedOut': 'اول دوباره داخل شوید.',
     'tcur.eNotYours': 'تنها نویسندهٔ این کورس می‌تواند این کار را بکند. چیزی تغییر نکرد.',
     'tcur.eGone': 'آن دیگر وجود ندارد. صفحه را دوباره باز کنید.',
@@ -441,6 +506,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'عنوانی برایش بنویسید، در حداکثر {max} حرف.',
     'tcur.eName': 'نامی را که شاگردان خواهند دید بنویسید، در حداکثر {max} حرف.',
     'tcur.eLink': 'لینک آن را بدهید. لینک باید با {scheme} آغاز شود.',
+    'tcur.eAsset': 'این فایل رسانه‌ای به این درس وصل نمی‌شود. هیچ چیزی تغییر نکرد.',
     'tcur.eSourceTitle': 'عنوان منبع را بنویسید، در حداکثر {max} حرف.',
     'tcur.eSourceLink': 'لینک منبع باید با {scheme} آغاز شود. اگر لینکی نیست خالی‌اش بگذارید.',
     'tcur.eTranscript': 'متن نوشتاری بیش از {max} حرف جا ندارد. چیزی ذخیره نشد.',
@@ -449,6 +515,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'این کورس از پیش یک پیش‌نویس یا نسخه‌ای در بازبینی دارد. برای دیدنش صفحه را دوباره باز کنید.',
     'tcur.eRetired': 'این کورس بازنشسته شده است و نمی‌توان نسخهٔ نوی به آن داد.',
+    'tcur.eDependent':
+      'ابتدا محتوای پیوست‌شده، ارجاع‌ها، متن، ارزیابی‌ها یا سوابق شاگردان این مورد را پاک کنید. چیزی حذف نشد.',
     'tcur.eRefused': 'ثبت نشد. چیزی تغییر نکرد.',
     'tcur.eUnsure':
       'هیچ‌کس گفته نمی‌تواند که آن ذخیره شد یا نه. پیش از آنکه بار دوم انجامش دهید، صفحه را دوباره باز کنید و ببینید چه نشان می‌دهد.',
@@ -480,6 +548,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'İçerikler: {count}',
     'tcur.noContent': 'Henüz içerik yok',
     'tcur.see': 'Öğrenen gibi gör',
+    'tcur.edit': 'Düzenle',
     'tcur.openToAll': 'Herkese açık',
     'tcur.addContent': 'İçerik ekle',
     'tcur.cKind': 'İçeriğin türü',
@@ -487,6 +556,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Bağlantısı',
     'tcur.cLinkHint':
       'Buraya henüz dosya yüklenemiyor, bu yüzden bağlantı alınır. {scheme} ile başlamalıdır.',
+    'tcur.cSource': 'İçeriğin kaynağı',
+    'tcur.cExternal': 'Dış bağlantı',
+    'tcur.cMediaFile': 'Bir medya dosyası seçin',
+    'tcur.cNoMedia': 'Medya kitaplığınızda eşleşen oynatılabilir dosya yok.',
+    'tcur.cLibraryUnread': 'Medya kitaplığı okunamadı. Yeniden deneyin.',
+    'tcur.cLibraryLoading': 'Medya kitaplığı yükleniyor…',
     'tcur.cWho': 'Kimler açabilir',
     'tcur.cEnrolled': 'Yalnızca kayıtlı öğrenciler',
     'tcur.cPublic': 'Herkes, ücretsiz önizlemeler açık olduğu sürece',
@@ -512,7 +587,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Bağlam veya çeviri üzerine notlar, varsa',
     'tcur.srcAdd': 'Kaynağı ekle',
     'tcur.srcRemove': 'Kaldır',
-    'tcur.srcSure': 'Bu kaynak taslaktan kaldırılsın mı?',
+    'tcur.srcSure': 'Bu taslak öğe kaldırılsın mı?',
+    'tcur.removeHint':
+      'Yalnızca boş bir bölüm kaldırılabilir. Bir dersi kaldırmadan önce kaynaklarını, dökümünü, kaynakçalarını ve değerlendirmelerini temizleyin; öğrenci kayıtları da kaldırmayı engeller. Atıf veya kayıtlı konum içeren kaynak kaldırılamaz. Medya kitaplığındaki ana dosya korunur; başka hiçbir şey silinmez.',
     'tcur.nSection': 'Bölüm eklendi.',
     'tcur.nLesson': 'Ders eklendi.',
     'tcur.nPreviewOn': 'Bu ders artık ücretsiz önizleme.',
@@ -528,6 +605,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Yazılı metin kaldırıldı.',
     'tcur.nSource': 'Kaynak eklendi.',
     'tcur.nSourceGone': 'Kaynak kaldırıldı.',
+    'tcur.nUpdated': 'Değişiklikler kaydedildi.',
+    'tcur.nRemoved': 'Taslak öğe kaldırıldı.',
     'tcur.eSignedOut': 'Önce yeniden oturum açın.',
     'tcur.eNotYours': 'Bunu yalnızca bu kursun yazarı yapabilir. Hiçbir şey değişmedi.',
     'tcur.eGone': 'O artık yok. Sayfayı yeniden yükleyin.',
@@ -538,6 +617,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Ona en fazla {max} karakterle bir başlık verin.',
     'tcur.eName': 'Öğrencilerin göreceği adı en fazla {max} karakterle yazın.',
     'tcur.eLink': 'Bağlantısını verin. Bağlantı {scheme} ile başlamalıdır.',
+    'tcur.eAsset': 'Bu medya dosyası bu derse eklenemiyor. Hiçbir şey değişmedi.',
     'tcur.eSourceTitle': 'Kaynağın başlığını en fazla {max} karakterle yazın.',
     'tcur.eSourceLink': 'Bir kaynağın bağlantısı {scheme} ile başlamalıdır. Yoksa boş bırakın.',
     'tcur.eTranscript': 'Yazılı metin en fazla {max} karakter alır. Hiçbir şey kaydedilmedi.',
@@ -546,6 +626,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Bu kursun zaten bir taslağı veya değerlendirmede bir sürümü var. Görmek için sayfayı yeniden yükleyin.',
     'tcur.eRetired': 'Bu kurs kullanımdan kaldırıldı ve ona yeni bir sürüm verilemez.',
+    'tcur.eDependent':
+      'Önce bu öğeye bağlı içeriği, atıfları, dökümü, değerlendirmeleri veya öğrenci kayıtlarını temizleyin. Hiçbir şey silinmedi.',
     'tcur.eRefused': 'Kaydedilmedi. Hiçbir şey değişmedi.',
     'tcur.eUnsure':
       'Bunun kaydedilip kaydedilmediğini kimse söyleyemez. İkinci kez yapmadan önce sayfayı yeniden yükleyin ve ne gösterdiğine bakın.',
@@ -578,6 +660,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Isi: {count}',
     'tcur.noContent': 'Belum ada isi',
     'tcur.see': 'Lihat sebagai pelajar',
+    'tcur.edit': 'Ubah',
     'tcur.openToAll': 'Terbuka untuk semua orang',
     'tcur.addContent': 'Tambahkan isi',
     'tcur.cKind': 'Jenis isi',
@@ -585,6 +668,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Tautannya',
     'tcur.cLinkHint':
       'Berkas belum dapat diunggah di sini, jadi yang diminta adalah tautan. Tautan harus diawali {scheme}.',
+    'tcur.cSource': 'Sumber konten',
+    'tcur.cExternal': 'Tautan luar',
+    'tcur.cMediaFile': 'Pilih berkas media',
+    'tcur.cNoMedia': 'Tidak ada berkas yang cocok dan dapat diputar di pustaka media Anda.',
+    'tcur.cLibraryUnread': 'Pustaka media tidak dapat dibaca. Coba lagi.',
+    'tcur.cLibraryLoading': 'Memuat pustaka media…',
     'tcur.cWho': 'Siapa yang dapat membukanya',
     'tcur.cEnrolled': 'Hanya pelajar yang terdaftar',
     'tcur.cPublic': 'Semua orang, selama pratinjau gratis dinyalakan',
@@ -610,7 +699,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Catatan tentang konteks atau terjemahan, jika ada',
     'tcur.srcAdd': 'Tambahkan sumber',
     'tcur.srcRemove': 'Hapus',
-    'tcur.srcSure': 'Hapus sumber ini dari draf?',
+    'tcur.srcSure': 'Hapus item draf ini?',
+    'tcur.removeHint':
+      'Hanya bagian yang kosong yang dapat dihapus. Sebelum menghapus pelajaran, hapus konten, transkrip, sumber, dan penilaiannya; catatan pelajar juga menghalangi penghapusan. Konten dengan kutipan atau posisi tersimpan tidak dapat dihapus. Master di pustaka media tetap disimpan; tidak ada yang lain yang dihapus.',
     'tcur.nSection': 'Bagian ditambahkan.',
     'tcur.nLesson': 'Pelajaran ditambahkan.',
     'tcur.nPreviewOn': 'Pelajaran ini sekarang pratinjau gratis.',
@@ -626,6 +717,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Transkrip dihapus.',
     'tcur.nSource': 'Sumber ditambahkan.',
     'tcur.nSourceGone': 'Sumber dihapus.',
+    'tcur.nUpdated': 'Perubahan disimpan.',
+    'tcur.nRemoved': 'Item draf dihapus.',
     'tcur.eSignedOut': 'Masuk lagi terlebih dahulu.',
     'tcur.eNotYours': 'Hanya penulis kursus ini yang dapat melakukan itu. Tidak ada yang berubah.',
     'tcur.eGone': 'Itu sudah tidak ada. Muat ulang halaman ini.',
@@ -636,6 +729,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Beri judul, paling banyak {max} karakter.',
     'tcur.eName': 'Tuliskan nama yang akan dilihat pelajar, paling banyak {max} karakter.',
     'tcur.eLink': 'Berikan tautannya. Tautan harus diawali {scheme}.',
+    'tcur.eAsset':
+      'Berkas media ini tidak dapat ditambahkan ke pelajaran ini. Tidak ada yang berubah.',
     'tcur.eSourceTitle': 'Tuliskan judul sumber, paling banyak {max} karakter.',
     'tcur.eSourceLink': 'Tautan ke sumber harus diawali {scheme}. Kosongkan jika tidak ada.',
     'tcur.eTranscript': 'Transkrip memuat paling banyak {max} karakter. Tidak ada yang disimpan.',
@@ -645,6 +740,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Kursus ini sudah mempunyai draf atau versi yang sedang ditinjau. Muat ulang halaman ini untuk melihatnya.',
     'tcur.eRetired': 'Kursus ini sudah dipensiunkan dan tidak dapat diberi versi baru.',
+    'tcur.eDependent':
+      'Hapus dahulu konten, kutipan, transkrip, penilaian, atau catatan pelajar yang terkait dengan item ini. Tidak ada yang dihapus.',
     'tcur.eRefused': 'Tidak tercatat. Tidak ada yang berubah.',
     'tcur.eUnsure':
       'Tidak ada yang dapat mengatakan apakah itu tersimpan. Muat ulang halaman ini dan lihat apa yang ditampilkannya sebelum Anda melakukannya untuk kedua kali.',
@@ -677,6 +774,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Kandungan: {count}',
     'tcur.noContent': 'Belum ada kandungan',
     'tcur.see': 'Lihat sebagai pelajar',
+    'tcur.edit': 'Sunting',
     'tcur.openToAll': 'Terbuka kepada semua',
     'tcur.addContent': 'Tambah kandungan',
     'tcur.cKind': 'Jenis kandungan',
@@ -684,6 +782,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Pautannya',
     'tcur.cLinkHint':
       'Fail belum boleh dimuat naik di sini, jadi pautan yang diminta. Ia mesti bermula dengan {scheme}.',
+    'tcur.cSource': 'Sumber kandungan',
+    'tcur.cExternal': 'Pautan luar',
+    'tcur.cMediaFile': 'Pilih fail media',
+    'tcur.cNoMedia': 'Tiada fail sepadan yang boleh dimainkan dalam pustaka media anda.',
+    'tcur.cLibraryUnread': 'Pustaka media tidak dapat dibaca. Cuba lagi.',
+    'tcur.cLibraryLoading': 'Pustaka media sedang dimuatkan…',
     'tcur.cWho': 'Siapa yang boleh membukanya',
     'tcur.cEnrolled': 'Pelajar berdaftar sahaja',
     'tcur.cPublic': 'Semua orang, selagi pratonton percuma dihidupkan',
@@ -709,7 +813,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Catatan tentang konteks atau terjemahan, jika ada',
     'tcur.srcAdd': 'Tambah sumber',
     'tcur.srcRemove': 'Buang',
-    'tcur.srcSure': 'Buang sumber ini daripada draf?',
+    'tcur.srcSure': 'Buang item draf ini?',
+    'tcur.removeHint':
+      'Hanya bahagian kosong boleh dibuang. Sebelum membuang pelajaran, kosongkan kandungan, transkrip, sumber dan penilaiannya; rekod pelajar juga menghalang pembuangan. Kandungan yang mempunyai petikan atau kedudukan tersimpan tidak boleh dibuang. Fail induk dalam pustaka media kekal; tiada apa-apa yang lain dipadamkan.',
     'tcur.nSection': 'Bahagian ditambah.',
     'tcur.nLesson': 'Pelajaran ditambah.',
     'tcur.nPreviewOn': 'Pelajaran ini kini pratonton percuma.',
@@ -725,6 +831,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Transkrip dibuang.',
     'tcur.nSource': 'Sumber ditambah.',
     'tcur.nSourceGone': 'Sumber dibuang.',
+    'tcur.nUpdated': 'Perubahan disimpan.',
+    'tcur.nRemoved': 'Item draf dibuang.',
     'tcur.eSignedOut': 'Log masuk semula dahulu.',
     'tcur.eNotYours':
       'Hanya pengarang kursus ini boleh berbuat demikian. Tiada apa-apa yang berubah.',
@@ -736,6 +844,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Berikan tajuk, tidak lebih daripada {max} aksara.',
     'tcur.eName': 'Tuliskan nama yang akan dilihat pelajar, tidak lebih daripada {max} aksara.',
     'tcur.eLink': 'Berikan pautannya. Pautan mesti bermula dengan {scheme}.',
+    'tcur.eAsset':
+      'Fail media ini tidak dapat dilampirkan pada pelajaran ini. Tiada apa-apa berubah.',
     'tcur.eSourceTitle': 'Tuliskan tajuk sumber, tidak lebih daripada {max} aksara.',
     'tcur.eSourceLink':
       'Pautan ke sumber mesti bermula dengan {scheme}. Biarkan kosong jika tiada.',
@@ -747,6 +857,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Kursus ini sudah mempunyai draf atau versi dalam semakan. Muatkan halaman ini semula untuk melihatnya.',
     'tcur.eRetired': 'Kursus ini telah dibersarakan dan tidak boleh diberi versi baharu.',
+    'tcur.eDependent':
+      'Kosongkan dahulu kandungan, petikan, transkrip, penilaian atau rekod pelajar yang dikaitkan dengan item ini. Tiada apa-apa dipadamkan.',
     'tcur.eRefused': 'Itu tidak direkodkan. Tiada apa-apa yang berubah.',
     'tcur.eUnsure':
       'Tiada sesiapa dapat mengatakan sama ada itu telah disimpan. Muatkan halaman ini semula dan lihat apa yang dipaparkannya sebelum anda melakukannya kali kedua.',
@@ -778,6 +890,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'বিষয়বস্তু: {count}',
     'tcur.noContent': 'এখনো কোনো বিষয়বস্তু নেই',
     'tcur.see': 'শিক্ষার্থীর মতো করে দেখুন',
+    'tcur.edit': 'সম্পাদনা',
     'tcur.openToAll': 'সবার জন্য খোলা',
     'tcur.addContent': 'বিষয়বস্তু যোগ করুন',
     'tcur.cKind': 'বিষয়বস্তুর ধরন',
@@ -785,6 +898,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'এর লিংক',
     'tcur.cLinkHint':
       'এখানে এখনো ফাইল আপলোড করা যায় না, তাই এখানে লিংক নেওয়া হয়। এটি {scheme} দিয়ে শুরু হতে হবে।',
+    'tcur.cSource': 'বিষয়বস্তুর উৎস',
+    'tcur.cExternal': 'বাহ্যিক লিংক',
+    'tcur.cMediaFile': 'একটি মিডিয়া ফাইল বেছে নিন',
+    'tcur.cNoMedia': 'আপনার মিডিয়া লাইব্রেরিতে মিলে যায় এমন চালানো যায় এমন ফাইল নেই।',
+    'tcur.cLibraryUnread': 'মিডিয়া লাইব্রেরি পড়া যায়নি। আবার চেষ্টা করুন।',
+    'tcur.cLibraryLoading': 'মিডিয়া লাইব্রেরি লোড হচ্ছে…',
     'tcur.cWho': 'কে এটি খুলতে পারে',
     'tcur.cEnrolled': 'শুধু ভর্তি হওয়া শিক্ষার্থীরা',
     'tcur.cPublic': 'সবাই, যতক্ষণ বিনামূল্যের প্রিভিউ চালু থাকে',
@@ -810,7 +929,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'প্রসঙ্গ বা অনুবাদ নিয়ে টীকা, যদি থাকে',
     'tcur.srcAdd': 'উৎসটি যোগ করুন',
     'tcur.srcRemove': 'সরান',
-    'tcur.srcSure': 'এই উৎসটি খসড়া থেকে সরাবেন?',
+    'tcur.srcSure': 'খসড়া থেকে এই বিষয়টি সরাবেন?',
+    'tcur.removeHint':
+      'শুধু খালি বিভাগ সরানো যায়। পাঠ সরানোর আগে এর উপকরণ, প্রতিলিপি, উৎস ও মূল্যায়ন সরান; শিক্ষার্থীর রেকর্ডও সরানো আটকায়। উদ্ধৃতি বা সংরক্ষিত অবস্থান থাকা উপকরণ সরানো যায় না। মিডিয়া লাইব্রেরির মূল ফাইলটি থাকবে; অন্য কিছু মুছে যাবে না।',
     'tcur.nSection': 'অংশটি যোগ হয়েছে।',
     'tcur.nLesson': 'পাঠটি যোগ হয়েছে।',
     'tcur.nPreviewOn': 'এই পাঠ এখন বিনামূল্যের প্রিভিউ।',
@@ -827,6 +948,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'লিখিত প্রতিলিপি সরানো হয়েছে।',
     'tcur.nSource': 'উৎসটি যোগ হয়েছে।',
     'tcur.nSourceGone': 'উৎসটি সরানো হয়েছে।',
+    'tcur.nUpdated': 'পরিবর্তন সংরক্ষিত হয়েছে।',
+    'tcur.nRemoved': 'খসড়ার বিষয়টি সরানো হয়েছে।',
     'tcur.eSignedOut': 'আগে আবার সাইন ইন করুন।',
     'tcur.eNotYours': 'এটি কেবল এই কোর্সের লেখকই করতে পারেন। কিছুই বদলায়নি।',
     'tcur.eGone': 'ওটি আর নেই। পাতাটি আবার লোড করুন।',
@@ -837,6 +960,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'এর একটি শিরোনাম দিন, সর্বোচ্চ {max} অক্ষরে।',
     'tcur.eName': 'শিক্ষার্থীরা যে নাম দেখবে তা লিখুন, সর্বোচ্চ {max} অক্ষরে।',
     'tcur.eLink': 'এর লিংক দিন। লিংক {scheme} দিয়ে শুরু হতে হবে।',
+    'tcur.eAsset': 'এই মিডিয়া ফাইলটি এই পাঠে যোগ করা যায় না। কিছুই বদলায়নি।',
     'tcur.eSourceTitle': 'উৎসের শিরোনাম লিখুন, সর্বোচ্চ {max} অক্ষরে।',
     'tcur.eSourceLink': 'উৎসের লিংক {scheme} দিয়ে শুরু হতে হবে। না থাকলে ফাঁকা রাখুন।',
     'tcur.eTranscript': 'লিখিত প্রতিলিপিতে সর্বোচ্চ {max} অক্ষর ধরে। কিছুই সংরক্ষিত হয়নি।',
@@ -845,6 +969,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'এই কোর্সের আগে থেকেই একটি খসড়া বা পর্যালোচনাধীন একটি সংস্করণ আছে। সেটি দেখতে পাতাটি আবার লোড করুন।',
     'tcur.eRetired': 'এই কোর্স অবসরে গেছে এবং একে নতুন সংস্করণ দেওয়া যায় না।',
+    'tcur.eDependent':
+      'আগে এই বিষয়ের সঙ্গে যুক্ত উপকরণ, উদ্ধৃতি, প্রতিলিপি, মূল্যায়ন বা শিক্ষার্থীর রেকর্ড সরান। কিছুই মুছে ফেলা হয়নি।',
     'tcur.eRefused': 'এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।',
     'tcur.eUnsure':
       'ওটি সংরক্ষিত হয়েছে কি না কেউ বলতে পারে না। দ্বিতীয়বার করার আগে পাতাটি আবার লোড করুন এবং এটি কী দেখায় তা দেখুন।',
@@ -877,6 +1003,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'सामग्री: {count}',
     'tcur.noContent': 'अभी कोई सामग्री नहीं',
     'tcur.see': 'इसे सीखने वाले की तरह देखें',
+    'tcur.edit': 'बदलें',
     'tcur.openToAll': 'सबके लिए खुला',
     'tcur.addContent': 'सामग्री जोड़ें',
     'tcur.cKind': 'सामग्री का प्रकार',
@@ -884,6 +1011,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'इसका लिंक',
     'tcur.cLinkHint':
       'यहाँ अभी फ़ाइलें अपलोड नहीं हो सकतीं, इसलिए यहाँ लिंक लिया जाता है। उसे {scheme} से शुरू होना चाहिए।',
+    'tcur.cSource': 'सामग्री का स्रोत',
+    'tcur.cExternal': 'बाहरी लिंक',
+    'tcur.cMediaFile': 'मीडिया फ़ाइल चुनें',
+    'tcur.cNoMedia': 'आपकी मीडिया लाइब्रेरी में मेल खाती चलाने योग्य फ़ाइल नहीं है।',
+    'tcur.cLibraryUnread': 'मीडिया लाइब्रेरी पढ़ी नहीं जा सकी। फिर कोशिश करें।',
+    'tcur.cLibraryLoading': 'मीडिया लाइब्रेरी लोड हो रही है…',
     'tcur.cWho': 'इसे कौन खोल सकता है',
     'tcur.cEnrolled': 'केवल नामांकित शिक्षार्थी',
     'tcur.cPublic': 'हर कोई, जब तक निःशुल्क पूर्वावलोकन चालू हैं',
@@ -909,7 +1042,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'संदर्भ या अनुवाद पर टिप्पणियाँ, यदि हों',
     'tcur.srcAdd': 'स्रोत जोड़ें',
     'tcur.srcRemove': 'हटाएँ',
-    'tcur.srcSure': 'यह स्रोत ड्राफ़्ट से हटाएँ?',
+    'tcur.srcSure': 'क्या इस मसौदे की चीज़ हटाएँ?',
+    'tcur.removeHint':
+      'केवल खाली अनुभाग हटाया जा सकता है। पाठ हटाने से पहले उसकी सामग्री, प्रतिलेख, स्रोत और आकलन हटाएँ; शिक्षार्थियों के रिकॉर्ड भी हटाने से रोकते हैं। उद्धरण या सहेजी हुई जगह वाली सामग्री नहीं हटाई जा सकती। मीडिया लाइब्रेरी की मूल फ़ाइल बनी रहती है; इसके अलावा कुछ नहीं मिटता।',
     'tcur.nSection': 'खंड जुड़ गया।',
     'tcur.nLesson': 'पाठ जुड़ गया।',
     'tcur.nPreviewOn': 'यह पाठ अब निःशुल्क पूर्वावलोकन है।',
@@ -925,6 +1060,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'लिखित पाठ हटा दिया गया।',
     'tcur.nSource': 'स्रोत जुड़ गया।',
     'tcur.nSourceGone': 'स्रोत हटा दिया गया।',
+    'tcur.nUpdated': 'बदलाव सहेज दिए गए।',
+    'tcur.nRemoved': 'मसौदे की चीज़ हटा दी गई।',
     'tcur.eSignedOut': 'पहले दोबारा साइन इन करें।',
     'tcur.eNotYours': 'यह केवल इस कोर्स का लेखक कर सकता है। कुछ नहीं बदला।',
     'tcur.eGone': 'वह अब नहीं है। पृष्ठ फिर से लोड करें।',
@@ -935,6 +1072,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'इसे एक शीर्षक दें, अधिकतम {max} अक्षरों में।',
     'tcur.eName': 'वह नाम लिखें जो शिक्षार्थी देखेंगे, अधिकतम {max} अक्षरों में।',
     'tcur.eLink': 'इसका लिंक दें। लिंक को {scheme} से शुरू होना चाहिए।',
+    'tcur.eAsset': 'यह मीडिया फ़ाइल इस पाठ में नहीं जोड़ी जा सकती। कुछ नहीं बदला।',
     'tcur.eSourceTitle': 'स्रोत का शीर्षक लिखें, अधिकतम {max} अक्षरों में।',
     'tcur.eSourceLink':
       'स्रोत के लिंक को {scheme} से शुरू होना चाहिए। यदि कोई नहीं है तो खाली छोड़ दें।',
@@ -944,6 +1082,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'इस कोर्स का पहले से एक ड्राफ़्ट या समीक्षा में एक संस्करण है। उसे देखने के लिए पृष्ठ फिर से लोड करें।',
     'tcur.eRetired': 'यह कोर्स सेवानिवृत्त है और इसे नया संस्करण नहीं दिया जा सकता।',
+    'tcur.eDependent':
+      'पहले इस चीज़ से जुड़ी सामग्री, उद्धरण, प्रतिलेख, आकलन या शिक्षार्थियों के रिकॉर्ड हटाएँ। कुछ भी नहीं मिटाया गया।',
     'tcur.eRefused': 'यह दर्ज नहीं हुआ। कुछ नहीं बदला।',
     'tcur.eUnsure':
       'कोई नहीं कह सकता कि वह सहेजा गया या नहीं। दूसरी बार करने से पहले पृष्ठ फिर से लोड करें और देखें कि वह क्या दिखाता है।',
@@ -976,6 +1116,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Contenus : {count}',
     'tcur.noContent': 'Pas encore de contenu',
     'tcur.see': 'La voir comme un apprenant',
+    'tcur.edit': 'Modifier',
     'tcur.openToAll': 'Ouvert à tous',
     'tcur.addContent': 'Ajouter un contenu',
     'tcur.cKind': 'Type de contenu',
@@ -983,6 +1124,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Son lien',
     'tcur.cLinkHint':
       'Il n’est pas encore possible de téléverser des fichiers ici, on indique donc un lien. Il doit commencer par {scheme}.',
+    'tcur.cSource': 'Source du contenu',
+    'tcur.cExternal': 'Lien externe',
+    'tcur.cMediaFile': 'Choisir un fichier média',
+    'tcur.cNoMedia': 'Aucun fichier lisible correspondant dans votre bibliothèque média.',
+    'tcur.cLibraryUnread': 'La bibliothèque média n’a pas pu être lue. Réessayez.',
+    'tcur.cLibraryLoading': 'Chargement de la bibliothèque média…',
     'tcur.cWho': 'Qui peut l’ouvrir',
     'tcur.cEnrolled': 'Apprenants inscrits uniquement',
     'tcur.cPublic': 'Tout le monde, tant que les aperçus gratuits sont activés',
@@ -1008,7 +1155,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Notes sur le contexte ou la traduction, s’il y en a',
     'tcur.srcAdd': 'Ajouter la source',
     'tcur.srcRemove': 'Retirer',
-    'tcur.srcSure': 'Retirer cette source du brouillon ?',
+    'tcur.srcSure': 'Retirer cet élément du brouillon ?',
+    'tcur.removeHint':
+      'Seule une section vide peut être retirée. Avant de retirer une leçon, videz ses ressources, sa transcription, ses sources et ses évaluations ; les dossiers des apprenants bloquent aussi son retrait. Une ressource citée ou avec une position enregistrée ne peut pas être retirée. Le fichier maître de la médiathèque est conservé ; rien d’autre n’est supprimé.',
     'tcur.nSection': 'La section est ajoutée.',
     'tcur.nLesson': 'La leçon est ajoutée.',
     'tcur.nPreviewOn': 'Cette leçon est maintenant un aperçu gratuit.',
@@ -1025,6 +1174,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'La transcription est retirée.',
     'tcur.nSource': 'La source est ajoutée.',
     'tcur.nSourceGone': 'La source est retirée.',
+    'tcur.nUpdated': 'Modifications enregistrées.',
+    'tcur.nRemoved': 'L’élément du brouillon est retiré.',
     'tcur.eSignedOut': 'Reconnectez-vous d’abord.',
     'tcur.eNotYours': 'Seul l’auteur de ce cours peut faire cela. Rien n’a été modifié.',
     'tcur.eGone': 'Cela n’existe plus. Rechargez la page.',
@@ -1035,6 +1186,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Donnez-lui un titre, en {max} caractères au plus.',
     'tcur.eName': 'Donnez le nom que verront les apprenants, en {max} caractères au plus.',
     'tcur.eLink': 'Donnez son lien. Un lien doit commencer par {scheme}.',
+    'tcur.eAsset': 'Ce fichier média ne peut pas être ajouté à cette leçon. Rien n’a changé.',
     'tcur.eSourceTitle': 'Donnez à la source son titre, en {max} caractères au plus.',
     'tcur.eSourceLink':
       'Le lien d’une source doit commencer par {scheme}. Laissez-le vide s’il n’y en a pas.',
@@ -1046,6 +1198,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Ce cours a déjà un brouillon ou une version en relecture. Rechargez la page pour le voir.',
     'tcur.eRetired': 'Ce cours est retiré et ne peut pas recevoir de nouvelle version.',
+    'tcur.eDependent':
+      'Retirez d’abord le contenu lié à cet élément, ses citations, sa transcription, ses évaluations ou les dossiers des apprenants. Rien n’a été supprimé.',
     'tcur.eRefused': 'Cela n’a pas été enregistré. Rien n’a été modifié.',
     'tcur.eUnsure':
       'Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez ce qu’elle affiche avant de le faire une seconde fois.',
@@ -1078,6 +1232,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Contenidos: {count}',
     'tcur.noContent': 'Todavía sin contenido',
     'tcur.see': 'Verla como un estudiante',
+    'tcur.edit': 'Editar',
     'tcur.openToAll': 'Abierto a todos',
     'tcur.addContent': 'Añadir contenido',
     'tcur.cKind': 'Tipo de contenido',
@@ -1085,6 +1240,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Su enlace',
     'tcur.cLinkHint':
       'Aquí todavía no se pueden subir archivos, así que se pide un enlace. Tiene que empezar por {scheme}.',
+    'tcur.cSource': 'Origen del contenido',
+    'tcur.cExternal': 'Enlace externo',
+    'tcur.cMediaFile': 'Elige un archivo multimedia',
+    'tcur.cNoMedia': 'No hay archivos reproducibles que coincidan en tu biblioteca multimedia.',
+    'tcur.cLibraryUnread': 'No se pudo leer la biblioteca multimedia. Inténtalo de nuevo.',
+    'tcur.cLibraryLoading': 'Cargando la biblioteca multimedia…',
     'tcur.cWho': 'Quién puede abrirlo',
     'tcur.cEnrolled': 'Solo estudiantes inscritos',
     'tcur.cPublic': 'Todos, mientras las vistas previas gratuitas estén activadas',
@@ -1110,7 +1271,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Notas sobre el contexto o la traducción, si las hay',
     'tcur.srcAdd': 'Añadir la fuente',
     'tcur.srcRemove': 'Quitar',
-    'tcur.srcSure': '¿Quitar esta fuente del borrador?',
+    'tcur.srcSure': '¿Quitar este elemento del borrador?',
+    'tcur.removeHint':
+      'Solo se puede quitar una sección vacía. Antes de quitar una lección, borra sus recursos, transcripción, fuentes y evaluaciones; los registros de aprendizaje también impiden quitarla. No se puede quitar un recurso con citas o posiciones guardadas. El archivo maestro de la biblioteca multimedia se conserva; no se borra nada más.',
     'tcur.nSection': 'La sección está añadida.',
     'tcur.nLesson': 'La lección está añadida.',
     'tcur.nPreviewOn': 'Esta lección es ahora una vista previa gratuita.',
@@ -1126,6 +1289,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'La transcripción está quitada.',
     'tcur.nSource': 'La fuente está añadida.',
     'tcur.nSourceGone': 'La fuente está quitada.',
+    'tcur.nUpdated': 'Cambios guardados.',
+    'tcur.nRemoved': 'Se quitó el elemento del borrador.',
     'tcur.eSignedOut': 'Inicie sesión de nuevo primero.',
     'tcur.eNotYours': 'Solo el autor de este curso puede hacer eso. No se cambió nada.',
     'tcur.eGone': 'Eso ya no existe. Vuelva a cargar la página.',
@@ -1136,6 +1301,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Póngale un título, con un máximo de {max} caracteres.',
     'tcur.eName': 'Indique el nombre que verán los estudiantes, con un máximo de {max} caracteres.',
     'tcur.eLink': 'Indique su enlace. Un enlace tiene que empezar por {scheme}.',
+    'tcur.eAsset': 'Este archivo multimedia no se puede añadir a esta lección. No se cambió nada.',
     'tcur.eSourceTitle': 'Indique el título de la fuente, con un máximo de {max} caracteres.',
     'tcur.eSourceLink':
       'El enlace a una fuente tiene que empezar por {scheme}. Déjelo vacío si no hay ninguno.',
@@ -1146,6 +1312,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Este curso ya tiene un borrador o una versión en revisión. Vuelva a cargar la página para verlo.',
     'tcur.eRetired': 'Este curso está retirado y no puede recibir una versión nueva.',
+    'tcur.eDependent':
+      'Primero quita el contenido, las citas, la transcripción, las evaluaciones o los registros de aprendizaje vinculados a este elemento. No se borró nada.',
     'tcur.eRefused': 'No se registró. No se cambió nada.',
     'tcur.eUnsure':
       'Nadie puede decir si eso se guardó. Vuelva a cargar la página y mire lo que muestra antes de hacerlo por segunda vez.',
@@ -1178,6 +1346,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Conteúdos: {count}',
     'tcur.noContent': 'Ainda sem conteúdo',
     'tcur.see': 'Ver como um aluno',
+    'tcur.edit': 'Editar',
     'tcur.openToAll': 'Aberto a todos',
     'tcur.addContent': 'Adicionar conteúdo',
     'tcur.cKind': 'Tipo de conteúdo',
@@ -1185,6 +1354,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'A ligação',
     'tcur.cLinkHint':
       'Ainda não é possível carregar ficheiros aqui, por isso pede-se uma ligação. Tem de começar por {scheme}.',
+    'tcur.cSource': 'Origem do conteúdo',
+    'tcur.cExternal': 'Link externo',
+    'tcur.cMediaFile': 'Escolha um arquivo de mídia',
+    'tcur.cNoMedia': 'Não há arquivos reproduzíveis correspondentes na sua biblioteca de mídia.',
+    'tcur.cLibraryUnread': 'Não foi possível ler a biblioteca de mídia. Tente novamente.',
+    'tcur.cLibraryLoading': 'Carregando a biblioteca de mídia…',
     'tcur.cWho': 'Quem o pode abrir',
     'tcur.cEnrolled': 'Apenas alunos inscritos',
     'tcur.cPublic': 'Todos, enquanto as pré-visualizações gratuitas estiverem ligadas',
@@ -1210,7 +1385,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Notas sobre o contexto ou a tradução, se houver',
     'tcur.srcAdd': 'Adicionar a fonte',
     'tcur.srcRemove': 'Remover',
-    'tcur.srcSure': 'Remover esta fonte do rascunho?',
+    'tcur.srcSure': 'Remover este item do rascunho?',
+    'tcur.removeHint':
+      'Só é possível remover uma secção vazia. Antes de remover uma aula, limpe os seus recursos, transcrição, fontes e avaliações; os registos dos alunos também impedem a remoção. Não é possível remover um recurso com citações ou posições guardadas. O ficheiro mestre da biblioteca multimédia é mantido; nada mais é eliminado.',
     'tcur.nSection': 'A secção foi adicionada.',
     'tcur.nLesson': 'A lição foi adicionada.',
     'tcur.nPreviewOn': 'Esta lição é agora uma pré-visualização gratuita.',
@@ -1226,6 +1403,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'A transcrição foi removida.',
     'tcur.nSource': 'A fonte foi adicionada.',
     'tcur.nSourceGone': 'A fonte foi removida.',
+    'tcur.nUpdated': 'Alterações guardadas.',
+    'tcur.nRemoved': 'O item do rascunho foi removido.',
     'tcur.eSignedOut': 'Inicie sessão de novo primeiro.',
     'tcur.eNotYours': 'Só o autor deste curso pode fazer isso. Nada foi alterado.',
     'tcur.eGone': 'Isso já não existe. Volte a carregar a página.',
@@ -1236,6 +1415,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Dê-lhe um título, com {max} caracteres no máximo.',
     'tcur.eName': 'Indique o nome que os alunos vão ver, com {max} caracteres no máximo.',
     'tcur.eLink': 'Indique a ligação. Uma ligação tem de começar por {scheme}.',
+    'tcur.eAsset': 'Este arquivo de mídia não pode ser anexado a esta aula. Nada foi alterado.',
     'tcur.eSourceTitle': 'Indique o título da fonte, com {max} caracteres no máximo.',
     'tcur.eSourceLink':
       'A ligação para uma fonte tem de começar por {scheme}. Deixe-a vazia se não houver.',
@@ -1246,6 +1426,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Este curso já tem um rascunho ou uma versão em revisão. Volte a carregar a página para o ver.',
     'tcur.eRetired': 'Este curso está retirado e não pode receber uma nova versão.',
+    'tcur.eDependent':
+      'Remova primeiro o conteúdo associado, as citações, a transcrição, as avaliações ou os registos dos alunos deste item. Nada foi eliminado.',
     'tcur.eRefused': 'Não foi registado. Nada foi alterado.',
     'tcur.eUnsure':
       'Ninguém pode dizer se isso foi guardado. Volte a carregar a página e veja o que ela mostra antes de o fazer uma segunda vez.',
@@ -1278,6 +1460,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Maudhui: {count}',
     'tcur.noContent': 'Bado hakuna maudhui',
     'tcur.see': 'Litazame kama mwanafunzi',
+    'tcur.edit': 'Hariri',
     'tcur.openToAll': 'Wazi kwa kila mtu',
     'tcur.addContent': 'Ongeza maudhui',
     'tcur.cKind': 'Aina ya maudhui',
@@ -1285,6 +1468,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Kiungo chake',
     'tcur.cLinkHint':
       'Faili haziwezi kupakiwa hapa bado, kwa hiyo hapa kinatakiwa kiungo. Lazima kianze na {scheme}.',
+    'tcur.cSource': 'Chanzo cha maudhui',
+    'tcur.cExternal': 'Kiungo cha nje',
+    'tcur.cMediaFile': 'Chagua faili la midia',
+    'tcur.cNoMedia': 'Hakuna faili linaloweza kuchezwa linalolingana katika maktaba yako ya midia.',
+    'tcur.cLibraryUnread': 'Maktaba ya midia haikuweza kusomwa. Jaribu tena.',
+    'tcur.cLibraryLoading': 'Maktaba ya midia inapakiwa…',
     'tcur.cWho': 'Nani anaweza kuyafungua',
     'tcur.cEnrolled': 'Wanafunzi waliojiandikisha pekee',
     'tcur.cPublic': 'Kila mtu, maadamu maonyesho ya bure yamewashwa',
@@ -1310,7 +1499,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Maelezo kuhusu muktadha au tafsiri, kama yapo',
     'tcur.srcAdd': 'Ongeza chanzo',
     'tcur.srcRemove': 'Ondoa',
-    'tcur.srcSure': 'Ondoa chanzo hiki kwenye rasimu?',
+    'tcur.srcSure': 'Uondoe kipengee hiki cha rasimu?',
+    'tcur.removeHint':
+      'Sehemu tupu pekee ndiyo inaweza kuondolewa. Kabla ya kuondoa somo, ondoa nyenzo, nakala ya maandishi, vyanzo na tathmini zake; rekodi za wanafunzi pia huzuia uondoaji. Nyenzo yenye marejeo au mahali palipohifadhiwa haiwezi kuondolewa. Faili kuu hubaki kwenye maktaba ya media; hakuna kingine kinachofutwa.',
     'tcur.nSection': 'Sehemu imeongezwa.',
     'tcur.nLesson': 'Somo limeongezwa.',
     'tcur.nPreviewOn': 'Somo hili sasa ni onyesho la bure.',
@@ -1326,6 +1517,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Nakala ya maandishi imeondolewa.',
     'tcur.nSource': 'Chanzo kimeongezwa.',
     'tcur.nSourceGone': 'Chanzo kimeondolewa.',
+    'tcur.nUpdated': 'Mabadiliko yamehifadhiwa.',
+    'tcur.nRemoved': 'Kipengee cha rasimu kimeondolewa.',
     'tcur.eSignedOut': 'Ingia tena kwanza.',
     'tcur.eNotYours':
       'Ni mwandishi wa kozi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.',
@@ -1337,6 +1530,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Andika kichwa, kwa herufi zisizozidi {max}.',
     'tcur.eName': 'Andika jina ambalo wanafunzi wataliona, kwa herufi zisizozidi {max}.',
     'tcur.eLink': 'Toa kiungo chake. Kiungo lazima kianze na {scheme}.',
+    'tcur.eAsset':
+      'Faili hili la midia haliwezi kuongezwa kwenye somo hili. Hakuna kilichobadilika.',
     'tcur.eSourceTitle': 'Andika kichwa cha chanzo, kwa herufi zisizozidi {max}.',
     'tcur.eSourceLink': 'Kiungo cha chanzo lazima kianze na {scheme}. Kiache tupu kama hakipo.',
     'tcur.eTranscript':
@@ -1346,6 +1541,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Kozi hii tayari ina rasimu au toleo lililo katika ukaguzi. Pakia ukurasa upya ulione.',
     'tcur.eRetired': 'Kozi hii imestaafishwa na haiwezi kupewa toleo jipya.',
+    'tcur.eDependent':
+      'Ondoa kwanza nyenzo, marejeo, nakala ya maandishi, tathmini au rekodi za mwanafunzi zilizounganishwa na kipengee hiki. Hakuna kilichofutwa.',
     'tcur.eRefused': 'Hilo halikurekodiwa. Hakuna kilichobadilishwa.',
     'tcur.eUnsure':
       'Hakuna anayeweza kusema kama hilo lilihifadhiwa. Pakia ukurasa upya uangalie unachoonyesha kabla ya kulifanya mara ya pili.',
@@ -1378,6 +1575,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Inhoud: {count}',
     'tcur.noContent': 'Nog geen inhoud nie',
     'tcur.see': 'Sien dit soos ’n leerder',
+    'tcur.edit': 'Wysig',
     'tcur.openToAll': 'Oop vir almal',
     'tcur.addContent': 'Voeg inhoud by',
     'tcur.cKind': 'Soort inhoud',
@@ -1385,6 +1583,13 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Skakel daarheen',
     'tcur.cLinkHint':
       'Lêers kan nog nie hier opgelaai word nie, dus word ’n skakel gevra. Dit moet met {scheme} begin.',
+    'tcur.cSource': 'Bron van inhoud',
+    'tcur.cExternal': 'Eksterne skakel',
+    'tcur.cMediaFile': 'Kies ’n medialêer',
+    'tcur.cNoMedia':
+      'Geen ooreenstemmende speelbare lêers is in jou mediabiblioteek beskikbaar nie.',
+    'tcur.cLibraryUnread': 'Die mediabiblioteek kon nie gelees word nie. Probeer weer.',
+    'tcur.cLibraryLoading': 'Die mediabiblioteek laai…',
     'tcur.cWho': 'Wie dit kan oopmaak',
     'tcur.cEnrolled': 'Slegs ingeskrewe leerders',
     'tcur.cPublic': 'Almal, solank gratis voorskoue aangeskakel is',
@@ -1410,7 +1615,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Notas oor konteks of vertaling, indien enige',
     'tcur.srcAdd': 'Voeg die bron by',
     'tcur.srcRemove': 'Verwyder',
-    'tcur.srcSure': 'Verwyder hierdie bron uit die konsep?',
+    'tcur.srcSure': 'Verwyder hierdie konsepitem?',
+    'tcur.removeHint':
+      'Slegs ’n leë afdeling kan verwyder word. Verwyder eers ’n les se hulpbronne, transkripsie, bronne en assesserings; leerderrekords verhinder ook verwydering. ’n Hulpbron met aanhalings of ’n gestoorde posisie kan nie verwyder word nie. Die meesterslêer in die mediabiblioteek bly behoue; niks anders word uitgevee nie.',
     'tcur.nSection': 'Die afdeling is bygevoeg.',
     'tcur.nLesson': 'Die les is bygevoeg.',
     'tcur.nPreviewOn': 'Hierdie les is nou ’n gratis voorskou.',
@@ -1427,6 +1634,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Die transkripsie is verwyder.',
     'tcur.nSource': 'Die bron is bygevoeg.',
     'tcur.nSourceGone': 'Die bron is verwyder.',
+    'tcur.nUpdated': 'Veranderinge is gestoor.',
+    'tcur.nRemoved': 'Die konsepitem is verwyder.',
     'tcur.eSignedOut': 'Meld eers weer aan.',
     'tcur.eNotYours': 'Net die outeur van hierdie kursus kan dit doen. Niks is verander nie.',
     'tcur.eGone': 'Dit bestaan nie meer nie. Laai die bladsy weer.',
@@ -1437,6 +1646,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Gee dit ’n titel, in hoogstens {max} karakters.',
     'tcur.eName': 'Gee die naam wat leerders sal sien, in hoogstens {max} karakters.',
     'tcur.eLink': 'Gee die skakel daarheen. ’n Skakel moet met {scheme} begin.',
+    'tcur.eAsset':
+      'Hierdie medialêer kan nie by hierdie les gevoeg word nie. Niks het verander nie.',
     'tcur.eSourceTitle': 'Gee die bron sy titel, in hoogstens {max} karakters.',
     'tcur.eSourceLink':
       '’n Skakel na ’n bron moet met {scheme} begin. Los dit leeg as daar nie een is nie.',
@@ -1447,6 +1658,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Hierdie kursus het reeds ’n konsep of ’n weergawe in beoordeling. Laai die bladsy weer om dit te sien.',
     'tcur.eRetired': 'Hierdie kursus is afgetree en kan nie ’n nuwe weergawe kry nie.',
+    'tcur.eDependent':
+      'Verwyder eers die inhoud, aanhalings, transkripsie, assesserings of leerderrekords wat aan hierdie item gekoppel is. Niks is uitgevee nie.',
     'tcur.eRefused': 'Dit is nie aangeteken nie. Niks is verander nie.',
     'tcur.eUnsure':
       'Niemand kan sê of dit gestoor is nie. Laai die bladsy weer en kyk wat dit wys voordat jy dit ’n tweede keer doen.',
@@ -1473,12 +1686,19 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': '内容数：{count}',
     'tcur.noContent': '还没有内容',
     'tcur.see': '以学习者的视角查看',
+    'tcur.edit': '编辑',
     'tcur.openToAll': '对所有人开放',
     'tcur.addContent': '添加内容',
     'tcur.cKind': '内容类型',
     'tcur.cName': '学习者看到的名称',
     'tcur.cLink': '它的链接',
     'tcur.cLinkHint': '这里还不能上传文件，所以要填写链接。链接必须以 {scheme} 开头。',
+    'tcur.cSource': '内容来源',
+    'tcur.cExternal': '外部链接',
+    'tcur.cMediaFile': '选择媒体文件',
+    'tcur.cNoMedia': '媒体库中没有匹配的可播放文件。',
+    'tcur.cLibraryUnread': '无法读取媒体库，请重试。',
+    'tcur.cLibraryLoading': '正在加载媒体库…',
     'tcur.cWho': '谁可以打开',
     'tcur.cEnrolled': '仅限已报名的学习者',
     'tcur.cPublic': '所有人（在免费试看开启期间）',
@@ -1502,7 +1722,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': '关于背景或翻译的备注（如有）',
     'tcur.srcAdd': '添加来源',
     'tcur.srcRemove': '移除',
-    'tcur.srcSure': '要从草稿中移除这个来源吗？',
+    'tcur.srcSure': '要从草稿中移除此项吗？',
+    'tcur.removeHint':
+      '只有空章节可以移除。移除课时前，请先清除它的资源、文字稿、来源和测验；学习记录也会阻止移除。带有引用或已保存位置的资源不能移除。媒体库中的主文件会保留；不会连带删除其他内容。',
     'tcur.nSection': '章节已添加。',
     'tcur.nLesson': '课时已添加。',
     'tcur.nPreviewOn': '这个课时现在是免费试看。',
@@ -1517,6 +1739,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': '文字稿已移除。',
     'tcur.nSource': '来源已添加。',
     'tcur.nSourceGone': '来源已移除。',
+    'tcur.nUpdated': '更改已保存。',
+    'tcur.nRemoved': '已从草稿中移除此项。',
     'tcur.eSignedOut': '请先重新登录。',
     'tcur.eNotYours': '只有这门课程的作者才能这样做。没有任何更改。',
     'tcur.eGone': '它已不存在。请重新加载页面。',
@@ -1525,6 +1749,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': '请填写标题，最多 {max} 个字符。',
     'tcur.eName': '请填写学习者将看到的名称，最多 {max} 个字符。',
     'tcur.eLink': '请填写它的链接。链接必须以 {scheme} 开头。',
+    'tcur.eAsset': '此媒体文件无法添加到本课。没有任何更改。',
     'tcur.eSourceTitle': '请填写来源的标题，最多 {max} 个字符。',
     'tcur.eSourceLink': '来源的链接必须以 {scheme} 开头。没有的话请留空。',
     'tcur.eTranscript': '文字稿最多 {max} 个字符。没有保存任何内容。',
@@ -1532,6 +1757,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eEmpty': '版本至少要有一个课时才能送交审阅。',
     'tcur.eDraftOpen': '这门课程已经有一个草稿或一个正在审阅的版本。请重新加载页面查看。',
     'tcur.eRetired': '这门课程已停用，不能再有新版本。',
+    'tcur.eDependent': '请先清除与此项关联的内容、引用、文字稿、测验或学习记录。没有删除任何内容。',
     'tcur.eRefused': '未记录。没有任何更改。',
     'tcur.eUnsure': '没有人能确定那是否已保存。请重新加载页面，先看它显示什么，再做第二次。',
   },
@@ -1557,12 +1783,19 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': '內容數：{count}',
     'tcur.noContent': '還沒有內容',
     'tcur.see': '以學習者的視角查看',
+    'tcur.edit': '編輯',
     'tcur.openToAll': '對所有人開放',
     'tcur.addContent': '新增內容',
     'tcur.cKind': '內容類型',
     'tcur.cName': '學習者看到的名稱',
     'tcur.cLink': '它的連結',
     'tcur.cLinkHint': '這裡還不能上傳檔案，所以要填寫連結。連結必須以 {scheme} 開頭。',
+    'tcur.cSource': '內容來源',
+    'tcur.cExternal': '外部連結',
+    'tcur.cMediaFile': '選擇媒體檔案',
+    'tcur.cNoMedia': '媒體庫中沒有相符且可播放的檔案。',
+    'tcur.cLibraryUnread': '無法讀取媒體庫，請再試一次。',
+    'tcur.cLibraryLoading': '正在載入媒體庫…',
     'tcur.cWho': '誰可以開啟',
     'tcur.cEnrolled': '僅限已報名的學習者',
     'tcur.cPublic': '所有人（在免費試看開啟期間）',
@@ -1586,7 +1819,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': '關於背景或翻譯的備註（如有）',
     'tcur.srcAdd': '新增來源',
     'tcur.srcRemove': '移除',
-    'tcur.srcSure': '要從草稿中移除這個來源嗎？',
+    'tcur.srcSure': '要從草稿中移除此項嗎？',
+    'tcur.removeHint':
+      '只有空章節可以移除。移除課時前，請先清除它的資源、文字稿、來源和測驗；學習紀錄也會阻止移除。帶有引用或已儲存位置的資源不能移除。媒體庫中的主檔會保留；不會連帶刪除其他內容。',
     'tcur.nSection': '章節已新增。',
     'tcur.nLesson': '課堂已新增。',
     'tcur.nPreviewOn': '這個課堂現在是免費試看。',
@@ -1601,6 +1836,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': '文字稿已移除。',
     'tcur.nSource': '來源已新增。',
     'tcur.nSourceGone': '來源已移除。',
+    'tcur.nUpdated': '變更已儲存。',
+    'tcur.nRemoved': '已從草稿中移除此項。',
     'tcur.eSignedOut': '請先重新登入。',
     'tcur.eNotYours': '只有這門課程的作者才能這樣做。沒有任何變更。',
     'tcur.eGone': '它已不存在。請重新載入頁面。',
@@ -1609,6 +1846,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': '請填寫標題，最多 {max} 個字元。',
     'tcur.eName': '請填寫學習者將看到的名稱，最多 {max} 個字元。',
     'tcur.eLink': '請填寫它的連結。連結必須以 {scheme} 開頭。',
+    'tcur.eAsset': '此媒體檔案無法加入這堂課，沒有任何變更。',
     'tcur.eSourceTitle': '請填寫來源的標題，最多 {max} 個字元。',
     'tcur.eSourceLink': '來源的連結必須以 {scheme} 開頭。沒有的話請留空。',
     'tcur.eTranscript': '文字稿最多 {max} 個字元。沒有儲存任何內容。',
@@ -1616,6 +1854,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eEmpty': '版本至少要有一個課堂才能送交審閱。',
     'tcur.eDraftOpen': '這門課程已經有一個草稿或一個正在審閱的版本。請重新載入頁面查看。',
     'tcur.eRetired': '這門課程已停用，不能再有新版本。',
+    'tcur.eDependent': '請先清除與此項關聯的內容、引用、文字稿、測驗或學習紀錄。沒有刪除任何內容。',
     'tcur.eRefused': '未記錄。沒有任何變更。',
     'tcur.eUnsure': '沒有人能確定那是否已儲存。請重新載入頁面，先看它顯示什麼，再做第二次。',
   },
@@ -1647,6 +1886,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Số nội dung: {count}',
     'tcur.noContent': 'Chưa có nội dung',
     'tcur.see': 'Xem như người học',
+    'tcur.edit': 'Sửa',
     'tcur.openToAll': 'Mở cho mọi người',
     'tcur.addContent': 'Thêm nội dung',
     'tcur.cKind': 'Loại nội dung',
@@ -1654,6 +1894,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Liên kết tới nội dung',
     'tcur.cLinkHint':
       'Chưa thể tải tệp lên ở đây, nên cần một liên kết. Liên kết phải bắt đầu bằng {scheme}.',
+    'tcur.cSource': 'Nguồn nội dung',
+    'tcur.cExternal': 'Liên kết bên ngoài',
+    'tcur.cMediaFile': 'Chọn tệp đa phương tiện',
+    'tcur.cNoMedia': 'Không có tệp phát được phù hợp trong thư viện của bạn.',
+    'tcur.cLibraryUnread': 'Không thể đọc thư viện đa phương tiện. Hãy thử lại.',
+    'tcur.cLibraryLoading': 'Đang tải thư viện đa phương tiện…',
     'tcur.cWho': 'Ai có thể mở',
     'tcur.cEnrolled': 'Chỉ học viên đã ghi danh',
     'tcur.cPublic': 'Mọi người, khi xem thử miễn phí đang bật',
@@ -1679,7 +1925,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Ghi chú về ngữ cảnh hoặc bản dịch, nếu có',
     'tcur.srcAdd': 'Thêm nguồn',
     'tcur.srcRemove': 'Gỡ bỏ',
-    'tcur.srcSure': 'Gỡ bỏ nguồn này khỏi bản nháp?',
+    'tcur.srcSure': 'Xóa mục nháp này?',
+    'tcur.removeHint':
+      'Chỉ có thể xóa một mục khi không còn gì bên trong. Trước khi xóa bài học, hãy gỡ tài nguyên, bản ghi, nguồn và bài đánh giá; hồ sơ người học cũng ngăn việc xóa. Không thể xóa tài nguyên có trích dẫn hoặc vị trí đã lưu. Tệp gốc trong thư viện phương tiện vẫn được giữ; không có gì khác bị xóa.',
     'tcur.nSection': 'Đã thêm phần.',
     'tcur.nLesson': 'Đã thêm bài học.',
     'tcur.nPreviewOn': 'Bài học này giờ là xem thử miễn phí.',
@@ -1695,6 +1943,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Đã gỡ bỏ bản ghi lời.',
     'tcur.nSource': 'Đã thêm nguồn.',
     'tcur.nSourceGone': 'Đã gỡ bỏ nguồn.',
+    'tcur.nUpdated': 'Đã lưu thay đổi.',
+    'tcur.nRemoved': 'Đã xóa mục khỏi bản nháp.',
     'tcur.eSignedOut': 'Hãy đăng nhập lại trước.',
     'tcur.eNotYours': 'Chỉ tác giả của khoá học này mới làm được việc đó. Không có gì bị thay đổi.',
     'tcur.eGone': 'Mục đó không còn nữa. Hãy tải lại trang.',
@@ -1705,6 +1955,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Hãy đặt tiêu đề, tối đa {max} ký tự.',
     'tcur.eName': 'Hãy ghi tên mà học viên sẽ nhìn thấy, tối đa {max} ký tự.',
     'tcur.eLink': 'Hãy ghi liên kết tới nội dung. Liên kết phải bắt đầu bằng {scheme}.',
+    'tcur.eAsset': 'Không thể đính kèm tệp đa phương tiện này vào bài học. Không có gì thay đổi.',
     'tcur.eSourceTitle': 'Hãy ghi tiêu đề của nguồn, tối đa {max} ký tự.',
     'tcur.eSourceLink': 'Liên kết tới nguồn phải bắt đầu bằng {scheme}. Hãy để trống nếu không có.',
     'tcur.eTranscript': 'Bản ghi lời chứa tối đa {max} ký tự. Không có gì được lưu.',
@@ -1713,6 +1964,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Khoá học này đã có một bản nháp hoặc một phiên bản đang được duyệt. Hãy tải lại trang để xem.',
     'tcur.eRetired': 'Khoá học này đã ngừng sử dụng và không thể nhận phiên bản mới.',
+    'tcur.eDependent':
+      'Trước tiên hãy gỡ nội dung, trích dẫn, bản ghi, bài đánh giá hoặc hồ sơ người học gắn với mục này. Không có gì bị xóa.',
     'tcur.eRefused': 'Việc đó chưa được ghi lại. Không có gì bị thay đổi.',
     'tcur.eUnsure':
       'Không ai có thể nói việc đó đã được lưu hay chưa. Hãy tải lại trang và xem nó hiển thị gì trước khi làm lần thứ hai.',
@@ -1743,12 +1996,19 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'จำนวนเนื้อหา: {count}',
     'tcur.noContent': 'ยังไม่มีเนื้อหา',
     'tcur.see': 'ดูแบบที่ผู้เรียนเห็น',
+    'tcur.edit': 'แก้ไข',
     'tcur.openToAll': 'เปิดให้ทุกคน',
     'tcur.addContent': 'เพิ่มเนื้อหา',
     'tcur.cKind': 'ประเภทเนื้อหา',
     'tcur.cName': 'ชื่อที่ผู้เรียนเห็น',
     'tcur.cLink': 'ลิงก์ของเนื้อหา',
     'tcur.cLinkHint': 'ยังอัปโหลดไฟล์ที่นี่ไม่ได้ จึงต้องใส่ลิงก์ ลิงก์ต้องขึ้นต้นด้วย {scheme}',
+    'tcur.cSource': 'แหล่งที่มาของเนื้อหา',
+    'tcur.cExternal': 'ลิงก์ภายนอก',
+    'tcur.cMediaFile': 'เลือกไฟล์สื่อ',
+    'tcur.cNoMedia': 'ไม่มีไฟล์ที่เล่นได้ตรงกันในคลังสื่อของคุณ',
+    'tcur.cLibraryUnread': 'อ่านคลังสื่อไม่ได้ ลองอีกครั้ง',
+    'tcur.cLibraryLoading': 'กำลังโหลดคลังสื่อ…',
     'tcur.cWho': 'ใครเปิดได้',
     'tcur.cEnrolled': 'เฉพาะผู้เรียนที่ลงทะเบียนแล้ว',
     'tcur.cPublic': 'ทุกคน ตราบที่เปิดใช้ตัวอย่างฟรีอยู่',
@@ -1774,7 +2034,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'หมายเหตุเกี่ยวกับบริบทหรือคำแปล ถ้ามี',
     'tcur.srcAdd': 'เพิ่มแหล่งที่มา',
     'tcur.srcRemove': 'นำออก',
-    'tcur.srcSure': 'นำแหล่งที่มานี้ออกจากฉบับร่างใช่ไหม',
+    'tcur.srcSure': 'นำรายการร่างนี้ออกหรือไม่?',
+    'tcur.removeHint':
+      'นำออกได้เฉพาะหมวดที่ว่าง ก่อนนำบทเรียนออก ให้ลบทรัพยากร บทถอดความ แหล่งข้อมูล และแบบประเมินก่อน ประวัติผู้เรียนก็ขัดขวางการนำออกได้ ทรัพยากรที่มีการอ้างอิงหรือตำแหน่งที่บันทึกไว้จะนำออกไม่ได้ ไฟล์ต้นฉบับในคลังสื่อยังคงอยู่ และจะไม่มีสิ่งอื่นถูกลบตามไปด้วย',
     'tcur.nSection': 'เพิ่มส่วนแล้ว',
     'tcur.nLesson': 'เพิ่มบทเรียนแล้ว',
     'tcur.nPreviewOn': 'บทเรียนนี้เป็นตัวอย่างฟรีแล้ว',
@@ -1790,6 +2052,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'นำบทถอดความออกแล้ว',
     'tcur.nSource': 'เพิ่มแหล่งที่มาแล้ว',
     'tcur.nSourceGone': 'นำแหล่งที่มาออกแล้ว',
+    'tcur.nUpdated': 'บันทึกการเปลี่ยนแปลงแล้ว',
+    'tcur.nRemoved': 'นำรายการออกจากฉบับร่างแล้ว',
     'tcur.eSignedOut': 'โปรดเข้าสู่ระบบอีกครั้งก่อน',
     'tcur.eNotYours': 'มีเพียงผู้เขียนหลักสูตรนี้เท่านั้นที่ทำเช่นนั้นได้ ไม่มีอะไรถูกเปลี่ยน',
     'tcur.eGone': 'สิ่งนั้นไม่มีอยู่แล้ว โปรดโหลดหน้านี้ใหม่',
@@ -1800,6 +2064,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'โปรดตั้งชื่อ ไม่เกิน {max} อักขระ',
     'tcur.eName': 'โปรดระบุชื่อที่ผู้เรียนจะเห็น ไม่เกิน {max} อักขระ',
     'tcur.eLink': 'โปรดใส่ลิงก์ของเนื้อหา ลิงก์ต้องขึ้นต้นด้วย {scheme}',
+    'tcur.eAsset': 'เพิ่มไฟล์สื่อนี้ในบทเรียนไม่ได้ ไม่มีการเปลี่ยนแปลง',
     'tcur.eSourceTitle': 'โปรดระบุชื่อแหล่งที่มา ไม่เกิน {max} อักขระ',
     'tcur.eSourceLink': 'ลิงก์ไปยังแหล่งที่มาต้องขึ้นต้นด้วย {scheme} หากไม่มีให้เว้นว่างไว้',
     'tcur.eTranscript': 'บทถอดความมีได้ไม่เกิน {max} อักขระ ไม่มีอะไรถูกบันทึก',
@@ -1808,6 +2073,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'หลักสูตรนี้มีฉบับร่างหรือฉบับที่กำลังตรวจทานอยู่แล้ว โปรดโหลดหน้านี้ใหม่เพื่อดู',
     'tcur.eRetired': 'หลักสูตรนี้ถูกปลดระวางแล้วและรับฉบับใหม่ไม่ได้',
+    'tcur.eDependent':
+      'โปรดลบเนื้อหา การอ้างอิง บทถอดความ แบบประเมิน หรือประวัติผู้เรียนที่เชื่อมโยงกับรายการนี้ก่อน ไม่มีสิ่งใดถูกลบ',
     'tcur.eRefused': 'ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน',
     'tcur.eUnsure':
       'ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกแล้วหรือไม่ โปรดโหลดหน้านี้ใหม่และดูว่าหน้านี้แสดงอะไรก่อนทำเป็นครั้งที่สอง',
@@ -1840,6 +2107,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Mga nilalaman: {count}',
     'tcur.noContent': 'Wala pang nilalaman',
     'tcur.see': 'Tingnan gaya ng mag-aaral',
+    'tcur.edit': 'Baguhin',
     'tcur.openToAll': 'Bukas sa lahat',
     'tcur.addContent': 'Magdagdag ng nilalaman',
     'tcur.cKind': 'Uri ng nilalaman',
@@ -1847,6 +2115,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Link nito',
     'tcur.cLinkHint':
       'Hindi pa maaaring mag-upload ng file dito, kaya link ang hinihingi. Dapat itong magsimula sa {scheme}.',
+    'tcur.cSource': 'Pinagmulan ng nilalaman',
+    'tcur.cExternal': 'Panlabas na link',
+    'tcur.cMediaFile': 'Pumili ng media file',
+    'tcur.cNoMedia': 'Walang tugmang file na maaaring patugtugin sa iyong media library.',
+    'tcur.cLibraryUnread': 'Hindi mabasa ang media library. Subukan muli.',
+    'tcur.cLibraryLoading': 'Nilo-load ang media library…',
     'tcur.cWho': 'Sino ang makakapagbukas nito',
     'tcur.cEnrolled': 'Mga naka-enroll na mag-aaral lamang',
     'tcur.cPublic': 'Lahat, habang naka-on ang mga libreng preview',
@@ -1872,7 +2146,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Mga tala tungkol sa konteksto o salin, kung mayroon',
     'tcur.srcAdd': 'Idagdag ang pinagmulan',
     'tcur.srcRemove': 'Alisin',
-    'tcur.srcSure': 'Alisin ang pinagmulang ito sa draft?',
+    'tcur.srcSure': 'Alisin ang item na ito sa draft?',
+    'tcur.removeHint':
+      'Tanging walang laman na seksyon ang maaaring alisin. Bago alisin ang aralin, alisin muna ang mga resource, transcript, source at assessment nito; hadlang din ang mga tala ng mag-aaral. Hindi maaalis ang resource na may sipi o naka-save na posisyon. Mananatili ang master file sa media library; walang ibang buburahin.',
     'tcur.nSection': 'Naidagdag ang bahagi.',
     'tcur.nLesson': 'Naidagdag ang aralin.',
     'tcur.nPreviewOn': 'Libreng preview na ngayon ang araling ito.',
@@ -1888,6 +2164,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Naalis ang transcript.',
     'tcur.nSource': 'Naidagdag ang pinagmulan.',
     'tcur.nSourceGone': 'Naalis ang pinagmulan.',
+    'tcur.nUpdated': 'Nai-save ang mga pagbabago.',
+    'tcur.nRemoved': 'Inalis ang item sa draft.',
     'tcur.eSignedOut': 'Mag-sign in muna ulit.',
     'tcur.eNotYours': 'Ang may-akda lamang ng kursong ito ang makagagawa niyan. Walang nabago.',
     'tcur.eGone': 'Wala na iyon. I-load muli ang pahina.',
@@ -1899,6 +2177,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eName':
       'Ibigay ang pangalang makikita ng mga mag-aaral, sa hindi hihigit sa {max} character.',
     'tcur.eLink': 'Ibigay ang link nito. Dapat magsimula ang link sa {scheme}.',
+    'tcur.eAsset': 'Hindi maidagdag ang media file na ito sa araling ito. Walang binago.',
     'tcur.eSourceTitle': 'Ibigay ang pamagat ng pinagmulan, sa hindi hihigit sa {max} character.',
     'tcur.eSourceLink':
       'Dapat magsimula sa {scheme} ang link sa isang pinagmulan. Iwanang walang laman kung wala.',
@@ -1909,6 +2188,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'May draft na o bersyong sinusuri na ang kursong ito. I-load muli ang pahina para makita ito.',
     'tcur.eRetired': 'Retirado na ang kursong ito at hindi na mabibigyan ng bagong bersyon.',
+    'tcur.eDependent':
+      'Alisin muna ang nakakabit na content, mga sipi, transcript, assessment o tala ng mag-aaral para sa item na ito. Walang binura.',
     'tcur.eRefused': 'Hindi iyon naitala. Walang nabago.',
     'tcur.eUnsure':
       'Walang makapagsasabi kung na-save iyon. I-load muli ang pahina at tingnan kung ano ang ipinapakita nito bago mo gawin sa ikalawang pagkakataon.',
@@ -1941,6 +2222,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Mazmun soni: {count}',
     'tcur.noContent': 'Hali mazmun yoʻq',
     'tcur.see': 'Oʻquvchi koʻzi bilan koʻrish',
+    'tcur.edit': 'Tahrirlash',
     'tcur.openToAll': 'Hammaga ochiq',
     'tcur.addContent': 'Mazmun qoʻshish',
     'tcur.cKind': 'Mazmun turi',
@@ -1948,6 +2230,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Uning havolasi',
     'tcur.cLinkHint':
       'Bu yerga hozircha fayl yuklab boʻlmaydi, shuning uchun havola kerak. U {scheme} bilan boshlanishi shart.',
+    'tcur.cSource': 'Kontent manbasi',
+    'tcur.cExternal': 'Tashqi havola',
+    'tcur.cMediaFile': 'Media faylni tanlang',
+    'tcur.cNoMedia': 'Media kutubxonangizda mos ijro etiladigan fayl yoʻq.',
+    'tcur.cLibraryUnread': 'Media kutubxonasini oʻqib boʻlmadi. Yana urinib koʻring.',
+    'tcur.cLibraryLoading': 'Media kutubxonasi yuklanmoqda…',
     'tcur.cWho': 'Kim ocha oladi',
     'tcur.cEnrolled': 'Faqat kursga yozilgan oʻquvchilar',
     'tcur.cPublic': 'Hamma, bepul koʻrib chiqish yoqilgan paytda',
@@ -1973,7 +2261,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Kontekst yoki tarjima haqida izohlar, agar boʻlsa',
     'tcur.srcAdd': 'Manbani qoʻshish',
     'tcur.srcRemove': 'Olib tashlash',
-    'tcur.srcSure': 'Bu manba qoralamadan olib tashlansinmi?',
+    'tcur.srcSure': 'Bu qoralama bandini olib tashlaysizmi?',
+    'tcur.removeHint':
+      'Faqat bosh bolim olib tashlanadi. Darsni olib tashlashdan oldin uning materiallari, matni, manbalari va baholashlarini tozalang; oquvchi yozuvlari ham bunga tosiq boladi. Iqtibos yoki saqlangan joyi bor material olib tashlanmaydi. Media kutubxonasidagi asosiy fayl saqlanadi; boshqa hech narsa ochirilmaydi.',
     'tcur.nSection': 'Boʻlim qoʻshildi.',
     'tcur.nLesson': 'Dars qoʻshildi.',
     'tcur.nPreviewOn': 'Bu dars endi bepul koʻrib chiqish.',
@@ -1990,6 +2280,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Yozma matn olib tashlandi.',
     'tcur.nSource': 'Manba qoʻshildi.',
     'tcur.nSourceGone': 'Manba olib tashlandi.',
+    'tcur.nUpdated': 'Tuzatishlar saqlandi.',
+    'tcur.nRemoved': 'Qoralama bandi olib tashlandi.',
     'tcur.eSignedOut': 'Avval qayta kiring.',
     'tcur.eNotYours': 'Buni faqat shu kursning muallifi qila oladi. Hech narsa oʻzgarmadi.',
     'tcur.eGone': 'U endi mavjud emas. Sahifani qayta yuklang.',
@@ -2000,6 +2292,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Unga koʻpi bilan {max} ta belgidan iborat sarlavha bering.',
     'tcur.eName': 'Oʻquvchilar koʻradigan nomni koʻpi bilan {max} ta belgi bilan yozing.',
     'tcur.eLink': 'Uning havolasini kiriting. Havola {scheme} bilan boshlanishi shart.',
+    'tcur.eAsset': 'Bu media faylni ushbu darsga biriktirib boʻlmaydi. Hech narsa oʻzgarmadi.',
     'tcur.eSourceTitle': 'Manba sarlavhasini koʻpi bilan {max} ta belgi bilan yozing.',
     'tcur.eSourceLink':
       'Manba havolasi {scheme} bilan boshlanishi shart. Agar yoʻq boʻlsa, boʻsh qoldiring.',
@@ -2009,6 +2302,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Bu kursda allaqachon qoralama yoki taqrizdagi versiya bor. Uni koʻrish uchun sahifani qayta yuklang.',
     'tcur.eRetired': 'Bu kurs isteʼmoldan chiqarilgan va unga yangi versiya berib boʻlmaydi.',
+    'tcur.eDependent':
+      'Avval bu bandga boglangan material, iqtibos, matn, baholash yoki oquvchi yozuvlarini olib tashlang. Hech narsa ochirilmadi.',
     'tcur.eRefused': 'Bu qayd etilmadi. Hech narsa oʻzgarmadi.',
     'tcur.eUnsure':
       'Bu saqlangan-saqlanmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin u nimani koʻrsatayotganiga qarang.',
@@ -2041,6 +2336,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Мазмұн саны: {count}',
     'tcur.noContent': 'Әзірге мазмұн жоқ',
     'tcur.see': 'Оқушы көзімен қарау',
+    'tcur.edit': 'Өңдеу',
     'tcur.openToAll': 'Барлығына ашық',
     'tcur.addContent': 'Мазмұн қосу',
     'tcur.cKind': 'Мазмұн түрі',
@@ -2048,6 +2344,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Оның сілтемесі',
     'tcur.cLinkHint':
       'Мұнда әзірге файл жүктеу мүмкін емес, сондықтан сілтеме қажет. Ол {scheme} деп басталуы тиіс.',
+    'tcur.cSource': 'Мазмұн көзі',
+    'tcur.cExternal': 'Сыртқы сілтеме',
+    'tcur.cMediaFile': 'Медиафайлды таңдаңыз',
+    'tcur.cNoMedia': 'Медиа кітапханаңызда сәйкес ойнатылатын файл жоқ.',
+    'tcur.cLibraryUnread': 'Медиа кітапханасын оқу мүмкін болмады. Қайталап көріңіз.',
+    'tcur.cLibraryLoading': 'Медиа кітапханасы жүктелуде…',
     'tcur.cWho': 'Кім аша алады',
     'tcur.cEnrolled': 'Тек курсқа тіркелген оқушылар',
     'tcur.cPublic': 'Барлығы, тегін алдын ала қарау қосулы кезде',
@@ -2073,7 +2375,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Контекст немесе аударма туралы ескертпелер, егер бар болса',
     'tcur.srcAdd': 'Дереккөзді қосу',
     'tcur.srcRemove': 'Алып тастау',
-    'tcur.srcSure': 'Бұл дереккөзді жобадан алып тастау керек пе?',
+    'tcur.srcSure': 'Осы жоба тармағын алып тастайсыз ба?',
+    'tcur.removeHint':
+      'Тек бос бөлімді алып тастауға болады. Сабақты алып тастамас бұрын оның ресурстарын, мәтінін, дереккөздерін және бағалауларын өшіріңіз; білім алушы жазбалары да бұған кедергі болады. Дәйексөзі немесе сақталған орны бар ресурс алынбайды. Медиа кітапханадағы негізгі файл сақталады; басқа ештеңе бірге жойылмайды.',
     'tcur.nSection': 'Бөлім қосылды.',
     'tcur.nLesson': 'Сабақ қосылды.',
     'tcur.nPreviewOn': 'Бұл сабақ енді тегін алдын ала қарау.',
@@ -2089,6 +2393,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Жазбаша мәтін алып тасталды.',
     'tcur.nSource': 'Дереккөз қосылды.',
     'tcur.nSourceGone': 'Дереккөз алып тасталды.',
+    'tcur.nUpdated': 'Өзгерістер сақталды.',
+    'tcur.nRemoved': 'Жоба тармағы алынды.',
     'tcur.eSignedOut': 'Алдымен қайта кіріңіз.',
     'tcur.eNotYours': 'Мұны тек осы курстың авторы ғана істей алады. Ештеңе өзгерген жоқ.',
     'tcur.eGone': 'Ол енді жоқ. Бетті қайта жүктеңіз.',
@@ -2099,6 +2405,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Оған ең көбі {max} таңбадан тұратын тақырып беріңіз.',
     'tcur.eName': 'Оқушылар көретін атауды ең көбі {max} таңбамен жазыңыз.',
     'tcur.eLink': 'Оның сілтемесін енгізіңіз. Сілтеме {scheme} деп басталуы тиіс.',
+    'tcur.eAsset': 'Бұл медиафайлды осы сабаққа тіркеу мүмкін емес. Ештеңе өзгерген жоқ.',
     'tcur.eSourceTitle': 'Дереккөздің атауын ең көбі {max} таңбамен жазыңыз.',
     'tcur.eSourceLink':
       'Дереккөзге сілтеме {scheme} деп басталуы тиіс. Егер жоқ болса, бос қалдырыңыз.',
@@ -2108,6 +2415,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Бұл курста жоба немесе рецензиядағы нұсқа бар. Оны көру үшін бетті қайта жүктеңіз.',
     'tcur.eRetired': 'Бұл курс қолданыстан шығарылған және оған жаңа нұсқа беру мүмкін емес.',
+    'tcur.eDependent':
+      'Алдымен осы тармаққа тіркелген мазмұнды, дәйексөздерді, мәтінді, бағалауларды немесе білім алушы жазбаларын өшіріңіз. Ештеңе жойылған жоқ.',
     'tcur.eRefused': 'Бұл жазылмады. Ештеңе өзгерген жоқ.',
     'tcur.eUnsure':
       'Мұның сақталған-сақталмағанын ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын оның не көрсетіп тұрғанын қараңыз.',
@@ -2139,6 +2448,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Məzmun sayı: {count}',
     'tcur.noContent': 'Hələ məzmun yoxdur',
     'tcur.see': 'Öyrənən kimi bax',
+    'tcur.edit': 'Redaktə et',
     'tcur.openToAll': 'Hamıya açıq',
     'tcur.addContent': 'Məzmun əlavə et',
     'tcur.cKind': 'Məzmunun növü',
@@ -2146,6 +2456,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Onun keçidi',
     'tcur.cLinkHint':
       'Bura hələ fayl yükləmək olmur, ona görə keçid lazımdır. O, {scheme} ilə başlamalıdır.',
+    'tcur.cSource': 'Məzmunun mənbəyi',
+    'tcur.cExternal': 'Xarici keçid',
+    'tcur.cMediaFile': 'Media faylı seçin',
+    'tcur.cNoMedia': 'Media kitabxananızda uyğun oynadıla bilən fayl yoxdur.',
+    'tcur.cLibraryUnread': 'Media kitabxanası oxunmadı. Yenidən cəhd edin.',
+    'tcur.cLibraryLoading': 'Media kitabxanası yüklənir…',
     'tcur.cWho': 'Kim aça bilər',
     'tcur.cEnrolled': 'Yalnız kursa yazılmış öyrənənlər',
     'tcur.cPublic': 'Hamı, pulsuz baxış yandırılmış olduqda',
@@ -2171,7 +2487,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Kontekst və ya tərcümə haqqında qeydlər, əgər varsa',
     'tcur.srcAdd': 'Mənbəni əlavə et',
     'tcur.srcRemove': 'Sil',
-    'tcur.srcSure': 'Bu mənbə qaralamadan silinsin?',
+    'tcur.srcSure': 'Bu qaralama elementini silmək istəyirsiniz?',
+    'tcur.removeHint':
+      'Yalnız boş bölmə silinə bilər. Dərsi silməzdən əvvəl onun materiallarını, transkriptini, mənbələrini və qiymətləndirmələrini təmizləyin; öyrənən qeydləri də silinməyə mane olur. Sitatı və ya yadda saxlanmış mövqeyi olan material silinə bilməz. Media kitabxanasındakı əsas fayl saxlanılır; başqa heç nə silinmir.',
     'tcur.nSection': 'Bölmə əlavə edildi.',
     'tcur.nLesson': 'Dərs əlavə edildi.',
     'tcur.nPreviewOn': 'Bu dərs indi pulsuz baxışdır.',
@@ -2187,6 +2505,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Yazılı mətn silindi.',
     'tcur.nSource': 'Mənbə əlavə edildi.',
     'tcur.nSourceGone': 'Mənbə silindi.',
+    'tcur.nUpdated': 'Dəyişikliklər yadda saxlanıldı.',
+    'tcur.nRemoved': 'Qaralama elementi silindi.',
     'tcur.eSignedOut': 'Əvvəlcə yenidən daxil olun.',
     'tcur.eNotYours': 'Bunu yalnız bu kursun müəllifi edə bilər. Heç nə dəyişmədi.',
     'tcur.eGone': 'O artıq yoxdur. Səhifəni yenidən yükləyin.',
@@ -2197,6 +2517,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Ona ən çoxu {max} simvoldan ibarət başlıq verin.',
     'tcur.eName': 'Öyrənənlərin görəcəyi adı ən çoxu {max} simvolla yazın.',
     'tcur.eLink': 'Onun keçidini daxil edin. Keçid {scheme} ilə başlamalıdır.',
+    'tcur.eAsset': 'Bu media faylı bu dərsə əlavə edilə bilmir. Heç nə dəyişmədi.',
     'tcur.eSourceTitle': 'Mənbənin başlığını ən çoxu {max} simvolla yazın.',
     'tcur.eSourceLink': 'Mənbəyə keçid {scheme} ilə başlamalıdır. Əgər yoxdursa, boş saxlayın.',
     'tcur.eTranscript': 'Yazılı mətnə ən çoxu {max} simvol sığır. Heç nə yadda saxlanılmadı.',
@@ -2205,6 +2526,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Bu kursun artıq qaralaması və ya rəydə olan versiyası var. Onu görmək üçün səhifəni yenidən yükləyin.',
     'tcur.eRetired': 'Bu kurs istifadədən çıxarılıb və ona yeni versiya vermək olmur.',
+    'tcur.eDependent':
+      'Əvvəlcə bu elementə bağlı məzmunu, sitatları, transkripti, qiymətləndirmələri və ya öyrənən qeydlərini təmizləyin. Heç nə silinmədi.',
     'tcur.eRefused': 'Bu qeydə alınmadı. Heç nə dəyişmədi.',
     'tcur.eUnsure':
       'Bunun yadda saxlanılıb-saxlanılmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl onun nə göstərdiyinə baxın.',
@@ -2238,6 +2561,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Шумораи мӯҳтаво: {count}',
     'tcur.noContent': 'Ҳанӯз мӯҳтаво нест',
     'tcur.see': 'Чун омӯзанда дидан',
+    'tcur.edit': 'Таҳрир',
     'tcur.openToAll': 'Барои ҳама кушода',
     'tcur.addContent': 'Илова кардани мӯҳтаво',
     'tcur.cKind': 'Навъи мӯҳтаво',
@@ -2245,6 +2569,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Пайванди он',
     'tcur.cLinkHint':
       'Дар ин ҷо ҳанӯз файл бор кардан мумкин нест, бинобар ин пайванд лозим аст. Он бояд бо {scheme} оғоз шавад.',
+    'tcur.cSource': 'Манбаи муҳтаво',
+    'tcur.cExternal': 'Пайванди беруна',
+    'tcur.cMediaFile': 'Файли расонаиро интихоб кунед',
+    'tcur.cNoMedia': 'Дар китобхонаи расонаии шумо файли мувофиқи пахшшаванда нест.',
+    'tcur.cLibraryUnread': 'Китобхонаи расонаиро хонда натавонистем. Бори дигар кӯшиш кунед.',
+    'tcur.cLibraryLoading': 'Китобхонаи расонаӣ бор шуда истодааст…',
     'tcur.cWho': 'Кӣ кушода метавонад',
     'tcur.cEnrolled': 'Танҳо хонандагони ба курс сабти ном шуда',
     'tcur.cPublic': 'Ҳама, то пешнамоиши ройгон фаъол аст',
@@ -2270,7 +2600,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Қайдҳо дар бораи замина ё тарҷума, агар бошанд',
     'tcur.srcAdd': 'Илова кардани манбаъ',
     'tcur.srcRemove': 'Хориҷ кардан',
-    'tcur.srcSure': 'Ин манбаъ аз сиёҳнавис хориҷ карда шавад?',
+    'tcur.srcSure': 'Ин банди лоиҳаро хориҷ мекунед?',
+    'tcur.removeHint':
+      'Танҳо фасли холиро хориҷ кардан мумкин аст. Пеш аз хориҷ кардани дарс, мавод, матн, манбаъҳо ва арзёбиҳои онро тоза кунед; сабтҳои омӯзандагон низ монеъ мешаванд. Манбаи дорои иқтибос ё ҷойи сабтшуда хориҷ намешавад. Файли аслии китобхонаи расонаҳо мемонад; чизи дигар нест карда намешавад.',
     'tcur.nSection': 'Боб илова шуд.',
     'tcur.nLesson': 'Дарс илова шуд.',
     'tcur.nPreviewOn': 'Ин дарс акнун пешнамоиши ройгон аст.',
@@ -2287,6 +2619,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Матни хаттӣ хориҷ карда шуд.',
     'tcur.nSource': 'Манбаъ илова шуд.',
     'tcur.nSourceGone': 'Манбаъ хориҷ карда шуд.',
+    'tcur.nUpdated': 'Тағйирот сабт шуд.',
+    'tcur.nRemoved': 'Банди лоиҳа хориҷ шуд.',
     'tcur.eSignedOut': 'Аввал аз нав ворид шавед.',
     'tcur.eNotYours': 'Инро танҳо муаллифи ҳамин курс карда метавонад. Чизе тағйир наёфт.',
     'tcur.eGone': 'Он дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.',
@@ -2297,6 +2631,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Ба он унвоне диҳед, ки на бештар аз {max} аломат дошта бошад.',
     'tcur.eName': 'Номеро, ки хонандагон мебинанд, на бештар аз {max} аломат нависед.',
     'tcur.eLink': 'Пайванди онро ворид кунед. Пайванд бояд бо {scheme} оғоз шавад.',
+    'tcur.eAsset': 'Ин файли расонаиро ба ин дарс илова кардан мумкин нест. Ҳеҷ чиз тағйир наёфт.',
     'tcur.eSourceTitle': 'Унвони манбаъро на бештар аз {max} аломат нависед.',
     'tcur.eSourceLink':
       'Пайванд ба манбаъ бояд бо {scheme} оғоз шавад. Агар набошад, холӣ гузоред.',
@@ -2306,6 +2641,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Ин курс аллакай сиёҳнавис ё нусхаи дар бознигарӣ дорад. Барои дидани он саҳифаро аз нав бор кунед.',
     'tcur.eRetired': 'Ин курс аз истифода бароварда шудааст ва ба он нусхаи нав додан мумкин нест.',
+    'tcur.eDependent':
+      'Аввал мавод, иқтибосҳо, матн, арзёбиҳо ё сабтҳои омӯзандагони вобаста ба ин бандро тоза кунед. Ҳеҷ чиз нест карда нашуд.',
     'tcur.eRefused': 'Ин сабт нашуд. Чизе тағйир наёфт.',
     'tcur.eUnsure':
       'Ҳеҷ кас гуфта наметавонад, ки ин нигоҳ дошта шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм иҷро кардан бинед, ки он чӣ нишон медиҳад.',
@@ -2338,6 +2675,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Мазмундун саны: {count}',
     'tcur.noContent': 'Азырынча мазмун жок',
     'tcur.see': 'Окуучунун көзү менен көрүү',
+    'tcur.edit': 'Түзөтүү',
     'tcur.openToAll': 'Баарына ачык',
     'tcur.addContent': 'Мазмун кошуу',
     'tcur.cKind': 'Мазмундун түрү',
@@ -2345,6 +2683,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Анын шилтемеси',
     'tcur.cLinkHint':
       'Бул жерге азырынча файл жүктөөгө болбойт, ошондуктан шилтеме керек. Ал {scheme} менен башталышы керек.',
+    'tcur.cSource': 'Мазмундун булагы',
+    'tcur.cExternal': 'Тышкы шилтеме',
+    'tcur.cMediaFile': 'Медиа файлды тандаңыз',
+    'tcur.cNoMedia': 'Медиа китепканада дал келген ойнотула турган файл жок.',
+    'tcur.cLibraryUnread': 'Медиа китепкананы окуу мүмкүн болгон жок. Кайра аракет кылыңыз.',
+    'tcur.cLibraryLoading': 'Медиа китепкана жүктөлүүдө…',
     'tcur.cWho': 'Ким ача алат',
     'tcur.cEnrolled': 'Курска катталган окуучулар гана',
     'tcur.cPublic': 'Баары, акысыз алдын ала көрүү күйгүзүлүп турганда',
@@ -2370,7 +2714,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Контекст же котормо жөнүндө эскертүүлөр, эгер бар болсо',
     'tcur.srcAdd': 'Булакты кошуу',
     'tcur.srcRemove': 'Алып салуу',
-    'tcur.srcSure': 'Бул булак караламадан алып салынсынбы?',
+    'tcur.srcSure': 'Бул долбоор бөлүгүн алып саласызбы?',
+    'tcur.removeHint':
+      'Бош бөлүктү гана алып салууга болот. Сабакты алып салуудан мурун анын материалдарын, текстин, булактарын жана баалоолорун тазалаңыз; окуучулардын жазуулары да алып салууга тоскоол болот. Шилтемеси же сакталган орду бар материал алынбайт. Медиа китепканадагы баштапкы файл сакталат; башка эч нерсе кошо өчүрүлбөйт.',
     'tcur.nSection': 'Бөлүм кошулду.',
     'tcur.nLesson': 'Сабак кошулду.',
     'tcur.nPreviewOn': 'Бул сабак эми акысыз алдын ала көрүү.',
@@ -2386,6 +2732,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Жазуу түрүндөгү текст алып салынды.',
     'tcur.nSource': 'Булак кошулду.',
     'tcur.nSourceGone': 'Булак алып салынды.',
+    'tcur.nUpdated': 'Өзгөртүүлөр сакталды.',
+    'tcur.nRemoved': 'Долбоор бөлүгү алынды.',
     'tcur.eSignedOut': 'Адегенде кайра кириңиз.',
     'tcur.eNotYours': 'Муну ушул курстун автору гана жасай алат. Эч нерсе өзгөргөн жок.',
     'tcur.eGone': 'Ал эми жок. Баракты кайра жүктөңүз.',
@@ -2396,6 +2744,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Ага эң көп дегенде {max} белгиден турган аталыш бериңиз.',
     'tcur.eName': 'Окуучулар көрө турган аталышты эң көп дегенде {max} белги менен жазыңыз.',
     'tcur.eLink': 'Анын шилтемесин киргизиңиз. Шилтеме {scheme} менен башталышы керек.',
+    'tcur.eAsset': 'Бул медиа файлды бул сабакка тиркөөгө болбойт. Эч нерсе өзгөргөн жок.',
     'tcur.eSourceTitle': 'Булактын аталышын эң көп дегенде {max} белги менен жазыңыз.',
     'tcur.eSourceLink':
       'Булакка шилтеме {scheme} менен башталышы керек. Эгер жок болсо, бош калтырыңыз.',
@@ -2406,6 +2755,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Бул курста каралама же рецензиядагы версия бар. Аны көрүү үчүн баракты кайра жүктөңүз.',
     'tcur.eRetired': 'Бул курс колдонуудан чыгарылган жана ага жаңы версия берүүгө болбойт.',
+    'tcur.eDependent':
+      'Адегенде бул бөлүккө байланышкан мазмунду, шилтемелерди, текстти, баалоолорду же окуучулардын жазууларын тазалаңыз. Эч нерсе өчүрүлгөн жок.',
     'tcur.eRefused': 'Бул жазылган жок. Эч нерсе өзгөргөн жок.',
     'tcur.eUnsure':
       'Мунун сакталганын же сакталбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасаардан мурда анын эмнени көрсөтүп турганын караңыз.',
@@ -2438,6 +2789,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'Mazmun sany: {count}',
     'tcur.noContent': 'Entek mazmun ýok',
     'tcur.see': 'Okuwçynyň gözi bilen görmek',
+    'tcur.edit': 'Düzet',
     'tcur.openToAll': 'Hemmelere açyk',
     'tcur.addContent': 'Mazmun goş',
     'tcur.cKind': 'Mazmunyň görnüşi',
@@ -2445,6 +2797,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'Onuň baglanyşygy',
     'tcur.cLinkHint':
       'Bu ýere entek faýl ýükläp bolmaýar, şonuň üçin baglanyşyk gerek. Ol {scheme} bilen başlamaly.',
+    'tcur.cSource': 'Mazmunyň çeşmesi',
+    'tcur.cExternal': 'Daşarky baglanyşyk',
+    'tcur.cMediaFile': 'Media faýly saýlaň',
+    'tcur.cNoMedia': 'Media kitaphanaňyzda gabat gelýän görkezilýän faýl ýok.',
+    'tcur.cLibraryUnread': 'Media kitaphanasyny okap bolmady. Täzeden synanyşyň.',
+    'tcur.cLibraryLoading': 'Media kitaphanasy ýüklenýär…',
     'tcur.cWho': 'Kim açyp bilýär',
     'tcur.cEnrolled': 'Diňe kursa ýazylan okuwçylar',
     'tcur.cPublic': 'Hemmeler, mugt deslapky syn açyk durka',
@@ -2470,7 +2828,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'Kontekst ýa-da terjime barada bellikler, eger bar bolsa',
     'tcur.srcAdd': 'Çeşmäni goş',
     'tcur.srcRemove': 'Aýyr',
-    'tcur.srcSure': 'Bu çeşme garalamadan aýrylsynmy?',
+    'tcur.srcSure': 'Bu taslama bölegini aýyrmalymy?',
+    'tcur.removeHint':
+      'Diňe boş bölümi aýryp bolýar. Sapagy aýyrmazdan öň onuň çeşmelerini, ýazgysyny, salgylanmalaryny we bahalandyrmalaryny aýryň; okuwçy ýazgylary hem aýyrmaga päsgel berýär. Salgylanmasy ýa-da saklanan ýeri bolan serişde aýrylmaýar. Media kitaphanasyndaky esasy faýl saklanýar; başga zat aýrylmaýar.',
     'tcur.nSection': 'Bölüm goşuldy.',
     'tcur.nLesson': 'Sapak goşuldy.',
     'tcur.nPreviewOn': 'Bu sapak indi mugt deslapky syn.',
@@ -2486,6 +2846,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'Ýazuw teksti aýryldy.',
     'tcur.nSource': 'Çeşme goşuldy.',
     'tcur.nSourceGone': 'Çeşme aýryldy.',
+    'tcur.nUpdated': 'Üýtgetmeler saklandy.',
+    'tcur.nRemoved': 'Taslama bölegi aýryldy.',
     'tcur.eSignedOut': 'Ilki täzeden giriň.',
     'tcur.eNotYours': 'Muny diňe şu kursuň awtory edip biler. Hiç zat üýtgemedi.',
     'tcur.eGone': 'Ol indi ýok. Sahypany täzeden ýükläň.',
@@ -2496,6 +2858,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'Oňa iň köp {max} nyşandan ybarat at beriň.',
     'tcur.eName': 'Okuwçylaryň görjek adyny iň köp {max} nyşan bilen ýazyň.',
     'tcur.eLink': 'Onuň baglanyşygyny giriziň. Baglanyşyk {scheme} bilen başlamaly.',
+    'tcur.eAsset': 'Bu media faýlyny şu sapaga goşup bolmaýar. Hiç zat üýtgemedi.',
     'tcur.eSourceTitle': 'Çeşmäniň adyny iň köp {max} nyşan bilen ýazyň.',
     'tcur.eSourceLink': 'Çeşmä baglanyşyk {scheme} bilen başlamaly. Eger ýok bolsa, boş goýuň.',
     'tcur.eTranscript': 'Ýazuw tekstine iň köp {max} nyşan sygýar. Hiç zat saklanmady.',
@@ -2504,6 +2867,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'Bu kursuň eýýäm garalamasy ýa-da syndaky wersiýasy bar. Ony görmek üçin sahypany täzeden ýükläň.',
     'tcur.eRetired': 'Bu kurs ulanyşdan aýrylan we oňa täze wersiýa berip bolmaýar.',
+    'tcur.eDependent':
+      'Ilki bu bölege bagly mazmuny, salgylanmalary, ýazgyny, bahalandyrmalary ýa-da okuwçy ýazgylaryny aýyryň. Hiç zat pozulmady.',
     'tcur.eRefused': 'Bu ýazylmady. Hiç zat üýtgemedi.',
     'tcur.eUnsure':
       'Munuň saklanandygyny ýa-da saklanmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň onuň näme görkezýändigine serediň.',
@@ -2536,6 +2901,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'உள்ளடக்கங்கள்: {count}',
     'tcur.noContent': 'இன்னும் உள்ளடக்கம் இல்லை',
     'tcur.see': 'கற்பவர் பார்ப்பது போலப் பார்',
+    'tcur.edit': 'திருத்து',
     'tcur.openToAll': 'அனைவருக்கும் திறந்தது',
     'tcur.addContent': 'உள்ளடக்கம் சேர்',
     'tcur.cKind': 'உள்ளடக்க வகை',
@@ -2543,6 +2909,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'அதன் இணைப்பு',
     'tcur.cLinkHint':
       'இங்கே இன்னும் கோப்புகளைப் பதிவேற்ற முடியாது, எனவே இணைப்பு தேவை. அது {scheme} என்று தொடங்க வேண்டும்.',
+    'tcur.cSource': 'உள்ளடக்கத்தின் மூலம்',
+    'tcur.cExternal': 'வெளிப்புற இணைப்பு',
+    'tcur.cMediaFile': 'ஊடகக் கோப்பைத் தேர்ந்தெடுக்கவும்',
+    'tcur.cNoMedia': 'உங்கள் ஊடக நூலகத்தில் பொருந்தும் இயக்கக்கூடிய கோப்புகள் இல்லை.',
+    'tcur.cLibraryUnread': 'ஊடக நூலகத்தைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+    'tcur.cLibraryLoading': 'ஊடக நூலகம் ஏற்றப்படுகிறது…',
     'tcur.cWho': 'யார் திறக்கலாம்',
     'tcur.cEnrolled': 'பாடநெறியில் சேர்ந்த கற்பவர்கள் மட்டும்',
     'tcur.cPublic': 'அனைவரும், இலவச முன்னோட்டங்கள் இயக்கத்தில் இருக்கும் வரை',
@@ -2568,7 +2940,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'சூழல் அல்லது மொழிபெயர்ப்பு பற்றிய குறிப்புகள், இருந்தால்',
     'tcur.srcAdd': 'ஆதாரத்தைச் சேர்',
     'tcur.srcRemove': 'நீக்கு',
-    'tcur.srcSure': 'இந்த ஆதாரத்தை வரைவிலிருந்து நீக்கவா?',
+    'tcur.srcSure': 'இந்த வரைவு உருப்படியை அகற்றவா?',
+    'tcur.removeHint':
+      'காலியான பிரிவை மட்டுமே அகற்றலாம். பாடத்தை அகற்றும் முன் அதன் வளங்கள், எழுத்துப் பதிவு, ஆதாரங்கள் மற்றும் மதிப்பீடுகளை நீக்கவும்; கற்றவர்களின் பதிவுகளும் அகற்றுவதைத் தடுக்கும். மேற்கோள் அல்லது சேமித்த இடம் உள்ள வளத்தை அகற்ற முடியாது. ஊடக நூலகத்தின் முதன்மைக் கோப்பு பாதுகாக்கப்படும்; வேறு எதுவும் நீக்கப்படாது.',
     'tcur.nSection': 'பிரிவு சேர்க்கப்பட்டது.',
     'tcur.nLesson': 'பாடம் சேர்க்கப்பட்டது.',
     'tcur.nPreviewOn': 'இந்தப் பாடம் இப்போது இலவச முன்னோட்டம்.',
@@ -2585,6 +2959,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'எழுத்துப் படிவம் நீக்கப்பட்டது.',
     'tcur.nSource': 'ஆதாரம் சேர்க்கப்பட்டது.',
     'tcur.nSourceGone': 'ஆதாரம் நீக்கப்பட்டது.',
+    'tcur.nUpdated': 'மாற்றங்கள் சேமிக்கப்பட்டன.',
+    'tcur.nRemoved': 'வரைவிலிருந்து உருப்படி அகற்றப்பட்டது.',
     'tcur.eSignedOut': 'முதலில் மீண்டும் உள்நுழையுங்கள்.',
     'tcur.eNotYours':
       'இந்தப் பாடநெறியின் ஆசிரியர் மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.',
@@ -2596,6 +2972,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'இதற்கு அதிகபட்சம் {max} எழுத்துகளில் ஒரு தலைப்பு கொடுங்கள்.',
     'tcur.eName': 'கற்பவர்கள் பார்க்கப்போகும் பெயரை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.',
     'tcur.eLink': 'அதன் இணைப்பைக் கொடுங்கள். இணைப்பு {scheme} என்று தொடங்க வேண்டும்.',
+    'tcur.eAsset': 'இந்த ஊடகக் கோப்பை இந்தப் பாடத்தில் இணைக்க முடியாது. எதுவும் மாற்றப்படவில்லை.',
     'tcur.eSourceTitle': 'ஆதாரத்தின் தலைப்பை அதிகபட்சம் {max} எழுத்துகளில் குறிப்பிடுங்கள்.',
     'tcur.eSourceLink':
       'ஆதாரத்துக்கான இணைப்பு {scheme} என்று தொடங்க வேண்டும். இல்லையென்றால் வெறுமையாக விடுங்கள்.',
@@ -2607,6 +2984,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'இந்தப் பாடநெறிக்கு ஏற்கனவே ஒரு வரைவு அல்லது மதிப்பாய்வில் உள்ள பதிப்பு இருக்கிறது. அதைப் பார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.',
     'tcur.eRetired': 'இந்தப் பாடநெறி ஓய்வுபெற்றது; இதற்குப் புதிய பதிப்பு வழங்க முடியாது.',
+    'tcur.eDependent':
+      'இந்த உருப்படியுடன் இணைக்கப்பட்ட உள்ளடக்கம், மேற்கோள்கள், எழுத்துப் பதிவு, மதிப்பீடுகள் அல்லது கற்றவர் பதிவுகளை முதலில் நீக்கவும். எதுவும் நீக்கப்படவில்லை.',
     'tcur.eRefused': 'அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.',
     'tcur.eUnsure':
       'அது சேமிக்கப்பட்டதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாவது முறை செய்யும் முன் அது என்ன காட்டுகிறது என்று பாருங்கள்.',
@@ -2639,6 +3018,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.contents': 'सामग्री सङ्ख्या: {count}',
     'tcur.noContent': 'अहिलेसम्म सामग्री छैन',
     'tcur.see': 'सिकारुले जस्तै हेर्नुहोस्',
+    'tcur.edit': 'सम्पादन गर्नुहोस्',
     'tcur.openToAll': 'सबैका लागि खुला',
     'tcur.addContent': 'सामग्री थप्नुहोस्',
     'tcur.cKind': 'सामग्रीको प्रकार',
@@ -2646,6 +3026,12 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.cLink': 'यसको लिङ्क',
     'tcur.cLinkHint':
       'यहाँ अझै फाइल अपलोड गर्न सकिँदैन, त्यसैले लिङ्क चाहिन्छ। त्यो {scheme} बाट सुरु हुनुपर्छ।',
+    'tcur.cSource': 'सामग्रीको स्रोत',
+    'tcur.cExternal': 'बाहिरी लिङ्क',
+    'tcur.cMediaFile': 'मिडिया फाइल छान्नुहोस्',
+    'tcur.cNoMedia': 'तपाईंको मिडिया पुस्तकालयमा मिल्ने चलाउन सकिने फाइल छैन।',
+    'tcur.cLibraryUnread': 'मिडिया पुस्तकालय पढ्न सकिएन। फेरि प्रयास गर्नुहोस्।',
+    'tcur.cLibraryLoading': 'मिडिया पुस्तकालय लोड हुँदैछ…',
     'tcur.cWho': 'कसले खोल्न सक्छ',
     'tcur.cEnrolled': 'भर्ना भएका सिकारुहरू मात्र',
     'tcur.cPublic': 'सबै जना, निःशुल्क पूर्वावलोकन खुला रहुन्जेल',
@@ -2671,7 +3057,9 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.srcNotes': 'सन्दर्भ वा अनुवादबारे टिप्पणी, भएमा',
     'tcur.srcAdd': 'स्रोत थप्नुहोस्',
     'tcur.srcRemove': 'हटाउनुहोस्',
-    'tcur.srcSure': 'यो स्रोत मस्यौदाबाट हटाउने हो?',
+    'tcur.srcSure': 'यो मस्यौदा वस्तु हटाउने?',
+    'tcur.removeHint':
+      'खाली खण्ड मात्र हटाउन सकिन्छ। पाठ हटाउनुअघि त्यसका सामग्री, प्रतिलिपि, स्रोत र मूल्याङ्कन हटाउनुहोस्; सिक्ने व्यक्तिका अभिलेखले पनि हटाउन रोक्छन्। उद्धरण वा सुरक्षित स्थान भएको सामग्री हटाउन मिल्दैन। मिडिया पुस्तकालयको मूल फाइल राखिन्छ; अरू केही मेटिँदैन।',
     'tcur.nSection': 'खण्ड थपियो।',
     'tcur.nLesson': 'पाठ थपियो।',
     'tcur.nPreviewOn': 'यो पाठ अब निःशुल्क पूर्वावलोकन हो।',
@@ -2687,6 +3075,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.nTranscriptGone': 'लिखित पाठ हटाइयो।',
     'tcur.nSource': 'स्रोत थपियो।',
     'tcur.nSourceGone': 'स्रोत हटाइयो।',
+    'tcur.nUpdated': 'परिवर्तनहरू सुरक्षित गरियो।',
+    'tcur.nRemoved': 'मस्यौदाको वस्तु हटाइयो।',
     'tcur.eSignedOut': 'पहिले फेरि साइन इन गर्नुहोस्।',
     'tcur.eNotYours': 'त्यो यस कोर्सका लेखकले मात्र गर्न सक्नुहुन्छ। केही फेरिएन।',
     'tcur.eGone': 'त्यो अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।',
@@ -2697,6 +3087,7 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eTitle': 'यसलाई बढीमा {max} अक्षरको शीर्षक दिनुहोस्।',
     'tcur.eName': 'सिकारुहरूले देख्ने नाम बढीमा {max} अक्षरमा लेख्नुहोस्।',
     'tcur.eLink': 'यसको लिङ्क दिनुहोस्। लिङ्क {scheme} बाट सुरु हुनुपर्छ।',
+    'tcur.eAsset': 'यो मिडिया फाइल यस पाठमा जोड्न सकिँदैन। केही परिवर्तन भएन।',
     'tcur.eSourceTitle': 'स्रोतको शीर्षक बढीमा {max} अक्षरमा लेख्नुहोस्।',
     'tcur.eSourceLink': 'स्रोतको लिङ्क {scheme} बाट सुरु हुनुपर्छ। नभएमा खाली छोड्नुहोस्।',
     'tcur.eTranscript': 'लिखित पाठमा बढीमा {max} अक्षर अटाउँछन्। केही सुरक्षित भएन।',
@@ -2705,6 +3096,8 @@ export const TCUR: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'tcur.eDraftOpen':
       'यो पाठ्यक्रमको पहिल्यै एउटा मस्यौदा वा समीक्षामा रहेको संस्करण छ। त्यो हेर्न पृष्ठ फेरि लोड गर्नुहोस्।',
     'tcur.eRetired': 'यो पाठ्यक्रम सेवाबाट हटाइएको छ र यसलाई नयाँ संस्करण दिन सकिँदैन।',
+    'tcur.eDependent':
+      'पहिले यस वस्तुसँग जोडिएका सामग्री, उद्धरण, प्रतिलिपि, मूल्याङ्कन वा सिक्ने व्यक्तिका अभिलेख हटाउनुहोस्। केही मेटिएको छैन।',
     'tcur.eRefused': 'त्यो अभिलेख भएन। केही फेरिएन।',
     'tcur.eUnsure':
       'त्यो सुरक्षित भयो कि भएन कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि त्यसले के देखाउँछ हेर्नुहोस्।',

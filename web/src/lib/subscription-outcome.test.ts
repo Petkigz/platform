@@ -34,7 +34,7 @@ function newest(name: string): string {
 const raised = (name: string): string[] =>
   [...newest(name).matchAll(/raise exception\s+'([^']+)'/gu)].map((m) => m[1]!);
 
-test('every sentence the two writers, their helper and their trigger raise has a name', () => {
+test('every sentence the subscription writers, their helper and their trigger raise has a name', () => {
   const named = (name: string) => Object.fromEntries(raised(name).map((s) => [s, subscriptionSentenceReason(s)]));
   assert.deepEqual(named('cancel_subscription'), {
     'sign in to cancel a subscription': 'not_signed_in',
@@ -49,6 +49,12 @@ test('every sentence the two writers, their helper and their trigger raise has a
     'that learner profile is not available': 'learner_not_yours',
     'an adult slot may only be assigned to your own learner profile': 'learner_not_yours',
     'only an active family member may select this child': 'learner_not_yours',
+  });
+  assert.deepEqual(named('remove_subscription_learner'), {
+    'sign in to remove a learner': 'not_signed_in',
+    'subscription % not found': 'not_yours',
+    'you are not a member of this billing account': 'not_yours',
+    'that subscription is not paid through': 'not_running',
   });
   assert.deepEqual(named('grant_subscription_plan_entitlements'), {
     'only an active subscription can grant plan access': 'not_running',

@@ -26,10 +26,9 @@ const refuse = (reason: SubscriptionOutcome) =>
   );
 
 /**
- * The two things a subscriber can do to a subscription: put a learner on
- * it, and cancel it. Both are decided by the database
- * (`allocate_subscription_learner()`, `cancel_subscription()`); this route
- * checks the shape of the request and names the answer.
+ * The three things a subscriber can do to a subscription: put a learner on
+ * it, remove one learner, or cancel it. The database writers decide each
+ * change; this route checks the request shape and names the answer.
  *
  * **Cancelling an order that was never paid asks for no reason.** The writer
  * requires one for every cancellation. A request to cancel with no reason is
@@ -47,9 +46,10 @@ export async function POST(request: Request) {
     return refuse('malformed');
   }
   const b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
-  if (b.action !== 'cancel' && b.action !== 'allocate') return refuse('malformed');
+  if (b.action !== 'cancel' && b.action !== 'allocate' && b.action !== 'remove') return refuse('malformed');
   if (typeof b.subscriptionId !== 'string' || !uuid.test(b.subscriptionId)) return refuse('malformed');
-  if (b.action === 'allocate' && (typeof b.learnerProfileId !== 'string' || !uuid.test(b.learnerProfileId))) {
+  if ((b.action === 'allocate' || b.action === 'remove') &&
+      (typeof b.learnerProfileId !== 'string' || !uuid.test(b.learnerProfileId))) {
     return refuse('malformed');
   }
   if (b.action === 'cancel' && b.reason !== undefined && typeof b.reason !== 'string') return refuse('malformed');
@@ -73,6 +73,21 @@ export async function POST(request: Request) {
       return refuse(reason);
     }
     return NextResponse.json({ ok: true, changed: true });
+  }
+
+  if (b.action === 'remove') {
+    const { data, error } = await supabase.rpc('remove_subscription_learner', {
+      p_subscription_id: b.subscriptionId,
+      p_learner_profile_id: b.learnerProfileId,
+    } as never);
+    if (error) {
+      const reason = subscriptionReasonOf(error);
+      if (reason === 'refused' || reason === 'unconfirmed') {
+        console.error(`subscriptions: removing a learner was ${reason}:`, error.message);
+      }
+      return refuse(reason);
+    }
+    return NextResponse.json({ ok: true, changed: data === true });
   }
 
   let reason = typeof b.reason === 'string' ? b.reason.trim() : '';

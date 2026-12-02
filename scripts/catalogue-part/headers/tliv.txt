@@ -1,0 +1,36 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * A teacher's live classes for one course (`/teach/[courseId]/live`):
+ * scheduling a room in a named zone, checking how many separate people a
+ * cancellation will notify, and attaching or withdrawing the teacher's own
+ * recording.
+ *
+ * The 54 sentences are written in the 27 languages used on the teacher's
+ * other course pages. They were written by the people who built the site and
+ * have not been reviewed by speakers. In particular, a sentence about a room
+ * opening, the audience of a cancellation, or a recording link can change
+ * what a teacher expects to happen; the database remains the authority.
+ *
+ * The recording address is never selected for this page. A teacher sees only
+ * whether a class has one; the redirect route hands the address to a person
+ * only when the database says they may watch. The page never records learners.
+ * The cancellation's database message is not sent to the browser: the server
+ * maps its named outcomes to these sentences instead.
+ *
+ * What already has a name is asked for where it already lives: the course
+ * author's buttons and common refusals (`tcrs.`), the dated-class form and
+ * its cancel button (`tcls.`), the live-class heading and roster (`live.`),
+ * the action button (`action.`), and generic statuses already translated in
+ * `notify.`, `family.` and `downloads.`. A correction to one of those is made
+ * once, rather than copied here. A hold on any of those borrowed parts would
+ * also leave its words in English on this page.
+ *
+ * The reader's language is chosen from the cookie or `Accept-Language` and
+ * this part's actual translations. The wrapper names the language the page is
+ * written in; the date, time, and numbers remain formatted for the reader.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/tliv.txt`.
+ */

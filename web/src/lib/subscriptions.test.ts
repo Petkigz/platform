@@ -86,6 +86,7 @@ test('a card says who is on the plan, what is left, and what can be done', () =>
   assert.deepEqual(card!.left, { adult: 0, child: 1 });
   assert.equal(card!.standing, 'running');
   assert.equal(card!.takesLearners, true);
+  assert.equal(card!.canRemoveLearners, true);
   assert.equal(card!.cancel, 'plan');
   assert.equal(card!.name, 'Family');
   assert.equal(card!.tier, 'plus');
@@ -95,16 +96,20 @@ test('what can be done follows the writers, not the stored word', () => {
   const of = (more: Record<string, unknown>) => cards([row(more)])![0]!;
   // Ordered, not paid: the order can be cancelled, and nobody can be added.
   let card = of({ status: 'pending', current_period_end: null });
-  assert.deepEqual([card.standing, card.takesLearners, card.cancel], ['waiting', false, 'order']);
-  // Cancelled and still paid for: nobody else, and nothing left to cancel.
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['waiting', false, false, 'order']);
+  // Cancelled and still paid for: nobody else can be added, but one learner
+  // can still be removed before the paid period ends.
   card = of({ status: 'cancelled' });
-  assert.deepEqual([card.standing, card.takesLearners, card.cancel], ['stopped', false, null]);
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['stopped', false, true, null]);
+  // A full refund closes the paid period, so no one can be removed afterward.
+  card = of({ status: 'cancelled', current_period_end: EARLIER });
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['ended', false, false, null]);
   // Over, though the row says active: the writer refuses an allocation by the date.
   card = of({ current_period_end: EARLIER });
-  assert.deepEqual([card.standing, card.takesLearners, card.cancel], ['ended', false, null]);
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['ended', false, false, null]);
   // A word nothing writes yet: the allocation writer takes `active` only.
   card = of({ status: 'past_due' });
-  assert.deepEqual([card.standing, card.takesLearners, card.cancel], ['running', false, 'plan']);
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['running', false, false, 'plan']);
   const source = sql();
   assert.match(source, /if not found or v_sub\.status<>'active' or v_sub\.current_period_end<=now\(\) then\s+raise exception 'that subscription is not active'/u);
   assert.match(source, /if v_sub\.status in \('cancelled','expired'\) then return false; end if;/u);

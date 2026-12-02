@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The plans an account has: what each opens, who is learning on it, when it
- * ends, and the two things that can be done to one.
+ * ends, and what can be done to one: add or remove a learner, or cancel it.
  *
  * In the reader's language, for the twenty-seven it is written in
  * (`messages/subs.ts`); English, marked as English, for the rest.
@@ -171,8 +171,13 @@ export default async function SubscriptionsPage() {
     add: t('subs.add'),
     choose: t('buy.choose'),
     learnerChild: t('buy.learnerChild'),
+    someone: t('subs.someone'),
     addDo: t('subs.addDo'),
     adding: t('family.adding'),
+    remove: t('subs.remove'),
+    removeNote: t('subs.removeNote'),
+    removeDo: t('subs.removeDo'),
+    removeNotRunning: t('subs.removeNotRunning'),
     cancelOrder: t('subs.cancelOrder'),
     cancelOrderNote: t('subs.cancelOrderNote'),
     cancelPlan: t('subs.cancelPlan'),
@@ -209,6 +214,15 @@ export default async function SubscriptionsPage() {
 
   const drawn = cards.map((card) => {
     const addable = profiles.error ? null : addableLearners(card, profiles.data, user.id);
+    const removable = card.canRemoveLearners
+      ? card.learners.map((learner) => ({
+          id: learner.id,
+          name: learner.name,
+          note: learner.type === 'adult'
+            ? t('family.bandAdult')
+            : learner.band !== null ? band(learner.band) : null,
+        }))
+      : [];
     // A plan that takes learners, and the page cannot say who: part is missing.
     if (card.takesLearners && addable === null) partial = true;
     const listed = card.standing !== 'ended' && card.standing !== 'refunded' && card.standing !== 'withdrawn';
@@ -335,7 +349,7 @@ export default async function SubscriptionsPage() {
           </p>
         )}
 
-        {((addable !== null && addable.length > 0) || card.cancel !== null) && (
+        {((addable !== null && addable.length > 0) || removable.length > 0 || card.cancel !== null) && (
           <SubscriptionManager
             subscriptionId={card.id}
             addable={(addable ?? []).map((learner) => ({
@@ -345,6 +359,7 @@ export default async function SubscriptionsPage() {
               // A child's ages, or "Adult": said after the name in the list.
               note: learner.type === 'adult' ? t('family.bandAdult') : learner.band !== null ? band(learner.band) : null,
             }))}
+            removable={removable}
             cancel={card.cancel}
             until={card.until ? formatDateTime(locale, card.until, 'UTC') : null}
             words={words}

@@ -1,20 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
 
-/**
- * Schedule a class.
- *
- * The teacher picks a local time and the zone it is local to; the database stores
- * UTC and keeps the zone beside it. A teacher in Kampala setting "Tuesday 19:00"
- * should never have to think about UTC, and a learner in London should still be
- * told the right hour.
- */
-export function ScheduleForm({ courseId, defaultZone }: { courseId: string; defaultZone: string }) {
+import { checkLiveSchedule, liveEditOutcomeOf, type LiveEditRefusal } from '@/lib/live-edit';
+import type { ScheduleWords } from '@/lib/teach-live-words';
+
+async function send(payload: Record<string, unknown>) {
+  try {
+    const response = await fetch('/api/teach/live', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return liveEditOutcomeOf(response.status, await response.json().catch(() => null));
+  } catch {
+    return { ok: false as const, code: 'unsure' as const };
+  }
+}
+
+/** The teacher chooses a wall-clock time in the zone they name, not the server's zone. */
+export function ScheduleForm({
+  courseId,
+  defaultZone,
+  words,
+}: {
+  courseId: string;
+  defaultZone: string;
+  words: ScheduleWords;
+}) {
   const router = useRouter();
-  const supabase = createClient();
+  const inFlight = useRef(false);
   const [title, setTitle] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
@@ -22,119 +38,124 @@ export function ScheduleForm({ courseId, defaultZone }: { courseId: string; defa
   const [zone, setZone] = useState(defaultZone);
   const [description, setDescription] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<LiveEditRefusal | null>(null);
+  const [done, setDone] = useState(false);
 
   async function submit() {
-    setBusy(true);
+    if (inFlight.current) return;
     setError(null);
-
-    const startsAt = wallClockToInstant(date, time, zone);
-    const endsAt = new Date(startsAt.getTime() + Number(minutes) * 60_000);
-
-    const { error: rpcError } = await supabase.rpc('schedule_live_session', {
-      p_course_id: courseId,
-      p_title: title.trim(),
-      p_starts_at: startsAt.toISOString(),
-      p_ends_at: endsAt.toISOString(),
-      p_timezone: zone,
-      p_description: description.trim() || null,
-    });
-
-    if (rpcError) {
-      setError(rpcError.message);
-      setBusy(false);
+    setDone(false);
+    const payload = { action: 'schedule', courseId, title, date, time, minutes, zone, description };
+    const checked = checkLiveSchedule(payload);
+    if (!checked.ok) {
+      setError(checked.code);
       return;
     }
 
+    inFlight.current = true;
+    setBusy(true);
+    const result = await send(payload);
+    inFlight.current = false;
     setBusy(false);
+    if (!result.ok || result.note !== 'scheduled') {
+      setError(result.ok ? 'unsure' : result.code);
+      return;
+    }
+
     setTitle('');
+    setDate('');
+    setTime('');
     setDescription('');
+    setDone(true);
     router.refresh();
   }
 
   return (
-    <div className="stack">
-      <label>
-        What is the class called?
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Tafsir: Surah Al-Fatiha" />
-      </label>
-      <div className="grid cols-2">
-        <label>
-          Date
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </label>
-        <label>
-          Starts at
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-        </label>
-        <label>
-          How long, in minutes
-          <input value={minutes} onChange={(e) => setMinutes(e.target.value)} inputMode="numeric" />
-        </label>
-        <label>
-          Time zone the time is in
-          <input value={zone} onChange={(e) => setZone(e.target.value)} placeholder="Africa/Kampala" />
-        </label>
+    <div className="tliv-form" data-tliv-form="schedule">
+      <div className="tliv-grid">
+        <label htmlFor="tliv-title">{words.title}</label>
+        <input
+          id="tliv-title"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          maxLength={140}
+          autoComplete="off"
+          dir="auto"
+        />
+
+        <div className="tliv-fields">
+          <div>
+            <label htmlFor="tliv-date">{words.date}</label>
+            <input
+              id="tliv-date"
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="tliv-time">{words.starts}</label>
+            <input
+              id="tliv-time"
+              type="time"
+              step={60}
+              value={time}
+              onChange={(event) => setTime(event.target.value)}
+              aria-describedby="tliv-clock-hint"
+            />
+          </div>
+          <div>
+            <label htmlFor="tliv-length">{words.length}</label>
+            <input
+              id="tliv-length"
+              className="tliv-number"
+              type="text"
+              inputMode="numeric"
+              value={minutes}
+              onChange={(event) => setMinutes(event.target.value)}
+              aria-describedby="tliv-clock-hint"
+            />
+          </div>
+          <div>
+            <label htmlFor="tliv-zone">{words.zone}</label>
+            <input
+              id="tliv-zone"
+              className="tliv-zone"
+              value={zone}
+              onChange={(event) => setZone(event.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={100}
+              dir="ltr"
+              aria-describedby="tliv-clock-hint"
+            />
+          </div>
+        </div>
+        <p className="muted tliv-hint" id="tliv-clock-hint">{words.clock}</p>
+
+        <label htmlFor="tliv-description">{words.description}</label>
+        <textarea
+          id="tliv-description"
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          maxLength={2000}
+          rows={3}
+          dir="auto"
+        />
       </div>
-      <label>
-        What will be covered? (optional, learners see this)
-        <input value={description} onChange={(e) => setDescription(e.target.value)} />
-      </label>
-      {error && <p className="notice error">{error}</p>}
-      <div>
-        <button
-          type="button"
-          className="btn"
-          style={{ width: 'auto' }}
-          onClick={submit}
-          disabled={busy || !title.trim() || !date || !time}
-        >
-          {busy ? 'Scheduling…' : 'Schedule this class'}
-        </button>
-      </div>
-      <p className="muted" style={{ margin: 0 }}>
-        The room opens 15 minutes before the start and closes 30 minutes after the
-        end. Learners who are enrolled in this course, and nobody else, can enter.
-      </p>
+
+      <p className="muted tliv-note">{words.roomNote}</p>
+      {error && <p className="notice error" role="alert" data-tliv-refusal="schedule">{words.refusals[error]}</p>}
+      {done && <p className="notice" role="status" data-tliv-done="schedule">{words.done}</p>}
+      <button
+        type="button"
+        className="btn"
+        onClick={submit}
+        disabled={busy || !title.trim() || !date || !time}
+        data-tliv-act="schedule"
+      >
+        {busy ? words.busy : words.submit}
+      </button>
     </div>
   );
-}
-
-/**
- * A wall-clock time in a zone, as the instant it names.
- *
- * `new Date('2026-11-03T19:00')` is interpreted in the *server's* zone, which is
- * exactly the bug this avoids. The offset is looked up for the zone on that
- * date, applied once, then looked up again on the result so a date on the far
- * side of a daylight-saving change lands on the right side of it.
- */
-function wallClockToInstant(date: string, time: string, zone: string): Date {
-  const [year, month, day] = date.split('-').map(Number);
-  const [hour, minute] = time.split(':').map(Number);
-  const asUtc = Date.UTC(year ?? 1970, (month ?? 1) - 1, day ?? 1, hour ?? 0, minute ?? 0);
-
-  let instant = asUtc - zoneOffsetMinutes(zone, new Date(asUtc)) * 60_000;
-  const second = zoneOffsetMinutes(zone, new Date(instant));
-  const corrected = asUtc - second * 60_000;
-  if (corrected !== instant) instant = corrected;
-
-  return new Date(instant);
-}
-
-/** The offset, in minutes east of UTC, that `zone` was at on `at`. */
-function zoneOffsetMinutes(zone: string, at: Date): number {
-  try {
-    const part = new Intl.DateTimeFormat('en-US', {
-      timeZone: zone,
-      timeZoneName: 'longOffset',
-    })
-      .formatToParts(at)
-      .find((p) => p.type === 'timeZoneName')?.value;
-    const match = /GMT([+-])(\d{2}):(\d{2})/.exec(part ?? '');
-    if (!match) return 0;
-    const sign = match[1] === '-' ? -1 : 1;
-    return sign * (Number(match[2]) * 60 + Number(match[3]));
-  } catch {
-    return 0;
-  }
 }

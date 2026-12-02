@@ -212,9 +212,9 @@ and blocks submission of an empty draft. The earlier
 and supports external URLs.
 
 **Migration state:** the latest verified hosted test-project history has 379
-entries through `20261281172000_draft_curriculum_edit_remove.sql`. The new
-subscription-removal migration is local and has not been applied there; apply and
-verify it before deploying code that calls its RPC.
+entries through `20261281172000_draft_curriculum_edit_remove.sql`. Migration 380
+is in the GitHub chain but has not been applied there; apply and verify it before
+deploying code that calls its RPC.
 
 **Run migration 380 from GitHub:** the one-time workflow is
 `.github/workflows/supabase-test-380.yml`. It only starts on this branch when a

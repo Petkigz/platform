@@ -76,6 +76,8 @@ export type SubCard = {
   left: { adult: number; child: number } | null;
   /** Whether the writer would put another learner on it. */
   takesLearners: boolean;
+  /** Whether an allocated learner may still be removed before this paid period ends. */
+  canRemoveLearners: boolean;
   /** Whether cancelling is offered, and which kind. */
   cancel: 'order' | 'plan' | null;
   /**
@@ -223,6 +225,10 @@ export function subscriptionCards(
       left,
       // `allocate_subscription_learner()`: the row says active and the period has not ended.
       takesLearners: status === 'active' && standing === 'running',
+      // A single learner can leave a running plan, or a cancelled plan still
+      // inside its paid-through period. A full refund closes that period now.
+      canRemoveLearners: (status === 'active' || status === 'cancelled') &&
+        periodEnd !== null && Date.parse(periodEnd) > options.now,
       // `cancel_subscription()` does nothing to one already cancelled. One
       // whose period is over has nothing left to cancel.
       cancel: standing === 'waiting' ? 'order' : standing === 'running' ? 'plan' : null,

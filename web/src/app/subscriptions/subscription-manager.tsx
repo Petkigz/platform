@@ -15,8 +15,14 @@ export type SubscriptionWords = {
   choose: string;
   /** `{name}` and the word for a child's profile. */
   learnerChild: string;
+  /** The fallback name when the reader cannot see a learner's name. */
+  someone: string;
   addDo: string;
   adding: string;
+  remove: string;
+  removeNote: string;
+  removeDo: string;
+  removeNotRunning: string;
   cancelOrder: string;
   cancelOrderNote: string;
   cancelPlan: string;
@@ -30,8 +36,8 @@ export type SubscriptionWords = {
 };
 
 /**
- * The two things a subscriber can do to one plan: put a learner on it, and
- * cancel.
+ * The three things a subscriber can do to one plan: put a learner on it,
+ * remove one learner, and cancel.
  *
  * **Cancelling an order and cancelling a plan are two forms.** An order that
  * was never paid is cancelled with one press and no question: the plans page
@@ -46,16 +52,18 @@ export type SubscriptionWords = {
  * (`subscriptionOutcomeOf`); anything else is "we could not confirm".
  *
  * **A success says nothing here.** The page is read again, and the card
- * itself changes: the learner is in the list, or the plan says it was
- * cancelled. That part of the card is read out when it changes. Cancelling
- * something that was already cancelled is a success too.
+ * itself changes: a learner appears or disappears from the list, or the plan
+ * says it was cancelled. That part of the card is read out when it changes.
+ * Cancelling something that was already cancelled is a success too.
  *
- * Both writers can be asked twice without harm, so the buttons come back
- * after every answer.
+ * All three writers are repeat-safe, so the buttons come back after every
+ * answer. Removing a learner leaves their progress and access from other
+ * sources intact; the disclosure says that before the confirmation button.
  */
 export function SubscriptionManager({
   subscriptionId,
   addable,
+  removable,
   cancel,
   until,
   words,
@@ -64,19 +72,22 @@ export function SubscriptionManager({
   /** Who the writer would take now. Empty when nobody, or when that was not read. */
   /** `note` is a child's ages or the word for an adult, already in the reader's language. */
   addable: { id: string; name: string; type: 'adult' | 'child'; note: string | null }[];
+  /** Learners with an active slot, while their plan still has paid time. */
+  /** `note` is a child's ages or the word for an adult, already in the reader's language. */
+  removable: { id: string; name: string | null; note: string | null }[];
   cancel: 'order' | 'plan' | null;
   /** The end of the paid period, already said in the reader's language. */
   until: string | null;
   words: SubscriptionWords;
 }) {
   const router = useRouter();
-  const [busy, setBusy] = useState<'add' | 'cancel' | null>(null);
+  const [busy, setBusy] = useState<'add' | 'remove' | 'cancel' | null>(null);
   const [learnerId, setLearnerId] = useState('');
   const [reason, setReason] = useState('');
   const [tone, setTone] = useState<'warn' | 'error'>('error');
   const [message, setMessage] = useState<string | null>(null);
 
-  async function send(kind: 'add' | 'cancel', payload: Record<string, string>) {
+  async function send(kind: 'add' | 'remove' | 'cancel', payload: Record<string, string>) {
     if (busy !== null) return;
     setBusy(kind);
     setMessage(null);
@@ -105,7 +116,9 @@ export function SubscriptionManager({
     }
     const named = subscriptionOutcomeOf(res.status, json?.reason);
     setTone(named === 'refused' || named === 'unconfirmed' ? 'warn' : 'error');
-    setMessage(words.reasons[named]);
+    setMessage(kind === 'remove' && named === 'not_running'
+      ? words.removeNotRunning
+      : words.reasons[named]);
     // The page may be behind what the database holds: read it again.
     if (named === 'no_slot' || named === 'not_running' || named === 'unconfirmed') router.refresh();
   }
@@ -118,6 +131,10 @@ export function SubscriptionManager({
       return;
     }
     void send('add', { action: 'allocate', learnerProfileId: learnerId });
+  }
+
+  function remove(learnerId: string) {
+    void send('remove', { action: 'remove', learnerProfileId: learnerId });
   }
 
   function cancelPlan() {
@@ -158,6 +175,42 @@ export function SubscriptionManager({
           <button type="button" className="btn secondary" onClick={add} disabled={busy !== null}>
             {busy === 'add' ? words.adding : words.addDo}
           </button>
+        </div>
+      )}
+
+      {removable.length > 0 && (
+        <div className="sub-form" data-sub-remove-list>
+          {removable.map((learner) => {
+            const name = learner.name ?? words.someone;
+            const displayName = (
+              <>
+                <bdi>{name}</bdi>
+                {learner.note !== null && <span className="muted"> · {learner.note}</span>}
+              </>
+            );
+            return (
+              <details key={learner.id} className="sub-cancel" data-sub-remove={learner.id}>
+                <summary>
+                  <Say text={words.remove} parts={{ name: displayName }} />
+                </summary>
+                <div className="sub-form">
+                  <p className="muted">
+                    <Say text={words.removeNote} parts={{ name: <bdi>{name}</bdi> }} />
+                  </p>
+                  <button
+                    type="button"
+                    className="btn danger"
+                    data-sub-remove-button
+                    aria-label={words.remove.replace('{name}', `\u2068${name}\u2069`)}
+                    onClick={() => remove(learner.id)}
+                    disabled={busy !== null}
+                  >
+                    {busy === 'remove' ? words.working : words.removeDo}
+                  </button>
+                </div>
+              </details>
+            );
+          })}
         </div>
       )}
 

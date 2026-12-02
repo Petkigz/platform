@@ -6,21 +6,47 @@ for context; the counts in that historical log are snapshots from their dates.
 ## Current status
 
 Learning paths, source provenance, public teacher profiles, gated lesson
-previews, course-version copying, curriculum reordering and teacher assessment
-authoring are implemented.
+previews, course-version copying, draft curriculum editing/removal, teacher
+assessment authoring and per-learner subscription removal are implemented.
+A billing-account member can remove one learner from an active or still-paid
+cancelled subscription without whole-plan cancellation authority. The writer
+releases that learner's allocation, revokes only this subscription's grants,
+records the change, preserves progress, independent grants, other learners,
+plan status and paid-through date, and is repeat-safe; reallocation retains the
+old grant and allocation history. Whole-plan cancellation and refunds remain
+separate. The migration is local and must be applied before deploying the route
+that calls its RPC.
 Teachers curate paths in `/teach/paths`, cite material from the draft
 curriculum, prepare shareable profiles at `/teach/profile`, mark preview
 lessons/resources, create a new draft from a published version, and reorder
-sections, lessons and content with audited up/down controls. Authors can create
-and activate assessments and add automatically graded choice/true-false
-questions; answer keys are never read back into the editor. Learner submission
+sections, lessons and content with audited up/down controls. In a draft, they
+can now rename sections and lessons, edit a resource's learner-visible name
+and, for external resources, its HTTPS URL without changing its type, access or
+library-file identity; and remove empty sections and lessons and resources with
+no citations or saved learner positions. Only the course author may use these
+draft-only writers. Removal is confirmed in the page, uses audited writers,
+compacts positions, refuses learner/history and curriculum dependencies, and
+retains a media-library master. Database delete guards protect direct deletes;
+resource positions, source citations, lesson reports, assessments and
+lesson-targeted completion requirements are checked before removal. A draft
+also cannot be sent for review after its last lesson is removed.
+
+Authors can create and activate assessments and add automatically graded
+choice/true-false questions; answer keys are never read back into the editor. Learner submission
 now grades objective questions server-side; course authors see an anonymized
 queue for written responses, and the final score is committed once every answer
 is marked. Certificates now have a session-bound staff admin workflow for
 issuance and reasoned revocation, plus an RLS-protected print/save-as-PDF view
-for certificate holders and their authorised family. Lesson pages now play
-approved direct HTTPS audio/video files natively; first-party uploaded media
-still needs a chosen storage provider and short-lived signed playback URLs.
+for certificate holders and their authorised family. Lesson pages play
+approved direct HTTPS audio/video natively; first-party media uses signed
+rendition URLs through the same learner path. Teachers can upload masters to R2
+at `/teach/media`, staff verify them at `/admin/media`, and the curriculum
+picker attaches only caller-visible audio/video assets with an available,
+playable rendition. Upload, playback and transcode code is present, but this
+environment has no R2 credentials or deployed ffmpeg worker, so real
+first-party upload, rendition creation and playback remain unverified. The
+draft edit/remove writers are locally and database tested; hosted concurrency,
+production Auth/RLS and real resource delivery remain unverified.
 Adults can create a family, add child profiles and review progress at `/family`;
 when enabled, `family.guardian_verification` now gates child enrolment on an
 active verified guardian with learning permission. The flag remains off until
@@ -29,7 +55,13 @@ signed-in user's display name, preferred language and time zone under RLS; the
 email recovery path uses a verified callback and authenticated password update.
 Phone sign-in now completes the SMS OTP instead of stopping after sending it;
 real delivery still depends on Supabase provider configuration. `/paths/[slug]`
-shows a learner's required-course progress across a guided path. A learner can
+shows a learner's required-course progress across a guided path. When
+`learning.paths` is enabled, both `/learn` and `/family/[childId]` summarize active
+required-course paths matched to the learner's audience (or `both`). The learner
+dashboard computes its path progress only from the signed-in learner's own
+profile; household course cards remain visible, and carry-on stays own-profile
+only. The child home keeps course progress behind `learner_across_courses()` and
+its existing access guard. A learner can
 save one private note and one bookmark per lesson from the lesson page; both
 tables are new, both are gated by `learning.notes_bookmarks` in the database
 rather than only in the UI, and ownership comes from the session with the
@@ -200,10 +232,17 @@ covered by the `payments`, `checkout`, `refunds` and `money` suites;
 `/subscriptions`, `/admin/refunds`, `/admin/reconciliation`, `/admin/disputes`
 and `/admin/financial-adjustments` all exist. What is genuinely
 missing is a merchant account, so none of it has been exercised against a live
-provider — a business fact, not a build task. The rows now say that, with the two
-honest gaps kept visible: no receipt document, and no renewal or failed-payment
-retry. The same audit closed the course-approval row, whose note still claimed an
-appeals queue was missing when `/admin/appeals` is built and privileged-only.
+provider — a business fact, not a build task. At that point the roadmap still
+named a missing receipt; since then, `/orders/[id]/receipt` and the payer-visible
+`/billing` statement have been implemented. The receipt counts only completed
+refunds as returned, and the statement is membership-scoped and keeps requests,
+pending refunds and disputes separate from money moved. The `financial_transactions`
+ledger remains staff-only. Dispute cases are still an internal audited workflow:
+there is no provider-evidence submission or chargeback-outcome writer, so a
+recorded outcome does not post to the ledger. Renewal and failed-payment retry
+remain open. The same audit closed the course-approval row, whose note still
+claimed an appeals queue was missing when `/admin/appeals` is built and
+privileged-only.
 
 Four decisions came back from the owner on 2026-10-19, and all four are
 recorded in `DECISIONS.md`:
@@ -703,30 +742,28 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The branch contains 380 migrations and 190 suites.** The repository structure check and migration-380 guarded-plan suite pass locally; the latter is 10/10. The hosted test project's last verified history is through migration 379 (`20261281172000_draft_curriculum_edit_remove.sql`); migration 380 has not been applied, and no Vercel deployment occurred.
+Verification: **The current tree has 380 migrations and 190 suites.** The draft edit/remove database suite passed 5/5; a targeted run across ten related database suites passed 114/114, including assessment, source, transcript, completion and version-transition coverage. The curriculum unit suite passed 15/15. The subscription database suite passed 18/18, covering billing-member removal without cancellation permission, active and cancelled paid-through periods, scoped grants, progress, audit/event history, idempotency and reallocation history. The full web suite passes 3,073/3,073; `npm run lint`, `npm run typecheck`, `npm run build`, `check:repo` and `git diff --check` pass. `scripts/subscriptions-route-smoke.mjs` passed its HTTP stand-in path; it does not exercise real Auth/RLS, database writer rules or money. `scripts/teach-curriculum-route-smoke.mjs` passed its HTTP path, including all six edit/removal route actions; its optional browser path was skipped because `RESPONSIVE_PLAYWRIGHT` and `RESPONSIVE_CHROME` are not set. The full database run timed out without a result and is not counted as passing. The most recently verified Supabase test-project history has 379 rows through `20261281172000_draft_curriculum_edit_remove.sql`; the subscription-removal migration is local and has not been applied there. I made no remote DDL changes for it. Hosted Auth/RLS and concurrency, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified.
 
 ## Today's sentence
 
-Continue with the next non-blocked writer/UI gap, keeping each feature behind
-its recorded flag, testing the database and web contract, then committing and
-pushing the completed unit.
+Per-learner subscription removal is complete for local review: its database, HTTP route smoke, translations, full web suite, lint, typecheck and repository checks all pass. Migrations 378–380 and the guarded GitHub workflow are pushed. The pinned Supabase test project already has 378 and 379; GitHub run 46815711471 is waiting for the required environment reviewer for 380. Before approval, verify `AYAHSPRING_TEST_APPLY_READY=yes`, `AYAHSPRING_TEST_MIGRATION_380_READY=yes`, and the two test-project secrets. The environment has one required reviewer but no branch policy; the GitHub API denied access to its secret/variable listings. No migration-380 apply or Vercel deployment has occurred; hosted Auth/RLS, concurrency and real payment behavior remain unverified until exercised there.
 
 ## Half-built, and what each piece is waiting on
 
-Everything below is deliberately partial. Each piece is behind a flag that ships
-`false`, so none of it is reachable by a learner or a teacher, and none of it
-claims to work. This table exists so a session that starts cold — or one that
-runs out of context mid-unit — can resume without re-deriving what was finished.
+This inventory records work that is still partial, but it does not mean every
+screen is disabled. A few code paths are reachable now (including teacher media
+upload and staff verification); other parts are held behind flags, deployment,
+or product decisions. Each row distinguishes what is implemented, what remains,
+and what it waits on, so a session that starts cold — or runs out of context
+mid-unit — can resume without re-deriving what was finished.
 
-Read it with `FLAGS.md` (what each flag is held on) and `ROADMAP.md` (what was
-never started). Updated 2026-10-22: offline downloads, payouts, notifications,
-live classes and the analytics screens are no longer half-built, and their rows
-say what is left instead of what was missing.
+Read it with `FLAGS.md` (the state and preconditions of each flag) and
+`ROADMAP.md` (what was never started).
 
 | Piece | Built and tested | Not built | Waiting on |
 |---|---|---|---|
 | **Media ingest** (D8 = R2) | `media_assets` register with a pending/available/quarantined/deleted state machine and four writer functions; SigV4 signing in `web/src/lib/media-r2.ts`, pinned against AWS's published vector; `POST /api/media` `request_upload` + `confirm_upload`; multipart upload for a file too big for one presigned PUT (`lib/media-multipart.ts` on the server, `lib/multipart-upload.ts` in the browser, four more actions on the same route); `resume_upload`, which finds the caller's own `pending` row by checksum and size and reads back from the bucket the parts storage already holds, so a closed tab costs one part rather than the file; `abandon_media_upload()` and the `/admin/media` panel that reaches it, which is the only place an upload nobody finished can be seen; R2 variables documented in `web/.env.example` | Any R2 credential in this environment, so nothing has been exercised against a real bucket; the bucket's CORS rule, which multipart needs and single-PUT did not | **Nothing** that is a design question. R2 is chosen; when credentials are issued the masters bucket must allow `PUT` from the app's origin and expose `ETag`. The bucket names, the token scope and the CORS JSON are written out in `docs/deploy/README.md` step 5 |
-| **Media delivery** | The whole path, end to end: `media_renditions` register with a closed profile vocabulary and derived object keys; the transcode worker that fills it (`web/src/worker/transcode-worker.ts`, decisions in `lib/transcode.ts`, gated by `delivery.transcode`), which checks the master's SHA-256 against the bytes before it encodes anything; `/api/media/playback` and `/api/media/download` signing short-lived rendition URLs with the database as the only authority on who may watch; a player on the lesson page with a quality selector and a poster; `/teach/media`, where a teacher uploads straight to R2 with a browser-computed checksum; `verify` on `/admin/media`, which asks storage whether the file arrived at the declared size and only then confirms it; and `retry_media_rendition()`, reached from the same screen, which puts a copy that failed to encode back in the queue on a written reason | A host to run the worker on with ffmpeg, R2 credentials and a staff account for it, and a decision about whether a free preview may be watched signed-out | **Nothing** that is a design question. What is left is infrastructure and one product decision, and the infrastructure is now a step-by-step: `docs/deploy/README.md` step 6 covers ffmpeg, the worker's staff account and the service unit |
+| **Media delivery** | The application path is implemented and contract-tested: `media_renditions` has a closed profile vocabulary and derived object keys; the transcode worker (`web/src/worker/transcode-worker.ts`, decisions in `lib/transcode.ts`, gated by `delivery.transcode`) checks the master's SHA-256 before encoding; `/api/media/playback` and `/api/media/download` sign short-lived rendition URLs under the database's access predicate; the lesson page has a player with a quality selector and poster; `/teach/media` uploads directly to R2 with a browser-computed checksum; `verify` on `/admin/media` checks the stored object before confirming it; and `retry_media_rendition()` requeues a failed copy on a written reason. None of the first-party byte path has been verified against a real R2 bucket or deployed worker yet | A host to run the worker on with ffmpeg, R2 credentials and a staff account for it, and a decision about whether a free preview may be watched signed-out | **Nothing** that is a design question. What is left is infrastructure and one product decision, and the infrastructure is now a step-by-step: `docs/deploy/README.md` step 6 covers ffmpeg, the worker's staff account and the service unit |
 | **Offline download** | Built end to end: `/downloads` reads the device's own storage so it works with no network; `learning.offline_max_devices` (3) and `learning.offline_expiry_days` (30) are settings; only a Plus plan grants `offline_downloads`, and `lesson_download_standing()` explains refusal by reasoning order (signed out → feature off → not entitled → needs Plus → no media → allowed); 11 tests | Nothing structural. The media is a signed rendition URL cached by the app; "never in the file manager" holds only inside the mobile shell, which does not exist yet | **Decisions:** nothing left. The browser build can save a file the OS can see — that limit is the mobile app's job, not this one's |
 | **Upload cost control** | A per-file ceiling of 8 GiB that the browser can now actually reach: `lib/digest.ts` hashes a slice at a time so the checksum does not cap the size, and above 32 MiB `lib/multipart-upload.ts` sends 16 MiB parts so the transport does not either — a failed part is retried rather than the file restarted. **The cumulative quota exists too**: `media.upload_quota_gb_per_teacher` is 50 GB of master bytes, `media_upload_allowance()` answers whether one more upload fits, `my_media_storage()` reports what an account already holds, and `/api/media` refuses a `request_upload` or `initiate_multipart` that would not fit, naming the space left | A spend alert. Resuming needs the same file to be chosen again, because the checksum is what recognises it, so a half-sent file cannot be finished from the library without it; and an unfinished upload whose key was not derived from an asset can be listed but not ended, since the audit trail would have nothing to point at | **Switch:** `platform.cost_controls` ships off, so every upload passes today. The quota policy itself is decided — note that `register_media_upload()` is open to **any signed-in user**, not only teachers, because learners attach files to assignment submissions through the same table, so the setting is a quota per person rather than a role check |
 | **Assignments** (`learning.assignments`) | Task authoring, self-paced and cohort deadlines, one private submission per learner, drafts and hand-in, marking with immutable feedback, a revision loop with an append-only snapshot, and **file hand-ins**: register → presigned PUT → server-verified confirm, attach in the same transaction, listed by name for the household and the course author, opened through a redirect that re-checks permission — with the type and size ceilings checked before a byte moves, and a separate `coursework` file kind no lesson can point at. **Retention is a clock** (`20261281010000`): a year after the later of the class ending and the hand-in, thirty days after an erased learning record where that is sooner, tombstoned at once when the submission goes, with a written hold as the only thing that stops it. **And a review is a record** (`20261281011000`): append-only, staff or the marker only, never the household, a concern carrying a sentence, and `/admin/coursework` showing what nobody has looked at without gating anything; 20 database tests, 13 web tests, 12 on the clock, 15 on the review | Scanning a file on arrival — the one part that costs money monthly; school-wide retention rules beyond the children's policy | **Decision:** the safeguarding lead's written rule — who may look, and what a teacher does with a worry. Both machinery halves are built; what is left is a policy somebody writes, not code. The same rule holds `learning.cohorts` |
@@ -13680,6 +13717,11 @@ started: recitation correction, native apps, push notifications.
   in it; the database suite tests those functions and was not changed.
   Nothing on the site deletes an assignment or changes one that is
   open; the database has no function for it. A draft for a class that
+  is no longer open can only be cancelled.
+  Still English on the teacher's side: `live`, `reports` and `preview`
+  under a course; the import of an outline, the quiz drafts and the
+  assessments on the course page.
+ for a class that
   is no longer open can only be cancelled.
   Still English on the teacher's side: `live`, `reports` and `preview`
   under a course; the import of an outline, the quiz drafts and the

@@ -65,6 +65,25 @@ const across = [
   { enrolment_id: 'e-3', course_id: 'c-3', course_slug: 'done', course_title: 'Synthetic third course', enrolment_status: 'completed', lessons_completed: 3, lessons_in_version: 3, percent_complete: 100, last_activity_at: '2026-01-05T10:00:00Z', certificate_number: 'AS-2026-0001', certificate_status: 'issued' },
   { enrolment_id: 'e-4', course_id: 'c-4', course_slug: 'paused', course_title: 'Synthetic fourth course', enrolment_status: 'suspended', lessons_completed: 1, lessons_in_version: 2, percent_complete: 50, last_activity_at: '2026-01-05T10:00:00Z', certificate_number: 'AS-2026-0002', certificate_status: 'revoked' },
 ];
+const pathRows = [
+  {
+    id: 'path-child', title: 'Synthetic child pathway', slug: 'synthetic-child-pathway', audience: 'child',
+    learning_path_items: [
+      { required: true, courses: { id: 'c-1', status: 'active' } },
+      { required: true, courses: { id: 'c-3', status: 'active' } },
+      { required: true, courses: { id: 'c-4', status: 'active' } },
+      { required: false, courses: { id: 'c-2', status: 'active' } },
+    ],
+  },
+  {
+    id: 'path-both', title: 'Synthetic shared pathway', slug: 'synthetic-shared-pathway', audience: 'both',
+    learning_path_items: [{ required: true, courses: { id: 'c-3', status: 'active' } }],
+  },
+  {
+    id: 'path-adult', title: 'Adult-only path must not appear', slug: 'adult-only-path', audience: 'adult',
+    learning_path_items: [{ required: true, courses: { id: 'c-1', status: 'active' } }],
+  },
+];
 
 const calls = [];
 const fake = createServer(async (req, res) => {
@@ -105,6 +124,7 @@ const fake = createServer(async (req, res) => {
   else if (path === '/rest/v1/rpc/family_adult_learners') send(state.adults);
   else if (path === '/rest/v1/rpc/my_adult_declaration') send(state.declaration);
   else if (path === '/rest/v1/rpc/learner_across_courses') send(payload.p_learner_profile_id === AISHA ? across : []);
+  else if (path === '/rest/v1/learning_paths') send(pathRows);
   else if (path === '/rest/v1/rpc/create_family') writer(state.create, FAMILY);
   else if (path === '/rest/v1/rpc/add_child_to_family') writer(state.add, 'new-child-id');
   else if (path === '/rest/v1/rpc/claim_family_adult_learner') writer(state.join, [state.joined]);
@@ -258,6 +278,15 @@ try {
   console.log(`Family page languages: English; Arabic (right-to-left, digits ${digits('ar', 25)}, names isolated, lists joined the Arabic way, four states of the adult's card); French by the reader's own choice over an Arabic device; the declaration card in English and marked as English, its date said with its zone; Hausa and Pashto frames with an English page marked lang="en" dir="ltr"; Wolof-then-French device in English. Synthetic backend.`);
 
   // ------------------------------------------------------ one learner's page
+  // With the path flag off, the child page does not ask for path data.
+  calls.length = 0;
+  const noPaths = inner(await page(`/family/${AISHA}`, { 'accept-language': 'en' }));
+  assert.equal(noPaths.includes('Synthetic child pathway'), false);
+  assert.equal(calls.some((call) => call.path === '/rest/v1/learning_paths'), false);
+
+  // Turn paths on: only child and shared paths should be shown, and progress
+  // is derived from the same guarded learner_across_courses() result above.
+  state.flags.add('learning.paths');
   const childHtml = await page(`/family/${AISHA}`, { 'accept-language': 'en' });
   const child = inner(childHtml);
   assert.equal(wrapper(childHtml), '');
@@ -267,20 +296,25 @@ try {
   has(child, [
     '<a href="/family">My family</a>', '<bdi>Aisha</bdi></h1>',
     'Ages 8–10 · 2 courses in progress · 1 finished · 1 stopped',
+    'Learning paths', 'Synthetic child pathway', 'Synthetic shared pathway',
+    'Required courses completed: 1 of 3', 'Completed: 42%', 'Required courses completed: 1 of 1', 'Completed: 100%',
     '1 of 4 lessons · 25% · Active today', 'No lessons in this course yet · Not started yet',
     '3 of 3 lessons · 100% · Last active Jan 5, 2026', '1 of 2 lessons · 50% · Last active Jan 5, 2026',
     '<span class="badge neutral">Finished</span>', '<span class="badge neutral">Paused by the teacher</span>',
     '<a href="/certificates/AS-2026-0001">Certificate AS-2026-0001</a>', 'Certificate AS-2026-0002 — revoked',
     '<a class="btn" href="/learn/e-1">Continue</a>', '<a class="btn" href="/learn/e-2">Start course</a>', '<a class="btn" href="/learn/e-3">Look again</a>',
-    'aria-label="\u2068Synthetic reading course\u2069 progress"', 'Back to your family',
+    'aria-label="\u2068Synthetic reading course\u2069 progress"',
+    'aria-label="\u2068Aisha\u2069: \u2068Synthetic child pathway\u2069 progress"', 'Back to your family',
   ], 'the English learner page');
+  assert.equal(child.includes('Adult-only path must not appear'), false, 'a child was shown an adult-only path');
   // A revoked certificate is named and is not a link to a page that vouches for it.
   assert.equal(child.includes('href="/certificates/AS-2026-0002"'), false, 'a revoked certificate is linked as though it stood');
 
   const childAr = inner(await page(`/family/${AISHA}`, { 'accept-language': 'ar' }));
   const arDay = new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date('2026-01-05T10:00:00Z'));
   has(childAr, [
-    '<a href="/family">عائلتي</a>',
+    '<a href="/family">عائلتي</a>', 'مسارات التعلّم', 'Synthetic child pathway', 'Synthetic shared pathway',
+    `الدورات الإلزامية المكتملة: ${digits('ar', 1)} من ${digits('ar', 3)}`, 'المكتمل: 42',
     `الأعمار ${digits('ar', 8)}–${digits('ar', 10)} · دورات قيد التقدّم: ${digits('ar', 2)} · المنتهية: ${digits('ar', 1)} · المتوقّفة: ${digits('ar', 1)}`,
     `الدروس: ${digits('ar', 1)} من ${digits('ar', 4)} · ${digits('ar', 25)}% · نشط اليوم`, 'لا دروس في هذه الدورة بعد · لم يبدأ بعد',
     `آخر نشاط: ${arDay}`, '<span class="badge neutral">انتهت</span>', '<span class="badge neutral">أوقفها المعلّم مؤقتًا</span>',
@@ -292,6 +326,8 @@ try {
   const childFr = inner(await page(`/family/${AISHA}`, { cookie: `${cookie}; ayahspring_locale=fr` })).replaceAll('\'', '’');
   has(childFr, ['8–10 ans · 2 cours en cours · terminés\u00a0: 1 · arrêtés\u00a0: 1', 'Actif aujourd’hui', 'Pas encore de leçon dans ce cours · Pas encore commencé', 'Dernière activité\u00a0: 5 janv. 2026', 'Certificat AS-2026-0002 — révoqué', '>Revoir</a>', 'Retour à votre famille'], 'the French learner page');
 
+  state.flags.delete('learning.paths');
+
   // A learner with nothing yet, and the way to add something.
   const empty = inner(await page(`/family/${BILAL}`, { 'accept-language': 'en' }));
   has(empty, ['Ages 14–17 · nothing in progress', 'Nothing here yet.', 'A guardian can add a course from the catalogue, choosing this learner when it asks who is learning. <a href="/catalogue">Catalogue</a>'], 'an empty learner page');
@@ -302,7 +338,7 @@ try {
   assert.equal(stranger.status, 404);
   const heldChild = await page(`/family/${AISHA}`, { 'accept-language': 'ha' });
   assert.equal(wrapper(heldChild), ' lang="en" dir="ltr"');
-  console.log('One learner’s page: English, Arabic and French; four courses in three groups, each with its progress, when it was last opened (today, never, a date in the reader’s calendar words), its certificate (a link when it stands, plain when revoked) and the right button; an empty page; 404 for a learner the stand-in does not return; the tab title names the section, not the child.');
+  console.log('One learner’s page: English, Arabic and French; audience-matched learning-path progress from the guarded course result; four courses in three groups, each with its progress, last-activity wording, certificate state and right button; an empty page; 404 for a learner the stand-in does not return; the tab title names the section, not the child.');
 
   // ------------------------------------------------------------- the routes
   // Each refusal has a name and a status, and the database's sentence stays

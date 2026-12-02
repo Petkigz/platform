@@ -242,17 +242,22 @@ into the safeguarding policy as a new version, not an edit.
 
 ### D2. Do lessons carry transcripts?
 
-**Progress:** optional author-provided text can be edited on a draft lesson,
-reviewed by assigned reviewers and read by entitled learners. It is copied into
-new draft versions and remains frozen after submission. Transcripts are not yet
-shown in public previews; no speech-to-text is provided. Authors can select a
-transcript as quiz source text when the local quiz feature is enabled. Lesson search can find them only for a session allowed to read them.
-The deployment needs both transcript migrations. Quran sync and recitation have
-separate sourcing and implementation requirements; a transcript does not complete them.
+**Progress:** optional author-provided transcripts are implemented. Authors edit
+them on draft lessons; the text is reviewed with the version, copied into new
+draft versions and frozen after submission. The notes/bookmarks flag does not
+gate transcripts. They are not shown in public previews, and no speech-to-text
+is provided. Authors can select a transcript as quiz source text when the local
+quiz feature is enabled. Lesson search can match transcript text only for a
+session allowed to read it. The schema and search migrations are
+`20261281032000_lesson_transcripts.sql` and
+`20261281033000_transcript_search.sql`; each deployment must apply both before
+using the feature. Quran sync and recitation have separate sourcing and
+implementation requirements; a transcript does not complete them.
 
-Before transcripts were implemented, a lesson had only a title, a description and
-media, with no stored body text. Optional transcripts now provide authored text,
-and lesson search now includes only transcripts the caller may read.
+Historically, before transcripts were implemented, a lesson had only a title,
+a description and media, with no stored body text. Optional transcripts now
+provide authored text, and lesson search includes only transcripts the caller
+may read.
 
 **Earlier recommendation, superseded:** no transcripts for now. The owner instead
 chose optional author-provided transcripts.
@@ -1083,13 +1088,16 @@ written: not a held draft, nothing.
   inviting, applying to teach, the phone card), an account that signs in by
   phone code, a closed or suspended account in a language other than
   English, and any of the other twenty-four languages in a browser.
-- *Where the owner has said things stand (2026-11-23).* **Not ready for
-  clients**: the owner's words are that a lot still needs adjusting and
-  adding. The first release is to be free, with a business registered in
-  parallel; nothing that takes money is switched on before there is a
-  registered business and a live payment account. **Asked for and not built
-  yet:** notifications stored as what happened and its values, so that they
-  can be said in the reader's language (a migration to four functions);
+- *Where the owner said things stand (2026-11-23; reconciled with D9 on
+  2026-12-01).* **Not ready for clients**: the owner's words are that a lot
+  still needs adjusting and adding. The 2026-11-23 statement said the initial
+  client-facing release should be free; real-money collection must wait for a
+  registered business and a live payment account. The 2026-12-01 D9 choice adds
+  paid checkout to the initial acceptance criteria, but does not say whether the
+  test must be sandbox-only or use production. It does not by itself authorize
+  live collection or explicitly revise the free-release statement. **Asked for
+  and not built yet:** notifications stored as what happened and its values, so
+  that they can be said in the reader's language (a migration to four functions);
   telling somebody at their next visit, or by a notification, that a policy
   has a new version, and never on a page that is already open; the database
   refusing an agreement to a version the reader was not shown. (Both built
@@ -1391,7 +1399,7 @@ written: not a held draft, nothing.
   documents on these pages; twenty-four languages in a browser.
 - *The page an account's plans are kept on (2026-11-23).* `/subscriptions`
   is in the reader's language for the twenty-seven languages with nothing
-  held (`messages/subs.ts`, twenty-nine sentences, **read by no speaker**)
+  held (`messages/subs.ts`, **read by no speaker**)
   and in English, marked, for the nineteen. No plan has been sold anywhere,
   so no reader has seen a card on it. **Still English on it for every
   reader:** a plan's own name, the names of the subject and the product it
@@ -1400,26 +1408,35 @@ written: not a held draft, nothing.
   so:** the database keeps the access that was paid for until the period
   ends, returns nothing, and stops anybody else being added. Nothing renews,
   so there is no later payment for cancelling to stop.
-  **Not built:** taking a learner off a plan once they are on it (a place,
-  once given, stays given for the period); ending a plan early; any refund
-  from this page (asking for one is on `/orders`); a sentence that says
-  "added" or "cancelled" (the card changes instead, and is marked to be read
-  out); renewal.
+  **Built locally:** an active billing-account member can remove one learner
+  from an active or cancelled subscription while its paid period is still
+  current. The writer releases only that learner's allocation, revokes only
+  their active/suspended grants sourced by this subscription, records grant
+  events and a governance audit event, and leaves course progress, independent
+  grants, other learners, subscription status and the paid-through date
+  unchanged. It is repeat-safe. Whole-plan refunds remain a separate `/orders`
+  operation and still end the whole plan. Apply the local migration before
+  enabling the route on a deployment.
+  **Not built:** renewal; a refund request from this page (refunds remain
+  separate on `/orders`); a success sentence saying "added" or "cancelled"
+  (the card changes instead, and is marked to be read out).
   **A recorded reason nobody wrote.** An order cancelled before it was paid
   is stored with the sentence "Cancelled by the buyer before payment. No
   reason was asked for." in the column where a subscriber's reason goes,
   because the writer refuses a cancellation with none. Anybody reading
   cancellation reasons later should expect it.
   Checked by `scripts/subscriptions-route-smoke.mjs` on a synthetic backend
-  in which no money exists: HTTP in English, Arabic and Hausa; each read
-  that can fail, one at a time; six plans in six states; each of the two
-  writers' twelve sentences as the route answers it; Chromium in English,
-  Arabic and Tamil at 320, 390 and 1440 wide, and both forms pressed in
-  Arabic at 390. **Not checked:** a real database (the stand-in refuses
-  only what it is told to); the row policies that decide which plans and
-  learners a reader sees; a member of a billing account who may not cancel;
-  two people adding to the last place at once, other than as a refusal the
-  stand-in was told to give; twenty-four languages in a browser.
+  in which no money exists: HTTP in English and Arabic, a held language marked
+  in English, each read that can fail, six plans in six states, named refusals
+  from the add, remove and cancel writers, and Chromium in English, Arabic and
+  Tamil at 320, 390 and 1440 wide. In Arabic at 390, add, per-learner removal,
+  unpaid-order cancellation and paid-plan cancellation are exercised. The
+  browser checks are optional when the responsive browser variables are set.
+  **Not checked here:** hosted Supabase Auth/RLS or concurrency; the row
+  policies that decide which plans and learners a reader sees; two people
+  adding to the last place at once; twenty-four languages in a browser.
+  `supabase/tests/subscriptions.test.mjs` separately exercises the local
+  PostgreSQL-compatible harness, not the hosted project.
 - *The plans pages (2026-11-23).* `/plans` and `/plans/[id]` are in the
   reader's language for the twenty-seven languages with nothing held
   (`messages/plans.ts`, forty-two sentences, **read by no speaker**) and in
@@ -1497,7 +1514,10 @@ written: not a held draft, nothing.
   English, Arabic, French, Hausa, Pashto and Wolof; the first visit with no
   family; the four states of the adult's card; the declaration card asked
   and made; one learner's page with four courses in three groups and an
-  empty one; and every refusal of the three routes with its name and status.
+  empty one; and, with `learning.paths` off and on, child-only and shared-path
+  summaries using required courses (the `learner_across_courses()` reply is
+  synthetic, so this is not an RLS test); and every refusal of the three
+  routes with its name and status.
   Chromium in English, Arabic and Tamil at 320, 390 and 1440 wide on both
   pages, the add-a-child form and the adult's card pressed in Arabic and the
   create form in French, each through refusals, "could not confirm", and a
@@ -1661,8 +1681,11 @@ written: not a held draft, nothing.
   tests caps how much English these nineteen show. The language page is what
   tells their readers.
 - *Checked by request and in a browser* against a synthetic backend: English,
-  Arabic, French, Hausa, Pashto, Wolof; Arabic and Tamil at three widths. See
-  `scripts/learner-dashboard-route-smoke.mjs`.
+  Arabic, French, Hausa, Pashto, Wolof; Arabic and Tamil at three widths. The
+  carry-on fixture now gives the child newer activity than the signed-in adult,
+  and asserts that the adult card still points to the adult's course while both
+  household course cards remain visible. This is UI behavior only, not an RLS
+  test. See `scripts/learner-dashboard-route-smoke.mjs`.
 
 The same pass shortened the green header button, which printed "Your area —
 signed in as (name)" with the middle in English in every language; the name is
@@ -1780,56 +1803,74 @@ because that is the only part that costs you time rather than money.
 
 ## Part 2 — Decisions about the product, not about code
 
-These do not unblock a build; they decide what the build is for. The first is the
-one that makes "done" mean anything.
+These product choices shape release scope, content and operating promises. Record
+only the parts the owner settled; keep missing counts, values and criteria open
+rather than filling them from a recommendation.
 
-### D9. First release scope and success criteria — the only open Phase 1 task
+### D9. First release scope and success criteria — direction decided; criteria open
 
-`ROADMAP.md` has carried this as the single open task since day one. Everything
-else in this file is smaller than it: without it, "built to completion" has no
-edge, and every session is free to pick its own next unit.
+`ROADMAP.md` still carries this as its only open Phase 1 task. On 2026-12-01 the
+owner chose a broader pilot: **multiple teachers and multiple courses, with paid
+checkout included in the initial acceptance criteria.** This replaces the
+one-teacher/one-course recommendation below, but does not define a measurable
+pass.
 
-**Recommendation:** v1 is **one published course, one teacher, one real learner,
-and the money path tested end to end in a sandbox**. Success is: a stranger
-finds the course, buys it (or is sponsored), studies it, finishes it, and holds a
-certificate that verifies. Everything else ships off. That is a scope a single
-person can finish and a milestone you can look at.
+**Still open:** minimum teacher and course counts; measurable acceptance criteria
+for the broader pilot and learner journey; and whether the paid-checkout test is
+sandbox-only or uses a production provider. No production provider was specified. The
+2026-11-23 owner statement that the client-facing first release should be free,
+and that real-money collection should wait for a registered business and a live
+payment account, has not been explicitly revised. Keep that release constraint
+separate from the paid-checkout acceptance test.
 
-### D10. What the first courses are
+**Earlier recommendation, not adopted:** one published course, one teacher, one
+real learner, and the money path tested end to end in a sandbox. Its proposed
+journey was a stranger finding the course, buying it (or being sponsored),
+studying, finishing and verifying a certificate. This no longer describes the
+selected pilot scope.
 
-Who authors them is decided (you and teacher friends). Which ones is not. It
-determines what `learning.paths` content looks like and what the catalogue has to
-show on day one.
+### D10. The first course topic — decided; course plan open
 
-**Recommendation:** one short course you can teach from memory — a fiqh or tajweed
-basics course of eight to ten lessons — because the first course is a demonstration
-of the whole machine, not a curriculum.
+**Owner choice (2026-12-01):** the first course topic is **prayer foundations**.
+This settles the topic only; the syllabus and lesson count remain open. The earlier
+recommendation of an eight-to-ten-lesson course was not adopted.
 
-### D11. Which five screens to design first
+### D11. Which screens to design first — recommendation needs reassessment
 
-50 inventoried, 0 designed, and every screen currently uses the shared card and
-badge vocabulary, which is consistent but undesigned.
+The earlier five-screen ordering was never adopted by the owner. Its premise
+("50 inventoried, 0 designed") is stale: `ROADMAP.md` now says the planned screens
+are built. Built does not necessarily mean visually designed, so whether a new
+design pass is needed remains open; no replacement screen order has been chosen.
 
-**Recommendation:** `/` , `/courses/[slug]`, the lesson page, `/learn`, and the
-certificate. Those five are the whole journey a stranger takes, and designing them
-first means the rest inherit a real type scale instead of inventing one.
+**Earlier recommendation, not adopted:** `/`, `/courses/[slug]`, the lesson page,
+`/learn`, and the certificate.
 
-### D12. Price floors and ceilings per market
+### D12. Price floors per currency — policy decided; values and enforcement open
 
-`teaching.set_pricing` waits on this and on the same facts as checkout. Without a
-floor a teacher can price a course at 1 UGX; without a ceiling a market has no
-protection from a price that reads as a mistake.
+**Owner choice (2026-12-01):** future teacher-set pricing uses a fixed minimum
+floor per currency and no ceiling. The intended currencies and exact floor amounts
+remain open; the earlier one-hour-of-local-minimum-wage recommendation was not
+adopted.
 
-**Recommendation:** a floor of one hour of local minimum wage and no ceiling —
-the floor is the one that prevents harm, and the market already caps what anyone
-will pay.
+`teaching.set_pricing` is an off `ADMIN + SETUP` flag, not evidence that teachers
+can set prices. The inspected migrations, web source and tests contain no
+instructor price-setting path or floor enforcement. `FLAGS.md` now records the
+owner's policy, but the original seed metadata in
+`20261024000100_flag_register.sql` still carries the superseded ceiling wording;
+a forward metadata migration is needed before the runtime dashboard reflects the
+choice. Queue it only after the guarded subscription-removal migration 380 is
+resolved: `scripts/hosted-migration-380.mjs` and its tests pin the exact
+one-pending-file chain and will refuse an added migration. Do not edit that
+reviewed migration or weaken its guard to bundle unrelated metadata. No hosted
+migration or deployment has occurred. Keep the pricing flag off until floor
+values are selected and enforcement exists.
 
-### D13. The help desk's promise
+### D13. The help desk's promise — response policy decided; staff name open
 
-`platform.support` needs two sentences: who answers, and how long a case is kept
-(the retention clock is built and already deletes three years after a case closes).
-**Recommendation:** you answer, first reply within two working days, and the
-three-year clock is right.
+**Owner choice (2026-12-01):** the owner and one named support staff member handle
+cases; either may answer, with a first-response target within two working days. The
+staff member is not yet named. The existing support-case retention period remains
+three years after closure; it was not changed by this answer.
 
 ---
 
@@ -2006,8 +2047,11 @@ No provider signup or production deployment is assumed complete.
 
 - D1–D8 have owner choices, some revised after the original recommendations. Code
   exists for parts of several decisions; the individual sections identify gaps.
-- D9–D13 include product choices still needing review; don't treat a recommendation
-  as an owner decision.
+- D9, D10, D12 and D13 have owner choices dated 2026-12-01. Part 2 keeps open the
+  pilot minimums and measurable criteria, checkout test environment, course
+  syllabus and lesson count, intended currencies and floor amounts, and the
+  support-staff name. D11 remains an unadopted screen-order recommendation whose
+  premise needs reassessment; don't treat it as an owner decision.
 - A1–A5 were completed on 2026-11-02.
 - Remaining work is not limited to paid services or nine accounts. It includes
   implementation, privacy and security work, testing, content, operational setup,

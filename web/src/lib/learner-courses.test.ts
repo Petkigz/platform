@@ -156,6 +156,13 @@ test('the page reads the function that enforces the boundary, not a table', () =
   assert.match(page, /rpc\('learner_across_courses'/,
     'the child page queries the table directly, so the boundary is client-side');
   assert.match(page, /parseLearnerCourses\(/);
+  // Path progress is joined only after the learner-access-guarded course read;
+  // no direct child enrolment query can bypass learner_across_courses().
+  assert.ok(page.indexOf(".from('learning_paths')") > page.indexOf("rpc('learner_across_courses'"));
+  assert.doesNotMatch(page, /\.from\('course_enrolments'\)/u);
+  assert.match(page, /summarizeLearningPathsProgress\(pathsForProgress, courseProgress, learnerAudience\)/u);
+  assert.match(page, /family\.progressLabel/u);
+  assert.match(page, /if \(pathError\) throw new Error\(pathError\.message\);/u);
   // The four things the view exists for. A page that shows courses without them is
   // the screen that already existed.
   for (const [name, fn] of [

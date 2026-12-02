@@ -111,6 +111,25 @@ test('no client component brings every language to the browser', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('the live-page language adapter stays on the server and is handed to client forms as data', () => {
+  const adapter = join(src, 'lib', 'teach-live-words.ts');
+  const page = join(src, 'app', 'teach', '[courseId]', 'live', 'page.tsx');
+  assert.ok(existsSync(adapter));
+  assert.ok(existsSync(page));
+  assert.ok(graph.get(page)!.includes(adapter), 'the teacher-live page does not choose its copy on the server');
+
+  const offenders = clients
+    .map((file) => chainTo(file, adapter))
+    .filter((chain): chain is string[] => chain !== null)
+    .map((chain) => chain.join(' -> '));
+  assert.deepEqual(offenders, []);
+  for (const name of ['schedule-form.tsx', 'cancel-class.tsx', 'recording.tsx']) {
+    const form = join(src, 'app', 'teach', '[courseId]', 'live', name);
+    assert.ok(existsSync(form), name);
+    assert.ok(graph.get(form)!.some((target) => target.endsWith(join('live-edit.ts'))), `${name} lost its browser-safe validation`);
+  }
+});
+
 test('no client component imports the server Supabase client or the service key', () => {
   // The same walk, for the two files that must never be in a browser at all.
   // `server.ts` reads cookies through `next/headers` and fails the build if it

@@ -2,17 +2,23 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { curriculumStatusOf, type CurriculumFailure, type CurriculumOutcome, type CurriculumRefusal } from '@/lib/curriculum-edit';
+import { fetchAttachableMediaAssets } from '@/lib/media';
 import {
-  addContent, addLesson, addSection, addSource, moveOne, removeSource, reopenVersion, saveTranscript, setPreview,
+  addContent, addLibraryContent, addLesson, addSection, addSource, editContent, editLessonTitle, editSectionTitle, moveOne,
+  removeContent, removeLesson, removeSection, removeSource, reopenVersion, saveTranscript, setPreview,
   startDraft, submitVersion,
 } from '@/lib/curriculum-edit-store';
 
 /**
  * What the curriculum on a teacher's course page (`/teach/[courseId]`) asks
- * for: a new section, a new lesson, whether a lesson is a free preview, a
- * content, one place up or down, a transcript, a source and its removal, and
- * the three things that move a version (send a draft for review, return a
- * rejected one to draft, start a new draft from a published one).
+ * for: adding, renaming and conservatively removing draft sections, lessons
+ * and resources; changing a lesson's preview status; attaching an external URL
+ * or a caller-visible, playable media-library asset; reordering; editing a
+ * transcript; adding or removing a source; and moving a version through the
+ * author's allowed transitions. Removing a section requires it to be empty;
+ * a lesson must have no dependent content or records; a resource must have no
+ * citations, and its media-library master is retained. The library read returns
+ * names and MIME types only, never storage coordinates.
  *
  * **A refusal is answered by name** (`code`, one of `CURRICULUM_REFUSALS`),
  * and what was done by name too (`note`): the page says both in the reader's
@@ -45,6 +51,7 @@ const SAID: Record<CurriculumRefusal, string> = {
   title: 'Give a title, in no more than 120 characters.',
   name: 'Give the name learners will see, in no more than 200 characters.',
   link: 'Give a link that begins with https://.',
+  asset: 'That file is not available to add to this lesson. Nothing was changed.',
   sourceTitle: 'Give the source a title, in no more than 300 characters.',
   sourceLink: 'A link to a source begins with https://.',
   transcript: 'A transcript holds no more than 100000 characters.',
@@ -52,6 +59,7 @@ const SAID: Record<CurriculumRefusal, string> = {
   empty: 'A version needs at least one lesson before it is sent for review.',
   draftOpen: 'This course already has a draft or a version in review.',
   retired: 'A retired course cannot be given a new version.',
+  dependent: 'Remove attached content, citations, transcripts or assessments first. Nothing was changed.',
   refused: 'It was not recorded.',
   unsure: 'The answer could not be read.',
 };
@@ -79,9 +87,24 @@ export async function POST(request: Request) {
 
   const action = body.action;
   if (action === 'section') return answer(await addSection(supabase, body));
+  if (action === 'editSection') return answer(await editSectionTitle(supabase, body));
+  if (action === 'removeSection') return answer(await removeSection(supabase, body));
   if (action === 'lesson') return answer(await addLesson(supabase, body));
+  if (action === 'editLesson') return answer(await editLessonTitle(supabase, body));
+  if (action === 'removeLesson') return answer(await removeLesson(supabase, body));
   if (action === 'preview') return answer(await setPreview(supabase, body));
   if (action === 'content') return answer(await addContent(supabase, body));
+  if (action === 'mediaContent') return answer(await addLibraryContent(supabase, body));
+  if (action === 'editContent') return answer(await editContent(supabase, body));
+  if (action === 'removeContent') return answer(await removeContent(supabase, body));
+  if (action === 'mediaLibrary') {
+    try {
+      return NextResponse.json({ ok: true, assets: await fetchAttachableMediaAssets(supabase) });
+    } catch {
+      console.error('curriculum: the media library could not be read');
+      return NextResponse.json({ ok: false, assets: [] }, { status: 502 });
+    }
+  }
   if (action === 'move') return answer(await moveOne(supabase, body));
   if (action === 'submit') return answer(await submitVersion(supabase, body, user.id));
   if (action === 'reopen') return answer(await reopenVersion(supabase, body, user.id));

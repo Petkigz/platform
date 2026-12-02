@@ -77,16 +77,23 @@ test('the teacher\'s page lists which classes have one, and offers the form for 
   assert.match(teachLive, /rpc\('teacher_live_recordings', \{\s*p_course_id: course\.id,?\s*\}\)/);
   assert.match(teachLive, /<RecordingForm/);
   // A cancelled class has nothing to attach, and the form is not offered for one.
-  assert.match(teachLive, /session\.status !== 'cancelled' && \(/);
+  assert.match(teachLive, /session\.status !== 'cancelled' && recordings && \(/);
 });
 
-test('the form announces a checklist of two things a teacher can get wrong', () => {
-  // Removing needs a reason, and the button stays disabled until there is one.
-  assert.match(form, /reason\.trim\(\)\.length < 3/);
-  // Announcing starts unticked: a link attached to a class from last term must
-  // not message forty households because a checkbox defaulted to on.
+test('the recording form names its actions, requires a reason, and leaves notices off by default', () => {
+  // The shared checker enforces the same reason and address rules in the
+  // browser and the server; the form never prints a database sentence.
+  assert.match(form, /checkLiveRecording\(payload\)/);
+  assert.match(form, /checkLiveRecordingRemoval\(payload\)/);
+  assert.match(form, /data-tliv-act="attach-recording"/);
+  assert.match(form, /data-tliv-act="remove-recording"/);
+  assert.match(form, /words\.refusals\.reason/);
+  assert.doesNotMatch(form, /rpcError\.message|result\.message/);
+  // Announcing starts unticked: attaching a link must not message households
+  // just because a checkbox defaulted to on.
   assert.match(form, /useState\(false\)/);
-  assert.match(form, /Tell the class it is ready/);
+  assert.match(form, /words\.announce/);
+  assert.match(form, /receipt\.replaced \? words\.replaced : words\.attached/);
 });
 
 test('the closed vocabulary learned the new kind, and only once', () => {

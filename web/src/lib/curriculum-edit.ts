@@ -7,7 +7,7 @@ import type { MessageKey } from './i18n/messages/en.ts';
 // version (send it for review, return a rejected one to draft, start a new
 // draft from a published one).
 //
-// Eleven things one script can ask for, and one set of names for what any of
+// Eighteen things one script can write, and one set of names for what any of
 // them can be refused with. Nothing here asks the database: this file reads
 // what it answered. The page is written in the reader's language and says a
 // refusal by its name; the database's own sentence goes to the server's log
@@ -40,6 +40,9 @@ export type LockedStatus = Exclude<KnownStatus, 'draft'>;
 /** What a lesson can hold. The same seven as `RESOURCE_TYPES` in `authoring.ts`, which a test holds equal. */
 export const CONTENT_KINDS = ['video', 'audio', 'document', 'worksheet', 'link', 'quiz', 'other'] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
+/** Library assets currently have a learner delivery path only for audio and video renditions. */
+export const MEDIA_CONTENT_KINDS = ['video', 'audio'] as const;
+export type MediaContentKind = (typeof MEDIA_CONTENT_KINDS)[number];
 
 /** Who a content is opened by, of the two a teacher may choose between. */
 export const CONTENT_ACCESS = ['enrolled', 'public_preview'] as const;
@@ -62,13 +65,13 @@ const one = <T extends string>(list: readonly T[], value: unknown): T | null =>
 // ---------------------------------------------------------------------------
 
 /**
- * Everything any of the eleven can be refused with. `unsure` is not a
+ * Everything any curriculum write can be refused with. `unsure` is not a
  * refusal: it is no answer, or one nobody could read, and the page says to
  * look before doing it again.
  */
 export const CURRICULUM_REFUSALS = [
-  'signedOut', 'notYours', 'gone', 'locked', 'moved', 'title', 'name', 'link', 'sourceTitle', 'sourceLink', 'transcript',
-  'edge', 'empty', 'draftOpen', 'retired', 'refused', 'unsure',
+  'signedOut', 'notYours', 'gone', 'locked', 'moved', 'title', 'name', 'link', 'asset', 'sourceTitle', 'sourceLink', 'transcript',
+  'edge', 'empty', 'draftOpen', 'retired', 'dependent', 'refused', 'unsure',
 ] as const;
 export type CurriculumRefusal = (typeof CURRICULUM_REFUSALS)[number];
 export type CurriculumFailure = { ok: false; code: CurriculumRefusal };
@@ -82,6 +85,7 @@ export const CURRICULUM_REFUSAL_KEY: Record<CurriculumRefusal, MessageKey> = {
   title: 'tcur.eTitle',
   name: 'tcur.eName',
   link: 'tcur.eLink',
+  asset: 'tcur.eAsset',
   sourceTitle: 'tcur.eSourceTitle',
   sourceLink: 'tcur.eSourceLink',
   transcript: 'tcur.eTranscript',
@@ -89,6 +93,7 @@ export const CURRICULUM_REFUSAL_KEY: Record<CurriculumRefusal, MessageKey> = {
   empty: 'tcur.eEmpty',
   draftOpen: 'tcur.eDraftOpen',
   retired: 'tcur.eRetired',
+  dependent: 'tcur.eDependent',
   refused: 'tcur.eRefused',
   unsure: 'tcur.eUnsure',
 };
@@ -96,7 +101,7 @@ export const CURRICULUM_REFUSAL_KEY: Record<CurriculumRefusal, MessageKey> = {
 /** What was done. `same` is "it already said this": asked, answered, and nothing to change. */
 export const CURRICULUM_NOTES = [
   'section', 'lesson', 'previewOn', 'previewOff', 'same', 'content', 'moved', 'submitted', 'reopened', 'newDraft',
-  'transcript', 'transcriptGone', 'source', 'sourceGone',
+  'transcript', 'transcriptGone', 'source', 'sourceGone', 'updated', 'removed',
 ] as const;
 export type CurriculumNote = (typeof CURRICULUM_NOTES)[number];
 
@@ -115,6 +120,8 @@ export const CURRICULUM_NOTE_KEY: Record<CurriculumNote, MessageKey> = {
   transcriptGone: 'tcur.nTranscriptGone',
   source: 'tcur.nSource',
   sourceGone: 'tcur.nSourceGone',
+  updated: 'tcur.nUpdated',
+  removed: 'tcur.nRemoved',
 };
 
 /** What the script is told when its request was carried out. A new draft says the number it was given. */
@@ -127,7 +134,7 @@ export function curriculumStatusOf(code: CurriculumRefusal): number {
   if (code === 'signedOut') return 401;
   if (code === 'notYours') return 403;
   if (code === 'gone') return 404;
-  if (code === 'locked' || code === 'moved' || code === 'edge' || code === 'empty' || code === 'draftOpen' || code === 'retired') return 409;
+  if (code === 'locked' || code === 'moved' || code === 'asset' || code === 'edge' || code === 'empty' || code === 'draftOpen' || code === 'retired' || code === 'dependent') return 409;
   if (code === 'unsure') return 502;
   return 422;
 }
@@ -175,6 +182,16 @@ export function checkSection(raw: unknown): Checked<{ versionId: string; title: 
   return { ok: true, value: { versionId, title } };
 }
 
+/** Rename an existing section in a draft. */
+export function checkRenameSection(raw: unknown): Checked<{ sectionId: string; title: string }> {
+  const row = body(raw);
+  const sectionId = idOf(row.sectionId);
+  if (!sectionId) return refused;
+  const title = titleOf(row.title);
+  if (!title) return { ok: false, code: 'title' };
+  return { ok: true, value: { sectionId, title } };
+}
+
 /** A new lesson: the section it goes into, what it is called, and whether anybody may open it without enrolling. */
 export function checkLesson(raw: unknown): Checked<{ sectionId: string; title: string; isPreview: boolean }> {
   const row = body(raw);
@@ -183,6 +200,16 @@ export function checkLesson(raw: unknown): Checked<{ sectionId: string; title: s
   const title = titleOf(row.title);
   if (!title) return { ok: false, code: 'title' };
   return { ok: true, value: { sectionId, title, isPreview: row.isPreview === true } };
+}
+
+/** Rename an existing lesson in a draft. */
+export function checkRenameLesson(raw: unknown): Checked<{ lessonId: string; title: string }> {
+  const row = body(raw);
+  const lessonId = idOf(row.lessonId);
+  if (!lessonId) return refused;
+  const title = titleOf(row.title);
+  if (!title) return { ok: false, code: 'title' };
+  return { ok: true, value: { lessonId, title } };
 }
 
 /** Whether a lesson is a free preview. */
@@ -213,6 +240,39 @@ export function checkContent(raw: unknown): Checked<ContentInput> {
   return { ok: true, value: { lessonId, kind, name, link, access } };
 }
 
+export type LibraryContentInput = {
+  lessonId: string;
+  assetId: string;
+  kind: MediaContentKind;
+  name: string;
+  access: ContentAccess;
+};
+
+/** A verified library asset. Only media kinds with a learner rendition path are offered. */
+export function checkLibraryContent(raw: unknown): Checked<LibraryContentInput> {
+  const row = body(raw);
+  const lessonId = idOf(row.lessonId);
+  const assetId = idOf(row.assetId);
+  const kind = one(MEDIA_CONTENT_KINDS, row.kind);
+  const access = row.access === undefined ? 'enrolled' : one(CONTENT_ACCESS, row.access);
+  if (!lessonId || !assetId || !kind || !access) return refused;
+  const name = text(row.name);
+  if (length(name) < 1 || length(name) > NAME_MAX) return { ok: false, code: 'name' };
+  return { ok: true, value: { lessonId, assetId, kind, name, access } };
+}
+
+/** Edit the learner-visible name and, for an external item, its HTTPS URL. */
+export function checkEditContent(raw: unknown): Checked<{ resourceId: string; name: string; link: string | null }> {
+  const row = body(raw);
+  const resourceId = idOf(row.resourceId);
+  if (!resourceId || (row.link !== null && typeof row.link !== 'string')) return refused;
+  const name = text(row.name);
+  if (length(name) < 1 || length(name) > NAME_MAX) return { ok: false, code: 'name' };
+  const link = row.link === null ? null : text(row.link);
+  if (link !== null && (!HTTPS.test(link) || length(link) > LINK_MAX)) return { ok: false, code: 'link' };
+  return { ok: true, value: { resourceId, name, link } };
+}
+
 /** One place up or one place down, for a section, a lesson or a content. */
 export function checkMove(raw: unknown): Checked<{ what: Movable; id: string; direction: 'up' | 'down' }> {
   const row = body(raw);
@@ -221,6 +281,24 @@ export function checkMove(raw: unknown): Checked<{ what: Movable; id: string; di
   const direction = one(['up', 'down'] as const, row.direction);
   if (!what || !id || !direction) return refused;
   return { ok: true, value: { what, id, direction } };
+}
+
+/** A draft section can be removed only after it is empty. */
+export function checkRemoveSection(raw: unknown): Checked<{ sectionId: string }> {
+  const sectionId = idOf(body(raw).sectionId);
+  return sectionId ? { ok: true, value: { sectionId } } : refused;
+}
+
+/** A draft lesson can be removed only after its dependent content is gone. */
+export function checkRemoveLesson(raw: unknown): Checked<{ lessonId: string }> {
+  const lessonId = idOf(body(raw).lessonId);
+  return lessonId ? { ok: true, value: { lessonId } } : refused;
+}
+
+/** One draft resource, with citations checked by the database before removal. */
+export function checkRemoveContent(raw: unknown): Checked<{ resourceId: string }> {
+  const resourceId = idOf(body(raw).resourceId);
+  return resourceId ? { ok: true, value: { resourceId } } : refused;
 }
 
 /** A version, for the three things that move one. */
@@ -303,11 +381,12 @@ const MOVED_FROM: Record<string, string> = { submitted: 'draft', draft: 'rejecte
  * A test reads the migrations and fails if `move_course_content()`,
  * `create_course_version_from()`, `set_lesson_preview()`,
  * `set_course_version_status()`, `add_lesson_resource()`,
- * `save_lesson_transcript()`, `add_content_source_for_lesson()` or
- * `remove_content_source()` raises a sentence that is not listed there with
- * its name. A section and a lesson are rows written to their tables, so what
- * refuses those is a trigger, a policy or a constraint: the two triggers'
- * sentences are named here, and the rest is read from the state.
+ * `save_lesson_transcript()`, `add_content_source_for_lesson()`,
+ * `remove_content_source()` or a draft curriculum writer raises a sentence
+ * that is not listed there with its name. Existing add-section and add-lesson
+ * writes are rows written to their tables, so what refuses those is a trigger,
+ * a policy or a constraint: the two triggers' sentences are named here, and
+ * the rest is read from the state.
  */
 export function curriculumRefusalOf(error: { message?: string | null; state?: string | null } | null | undefined): CurriculumFailure {
   const state = String(error?.state ?? '');
@@ -318,9 +397,9 @@ export function curriculumRefusalOf(error: { message?: string | null; state?: st
   const said = String(error?.message ?? '');
   const is = (pattern: RegExp) => pattern.test(said);
 
-  if (is(/^sign in to (?:reorder course content|create a course version|change preview settings|add lesson content|edit a transcript|add a source|remove a source)$/u)) return { ok: false, code: 'signedOut' };
+  if (is(/^sign in to (?:reorder course content|create a course version|change preview settings|add lesson content|edit a transcript|add a source|remove a source|edit draft course content|remove draft course content)$/u)) return { ok: false, code: 'signedOut' };
 
-  if (is(/^only the course author may (?:reorder this content|create a version|change preview settings|add sources|remove sources)$/u)) return { ok: false, code: 'notYours' };
+  if (is(/^only the course author may (?:reorder this content|create a version|change preview settings|add sources|remove sources|edit draft content|remove draft content)$/u)) return { ok: false, code: 'notYours' };
   if (is(/^only the author may add content to this lesson$/u)) return { ok: false, code: 'notYours' };
   // Said of a lesson that is not the caller's and of one that is not there: the database does not tell them apart.
   if (is(/^only the course author can edit this transcript$/u)) return { ok: false, code: 'notYours' };
@@ -330,7 +409,7 @@ export function curriculumRefusalOf(error: { message?: string | null; state?: st
   // A lesson of another version: the page that sent it was drawn before something changed.
   if (is(/^the lesson must belong to this course version$/u)) return { ok: false, code: 'gone' };
 
-  if (is(/^only draft course content can be reordered$/u)) return { ok: false, code: 'locked' };
+  if (is(/^only draft course content can be (?:reordered|edited|removed)$/u)) return { ok: false, code: 'locked' };
   if (is(/^preview settings are locked with the course version \(D5\)$/u)) return { ok: false, code: 'locked' };
   if (is(/^only a draft transcript can be edited$/u)) return { ok: false, code: 'locked' };
   if (is(/^content provenance is locked with its course version; create a draft version$/u)) return { ok: false, code: 'locked' };
@@ -342,12 +421,16 @@ export function curriculumRefusalOf(error: { message?: string | null; state?: st
   if (is(/^only a published or retired version can be copied$/u)) return { ok: false, code: 'moved' };
 
   if (is(/^content is already at the (?:start|end) of its list$/u)) return { ok: false, code: 'edge' };
-  if (is(/^course version \S+ has no lessons and cannot be published$/u)) return { ok: false, code: 'empty' };
+  if (is(/^(?:section still contains lessons|lesson still has attached content, citations, transcript, assessments or learner records|lesson resource still has citations or saved learner positions)$/u)) return { ok: false, code: 'dependent' };
+  if (is(/^course version \S+ has no lessons and cannot be (?:published|sent for review)$/u)) return { ok: false, code: 'empty' };
   if (is(/^this course already has a draft or a version in review$/u)) return { ok: false, code: 'draftOpen' };
   if (is(/^a retired course cannot receive a new version$/u)) return { ok: false, code: 'retired' };
 
   if (is(/^lesson content needs a name learners will see$/u)) return { ok: false, code: 'name' };
-  if (is(/^lesson content needs a URL; uploading into our own storage is not wired yet$/u)) return { ok: false, code: 'link' };
+  if (is(/^a media-library resource cannot be changed to an external URL here$/u)) return { ok: false, code: 'asset' };
+  if (is(/^media asset is not available for lesson use$/u)) return { ok: false, code: 'asset' };
+  if (is(/^(?:section|lesson) title must be 1 to 120 characters$/u)) return { ok: false, code: 'title' };
+  if (is(/^lesson content needs an HTTPS URL$/u)) return { ok: false, code: 'link' };
   if (is(/^lesson content must be served over https, got /u)) return { ok: false, code: 'link' };
   if (is(/^transcript must be at most 100000 characters$/u)) return { ok: false, code: 'transcript' };
   if (is(/^a source needs a title$/u)) return { ok: false, code: 'sourceTitle' };
@@ -481,9 +564,29 @@ export type CurriculumWords = {
   contents: string;
   noContent: string;
   see: string;
+  edit: string;
+  save: string;
+  removeHint: string;
   kinds: Record<ContentKind, string>;
   openToAll: string;
-  content: { add: string; kind: string; name: string; link: string; linkHint: string; who: string; enrolled: string; everyone: string };
+  content: {
+    add: string;
+    kind: string;
+    name: string;
+    link: string;
+    linkHint: string;
+    source: string;
+    external: string;
+    library: string;
+    mediaFile: string;
+    noMedia: string;
+    libraryUnread: string;
+    libraryLoading: string;
+    libraryRetry: string;
+    who: string;
+    enrolled: string;
+    everyone: string;
+  };
   cancel: string;
   lesson: { field: string; add: string };
   section: { field: string; add: string };
@@ -541,6 +644,9 @@ export function curriculumWords(code: string, t: (key: MessageKey, vars?: Record
     contents: t('tcur.contents'),
     noContent: t('tcur.noContent'),
     see: t('tcur.see'),
+    edit: t('tcur.edit'),
+    save: t('action.save'),
+    removeHint: t('tcur.removeHint'),
     kinds: each(CONTENT_KINDS, (name) => t(CONTENT_KIND_KEY[name])),
     openToAll: t('tcur.openToAll'),
     content: {
@@ -549,6 +655,14 @@ export function curriculumWords(code: string, t: (key: MessageKey, vars?: Record
       name: t('tcur.cName'),
       link: t('tcur.cLink'),
       linkHint: t('tcur.cLinkHint', { scheme: LINK_SCHEME }),
+      source: t('tcur.cSource'),
+      external: t('tcur.cExternal'),
+      library: t('teach.lMedia'),
+      mediaFile: t('tcur.cMediaFile'),
+      noMedia: t('tcur.cNoMedia'),
+      libraryUnread: t('tcur.cLibraryUnread'),
+      libraryLoading: t('tcur.cLibraryLoading'),
+      libraryRetry: t('player.tryAgain'),
       who: t('tcur.cWho'),
       enrolled: t('tcur.cEnrolled'),
       everyone: t('tcur.cPublic'),

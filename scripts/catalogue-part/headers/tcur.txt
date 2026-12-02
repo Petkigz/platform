@@ -4,10 +4,21 @@ import type { Messages } from './en.ts';
 /**
  * The curriculum builder on a teacher's page for one course,
  * `/teach/[courseId]`: a version's sections, lessons and what a lesson
- * holds, moving them, marking a lesson as a free preview, a lesson's
- * transcript and its sources, sending a version for review, returning a
- * rejected one to draft, and starting a new draft from a version. Every
- * refusal of one of those is said by name.
+ * holds; adding and renaming draft sections, lessons and resources; moving
+ * them; marking a lesson as a free preview; editing a resource's learner-
+ * visible name and external URL; conservatively removing uncited resources,
+ * empty lessons and empty sections; a lesson's transcript and sources; choosing
+ * a file already in the teacher's media library or keeping the external-link
+ * path; sending a version for review, returning a rejected one to draft, and
+ * starting a new draft from a version. Every refusal is said by name.
+ *
+ * Removal is checked by the database, not only the page. A lesson's resources,
+ * transcript, sources, assessments and learner records must be cleared first;
+ * a section must be empty; a resource with citations or saved positions stays.
+ * Nothing is cascaded away, and a media-library master is retained. The picker
+ * lists only a caller-visible master with a confirmed, type-matched rendition.
+ * The worker is implemented but not deployed, so a missing rendition cannot
+ * be made in the current environment.
  *
  * Written on 2026-11-30, in the same twenty-seven languages as the rest of
  * the teacher's side (`teach.ts`, `tcrs.ts`). **Written by the people who
@@ -20,29 +31,31 @@ import type { Messages } from './en.ts';
  * previews are switched off, that sources are fixed once a version is not a
  * draft, and what to do when nobody can say whether something was saved. A
  * wrong one of those has a teacher waiting for something that will not
- * happen, or publishing to people they did not mean to. Nothing here
- * enforces any of it: the database decides, whatever the sentence says.
- * `tcur.newDraftNote`, `tcur.lockedPublished`, `tcur.previewsOff`,
- * `tcur.trHint`, `tcur.nPreviewOff`, `tcur.srcLede` and `tcur.eLocked` are
- * the ones a speaker should read first.
+ * happen, or publishing to people they did not mean to. The database decides
+ * what is allowed; these sentences do not enforce it. `tcur.newDraftNote`,
+ * `tcur.lockedPublished`, `tcur.previewsOff`, `tcur.trHint`,
+ * `tcur.nPreviewOff`, `tcur.srcLede`, `tcur.removeHint` and `tcur.eLocked`
+ * are the ones a speaker should read first.
  *
- * Twelve of the eighty-two sentences say in English exactly what an older
+ * Twelve of the ninety-four sentences say in English exactly what an older
  * sentence says (the version's number, "Saving…", "Free preview", "See it
  * as a learner", "Cancel", "Remove", and six of the notes and refusals), and
  * are that sentence's translation copied, so that one thing keeps one name
- * across the pages. The other seventy were written here, with the words the
- * older pages use: `teach.ts` and `tcrs.ts` for a section, a lesson, a draft
+ * across the pages. The other eighty-two were written here, with the words
+ * the older pages use: `teach.ts` and `tcrs.ts` for a section, a lesson, a draft
  * and a version, `vpan.ts` for a review, the lesson page for a transcript, a
  * source and a link, the course page for a free preview, and the verb of
- * `assign.fileRemove` for removing a source or a transcript.
+ * `assign.fileRemove` for removal.
  *
  * What already has a name is not named again here. The seven kinds of
  * content, the ten kinds of source and the word "Transcript" are the lesson
- * page's (`lesson.type…`, `lesson.source…`, `lesson.transcript`), and a
- * version's six states are `pcon.v…`; the builder asks for them from there.
- * A teacher and a learner read one word for one thing, and a speaker who
- * corrects it corrects it once. The other side of that: a hold put on
- * `lesson.` or `pcon.` for a language would leave those words English inside
+ * page's (`lesson.type…`, `lesson.source…`, `lesson.transcript`); a
+ * version's six states are `pcon.v…`; the media-library label and retry
+ * action are `teach.lMedia` and `player.tryAgain`; and saving uses
+ * `action.save`. The builder asks for all of them from there. A teacher and a
+ * learner read one word for one thing, and a speaker who corrects it corrects
+ * it once. The other side of that: a hold put on `lesson.`, `pcon.`, `teach.`
+ * or `player.` for a language would leave those borrowed words English inside
  * a builder that is otherwise in that language.
  *
  * A sentence that ends in a title, a count or a number ends with it in every
@@ -53,15 +66,14 @@ import type { Messages } from './en.ts';
  * what is counted. The scheme a link has to begin with is a gap too
  * (`{scheme}`), so that it is typed by the code and by no translator.
  *
- * Not here: the title of a section or a lesson, the name of a piece of
- * content, a transcript, and what is written about a source, which are the
- * teacher's own words in whatever language they were typed. Nothing the
- * database says in its own words is here either: a refusal reaches the
- * reader as one of the `tcur.e…` sentences or not at all. The sentence the
- * route sends beside a refusal's name is English and is for whoever reads
- * the network log; the page does not show it. The import, the quiz drafts
- * and the assessments lower on the same page are still English only, and
- * `tcrs.english` says so above them.
+ * The titles of sections and lessons, resource names and external URLs,
+ * transcripts and source details are the teacher's own words in whatever
+ * language they were typed. Nothing the database says in its own words is
+ * here either: a refusal reaches the reader as one of the `tcur.e…` sentences
+ * or not at all. The sentence the route sends beside a refusal's name is
+ * English and is for whoever reads the network log; the page does not show
+ * it. The import, the quiz drafts and the assessments lower on the same page
+ * are still English only, and `tcrs.english` says so above them.
  *
  * Made by `scripts/catalogue-part/gen.py` from
  * `scripts/catalogue-part/data/tcur.txt`.

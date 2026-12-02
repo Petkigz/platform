@@ -1,78 +1,132 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
+
+import { fill, formatNumber } from '@/lib/i18n/format';
+import type { LocaleCode } from '@/lib/i18n/locales';
 import {
-  cancelLiveSession,
-  describeAudience,
-  liveSessionAudience,
+  checkLiveCancellation,
+  liveAudienceReadOf,
+  liveEditOutcomeOf,
   type LiveAudience,
-} from '@/lib/live';
+  type LiveEditRefusal,
+} from '@/lib/live-edit';
+import type { CancelWords } from '@/lib/teach-live-words';
 
-/**
- * Cancelling a class, which is also the act of telling the people coming to it.
- *
- * Two steps, because the second one cannot be undone and because it is the only
- * place in the product that sends a message to a whole course at once. The first
- * step asks the database who would be told and prints the number; the second
- * asks for the reason learners will read. A teacher who opens this and finds out
- * it reaches forty people can close it again without having done anything.
- *
- * The receipt is not held in client state. After the cancellation the page is
- * replaced with the same screen plus a line saying how many people were told, so
- * the number survives a refresh and describes what happened rather than what
- * this component remembers happening.
- */
-export function CancelClass({ courseId, sessionId }: { courseId: string; sessionId: string }) {
+async function ask(payload: Record<string, unknown>) {
+  try {
+    const response = await fetch('/api/teach/live', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return liveAudienceReadOf(response.status, await response.json().catch(() => null));
+  } catch {
+    return { ok: false as const, code: 'unsure' as const };
+  }
+}
+
+async function send(payload: Record<string, unknown>) {
+  try {
+    const response = await fetch('/api/teach/live', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return liveEditOutcomeOf(response.status, await response.json().catch(() => null));
+  } catch {
+    return { ok: false as const, code: 'unsure' as const };
+  }
+}
+
+/** Ask who would be told, and why, before taking the one-way action. */
+export function CancelClass({
+  courseId,
+  sessionId,
+  locale,
+  words,
+}: {
+  courseId: string;
+  sessionId: string;
+  locale: LocaleCode;
+  words: CancelWords;
+}) {
   const router = useRouter();
-  const supabase = createClient();
-
+  const inFlight = useRef(false);
   const [open, setOpen] = useState(false);
   const [audience, setAudience] = useState<LiveAudience | null>(null);
   const [reading, setReading] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<LiveEditRefusal | null>(null);
 
   async function openForm() {
+    if (inFlight.current) return;
     setOpen(true);
+    setAudience(null);
+    setReason('');
     setError(null);
     setReading(true);
-    const read = await liveSessionAudience(supabase, sessionId);
+    const read = await ask({ action: 'audience', sessionId });
     setReading(false);
     if (!read.ok) {
-      setError(read.message);
+      setError(read.code);
       return;
     }
     setAudience(read.audience);
   }
 
   function close() {
+    if (inFlight.current) return;
     setOpen(false);
     setReason('');
     setError(null);
+    setAudience(null);
   }
 
   async function confirm() {
-    if (!audience || !audience.cancellable) return;
-    setBusy(true);
+    if (inFlight.current || !audience || !audience.cancellable) return;
     setError(null);
-
-    const done = await cancelLiveSession(supabase, sessionId, reason);
-    setBusy(false);
-    if (!done.ok) {
-      setError(done.message);
+    const payload = { action: 'cancel', sessionId, reason };
+    const checked = checkLiveCancellation(payload);
+    if (!checked.ok) {
+      setError(checked.code);
       return;
     }
 
-    const { notified, people, capped } = done.receipt;
+    inFlight.current = true;
+    setBusy(true);
+    const done = await send(payload);
+    inFlight.current = false;
+    setBusy(false);
+    if (!done.ok) {
+      setError(done.code);
+      return;
+    }
+    if (done.note !== 'cancelled') {
+      setError('unsure');
+      return;
+    }
+
+    const receipt = done.receipt;
+    const notified = receipt?.notified;
+    const people = receipt?.people;
+    const capped = receipt?.capped;
+    if (
+      !Number.isSafeInteger(notified) || !Number.isSafeInteger(people) ||
+      Number(notified) < 0 || Number(notified) > Math.min(Number(people), 200) ||
+      typeof capped !== 'boolean' || capped !== (Number(people) > 200)
+    ) {
+      setError('unsure');
+      return;
+    }
     const query = new URLSearchParams({
       cancelled: sessionId,
       notified: String(notified),
       people: String(people),
+      capped: capped ? '1' : '0',
     });
-    if (capped) query.set('capped', '1');
     router.replace(`/teach/${courseId}/live?${query.toString()}`);
   }
 
@@ -82,57 +136,71 @@ export function CancelClass({ courseId, sessionId }: { courseId: string; session
         type="button"
         className="btn ghost tiny"
         onClick={openForm}
-        aria-label="Cancel this class"
+        aria-label={words.trigger}
+        data-tliv-act="ask-cancel"
       >
-        Cancel
+        {words.trigger}
       </button>
     );
   }
 
+  const number = (value: number) => formatNumber(locale, value);
+  const stats = audience && fill(words.stats, {
+    learners: number(audience.learners),
+    people: number(audience.people),
+  });
+  const limit = audience?.capped && fill(words.limit, {
+    cap: number(audience.cap),
+    willTell: number(audience.willTell),
+    people: number(audience.people),
+  });
+
   return (
-    <div style={{ flexBasis: '100%', marginTop: '0.5rem' }}>
-      <div className="stack">
-        {reading && <p className="muted" style={{ margin: 0 }}>Checking who is coming…</p>}
+    <div className="tliv-inline-form" data-tliv-form="cancel">
+      <div className="tliv-stack">
+        <p className="notice warn">{words.warning}</p>
+        {reading && <p className="muted" role="status">{words.checking}</p>}
+        {stats && <p className="notice" role="status" data-tliv-audience>{stats}</p>}
+        {limit && <p className="notice warn" data-tliv-limit>{limit}</p>}
+        {!reading && error === 'unsure' && <p className="notice warn" role="alert">{words.unread}</p>}
+        {error && error !== 'unsure' && <p className="notice error" role="alert" data-tliv-refusal="cancel">{words.refusals[error]}</p>}
+        {audience && !audience.cancellable ? <p className="notice warn">{words.cannot}</p> : null}
 
-        {audience && <p className="notice warn" style={{ margin: 0 }}>{describeAudience(audience)}</p>}
-
-        {audience?.cancellable !== false && (
-          <label>
-            Why is it cancelled? Learners will see this.
-            <input
+        {audience?.cancellable && (
+          <>
+            <label htmlFor={`tliv-cancel-reason-${sessionId}`}>{words.reason}</label>
+            <textarea
+              id={`tliv-cancel-reason-${sessionId}`}
               value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              placeholder="I am unwell and will reschedule for Thursday"
+              onChange={(event) => setReason(event.target.value)}
               maxLength={2000}
+              rows={3}
+              aria-describedby={`tliv-cancel-hint-${sessionId}`}
             />
-          </label>
+            <p className="muted" id={`tliv-cancel-hint-${sessionId}`}>{words.refusals.reason}</p>
+          </>
         )}
 
-        {error && <p className="notice error" style={{ margin: 0 }}>{error}</p>}
-
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {audience?.cancellable === false ? (
-            <button type="button" className="btn ghost tiny" onClick={close}>
-              Close
-            </button>
-          ) : (
+        <div className="tliv-actions">
+          {audience?.cancellable ? (
             <>
               <button
                 type="button"
-                className="btn tiny"
+                className="btn"
                 onClick={confirm}
                 disabled={busy || reading || !audience || !reason.trim()}
+                data-tliv-act="confirm-cancel"
               >
-                {busy
-                  ? 'Cancelling…'
-                  : audience && audience.people > 0
-                    ? 'Cancel the class and tell them'
-                    : 'Cancel the class'}
+                {busy ? words.busy : words.confirm}
               </button>
               <button type="button" className="btn ghost tiny" onClick={close} disabled={busy}>
-                Keep the class
+                {words.keep}
               </button>
             </>
+          ) : (
+            <button type="button" className="btn ghost tiny" onClick={close} disabled={busy}>
+              {words.keep}
+            </button>
           )}
         </div>
       </div>

@@ -80,6 +80,7 @@ import { TPUB } from './i18n/messages/teacher-page.ts';
 import { PANEL } from './i18n/messages/panel.ts';
 import { REVIEW } from './i18n/messages/review.ts';
 import { REVIEW_ASSIGNMENT } from './i18n/messages/review-assignment.ts';
+import { TLIV } from './i18n/messages/tliv.ts';
 import { TASG } from './i18n/messages/tasg.ts';
 import { TROS } from './i18n/messages/tros.ts';
 import { TCLS } from './i18n/messages/tcls.ts';
@@ -476,7 +477,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // Owner's decision, 2026-11-16: a language the builder cannot write properly
   // falls back to English until a speaker has reviewed it. For a new screen
   // that means not writing it — a held draft would be the same guess, kept.
-  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon', 'apay', 'tcrs', 'tcur', 'tcls', 'tros', 'tasg']);
+  assert.deepEqual([...UNWRITTEN_WHILE_HELD], ['learn', 'course', 'lesson', 'assess', 'assign', 'missing', 'broke', 'player', 'account', 'family', 'buy', 'close', 'export', 'reading', 'restore', 'phone', 'merge', 'share', 'refer', 'sponsor', 'orders', 'billing', 'receipt', 'notify', 'plans', 'subs', 'policy', 'inst', 'tapply', 'board', 'translate', 'kid', 'tq', 'prog', 'cert', 'handover', 'guard', 'verify', 'cpage', 'live', 'hifz', 'cparts', 'about', 'saved', 'paths', 'downloads', 'ease', 'support', 'ask', 'tpub', 'panel', 'review', 'ra', 'staff', 'console', 'switch', 'teach', 'iadm', 'seat', 'pcon', 'rreg', 'crq', 'idir', 'rasg', 'vpan', 'tmon', 'apay', 'tcrs', 'tcur', 'tcls', 'tros', 'tasg', 'tliv']);
   // Thirty-seven for the dashboard (the learner-profile prompt is seven of
   // them), twenty-eight for the course page (twelve are the list of dated
   // classes), a hundred and thirteen for the lesson page (its frame, the
@@ -564,15 +565,18 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // (Eighty-seven more on 2026-11-29: a teacher's money: what the courses earned, and asking to be paid.)
   // (Ninety-three more on 2026-11-29: finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold.)
   // (Ninety-four more on 2026-11-30: a teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection.)
-  // (Eighty-two more on 2026-11-30: the curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review.)
+  // (Ninety-four more on 2026-11-30: the curriculum builder on a teacher's page for one course, including the playable media-library picker alongside external links, and draft edits and removals.)
   // (Fifty more on 2026-11-30: a teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes.)
   // (Twenty-six more on 2026-11-30: the page of one class for its teacher: who is in it and where each of them stands.)
   // (Eighty-six more on 2026-11-30: a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in.)
-  assert.equal(unwrittenKeys.length, 4094);
+  // (54 more on 2026-12-01: the teacher's live-classes page, for one course.)
+  // (Four more subscription-page strings: per-learner removal and its scope.)
+  assert.equal(unwrittenKeys.length, 4164);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('tliv.')).length, 54);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tasg.')).length, 86);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tros.')).length, 26);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcls.')).length, 50);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcur.')).length, 82);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcur.')).length, 94);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tcrs.')).length, 94);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('apay.')).length, 93);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tmon.')).length, 87);
@@ -614,7 +618,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('receipt.')).length, 18);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('notify.')).length, 57);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('plans.')).length, 43);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('subs.')).length, 35);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('subs.')).length, 39);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('policy.')).length, 36);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('inst.')).length, 75);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tapply.')).length, 36);
@@ -714,6 +718,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.deepEqual(Object.keys(TCLS).sort(), written);
   assert.deepEqual(Object.keys(TROS).sort(), written);
   assert.deepEqual(Object.keys(TASG).sort(), written);
+  assert.deepEqual(Object.keys(TLIV).sort(), written);
   const expected = LOCALES.map((l) => l.code)
     .filter((code) => code !== 'en' && !Object.hasOwn(HELD_FOR_REVIEW, code))
     .sort();
@@ -779,6 +784,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
       ...TCLS[code],
       ...TROS[code],
       ...TASG[code],
+      ...TLIV[code],
     };
     assert.deepEqual(Object.keys(own).sort(), [...unwrittenKeys].sort(), `${code} is short a dashboard, course, lesson, assessment or assignment sentence`);
     for (const key of unwrittenKeys) {
@@ -816,7 +822,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 4366 sentences, which is 4%. Nothing holds a floor under
+  // 192 of 4436 sentences, which is 4%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -900,14 +906,15 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // eighty-seven for a teacher's money: what the courses earned, and asking to be paid (4.88%, still 5%), then
   // ninety-three for finance's payout desk: what is owed to teachers, the requests waiting, and the refund hold (4.77%, still 5%), then
   // ninety-four for a teacher's page for one course: who it is for, its language, its subjects, its certificate, and appealing a rejection (4.66%, still 5%), then
-  // eighty-two for the curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review (4.57%, still 5%), then
+  // eighty-two for the curriculum builder on a teacher's page for one course: sections, lessons, content, transcripts, sources, and sending a version for review (4.57%, still 5%), plus five for draft edits and removals, then
   // fifty for a teacher's dated classes for one course: making a class, opening, closing and cancelling it, its places, and the day joining closes (4.51%, still 5%), then
   // twenty-six for the page of one class for its teacher: who is in it and where each of them stands (4.49%, now 4%), then
-  // eighty-six for a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in (4.40%, still 4%).
+  // eighty-six for a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in (4.40%, still 4%), then
+  // 54 for the teacher's live-classes page: scheduling, cancellation and recordings (4.33%, still 4%), then five for draft curriculum edits and removals and four for subscription learner removal (4436 sentences in all, 4.33%, still 4%).
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 4366);
+    assert.equal(coverageOf(code).total, 4436);
     assert.equal(coverageOf(code).percent, 4, code);
   }
   // The browser check of the language page types this number, and twice

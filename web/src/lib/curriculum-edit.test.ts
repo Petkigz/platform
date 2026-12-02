@@ -21,6 +21,7 @@ import {
   CURRICULUM_REFUSAL_KEY,
   LINK_MAX,
   LINK_SCHEME,
+  MEDIA_CONTENT_KINDS,
   MOVABLE,
   NAME_MAX,
   SOURCE_FIELD_MAX,
@@ -33,9 +34,16 @@ import {
   TRANSCRIPT_MAX,
   VERSION_STATUSES,
   checkContent,
+  checkEditContent,
+  checkLibraryContent,
   checkLesson,
   checkMove,
   checkPreview,
+  checkRemoveContent,
+  checkRemoveLesson,
+  checkRemoveSection,
+  checkRenameLesson,
+  checkRenameSection,
   checkSection,
   checkSource,
   checkTranscript,
@@ -51,10 +59,17 @@ import {
 import type { CurriculumRefusal } from './curriculum-edit.ts';
 import {
   addContent,
+  addLibraryContent,
   addLesson,
   addSection,
   addSource,
+  editContent,
+  editLessonTitle,
+  editSectionTitle,
   moveOne,
+  removeContent,
+  removeLesson,
+  removeSection,
   removeSource,
   reopenVersion,
   saveTranscript,
@@ -71,7 +86,7 @@ import {
 //     has a name (a kind of content, a kind of source, a version's state) is
 //     asked for under that name;
 //   * a refusal is a name, chosen from what the database really raises: the
-//     eight functions and the three triggers are read from the migrations;
+//     fifteen writers and the lock/delete triggers are read from migrations;
 //   * a reply that does not say what was done is nobody knowing, not a
 //     failure and not a success;
 //   * the builder carries no sentence of its own, takes one press at a time,
@@ -115,16 +130,18 @@ const TWINS: [Key, Key][] = [
 ];
 
 // What the builder asks for under the name it already has: seven kinds of
-// content, ten kinds of source, the word for a transcript, six states.
+// content, ten kinds of source, the word for a transcript, six states, the
+// media-library label and the retry action.
 const BORROWED: Key[] = [
   ...Object.values(CONTENT_KIND_KEY),
   ...Object.values(SOURCE_KIND_KEY),
   'lesson.transcript',
   'pcon.vDraft', 'pcon.vSubmitted', 'pcon.vApproved', 'pcon.vPublished', 'pcon.vRetired', 'pcon.vRejected',
+  'teach.lMedia', 'player.tryAgain', 'action.save',
 ];
 
 test('tcur. is written in every language the page is served in', () => {
-  assert.equal(KEYS.length, 82);
+  assert.equal(KEYS.length, 94);
   assert.equal(LANGUAGES.length, 27);
   assert.deepEqual(Object.keys(TCUR).sort(), [...LANGUAGES].sort());
   for (const code of LANGUAGES) {
@@ -176,7 +193,7 @@ test('the twelve sentences an older part already says are said as that part says
   // What is asked for under its older name has no copy here.
   const mine = new Set(KEYS.map((key) => en[key]));
   assert.deepEqual(BORROWED.filter((key) => mine.has(en[key])), []);
-  assert.equal(BORROWED.length, 24);
+  assert.equal(BORROWED.length, 27);
 });
 
 test('a sentence that carries a title, a count or a number ends with it, in every language', () => {
@@ -221,8 +238,8 @@ test('every name has a sentence, and every sentence is asked for', () => {
   assert.deepEqual(Object.keys(SOURCE_KIND_KEY), [...SOURCE_KINDS]);
 
   assert.deepEqual(CURRICULUM_REFUSALS.map((name) => [name, curriculumStatusOf(name)]), [
-    ['signedOut', 401], ['notYours', 403], ['gone', 404], ['locked', 409], ['moved', 409], ['title', 422], ['name', 422], ['link', 422],
-    ['sourceTitle', 422], ['sourceLink', 422], ['transcript', 422], ['edge', 409], ['empty', 409], ['draftOpen', 409], ['retired', 409],
+    ['signedOut', 401], ['notYours', 403], ['gone', 404], ['locked', 409], ['moved', 409], ['title', 422], ['name', 422], ['link', 422], ['asset', 409],
+    ['sourceTitle', 422], ['sourceLink', 422], ['transcript', 422], ['edge', 409], ['empty', 409], ['draftOpen', 409], ['retired', 409], ['dependent', 409],
     ['refused', 422], ['unsure', 502],
   ]);
 });
@@ -268,7 +285,8 @@ function raised(name: string): { sentence: string; state: string }[] {
   for (const m of body.matchAll(/raise exception\s+'((?:[^']|'')*)'([\s\S]*?);/gu)) {
     const code = /using errcode\s*=\s*'([A-Za-z0-9_]+)'/u.exec(m[2] ?? '')?.[1];
     assert.ok(code, `${name}: "${m[1]}" names no state`);
-    const state = STATE[code];
+    // Some writers name a condition and others supply its SQLSTATE directly.
+    const state = STATE[code] ?? (Object.values(STATE).includes(code) ? code : undefined);
     assert.ok(state, `${name}: ${code} is a state this test does not know`);
     found.push({ sentence: (m[1] ?? '').replace(/''/gu, "'"), state });
   }
@@ -281,6 +299,7 @@ const VERSION = 'b0000000-0000-4000-8000-000000000002';
 const SECTION = 'e0000000-0000-4000-8000-000000000005';
 const LESSON = 'f0000000-0000-4000-8000-000000000006';
 const SOURCE = 'd0000000-0000-4000-8000-000000000004';
+const MEDIA_ASSET = 'a0000000-0000-4000-8000-000000000007';
 const AUTHOR = 'c0000000-0000-4000-8000-000000000003';
 
 /** A sentence as the database would send it: each `%` is what the function puts there. */
@@ -290,6 +309,8 @@ const SENT: Record<string, string> = {
   'content is already at the % of its list': 'content is already at the start of its list',
   'published source version % not found': `published source version ${VERSION} not found`,
   'lesson % not found': `lesson ${LESSON} not found`,
+  'section % not found': `section ${SECTION} not found`,
+  'resource % not found': `resource ${SOURCE} not found`,
   'a course version is moved in your own name, not in the name of %': `a course version is moved in your own name, not in the name of ${AUTHOR}`,
   'course version % not found': `course version ${VERSION} not found`,
   // Somebody else moved it first: a reviewer approved what the page still showed as a draft.
@@ -298,6 +319,7 @@ const SENT: Record<string, string> = {
   'a reviewer approves or returns course version % with a decision of their own, recorded on it since it was submitted':
     `a reviewer approves or returns course version ${VERSION} with a decision of their own, recorded on it since it was submitted`,
   'course version % has no lessons and cannot be published': `course version ${VERSION} has no lessons and cannot be published`,
+  'course version % has no lessons and cannot be sent for review': `course version ${VERSION} has no lessons and cannot be sent for review`,
   'unsupported resource type: %': 'unsupported resource type: scroll',
   'unsupported access classification: %': 'unsupported access classification: everyone',
   'lesson content must be served over https, got %': 'lesson content must be served over https, got http://example.org/a.mp4',
@@ -352,6 +374,9 @@ const MEANS: Record<string, Record<string, CurriculumRefusal>> = {
     'safeguarding:author_not_cleared': 'notYours',
     'course version % has no lessons and cannot be published': 'empty',
   },
+  require_lesson_before_course_submission: {
+    'course version % has no lessons and cannot be sent for review': 'empty',
+  },
   add_lesson_resource: {
     'sign in to add lesson content': 'signedOut',
     'lesson content needs a name learners will see': 'name',
@@ -360,8 +385,18 @@ const MEANS: Record<string, Record<string, CurriculumRefusal>> = {
     // The route sends one of seven kinds and one of two ways of opening: not reached from the page.
     'unsupported resource type: %': 'refused',
     'unsupported access classification: %': 'refused',
-    'lesson content needs a URL; uploading into our own storage is not wired yet': 'link',
+    'lesson content needs an HTTPS URL': 'link',
     'lesson content must be served over https, got %': 'link',
+  },
+  attach_lesson_media_asset: {
+    'sign in to add lesson content': 'signedOut',
+    'lesson content needs a name learners will see': 'name',
+    'lesson % not found': 'gone',
+    'only the author may add content to this lesson': 'notYours',
+    'cannot modify lesson resources of course version %, which is % and therefore locked (D5)': 'locked',
+    'unsupported resource type: %': 'refused',
+    'unsupported access classification: %': 'refused',
+    'media asset is not available for lesson use': 'asset',
   },
   save_lesson_transcript: {
     'sign in to edit a transcript': 'signedOut',
@@ -381,8 +416,33 @@ const MEANS: Record<string, Record<string, CurriculumRefusal>> = {
     'only the course author may remove sources': 'notYours',
     'content provenance is locked with its course version; create a draft version': 'locked',
   },
+  set_draft_section_title: {
+    'section title must be 1 to 120 characters': 'title',
+    'section % not found': 'gone',
+  },
+  set_draft_lesson_title: {
+    'lesson title must be 1 to 120 characters': 'title',
+    'lesson % not found': 'gone',
+  },
+  edit_draft_lesson_resource: {
+    'lesson content needs a name learners will see': 'name',
+    'resource % not found': 'gone',
+    'a media-library resource cannot be changed to an external URL here': 'asset',
+    'lesson content needs an HTTPS URL': 'link',
+    'lesson content must be served over https, got %': 'link',
+  },
+  remove_draft_lesson_resource: {
+    'lesson resource still has citations or saved learner positions': 'dependent',
+  },
+  remove_draft_lesson: {
+    'lesson still has attached content, citations, transcript, assessments or learner records': 'dependent',
+  },
+  remove_draft_section: {
+    'section still contains lessons': 'dependent',
+  },
   // The three triggers that freeze a version that is no longer a draft. A section and a lesson are rows
-  // the store writes, so a trigger is what refuses them; the third stands behind `add_lesson_resource()`.
+  // the store writes, so a trigger is what refuses them; the third stands behind `add_lesson_resource()`. The fourth
+  // keeps an empty draft from being submitted if its last lesson was removed after the route's preflight read.
   lock_section_of_locked_version: {
     'cannot modify sections of course version %, which is % and therefore locked (D5)': 'locked',
   },
@@ -405,7 +465,7 @@ const CONSTRAINT = {
   versionNumber: 'duplicate key value violates unique constraint "course_versions_number_key"',
 };
 
-test('each sentence the eight functions and the three triggers raise is read as what it means, and no pattern is left over', () => {
+test('each sentence the fifteen writers and the four triggers raise is read as what it means, and no pattern is left over', () => {
   const reached = new Set<CurriculumRefusal>();
   for (const [name, means] of Object.entries(MEANS)) {
     const sentences = raised(name);
@@ -416,10 +476,27 @@ test('each sentence the eight functions and the three triggers raise is read as 
       reached.add(got.code);
     }
   }
-  // The store calls these eight and no other function.
+  // The private helper called by each writer is not exposed as an RPC, but every one of its refusals has a page name too.
+  const guardMeans: Record<string, CurriculumRefusal> = {
+    'unsupported draft curriculum action': 'refused',
+    'sign in to edit draft course content': 'signedOut',
+    'sign in to remove draft course content': 'signedOut',
+    'course version % not found': 'gone',
+    'only the course author may edit draft content': 'notYours',
+    'only the course author may remove draft content': 'notYours',
+    'only draft course content can be edited': 'locked',
+    'only draft course content can be removed': 'locked',
+  };
+  const guardRaises = raised('require_draft_curriculum_author');
+  assert.deepEqual([...new Set(guardRaises.map((s) => s.sentence))].sort(), Object.keys(guardMeans).sort());
+  for (const { sentence, state } of guardRaises) {
+    assert.deepEqual(curriculumRefusalOf({ message: sent(sentence), state }), { ok: false, code: guardMeans[sentence] }, `draft guard: ${sentence}`);
+  }
+
+  // The store calls these fifteen writers and no other function.
   assert.deepEqual(
     [...strip(STORE).matchAll(/\.rpc\('([a-z_]+)'/gu)].map((m) => m[1]).sort(),
-    Object.keys(MEANS).filter((name) => !name.startsWith('lock_')).sort(),
+    Object.keys(MEANS).filter((name) => !name.startsWith('lock_') && name !== 'require_lesson_before_course_submission').sort(),
   );
 
   // Where each was last made.
@@ -427,12 +504,57 @@ test('each sentence the eight functions and the three triggers raise is read as 
   assert.equal(lastBody('create_course_version_from').file, '20261281032000_lesson_transcripts.sql');
   assert.equal(lastBody('set_lesson_preview').file, '20261120000100_learning_preview_gate.sql');
   assert.equal(lastBody('set_course_version_status').file, '20261281164000_review_decided_in_own_name.sql');
-  assert.equal(lastBody('add_lesson_resource').file, '20261106000100_lesson_resource_writer.sql');
+  assert.equal(lastBody('add_lesson_resource').file, '20261281171000_lesson_library_resource_writer.sql');
+  assert.equal(lastBody('attach_lesson_media_asset').file, '20261281171000_lesson_library_resource_writer.sql');
   assert.equal(lastBody('save_lesson_transcript').file, '20261281032000_lesson_transcripts.sql');
   assert.equal(lastBody('add_content_source_for_lesson').file, '20261118000100_content_source_writer.sql');
   assert.equal(lastBody('remove_content_source').file, '20261118000100_content_source_writer.sql');
+  for (const writer of [
+    'require_draft_curriculum_author', 'set_draft_section_title', 'set_draft_lesson_title',
+    'edit_draft_lesson_resource', 'remove_draft_lesson_resource', 'remove_draft_lesson', 'remove_draft_section',
+  ]) assert.equal(lastBody(writer).file, '20261281172000_draft_curriculum_edit_remove.sql');
+  assert.match(lastBody('require_draft_curriculum_author').body, /for update of cv/u);
+  assert.equal(lastBody('require_lesson_before_course_submission').file, '20261281172000_draft_curriculum_edit_remove.sql');
+  assert.match(lastBody('require_lesson_before_course_submission').body, /new\.version_status = 'submitted'[\s\S]*?course_sections[\s\S]*?lessons/u);
+  assert.match(sqlOf('20261281172000_draft_curriculum_edit_remove.sql'), /create trigger course_versions_00_submission_lesson_guard\s+before update of version_status on public\.course_versions/u);
+  assert.match(sqlOf('20261281172000_draft_curriculum_edit_remove.sql'), /create trigger assessments_00_version_lock\s+before insert or update or delete on public\.assessments/u);
+  assert.match(lastBody('remove_draft_lesson').body, /public\.content_reports/u);
+  assert.match(lastBody('guard_content_source_draft').body, /course_versions cv[\s\S]*?for update/u);
+  assert.match(lastBody('lock_assessment_write_to_version').body, /for update/u);
+  assert.match(lastBody('enforce_requirement_version_match').body, /for update of cv/u);
+  assert.match(lastBody('edit_draft_lesson_resource').body, /v_asset_id is not null[\s\S]*?p_external_url is not null/u);
+  assert.doesNotMatch(lastBody('edit_draft_lesson_resource').body, /set\s+resource_type\s*=|set\s+access_classification\s*=|set\s+media_asset_id\s*=/u);
+  for (const [trigger, table] of [
+    ['lock_section_insert_to_version', 'course_sections'],
+    ['lock_lesson_insert_to_version', 'lessons'],
+  ] as const) {
+    assert.equal(lastBody(trigger).file, '20261281172000_draft_curriculum_edit_remove.sql');
+    assert.match(lastBody(trigger).body, /for update/u, `${trigger} does not serialize with version writes`);
+    assert.match(
+      sqlOf('20261281172000_draft_curriculum_edit_remove.sql'),
+      new RegExp(`create trigger ${table}_00_version_lock\\s+before insert on public\\.${table}`, 'u'),
+    );
+  }
+  for (const [trigger, table] of [
+    ['guard_curriculum_resource_delete', 'lesson_resources'],
+    ['guard_curriculum_lesson_delete', 'lessons'],
+    ['guard_curriculum_section_delete', 'course_sections'],
+  ] as const) {
+    assert.equal(lastBody(trigger).file, '20261281172000_draft_curriculum_edit_remove.sql');
+    assert.match(
+      sqlOf('20261281172000_draft_curriculum_edit_remove.sql'),
+      new RegExp(`create trigger ${table}_90_no_dependents\\s+before delete on public\\.${table}`, 'u'),
+    );
+  }
+  assert.match(lastBody('guard_curriculum_resource_delete').body, /lesson_resource_positions/u);
+  assert.match(lastBody('guard_curriculum_lesson_delete').body, /content_reports/u);
   for (const trigger of ['lock_section_of_locked_version', 'lock_lesson_of_locked_version', 'lock_resource_of_locked_version']) {
-    assert.equal(lastBody(trigger).file, '20261016000500_structure.sql');
+    assert.equal(
+      lastBody(trigger).file,
+      trigger === 'lock_resource_of_locked_version'
+        ? '20261281171000_lesson_library_resource_writer.sql'
+        : '20261016000500_structure.sql',
+    );
     // A draft is let through, and so is a row whose version is not there.
     assert.match(lastBody(trigger).body, /if v_status is null or v_status = 'draft' then\s+return coalesce\(new, old\);/u);
   }
@@ -446,6 +568,10 @@ test('each sentence the eight functions and the three triggers raise is read as 
   assert.match(lastBody('save_lesson_transcript').body, /returns boolean/u);
   assert.match(lastBody('add_content_source_for_lesson').body, /returns uuid/u);
   assert.match(lastBody('remove_content_source').body, /returns boolean/u);
+  for (const writer of [
+    'set_draft_section_title', 'set_draft_lesson_title', 'edit_draft_lesson_resource',
+    'remove_draft_lesson_resource', 'remove_draft_lesson', 'remove_draft_section',
+  ]) assert.match(lastBody(writer).body, /returns boolean/u, writer);
 
   // The two moves a teacher makes, read as the database has them: the same move refused is "you may not".
   for (const [from, to] of [['draft', 'submitted'], ['rejected', 'draft']]) {
@@ -493,7 +619,7 @@ test('each sentence the eight functions and the three triggers raise is read as 
 
   // Every name that is read from the database is reached by something it really says.
   assert.deepEqual([...reached].sort(), [
-    'draftOpen', 'edge', 'empty', 'gone', 'link', 'locked', 'moved', 'name', 'notYours', 'refused', 'retired', 'signedOut', 'sourceLink', 'sourceTitle', 'title', 'transcript',
+    'asset', 'dependent', 'draftOpen', 'edge', 'empty', 'gone', 'link', 'locked', 'moved', 'name', 'notYours', 'refused', 'retired', 'signedOut', 'sourceLink', 'sourceTitle', 'title', 'transcript',
   ]);
   // `unsure` is no answer at all: no sentence of the database's means it.
   assert.deepEqual(CURRICULUM_REFUSALS.filter((name) => !reached.has(name)), ['unsure']);
@@ -504,7 +630,7 @@ test('each sentence the eight functions and the three triggers raise is read as 
     ...[...reader.matchAll(/\bis\(\/((?:[^/\\\n]|\\.)+)\/u\)/gu)].map((m) => new RegExp(m[1]!, 'u')),
     ...[...reader.matchAll(/= \/((?:[^/\\\n]|\\.)+)\/u\.exec\(said\)/gu)].map((m) => new RegExp(m[1]!, 'u')),
   ];
-  assert.equal(patterns.length, 27);
+  assert.equal(patterns.length, 31);
   const everything = [...Object.keys(MEANS).flatMap((name) => raised(name).map((s) => sent(s.sentence))), ...Object.values(CONSTRAINT)];
   for (const pattern of patterns) assert.ok(everything.some((sentence) => pattern.test(sentence)), `${pattern} matches nothing the database says`);
   // And each that reads a sentence reads it whole.
@@ -603,6 +729,11 @@ test('each request carries what it must before anybody is asked, and nothing too
   for (const title of ['', '   ', long(TITLE_MAX + 1), 7, null, undefined]) assert.deepEqual(checkSection({ versionId: VERSION, title }), refused('title'), String(title));
   for (const versionId of ['', 'not-an-id', 7, null, undefined]) assert.deepEqual(checkSection({ versionId, title: 'a' }), refused('refused'));
   for (const raw of [null, undefined, 'x', [], 3]) assert.deepEqual(checkSection(raw), refused('refused'));
+  assert.deepEqual(checkRenameSection({ sectionId: SECTION, title: ' New title ' }), {
+    ok: true, value: { sectionId: SECTION, title: 'New title' },
+  });
+  assert.deepEqual(checkRenameSection({ sectionId: 'x', title: 'New title' }), refused('refused'));
+  assert.deepEqual(checkRenameSection({ sectionId: SECTION, title: long(TITLE_MAX + 1) }), refused('title'));
   // A title is counted by its letters, not by the bytes that hold them.
   assert.equal(checkSection({ versionId: VERSION, title: 'ب'.repeat(TITLE_MAX) }).ok, true);
   assert.equal(checkSection({ versionId: VERSION, title: '📖'.repeat(TITLE_MAX) }).ok, true);
@@ -613,6 +744,11 @@ test('each request carries what it must before anybody is asked, and nothing too
   assert.deepEqual(checkLesson({ sectionId: SECTION, title: 'One', isPreview: 'yes' }), refused('refused'));
   assert.deepEqual(checkLesson({ sectionId: SECTION, title: '' }), refused('title'));
   assert.deepEqual(checkLesson({ title: 'One' }), refused('refused'));
+  assert.deepEqual(checkRenameLesson({ lessonId: LESSON, title: ' New title ' }), {
+    ok: true, value: { lessonId: LESSON, title: 'New title' },
+  });
+  assert.deepEqual(checkRenameLesson({ lessonId: 'x', title: 'New title' }), refused('refused'));
+  assert.deepEqual(checkRenameLesson({ lessonId: LESSON, title: long(TITLE_MAX + 1) }), refused('title'));
 
   // Whether a lesson is a free preview: said, not implied.
   assert.deepEqual(checkPreview({ lessonId: LESSON, isPreview: false }), { ok: true, value: { lessonId: LESSON, isPreview: false } });
@@ -632,6 +768,42 @@ test('each request carries what it must before anybody is asked, and nothing too
   for (const link of ['', 'http://example.org/a.mp4', 'example.org/a.mp4', 'https://', 'https://exa mple.org', 'ftp://example.org/a', `https://e.org/${long(LINK_MAX)}`, undefined, 7]) {
     assert.deepEqual(checkContent({ ...content, link }), refused('link'), String(link).slice(0, 40));
   }
+  // A library file takes a different, type-matched database path; it has no URL field.
+  const libraryContent = { lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'video', name: ' The first verse ' };
+  assert.deepEqual(checkLibraryContent(libraryContent), {
+    ok: true,
+    value: { lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'video', name: 'The first verse', access: 'enrolled' },
+  });
+  assert.deepEqual(checkLibraryContent({ ...libraryContent, kind: 'audio', access: 'public_preview' }), {
+    ok: true,
+    value: { lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'audio', name: 'The first verse', access: 'public_preview' },
+  });
+  assert.deepEqual(MEDIA_CONTENT_KINDS, ['video', 'audio']);
+  for (const kind of ['document', 'worksheet', 'link', 'quiz', 'other', '', null, undefined]) {
+    assert.deepEqual(checkLibraryContent({ ...libraryContent, kind }), refused('refused'), String(kind));
+  }
+  for (const assetId of ['', 'not-an-id', null, undefined]) assert.deepEqual(checkLibraryContent({ ...libraryContent, assetId }), refused('refused'), String(assetId));
+  for (const access of ['guardian', 'restricted', 'everyone', '', null, 3]) {
+    assert.deepEqual(checkLibraryContent({ ...libraryContent, access }), refused('refused'), String(access));
+  }
+  for (const name of ['', '  ', long(NAME_MAX + 1), undefined]) {
+    assert.deepEqual(checkLibraryContent({ ...libraryContent, name }), refused('name'), String(name));
+  }
+  assert.equal(checkLibraryContent({ ...libraryContent, name: long(NAME_MAX) }).ok, true);
+  assert.deepEqual(checkEditContent({ resourceId: SOURCE, name: ' Corrected title ', link: ' https://example.org/new ' }), {
+    ok: true, value: { resourceId: SOURCE, name: 'Corrected title', link: 'https://example.org/new' },
+  });
+  assert.deepEqual(checkEditContent({ resourceId: SOURCE, name: 'Library title', link: null }), {
+    ok: true, value: { resourceId: SOURCE, name: 'Library title', link: null },
+  });
+  for (const name of ['', '  ', long(NAME_MAX + 1), undefined]) {
+    assert.deepEqual(checkEditContent({ resourceId: SOURCE, name, link: 'https://example.org/a' }), refused('name'), String(name));
+  }
+  for (const link of ['', 'http://example.org/a', 'https://', `https://e.org/${long(LINK_MAX)}`, undefined]) {
+    assert.deepEqual(checkEditContent({ resourceId: SOURCE, name: 'Name', link }), refused(link === undefined ? 'refused' : 'link'), String(link));
+  }
+  assert.deepEqual(checkEditContent({ resourceId: 'x', name: 'Name', link: null }), refused('refused'));
+
   // What is wrong with the request is said before what is wrong with a field.
   assert.deepEqual(checkContent({ ...content, lessonId: 'x', name: '' }), refused('refused'));
   // And the name before the link, as the form has them.
@@ -641,6 +813,13 @@ test('each request carries what it must before anybody is asked, and nothing too
   for (const what of MOVABLE) for (const direction of ['up', 'down']) assert.deepEqual(checkMove({ what, id: LESSON, direction }), { ok: true, value: { what, id: LESSON, direction } });
   for (const bad of [{ what: 'resource', id: LESSON, direction: 'up' }, { what: 'lesson', id: 'x', direction: 'up' }, { what: 'lesson', id: LESSON, direction: 'left' }, {}]) {
     assert.deepEqual(checkMove(bad), refused('refused'));
+  }
+  assert.deepEqual(checkRemoveSection({ sectionId: SECTION }), { ok: true, value: { sectionId: SECTION } });
+  assert.deepEqual(checkRemoveLesson({ lessonId: LESSON }), { ok: true, value: { lessonId: LESSON } });
+  assert.deepEqual(checkRemoveContent({ resourceId: SOURCE }), { ok: true, value: { resourceId: SOURCE } });
+  for (const check of [checkRemoveSection, checkRemoveLesson, checkRemoveContent]) {
+    assert.deepEqual(check({}), refused('refused'));
+    assert.deepEqual(check({ sectionId: 'x', lessonId: 'x', resourceId: 'x' }), refused('refused'));
   }
 
   // A version.
@@ -723,8 +902,8 @@ test('the words the page hands the builder are whole, in its language and in its
     const words = curriculumWords(code, t, (value) => formatNumber(code, value));
     assert.equal(words.code, code);
     const all = leaves(words).filter(([path]) => path !== 'code');
-    // 82 sentences of its own and 24 asked for under their older name.
-    assert.equal(all.length, 82 + 24, code);
+    // 94 sentences of its own, 27 asked for under their older name, and the reused remove/save words.
+    assert.equal(all.length, 94 + 27, code);
     for (const [path, value] of all) {
       assert.ok(value.trim() !== '', `${code} ${path}`);
       assert.equal(blanks(value), OPEN[path] ?? '', `${code} ${path}`);
@@ -799,7 +978,37 @@ const inserts = (asked: Asked[]) => asked.filter((a): a is Extract<Asked, { tabl
 const said = (message: string, code: string): Answer => ({ data: null, error: { code, message } });
 const LOCKED_LESSONS = `cannot modify lessons of course version ${VERSION}, which is published and therefore locked (D5)`;
 
-test('each of the eleven is checked, sent once, and answered by a name', async (t) => {
+test('draft edits and removals use only the guarded RPC writers and preserve named outcomes', async () => {
+  const db = database({
+    rpc: (name) => ({ data: name === 'set_draft_lesson_title' ? false : true, error: null }),
+  });
+  assert.deepEqual(await editSectionTitle(db.client, { sectionId: SECTION, title: 'New section' }), { ok: true, note: 'updated' });
+  assert.deepEqual(await editLessonTitle(db.client, { lessonId: LESSON, title: 'New lesson' }), { ok: true, note: 'same' });
+  assert.deepEqual(await editContent(db.client, { resourceId: SOURCE, name: 'New name', link: 'https://example.org/a' }), { ok: true, note: 'updated' });
+  assert.deepEqual(await removeContent(db.client, { resourceId: SOURCE }), { ok: true, note: 'removed' });
+  assert.deepEqual(await removeLesson(db.client, { lessonId: LESSON }), { ok: true, note: 'removed' });
+  assert.deepEqual(await removeSection(db.client, { sectionId: SECTION }), { ok: true, note: 'removed' });
+  assert.deepEqual(rpcs(db.asked), [
+    { rpc: 'set_draft_section_title', args: { p_section_id: SECTION, p_title: 'New section' } },
+    { rpc: 'set_draft_lesson_title', args: { p_lesson_id: LESSON, p_title: 'New lesson' } },
+    { rpc: 'edit_draft_lesson_resource', args: { p_resource_id: SOURCE, p_display_name: 'New name', p_external_url: 'https://example.org/a' } },
+    { rpc: 'remove_draft_lesson_resource', args: { p_resource_id: SOURCE } },
+    { rpc: 'remove_draft_lesson', args: { p_lesson_id: LESSON } },
+    { rpc: 'remove_draft_section', args: { p_section_id: SECTION } },
+  ]);
+
+  for (const [fn, payload, message] of [
+    [removeSection, { sectionId: SECTION }, 'section still contains lessons'],
+    [removeLesson, { lessonId: LESSON }, 'lesson still has attached content, citations, transcript, assessments or learner records'],
+    [removeContent, { resourceId: SOURCE }, 'lesson resource still has citations or saved learner positions'],
+  ] as const) {
+    assert.deepEqual(await fn(database({ rpc: () => said(message, '23514') }).client, payload), refused('dependent'), message);
+  }
+  assert.deepEqual(await removeSection(database({ rpc: () => ({ data: false, error: null }) }).client, { sectionId: SECTION }), refused('gone'));
+  assert.deepEqual(await removeLesson(database({ rpc: () => ({ data: null, error: null }) }).client, { lessonId: LESSON }), refused('unsure'));
+});
+
+test('the original add, move and version writes are checked, sent once, and answered by a name', async (t) => {
   const logged: string[] = [];
   t.mock.method(console, 'error', (line: string) => { logged.push(String(line)); });
 
@@ -897,6 +1106,42 @@ test('each of the eleven is checked, sent once, and answered by a name', async (
     await addContent(database({ rpc: () => said(`cannot modify lesson resources of course version ${VERSION}, which is submitted and therefore locked (D5)`, '42501') }).client, { lessonId: LESSON, kind: 'audio', name: 'a', link: 'https://e.org/a' }),
     refused('locked'),
   );
+
+  // --- A library file uses the database's atomic attach writer, not a table insert.
+  {
+    const db = database({ rpc: () => ({ data: SOURCE, error: null }) });
+    assert.deepEqual(await addLibraryContent(db.client, {
+      lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'audio', name: ' Recitation ', access: 'public_preview',
+    }), { ok: true, note: 'content' });
+    assert.deepEqual(db.asked, [{
+      rpc: 'attach_lesson_media_asset',
+      args: {
+        p_lesson_id: LESSON, p_asset_id: MEDIA_ASSET, p_resource_type: 'audio',
+        p_display_name: 'Recitation', p_access: 'public_preview',
+      },
+    }]);
+  }
+  for (const kind of ['document', 'worksheet', 'link', 'quiz', 'other', 'video/mp4']) {
+    const db = database({ rpc: () => ({ data: SOURCE, error: null }) });
+    assert.deepEqual(await addLibraryContent(db.client, { lessonId: LESSON, assetId: MEDIA_ASSET, kind, name: 'Media' }), refused('refused'), kind);
+    assert.equal(rpcs(db.asked).length, 0, `${kind} reached the library attachment RPC`);
+  }
+  for (const data of [null, '', true]) {
+    assert.deepEqual(await addLibraryContent(database({ rpc: () => ({ data, error: null }) }).client, {
+      lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'video', name: 'Recording',
+    }), refused('unsure'));
+  }
+  assert.deepEqual(await addLibraryContent(database({
+    rpc: () => said('media asset is not available for lesson use', 'P0002'),
+  }).client, { lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'video', name: 'Recording' }), refused('asset'));
+  assert.deepEqual(await addLibraryContent(database({
+    rpc: () => said(`cannot modify lesson resources of course version ${VERSION}, which is submitted and therefore locked (D5)`, '42501'),
+  }).client, { lessonId: LESSON, assetId: MEDIA_ASSET, kind: 'video', name: 'Recording' }), refused('locked'));
+  {
+    const db = database({ rpc: () => ({ data: SOURCE, error: null }) });
+    assert.deepEqual(await addLibraryContent(db.client, { lessonId: LESSON, assetId: 'x', kind: 'video', name: 'Recording' }), refused('refused'));
+    assert.equal(rpcs(db.asked).length, 0, 'an invalid library asset id reached the database');
+  }
 
   // --- A move: a content is a resource to the database.
   for (const [what, as] of [['section', 'section'], ['lesson', 'lesson'], ['content', 'resource']] as const) {
@@ -1031,6 +1276,12 @@ test('each of the eleven is checked, sent once, and answered by a name', async (
   assert.deepEqual(await saveTranscript(lost(), { lessonId: LESSON, text: 'a' }), refused('unsure'));
   assert.deepEqual(await addSource(lost(), { versionId: VERSION, lessonId: LESSON, kind: 'book', title: 'a' }), refused('unsure'));
   assert.deepEqual(await removeSource(lost(), { sourceId: SOURCE }), refused('unsure'));
+  assert.deepEqual(await editSectionTitle(lost(), { sectionId: SECTION, title: 'a' }), refused('unsure'));
+  assert.deepEqual(await editLessonTitle(lost(), { lessonId: LESSON, title: 'a' }), refused('unsure'));
+  assert.deepEqual(await editContent(lost(), { resourceId: SOURCE, name: 'a', link: null }), refused('unsure'));
+  assert.deepEqual(await removeContent(lost(), { resourceId: SOURCE }), refused('unsure'));
+  assert.deepEqual(await removeLesson(lost(), { lessonId: LESSON }), refused('unsure'));
+  assert.deepEqual(await removeSection(lost(), { sectionId: SECTION }), refused('unsure'));
 
   // --- What does not pass its check asks nobody.
   {
@@ -1046,6 +1297,12 @@ test('each of the eleven is checked, sent once, and answered by a name', async (
     assert.deepEqual(await saveTranscript(db.client, { lessonId: LESSON, text: long(TRANSCRIPT_MAX + 1) }), refused('transcript'));
     assert.deepEqual(await addSource(db.client, { versionId: VERSION, lessonId: LESSON, kind: 'book', title: '' }), refused('sourceTitle'));
     assert.deepEqual(await removeSource(db.client, {}), refused('refused'));
+    assert.deepEqual(await editSectionTitle(db.client, { sectionId: 'x', title: 'a' }), refused('refused'));
+    assert.deepEqual(await editLessonTitle(db.client, { lessonId: LESSON, title: long(TITLE_MAX + 1) }), refused('title'));
+    assert.deepEqual(await editContent(db.client, { resourceId: SOURCE, name: '', link: null }), refused('name'));
+    assert.deepEqual(await removeContent(db.client, {}), refused('refused'));
+    assert.deepEqual(await removeLesson(db.client, {}), refused('refused'));
+    assert.deepEqual(await removeSection(db.client, {}), refused('refused'));
     assert.deepEqual(db.asked, []);
   }
 
@@ -1071,15 +1328,18 @@ test('the builder runs in the browser, is handed everything it says, and takes o
   // A title, a name, a transcript and what is said of a source are the teacher's own words, laid out by what they are.
   assert.ok([...builder.matchAll(/dir="auto"/gu)].length >= 8);
 
-  // One address, by name.
-  assert.deepEqual([...builder.matchAll(/fetch\('([^']+)'/gu)].map((m) => m[1]), ['/api/teach/curriculum']);
+  // The writer and the lazy picker read use the same named route.
+  assert.deepEqual(
+    [...builder.matchAll(/fetch\('([^']+)'/gu)].map((m) => m[1]),
+    ['/api/teach/curriculum', '/api/teach/curriculum'],
+  );
   assert.match(builder, /return curriculumOutcomeOf\(response\.status, await response\.json\(\)\.catch\(\(\) => null\)\);/u);
   // A request that never came back is nobody knowing, and nothing is thrown at the reader.
   assert.match(builder, /\} catch \{\s+return \{ ok: false, code: 'unsure' \};\s+\}/u);
   assert.doesNotMatch(builder, /\bthrow\b/u);
-  // The eleven things it asks for are the eleven the route answers.
+  // The builder's reads and writes all have a named route action.
   const asks = [...new Set([...builder.matchAll(/action: '([A-Za-z]+)'/gu)].map((m) => m[1]))].sort();
-  assert.deepEqual(asks, ['content', 'lesson', 'move', 'newDraft', 'preview', 'reopen', 'section', 'source', 'submit', 'transcript', 'unsource']);
+  assert.deepEqual(asks, ['content', 'editContent', 'editLesson', 'editSection', 'lesson', 'mediaContent', 'mediaLibrary', 'move', 'newDraft', 'preview', 'removeContent', 'removeLesson', 'removeSection', 'reopen', 'section', 'source', 'submit', 'transcript', 'unsource']);
 
   // One press at a time, from the press and not from the next drawing.
   assert.match(builder, /const inFlight = useRef\(false\);/u);
@@ -1101,6 +1361,19 @@ test('the builder runs in the browser, is handed everything it says, and takes o
   assert.doesNotMatch(builder, /window\.confirm|confirm\(|alert\(|prompt\(/u);
   assert.match(builder, /data-tcur-act="ask-unsource"/u);
   assert.match(builder, /data-tcur-act="unsource"/u);
+  assert.match(builder, /function RenameControl/u);
+  assert.match(builder, /checkRenameSection\(payload\)/u);
+  assert.match(builder, /checkRenameLesson\(payload\)/u);
+  assert.match(builder, /function ResourceEditor/u);
+  assert.match(builder, /checkEditContent\(payload\)/u);
+  assert.match(builder, /function RemoveControl/u);
+  assert.match(builder, /data-tcur-confirm=\{`remove-\$\{what\}`\}/u);
+  assert.match(builder, /checkRemoveSection\(payload\)/u);
+  assert.match(builder, /checkRemoveLesson\(payload\)/u);
+  assert.match(builder, /checkRemoveContent\(payload\)/u);
+  assert.match(builder, /data-tcur-remove-hint>\{words\.removeHint\}/u);
+  // The library-backed edit sends no external URL; the database keeps its asset identity.
+  assert.match(builder, /link: libraryAsset \? null : link/u);
 
   // What a version can be moved to from here: sent, returned to draft, copied. Nothing is withdrawn.
   assert.match(builder, /\{status === 'draft' && \(\s+<button[^>]*data-tcur-act="submit"/u);
@@ -1140,10 +1413,14 @@ test('the route answers by name, asks nobody\'s role, and never sends on what th
   assert.match(route, /const answer = \(outcome: CurriculumOutcome\) => \(outcome\.ok \? NextResponse\.json\(outcome\) : fail\(outcome\)\);/u);
   // The limits it names in English are the ones the page names.
   for (const max of [TITLE_MAX, NAME_MAX, SOURCE_TITLE_MAX, TRANSCRIPT_MAX]) assert.ok(saidBy.includes(`${max} characters`), String(max));
-  // Signed out is asked before anything is read, and eleven actions are all there are.
+  // Signed out is asked before anything is read. Media-library listing is a read; attachment is one of the writes.
   assert.ok(route.indexOf("if (!user) return fail({ ok: false, code: 'signedOut' });") < route.indexOf("if (action === 'section')"));
+  assert.match(route, /if \(action === 'mediaLibrary'\) \{[\s\S]*?fetchAttachableMediaAssets\(supabase\)[\s\S]*?\}, \{ status: 502 \}\);/u);
   assert.deepEqual([...route.matchAll(/if \(action === '([A-Za-z]+)'\) return answer\(await ([A-Za-z]+)\(supabase, body(, user\.id)?\)\);/gu)].map((m) => [m[1], m[2], m[3] !== undefined]), [
-    ['section', 'addSection', false], ['lesson', 'addLesson', false], ['preview', 'setPreview', false], ['content', 'addContent', false], ['move', 'moveOne', false],
+    ['section', 'addSection', false], ['editSection', 'editSectionTitle', false], ['removeSection', 'removeSection', false],
+    ['lesson', 'addLesson', false], ['editLesson', 'editLessonTitle', false], ['removeLesson', 'removeLesson', false],
+    ['preview', 'setPreview', false], ['content', 'addContent', false], ['mediaContent', 'addLibraryContent', false],
+    ['editContent', 'editContent', false], ['removeContent', 'removeContent', false], ['move', 'moveOne', false],
     // The two that move a version are made in the caller's own name.
     ['submit', 'submitVersion', true], ['reopen', 'reopenVersion', true],
     ['newDraft', 'startDraft', false], ['transcript', 'saveTranscript', false], ['source', 'addSource', false], ['unsource', 'removeSource', false],

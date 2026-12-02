@@ -22,7 +22,8 @@ import type { Messages } from './en.ts';
  * progress line (`learn.lessonsDone`), the link to the learning page
  * (`account.selfGo`), "Cancel" (`lesson.reportCancel`), the two buttons on a
  * course (`learn.start`, `learn.continue`) and the catalogue link
- * (`nav.catalogue`).
+ * (`nav.catalogue`). The child home also reuses `paths.title`, `paths.done`
+ * and `paths.percent` for its audience-matched learning-path summary.
  *
  * **What is not written at all.** The declaration card, the child sign-in
  * card and the streak strip are English on every page and marked as English.
