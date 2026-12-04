@@ -599,7 +599,7 @@ try {
         assert.equal(await tab.evaluate(() => getComputedStyle(document.querySelector('main h1')).direction), dir);
         assert.ok(await fits(tab), `${code} ${width}: the page is wider than the screen`);
         // Opened, the form that cancels a plan still fits.
-        await tab.locator(`[data-sub="${RUN}"] summary`).click();
+        await tab.locator(`[data-sub="${RUN}"] [data-sub-cancel="plan"] summary`).click();
         assert.ok(await tab.locator(`#sub-reason-${RUN}`).isVisible());
         assert.ok(await fits(tab), `${code} ${width}: the open form is wider than the screen`);
         if ([390, 1440].includes(width)) await shot(tab, `subscriptions-${code}-${width}`);
@@ -706,7 +706,7 @@ try {
       // The paid plan: behind a disclosure, and it asks why.
       const reason = running.locator(`#sub-reason-${RUN}`);
       assert.equal(await reason.isVisible(), false, 'the form that cancels a paid plan is open before anybody asked');
-      await running.locator('summary').click();
+      await running.locator('[data-sub-cancel="plan"] summary').click();
       const stopIt = running.getByRole('button', { name: 'إلغاء هذه الخطة', exact: true });
       sent.length = 0; calls.length = 0;
       await stopIt.click();
