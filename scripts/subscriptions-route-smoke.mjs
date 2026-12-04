@@ -681,7 +681,9 @@ try {
       await alert('انتهت المدة المدفوعة لهذه الخطة، لذلك لا يمكن إزالة متعلّم منها.');
       state.remove = 'ok'; sent.length = 0; calls.length = 0;
       removeDetails = running.locator(`[data-sub-remove="${AISHA}"]`);
-      await removeDetails.locator('summary').click();
+      if (!(await removeDetails.locator('[data-sub-remove-button]').isVisible())) {
+        await removeDetails.locator('summary').click();
+      }
       await removeDetails.locator('[data-sub-remove-button]').click();
       await removeDetails.waitFor({ state: 'detached' });
       assert.deepEqual(sent, [{ subscriptionId: RUN, action: 'remove', learnerProfileId: AISHA }]);
