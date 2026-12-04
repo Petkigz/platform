@@ -14,8 +14,13 @@ releases that learner's allocation, revokes only this subscription's grants,
 records the change, preserves progress, independent grants, other learners,
 plan status and paid-through date, and is repeat-safe; reallocation retains the
 old grant and allocation history. Whole-plan cancellation and refunds remain
-separate. The migration is local and must be applied before deploying the route
-that calls its RPC.
+separate. Migration `20261281173000_subscription_learner_removal.sql` was applied
+and verified on the Supabase test project through protected workflow
+`47311592032`; production was not touched. Migration
+`20261281174000_refund_feature_gate.sql` was applied and verified on the
+existing Supabase test project on 2026-10-15; production remains untouched.
+`commerce.refunds` is still false, and no Vercel deployment is authorized or
+performed here.
 Teachers curate paths in `/teach/paths`, cite material from the draft
 curriculum, prepare shareable profiles at `/teach/profile`, mark preview
 lessons/resources, create a new draft from a published version, and reorder
@@ -742,11 +747,11 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 380 migrations and 190 suites.** The draft edit/remove database suite passed 5/5; a targeted run across ten related database suites passed 114/114, including assessment, source, transcript, completion and version-transition coverage. The curriculum unit suite passed 15/15. The subscription database suite passed 18/18, covering billing-member removal without cancellation permission, active and cancelled paid-through periods, scoped grants, progress, audit/event history, idempotency and reallocation history. The full web suite passes 3,073/3,073; `npm run lint`, `npm run typecheck`, `npm run build`, `check:repo` and `git diff --check` pass. `scripts/subscriptions-route-smoke.mjs` passed its HTTP stand-in path; it does not exercise real Auth/RLS, database writer rules or money. `scripts/teach-curriculum-route-smoke.mjs` passed its HTTP path, including all six edit/removal route actions; its optional browser path was skipped because `RESPONSIVE_PLAYWRIGHT` and `RESPONSIVE_CHROME` are not set. The full database run timed out without a result and is not counted as passing. The most recently verified Supabase test-project history has 379 rows through `20261281172000_draft_curriculum_edit_remove.sql`; the subscription-removal migration is local and has not been applied there. I made no remote DDL changes for it. Hosted Auth/RLS and concurrency, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified.
+Verification: **The current tree has 381 migrations and 190 suites.** The draft edit/remove database suite passed 5/5; a targeted ten-suite curriculum run passed 114/114, and the curriculum unit suite passed 15/15. The subscription verification passed 38 focused database checks and 26/26 web tests; migration 380 was applied and verified on the Supabase test project through protected workflow `47311592032`. Refund-gate verification in this continuation: `DB_SUITES='refunds' node supabase/tests/run.mjs` passed 35/35, and the full local database suite passed 2,904/2,904; focused refund/order-outcome web tests passed 73/73 and `scripts/orders-route-smoke.mjs` passed with synthetic services. The full web package suite passed 3,088/3,088; web lint, typecheck and `npm run check:repo` also passed. The existing test-project history now has 381 entries through `20261281174000_refund_feature_gate.sql`, verified against the local chain; a guarded live insert check confirmed the disabled writer refusal and left no row. `commerce.refunds` remains false. Production and Vercel were untouched. Hosted Auth/RLS beyond these aggregate SQL checks, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified.
 
 ## Today's sentence
 
-Per-learner subscription removal is complete for local review: its database, HTTP route smoke, translations, full web suite, lint, typecheck and repository checks all pass. Migrations 378–380 and the guarded GitHub workflow are pushed. The pinned Supabase test project already has migrations 378 and 379. GitHub run 46815711471 failed in the guarded migration step; read-only checks still show history 379 and the migration-380 RPC absent, so 380 was not applied. The exact step log is inaccessible from this sandbox; inspect it and correct the cause before retrying. Before a new attempt, verify `AYAHSPRING_TEST_APPLY_READY=yes`, `AYAHSPRING_TEST_MIGRATION_380_READY=yes`, and the two test-project secrets. The environment has one required reviewer but no branch policy; the GitHub API denied access to its secret/variable listings. No migration-380 apply or Vercel deployment has occurred; hosted Auth/RLS, concurrency and real payment behavior remain unverified until exercised there.
+Per-learner subscription removal is implemented and verified locally; migration 380 was applied and verified on the pinned Supabase test project through protected run `47311592032`, with production untouched. The `commerce.refunds` writer gap is closed in migration 381: local database tests prove the off switch blocks new requests and decisions but does not strand settlements approved before shutoff. Migration 381 is now applied and verified on the existing test project; a live insert check confirmed refusal while the flag stayed false. Focused web tests and the synthetic orders route smoke pass. Production and Vercel were untouched. Real provider behavior, hosted Auth/RLS beyond the checked SQL path, and live refund settlement remain unverified.
 
 ## Half-built, and what each piece is waiting on
 

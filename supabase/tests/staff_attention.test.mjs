@@ -16,6 +16,11 @@ export async function run(ctx) {
   const teacher = await newInstructor('att-teacher@example.com', admin);
 
   const scalar = async (sql, params = []) => (await q(sql, params)).rows[0];
+  const originalRefundsFlag = (await scalar(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.value_text ?? 'false';
+  // This suite seeds request rows directly to check queue counts, so set the
+  // local harness flag explicitly and restore its starting value afterward.
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
 
   async function asActor(actor, sql, params = []) {
     await q('begin');
@@ -215,4 +220,7 @@ export async function run(ctx) {
     const after = queue(await attention(admin), 'media');
     assert(after.count === before.count, 'the count moved when a feature was flipped');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

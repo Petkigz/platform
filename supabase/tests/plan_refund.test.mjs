@@ -25,6 +25,9 @@ export async function run(ctx) {
   const { q, test, assert, rejects, bootstrapAdmin, newUser, newProfile } = ctx;
 
   const admin = await bootstrapAdmin('plan-refund-admin@example.com');
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
   // Each suite names its own approver, as the refunds suite does.
   await q('delete from public.refund_approval_owner');
   await q('select public.bootstrap_refund_approval_owner($1)', [admin]);
@@ -343,4 +346,7 @@ export async function run(ctx) {
     const after = await sub(ugandan.subscription);
     assert(after.status === 'active', 'the plan was ended by a direct call');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

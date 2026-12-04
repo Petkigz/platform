@@ -297,9 +297,21 @@ Approval records a pending internal transaction; it does not send money. Direct
 authenticated ledger insertion is also refused; this prevents forged ledger
 entries, not transfers through external systems.
 
-`commerce.refunds` is registered, but the refund writers do not enforce its value:
-switching it off does not block requests or decisions. Provider initiation,
-verified callbacks and safe handling of prior approvals remain deployment gaps.
+`commerce.refunds` is enforced at the database writer boundary by migration
+`20261281174000_refund_feature_gate.sql`: while off, it refuses new refund
+requests and approval/decline transitions, including requests opened on a
+customer's behalf. Settling a refund that was approved before the switch was
+turned off remains allowed, so an in-flight verified provider response is not
+stranded. The `refunds` database suite passed 35/35 tests, and the full local
+PGlite database suite passed 2,904/2,904; focused refund/order-outcome web
+tests passed 73/73 and the full web package suite passed 3,088/3,088. Web lint,
+typecheck, repository checks and the synthetic orders route smoke passed. On
+2026-10-15 migration 381 was applied and verified on the existing Supabase test
+project only; the hosted history records the exact local version/name. A
+transactional live insert check confirmed the off-switch refusal without leaving
+a row. `commerce.refunds` remains false; production was untouched and no Vercel
+deployment occurred. Provider initiation, verified callback operation and safe
+handling of prior approvals still need deployment and provider work.
 
 **Decision (2026-11-03):** the owner approves every refund, not the earlier
 percentage-based recommendation. The requester cannot approve their own request.

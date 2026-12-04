@@ -25,6 +25,9 @@ export async function run(ctx) {
   } = ctx;
 
   const admin = await bootstrapAdmin('stmt-admin@example.com');
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
   // Test-only operator provisioning; production setup uses the runbook.
   await q('delete from public.refund_approval_owner');
   await q('select public.bootstrap_refund_approval_owner($1)', [admin]);
@@ -405,4 +408,7 @@ export async function run(ctx) {
       [account]);
     assert(order === 1, 'the order was removed with the membership');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

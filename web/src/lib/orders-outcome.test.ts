@@ -33,6 +33,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const MIGRATIONS = '../../../supabase/migrations/';
 const WAIVER = read(`${MIGRATIONS}20261281013000_withdrawal_waiver.sql`);
 const REFUNDS_SQL = read(`${MIGRATIONS}20261020000300_refunds_and_payouts.sql`);
+const REFUND_FLAG_GATE = read(`${MIGRATIONS}20261281174000_refund_feature_gate.sql`);
 const QUOTE_SQL = read(`${MIGRATIONS}20261240000100_course_order_quote.sql`);
 const REMOVAL_SQL = read(`${MIGRATIONS}20261241000100_order_promotion_removal.sql`);
 const REFERRALS_SQL = read(`${MIGRATIONS}20261281000900_referrals.sql`);
@@ -127,10 +128,15 @@ test('every refusal of a refund request the database raises has a name here, and
   }
   // And the trigger behind the insert.
   assert.match(REFUNDS_SQL, /'refund request of % exceeds the refundable balance of %'/u);
-  // Every phrase this file matches on is one the database still says.
-  for (const [words] of REFUND_REFUSAL_WORDS) assert.ok((writer + REFUNDS_SQL).includes(words), words);
+  // Every phrase this file matches on is one the database still says, including
+  // the independent trigger that stops writers while the runtime switch is off.
+  for (const [words] of REFUND_REFUSAL_WORDS) assert.ok((writer + REFUNDS_SQL + REFUND_FLAG_GATE).includes(words), words);
+  assert.match(REFUND_FLAG_GATE, /setting_bool\('commerce\.refunds', false\)/u);
+  assert.match(REFUND_FLAG_GATE, /create trigger refund_requests_feature_enabled_insert/u);
+  assert.match(REFUND_FLAG_GATE, /create trigger refund_requests_feature_enabled_decision/u);
 
   const named = (message: string, code = '23514') => refundAskReasonOf({ code, message });
+  assert.equal(named('refunds are not enabled (commerce.refunds is off)'), 'feature_off');
   assert.equal(named('sign in to request a refund', '42501'), 'not_signed_in');
   // An order that is somebody else's and one that is not there: one answer.
   assert.equal(named('order not found', 'P0002'), 'not_yours');
@@ -177,10 +183,11 @@ test('every refusal of a code on an order the database raises has a name here', 
 
 test('each name has its own status, and a form believes a name only with it', () => {
   assert.deepEqual(Object.fromEntries(REFUND_ASK_REASONS.map((r) => [r, refundAskStatusOf(r)])), {
-    reason_required: 400, too_long: 400, not_yours: 403, not_paid: 409, too_much: 409, window_closed: 409,
+    reason_required: 400, too_long: 400, not_yours: 403, not_paid: 409, too_much: 409, window_closed: 409, feature_off: 409,
     not_signed_in: 401, malformed: 400, failed: 500, unconfirmed: 502,
   });
   assert.equal(refundAskOutcomeOf(409, 'window_closed'), 'window_closed');
+  assert.equal(refundAskOutcomeOf(409, 'feature_off'), 'feature_off');
   assert.equal(refundAskOutcomeOf(400, 'window_closed'), 'unconfirmed');
   assert.equal(refundAskOutcomeOf(502, 'bad gateway'), 'unconfirmed');
   assert.equal(refundAskOutcomeOf(403, undefined), 'unconfirmed');

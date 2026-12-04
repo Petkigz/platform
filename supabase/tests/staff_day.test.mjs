@@ -47,6 +47,11 @@ export async function run(ctx) {
   } = ctx;
 
   const owner = await bootstrapAdmin('staffday-owner@example.com');
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  // This synthetic day includes support opening and the owner deciding a
+  // refund, so keep the local feature switch on through those fixture actions.
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
   // Test-only operator provisioning; production setup uses the runbook.
   await q('delete from public.refund_approval_owner');
   await q('select public.bootstrap_refund_approval_owner($1)', [owner]);
@@ -660,4 +665,7 @@ export async function run(ctx) {
     assert(await q('select public.has_role($1,$2) h', [support, 'support_agent'])
       .then((r) => r.rows[0].h), 'support lost their role');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

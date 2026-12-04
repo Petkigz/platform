@@ -8,6 +8,7 @@ import {
   ANALYTICS_SUBJECT_TYPE,
   ENROL_REFUSALS,
   SAVE_REFUSALS,
+  type AnalyticsEventCode,
   isAnalyticsEvent,
   isEnrolRefusal,
   isSaveRefusal,
@@ -87,6 +88,24 @@ test('the screen that refuses is the screen that records it', () => {
     'the download route refuses without recording why');
   assert.match(download, /lesson_download_standing/,
     'the download route guesses a reason instead of asking the function that has one');
+});
+
+test('every event in the closed vocabulary is wired to its real call site', () => {
+  const callSites: Record<AnalyticsEventCode, string> = {
+    'lesson.opened': readFileSync(new URL('../app/learn/[enrolmentId]/lesson/[lessonId]/page.tsx', import.meta.url), 'utf8'),
+    'course.viewed': readFileSync(new URL('../app/courses/[slug]/page.tsx', import.meta.url), 'utf8'),
+    'search.performed': readFileSync(new URL('../app/catalogue/page.tsx', import.meta.url), 'utf8'),
+    'plan.viewed': readFileSync(new URL('../app/plans/plan-seen.tsx', import.meta.url), 'utf8'),
+    'checkout.started': readFileSync(new URL('../app/plans/[id]/plan-pay-form.tsx', import.meta.url), 'utf8'),
+    'download.saved': readFileSync(new URL('../app/_shared/rendition-player.tsx', import.meta.url), 'utf8'),
+    'live.joined': readFileSync(new URL('../app/live/[sessionId]/join-button.tsx', import.meta.url), 'utf8'),
+    'enrol.refused': readFileSync(new URL('../app/courses/[slug]/enrol-button.tsx', import.meta.url), 'utf8'),
+    'lesson.save_refused': readFileSync(new URL('../app/api/media/download/route.ts', import.meta.url), 'utf8'),
+  };
+  assert.deepEqual(Object.keys(callSites).sort(), [...Object.values(ANALYTICS_EVENTS)].sort());
+  for (const [code, source] of Object.entries(callSites)) {
+    assert.ok(source.includes(code), `${code} has no event call at its owning screen or route`);
+  }
 });
 
 test('every code is described, because the admin report shows the description', () => {

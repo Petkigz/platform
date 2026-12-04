@@ -26,6 +26,12 @@ export async function run(ctx) {
     (await q(`select count(*)::int n from (${sql}) t`, params)).rows[0].n;
 
   const scalar = async (sql, params) => (await q(sql, params)).rows[0];
+  const originalRefundsFlag = (await scalar(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.value_text ?? 'false';
+  // The isolated harness starts with the runtime flag off. Exercise the normal
+  // refund flows with it on, then test the off boundary at the end and restore
+  // the harness's original value. This never touches a hosted setting.
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
 
   const transition = (versionId, status, actor) =>
     q('select id from public.set_course_version_status($1,$2,$3,$4)',
@@ -819,5 +825,59 @@ export async function run(ctx) {
         'a signed-in learner could reverse a teacher\'s earnings directly');
     });
   });
+
+  await test('commerce.refunds off blocks new requests and decisions but not settlement already in flight', async () => {
+    const { userId, order } = await paidOrder('Refund Flag Gate');
+    const inFlightId = (await requestAs(userId, order, 5000, 'Already approved')).rows[0].id;
+    const approveId = (await requestAs(userId, order, 5000, 'Awaiting owner')).rows[0].id;
+    const declineId = (await requestAs(userId, order, 5000, 'Awaiting finance')).rows[0].id;
+    await approveAs(admin, inFlightId, 'Approved while refunds were enabled');
+    const inFlightTxn = await txnIdFor(inFlightId);
+
+    await q("update public.platform_settings set value_text='false' where key='commerce.refunds'");
+    try {
+      await asUser(userId, async () => {
+        await rejects(
+          () => q('select public.request_refund($1,$2,$3)', [order, 5000, 'Try while disabled']),
+          /refunds are not enabled.*commerce\.refunds is off/i,
+        );
+      });
+      await rejects(
+        () => asActor(support,
+          'select public.request_refund($1,$2,$3)', [order, 5000, 'Staff open while disabled']),
+        /refunds are not enabled.*commerce\.refunds is off/i,
+      );
+      assert(await count('select id from public.refund_requests where order_id=$1', [order]) === 3,
+        'a request was recorded while the refund switch was off');
+
+      await rejects(
+        () => approveAs(admin, approveId, 'Should be blocked'),
+        /refunds are not enabled.*commerce\.refunds is off/i,
+      );
+      await rejects(
+        () => asActor(finance,
+          'select public.decide_refund_request($1,$2,$3)', [declineId, false, 'Should be blocked']),
+        /refunds are not enabled.*commerce\.refunds is off/i,
+      );
+      assert((await scalar('select status from public.refund_requests where id=$1', [approveId])).status === 'requested',
+        'the disabled switch let an owner approve a request');
+      assert((await scalar('select status from public.refund_requests where id=$1', [declineId])).status === 'requested',
+        'the disabled switch let finance decline a request');
+      assert(await count('select id from public.refund_transactions where refund_request_id in ($1,$2)',
+        [approveId, declineId]) === 0, 'a blocked approval created a pending transaction');
+
+      await settleAs(admin, inFlightTxn, 'REFUND-FLAG-OFF-SETTLEMENT');
+      assert((await scalar('select status from public.refund_requests where id=$1', [inFlightId])).status === 'completed',
+        'turning the switch off stranded an already-approved refund');
+      assert(await count(`select id from public.financial_transactions
+        where order_id=$1 and transaction_type='refund'`, [order]) === 1,
+        'the already-approved refund could not complete its ledger entry');
+    } finally {
+      await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
+    }
+  });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 
 }

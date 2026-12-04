@@ -146,7 +146,7 @@ export function refundStandingShownOf(standing: StandingRead | null): RefundStan
 // ---------------------------------------------------------------------------
 
 export const REFUND_ASK_REASONS = [
-  'reason_required', 'too_long', 'not_yours', 'not_paid', 'too_much', 'window_closed', 'not_signed_in', 'malformed', 'failed', 'unconfirmed',
+  'reason_required', 'too_long', 'not_yours', 'not_paid', 'too_much', 'window_closed', 'feature_off', 'not_signed_in', 'malformed', 'failed', 'unconfirmed',
 ] as const;
 export type RefundAskReason = (typeof REFUND_ASK_REASONS)[number];
 
@@ -167,6 +167,7 @@ const answered = (error: DatabaseError): boolean => {
  * rather than turning into "could not be sent" for a customer.
  */
 export const REFUND_REFUSAL_WORDS: readonly (readonly [string, RefundAskReason])[] = [
+  ['refunds are not enabled', 'feature_off'],
   ['sign in to request a refund', 'not_signed_in'],
   ['order not found', 'not_yours'],
   ['you are not on the billing account for this order', 'not_yours'],
@@ -192,7 +193,7 @@ export function refundAskStatusOf(reason: RefundAskReason): number {
     case 'not_yours': return 403;
     case 'failed': return 500;
     case 'unconfirmed': return 502;
-    // The order's own state, or the clock: not a mistake in what was sent.
+    // The order/feature state, or the clock: not a request-formatting error.
     default: return 409;
   }
 }
@@ -214,6 +215,7 @@ export const REFUND_ASK_ENGLISH: Record<RefundAskReason, string> = {
   not_paid: 'That order has not been paid, so there is nothing to refund.',
   too_much: 'That is more than is left to refund on this order.',
   window_closed: 'The time for asking for a refund on this order has ended.',
+  feature_off: 'Refund requests are currently disabled.',
   not_signed_in: 'Sign in to request a refund.',
   malformed: 'That request could not be read.',
   failed: 'The request could not be sent. Nothing was changed.',

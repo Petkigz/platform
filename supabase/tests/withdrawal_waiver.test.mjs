@@ -28,6 +28,9 @@ export async function run(ctx) {
   } = ctx;
 
   const admin = await bootstrapAdmin('ww-admin@example.com');
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
   const scalar = async (sql, params = []) => (await q(sql, params)).rows[0];
 
   async function asActor(actor, sql, params = []) {
@@ -411,4 +414,7 @@ export async function run(ctx) {
     assert(Number(event.detail.window_hours) === 336);
     assert(event.detail.window_rule === 'statutory_14_days');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

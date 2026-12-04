@@ -1149,24 +1149,28 @@ try {
       // What was open to everyone in it no longer says so.
       await tab.waitForFunction((r) => document.querySelector(`[data-tcur-content="${r}"]`) && !document.querySelector(`[data-tcur-content="${r}"] .badge`), R3);
 
-      // A content: who may open it is asked only of a lesson anybody may open. A link that is not https is refused
-      // here; then sent as chosen, the form closed, and the count one more.
+      // Every form asks for a source and content kind; only a free-preview
+      // lesson offers the extra audience selector. A non-preview lesson is
+      // never asked who may open its content.
       sent.length = 0;
       await lesson(tab, L2).locator('[data-tcur-act="open-content"]').click();
-      assert.equal(await lesson(tab, L2).locator('[data-tcur-form="content"] select').count(), 1, 'a lesson that is no preview is asked who may open its content');
-      await lesson(tab, L2).locator('[data-tcur-form="content"] button.ghost').click();
+      const restrictedContent = lesson(tab, L2).locator('[data-tcur-form="content"]');
+      assert.equal(await restrictedContent.locator('select').count(), 2, 'source and kind are offered for a non-preview lesson');
+      assert.equal(await restrictedContent.locator('select[name="who"]').count(), 0, 'a non-preview lesson is not asked who may open its content');
+      await restrictedContent.locator('button.ghost').click();
       await lesson(tab, L1).locator('[data-tcur-act="open-content"]').click();
       const content = lesson(tab, L1).locator('[data-tcur-form="content"]');
-      assert.equal(await content.locator('select').count(), 2);
+      assert.equal(await content.locator('select').count(), 3, 'a preview lesson also offers the audience selector');
+      assert.equal(await content.locator('select[name="who"]').count(), 1);
       assert.equal(await content.locator('p.muted').textContent(), 'لا يمكن رفع الملفات هنا بعد، فيؤخذ هنا رابط. يجب أن يبدأ بـ https://.');
-      await content.locator('select').first().selectOption('audio');
+      await content.locator('select[name="kind"]').selectOption('audio');
       await content.locator('input[name="name"]').fill('تسجيل اصطناعي');
       await content.locator('input[name="link"]').fill('http://media.synthetic.example/six');
       await content.locator('[data-tcur-act="content"]').click();
       await refusedAt(tab, 'link', `lesson:${L1}`).waitFor();
       assert.deepEqual(sent, []);
       await content.locator('input[name="link"]').fill('https://media.synthetic.example/six');
-      await content.locator('select').nth(1).selectOption('public_preview');
+      await content.locator('select[name="who"]').selectOption('public_preview');
       reply = answered(tab); await content.locator('[data-tcur-act="content"]').click(); await reply;
       assert.equal(await doneAt(tab, 'content', `lesson:${L1}`).textContent(), 'أُضيف المحتوى.');
       assert.deepEqual(sent, [{ action: 'content', lessonId: L1, kind: 'audio', name: 'تسجيل اصطناعي', link: 'https://media.synthetic.example/six', access: 'public_preview' }]);
@@ -1180,7 +1184,7 @@ try {
       state.down.add('list_attachable_lesson_media');
       reply = answered(tab); await libraryForm.locator('select[name="source"]').selectOption('library'); await reply;
       await libraryForm.locator('[role="alert"]').waitFor();
-      assert.equal(await libraryForm.locator('[role="alert"]').textContent(), 'تعذّرت قراءة مكتبة الوسائط. حاول مرة أخرى. Try again');
+      assert.equal(await libraryForm.locator('[role="alert"]').textContent(), 'تعذّرت قراءة مكتبة الوسائط. حاول مرة أخرى. حاول مرة أخرى');
       assert.deepEqual(sent, [{ action: 'mediaLibrary' }]);
       state.down.delete('list_attachable_lesson_media');
       reply = answered(tab); await libraryForm.locator('[data-tcur-act="retry-library"]').click(); await reply;
@@ -1246,7 +1250,7 @@ try {
       await lesson(tab, L1).locator('[data-tcur-sources] summary').click();
       const listed = lesson(tab, L1).locator(`[data-tcur-source="${SOURCE}"]`);
       await listed.locator('[data-tcur-act="ask-unsource"]').click();
-      assert.equal(await listed.locator('[data-tcur-asking] > span').textContent(), 'أتزيل هذا المصدر من المسودة؟');
+      assert.equal(await listed.locator('[data-tcur-asking] > span').textContent(), 'إزالة هذا العنصر من المسودة؟');
       await listed.locator('[data-tcur-asking] button.ghost').click();
       assert.equal(await listed.locator('[data-tcur-asking]').count(), 0);
       assert.deepEqual(sent, []);

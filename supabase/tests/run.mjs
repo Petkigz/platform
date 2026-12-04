@@ -221,6 +221,8 @@ const VERIFICATION_ON_SUITES = new Set([
 const GLOBAL_SETTINGS = [
   ['teaching.revenue_share_percent', '50'],
   ['commerce.checkout', 'false'],
+  // Refund workflows default off; their legacy fixtures may temporarily enable it.
+  ['commerce.refunds', 'false'],
   ['platform.translation_reviews', 'false'],
   // A suite that needs a child to hold a login has to turn this on; it ships off,
   // and a suite that leaves it on changes what every later suite is testing.

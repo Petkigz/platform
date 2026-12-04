@@ -231,6 +231,7 @@ export default async function OrdersPage({
       not_paid: t('orders.rfFailed'),
       too_much: t('orders.rfWhyTooMuch'),
       window_closed: t('orders.rfWhyClosed'),
+      feature_off: t('orders.rfFailed'),
       not_signed_in: t('buy.signedOut'),
       malformed: t('orders.rfFailed'),
       failed: t('orders.rfFailed'),

@@ -37,6 +37,12 @@ export type QueueItem = RefundRequest & {
 
 const REQUEST_REASON_MAX = REFUND_REASON_MAX;
 
+/** A SQLSTATE other than class 08 confirms that Postgres refused the RPC. */
+function refundRpcHasDefiniteDatabaseResponse(error: { code?: string | null }): boolean {
+  const code = error.code ?? '';
+  return /^[0-9A-Z]{5}$/u.test(code) && !code.startsWith('08');
+}
+
 export type RequestInput = {
   orderId?: unknown;
   amountMinor?: unknown;
@@ -201,6 +207,9 @@ export async function decideRefund(
   });
   if (error) {
     const msg = error.message.toLowerCase();
+    if (msg.includes('refunds are not enabled')) {
+      return { ok: false, status: 409, error: 'Refund requests and decisions are currently disabled.' };
+    }
     if (msg.includes('owner is not configured')) {
       return { ok: false, status: 503, error: 'Refund approval is unavailable until the operator configures the owner account.' };
     }
@@ -227,10 +236,21 @@ export async function decideRefund(
         error: 'You cannot decide a refund you requested yourself.',
       };
     }
-    if (msg.includes('already')) {
+    if (msg.includes('refund request not found')) {
+      return { ok: false, status: 404, error: 'That refund request could not be found. Reload the queue.' };
+    }
+    if (msg.includes('that refund is already')) {
       return { ok: false, status: 409, error: 'That refund has already been decided.' };
     }
-    return { ok: false, status: 400, error: error.message };
+    console.error('refunds: decision returned an unclassified error:', error.message);
+    const confirmed = refundRpcHasDefiniteDatabaseResponse(error);
+    return {
+      ok: false,
+      status: confirmed ? 500 : 502,
+      error: confirmed
+        ? 'The refund decision could not be completed. Nothing was changed.'
+        : 'We could not confirm whether the refund decision was recorded. Reload the queue before trying again.',
+    };
   }
 
   return { ok: true };
@@ -534,13 +554,24 @@ export async function openRefundOnBehalf(
   });
   if (error) {
     const msg = error.message.toLowerCase();
+    if (msg.includes('refunds are not enabled')) {
+      return { ok: false, status: 409, error: 'Refund requests are currently disabled.' };
+    }
     if (msg.includes('you are not on the billing account')) {
       return { ok: false, status: 403, error: 'Only staff can use this form.' };
     }
     if (msg.includes('exceeds the refundable balance')) {
       return { ok: false, status: 409, error: 'That is more than is left to refund on this order.' };
     }
-    return { ok: false, status: 400, error: error.message };
+    console.error('refunds: staff request returned an unclassified error:', error.message);
+    const confirmed = refundRpcHasDefiniteDatabaseResponse(error);
+    return {
+      ok: false,
+      status: confirmed ? 500 : 502,
+      error: confirmed
+        ? 'The refund request could not be opened. Nothing was changed.'
+        : 'We could not confirm whether the refund request was recorded. Check the refund queue before trying again.',
+    };
   }
 
   return {

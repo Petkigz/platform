@@ -196,55 +196,68 @@ error.
 
 ### 1.3 Apply the migrations
 
-380 files in `supabase/migrations/`, ordered by filename — the 14-digit
+381 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is
-`20261281173000_subscription_learner_removal.sql`: it lets a billing-account
-member remove one learner from an active or still-paid cancelled subscription,
-releases only that learner's allocation, revokes only their grants sourced by
-that subscription, and records audit history without changing the subscription's
+`20261281174000_refund_feature_gate.sql`: `commerce.refunds` now stops new refund
+requests and approval/decline transitions at the database boundary while off,
+but lets a provider settlement finish for a refund approved before the switch was
+turned off. The preceding
+`20261281173000_subscription_learner_removal.sql` lets a billing-account member
+remove one learner from an active or still-paid cancelled subscription, releases
+only that learner's allocation, revokes only their grants sourced by that
+subscription, and records audit history without changing the subscription's
 status or paid-through date. Progress, other learners and grants from other
-sources remain untouched; a full-plan refund remains separate. The preceding
+sources remain untouched; a full-plan refund remains separate. Migration
 `20261281172000_draft_curriculum_edit_remove.sql` adds audited draft-only section,
 lesson and resource edits/removals, serializes outline writes and dependent writes,
 and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Migration state:** the latest verified hosted test-project history has 379
-entries through `20261281172000_draft_curriculum_edit_remove.sql`. Migration 380
-is in the GitHub chain but has not been applied there; apply and verify it before
-deploying code that calls its RPC.
+**Migration state (verified 2026-10-15):** the existing Supabase test project
+`glhxtsgrhhvtbsnlxgxu` records all 381 local migrations through
+`20261281174000_refund_feature_gate.sql`. Before applying 381, the hosted history
+was verified to match the exact 380-file local prefix, and a guarded DDL
+rehearsal verified the expected function, triggers, grants and flag state before
+rolling back. A guarded transaction applied migration 381 and recorded its
+version/name and five statement entries.
+Post-apply source verification caught a comment-only formatting mismatch in the
+copied trigger function; a second guarded transaction restored the exact local
+function source and statement metadata without changing the migration version or
+history chain. The final hosted function-body hash matches the locally tested
+source, and history contains exactly 381 entries through `20261281174000`. A
+safe live insert check produced the expected disabled-feature refusal and left
+no row behind. `commerce.refunds` remains `false`.
 
-**Run migration 380 from GitHub:** the one-time workflow is
-`.github/workflows/supabase-test-380.yml`. It only starts on this branch when a
-pushed commit message begins `test: apply ayahspring test migration 380`; normal
-pushes do not apply it. Before using it, ensure GitHub environment
-`ayahspring-test-migration-apply` allows only this branch and has a required
-reviewer configured; the existing test-project URL and raw database password
-secrets are present; and both
-`AYAHSPRING_TEST_APPLY_READY` and `AYAHSPRING_TEST_MIGRATION_380_READY` are set
-to `yes` as environment variables. The workflow checks the local 380-file chain,
-runs the plan tests and privilege-reference build without secrets, then invokes
-the guarded runner. That runner requires the test project to match its exact 379-
-migration, schema, Auth/data and audit baseline; it rehearses and rolls back,
-requires the CLI dry-run to name only migration 380, applies, and verifies the
-result. If the baseline differs or the run outcome is uncertain, stop and inspect;
-do not bypass a refusal or blindly retry. This is test-project-only, not a
-production workflow.
+Migration 381 was applied once through a guarded Supabase database transaction
+for the existing test project only; no production project was touched and no
+Vercel deployment occurred. No migration-381 GitHub workflow was added. The
+migration-380 workflow below is only for migration 380: do not re-trigger or
+reuse it for 381. Do not repeat the 381 transaction. If an apply outcome or
+baseline is uncertain, inspect history and schema before any reconciliation or
+retry. This is test-project-only, not a production workflow.
+
+**Migration 380 test-project workflow (completed):** the one-time workflow is
+`.github/workflows/supabase-test-380.yml`; its protected run `47311592032`
+applied and verified migration 380 on the test project. It was designed for 380
+only and must not be re-triggered or reused for 381.
 
 **Test project status:** owner-approved GitHub run `43611493767` applied the
 initial chain to `glhxtsgrhhvtbsnlxgxu` and completed its version/name history
 check. A separate read-only query found 342 history entries, 185 public base
 tables and zero Auth users. This is a test deployment of the database only—not
 proof of live Auth, application behaviour or production readiness. The initial
-apply job must not be rerun against it. For any other project or later migration,
+apply job must not be rerun against it. Later protected run `47311592032` applied
+and verified migration 380; the guarded transaction above then applied migration
+381. Production remains untouched. For any other project or later migration,
 review history, backups, target and a separate migration plan first. An
 interrupted or partial application needs explicit reconciliation, not blind retry.
 
-A tracked migration workflow is needed: inspect the remote migration history,
-compare it to the local files, and dry-run the pending changes before applying
-anything. In a disposable PostgreSQL 17.11 instance with the test-only Supabase
+For another project or any future migration, use a tracked migration workflow:
+inspect the remote migration history, compare it to the local files, and dry-run
+the pending changes before applying anything. In a disposable PostgreSQL 17.11
+instance with the test-only Supabase
 harness, Supabase CLI 3.1.0 dry-ran and applied the full chain, recorded matching
 versions and names, and reported no pending migrations on a second dry run. A
 separate two-file failure probe committed the first file and its history entry,

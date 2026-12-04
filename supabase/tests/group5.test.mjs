@@ -19,6 +19,13 @@ export async function run(ctx) {
   const stranger = await newUser('g5-stranger@example.com');
   await newProfile(stranger);
 
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  // These legacy ledger tests create refund fixtures directly as the harness
+  // superuser. Keep their environment explicitly open, then restore the
+  // default-off flag so later suites test their own settings.
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
+
   async function newPayer(email) {
     const userId = await newUser(email);
     await newProfile(userId, email);
@@ -469,4 +476,7 @@ export async function run(ctx) {
        values ('UGX','USD',99,'made_up', now())`)),
       'a non-privileged user wrote an exchange rate');
   });
+
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }

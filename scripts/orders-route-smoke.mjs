@@ -313,6 +313,7 @@ try {
       ['refund request of 99999 exceeds the refundable balance of 30000', '23514', 409, 'too_much'],
       ['the refund window closed on 26 Oct 2026 at 09:14 UTC — a refund can be asked for within 72 hours of payment', '23514', 409, 'window_closed'],
       ['say what the refund is for', '23514', 400, 'reason_required'],
+      ['refunds are not enabled (commerce.refunds is off)', '23514', 409, 'feature_off'],
       [DATABASE_SENTENCE, '23514', 500, 'failed'],
     ]) {
       state.refund = raise(message, code);
@@ -379,7 +380,7 @@ try {
     }
     assert.equal(rpcs('apply_promotion_to_order').length + rpcs('remove_promotion_from_order').length, 0);
   }
-  console.log('Order routes: a refund request sends the database the order, whole minor units and the trimmed reason and no currency; eight refusals of asking and twenty-one of a code each under its own name and status; an order that is somebody else’s and one that is not there are the same reply, byte for byte; a refusal nobody named is 500 in the route’s own words and no answer is 502 "unconfirmed"; nothing is asked of the database for a request that cannot be one or for nobody signed in.');
+  console.log('Order routes: a refund request sends the database the order, whole minor units and the trimmed reason and no currency; nine refusals of asking and twenty-one of a code each under its own name and status; an order that is somebody else’s and one that is not there are the same reply, byte for byte; a refusal nobody named is 500 in the route’s own words and no answer is 502 "unconfirmed"; nothing is asked of the database for a request that cannot be one or for nobody signed in.');
 
   // ============================================================== a browser
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {

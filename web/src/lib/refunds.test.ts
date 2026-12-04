@@ -271,6 +271,21 @@ test('asking for more than is left is a 409', async () => {
   }
 });
 
+test('a disabled refund switch has a named response instead of an unexplained database failure', async () => {
+  const { client } = stubRpc({
+    error: { code: '23514', message: 'refunds are not enabled (commerce.refunds is off)' },
+  });
+  const res = await requestRefund(client, {
+    orderId: 'order-1', amountMinor: '30000', reason: 'Please',
+  });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 409);
+    assert.equal(res.reason, 'feature_off');
+    assert.equal(res.error, 'Refund requests are currently disabled.');
+  }
+});
+
 test('an unrecognised database refusal is loud, is logged, and keeps its words on the server', async (t) => {
   // It used to be a 400 carrying the database's own sentence to the customer.
   const logged = t.mock.method(console, 'error', () => {});
@@ -366,7 +381,59 @@ test('a request that was already decided is a 409', async () => {
   if (!res.ok) assert.equal(res.status, 409);
 });
 
-// ---------------------------------------------------------------------------
+test('a disabled refund switch blocks a decision without exposing database prose', async () => {
+  const { client } = stubRpc({
+    error: { code: '23514', message: 'refunds are not enabled (commerce.refunds is off)' },
+  });
+  const res = await decideRefund(client, { requestId: 'req-1', approve: true });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 409);
+    assert.equal(res.error, 'Refund requests and decisions are currently disabled.');
+    assert.doesNotMatch(res.error, /commerce\.refunds/);
+  }
+});
+
+test('an unclassified decision refusal is logged, not exposed', async (t) => {
+  const logged = t.mock.method(console, 'error', () => {});
+  const { client } = stubRpc({
+    error: { code: '23514', message: 'internal refund_requests constraint detail' },
+  });
+  const res = await decideRefund(client, { requestId: 'req-1', approve: true });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 500);
+    assert.equal(res.error, 'The refund decision could not be completed. Nothing was changed.');
+    assert.doesNotMatch(res.error, /refund_requests|constraint detail/);
+  }
+  assert.equal(logged.mock.callCount(), 1);
+  assert.match(String(logged.mock.calls[0]?.arguments[1]), /internal refund_requests constraint detail/);
+});
+
+test('an unanswered decision asks staff to reload before retrying', async () => {
+  const { client } = stubRpc({ error: { message: 'socket hang up' } });
+  const res = await decideRefund(client, { requestId: 'req-1', approve: true });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 502);
+    assert.equal(res.error,
+      'We could not confirm whether the refund decision was recorded. Reload the queue before trying again.');
+    assert.doesNotMatch(res.error, /socket hang up/);
+  }
+});
+
+test('a missing decision target is a named 404', async () => {
+  const { client } = stubRpc({
+    error: { code: 'P0002', message: 'refund request not found' },
+  });
+  const res = await decideRefund(client, { requestId: 'missing', approve: true });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 404);
+    assert.equal(res.error, 'That refund request could not be found. Reload the queue.');
+  }
+});
+
 // The queue
 // ---------------------------------------------------------------------------
 
@@ -539,7 +606,7 @@ test('a refund refused for the window is named, and the database words stay behi
 function stubBehalf(
   order: { id: string; order_number?: string } | null,
   standing: unknown = standingRow,
-  rpcError: { message: string } | null = null,
+  rpcError: { message: string; code?: string } | null = null,
 ) {
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -575,6 +642,58 @@ test('staff refunds what is left, without typing an amount', async () => {
   assert.equal(refund.args.p_order_id, 'order-1');
   // Nothing is decided here: the row it creates is a request.
   assert.equal(calls.some((c) => c.fn === 'decide_refund_request'), false);
+});
+
+test('the staff on-behalf writer gives a named response while refunds are disabled', async () => {
+  const { client } = stubBehalf(
+    { id: 'order-1' }, standingRow,
+    { message: 'refunds are not enabled (commerce.refunds is off)' },
+  );
+  const res = await openRefundOnBehalf(client, {
+    orderNumber: 'AS-00001234', reason: 'Goodwill for the missed lesson',
+  });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 409);
+    assert.equal(res.error, 'Refund requests are currently disabled.');
+    assert.doesNotMatch(res.error, /commerce\.refunds/);
+  }
+});
+
+test('an unclassified staff request refusal is logged, not exposed', async (t) => {
+  const logged = t.mock.method(console, 'error', () => {});
+  const { client } = stubBehalf(
+    { id: 'order-1' }, standingRow,
+    { code: '23514', message: 'internal refund_requests constraint detail' },
+  );
+  const res = await openRefundOnBehalf(client, {
+    orderNumber: 'AS-00001234', reason: 'Goodwill for the missed lesson',
+  });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 500);
+    assert.equal(res.error, 'The refund request could not be opened. Nothing was changed.');
+    assert.doesNotMatch(res.error, /refund_requests|constraint detail/);
+  }
+  assert.equal(logged.mock.callCount(), 1);
+  assert.match(String(logged.mock.calls[0]?.arguments[1]), /internal refund_requests constraint detail/);
+});
+
+test('an unanswered staff request asks staff to check the queue before retrying', async () => {
+  const { client } = stubBehalf(
+    { id: 'order-1' }, standingRow,
+    { message: 'socket hang up' },
+  );
+  const res = await openRefundOnBehalf(client, {
+    orderNumber: 'AS-00001234', reason: 'Goodwill for the missed lesson',
+  });
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 502);
+    assert.equal(res.error,
+      'We could not confirm whether the refund request was recorded. Check the refund queue before trying again.');
+    assert.doesNotMatch(res.error, /socket hang up/);
+  }
 });
 
 test('an order number that is not one is refused before any query', async () => {

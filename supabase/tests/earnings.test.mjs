@@ -23,6 +23,9 @@ export async function run(ctx) {
   } = ctx;
 
   const admin    = await bootstrapAdmin('earn-admin@example.com');
+  const originalRefundsFlag = (await q(
+    "select value_text from public.platform_settings where key='commerce.refunds'"))?.rows[0]?.value_text ?? 'false';
+  await q("update public.platform_settings set value_text='true' where key='commerce.refunds'");
   // Test-only operator provisioning; production setup uses the runbook.
   await q('delete from public.refund_approval_owner');
   await q('select public.bootstrap_refund_approval_owner($1)', [admin]);
@@ -495,4 +498,6 @@ export async function run(ctx) {
   // chosen value back: a suite that runs later and reads it is not told that this
   // one happened to end at 70.
   await setShare(50);
+  await q('update public.platform_settings set value_text=$1 where key=$2',
+    [originalRefundsFlag, 'commerce.refunds']);
 }
