@@ -143,11 +143,16 @@ export async function run(ctx) {
   await test('a published or submitted version is refused by name', async () => {
     const frozen = await newCourse(teacher, { title: 'Frozen Course' });
     const frozenVersion = await newVersion(frozen, teacher);
-    await q(`update public.course_versions set version_status = 'submitted' where id = $1`,
-      [frozenVersion]);
+    const existing = await newSection(frozenVersion, { title: 'Already submitted' });
+    await newLesson(existing, { title: 'Existing lesson' });
+    await call(teacher, 'set_course_version_status($1,$2,$3,$4)',
+      [frozenVersion, 'submitted', teacher, 'outline import test']);
+    const sectionsBefore = await sectionCount(frozenVersion);
+    const lessonsBefore = (await lessonRows(frozenVersion)).length;
 
     await rejects(() => importOutline(teacher, frozenVersion, outline), /teaching:version_frozen/);
-    eq(await sectionCount(frozenVersion), 0, 'a refused import created a section');
+    eq(await sectionCount(frozenVersion), sectionsBefore, 'a refused import created a section');
+    eq((await lessonRows(frozenVersion)).length, lessonsBefore, 'a refused import created a lesson');
   });
 
   await test('somebody who does not author the course cannot import into it', async () => {

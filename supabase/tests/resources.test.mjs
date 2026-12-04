@@ -124,11 +124,11 @@ export async function run(ctx) {
       /needs a name/i);
   });
 
-  await test('a resource needs a URL until uploads are wired', async () => {
+  await test('a resource needs an HTTPS URL until uploads are wired', async () => {
     const { lesson } = await authored();
 
     await rejects(() => addResource(teacher, lesson, { url: '' }),
-      /needs a URL/i);
+      /needs an HTTPS URL/i);
   });
 
   await test('content must be served over https', async () => {
@@ -233,18 +233,13 @@ export async function run(ctx) {
   });
 
   // -------------------------------------------------------------------
-  console.log('\nThe policy, tested rather than assumed');
+  console.log('\nDirect table writes are refused');
   // -------------------------------------------------------------------
 
   await test('a reader cannot insert a resource directly', async () => {
-    // The INSERT policy now uses can_author_version() rather than
-    // can_read_version().
-    //
-    // Whether the old predicate was actually exploitable is asserted from the
-    // evidence rather than from reasoning: the check below records which
-    // mechanism refuses the insert. Last time this was claimed for
-    // course_version_subjects it turned out the D5 lock was doing the work, not
-    // the policy — so the distinction is measured, not assumed.
+    // Migration 379 revokes direct DML on lesson_resources. The API role must
+    // be refused here regardless of the draft/published row policy; authors
+    // write through the supported resource RPCs.
     const { lesson } = await authored({ publish: true });
     const reader = await newUser('res-reader@example.com');
     await newProfile(reader, 'Reader');
@@ -261,19 +256,19 @@ export async function run(ctx) {
     });
 
     assert(message !== null, 'a reader was able to insert lesson content');
-    // Either mechanism is a correct refusal; what must not happen is success.
-    assert(/row-level security|new row violates|locked \(D5\)/i.test(message),
+    // Permission denial is expected; a policy or publication lock remains a
+    // valid defense-in-depth refusal. Success is never acceptable here.
+    assert(/permission denied|row-level security|new row violates|locked \(D5\)/i.test(message),
       `refused for an unrecognised reason: ${message}`);
 
     assert((await resourcesOf(lesson)).length === 0,
       'the insert must not have landed');
   });
 
-  await test('a reader of a draft lesson is refused by the policy itself', async () => {
-    // On a draft the D5 lock does not apply, so this isolates the policy. A
-    // stranger cannot read a draft either, so can_read_version() would have
-    // refused too — which is why the predicate change is defence in depth here
-    // rather than a patched hole.
+  await test('a reader cannot directly insert into a draft lesson', async () => {
+    // On a draft the D5 lock does not apply. The API role now has no direct
+    // DML grant on lesson_resources, so permission denial is the primary
+    // boundary; the writer RPC remains the supported path for authors.
     const { lesson } = await authored({ publish: false });
     const reader = await newUser('res-reader2@example.com');
     await newProfile(reader, 'Reader Two');
@@ -282,7 +277,7 @@ export async function run(ctx) {
       await rejects(() => q(`insert into public.lesson_resources
                    (lesson_id, resource_type, external_url, display_name, position, access_classification)
                  values ($1,'video','https://cdn.example.com/x.mp4','X',1,'enrolled')`, [lesson]),
-        /row-level security|new row violates/i);
+        /permission denied|row-level security|new row violates/i);
     });
   });
 

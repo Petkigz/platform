@@ -271,6 +271,8 @@ export async function run(ctx) {
   await test('a teacher with work in flight cannot walk away from it', async () => {
     const course = await newCourse(teacher, { status: 'active', title: 'Erase Teacher Course' });
     const version = await newVersion(course, teacher);
+    const section = await newSection(version);
+    await newLesson(section);
     await transition(version, 'submitted', teacher);
 
     await rejects(() => eraseAs(teacher, 'Erase Teacher'),

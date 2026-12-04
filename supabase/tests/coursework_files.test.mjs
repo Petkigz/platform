@@ -28,6 +28,7 @@ export async function run(ctx) {
     q, test, assert, committed,
     newUser, newProfile, bootstrapAdmin, newInstructor, newReviewer, satisfyReview,
     newCourse, newVersion, newSection, newLesson, newPlayableAsset,
+    newLegacyLessonResource,
   } = ctx;
 
   // These integration suites share a database in some runs. Preserve the flags
@@ -73,6 +74,23 @@ export async function run(ctx) {
     await q('rollback to savepoint coursework_refusal');
     await q('rollback');
     assert(caught, `expected an error matching ${pattern}`);
+    const message = String(caught.message ?? caught);
+    assert(pattern.test(message), `expected ${pattern}; got: ${message.slice(0, 240)}`);
+  }
+
+  // Run as the database owner while retaining the actor claim. This bypasses
+  // the API role's revoked table grants so a defense-in-depth trigger can be
+  // tested independently of the earlier permission-denied boundary.
+  async function refusedThroughTrigger(actor, sql, params = [], pattern) {
+    await q('begin');
+    await q("select set_config('request.jwt.claims',$1,true)",
+      [actor === null ? '' : JSON.stringify({ sub: actor, role: 'authenticated' })]);
+    await q('savepoint coursework_trigger_refusal');
+    let caught;
+    try { await q(sql, params); } catch (e) { caught = e; }
+    await q('rollback to savepoint coursework_trigger_refusal');
+    await q('rollback');
+    assert(caught, `expected a trigger error matching ${pattern}`);
     const message = String(caught.message ?? caught);
     assert(pattern.test(message), `expected ${pattern}; got: ${message.slice(0, 240)}`);
   }
@@ -750,7 +768,7 @@ export async function run(ctx) {
     // Use a draft so the version lock does not mask the coursework boundary.
     const draftVersion = await newVersion(course, teacher, { version_number: 160 + seq });
     const lesson = await newLesson(await newSection(draftVersion));
-    await refused(teacher,
+    await refusedThroughTrigger(teacher,
       `insert into public.lesson_resources
          (lesson_id, resource_type, media_asset_id, display_name, access_classification)
        values ($1,'document',$2,'Handed-in page','enrolled')`,
@@ -764,9 +782,9 @@ export async function run(ctx) {
     const draftVersion = await newVersion(course, teacher, { version_number: 180 + seq });
     const section = await newSection(draftVersion);
     const lesson = await newLesson(section);
-    await asActor(admin, () => q(
-      `insert into public.lesson_resources (lesson_id, resource_type, media_asset_id, display_name, access_classification)
-       values ($1,'audio',$2,'Library recitation','enrolled')`, [lesson, asset]));
+    await call(admin,
+      'select public.attach_lesson_media_asset($1,$2,$3,$4,$5)',
+      [lesson, asset, 'audio', 'Library recitation', 'enrolled']);
     await refused(who.userId, 'select public.attach_assignment_asset($1,$2)',
       [submission, asset], /must be declared coursework/i);
   });
@@ -834,9 +852,11 @@ export async function run(ctx) {
     const draftVersion = await newVersion(course, teacher, { version_number: 280 + seq });
     const section = await newSection(draftVersion);
     const lesson = await newLesson(section);
-    await asActor(admin, () => q(`insert into public.lesson_resources
-      (lesson_id, resource_type, media_asset_id, display_name, access_classification)
-      values ($1,'audio',$2,'Old mixed file','enrolled')`, [lesson, asset]));
+    await newLegacyLessonResource(lesson, asset, {
+      resource_type: 'audio',
+      display_name: 'Old mixed file',
+      access_classification: 'enrolled',
+    });
     assert((await call(teacher, 'select public.may_play_rendition($1) as ok', [rendition])).ok === true);
     assert((await call(admin, 'select public.may_transcode_library_asset($1) as ok', [asset])).ok === true);
     assert((await call(who.userId, 'select public.may_transcode_library_asset($1) as ok', [asset])).ok === false);
@@ -1030,15 +1050,17 @@ export async function run(ctx) {
       (lesson_id, resource_type, media_asset_id, display_name, access_classification)
       values ($1,'video',$2,'Lesson recording','enrolled')`;
 
-    await refused(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
+    await refusedThroughTrigger(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
     await call(admin, 'select public.confirm_media_upload($1) as ok', [asset]);
-    await refused(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
+    await refusedThroughTrigger(teacher, insert, [lesson, asset], /media asset is not available for lesson use/i);
 
     const rendition = (await call(admin,
       'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
       [asset, '480p', 'video/mp4', 1048576, 854, 480, 1200, 600, null])).rendition_id;
     await call(admin, 'select public.confirm_media_rendition($1)', [rendition]);
-    await asActor(teacher, () => q(insert, [lesson, asset]));
+    await call(teacher,
+      'select public.attach_lesson_media_asset($1,$2,$3,$4,$5)',
+      [lesson, asset, 'video', 'Lesson recording', 'enrolled']);
     const used = (await scalar(
       `select count(*)::int n from public.lesson_resources where media_asset_id = $1`, [asset])).n;
     assert(used === 1, 'a confirmed playable library video could not be taught from');

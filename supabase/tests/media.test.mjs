@@ -47,6 +47,22 @@ export async function run(ctx) {
     return r;
   }
 
+  // Trigger-focused fixtures retain an end-user JWT claim but stay as the
+  // database owner, so they can exercise a guard behind revoked table grants.
+  async function asDatabaseOwner(actor, sql, params) {
+    await q('begin');
+    await q(`select set_config('request.jwt.claims', $1, true)`,
+      [JSON.stringify({ sub: actor, role: 'authenticated' })]);
+    try {
+      const result = await q(sql, params);
+      await q('commit');
+      return result;
+    } catch (e) {
+      await q('rollback');
+      throw e;
+    }
+  }
+
   const register = (who, opts = {}) =>
     asActor(who, 'select * from public.register_media_upload($1,$2,$3,$4,$5,$6)', [
       opts.mime ?? 'video/mp4',
@@ -500,13 +516,12 @@ export async function run(ctx) {
     assert(rows[1].resource_type === 'audio' && rows[1].media_asset_id === audio.asset_id && rows[1].access_classification === 'public_preview');
     assert(rows[2].external_url === 'https://example.com/lesson', 'the external-URL path was removed');
 
-    const directAsset = await readyAsset(teacher, { name: 'Direct-write recording' });
+    const directAsset = await readyAsset(teacher, { name: 'Additional recording' });
     await asActor(teacher,
-      `insert into public.lesson_resources
-         (lesson_id, resource_type, media_asset_id, display_name, position)
-       values ($1,'video',$2,'Direct-write recording',4)`, [lesson, directAsset.asset_id]);
+      'select public.attach_lesson_media_asset($1,$2,$3,$4,$5)',
+      [lesson, directAsset.asset_id, 'video', 'Additional recording', 'enrolled']);
     assert((await q('select count(*)::int n from public.lesson_resources where lesson_id=$1', [lesson])).rows[0].n === 4,
-      'a direct write with an eligible asset was refused');
+      'the supported media writer did not append the fourth resource');
   });
 
   await test('the attachment RPC and direct-write guard refuse ineligible and unplayable media', async () => {
@@ -517,12 +532,12 @@ export async function run(ctx) {
     const attach = `select public.attach_lesson_media_asset($1,$2,$3,$4,$5)`;
 
     const pending = (await register(teacher, { name: 'Pending video' })).rows[0];
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', pending.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', pending.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, pending.asset_id, 'video', 'Pending video', 'enrolled']), /media asset is not available for lesson use/i);
 
     const noRendition = (await register(teacher, { name: 'Confirmed master only' })).rows[0];
     await asActor(admin, 'select public.confirm_media_upload($1)', [noRendition.asset_id]);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', noRendition.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', noRendition.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, noRendition.asset_id, 'video', 'Master only', 'enrolled']), /media asset is not available for lesson use/i);
 
     const encoding = (await register(teacher, { name: 'Rendition not confirmed' })).rows[0];
@@ -530,7 +545,7 @@ export async function run(ctx) {
     await asActor(admin,
       'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
       [encoding.asset_id, '480p', 'video/mp4', 1048576, 854, 480, 1200, 600, null]);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', encoding.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', encoding.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, encoding.asset_id, 'video', 'Unconfirmed rendition', 'enrolled']), /media asset is not available for lesson use/i);
 
     const posterOnly = (await register(teacher, { name: 'Poster only' })).rows[0];
@@ -539,7 +554,7 @@ export async function run(ctx) {
       'select * from public.register_media_rendition($1,$2,$3,$4,$5,$6,$7,$8,$9)',
       [posterOnly.asset_id, 'poster', 'image/jpeg', 1000, 854, 480, 1200, 600, null])).rows[0].rendition_id;
     await asActor(admin, 'select public.confirm_media_rendition($1)', [poster]);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', posterOnly.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', posterOnly.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, posterOnly.asset_id, 'video', 'Poster only', 'enrolled']), /media asset is not available for lesson use/i);
   });
 
@@ -552,29 +567,29 @@ export async function run(ctx) {
       values ($1,$2,$3,'Wrong kind',1)`;
     const attach = `select public.attach_lesson_media_asset($1,$2,$3,$4,$5) as id`;
 
-    await rejects(() => asActor(teacher, insert, [lesson, 'audio', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'audio', video.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, video.asset_id, 'audio', 'Video as audio', 'enrolled']), /media asset is not available for lesson use/i);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', audio.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', audio.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, audio.asset_id, 'video', 'Audio as video', 'enrolled']), /media asset is not available for lesson use/i);
-    await rejects(() => asActor(teacher, insert, [lesson, 'document', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'document', video.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, video.asset_id, 'document', 'Document', 'enrolled']), /unsupported resource type/i);
 
     const held = await readyAsset(teacher, { name: 'Held video' });
     await asActor(admin, 'select public.quarantine_media_upload($1,$2)', [held.asset_id, 'fixture: test refusal']);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', held.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', held.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, held.asset_id, 'video', 'Held', 'enrolled']), /media asset is not available for lesson use/i);
 
     const deleted = await readyAsset(teacher, { name: 'Withdrawn video' });
     await asActor(teacher, 'select public.delete_media_asset($1,$2)', [deleted.asset_id, 'fixture: test refusal']);
-    await rejects(() => asActor(teacher, insert, [lesson, 'video', deleted.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(teacher, insert, [lesson, 'video', deleted.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(teacher, attach, [lesson, deleted.asset_id, 'video', 'Withdrawn', 'enrolled']), /media asset is not available for lesson use/i);
 
     const otherLesson = await lessonFor(otherTeacher);
-    await rejects(() => asActor(otherTeacher, insert, [otherLesson.lesson, 'video', video.asset_id]), /media asset is not available for lesson use/i);
+    await rejects(() => asDatabaseOwner(otherTeacher, insert, [otherLesson.lesson, 'video', video.asset_id]), /media asset is not available for lesson use/i);
     await rejects(() => asActor(otherTeacher, attach, [otherLesson.lesson, video.asset_id, 'video', 'Not theirs', 'enrolled']), /media asset is not available for lesson use/i);
 
     const attached = (await asActor(teacher, attach, [lesson, video.asset_id, 'video', 'Valid video', 'enrolled'])).rows[0];
-    await rejects(() => asActor(teacher,
+    await rejects(() => asDatabaseOwner(teacher,
       'update public.lesson_resources set resource_type=$2 where id=$1', [attached.id, 'audio']),
       /media asset is not available for lesson use/i);
   });
