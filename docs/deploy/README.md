@@ -199,13 +199,13 @@ error.
 382 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is
-`20261281175000_api_routine_execute_boundaries.sql`, an uncommitted review draft
+`20261281175000_api_routine_execute_boundaries.sql`, the committed review migration
 that removes inherited `PUBLIC EXECUTE` from public routines, restores the
 intentional API/RLS grants, and adds caller-scoped wrappers around learner progress
 and completion RPCs. For direct PostgREST verification, it was applied only to
 the connected non-production Supabase test project's default branch as migration
-version `20261281175000`. The local file remains uncommitted; it has not been
-applied to production or deployed. Do not promote it without separate approval.
+version `20261281175000`. It is committed on the active review branch; it has not
+been applied to production or deployed. Do not promote it without separate approval.
 The preceding local migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
@@ -223,7 +223,7 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Migration state (verified 2026-10-15):** the connected non-production Supabase
+**Test-project migration state (last verified 2026-10-15):** the connected non-production Supabase
 test project `glhxtsgrhhvtbsnlxgxu` now records all 382 local migrations through
 `20261281175000_api_routine_execute_boundaries.sql`. Migration 382 was applied to
 its default `main` branch solely for direct PostgREST verification, and its
