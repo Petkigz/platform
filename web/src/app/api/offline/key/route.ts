@@ -83,6 +83,7 @@ export async function POST(request: Request) {
   if (!decision.ok) {
     return fail(decision.message, 410, decision.reason === 'lapsed' ? 'lapsed' : decision.reason === 'unreadable' ? undefined : 'removed');
   }
+  if (!decision.expiresAt) return fail('This saved lesson has no expiry and cannot be opened offline.', 503);
 
   const { data: allowed, error: accessError } = await supabase.rpc('offline_save_key_allowed', { p_download_id: decision.saveId });
   if (accessError) return fail('Access to this saved lesson could not be checked.', 503);
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
   const key = await deriveSaveKey(secret, decision.saveId);
 
   return NextResponse.json(
-    { ok: true, key: toBase64Url(key), expiresAt: decision.expiresAt },
+    { ok: true, key: toBase64Url(key), expiresAt: decision.expiresAt, serverTime: new Date().toISOString() },
     { headers: { 'cache-control': 'no-store' } },
   );
 }

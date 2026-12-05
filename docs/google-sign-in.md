@@ -35,6 +35,36 @@ console.
 Nothing needs a deploy: the flag is `admin_setup`, not `code`-gated, because the only missing piece
 was configuration.
 
+## Rotate an exposed Google OAuth client secret
+
+Treat any secret returned in an unredacted settings response as compromised. Rotate it in the
+provider consoles; do not paste it into chat, a command, a ticket, this repository, or a log. The
+replacement value is entered only in Google's and Supabase's protected credential fields.
+
+1. In **Google Cloud console → APIs & Services → Credentials**, select the exact OAuth web client
+   configured for this Supabase project. Confirm its authorised redirect URI is still the Supabase
+   callback shown above. Do not change the client ID or callback unless intentionally replacing the
+   client as a pair.
+2. If Google offers an overlap-safe replacement secret, create it while the existing secret is
+   still active. Otherwise, plan a short sign-in maintenance window or create a parallel OAuth web
+   client; resetting a single active secret can interrupt sign-in immediately. For a parallel client,
+   add the same exact Supabase callback URI before using it.
+3. In **Supabase dashboard → Authentication → Providers → Google**, replace the secret (and the
+   client ID only if replacing the client), then save. Keep the existing Site URL and app redirect
+   allow-list unchanged unless they were independently found incorrect.
+4. Test a fresh Google sign-in against the non-production/test app, including the Supabase callback
+   and the app's `/auth/callback`. Verify a session is established; do not retrieve or print the
+   secret to verify it.
+5. Once the new credential works, revoke/delete the old secret or disable the old client in Google
+   Cloud. If Google invalidated it during reset, record that expected sign-in interruption and test
+   again after Supabase is updated.
+6. Store the new credential only in the provider's protected field/secret manager. Remove any
+   unnecessary copies, and check access/audit logs for unexpected use. Report completion only as
+   “rotated”; never send either value.
+
+Do not use a settings-read response that includes provider secrets as a rotation check. Verify the
+flow with an actual test sign-in instead. A rotation does not enable the `auth.google_sign_in` flag.
+
 ## What it does not do
 
 - **No account linking button.** If somebody already has a password account under the same

@@ -2664,14 +2664,16 @@ recheck a Plus grant's end time: a PostgreSQL CHECK constraint is not rerun just
 because time passes. Clients that have already kept plaintext or a key cannot
 be remotely forced to discard it.
 
-**Still incomplete:** despite its name, the current saved-lesson feature is not
-fully offline: `/downloads` is server-rendered and opening a saved file fetches
-its key from the server every time. The UI and network error now say so. A
-reliable offline-opening design must explicitly handle cached keys, expiry,
-revocation, device clocks and the unavoidable inability to recall a key while a
-device is disconnected; do not present the current code as completed offline
-playback. Existing local and copied bytes cannot be remotely verified. The
-saved-lesson removal client also needs a separate audit of failed server updates.
+**Historical state at this migration-1070 checkpoint (superseded by the current
+local key-cache work recorded in `NEXT.md` and the 2026-10-15 launch-scope
+decision):** `/downloads` was server-rendered and every playback fetched its key.
+The subsequent local implementation wraps a save key in IndexedDB and uses a
+keyless authorization refresh while online. The remaining constraints still
+apply: offline revocation cannot reach a disconnected device, local clocks and
+storage are not tamper-proof, and existing local/copy bytes cannot be remotely
+verified. Do not treat the local implementation as a launch-ready offline
+feature; target-browser behavior and the complete expiry/revocation/erasure
+process still require verification.
 
 Offline entitlement/save/standing tests passed 39 assertions, the alternative
 shared coursework/offline/RPC order passed 166, and web passed 2,131; lint,

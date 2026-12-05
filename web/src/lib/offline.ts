@@ -1,31 +1,23 @@
 /**
  * Lessons kept inside the app.
  *
- * Decided 2026-10-22: downloads work the way an app's downloads do — they exist
- * in the app's own storage and not in the device's file manager. Nothing can
- * promise a determined person cannot copy a stream, and this does not pretend
- * to. What it does is make the *storage* app-private: bytes go into IndexedDB
- * under this origin, are never written through a `download` attribute, and are
- * played from a blob URL created at read time.
+ * Saved bytes stay in this origin's IndexedDB and are AES-GCM ciphertext, not
+ * playable blobs. The server issues a per-save key only while the booking and
+ * Plus entitlement are live. The browser wraps that key with a non-extractable
+ * WebCrypto key stored in IndexedDB, so the saved lesson can be opened without
+ * contacting the server for its playback key.
  *
- * And, since 2026-10-24, **sealed**: what is written is AES-GCM ciphertext, not
- * the lesson. The key comes from `/api/offline/key` and is minted only while the
- * save is live, so a lapsed copy on disk is unreadable through the app even
- * though the bytes are still there. `openSavedLesson()` is the only way bytes
- * leave storage, which is what makes that true rather than advisory.
+ * While online, opening a save makes a keyless status check so a removed booking,
+ * revoked device or ended entitlement can erase the local copy. While offline,
+ * the saved expiry and a monotonic local clock guard are used. A disconnected
+ * device cannot learn about a revocation until it reconnects; neither IndexedDB
+ * nor a browser clock is tamper-proof. This is app-private storage, not DRM.
  *
- * THE UPGRADE
- * -----------
- * Version 1 of this store held plain lesson blobs. They are deleted when the
- * database opens at version 2: a plaintext copy cannot be turned into a sealed
- * one without the key, and pretending to keep it would leave on disk exactly
- * what this change exists to remove. A learner loses a save and re-downloads it
- * once; the alternative is a permanent hole behind a feature that claims to be
- * protected.
- *
- * The pieces that can be tested without a browser are the clock and the device
- * key; the IndexedDB surface is thin and deliberately dumb, so there is no logic
- * in it that could disagree with the database.
+ * Upgrade notes:
+ * - Version 1 plaintext blobs are discarded on upgrade to version 2.
+ * - Version 2 sealed blobs have no cached key. They are retained as metadata
+ *   until listed/opened, then the unusable ciphertext is erased and the learner
+ *   is asked to save the lesson again. No key is fetched during playback.
  */
 
 import {
@@ -38,6 +30,7 @@ import {
   sealBytes,
   toArrayBuffer,
 } from './offline-vault.ts';
+import { checkOfflineClock, serverClockAnchor } from './offline-clock.ts';
 
 export type SavedLesson = {
   downloadId: string;
@@ -47,24 +40,17 @@ export type SavedLesson = {
   savedAt: string;
   expiresAt: string;
   bytes: number;
-  /**
-   * What the bytes are, recorded at save time from the response.
-   *
-   * A saved copy has no file name for a browser to read a type from, and
-   * `application/octet-stream` makes it download instead of play. Guessing from
-   * magic bytes was the alternative and it is guesswork: the fetch that produced
-   * the bytes already knew.
-   */
+  /** Recorded from the fetched media response; never inferred from a filename. */
   mimeType: string;
-  /** Filled by the reader, not stored: whether the clock has passed. */
+  /** Filled by the reader, not stored: whether the local lease has lapsed. */
   lapsed: boolean;
+  /** Effective trusted local clock, so the countdown does not move backwards. */
+  trustedNow?: string;
 };
 
 /**
- * The name of why the key route refused, or null for a reply that names
- * nothing the list of saved lessons has a sentence for. Only a four hundred
- * is a refusal: a five hundred is the server not knowing, and that is said as
- * "could not be opened", never as "no longer yours".
+ * A refusal. Only a four hundred is one: a five hundred is the server not
+ * knowing, so the local cached key may still be used until its saved expiry.
  */
 export function openRefusalOf(status: number, code: unknown): OpenRefusal | null {
   if (status < 400 || status > 499) return null;
@@ -90,18 +76,14 @@ export function describeRemaining(expiresAt: string, now: Date = new Date()): st
   return `${days} days left`;
 }
 
-/** Whether a saved lesson may still be played. The database decides it too. */
+/** A display hint only. Actual opening also checks the saved clock lease. */
 export function isPlayable(expiresAt: string, now: Date = new Date()): boolean {
   return new Date(expiresAt).getTime() > now.getTime();
 }
 
 /**
- * The key this install is known by.
- *
- * Random, not a fingerprint: the platform wants to know "one device or two", not
- * what the hardware is. Kept in local storage so the same browser keeps the same
- * slot, and regenerated if it is missing or malformed — which costs the learner a
- * re-save, not an account.
+ * The name of this install, not a fingerprint. The database uses it to count
+ * devices without collecting hardware identity.
  */
 export function deviceKey(): string {
   const storageKey = 'ayahspring.device';
@@ -118,29 +100,35 @@ export function deviceKey(): string {
     window.localStorage.setItem(storageKey, key);
     return key;
   } catch {
-    // Private mode, or storage disabled. A key that lives for the session still
-    // lets the lesson play; it simply will not be the same slot next time.
     return 'session-' + Math.random().toString(36).slice(2).padEnd(18, '0');
   }
 }
 
 const DB_NAME = 'ayahspring-offline';
 const STORE = 'lessons';
-/** 2 = sealed. 1 held plain blobs and is deleted on upgrade, never read. */
-const DB_VERSION = 2;
+const KEY_STORE = 'key-material';
+const DEVICE_KEY_ID = 'device-wrapping-key-v1';
+/** 3 = sealed media plus a locally wrapped playback key and lease clock. */
+const DB_VERSION = 3;
+const WRAP_IV_BYTES = 12;
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = window.indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = (event) => {
       const db = request.result;
-      // A plaintext store from version 1 is dropped rather than migrated: its
-      // blobs cannot be sealed without a key that was never minted for them,
-      // and keeping them would preserve the exact thing this version removes.
-      if (db.objectStoreNames.contains(STORE)) {
+      const oldVersion = (event as IDBVersionChangeEvent).oldVersion;
+      // A v1 store held plaintext. It cannot be sealed without a key that was
+      // never issued for those rows, so remove it rather than leave plaintext.
+      if (oldVersion < 2 && db.objectStoreNames.contains(STORE)) {
         db.deleteObjectStore(STORE);
       }
-      db.createObjectStore(STORE, { keyPath: 'lessonId' });
+      if (!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE, { keyPath: 'lessonId' });
+      }
+      if (!db.objectStoreNames.contains(KEY_STORE)) {
+        db.createObjectStore(KEY_STORE, { keyPath: 'id' });
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -156,22 +144,137 @@ function run<T>(
       new Promise<T>((resolve, reject) => {
         const tx = db.transaction(STORE, mode);
         const request = work(tx.objectStore(STORE));
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-        tx.oncomplete = () => db.close();
+        let result!: T;
+        let hasResult = false;
+        let requestError: DOMException | null = null;
+        request.onsuccess = () => {
+          result = request.result;
+          hasResult = true;
+        };
+        request.onerror = () => { requestError = request.error; };
+        tx.oncomplete = () => {
+          db.close();
+          if (hasResult) resolve(result);
+          else reject(requestError ?? new Error('The offline storage request returned no result.'));
+        };
+        tx.onerror = () => {
+          db.close();
+          reject(requestError ?? tx.error ?? new Error('The offline storage transaction failed.'));
+        };
+        tx.onabort = () => {
+          db.close();
+          reject(requestError ?? tx.error ?? new Error('The offline storage transaction was aborted.'));
+        };
       }),
   );
 }
 
-type StoredLesson = Omit<SavedLesson, 'lapsed'> & { sealed: ArrayBuffer };
+type DeviceWrappingKey = { id: string; key: CryptoKey };
+
+type StoredLesson = Omit<SavedLesson, 'lapsed'> & {
+  sealed?: ArrayBuffer;
+  wrappedSaveKey?: ArrayBuffer;
+  wrappingIv?: ArrayBuffer;
+  issuedAt?: string;
+  lastObservedAt?: string;
+  /** Old sealed-only v2 records require a fresh save to cache an offline key. */
+  needsResave?: boolean;
+};
 
 /**
- * Ask the server for the key to this save.
- *
- * The key is per save and expires with it. A 410 means the save lapsed or was
- * removed, which is a sentence the screen can show — not a network fault.
+ * Persist one non-extractable, origin-local wrapping key. A readwrite
+ * transaction serializes competing tabs so two saves cannot race to install
+ * different wrapping keys.
  */
-export async function fetchSaveKey(downloadId: string): Promise<Uint8Array> {
+async function deviceWrappingKey(createIfMissing: boolean): Promise<CryptoKey> {
+  const candidate = createIfMissing
+    ? await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
+    : null;
+  const db = await open();
+
+  return new Promise<CryptoKey>((resolve, reject) => {
+    const tx = db.transaction(KEY_STORE, 'readwrite');
+    const store = tx.objectStore(KEY_STORE);
+    let selected: CryptoKey | null = null;
+    let failure: Error | null = null;
+    const request = store.get(DEVICE_KEY_ID);
+
+    request.onsuccess = () => {
+      const row = request.result as DeviceWrappingKey | undefined;
+      if (row?.key) {
+        const key = row.key;
+        if (
+          key.type !== 'secret' || key.extractable || key.algorithm.name !== 'AES-GCM' ||
+          !key.usages.includes('encrypt') || !key.usages.includes('decrypt')
+        ) {
+          failure = new Error('The local offline wrapping key is unreadable.');
+          tx.abort();
+          return;
+        }
+        selected = key;
+        return;
+      }
+
+      if (!candidate) {
+        failure = new Error('This device has no cached offline wrapping key. Save the lesson again while online.');
+        tx.abort();
+        return;
+      }
+      selected = candidate;
+      store.add({ id: DEVICE_KEY_ID, key: candidate } satisfies DeviceWrappingKey);
+    };
+    request.onerror = () => {
+      failure = request.error instanceof Error ? request.error : new Error('The local offline key could not be read.');
+    };
+    tx.oncomplete = () => {
+      db.close();
+      if (selected) resolve(selected);
+      else reject(failure ?? new Error('The local offline wrapping key could not be created.'));
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(failure ?? tx.error ?? new Error('The local offline wrapping key could not be read.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(failure ?? tx.error ?? new Error('The local offline key transaction was aborted.'));
+    };
+  });
+}
+
+async function wrapSaveKey(raw: Uint8Array): Promise<{ wrappedSaveKey: ArrayBuffer; wrappingIv: ArrayBuffer }> {
+  if (raw.length !== 32) throw new OfflineVaultError('key', 'The server returned an invalid saved-lesson key.');
+  const wrappingKey = await deviceWrappingKey(true);
+  const iv = crypto.getRandomValues(new Uint8Array(WRAP_IV_BYTES));
+  const wrapped = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: toArrayBuffer(iv) },
+    wrappingKey,
+    toArrayBuffer(raw),
+  );
+  return { wrappedSaveKey: toArrayBuffer(new Uint8Array(wrapped)), wrappingIv: toArrayBuffer(iv) };
+}
+
+async function unwrapSaveKey(record: StoredLesson): Promise<CryptoKey> {
+  if (!record.wrappedSaveKey || !record.wrappingIv) {
+    throw new OfflineVaultError('key', 'This saved copy has no local offline key. Save the lesson again while online.', 'lapsed');
+  }
+  try {
+    const wrappingKey = await deviceWrappingKey(false);
+    const raw = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: record.wrappingIv },
+      wrappingKey,
+      record.wrappedSaveKey,
+    );
+    return await importSaveKey(new Uint8Array(raw));
+  } catch {
+    throw new OfflineVaultError('key', 'The local key for this saved lesson could not be opened. Save the lesson again while online.');
+  }
+}
+
+export type SaveKeyLease = { key: Uint8Array; expiresAt: string; serverTime: string };
+
+/** Fetch the key once, at save time; playback never calls this endpoint. */
+export async function fetchSaveKey(downloadId: string): Promise<SaveKeyLease> {
   let response: Response;
   try {
     response = await fetch('/api/offline/key', {
@@ -181,12 +284,11 @@ export async function fetchSaveKey(downloadId: string): Promise<Uint8Array> {
       cache: 'no-store',
     });
   } catch {
-    // The sentence is for a log; the screen says `needConnection` in its own words.
-    throw new OfflineVaultError('key', 'No connection: the key to this saved lesson could not be asked for.', 'needConnection');
+    throw new OfflineVaultError('key', 'No connection: the key for this saved lesson could not be requested.', 'needConnection');
   }
 
   const body = (await response.json().catch(() => null)) as
-    | { ok?: boolean; key?: string; message?: string; code?: unknown }
+    | { ok?: boolean; key?: string; expiresAt?: string; serverTime?: string; message?: string; code?: unknown }
     | null;
 
   if (!response.ok || body?.ok !== true || typeof body.key !== 'string') {
@@ -197,87 +299,360 @@ export async function fetchSaveKey(downloadId: string): Promise<Uint8Array> {
     );
   }
 
-  return fromBase64Url(body.key);
+  const expiresAt = typeof body.expiresAt === 'string' ? body.expiresAt : '';
+  const serverTime = typeof body.serverTime === 'string' ? body.serverTime : '';
+  const expiry = Date.parse(expiresAt);
+  const issued = Date.parse(serverTime);
+  if (!Number.isFinite(expiry) || !Number.isFinite(issued) || expiry <= issued) {
+    throw new OfflineVaultError('key', 'The server returned an unreadable offline expiry.');
+  }
+
+  const key = fromBase64Url(body.key);
+  if (key.length !== 32) throw new OfflineVaultError('key', 'The server returned an invalid saved-lesson key.');
+  return { key, expiresAt, serverTime };
+}
+
+export type LeaseValidation =
+  | { kind: 'valid'; expiresAt: string; serverTime: string }
+  | { kind: 'refused'; reason: OpenRefusal; message: string };
+
+/**
+ * Check current access without requesting or returning a playback key. Failure
+ * to reach the server falls back to the bounded local lease; a definite server
+ * refusal does not.
+ */
+async function validateSavedLease(downloadId: string): Promise<LeaseValidation | null> {
+  if (typeof window === 'undefined' || !window.navigator?.onLine) return null;
+
+  let response: Response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2500);
+  try {
+    response = await fetch('/api/offline/key/validate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ downloadId }),
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  const body = (await response.json().catch(() => null)) as
+    | { ok?: boolean; expiresAt?: string; serverTime?: string; message?: string; code?: unknown }
+    | null;
+  if (!response.ok) {
+    const reason = openRefusalOf(response.status, body?.code);
+    return reason ? { kind: 'refused', reason, message: body?.message ?? 'This saved lesson is no longer available.' } : null;
+  }
+  if (body?.ok !== true || typeof body.expiresAt !== 'string' || typeof body.serverTime !== 'string') return null;
+  if (!serverClockAnchor(body.serverTime, body.expiresAt).ok) {
+    return { kind: 'refused', reason: 'lapsed', message: 'This saved lesson has lapsed.' };
+  }
+  return { kind: 'valid', expiresAt: body.expiresAt, serverTime: body.serverTime };
+}
+
+async function readStored(lessonId: string): Promise<StoredLesson | undefined> {
+  return run<StoredLesson | undefined>(
+    'readonly',
+    (store) => store.get(lessonId) as IDBRequest<StoredLesson | undefined>,
+  );
+}
+
+async function markNeedsResave(lessonId: string): Promise<void> {
+  const db = await open();
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const request = store.get(lessonId);
+    request.onsuccess = () => {
+      const old = request.result as StoredLesson | undefined;
+      if (!old) return;
+      const { sealed: _sealed, wrappedSaveKey: _key, wrappingIv: _iv, ...metadata } = old;
+      store.put({ ...metadata, needsResave: true });
+    };
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('The old saved copy could not be erased.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error ?? new Error('The old saved copy removal was aborted.'));
+    };
+  });
+}
+
+async function reconcileServerLease(
+  lessonId: string,
+  validation: Extract<LeaseValidation, { kind: 'valid' }>,
+): Promise<StoredLesson | undefined> {
+  const anchor = serverClockAnchor(validation.serverTime, validation.expiresAt);
+  if (!anchor.ok) return undefined;
+  const db = await open();
+  return new Promise<StoredLesson | undefined>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const request = store.get(lessonId);
+    let updated: StoredLesson | undefined;
+
+    request.onsuccess = () => {
+      const record = request.result as StoredLesson | undefined;
+      if (!record) return;
+      updated = {
+        ...record,
+        expiresAt: validation.expiresAt,
+        lastObservedAt: anchor.lastObservedAt,
+      };
+      store.put(updated);
+    };
+    tx.oncomplete = () => {
+      db.close();
+      resolve(updated);
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lesson lease could not be refreshed.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lesson lease refresh was aborted.'));
+    };
+  });
+}
+
+type ClockedRecord =
+  | { kind: 'missing' }
+  | { kind: 'clock' | 'expired' | 'unreadable'; record: StoredLesson }
+  | { kind: 'ready'; record: StoredLesson };
+
+/** Advance the local high-water mark atomically with the lease decision. */
+async function advanceLocalClock(lessonId: string, now: Date): Promise<ClockedRecord> {
+  const db = await open();
+  return new Promise<ClockedRecord>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const request = store.get(lessonId);
+    let outcome: ClockedRecord = { kind: 'missing' };
+
+    request.onsuccess = () => {
+      const record = request.result as StoredLesson | undefined;
+      if (!record) return;
+      if (!record.issuedAt || !record.lastObservedAt || !record.expiresAt) {
+        outcome = { kind: 'unreadable', record };
+        return;
+      }
+      const decision = checkOfflineClock({
+        issuedAt: record.issuedAt,
+        lastObservedAt: record.lastObservedAt,
+        expiresAt: record.expiresAt,
+        now,
+      });
+      if (!decision.ok) {
+        outcome = { kind: decision.reason, record };
+        if (decision.lastObservedAt) {
+          outcome = { kind: decision.reason, record: { ...record, lastObservedAt: decision.lastObservedAt } };
+          store.put(outcome.record);
+        }
+        return;
+      }
+      const updated = { ...record, lastObservedAt: decision.lastObservedAt };
+      store.put(updated);
+      outcome = { kind: 'ready', record: updated };
+    };
+    tx.oncomplete = () => {
+      db.close();
+      resolve(outcome);
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lesson clock could not be checked.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lesson clock check was aborted.'));
+    };
+  });
 }
 
 /**
- * Keep a lesson, sealed.
- *
- * Sealing happens here rather than in the player so that there is exactly one
- * writer to this store and no code path can put an unsealed blob in it. The size
- * recorded is the plaintext's, because that is what the reader is deciding
- * about when they look at their storage, and ciphertext size would be a
- * meaningless number sixteen bytes larger.
+ * Keep a lesson, encrypting both the media and a locally wrapped copy of its
+ * playback key. The server expiry and issue time are authoritative; caller
+ * metadata cannot extend the lease.
  */
 export async function storeLesson(
   lesson: Omit<SavedLesson, 'lapsed'>,
   blob: Blob,
 ): Promise<void> {
-  const raw = await fetchSaveKey(lesson.downloadId);
-  const key = await importSaveKey(raw);
-  const sealed = await sealBytes(key, new Uint8Array(await blob.arrayBuffer()));
+  const lease = await fetchSaveKey(lesson.downloadId);
+  try {
+    const contentKey = await importSaveKey(lease.key);
+    const sealed = await sealBytes(contentKey, new Uint8Array(await blob.arrayBuffer()));
+    const wrapped = await wrapSaveKey(lease.key);
+    const anchor = serverClockAnchor(lease.serverTime, lease.expiresAt);
+    if (!anchor.ok) throw new OfflineVaultError('key', 'The server returned an expired offline lease.', 'lapsed');
 
-  const record: StoredLesson = {
-    ...lesson,
-    bytes: blob.size,
-    mimeType: lesson.mimeType || blob.type || 'video/mp4',
-    sealed: sealed.buffer.slice(sealed.byteOffset, sealed.byteOffset + sealed.byteLength) as ArrayBuffer,
-  };
-  await run('readwrite', (store) => store.put(record));
+    const record: StoredLesson = {
+      ...lesson,
+      expiresAt: lease.expiresAt,
+      bytes: blob.size,
+      mimeType: lesson.mimeType || blob.type || 'video/mp4',
+      sealed: toArrayBuffer(sealed),
+      ...wrapped,
+      issuedAt: lease.serverTime,
+      lastObservedAt: anchor.lastObservedAt,
+      needsResave: false,
+    };
+    await run('readwrite', (store) => store.put(record));
+  } finally {
+    // Reduce the lifetime of the unwrapped server key in the JavaScript heap.
+    lease.key.fill(0);
+  }
 }
 
 /** Everything saved on this device, whether or not it has lapsed. */
 export async function listSaved(now: Date = new Date()): Promise<SavedLesson[]> {
-  const all = await run<StoredLesson[]>('readonly', (store) => store.getAll() as IDBRequest<StoredLesson[]>);
-  return all
-    .map(({ sealed, ...rest }) => ({
-      ...rest,
-      // The recorded plaintext size, not the envelope's: a reader looking at
-      // "how much of my phone is this" is owed the size of the lesson.
-      bytes: rest.bytes || plaintextSize(new Uint8Array(sealed)),
-      lapsed: !isPlayable(rest.expiresAt, now),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
+  const db = await open();
+  return new Promise<SavedLesson[]>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const request = store.getAll();
+    let lessons: SavedLesson[] = [];
+
+    request.onsuccess = () => {
+      const all = request.result as StoredLesson[];
+      lessons = all.map((record) => {
+        const hasLocalKey = Boolean(record.wrappedSaveKey && record.wrappingIv && record.issuedAt && record.lastObservedAt);
+        if (!hasLocalKey) {
+          // v2 records have no offline key. Retain only their listing metadata;
+          // the learner must save again rather than fetching a key at playback.
+          const { sealed: _sealed, wrappedSaveKey: _key, wrappingIv: _iv, ...metadata } = record;
+          const needsResave = { ...metadata, needsResave: true } as StoredLesson;
+          store.put(needsResave);
+          return {
+            ...metadata,
+            bytes: record.bytes || 0,
+            lapsed: true,
+            trustedNow: Number.isFinite(now.getTime()) ? now.toISOString() : new Date().toISOString(),
+          };
+        }
+
+        const clock = checkOfflineClock({
+          issuedAt: record.issuedAt!,
+          lastObservedAt: record.lastObservedAt!,
+          expiresAt: record.expiresAt,
+          now,
+        });
+        if (clock.lastObservedAt && clock.lastObservedAt !== record.lastObservedAt) {
+          store.put({ ...record, lastObservedAt: clock.lastObservedAt });
+        }
+        const effectiveTime = clock.ok
+          ? clock.effectiveNow
+          : clock.reason === 'expired'
+            ? Date.parse(clock.lastObservedAt ?? record.lastObservedAt!)
+            : Math.max(Date.parse(record.lastObservedAt!), Date.parse(record.issuedAt!));
+        const expiryTime = Date.parse(record.expiresAt);
+        const lapsed = !Number.isFinite(effectiveTime) || !Number.isFinite(expiryTime) || effectiveTime >= expiryTime;
+        const trustedMillis = Number.isFinite(effectiveTime)
+          ? effectiveTime
+          : Number.isFinite(now.getTime()) ? now.getTime() : Date.now();
+        return {
+          downloadId: record.downloadId,
+          lessonId: record.lessonId,
+          title: record.title,
+          courseTitle: record.courseTitle,
+          savedAt: record.savedAt,
+          expiresAt: record.expiresAt,
+          bytes: record.bytes || (record.sealed ? plaintextSize(new Uint8Array(record.sealed)) : 0),
+          mimeType: record.mimeType,
+          lapsed,
+          trustedNow: new Date(trustedMillis).toISOString(),
+        };
+      });
+    };
+    tx.oncomplete = () => {
+      db.close();
+      resolve(lessons.sort((a, b) => a.title.localeCompare(b.title)));
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lessons could not be read.'));
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error ?? new Error('The saved lesson list was aborted.'));
+    };
+  });
 }
 
 /**
- * The saved copy, decrypted, as a URL the player can play.
+ * The saved copy, decrypted, as a URL the player can play. The key is unwrapped
+ * locally. When online, a separate status-only request checks current
+ * authorization; when offline, the cached key and clock lease are sufficient.
  *
- * This is the only way bytes leave this store. Three refusals happen before any
- * decryption: there is no record, the clock has passed, or the server will not
- * mint the key — and the last of those is the one that matters, because it is
- * the server's answer about the learner's plan rather than this device's.
- *
- * The URL is created at read time. The caller must revoke it; a player that
- * forgot would keep the decrypted lesson alive in memory for the life of the
- * tab, which is the one thing this design is trying to avoid.
+ * The caller must revoke the returned URL when playback ends.
  */
 export async function openSavedLesson(
   lessonId: string,
   now: Date = new Date(),
 ): Promise<{ url: string; type: string } | null> {
-  const record = await run<StoredLesson | undefined>(
-    'readonly',
-    (store) => store.get(lessonId) as IDBRequest<StoredLesson | undefined>,
-  );
+  let record = await readStored(lessonId);
   if (!record) return null;
 
-  if (!isPlayable(record.expiresAt, now)) {
-    throw new OfflineVaultError(
-      'key',
-      'This saved lesson has lapsed. Save it again while you are online to keep it.',
-      'lapsed',
-    );
+  const server = await validateSavedLease(record.downloadId);
+  if (server?.kind === 'refused') {
+    if (server.reason === 'lapsed' || server.reason === 'removedCopy' || server.reason === 'notAllowed') {
+      await removeStored(lessonId);
+    }
+    throw new OfflineVaultError('key', server.message, server.reason);
   }
 
-  const raw = await fetchSaveKey(record.downloadId);
-  const key = await importSaveKey(raw);
-  const plain = await openBytes(key, new Uint8Array(record.sealed));
+  let onlineServerTime: string | null = null;
+  if (server?.kind === 'valid') {
+    record = await reconcileServerLease(lessonId, server);
+    if (!record) return null;
+    onlineServerTime = server.serverTime;
+  } else {
+    const checked = await advanceLocalClock(lessonId, now);
+    if (checked.kind === 'missing') return null;
+    if (checked.kind === 'expired') {
+      throw new OfflineVaultError('key', 'This saved lesson has expired. Save it again while online.', 'lapsed');
+    }
+    if (checked.kind === 'clock') {
+      throw new OfflineVaultError('key', 'The device clock moved backwards. Correct its time and reconnect before opening saved lessons.', 'needConnection');
+    }
+    if (checked.kind === 'unreadable') {
+      throw new OfflineVaultError('key', 'This saved lesson has no readable offline lease. Save it again while online.', 'lapsed');
+    }
+    record = checked.record;
+  }
 
+  if (onlineServerTime) {
+    const anchor = serverClockAnchor(onlineServerTime, record.expiresAt);
+    if (!anchor.ok) {
+      await removeStored(lessonId);
+      throw new OfflineVaultError('key', 'This saved lesson has expired.', 'lapsed');
+    }
+  }
+
+  if (record.needsResave || !record.sealed || !record.wrappedSaveKey || !record.wrappingIv) {
+    await markNeedsResave(lessonId);
+    throw new OfflineVaultError('key', 'This saved copy needs to be saved again to work offline.', 'lapsed');
+  }
+
+  const key = await unwrapSaveKey(record);
+  const plain = await openBytes(key, new Uint8Array(record.sealed));
   const type = record.mimeType || 'video/mp4';
   return { url: URL.createObjectURL(new Blob([toArrayBuffer(plain)], { type })), type };
 }
 
+/** Remove the local bytes and per-save wrapped key after a confirmed server removal. */
 export async function removeStored(lessonId: string): Promise<void> {
   await run('readwrite', (store) => store.delete(lessonId));
 }

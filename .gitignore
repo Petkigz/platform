@@ -13,6 +13,10 @@ web/next-env.d.ts
 web/.env.local
 .env.local
 
+# Generated, versioned offline saved-lessons assets; built before Next dev/build.
+web/public/offline-downloads.js
+web/public/sw.js
+
 # TypeScript incremental build info
 *.tsbuildinfo
 

@@ -77,6 +77,8 @@ export async function run(ctx) {
 
   await test('sensitive RPCs are either scoped or unavailable to browser roles', async () => {
     const expected = [
+      ['anon', 'public.has_role(uuid,text)', true],
+      ['authenticated', 'public.has_role(uuid,text)', true],
       ['anon', 'public.refundable_amount(uuid)', false],
       ['authenticated', 'public.refundable_amount(uuid)', false],
       ['anon', 'public.has_declared_adult(uuid)', false],

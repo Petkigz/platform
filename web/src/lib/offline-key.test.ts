@@ -28,7 +28,7 @@ test('two saves on one device get two different keys', async () => {
   assert.notDeepEqual(a, b, 'one shared key would mean losing one save opens all of them');
 });
 
-test('a different secret gives a different key — that is how rotation revokes', async () => {
+test('a different secret changes the key derived for a newly requested save', async () => {
   const a = await deriveSaveKey(SECRET, SAVE);
   const b = await deriveSaveKey('b'.repeat(43), SAVE);
 
@@ -97,8 +97,10 @@ test('a missing row is a refusal, not an empty key', () => {
   assert.equal(decideKey({ id: '', expires_at: null }).ok, false);
 });
 
-test('a row with no expiry is answered on its other facts', () => {
-  assert.equal(decideKey({ id: SAVE, expires_at: null, removed_at: null }).ok, true);
+test('a row with no expiry cannot issue an unbounded offline key', () => {
+  const out = decideKey({ id: SAVE, expires_at: null, removed_at: null });
+  assert.equal(out.ok, false);
+  assert.equal(out.ok === false && out.reason, 'unreadable');
 });
 
 test('an unreadable expiry is refused rather than treated as no expiry', () => {

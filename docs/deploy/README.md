@@ -196,17 +196,43 @@ error.
 
 ### 1.3 Apply the migrations
 
-382 files in `supabase/migrations/`, ordered by filename — the 14-digit
+386 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is
-`20261281175000_api_routine_execute_boundaries.sql`, the committed review migration
-that removes inherited `PUBLIC EXECUTE` from public routines, restores the
-intentional API/RLS grants, and adds caller-scoped wrappers around learner progress
-and completion RPCs. For direct PostgREST verification, it was applied only to
-the connected non-production Supabase test project's default branch as migration
-version `20261281175000`. It is committed on the active review branch; it has not
-been applied to production or deployed. Do not promote it without separate approval.
-The preceding local migration is `20261281174000_refund_feature_gate.sql`:
+`20261281179000_api_role_context_compatibility.sql`; it preserves trusted SQL-owner
+calls to entitlement/share helpers while keeping browser-role lookups caller-scoped,
+and restores anon's access to the guarded `has_role` wrapper. Before it,
+`20261281178000_notification_email_only_enforcement.sql` suppresses new SMS
+messages and prevents legacy queued SMS rows from reaching the dispatcher.
+`20261281177000_notification_email_launch_scope.sql` clarifies the email-only flag
+purpose without changing its off value, and
+`20261281176000_signed_in_free_media_previews.sql` removes anonymous SELECT on
+lesson resources and keeps preview URLs behind sign-in. All four pending migrations
+passed the full local PGlite migration/test run (2,913 database checks); none has been
+applied to a hosted project. The latest committed and hosted-test-verified migration
+remains `20261281175000_api_routine_execute_boundaries.sql`, which removes inherited
+`PUBLIC EXECUTE` from public routines, restores intentional API/RLS grants and
+adds caller-scoped wrappers around learner progress and completion RPCs. It was
+applied only to the connected non-production Supabase test project's default
+branch as migration version `20261281175000`; it has not been applied to production
+or deployed. Do not promote any pending local migration without separate approval.
+A manual, test-only path for these four exact pending files is prepared in
+`.github/workflows/supabase-test-386.yml` and
+`scripts/hosted-migration-386.mjs`; it has **not** been dispatched. It has no
+push or pull-request trigger, pins the target to project ref
+`glhxtsgrhhvtbsnlxgxu`, requires an exact typed confirmation and the protected
+`ayahspring-test-migration-apply` environment, and refuses unless hosted history
+is exactly the 382-version prefix and the local chain/fingerprints match. Before
+applying, it compares the hosted schema, API-role grants, routine/policy
+fingerprints and launch-gate values to the local PGlite reference; rehearses the
+four existing SQL files in one transaction and rolls back; and requires the CLI
+dry-run to name exactly migrations 76000–79000 in order. It then applies the
+original timestamped files without rewriting history and checks all 386 versions,
+the resulting schema and grants, unchanged aggregate state, and five launch gates
+still `false`. Configure required reviewers **before** adding environment
+secrets/readiness variables or dispatching it. No hosted migration has been run
+or approved by this preparation step, and this workflow is not for production.
+The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
 off, but lets a provider settlement finish for a refund approved before the switch
@@ -224,16 +250,21 @@ and blocks submission of an empty draft. The earlier
 and supports external URLs.
 
 **Test-project migration state (last verified 2026-10-15):** the connected non-production Supabase
-test project `glhxtsgrhhvtbsnlxgxu` now records all 382 local migrations through
-`20261281175000_api_routine_execute_boundaries.sql`. Migration 382 was applied to
-its default `main` branch solely for direct PostgREST verification, and its
-migration-history version matches the local filename. It has not been applied to
-production and no deployment occurred. Before applying migration 381, the hosted
-history was verified to match the exact 380-file local prefix, and a guarded DDL
-rehearsal verified the expected function, triggers, grants and flag state before
-rolling back. A guarded transaction applied migration 381 and recorded its
-version/name and five statement entries. Post-apply source verification caught a
-comment-only formatting mismatch in the copied trigger function; a second guarded
+test project `glhxtsgrhhvtbsnlxgxu` records the committed migration prefix through
+`20261281175000_api_routine_execute_boundaries.sql`. The four newer local migrations,
+`20261281176000_signed_in_free_media_previews.sql`,
+`20261281177000_notification_email_launch_scope.sql`,
+`20261281178000_notification_email_only_enforcement.sql` and
+`20261281179000_api_role_context_compatibility.sql`, were only applied in the
+local PGlite harness; none was applied to the hosted test project or production.
+The last hosted-test migration was applied to the test project's default `main` branch
+solely for direct PostgREST verification, and its migration-history version matches
+the local filename. No production migration or deployment occurred. Before applying
+the preceding migration, the hosted history was verified to match its exact local
+prefix, and a guarded DDL rehearsal verified the expected function, triggers, grants
+and flag state before rolling back. A guarded transaction applied that migration and
+recorded its version/name and five statement entries. Post-apply source verification
+caught a comment-only formatting mismatch in the copied trigger function; a second guarded
 transaction restored the exact local function source and statement metadata
 without changing the migration version or history chain. The final hosted
 function-body hash matches the locally tested source, and history then contained
@@ -1576,8 +1607,13 @@ Generating the offline secret:
 openssl rand -base64 32
 ```
 
-Rotating it makes every saved lesson unreadable and every learner save once more,
-which is why it goes in before anybody saves anything.
+The secret issues each save's key, but the browser now caches that key wrapped
+with a non-extractable origin-local WebCrypto key. Rotating the server secret
+changes keys issued to future saves; it does **not** revoke cached keys on a
+disconnected device. Existing local saves may remain playable until their
+30-day expiry or the device reconnects and receives an authorization refusal.
+Do not treat secret rotation as emergency revocation, and decide a rotation and
+recovery procedure before enabling offline saves.
 
 ### 4.2 Deploy
 

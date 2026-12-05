@@ -275,7 +275,7 @@ export default async function LearnPage() {
           <Link href="/saved">
             {savedCount > 0 ? t('learn.savedCount', { count: num(savedCount) }) : t('learn.saved')}
           </Link>
-          <Link href="/downloads">{t('learn.onDevice')}</Link>
+          <a href="/downloads">{t('learn.onDevice')}</a>
           {/* Remains reachable when the assistant flag is off, like saved courses. */}
           <Link href="/learn/ask">{t('learn.ask')}</Link>
           {(studentBoardOn || teacherBoardOn) && <Link href="/discuss">{t('board.title')}</Link>}

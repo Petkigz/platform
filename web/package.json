@@ -7,8 +7,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "next dev -H 0.0.0.0 -p 3000",
-    "build": "next build",
+    "build:offline-shell": "node --experimental-strip-types ../scripts/build-offline-shell.mjs",
+    "dev": "npm run build:offline-shell && next dev -H 0.0.0.0 -p 3000",
+    "build": "npm run build:offline-shell && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint src",

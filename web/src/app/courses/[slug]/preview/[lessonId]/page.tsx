@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { cookies, headers } from 'next/headers';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { isFlagEnabled } from '@/lib/flags';
@@ -36,6 +36,8 @@ export default async function PublicLessonPreview({
   const slug = slugFromAddress(segment);
   if (!/^[0-9a-f-]{36}$/i.test(lessonId)) notFound();
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect(`/sign-in?next=${encodeURIComponent(`/courses/${slug}/preview/${lessonId}`)}`);
 
   if (!(await isFlagEnabled(supabase, 'learning.previews').catch(() => false))) notFound();
 

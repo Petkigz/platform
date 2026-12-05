@@ -36,70 +36,42 @@ export function accountEmailChangeAvailability(
 export type AccountEmailChangeProblem =
   | 'password_required'
   | 'email_invalid'
-  | 'email_same'
-  | 'password_unverified'
-  | 'request_failed';
+  | 'email_same';
 
-export type AccountEmailChangeOutcome =
+export type AccountEmailChangeValidation =
   | { ok: true; email: string }
   | { ok: false; code: AccountEmailChangeProblem };
-
-export type AccountEmailChangeCalls = {
-  /** Reauthenticate the signed-in person with their existing email and password. */
-  verifyCurrentPassword: (
-    currentEmail: string,
-    currentPassword: string,
-  ) => Promise<{ authenticated: boolean; error: unknown | null }>;
-  /** Supabase sends the verification message; the address changes only after its confirmation. */
-  updateEmail: (
-    newEmail: string,
-    emailRedirectTo: string,
-  ) => Promise<{ error: unknown | null }>;
-};
 
 export type AccountEmailChangeInput = {
   currentEmail: string;
   currentPassword: string;
   newEmail: string;
-  origin: string;
 };
 
 const EMAIL_MAX = 320;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 
+/** Validate request data before the server asks Auth to reauthenticate. */
+export function validateAccountEmailChange(
+  input: AccountEmailChangeInput,
+): AccountEmailChangeValidation {
+  if (input.currentPassword.length === 0 || input.currentPassword.length > 1024) {
+    return { ok: false, code: 'password_required' };
+  }
+
+  const email = input.newEmail.trim();
+  if (email.length > EMAIL_MAX || !EMAIL_SHAPE.test(email)) {
+    return { ok: false, code: 'email_invalid' };
+  }
+  if (email.toLowerCase() === input.currentEmail.trim().toLowerCase()) {
+    return { ok: false, code: 'email_same' };
+  }
+  return { ok: true, email };
+}
+
 /** A safe, same-site destination for Supabase's PKCE email-change link. */
 export function accountEmailChangeRedirectUrl(origin: string): string {
   return oauthRedirectUrl(origin, '/account');
-}
-
-/**
- * Verify the current password before sending the new email to Supabase Auth.
- *
- * The order is intentional: a password failure or a locally invalid address
- * never reaches `updateUser`. Provider error text is not returned to the page.
- */
-export async function submitAccountEmailChange(
-  calls: AccountEmailChangeCalls,
-  input: AccountEmailChangeInput,
-): Promise<AccountEmailChangeOutcome> {
-  if (input.currentPassword.length === 0) return { ok: false, code: 'password_required' };
-
-  const newEmail = input.newEmail.trim();
-  if (newEmail.length > EMAIL_MAX || !EMAIL_SHAPE.test(newEmail)) {
-    return { ok: false, code: 'email_invalid' };
-  }
-  if (newEmail.toLowerCase() === input.currentEmail.trim().toLowerCase()) {
-    return { ok: false, code: 'email_same' };
-  }
-
-  const verification = await calls.verifyCurrentPassword(input.currentEmail, input.currentPassword);
-  if (verification.error || !verification.authenticated) {
-    return { ok: false, code: 'password_unverified' };
-  }
-
-  const { error } = await calls.updateEmail(newEmail, accountEmailChangeRedirectUrl(input.origin));
-  if (error) return { ok: false, code: 'request_failed' };
-  return { ok: true, email: newEmail };
 }
 
 /** This opt-in is set only after Auth confirmation and old-address notices are verified. */

@@ -6,8 +6,10 @@ import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { isFlagEnabled } from '@/lib/flags';
 import { LOCALE_COOKIE, chooseLocale, languageShownFor, translator } from '@/lib/i18n';
-import { DownloadsList, type DownloadsWords } from './downloads-list';
+import { OnlineDownloadsList } from './online-downloads-list';
+import { type DownloadsWords } from './downloads-list';
 import { OfflineDevices, type DeviceWords } from './offline-devices';
+import { OfflineShellRegistration } from './offline-shell-registration';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,8 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Lessons saved to this device.
  *
- * The files are stored on the device, but this server-rendered page and the
- * key request currently need a connection. This is not full offline playback.
+ * The files and wrapped playback keys are stored on the device. This page is
+ * still server-rendered; when online, a keyless status request refreshes access.
+ * Playback can use the cached key offline, but the local clock/storage and
+ * disconnected-device revocation limits mean this is not yet verified support.
  *
  * **In the reader's language** since 2026-11-27 (`messages/downloads.ts`).
  * Nearly everything here is said by the browser, about a list only the
@@ -116,7 +120,7 @@ export default async function DownloadsPage() {
       {offlineOn === false && <div className="notice warn">{t('downloads.paused')}</div>}
 
       <section className="card">
-        <DownloadsList locale={shown.code} words={listWords} />
+        <OnlineDownloadsList locale={shown.code} words={listWords} />
       </section>
 
       <OfflineDevices locale={shown.code} words={deviceWords} />
@@ -128,6 +132,7 @@ export default async function DownloadsPage() {
       <p style={{ marginTop: '1.5rem' }}>
         <Link href="/learn">{t('downloads.back')}</Link>
       </p>
+      <OfflineShellRegistration enabled={offlineOn === true} />
     </div>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
 import { removeSavedWithConfirmation } from '@/lib/offline-removal';
 import { daysRemaining, listSaved, openSavedLesson, removeStored, type SavedLesson } from '@/lib/offline';
 import { OfflineVaultError } from '@/lib/offline-vault';
@@ -48,11 +47,11 @@ export type DownloadsWords = {
  * or they do not exist, and the server's book is only what *should* be here. When
  * the two disagree the local list wins, because it is what will actually play.
  *
- * Until now this page listed saves and could not open one. The bytes were there
- * and unreachable, which made "saved for offline" a promise the product did not
- * keep. Playing goes through `openSavedLesson()`, which asks the server for the
- * key each time — so a lapsed save fails here with the server's sentence rather
- * than playing from a stale file.
+ * Playback goes through `openSavedLesson()`: the browser unwraps its cached
+ * per-save key locally, checks the saved expiry and clock, and refreshes access
+ * with a separate keyless request when it can reach the server. A disconnected
+ * device cannot learn about a revocation until it reconnects; the local clock
+ * and storage are not tamper-proof.
  *
  * The player is inside the page, not a new tab and not a download: the decrypted
  * blob exists in memory for as long as the player is open and is revoked when it
@@ -68,7 +67,14 @@ export type DownloadsWords = {
  * there is no signed-out branch: a session that ended since is a removal the
  * server did not confirm, and is said as that.
  */
-export function DownloadsList({ locale, words }: { locale: LocaleCode; words: DownloadsWords }) {
+type DownloadsListProps = {
+  locale: LocaleCode;
+  words: DownloadsWords;
+  /** Omitted in the offline shell: a disconnected device cannot confirm server-side removal. */
+  onForget?: (downloadId: string) => PromiseLike<{ data: unknown; error: unknown }>;
+};
+
+export function DownloadsList({ locale, words, onForget }: DownloadsListProps) {
   const [saved, setSaved] = useState<SavedLesson[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -117,13 +123,13 @@ export function DownloadsList({ locale, words }: { locale: LocaleCode; words: Do
   }
 
   async function forget(lesson: SavedLesson) {
+    if (!onForget) return;
     setBusy(lesson.lessonId);
     setPlayError(null);
     try {
-      const supabase = createClient();
       const result = await removeSavedWithConfirmation(
         lesson.downloadId,
-        () => supabase.rpc('forget_offline_lesson', { p_download_id: lesson.downloadId }),
+        () => onForget(lesson.downloadId),
         () => removeStored(lesson.lessonId),
       );
       if (!result.ok) { setPlayError(result.reason === 'local' ? words.removeLocalFailed : words.removeUnconfirmed); return; }
@@ -202,7 +208,7 @@ export function DownloadsList({ locale, words }: { locale: LocaleCode; words: Do
                 {!lesson.lapsed && (
                   <>
                     {' · '}
-                    {fill(words.daysLeft, { days: formatNumber(locale, Math.max(1, daysRemaining(lesson.expiresAt))) })}
+                    {fill(words.daysLeft, { days: formatNumber(locale, Math.max(1, daysRemaining(lesson.expiresAt, lesson.trustedNow ? new Date(lesson.trustedNow) : new Date()))) })}
                   </>
                 )}
                 {' · '}
@@ -229,14 +235,18 @@ export function DownloadsList({ locale, words }: { locale: LocaleCode; words: Do
               >
                 {busy === lesson.lessonId ? words.opening : words.play}
               </button>{' '}
-              <button
-                type="button"
-                className="btn ghost tiny"
-                disabled={busy === lesson.lessonId}
-                onClick={() => void forget(lesson)}
-              >
-                {busy === lesson.lessonId ? words.removing : words.remove}
-              </button>{' '}
+              {onForget && (
+                <>
+                  <button
+                    type="button"
+                    className="btn ghost tiny"
+                    disabled={busy === lesson.lessonId}
+                    onClick={() => void forget(lesson)}
+                  >
+                    {busy === lesson.lessonId ? words.removing : words.remove}
+                  </button>{' '}
+                </>
+              )}
               <button type="button" className="btn ghost tiny" disabled={busy === lesson.lessonId} onClick={() => void removeLocalOnly(lesson)}>
                 {words.removeLocal}
               </button>

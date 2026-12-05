@@ -532,6 +532,18 @@ export async function run(ctx) {
       'the storage control was switched or re-gated while its sentence was fixed');
   });
 
+  await test('notification delivery is explicitly email-only and remains off', async () => {
+    const row = (await q(
+      `select value_text, description, preconditions
+         from public.platform_settings where key = 'delivery.notifications'`,
+    )).rows[0];
+    assert(row.value_text === 'false', 'the migration enabled outbound notifications');
+    assert(/outbound email delivery only/i.test(row.description), 'the flag still implies SMS or push delivery');
+    assert(/SMS and push are not part of this launch/i.test(row.preconditions), 'the launch boundary is missing');
+    assert(/CRON_SECRET/.test(row.preconditions) && /scheduler/i.test(row.preconditions),
+      'the enablement checklist omits the secret or scheduler');
+  });
+
   await test('setting_bool stays readable by everyone', async () => {
     // The app gates features for ordinary users too, so the accessor has to
     // work even though the table is not readable. This is why there is a

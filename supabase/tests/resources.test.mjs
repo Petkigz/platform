@@ -309,7 +309,7 @@ export async function run(ctx) {
     assert(rows.rows[1].resource_type === 'document');
   });
 
-  await test('preview access and public resources are both controlled by learning.previews', async () => {
+  await test('free-preview resources require sign-in and remain controlled by learning.previews', async () => {
     const { lesson, section, version } = await authored({ preview: true });
     const nonPreviewLesson = await newLesson(section, { position: 2, title: 'Enrolled lesson' });
     await addResource(teacher, lesson, {
@@ -354,7 +354,7 @@ export async function run(ctx) {
         'select public.can_access_lesson($1,$2) as allowed', [learnerId, lesson])).allowed;
       const canNonPreview = (await scalar(
         'select public.can_access_lesson($1,$2) as allowed', [learnerId, nonPreviewLesson])).allowed;
-      assert(anonOn === 1 && anonNonPreview === 0 && learnerOn === 1 && canOn === true && canNonPreview === false,
+      assert(anonOn === 0 && anonNonPreview === 0 && learnerOn === 1 && canOn === true && canNonPreview === false,
         `flag-on exposure: anon=${anonOn}, nonpreview=${anonNonPreview}, learner=${learnerOn}, access=${canOn}, nonpreviewAccess=${canNonPreview}`);
     } finally {
       await q(`update public.platform_settings set value_text=$1 where key='learning.previews'`, [original]);
@@ -364,6 +364,31 @@ export async function run(ctx) {
   // -------------------------------------------------------------------
   console.log('\nAudit trail');
   // -------------------------------------------------------------------
+
+  await test('the SQL anon role has neither a table grant nor a readable free-preview resource', async () => {
+    const { lesson } = await authored({ preview: true });
+    await addResource(teacher, lesson, {
+      name: 'Private before sign-in',
+      access: 'public_preview',
+      url: 'https://cdn.example.com/private-before-sign-in.mp4',
+    });
+
+    assert(!(await scalar(
+      `select has_table_privilege('anon', 'public.lesson_resources', 'select') as allowed`,
+    )).allowed, 'anon inherited SELECT on lesson_resources');
+
+    await q('begin');
+    await q(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify({ role: 'anon' })]);
+    await q('set local role anon');
+    try {
+      await rejects(
+        () => q('select external_url from public.lesson_resources where lesson_id = $1', [lesson]),
+        /permission denied for table lesson_resources/i,
+      );
+    } finally {
+      await q('rollback');
+    }
+  });
 
   await test('attaching content is audited', async () => {
     const { lesson } = await authored();

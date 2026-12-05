@@ -6,45 +6,82 @@ for context; the counts in that historical log are snapshots from their dates.
 ## Current status
 
 D9 is complete: the acceptance baseline is at least one teacher and at least
-one course, while the broader pilot requires at least two teachers and at least
-two courses.
-Success includes one complete learner journey and a successful sandbox checkout;
-live-money collection remains gated. The active roadmap item is now the local
-security, privacy and performance review. `npm audit` found no vulnerabilities;
-after the account email-change work, the full web suite passed 3,099/3,099, and
-repository checks, lint, typecheck and production build passed. A fresh root
-`npm test` run timed out after 20 minutes in `test:db` without reporting a failed
-assertion, so that aggregate rerun remains incomplete. Baseline response headers
-now include `X-Content-Type-Options`, `Referrer-Policy` and host-only HSTS (one
-year, no subdomain/preload scope); no CSP or frame policy is set. A read-only
-Supabase Auth metadata check confirmed secure email change is enabled but the
-old-address notification is disabled, no custom SMTP host is configured, and
-Google OIDC has `skip_nonce_check` enabled. Decision (2026-10-15): email changes require server/Auth-enforced reauthentication; the current client-only password check does not satisfy it. The gate remains off and `ACCOUNT_EMAIL_CHANGE_READY` stays `0`. The same Auth snapshot says password updates require neither the
-current password nor reauthentication, and allows six-character passwords while
-the signup form asks for eight; `/account/password` calls `updateUser` directly.
-Review the provider policy and recovery-link compatibility before enabling
-stronger settings. A hosted catalog snapshot found 195 public tables with RLS enabled,
-including 40 with no explicit policies (default-deny); three of those retain
-`authenticated` table grants, so direct PostgREST role checks are still needed.
-The hosted routine ACL check is a higher-priority privacy concern: of 842
-public-schema routines, 135 retain `EXECUTE` for `PUBLIC`, including 60
-`SECURITY DEFINER` routines. PostgreSQL confirms `anon` and `authenticated` can
-call functions such as `enrolment_progress_summary(uuid)`, `is_family_owner`,
-and `can_access_course_version`; the progress helper returns enrolment totals
-without a caller check, and the entitlement helper accepts an arbitrary learner
-ID. This is a confirmed overly broad function grant and a likely privacy
-exposure, but no PostgREST request or row data was used, so exploitability and
-actual disclosure are not yet verified. The local default-grants migration
-revokes grants from the named API roles but does not close `PUBLIC` grants.
-Prioritise a reviewed allowlist/revoke migration and API-role regression tests;
-do not call the hosted review complete. Vercel exposes no projects to this
-connection, so deployed headers could not be inspected. Browser paths and a
-local Chromium binary are unavailable here. The production build emitted 77
-static pages; its 121 client JS chunks total 2.27 MB raw / 696 KB gzipped (sum
-of individually compressed chunks, not a per-route download budget). Server SSR
-chunks total 18.44 MB raw, including a 13.76 MB locale-catalogue chunk. These
-are bundle-size signals only, not browser latency or realistic load results.
+one course; the broader pilot requires at least two teachers and at least two
+courses. Success includes one complete learner journey and a successful sandbox
+checkout; live-money collection remains gated.
 
+The active work is the five roadmap areas named in the 2026-10-15 launch-scope
+decision: notifications/reminders, offline learning, account settings, media
+storage/video, and dated cohorts/marked assignments. This local pass adds a
+signed-in boundary for free-preview resources and server/Auth password
+reauthentication for email changes; it also caches the offline playback key and
+enforces the email-only outbox scope. Email-change/free-preview tests passed
+10/10; `DB_SUITES=resources` passed 18/18 including a direct SQL `anon` role
+check; and the combined local flags/offline/delivery/messages selection passed
+87/87. The full web suite passed 3,125/3,125, including an in-memory Cache API/network
+harness that bundles the actual offline worker and covers install/activate, exact
+asset precache, online-navigation non-caching, rejected-fetch fallback marking,
+API pass-through, direct-asset handling and sign-out cleanup. New lifecycle tests
+also verify false/unreadable-flag cleanup, preserve unrelated root workers, and
+continue cache-removal attempts when worker APIs or individual cache deletions fail. The complete local
+DB suite first exposed 14 caller-scope/execute-boundary regressions; migration
+`20261281179000_api_role_context_compatibility.sql` restored trusted SQL-owner
+context while keeping API callers scoped. The affected DB selections passed
+143/143, then the full DB suite passed 2,913/2,913 across 191 suites. Typecheck,
+lint, repository checks, `git diff --check`, the platform grant checker and
+production build passed on the 386-migration tree.
+
+Follow-up decisions and the latest read-only checks: the owner selected a
+manual, test-project-only path for migrations 76000–79000. A protected,
+version-preserving workflow is prepared in `.github/workflows/supabase-test-386.yml`
+with its guarded runner and tests; it has not been dispatched, and no hosted
+migration was applied. A read-only Supabase query confirmed
+`delivery.notifications`, `learning.offline`, `learning.assignments`,
+`learning.cohorts` and `learning.previews` are all `false`; none was changed.
+The owner says notification-provider setup is still needed. Android Chrome is
+the chosen offline-test target, but exact device/OS/browser versions and hands-on
+results are still outstanding. The Vercel project listing remains empty; the
+owner plans to reconnect the owning account/team. The owner explicitly deferred the safeguarding owner/escalation path and
+ffmpeg-worker host/budget; assignments and cohorts stay off, and no worker is
+to be deployed. The Android target is a physical device with current stable
+Chrome when testing can be arranged; its model, OS/browser versions and results
+remain outstanding. The owner requested safe steps for rotating the exposed
+Google OAuth secret; rotation remains unverified and no secret value is recorded.
+The new runner's safety tests passed 9/9, its relevant database regression
+selection passed 83/83, and `npm run check:repo` plus `git diff --check` passed.
+No deployment, provider setting, credential, feature flag or production data
+was changed.
+
+The other launch gates remain closed. `delivery.notifications` is email-only; the in-app centre is separate, SMS and
+push are out, and migration 780 suppresses new SMS and excludes legacy SMS from
+worker claims. The flag stays off pending provider/sender, protected secret,
+worker, scheduler and end-to-end checks. Offline playback now caches the per-save key wrapped under a
+non-extractable browser-local key, so playback does not request the key from the
+server; an online status-only check refreshes access without returning a key.
+Fake IndexedDB tests cover offline opening, expiry, clock rollback, server-side
+revocation response and local deletion. This is not yet verified in target
+browsers/devices: a disconnected device cannot learn about revocation, local
+storage and clocks are not tamper-proof, and `/downloads` itself is
+server-rendered. Keep `learning.offline` off until browser/expiry/revocation and
+secure `OFFLINE_VAULT_SECRET` checks are complete; the ordered device-test matrix and workspace blockers are in [`docs/offline-learning-roadmap.md`](docs/offline-learning-roadmap.md). `/account` continues to
+collect only display name, preferred language and time zone; email changes stay
+behind `ACCOUNT_EMAIL_CHANGE_READY=0` because old-address notification, delivery
+to both addresses and the deployed callback are unverified. R2 remains selected,
+but real credentials, bucket/CORS and first-party delivery are unverified; the
+ffmpeg worker remains deferred until an approved host and budget exist. The local
+ClamAV adapter is limited to 25 MiB and owner-triggered quarantine inspection; it
+is not connected to upload or access gates. Assignments and cohorts remain off
+until every upload path is scanned fail-closed and safeguarding/hosting
+prerequisites are verified. No flags, providers, production data or deployments
+were changed. Read-only connected checks reconfirmed hosted migration history
+through `20261281175000`; migrations 760–790 remain local, and Vercel lists no
+projects. Supabase Auth metadata still shows secure email change enabled but
+old-address notifications off, no SMTP host, Google nonce checking skipped, and
+password updates without current-password or reauthentication requirements. The
+Auth-config response also returned a Google OAuth secret unredacted; its value
+is not recorded here. Rotate it through the secure Supabase and Google Cloud
+controls. Full hosted Auth/PostgREST and deployed-browser behavior remain
+unverified.
 Learning paths, source provenance, public teacher profiles, gated lesson
 previews, course-version copying, draft curriculum editing/removal, teacher
 assessment authoring and per-learner subscription removal are implemented.
@@ -787,11 +824,11 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 382 migrations and 191 suites, including the committed API-routine EXECUTE-boundary review migration, `20261281175000_api_routine_execute_boundaries.sql`.** The focused regression selection passed 305/305; `scripts/platform-grants-check.mjs` passed with 1,243 privileges and no difference under modeled platform defaults; and `npm run check:repo` passed. The migration was applied only to the connected non-production Supabase test project's default branch as version `20261281175000` for direct PostgREST verification; no production migration or deployment occurred. Anonymous PostgREST calls returned HTTP 200 for `can_access_lesson_now` and `setting_bool`, and HTTP 401/SQLSTATE 42501 for `has_declared_adult`, `refundable_amount`, `translation_review_queue`, `can_access_course_version`, `can_access_lesson`, `enrolment_progress_summary`, `evaluate_completion`, and `my_adult_declaration`. Authenticated caller-scoped behavior remains covered by the SQL role-context regression tests; signed-in REST and cross-user-ID probes remain unverified because the connected Supabase tools do not expose a safe Auth Admin user-creation flow, and public signup requires email confirmation. A fresh anonymous `translation_review_queue()` probe returned HTTP 401/SQLSTATE 42501, matching its live ACL: anon has no effective `EXECUTE` grant (the routine is granted to `authenticated` and `service_role`). The earlier report that SQL showed anon `EXECUTE` was stale; the original probe responses were removed during test-fixture cleanup, so this fresh probe replaces them. The temporary publishable API key and the fresh response record were deleted. The earlier draft edit/remove database suite passed 5/5; a targeted ten-suite curriculum run passed 114/114, and the curriculum unit suite passed 15/15. The subscription verification passed 38 focused database checks and 26/26 web tests; migration 380 was applied and verified on the Supabase test project through protected workflow `47311592032`. Refund-gate verification in this continuation: `DB_SUITES='refunds' node supabase/tests/run.mjs` passed 35/35, and the full local database suite passed 2,904/2,904; focused refund/order-outcome web tests passed 73/73 and `scripts/orders-route-smoke.mjs` passed with synthetic services. The full web package suite passed 3,088/3,088; web lint, typecheck and `npm run check:repo` also passed. The connected test-project history now has 382 entries through `20261281175000_api_routine_execute_boundaries.sql`, matching the local chain. Before that, a guarded live insert check confirmed the disabled refund-writer refusal and left no row. `commerce.refunds` remains false. Production and Vercel were untouched. Hosted Auth/RLS beyond these aggregate SQL checks, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified. D9 is complete. For the active security/privacy/performance review, `npm audit --audit-level=moderate` found 0 vulnerabilities; the full `npm test` suite passed; and after the header change, focused security-header tests passed 2/2, typecheck and production build passed. Repository checks and `git diff --check` also passed. No production Supabase migration or Vercel deployment occurred; the test project was used only for this API-boundary migration and anonymous RPC probes. No live provider, responsive browser sweep or realistic load test was run; the browser sweep variables are unset.
+Verification: **The current tree has 386 migrations and 191 suites.** Focused email-change/free-preview tests passed 10/10; `DB_SUITES=resources` passed 18/18 including a direct SQL `anon` permission check; the combined `flags,offline download,offline saves,delivery contract,messages` DB selection passed 87/87; and the affected API-helper selections passed 143/143. The complete local DB suite passed 2,913/2,913 across 191 suites after migration `20261281179000_api_role_context_compatibility.sql` fixed the 14 regressions found by its first full run. The cohort/assignment/coursework selection passed 175/175, and the notification/messaging selection passed 66/66. Offline clock/key-storage tests are included in the full web suite, which passed 3,113/3,113. Typecheck, lint, `npm run check:repo`, `git diff --check`, `scripts/platform-grants-check.mjs` and the production build passed. The grant checker found 1,243 privileges, identical with and without modeled platform defaults. The four latest migrations—`20261281176000_signed_in_free_media_previews.sql`, `20261281177000_notification_email_launch_scope.sql`, `20261281178000_notification_email_only_enforcement.sql` and `20261281179000_api_role_context_compatibility.sql`—were tested locally only; none was applied to a hosted project. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. No hosted flags, provider settings, production data or deployments changed; local test harness toggles were restored. The separate hosted Auth/PostgREST and Vercel reviews remain outside this five-area pass.
 
 ## Today's sentence
 
-D9 is complete with a baseline of at least one teacher and at least one course, and a broader-pilot minimum of at least two teachers and at least two courses; the active task is the local security, privacy and performance review. Dependency and full-suite checks are green, baseline security headers are covered by focused tests, and hosted/load verification remains open.
+D9 is complete with a baseline of at least one teacher and at least one course, and a broader-pilot minimum of at least two teachers and at least two courses; the active task is local implementation and verification across the five 2026-10-15 launch-scope areas. Preview-resource sign-in and server-side email reauthentication are implemented locally; notifications, offline playback, storage scanning and safeguarding gates remain closed pending their stated external and technical prerequisites.
 
 ## Half-built, and what each piece is waiting on
 
@@ -809,7 +846,7 @@ Read it with `FLAGS.md` (the state and preconditions of each flag) and
 |---|---|---|---|
 | **Media ingest** (D8 = R2) | `media_assets` register with a pending/available/quarantined/deleted state machine and four writer functions; SigV4 signing in `web/src/lib/media-r2.ts`, pinned against AWS's published vector; `POST /api/media` `request_upload` + `confirm_upload`; multipart upload for a file too big for one presigned PUT (`lib/media-multipart.ts` on the server, `lib/multipart-upload.ts` in the browser, four more actions on the same route); `resume_upload`, which finds the caller's own `pending` row by checksum and size and reads back from the bucket the parts storage already holds, so a closed tab costs one part rather than the file; `abandon_media_upload()` and the `/admin/media` panel that reaches it, which is the only place an upload nobody finished can be seen; R2 variables documented in `web/.env.example` | Any R2 credential in this environment, so nothing has been exercised against a real bucket; the bucket's CORS rule, which multipart needs and single-PUT did not | **Nothing** that is a design question. R2 is chosen; when credentials are issued the masters bucket must allow `PUT` from the app's origin and expose `ETag`. The bucket names, the token scope and the CORS JSON are written out in `docs/deploy/README.md` step 5 |
 | **Media delivery** | The application path is implemented and contract-tested: `media_renditions` has a closed profile vocabulary and derived object keys; the transcode worker (`web/src/worker/transcode-worker.ts`, decisions in `lib/transcode.ts`, gated by `delivery.transcode`) checks the master's SHA-256 before encoding; `/api/media/playback` and `/api/media/download` sign short-lived rendition URLs under the database's access predicate; the lesson page has a player with a quality selector and poster; `/teach/media` uploads directly to R2 with a browser-computed checksum; `verify` on `/admin/media` checks the stored object before confirming it; and `retry_media_rendition()` requeues a failed copy on a written reason. None of the first-party byte path has been verified against a real R2 bucket or deployed worker yet | A host to run the worker on with ffmpeg, R2 credentials and a staff account for it, and enforcement of the sign-in requirement for free previews (decision 2026-10-15: signed-out previews are out of scope) | **Decision (2026-10-15):** signed-out free previews are out of scope. What remains is infrastructure and verification: `docs/deploy/README.md` step 6 covers ffmpeg, the worker's staff account and the service unit |
-| **Offline download** | The saved-copy path is implemented but not fully offline: `/downloads` reads local storage, but playback still fetches its key from the server; `learning.offline_max_devices` (3) and `learning.offline_expiry_days` (30) are settings; only a Plus plan grants `offline_downloads`, and `lesson_download_standing()` explains refusal by reasoning order (signed out → feature off → not entitled → needs Plus → no media → allowed); 11 tests | True offline playback and a mobile-shell-only file boundary; the browser build can expose files to the operating system | **Decision (2026-10-15):** true offline playback is required. Design and test offline key caching, expiry/revocation, device-clock handling, and erasure evidence; do not enable or claim full offline playback until verified and `OFFLINE_VAULT_SECRET` is configured securely |
+| **Offline download** | Plus-only saves, three-device cap and 30-day expiry remain database-enforced. At save time the server issues a per-save key, the browser stores media ciphertext plus the key wrapped by a non-extractable origin-local WebCrypto key, and playback unwraps locally without a key request. Online opens make a separate status-only authorization check; offline opens use the saved lease and a 5-minute-tolerant high-water clock, refusing material rollback. Fake IndexedDB tests cover offline opening, expiry, online revocation refusal, local erasure order and legacy-store cleanup; SQL tests cover entitlement/device/save revocation. A separately bundled static shell is pre-cached by a service worker registered only from authenticated `/downloads` when the flag reads true; only a failed same-origin `/downloads` navigation falls back, never personalized HTML, API/session responses or media. Sign-out and an online false/unreadable flag clear the shell and unregister the worker; focused tests cover those boundaries | Physical target-browser/device support for this new shell; no tamper-proof local clock/storage, and a disconnected device cannot learn of a server revocation until it reconnects. Confirm server-side erasure acknowledgement semantics; current client deletion is only locally verified | **Decision (2026-10-15):** true offline playback is required. The local key path is implemented and unit-tested but is not full verified support. Keep `learning.offline` off until real browser/device, 30-day expiry/revocation, clock, erasure/evidence and secure `OFFLINE_VAULT_SECRET` checks pass |
 | **Upload cost control** | A per-file ceiling of 8 GiB that the browser can now actually reach: `lib/digest.ts` hashes a slice at a time so the checksum does not cap the size, and above 32 MiB `lib/multipart-upload.ts` sends 16 MiB parts so the transport does not either — a failed part is retried rather than the file restarted. **The cumulative quota exists too**: `media.upload_quota_gb_per_teacher` is 50 GB of master bytes, `media_upload_allowance()` answers whether one more upload fits, `my_media_storage()` reports what an account already holds, and `/api/media` refuses a `request_upload` or `initiate_multipart` that would not fit, naming the space left | A spend alert. Resuming needs the same file to be chosen again, because the checksum is what recognises it, so a half-sent file cannot be finished from the library without it; and an unfinished upload whose key was not derived from an asset can be listed but not ended, since the audit trail would have nothing to point at | **Switch:** `platform.cost_controls` ships off, so every upload passes today. The quota policy itself is decided — note that `register_media_upload()` is open to **any signed-in user**, not only teachers, because learners attach files to assignment submissions through the same table, so the setting is a quota per person rather than a role check |
 | **Assignments** (`learning.assignments`) | Task authoring, self-paced and cohort deadlines, one private submission per learner, drafts and hand-in, marking with immutable feedback, a revision loop with an append-only snapshot, and **file hand-ins**: register → presigned PUT → server-verified confirm, attach in the same transaction, listed by name for the household and the course author, opened through a redirect that re-checks permission — with the type and size ceilings checked before a byte moves, and a separate `coursework` file kind no lesson can point at. **Retention is a clock** (`20261281010000`): a year after the later of the class ending and the hand-in, thirty days after an erased learning record where that is sooner, tombstoned at once when the submission goes, with a written hold as the only thing that stops it. **And a review is a record** (`20261281011000`): append-only, staff or the marker only, never the household, a concern carrying a sentence, and `/admin/coursework` showing what nobody has looked at without gating anything; 20 database tests, 13 web tests, 12 on the clock, 15 on the review | Automatic scanning of every upload before access (now a requirement); school-wide retention rules beyond the children's policy | **Decision (2026-10-15):** scan every uploaded file before access; flagged files stay held for manual review. Before rollout, integrate and test the real scanner/storage path, define fail-closed handling for unavailable or indeterminate scans, name the safeguarding lead, and document access/escalation. Both flags remain off; the same rule holds `learning.cohorts` |
 | **Cohorts** | Tables, exact-version pinning, opt-in join/leave, capacity serialisation, family opt-in for children, counts on the manager and, since row 32, names and progress on the class page for the teacher who opened it, teacher manager, learner join/leave, the teacher-set `join_closes_at` window, how full each class is on the course page a joiner reads it from (`cohort_places()`, counts only — the roster stays behind `can_read_cohort_member()`), and the teacher's control over the published number (`set_cohort_capacity()`, never below the learners already in the class) | Nothing structural | Automatic pre-access scanning plus the same safeguarding review and escalation policy. `learning.cohorts` ships `false` and stays off until the scanner and process are verified. |

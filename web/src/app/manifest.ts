@@ -3,11 +3,13 @@ import type { MetadataRoute } from 'next';
 /**
  * What Android and Chrome read when someone adds the site to a home screen.
  *
- * There is no service worker, so this deliberately does **not** claim to work
- * offline: `display: 'standalone'` opens the site without browser chrome, and
- * without a connection it shows the browser's own offline page rather than a
- * cached application. A manifest that promised offline would be the same kind of
- * claim the About page had to have removed.
+ * The app has one narrow service-worker fallback: when `learning.offline` is
+ * enabled on an authenticated `/downloads` visit, a generic local shell is
+ * cached and used only if a later `/downloads` navigation cannot reach the
+ * server. No other route or app-shell assets are claimed to work offline;
+ * `display: 'standalone'` alone still opens the browser's offline page without
+ * a connection. A manifest that promised general offline support would be the
+ * same kind of claim the About page had to have removed.
  *
  * The colours are the design tokens, repeated here because a manifest is JSON
  * consumed by the operating system, not CSS.

@@ -8,16 +8,21 @@
  *
  * Two things follow, and this module is both of them.
  *
- * **A saved lesson is encrypted at rest.** AES-256-GCM with a key derived, per
- * save, from a secret that never leaves the server. What lands in IndexedDB is
- * ciphertext, so a shared laptop, a "copy this folder" instruction or a curious
- * flatmate with devtools finds nothing playable. The key is minted only while the
- * save is live and the plan is still entitled, so a lapsed save is unreadable
- * *after* the client stops holding the key.
+ * **A saved lesson is encrypted at rest.** AES-256-GCM with a per-save key
+ * issued by the server after checking the booking and entitlement. The media
+ * ciphertext and that key (wrapped with a non-extractable origin-local
+ * WebCrypto key) are kept in IndexedDB. This allows offline playback without a
+ * server key fetch, but the browser storage and its clock are not tamper-proof.
+ * Online playback checks current access without returning the key; a device
+ * disconnected during revocation may keep playing until its saved lease expires
+ * or it reconnects. The app refuses an expired local lease, but old ciphertext
+ * is not physically erased until the local record is removed or an online
+ * check confirms expiry/revocation.
  *
- * **This is not DRM, and the file does not pretend it is.** A person who keeps
- * the key they were given can keep playing their copy; no browser technology
- * prevents that. What is achieved is narrower and worth stating plainly: the app stores the saved copy as ciphertext and checks access before opening it. Any stronger claim would be false.
+ * **This is not DRM, and the file does not pretend it is.** A person who can
+ * control this browser can use or copy a key the app can use. The narrower
+ * guarantee is that the app stores ciphertext and applies expiry/access checks
+ * through its own playback path. Any stronger claim would be false.
  *
  * The envelope is a fixed header plus GCM output:
  *

@@ -2,14 +2,16 @@
  * The key a saved lesson is sealed with, and who is allowed to be given it.
  *
  * Per save, not per account: the input is the save's id, so two lessons on the
- * same device are sealed with two different keys and losing one does not open
- * the other. The master secret is server-only (`OFFLINE_VAULT_SECRET`) and never
- * reaches a browser; rotating it invalidates every saved copy everywhere, which
- * is both the revocation story and the reason it should be long and random.
+ * same device are sealed with two different keys. The master secret is
+ * server-only (`OFFLINE_VAULT_SECRET`) and never reaches a browser; it issues
+ * the key at save time. The browser keeps that key wrapped by a non-extractable
+ * origin-local key so playback can work offline. Rotating the secret stops new
+ * issuance but cannot recall a key already cached on a disconnected device;
+ * the saved expiry and the next online entitlement check bound that limitation.
  *
  * Derivation is HKDF-SHA256 with the save id as salt and a fixed info string.
  * The info string is versioned — a future envelope can derive a different key
- * without any old save becoming readable under the new format.
+ * without any new save becoming readable under the new format.
  */
 
 /** 32 bytes, base64url, from a CSPRNG. Never a passphrase. */
@@ -110,18 +112,19 @@ export function decideKey(row: SaveRow | null | undefined, now: Date = new Date(
     return { ok: false, reason: 'removed', message: 'That saved copy was removed from the device that held it.' };
   }
 
-  if (row.expires_at) {
-    const expires = new Date(row.expires_at);
-    if (Number.isNaN(expires.getTime())) {
-      return { ok: false, reason: 'unreadable', message: 'That saved copy has no readable expiry.' };
-    }
-    if (expires.getTime() <= now.getTime()) {
-      return {
-        ok: false,
-        reason: 'lapsed',
-        message: 'That saved copy has lapsed. Save the lesson again to refresh it.',
-      };
-    }
+  if (!row.expires_at) {
+    return { ok: false, reason: 'unreadable', message: 'That saved copy has no readable expiry.' };
+  }
+  const expires = new Date(row.expires_at);
+  if (Number.isNaN(expires.getTime())) {
+    return { ok: false, reason: 'unreadable', message: 'That saved copy has no readable expiry.' };
+  }
+  if (expires.getTime() <= now.getTime()) {
+    return {
+      ok: false,
+      reason: 'lapsed',
+      message: 'That saved copy has lapsed. Save the lesson again to refresh it.',
+    };
   }
 
   return { ok: true, saveId: row.id, expiresAt: row.expires_at };

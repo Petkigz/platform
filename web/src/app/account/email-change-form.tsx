@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
 import {
-  submitAccountEmailChange,
+  validateAccountEmailChange,
   type AccountEmailChangeAvailability,
 } from '@/lib/email-change';
 
@@ -43,32 +42,24 @@ export function EmailChangeForm({
     setError(null);
     setBusy(true);
     try {
-      const supabase = createClient();
-      const result = await submitAccountEmailChange({
-        async verifyCurrentPassword(email, password) {
-          const { data, error: verifyError } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-          });
-          return { authenticated: Boolean(data.session && data.user), error: verifyError };
-        },
-        async updateEmail(email, emailRedirectTo) {
-          const { error: updateError } = await supabase.auth.updateUser(
-            { email },
-            { emailRedirectTo },
-          );
-          return { error: updateError };
-        },
-      }, {
+      const validation = validateAccountEmailChange({
         currentEmail,
         currentPassword,
         newEmail: newAddress,
-        origin: window.location.origin,
       });
-
-      if (!result.ok) {
-        // Wrong password, invalid/same address, and provider refusals get one
-        // useful sentence; Auth's technical response is never copied to the page.
+      if (!validation.ok) {
+        setError(words.failed);
+        return;
+      }
+      const response = await fetch('/api/account/email-change', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newEmail: validation.email }),
+        cache: 'no-store',
+      });
+      const result = await response.json().catch(() => null) as { ok?: unknown } | null;
+      if (!response.ok || result?.ok !== true) {
+        // Provider detail and password-verification errors stay private.
         setError(words.failed);
         return;
       }

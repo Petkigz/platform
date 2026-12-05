@@ -112,6 +112,43 @@ export async function run(ctx) {
     });
   });
 
+  await test('SMS is suppressed at enqueue and legacy SMS rows are never leased', async () => {
+    const code = 'email_only_scope_sms_probe';
+    let queuedId = null;
+    let legacyId = null;
+    await q(`insert into public.message_templates
+      (code,channel,purpose,subject_template,body_template,description)
+      values ($1,'sms','support',null,'Hello {{name}}','Local email-only launch regression fixture')`, [code]);
+    try {
+      await withDelivery(async () => {
+        queuedId = (await asActor(admin,
+          'select public.queue_message($1,$2,$3,$4,$5::jsonb) id',
+          ['sms', code, '+256700000111', 'support', JSON.stringify({ name: 'Amina' })])).rows[0].id;
+        const suppressed = await row(queuedId);
+        assert(suppressed.status === 'suppressed', `a new SMS row became ${suppressed.status}`);
+        assert(/outside the email-only/i.test(suppressed.suppressed_reason),
+          `the SMS suppression reason was ${suppressed.suppressed_reason}`);
+
+        // A pre-existing queued SMS row can exist when the reviewed scope is
+        // applied. It must not leak into the provider worker's claim response.
+        legacyId = (await q(`insert into public.outbound_messages
+          (channel,template_code,purpose,to_address,subject,body,payload,status,created_by)
+          values ('sms',$1,'support','+256700000222',null,'Hello legacy SMS','{}'::jsonb,'queued',$2)
+          returning id`, [code, admin])).rows[0].id;
+        const result = await claim();
+        assert(result.claimed.every((message) => message.channel === 'email'),
+          'the dispatcher received a non-email row');
+        const legacy = await row(legacyId);
+        assert(legacy.status === 'suppressed', `legacy SMS became ${legacy.status}`);
+        assert(legacy.claimed_until === null && legacy.claimed_by === null,
+          'the suppressed SMS retained a worker lease');
+      });
+    } finally {
+      await q('delete from public.outbound_messages where id = any($1::uuid[])', [[queuedId, legacyId].filter(Boolean)]);
+      await q('delete from public.message_templates where code = $1', [code]);
+    }
+  });
+
   await test('a second claim cannot take a message the first one holds', async () => {
     await withDelivery(async () => {
       const id = await queue();
