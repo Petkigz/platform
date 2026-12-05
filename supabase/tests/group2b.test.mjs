@@ -473,21 +473,23 @@ export async function run(ctx) {
 
   await test('an incomplete enrolment is not complete, and says what is blocking', async () => {
     const pc = await publishedCourse();
-    const { learnerId } = await newAdultLearner('cmp-1@example.com');
+    const { userId, learnerId } = await newAdultLearner('cmp-1@example.com');
     const e = await enrol(learnerId, pc);
-    const r = (await q('select * from public.evaluate_completion($1)', [e])).rows[0];
+    const r = (await asUser(userId, () =>
+      q('select * from public.evaluate_completion($1)', [e]))).rows[0];
     assert(r.is_complete === false, 'an enrolment with no progress was complete');
     assert((r.blocking ?? []).length > 0, 'no blocking reason was reported');
   });
 
   await test('completing every lesson completes the enrolment', async () => {
     const pc = await publishedCourse();
-    const { learnerId } = await newAdultLearner('cmp-2@example.com');
+    const { userId, learnerId } = await newAdultLearner('cmp-2@example.com');
     const e = await enrol(learnerId, pc);
     await q(`insert into public.lesson_progress
                (course_enrolment_id, lesson_id, status, progress_percent, completed_at)
              values ($1,$2,'completed',100,now())`, [e, pc.lesson]);
-    const r = (await q('select * from public.evaluate_completion($1)', [e])).rows[0];
+    const r = (await asUser(userId, () =>
+      q('select * from public.evaluate_completion($1)', [e]))).rows[0];
     assert(r.is_complete === true, `expected complete, blocked by: ${(r.blocking ?? []).join('; ')}`);
   });
 
@@ -495,7 +497,7 @@ export async function run(ctx) {
     const pc = await draftCourse();
     const a = await gradedAssessment(pc, { pass: 60 });
     await publishVersion(pc);
-    const { learnerId } = await newAdultLearner('cmp-3@example.com');
+    const { userId, learnerId } = await newAdultLearner('cmp-3@example.com');
     const e = await enrol(learnerId, pc);
     await q(`insert into public.lesson_progress
                (course_enrolment_id, lesson_id, status, progress_percent, completed_at)
@@ -513,14 +515,16 @@ export async function run(ctx) {
                (completion_policy_id, type, target_assessment_id, minimum_score, is_required, position)
              values ($1,'assessment_passed',$2,60,true,2)`, [pol, a]);
 
-    const r1 = (await q('select * from public.evaluate_completion($1)', [e])).rows[0];
+    const r1 = (await asUser(userId, () =>
+      q('select * from public.evaluate_completion($1)', [e]))).rows[0];
     assert(r1.is_complete === false, 'completion was granted with no attempt at all');
 
     const at = (await q(
       `insert into public.assessment_attempts
          (assessment_id, learner_profile_id, course_enrolment_id, attempt_number, status)
        values ($1,$2,$3,1,'in_progress') returning id`, [a, learnerId, e])).rows[0].id;
-    const r2 = (await q('select * from public.evaluate_completion($1)', [e])).rows[0];
+    const r2 = (await asUser(userId, () =>
+      q('select * from public.evaluate_completion($1)', [e]))).rows[0];
     assert(r2.is_complete === false, 'an in-progress attempt satisfied a pass requirement');
   });
 

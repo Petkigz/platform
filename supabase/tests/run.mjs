@@ -191,6 +191,7 @@ import { run as retention } from './retention.test.mjs';
 import { run as childRecord } from './child_record.test.mjs';
 import { run as identityErasure } from './identity_erasure.test.mjs';
 import { run as rpcContract } from './rpc_contract.test.mjs';
+import { run as apiFunctionPrivileges } from './api_function_privileges.test.mjs';
 
 // Settings that are global by design: one row, read by code far from the suite
 // that changes it. The revenue share decides what every accrual computes; the
@@ -431,6 +432,7 @@ for (const [name, fn] of [
   ['course_address', courseAddress],
   ['translation_reviews', translationReviews],
   ['assessments', assessments],
+  ['API function privileges', apiFunctionPrivileges],
 ].filter(([name]) => ONLY === null || ONLY.has(name))) {
   console.log(`\n--- ${name} ---\n`);
   const suiteStarted = Date.now();

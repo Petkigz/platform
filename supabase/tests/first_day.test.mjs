@@ -342,8 +342,8 @@ export async function run(ctx) {
   });
 
   await test('three lessons are behind them, and the platform counts them', async () => {
-    const summary = (await q('select * from public.enrolment_progress_summary($1)', [enrolmentId]))
-      .rows[0];
+    const summary = (await asActor(learner,
+      'select * from public.enrolment_progress_summary($1)', [enrolmentId])).rows[0];
     assert(Number(summary.lessons_total) === 3, `lessons_total: ${summary.lessons_total}`);
     assert(Number(summary.lessons_done) === 0);
   });
@@ -371,8 +371,8 @@ export async function run(ctx) {
          (course_enrolment_id, lesson_id, status, progress_percent, started_at, completed_at)
        values ($1,$2,'completed',100,now(),now())`, [enrolmentId, lessonIds[2]]);
 
-    const evaluation = (await q('select * from public.evaluate_completion($1)', [enrolmentId]))
-      .rows[0];
+    const evaluation = (await asActor(learner,
+      'select * from public.evaluate_completion($1)', [enrolmentId])).rows[0];
     assert(evaluation.is_complete === true, `blocking: ${evaluation.blocking}`);
     assert(Number(evaluation.percent_complete) === 100);
   });

@@ -25,7 +25,10 @@ date of the decision that ended it and where that decision is recorded.
 **A technical number in this file is a measurement with a date, not a memory.**
 Where a figure appears without a date it is the 2026-11-03 reading: 164 ordinary
 public tables, 283 policies, 80 flags and 18 controls, 128 page routes and 117
-route handlers. The current tree has 381 migrations. Before migration 600,
+route handlers. The current local tree has 382 migrations, including the
+uncommitted API-routine EXECUTE-boundary draft, applied only to the connected
+non-production Supabase test project's default branch for direct API verification.
+No production migration or deployment occurred. Before migration 600,
 the database suite passed 2 598 assertions in 170 suites; after migrations 600–650,
 58 focused child-login, handover, flag and RPC-contract checks passed. The full database rerun, previously pending after concurrent source changes, passed in CI on `c936de2` (run `47326692566`). The web suite passed 2 072 tests.
 

@@ -249,12 +249,16 @@ export async function run(ctx) {
         [p.learner.learnerId, p.offer.course]);
       assert(enrolment, 'the learner was granted access but not enrolled');
       eq(enrolment.source, 'scholarship', 'the enrolment source');
-      eq((await scalar('select public.can_access_course_version($1,$2) as v', [p.learner.learnerId, p.offer.version])).v, true, 'the learner can open the course');
+      eq((await asActor(p.learner.userId,
+        'select public.can_access_course_version($1,$2) as v',
+        [p.learner.learnerId, p.offer.version])).rows[0].v, true, 'the learner can open the course');
 
       // The sponsor paid for somebody else's seat, and holds nothing for it.
       const own = await seatOf(p.donor.learnerId, p.offer.version);
       eq(own.grants, 0, 'the sponsor\'s grants'); eq(own.enrolments, 0, 'the sponsor\'s enrolments');
-      eq((await scalar('select public.can_access_course_version($1,$2) as v', [p.donor.learnerId, p.offer.version])).v, false, 'the sponsor can open the course');
+      eq((await asActor(p.donor.userId,
+        'select public.can_access_course_version($1,$2) as v',
+        [p.donor.learnerId, p.offer.version])).rows[0].v, false, 'the sponsor can open the course');
 
       // The money is in the ledger at the amount pledged.
       const txn = await scalar(`select amount_minor, currency_code, provider, provider_reference, status from public.financial_transactions where order_id = $1`, [made.orderId]);
@@ -306,7 +310,9 @@ export async function run(ctx) {
       await providerPays(order.orderId, 'DEP-ORDINARY');
       const after = await pledge(p.sponsorshipId);
       eq(after.status, before.status, 'the pledge'); eq(after.order_id, null, 'its order');
-      eq((await scalar('select public.can_access_course_version($1,$2) as v', [buyer.learnerId, offer.version])).v, true, 'the buyer has their course');
+      eq((await asActor(buyer.userId,
+        'select public.can_access_course_version($1,$2) as v',
+        [buyer.learnerId, offer.version])).rows[0].v, true, 'the buyer has their course');
     });
 
     // ---------------------------------------------------------------------

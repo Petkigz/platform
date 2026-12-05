@@ -161,8 +161,8 @@ export async function run(ctx) {
   });
 
   await test('the summary counts the pinned version only', async () => {
-    const s = (await q(
-      'select * from public.enrolment_progress_summary($1)', [enrolmentId])).rows[0];
+    const s = (await asUser(learner.userId, () => q(
+      'select * from public.enrolment_progress_summary($1)', [enrolmentId]))).rows[0];
 
     assert(Number(s.lessons_total) === 3,
       `summary counted ${s.lessons_total} lessons; v1 has 3 and v2 has 2`);
@@ -208,8 +208,8 @@ export async function run(ctx) {
                values ($1, 'all_lessons', true, 'v1')`, [v1]);
     });
 
-    const before = (await q(
-      'select * from public.evaluate_completion($1)', [enrolmentId])).rows[0];
+    const before = (await asUser(learner.userId, () => q(
+      'select * from public.evaluate_completion($1)', [enrolmentId]))).rows[0];
     assert(before.is_complete === false, 'an unfinished course evaluated as complete');
     assert(Number(before.percent_complete) > 0, 'percent_complete did not reflect progress');
     assert(Array.isArray(before.blocking), 'blocking was not an array');
@@ -221,8 +221,8 @@ export async function run(ctx) {
       await completeLesson(enrolmentId, built1.lessons[2]);
     });
 
-    const after = (await q(
-      'select * from public.evaluate_completion($1)', [enrolmentId])).rows[0];
+    const after = (await asUser(learner.userId, () => q(
+      'select * from public.evaluate_completion($1)', [enrolmentId]))).rows[0];
     assert(after.is_complete === true,
       `a fully completed course was not complete; blocking: ${after.blocking}`);
     assert(Number(after.percent_complete) === 100,

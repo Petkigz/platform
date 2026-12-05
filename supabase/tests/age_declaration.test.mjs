@@ -95,8 +95,6 @@ export async function run(ctx) {
       `select public.adult_declaration_statement(1) as s`)).rows[0].s,
       'the declaration is readable in the words it was made in');
 
-    eq(await call(guardian, 'has_declared_adult()'), true, 'has_declared_adult() agrees');
-
     const audit = (await q(
       `select detail from public.governance_audit_events
         where actor = $1 and action = 'age.declared'`, [guardian])).rows;
@@ -144,8 +142,6 @@ export async function run(ctx) {
       [guardian])).rows[0];
     assert(row !== undefined, 'the row still exists');
     assert(row.withdrawn_at !== null, 'with the moment it was withdrawn');
-
-    eq(await call(guardian, 'has_declared_adult()'), false, 'and the gate sees no declaration');
 
     await rejects(() => call(guardian, 'withdraw_adult_declaration()'),
       /nothing_to_withdraw/, 'withdrawing twice is refused rather than silently accepted');

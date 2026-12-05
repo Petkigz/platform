@@ -168,8 +168,9 @@ export async function run(ctx) {
     const preview = await taughtLesson({ preview: true });
     await q("update public.platform_settings set value_text='true' where key='learning.previews'");
     try {
-      assert((await asActor(stranger, 'select public.can_access_lesson($1,$2) as ok',
-        [strangerLearner, preview.lesson])).rows[0].ok === true, 'the preview was not open to watch');
+      const previewRead = await asActor(stranger,
+        'select public.can_access_lesson_now($1) as ok', [preview.lesson]);
+      assert(previewRead.rows[0].ok === true, 'the signed-in learner could not access the free preview');
       assert(await may(stranger, preview.lesson) === false, 'a preview could be saved without the feature');
       assert(await may(plus, preview.lesson) === false,
         'a preview was savable by somebody with the feature but no access to this course');

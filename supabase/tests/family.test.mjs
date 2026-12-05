@@ -370,8 +370,8 @@ export async function run(ctx) {
   });
 
   await test('the summary a parent sees counts only the pinned version', async () => {
-    const s = (await q(
-      'select * from public.enrolment_progress_summary($1)', [enrolmentId])).rows[0];
+    const s = (await asUser(parent.userId, () => q(
+      'select * from public.enrolment_progress_summary($1)', [enrolmentId]))).rows[0];
     assert(Number(s.lessons_total) === 1, `lessons_total was ${s.lessons_total}`);
     assert(Number(s.lessons_done) === 1, `lessons_done was ${s.lessons_done}`);
     assert(Number(s.percent_complete) === 100, `percent_complete was ${s.percent_complete}`);

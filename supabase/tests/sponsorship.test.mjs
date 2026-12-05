@@ -357,8 +357,9 @@ export async function run(ctx) {
       eq(enrolment.source, 'scholarship', 'the enrolment source');
 
       // And the learner can open it.
-      const canAccess = (await scalar('select public.can_access_course_version($1,$2) as v',
-        [seat.learner.learnerId, seat.offer.version])).v;
+      const canAccess = (await asActor(seat.learner.userId,
+        'select public.can_access_course_version($1,$2) as v',
+        [seat.learner.learnerId, seat.offer.version])).rows[0].v;
       eq(canAccess, true, 'the learner still cannot open the course they were given');
     });
 

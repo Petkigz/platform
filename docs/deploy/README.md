@@ -196,13 +196,21 @@ error.
 
 ### 1.3 Apply the migrations
 
-381 files in `supabase/migrations/`, ordered by filename — the 14-digit
+382 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is
-`20261281174000_refund_feature_gate.sql`: `commerce.refunds` now stops new refund
-requests and approval/decline transitions at the database boundary while off,
-but lets a provider settlement finish for a refund approved before the switch was
-turned off. The preceding
+`20261281175000_api_routine_execute_boundaries.sql`, an uncommitted review draft
+that removes inherited `PUBLIC EXECUTE` from public routines, restores the
+intentional API/RLS grants, and adds caller-scoped wrappers around learner progress
+and completion RPCs. For direct PostgREST verification, it was applied only to
+the connected non-production Supabase test project's default branch as migration
+version `20261281175000`. The local file remains uncommitted; it has not been
+applied to production or deployed. Do not promote it without separate approval.
+The preceding local migration is `20261281174000_refund_feature_gate.sql`:
+`commerce.refunds` stops new
+refund requests and approval/decline transitions at the database boundary while
+off, but lets a provider settlement finish for a refund approved before the switch
+was turned off. The preceding
 `20261281173000_subscription_learner_removal.sql` lets a billing-account member
 remove one learner from an active or still-paid cancelled subscription, releases
 only that learner's allocation, revokes only their grants sourced by that
@@ -215,18 +223,21 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Migration state (verified 2026-10-15):** the existing Supabase test project
-`glhxtsgrhhvtbsnlxgxu` records all 381 local migrations through
-`20261281174000_refund_feature_gate.sql`. Before applying 381, the hosted history
-was verified to match the exact 380-file local prefix, and a guarded DDL
+**Migration state (verified 2026-10-15):** the connected non-production Supabase
+test project `glhxtsgrhhvtbsnlxgxu` now records all 382 local migrations through
+`20261281175000_api_routine_execute_boundaries.sql`. Migration 382 was applied to
+its default `main` branch solely for direct PostgREST verification, and its
+migration-history version matches the local filename. It has not been applied to
+production and no deployment occurred. Before applying migration 381, the hosted
+history was verified to match the exact 380-file local prefix, and a guarded DDL
 rehearsal verified the expected function, triggers, grants and flag state before
 rolling back. A guarded transaction applied migration 381 and recorded its
-version/name and five statement entries.
-Post-apply source verification caught a comment-only formatting mismatch in the
-copied trigger function; a second guarded transaction restored the exact local
-function source and statement metadata without changing the migration version or
-history chain. The final hosted function-body hash matches the locally tested
-source, and history contains exactly 381 entries through `20261281174000`. A
+version/name and five statement entries. Post-apply source verification caught a
+comment-only formatting mismatch in the copied trigger function; a second guarded
+transaction restored the exact local function source and statement metadata
+without changing the migration version or history chain. The final hosted
+function-body hash matches the locally tested source, and history then contained
+381 entries through `20261281174000`. A
 safe live insert check produced the expected disabled-feature refusal and left
 no row behind. `commerce.refunds` remains `false`.
 

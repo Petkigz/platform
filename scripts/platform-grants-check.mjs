@@ -98,13 +98,10 @@ function compare(title, a, b) {
 compare('Existing objects', without.privileges, withDefaults.privileges);
 compare('A table, sequence and function created next', without.probe, withDefaults.probe);
 
-// A new function is executable by everyone until its migration revokes that;
-// PostgreSQL's own default, the same on both. Anything else on the probe
-// objects must be the project's rule: the four ordinary operations on a new
-// table for somebody signed in.
+// Functions are closed to API roles by default. A later migration must grant
+// EXECUTE by name when a browser-facing RPC is intentional. The probe table
+// still gets the project's four ordinary operations for authenticated users.
 const expectedProbe = [
-  'function|anon|platform_grants_probe_function()',
-  'function|authenticated|platform_grants_probe_function()',
   ...['delete', 'insert', 'select', 'update'].map((p) => `table|authenticated|platform_grants_probe_table|${p}`),
 ].sort();
 for (const [label, got] of [['without the platform defaults', without.probe], ['with the platform defaults', withDefaults.probe]]) {

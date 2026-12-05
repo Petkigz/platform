@@ -136,6 +136,7 @@ export async function run(ctx) {
   await test('enrolling a child grants the child access, not the parent’s', async () => {
     const pc = await freeCourse();
     const fam = await parentWithChild('ls-parent-2@example.com');
+    await verifyGuardian(fam.userId, fam.childId);
 
     await committed(async () => {
       await q(`insert into public.course_enrolments
@@ -149,12 +150,12 @@ export async function run(ctx) {
       [fam.childId, 'active']);
     assert(childGrants === 1, `the child got ${childGrants} grants, expected 1`);
 
-    const childAccess = (await q(
-      'select public.can_access_course_version($1,$2) v', [fam.childId, pc.version])).rows[0].v;
+    const childAccess = (await asUser(fam.userId, () => q(
+      'select public.can_access_course_version($1,$2) v', [fam.childId, pc.version]))).rows[0].v;
     assert(childAccess === true, 'the child could not access the course they were enrolled in');
 
-    const parentAccess = (await q(
-      'select public.can_access_course_version($1,$2) v', [fam.userId, pc.version])).rows[0].v;
+    const parentAccess = (await asUser(fam.userId, () => q(
+      'select public.can_access_course_version($1,$2) v', [fam.userId, pc.version]))).rows[0].v;
     // fam.userId is a user id, not a learner profile id, so this is not a
     // meaningful access question — but it must not accidentally be true, which
     // would mean the grant landed on the wrong row.

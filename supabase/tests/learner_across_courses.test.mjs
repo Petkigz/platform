@@ -181,7 +181,7 @@ export async function run(ctx) {
 
     const rows = await across(guardian, childId);
     const row = rows.find((r) => r.enrolment_id === enrolmentId);
-    const summary = (await q(
+    const summary = (await asActor(guardian,
       'select lessons_total, lessons_done, percent_complete from public.enrolment_progress_summary($1)',
       [enrolmentId])).rows[0];
 
