@@ -1966,7 +1966,17 @@ value).
    itself, not this application. Supabase → Authentication → Emails → SMTP
    settings: enter Resend's SMTP details, so they come from the same domain.
    Without this they come from Supabase's built-in sender, which is for trying
-   things out and not for the public.
+   things out and not for the public. For self-service email changes, also keep
+   **Secure email change** on, use a confirmation-link template, enable the
+   **Email changed notification** sent to the old address, and verify delivery
+   of both messages. Only then set `ACCOUNT_EMAIL_CHANGE_READY` to `1` in the
+   web deployment. Otherwise leave it unset or `0`; `/account` keeps email
+   editing unavailable. This message comes from Supabase Auth, not the app
+   outbox. The UI asks for the current password first, but that check is not
+   enforced by Supabase Auth on direct `updateUser` API calls. Before enabling,
+   decide whether the provider's secure email-change confirmations and any
+   available reauthentication/MFA satisfy the current-password requirement;
+   do not represent the client-side check as server-enforced.
 6. **The webhook** (7.7): `RESEND_WEBHOOK_SECRET`.
 7. **The scheduler** (7.5): `CRON_SECRET` and the two worker accounts in the
    deployment; `AYAHSPRING_SITE_URL` and `CRON_SECRET` in GitHub; this branch

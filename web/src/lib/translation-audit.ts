@@ -31,7 +31,7 @@
  * person reads is expensive:
  *
  *   * **Brands and loanwords are not findings.** `AyahSpring`, `Google`,
- *     `Supabase` and `SMS` are deliberately untranslated, and a Tamil sentence
+ *     `Apple`, `Supabase` and `SMS` are deliberately untranslated, and a Tamil sentence
  *     that says "Supabase" is correct. The allowlist is short and explicit.
  *   * **A line that is the same as English is not always wrong.** "Asia" is
  *     `Asia` in Luganda, and `{count} min` is how a minute is written in most of
@@ -116,6 +116,7 @@ const SCRIPTS: Record<string, string[]> = {
 const BRANDS: readonly string[] = [
   'AyahSpring',
   'Google',
+  'Apple',
   'Supabase',
   'SMS',
   'WhatsApp',

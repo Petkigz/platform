@@ -120,12 +120,13 @@ test('no other page pays for the companion sentences', () => {
     // puts a copy back, the phone number card, the merge screen and the two
     // sharing screens and the two invitation screens, which are
     // rendered on the server and so are in neither (see
-    // `SERVER_ONLY_PREFIXES`).
+    // `SERVER_ONLY_PREFIXES`). The account page now also carries the
+    // sign-in email-change copy.
     const whole = messagesFor(locale.code);
     const onServer = (k: string) =>
       ['learn.', 'course.', 'lesson.', 'assess.', 'assign.', 'missing.', 'account.', 'family.', 'buy.', 'close.', 'export.', 'reading.', 'restore.', 'phone.', 'merge.', 'share.', 'refer.', 'sponsor.', 'orders.', 'billing.', 'receipt.', 'notify.', 'plans.', 'subs.', 'policy.', 'inst.', 'tapply.', 'board.', 'translate.', 'kid.', 'tq.', 'prog.', 'cert.', 'handover.', 'guard.', 'verify.', 'cpage.', 'live.', 'hifz.', 'cparts.', 'about.', 'saved.', 'paths.', 'downloads.', 'ease.', 'support.', 'ask.', 'tpub.', 'panel.', 'review.', 'ra.', 'staff.', 'console.', 'switch.', 'teach.', 'iadm.', 'seat.', 'pcon.', 'rreg.', 'crq.', 'idir.', 'rasg.', 'vpan.', 'tmon.', 'apay.', 'tcrs.', 'tcur.', 'tcls.', 'tros.', 'tasg.', 'tliv.'].some((prefix) => k.startsWith(prefix));
     const serverOnly = Object.fromEntries(Object.entries(whole).filter(([k]) => onServer(k)));
-    assert.equal(Object.keys(serverOnly).length, 4068);
+    assert.equal(Object.keys(serverOnly).length, 4078);
     // The page for a page that broke is drawn in the browser, so its ten
     // sentences are the one learner part the shell does carry.
     assert.equal(Object.keys(shell).filter((k) => k.startsWith('broke.')).length, 10, locale.code);

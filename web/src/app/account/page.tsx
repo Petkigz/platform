@@ -7,7 +7,12 @@ import { isFlagEnabled } from '@/lib/flags';
 import { ClaimLearner } from '@/components/claim-learner';
 import { ProfileForm } from './profile-form';
 import { PhoneForm } from './phone-form';
+import { EmailChangeForm } from './email-change-form';
 import { phoneCountryNames } from '@/lib/phone';
+import {
+  accountEmailChangeAvailability,
+  accountEmailChangeReady,
+} from '@/lib/email-change';
 import { DownloadCopy, type CopyWords } from './export/download-copy';
 import type { PolicyStanding } from '@/lib/policies';
 import { ACCOUNT_NAME_MAX, ACCOUNT_ZONE_MAX } from '@/lib/account';
@@ -168,7 +173,21 @@ export default async function AccountPage() {
   const providers = Array.isArray(methods?.providers)
     ? methods.providers.filter((p): p is string => typeof p === 'string')
     : [];
+  const methodsReadable = Array.isArray(methods?.providers)
+    && methods.providers.every((provider) => typeof provider === 'string')
+    && typeof methods?.hasPassword === 'boolean';
   const hasPassword = methods?.hasPassword === true;
+  const primaryProvider = typeof user.app_metadata?.provider === 'string'
+    ? user.app_metadata.provider
+    : null;
+  const emailChangeAvailability = accountEmailChangeAvailability({
+    primaryProvider,
+    providers,
+    hasPassword,
+    email: user.email ?? null,
+    methodsReadable,
+    notificationsReady: accountEmailChangeReady(process.env.ACCOUNT_EMAIL_CHANGE_READY),
+  });
   const withGoogle = providers.includes('google');
   // Anything that is not a password, Google or a phone code is named as the
   // provider names it — a word such as "apple" has no translation to give.
@@ -371,6 +390,24 @@ export default async function AccountPage() {
           <p className="muted">{t('account.noPasswordPhone')}</p>
         ) : null}
       </section>
+      <EmailChangeForm
+        currentEmail={user.email ?? ''}
+        availability={emailChangeAvailability}
+        words={{
+          heading: t('account.emailChangeHeading'),
+          body: t('account.emailChangeBody'),
+          providerManaged: t('account.emailChangeProviderManaged'),
+          unavailable: t('account.emailChangeUnavailable'),
+          noPassword: t('account.emailChangeNoPassword'),
+          currentPassword: t('account.emailChangeCurrentPassword'),
+          newAddress: t('account.emailChangeNewAddress'),
+          submit: t('account.emailChangeSubmit'),
+          working: t('auth.working'),
+          requested: t('account.emailChangeRequested'),
+          failed: t('account.emailChangeFailed'),
+          unreachable: t('auth.offline'),
+        }}
+      />
       {merge?.enabled === true && (
         <section className="card" style={CARD}>
           <h2 style={{ marginTop: 0 }}>{t('account.mergeHeading')}</h2>

@@ -65,7 +65,7 @@ test('a Latin word inside a language that does not use Latin letters is flagged'
   // The brands are deliberately untranslated, and must never be findings:
   // otherwise every catalogue raises the same three alarms and the panel is
   // noise the owner learns to ignore.
-  for (const brand of ['AyahSpring', 'Google', 'Supabase', 'SMS', 'WhatsApp']) {
+  for (const brand of ['AyahSpring', 'Google', 'Apple', 'Supabase', 'SMS', 'WhatsApp']) {
     const line = `စကားဝှက် ${brand} ပို့ပြီး`;
     assert.deepEqual(auditLine('my', 'auth.resetSent', line, 'x'), [], `${brand} was flagged`);
   }

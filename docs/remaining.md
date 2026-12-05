@@ -1104,11 +1104,13 @@ written: not a held draft, nothing.
   2026-12-01).* **Not ready for clients**: the owner's words are that a lot
   still needs adjusting and adding. The 2026-11-23 statement said the initial
   client-facing release should be free; real-money collection must wait for a
-  registered business and a live payment account. The 2026-12-01 D9 choice adds
-  paid checkout to the initial acceptance criteria, but does not say whether the
-  test must be sandbox-only or use production. It does not by itself authorize
-  live collection or explicitly revise the free-release statement. **Asked for
-  and not built yet:** notifications stored as what happened and its values, so
+  registered business and a live payment account. D9 sets the acceptance
+  baseline to at least one teacher and at least one course, with one complete
+  learner journey and one successful paid checkout in a sandbox, with no live
+  charge. The broader pilot requires at least two teachers and at least two
+  courses; the one/one baseline does not satisfy the broader-pilot requirement.
+  This does not authorize live collection or revise the free-release statement. **Asked for and not built yet:** notifications stored as what
+  happened and its values, so
   that they can be said in the reader's language (a migration to four functions);
   telling somebody at their next visit, or by a notification, that a policy
   has a new version, and never on a page that is already open; the database
@@ -1819,27 +1821,34 @@ These product choices shape release scope, content and operating promises. Recor
 only the parts the owner settled; keep missing counts, values and criteria open
 rather than filling them from a recommendation.
 
-### D9. First release scope and success criteria — direction decided; criteria open
+### D9. First release scope and success criteria — decided
 
-`ROADMAP.md` still carries this as its only open Phase 1 task. On 2026-12-01 the
-owner chose a broader pilot: **multiple teachers and multiple courses, with paid
-checkout included in the initial acceptance criteria.** This replaces the
-one-teacher/one-course recommendation below, but does not define a measurable
-pass.
+On 2026-12-01 the owner chose a broader pilot: **multiple teachers and multiple
+courses, with paid checkout included in the initial acceptance criteria.** The
+minimum acceptance baseline, clarified in this conversation, is **at least one
+teacher and at least one course**; it does not replace the broader-pilot scope.
 
-**Still open:** minimum teacher and course counts; measurable acceptance criteria
-for the broader pilot and learner journey; and whether the paid-checkout test is
-sandbox-only or uses a production provider. No production provider was specified. The
-2026-11-23 owner statement that the client-facing first release should be free,
-and that real-money collection should wait for a registered business and a live
-payment account, has not been explicitly revised. Keep that release constraint
-separate from the paid-checkout acceptance test.
+**Acceptance criteria clarified in this conversation:**
+- Baseline: at least one teacher and at least one course.
+- Broader pilot: at least two teachers and at least two courses, the minimum
+  implied by “multiple.” The one/one baseline alone does not satisfy this.
+- At least one learner completes an end-to-end journey: discovers a course,
+  enrolls, studies, completes an assessment, and verifies an eligible
+  certificate.
+- A paid checkout completes successfully in a sandbox; no live charge is part
+  of this test.
 
-**Earlier recommendation, not adopted:** one published course, one teacher, one
-real learner, and the money path tested end to end in a sandbox. Its proposed
-journey was a stranger finding the course, buying it (or being sponsored),
-studying, finishing and verifying a certificate. This no longer describes the
-selected pilot scope.
+The 2026-11-23 owner statement that the client-facing first release should be
+free, and that real-money collection should wait for a registered business and a
+live payment account, is unchanged. A successful sandbox checkout does not
+authorize live collection. Production-provider access and live-money operation
+remain separate external work; no production provider was specified.
+
+**Earlier recommendation, not adopted as the full pilot:** one published course,
+one teacher, one real learner, and the money path tested end to end in a
+sandbox. Its one-teacher/one-course scale now defines only the acceptance
+baseline; the broader pilot requires at least two teachers and two courses. The
+learner-journey and sandbox checks form part of the adopted acceptance criteria.
 
 ### D10. The first course topic — decided; course plan open
 

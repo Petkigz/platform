@@ -928,8 +928,22 @@ export const en = {
   // The account page and its profile form. Written for the same twenty-seven
   // languages as the dashboard (`account.ts`); the page's title, "Signed in
   // as" and the learner-profile button are the dashboard's own keys.
-  'account.lede':
-    'Manage how your account appears. Your sign-in address is shown for reference and is not changed here.',
+  'account.lede': 'Manage how your account appears and how you sign in.',
+  'account.emailChangeHeading': 'Change sign-in email',
+  'account.emailChangeBody':
+    'We send a confirmation link to your new address only after checking your current password. Your sign-in email stays the same until you confirm the new address.',
+  'account.emailChangeProviderManaged':
+    'Google or Apple manages the email address for this account. Change it with that provider.',
+  'account.emailChangeUnavailable': 'Email changes are not available right now.',
+  'account.emailChangeNoPassword':
+    'This account has no email-and-password sign-in, so there is no current password to verify.',
+  'account.emailChangeCurrentPassword': 'Current password',
+  'account.emailChangeNewAddress': 'New sign-in email',
+  'account.emailChangeSubmit': 'Verify password and send link',
+  'account.emailChangeRequested':
+    'Confirmation link sent. Your sign-in email stays the same until the new address is confirmed.',
+  'account.emailChangeFailed':
+    'Could not verify the password or request this address. Check the password and address, then try again.',
   'account.status': 'Account status: {status}',
   'account.statusActive': 'active',
   'account.statusSuspended': 'suspended',

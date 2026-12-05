@@ -106,11 +106,11 @@ try {
   const inner = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g, '');
   const wrapper = (html) => inner(html).match(/<div class="container section"([^>]*)>/)?.[1];
   const page = async (headers) => { const response = await request({ cookie, ...headers }); assert.equal(response.status, 200, logs.slice(-2000)); return response.text(); };
-  const ENGLISH_ONLY = ['Account settings', 'Manage how your account', 'Signed in as', 'Account status', 'Learning as yourself', 'This account learns as', 'Display name', 'Save profile', 'How you sign in', 'You sign in with', 'Download my data', 'As a spreadsheet', 'Read or print it', 'Closing this account', 'Before you carry on', 'is waiting for your agreement', 'unread message', 'Learn on this account'];
+  const ENGLISH_ONLY = ['Account settings', 'Manage how your account', 'Change sign-in email', 'Email changes are not available right now.', 'Signed in as', 'Account status', 'Learning as yourself', 'This account learns as', 'Display name', 'Save profile', 'How you sign in', 'You sign in with', 'Download my data', 'As a spreadsheet', 'Read or print it', 'Closing this account', 'Before you carry on', 'is waiting for your agreement', 'unread message', 'Learn on this account'];
 
   // ------------------------------------------------------------------ English
   const english = await page({ 'accept-language': 'en' });
-  for (const sentence of ['Account settings', 'Manage how your account appears. Your sign-in address is shown for reference and is not changed here.', 'Signed in as ', 'Account status: active', 'Learning as yourself', 'Display name', 'Preferred language code', 'This is kept with your profile, and nothing reads it yet.', 'Save profile', 'How you sign in', 'You sign in with your email address and a password.', 'Nothing is waiting for your agreement.', 'Download my data', 'As a spreadsheet', 'Read or print it', 'Closing this account']) {
+  for (const sentence of ['Account settings', 'Manage how your account appears and how you sign in.', 'Change sign-in email', 'Email changes are not available right now.', 'Signed in as ', 'Account status: active', 'Learning as yourself', 'Display name', 'Preferred language code', 'This is kept with your profile, and nothing reads it yet.', 'Save profile', 'How you sign in', 'You sign in with your email address and a password.', 'Nothing is waiting for your agreement.', 'Download my data', 'As a spreadsheet', 'Read or print it', 'Closing this account']) {
     assert.ok(inner(english).includes(sentence), `English account page lost "${sentence}"`);
   }
   assert.equal(wrapper(english), '', 'an English page marks its own account page as a different language');
@@ -131,7 +131,7 @@ try {
   const ar = inner(arabic);
   assert.match(htmlRoot(arabic), /lang="ar"/); assert.match(htmlRoot(arabic), /dir="rtl"/);
   assert.equal(wrapper(arabic), '', 'the Arabic account page is Arabic and needs no wrapper');
-  for (const sentence of ['إعدادات الحساب', 'تحكّم في طريقة ظهور حسابك.', 'تم تسجيل الدخول باسم ', 'حالة الحساب: نشط', 'التعلّم باسمك', 'يتعلّم هذا الحساب باسم ', 'الاسم المعروض', 'حفظ الملف الشخصي', 'كيف تسجّل الدخول', 'تسجّل الدخول بعنوان بريدك الإلكتروني وكلمة مرور.', 'قبل أن تتابع', `عدد المستندات التي تنتظر موافقتك: ${digits('ar', 1)}.`, `عدد الرسائل غير المقروءة: ${digits('ar', 3)}.`, `الإشعارات (غير مقروءة: ${digits('ar', 3)})`, `دمج الحسابات (بالانتظار: ${digits('ar', 2)})`, 'تنزيل بياناتي', 'كجدول بيانات', 'قراءتها أو طباعتها', 'إغلاق هذا الحساب']) {
+  for (const sentence of ['إعدادات الحساب', 'أدِر طريقة ظهور حسابك وطريقة تسجيل دخولك.', 'تغيير بريد تسجيل الدخول', 'تغيير البريد الإلكتروني غير متاح الآن.', 'تم تسجيل الدخول باسم ', 'حالة الحساب: نشط', 'التعلّم باسمك', 'يتعلّم هذا الحساب باسم ', 'الاسم المعروض', 'حفظ الملف الشخصي', 'كيف تسجّل الدخول', 'تسجّل الدخول بعنوان بريدك الإلكتروني وكلمة مرور.', 'قبل أن تتابع', `عدد المستندات التي تنتظر موافقتك: ${digits('ar', 1)}.`, `عدد الرسائل غير المقروءة: ${digits('ar', 3)}.`, `الإشعارات (غير مقروءة: ${digits('ar', 3)})`, `دمج الحسابات (بالانتظار: ${digits('ar', 2)})`, 'تنزيل بياناتي', 'كجدول بيانات', 'قراءتها أو طباعتها', 'إغلاق هذا الحساب']) {
     assert.ok(ar.includes(sentence), `Arabic account page lacks "${sentence}"`);
   }
   for (const sentence of [...ENGLISH_ONLY, 'Nothing is waiting', '{']) assert.ok(!ar.includes(sentence), `Arabic account page still says "${sentence}"`);
@@ -151,7 +151,7 @@ try {
   assert.match(htmlRoot(french), /lang="fr"/);
   // French puts a no-break space before a colon; it is written out here so
   // nobody mistakes it for an ordinary one.
-  for (const sentence of ['Paramètres du compte', 'État du compte\u00a0: actif', 'Apprendre en votre nom', 'Vous avez 1 message non lu.', 'Notifications (non lues\u00a0: 1)', 'Rien n’attend votre accord.', 'Télécharger mes données', 'Fermer ce compte']) {
+  for (const sentence of ['Paramètres du compte', 'Gérez l’apparence de votre compte et votre méthode de connexion.', 'Changer l’adresse e-mail de connexion', 'Le changement d’adresse e-mail n’est pas disponible pour le moment.', 'État du compte\u00a0: actif', 'Apprendre en votre nom', 'Vous avez 1 message non lu.', 'Notifications (non lues\u00a0: 1)', 'Rien n’attend votre accord.', 'Télécharger mes données', 'Fermer ce compte']) {
     assert.ok(inner(french).replaceAll('&#x27;', '’').includes(sentence), `French account page lacks "${sentence}"`);
   }
   state.unread = 3;
@@ -203,7 +203,7 @@ try {
   const hausa = await page({ 'accept-language': 'ha' });
   assert.match(htmlRoot(hausa), /lang="ha"/);
   assert.equal(wrapper(hausa), ' lang="en" dir="ltr"');
-  for (const sentence of ['Account settings', 'Account status: active', 'Save profile', 'Download my data']) assert.ok(inner(hausa).includes(sentence), `Hausa reader's account page lacks English "${sentence}"`);
+  for (const sentence of ['Account settings', 'Change sign-in email', 'Email changes are not available right now.', 'Account status: active', 'Save profile', 'Download my data']) assert.ok(inner(hausa).includes(sentence), `Hausa reader's account page lacks English "${sentence}"`);
   // Pashto is right-to-left with the same hold: the English must not inherit it.
   const pashto = await page({ 'accept-language': 'ps' });
   assert.match(htmlRoot(pashto), /lang="ps"/); assert.match(htmlRoot(pashto), /dir="rtl"/);

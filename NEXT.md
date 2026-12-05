@@ -5,6 +5,48 @@ for context; the counts in that historical log are snapshots from their dates.
 
 ## Current status
 
+D9 is complete: the acceptance baseline is at least one teacher and at least
+one course, while the broader pilot requires at least two teachers and at least
+two courses.
+Success includes one complete learner journey and a successful sandbox checkout;
+live-money collection remains gated. The active roadmap item is now the local
+security, privacy and performance review. `npm audit` found no vulnerabilities;
+after the account email-change work, the full web suite passed 3,099/3,099, and
+repository checks, lint, typecheck and production build passed. A fresh root
+`npm test` run timed out after 20 minutes in `test:db` without reporting a failed
+assertion, so that aggregate rerun remains incomplete. Baseline response headers
+now include `X-Content-Type-Options`, `Referrer-Policy` and host-only HSTS (one
+year, no subdomain/preload scope); no CSP or frame policy is set. A read-only
+Supabase Auth metadata check confirmed secure email change is enabled but the
+old-address notification is disabled, no custom SMTP host is configured, and
+Google OIDC has `skip_nonce_check` enabled. The email-change gate remains off;
+its current-password recheck is client-side and is not enforced on direct Auth
+API calls. The same Auth snapshot says password updates require neither the
+current password nor reauthentication, and allows six-character passwords while
+the signup form asks for eight; `/account/password` calls `updateUser` directly.
+Review the provider policy and recovery-link compatibility before enabling
+stronger settings. A hosted catalog snapshot found 195 public tables with RLS enabled,
+including 40 with no explicit policies (default-deny); three of those retain
+`authenticated` table grants, so direct PostgREST role checks are still needed.
+The hosted routine ACL check is a higher-priority privacy concern: of 842
+public-schema routines, 135 retain `EXECUTE` for `PUBLIC`, including 60
+`SECURITY DEFINER` routines. PostgreSQL confirms `anon` and `authenticated` can
+call functions such as `enrolment_progress_summary(uuid)`, `is_family_owner`,
+and `can_access_course_version`; the progress helper returns enrolment totals
+without a caller check, and the entitlement helper accepts an arbitrary learner
+ID. This is a confirmed overly broad function grant and a likely privacy
+exposure, but no PostgREST request or row data was used, so exploitability and
+actual disclosure are not yet verified. The local default-grants migration
+revokes grants from the named API roles but does not close `PUBLIC` grants.
+Prioritise a reviewed allowlist/revoke migration and API-role regression tests;
+do not call the hosted review complete. Vercel exposes no projects to this
+connection, so deployed headers could not be inspected. Browser paths and a
+local Chromium binary are unavailable here. The production build emitted 77
+static pages; its 121 client JS chunks total 2.27 MB raw / 696 KB gzipped (sum
+of individually compressed chunks, not a per-route download budget). Server SSR
+chunks total 18.44 MB raw, including a 13.76 MB locale-catalogue chunk. These
+are bundle-size signals only, not browser latency or realistic load results.
+
 Learning paths, source provenance, public teacher profiles, gated lesson
 previews, course-version copying, draft curriculum editing/removal, teacher
 assessment authoring and per-learner subscription removal are implemented.
@@ -747,11 +789,11 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 381 migrations and 190 suites.** The draft edit/remove database suite passed 5/5; a targeted ten-suite curriculum run passed 114/114, and the curriculum unit suite passed 15/15. The subscription verification passed 38 focused database checks and 26/26 web tests; migration 380 was applied and verified on the Supabase test project through protected workflow `47311592032`. Refund-gate verification in this continuation: `DB_SUITES='refunds' node supabase/tests/run.mjs` passed 35/35, and the full local database suite passed 2,904/2,904; focused refund/order-outcome web tests passed 73/73 and `scripts/orders-route-smoke.mjs` passed with synthetic services. The full web package suite passed 3,088/3,088; web lint, typecheck and `npm run check:repo` also passed. The existing test-project history now has 381 entries through `20261281174000_refund_feature_gate.sql`, verified against the local chain; a guarded live insert check confirmed the disabled writer refusal and left no row. `commerce.refunds` remains false. Production and Vercel were untouched. Hosted Auth/RLS beyond these aggregate SQL checks, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified.
+Verification: **The current tree has 381 migrations and 190 suites.** The draft edit/remove database suite passed 5/5; a targeted ten-suite curriculum run passed 114/114, and the curriculum unit suite passed 15/15. The subscription verification passed 38 focused database checks and 26/26 web tests; migration 380 was applied and verified on the Supabase test project through protected workflow `47311592032`. Refund-gate verification in this continuation: `DB_SUITES='refunds' node supabase/tests/run.mjs` passed 35/35, and the full local database suite passed 2,904/2,904; focused refund/order-outcome web tests passed 73/73 and `scripts/orders-route-smoke.mjs` passed with synthetic services. The full web package suite passed 3,088/3,088; web lint, typecheck and `npm run check:repo` also passed. The existing test-project history now has 381 entries through `20261281174000_refund_feature_gate.sql`, verified against the local chain; a guarded live insert check confirmed the disabled writer refusal and left no row. `commerce.refunds` remains false. Production and Vercel were untouched. Hosted Auth/RLS beyond these aggregate SQL checks, real payment behavior, R2 credentials, worker deployment and real media delivery remain unverified. D9 is complete. For the active security/privacy/performance review, `npm audit --audit-level=moderate` found 0 vulnerabilities; the full `npm test` suite passed; and after the header change, focused security-header tests passed 2/2, typecheck and production build passed. Repository checks and `git diff --check` also passed. No hosted Supabase, Vercel, live provider, responsive browser sweep or realistic load test was run; the browser sweep variables are unset.
 
 ## Today's sentence
 
-Per-learner subscription removal is implemented and verified locally; migration 380 was applied and verified on the pinned Supabase test project through protected run `47311592032`, with production untouched. The `commerce.refunds` writer gap is closed in migration 381: local database tests prove the off switch blocks new requests and decisions but does not strand settlements approved before shutoff. Migration 381 is now applied and verified on the existing test project; a live insert check confirmed refusal while the flag stayed false. Focused web tests and the synthetic orders route smoke pass. Production and Vercel were untouched. Real provider behavior, hosted Auth/RLS beyond the checked SQL path, and live refund settlement remain unverified.
+D9 is complete with a baseline of at least one teacher and at least one course, and a broader-pilot minimum of at least two teachers and at least two courses; the active task is the local security, privacy and performance review. Dependency and full-suite checks are green, baseline security headers are covered by focused tests, and hosted/load verification remains open.
 
 ## Half-built, and what each piece is waiting on
 

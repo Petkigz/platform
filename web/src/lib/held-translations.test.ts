@@ -488,7 +488,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // assignment list, of which forty-seven are the files part, seven for
   // the page for an address with nothing at it, ten for the page for a
   // page that broke, eighty-six for the players on the lesson page and
-  // what they say about a saved place, ninety-eight for the account
+  // what they say about a saved place, a hundred and eight for the account
   // page and its profile form, a hundred for the family page, its
   // three forms and one learner's page, seventy-nine for the buy page
   // and its form, forty-three for closing an account, fifty-eight for
@@ -571,7 +571,8 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // (Eighty-six more on 2026-11-30: a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in.)
   // (54 more on 2026-12-01: the teacher's live-classes page, for one course.)
   // (Four more subscription-page strings: per-learner removal and its scope.)
-  assert.equal(unwrittenKeys.length, 4164);
+  // Ten more account-page strings: sign-in email changes.
+  assert.equal(unwrittenKeys.length, 4174);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tliv.')).length, 54);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tasg.')).length, 86);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tros.')).length, 26);
@@ -636,7 +637,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('buy.')).length, 81);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('family.')).length, 151);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('family.login')).length, 51);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('account.')).length, 98);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('account.')).length, 108);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('player.')).length, 86);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('broke.')).length, 10);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('missing.')).length, 7);
@@ -822,7 +823,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 4436 sentences, which is 4%. Nothing holds a floor under
+  // 192 of 4446 sentences, which is 4%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -911,10 +912,11 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // twenty-six for the page of one class for its teacher: who is in it and where each of them stands (4.49%, now 4%), then
   // eighty-six for a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in (4.40%, still 4%), then
   // 54 for the teacher's live-classes page: scheduling, cancellation and recordings (4.33%, still 4%), then five for draft curriculum edits and removals and four for subscription learner removal (4436 sentences in all, 4.33%, still 4%).
+  // Ten more account-page strings for email changes make 4446 in all, 192 translated, 4.32%, still 4%.
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 4436);
+    assert.equal(coverageOf(code).total, 4446);
     assert.equal(coverageOf(code).percent, 4, code);
   }
   // The browser check of the language page types this number, and twice
