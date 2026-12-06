@@ -52,6 +52,7 @@ const PLACEHOLDER_ANYWHERE = /your-[a-z-]+|changeme|^…$/i;
 
 export type SubsystemId =
   | 'database'
+  | 'password-recovery'
   | 'worker-supabase'
   | 'email'
   | 'media'
@@ -90,6 +91,15 @@ export const SUBSYSTEMS: readonly Subsystem[] = [
     requires: ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'],
     optional: ['SUPABASE_SERVICE_ROLE_KEY'],
     dark: 'Nothing works at all: no page can be served with a session and every route answers 503.',
+  },
+  {
+    id: 'password-recovery',
+    name: 'Password recovery protection',
+    step: '4.1',
+    stepTitle: 'The environment',
+    requires: ['PASSWORD_RECOVERY_PROOF_SECRET'],
+    optional: [],
+    dark: 'The app refuses to use an unsigned recovery proof. Without a strong server-only signing secret, a verified recovery link cannot complete a password change.',
   },
   {
     id: 'worker-supabase',
@@ -293,6 +303,9 @@ export function runPreflight(env: Record<string, string | undefined>): Preflight
       }
       if (key === 'OFFLINE_VAULT_SECRET' && v.length < 32) {
         wrong.push('OFFLINE_VAULT_SECRET is shorter than 32 characters; `openssl rand -base64 32` is the shape the runbook asks for');
+      }
+      if (key === 'PASSWORD_RECOVERY_PROOF_SECRET' && Buffer.byteLength(v, 'utf8') < 32) {
+        wrong.push('PASSWORD_RECOVERY_PROOF_SECRET is shorter than 32 bytes; `openssl rand -base64 32` is the shape the runbook asks for');
       }
       if (key === 'CRON_SECRET' && v.length < 24) {
         wrong.push('CRON_SECRET is shorter than 24 characters; it is the only thing standing between the internet and the cleanup');

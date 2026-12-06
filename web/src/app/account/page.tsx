@@ -383,6 +383,8 @@ export default async function AccountPage() {
           <p className="muted">
             {t('account.resetBody')}{' '}
             <Link href="/forgot-password">{t('account.resetLink')}</Link>
+            {' · '}
+            <Link href="/account/password">{t('auth.updatePassword')}</Link>
           </p>
         ) : withGoogle ? (
           <p className="muted">{t('account.noPasswordGoogle')}</p>

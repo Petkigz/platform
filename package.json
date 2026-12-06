@@ -21,6 +21,7 @@
     "test:discussion-locks:postgres": "node supabase/tests/discussion_lock_protocol.postgres.mjs",
     "test:refund-chargeback-locks:postgres": "node supabase/tests/refund_chargeback_lock_protocol.postgres.mjs",
     "test:prayer-route": "node scripts/prayer-route-smoke.mjs",
+    "test:password-route": "node scripts/password-route-smoke.mjs",
     "test:prayer-component": "node scripts/prayer-component-test.mjs",
     "test:companion-browser": "node scripts/companion-browser-smoke.mjs",
     "test:edge-sweep": "node scripts/edge-sweep.mjs"

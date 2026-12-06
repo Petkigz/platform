@@ -118,10 +118,10 @@ test('the two password screens are translated, both ends of the journey', () => 
 });
 
 test('a refused password is quoted, not diagnosed', () => {
-  // Supabase Auth names the rule the password broke. Replacing that with "it may
-  // not meet the account security requirements" is a guess printed as a fact, and
-  // it removes the only sentence that tells the reader what to change.
-  assert.match(PASSWORD_FORM, /setError\(updateError\.message \|\| t\('auth\.somethingWrong'\)\)/u);
+  // Supabase Auth names the rule the password broke. The protected server route
+  // passes that provider sentence through; replacing it with a guessed diagnosis
+  // removes the only sentence that tells the reader what to change.
+  assert.match(PASSWORD_FORM, /result\?\.message === 'string'[\s\S]*t\('auth\.somethingWrong'\)/u);
   assert.doesNotMatch(PASSWORD_FORM, /setError\('The password could not be updated/u);
   // Our own two refusals — the fields disagreeing, and an empty field — stay ours.
   assert.match(PASSWORD_FORM, /t\('auth\.noMatch'\)/u);

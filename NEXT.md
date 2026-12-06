@@ -13,10 +13,16 @@ checkout; live-money collection remains gated.
 The active work is the five roadmap areas named in the 2026-10-15 launch-scope
 decision: notifications/reminders, offline learning, account settings, media
 storage/video, and dated cohorts/marked assignments. Earlier local work added a
-signed-in boundary for free-preview resources, server/Auth password
+signed-in boundary for free-preview resources, server-side current-password
 reauthentication for email changes, offline playback-key caching and the
-email-only outbox scope. Those decisions and their test evidence remain in the
-implementation history below.
+email-only outbox scope. The password form now also uses a same-origin server
+route: ordinary changes require the current password and a matching
+reauthenticated user; recovery OTPs use a user-bound, 15-minute HMAC proof signed
+with the server-only `PASSWORD_RECOVERY_PROOF_SECRET`, and the child's first
+password retains its server-verified exception. The hosted Auth setting still
+permits direct Auth API updates without reauthentication, so this is local app
+protection, not provider-wide enforcement. Those decisions and their test evidence remain in
+the implementation history below.
 
 This follow-up adds the **candidate**, not hosted-applied migration
 `20261281180000_payment_dispute_chargeback_ledger.sql`. It records a separately
@@ -35,8 +41,8 @@ locks request → order, while settlement updates the refund and its ledger trig
 updates the order before commit. The chargeback path reads, but does not lock,
 refund rows. A real PostgreSQL 17.11 scratch-database test now passes four
 interleavings covering approval and settlement on either side of the chargeback;
-the reusable CI step is wired but has not run yet. This verifies the local
-migration chain, not the hosted schema. Selected local PGlite dispute,
+the reusable CI run `47646101279` passed the selected PostgreSQL interleavings.
+This verifies the local migration chain, not the hosted schema. Selected local PGlite dispute,
 payer-statement, API-privilege, and staff-attention suites passed 45/45. The local web app now exposes a same-origin, finance/platform-admin-only
 recording action on `/admin/disputes` for a lost case. Both the route and SQL
 writer require an explicit operator attestation that the provider already
@@ -48,15 +54,18 @@ Origin, role, confirmation and RPC boundary. The action records only an internal
 settled ledger debit: no evidence upload, provider call or transfer. The
 migration/UI have not been hosted-applied or deployed.
 
-The complete local web suite now passes **3,140/3,140**.
+The complete local web suite now passes **3,153/3,153**. The new local password-route smoke passed against a synthetic Auth/REST server: a forged unsigned recovery cookie was refused before any password update; this does not verify hosted Auth behavior.
 The full current local PGlite DB run passed **2,919/2,919 across 191 suites**
 with the chargeback candidate in 24m46s; this validates the local harness, not a
 hosted project. A separate PostgreSQL 17.11 child-login race test passed role locks,
 guardian/revocation races, consent expiry and guarded password-recovery races;
-it models the database protocol, not managed GoTrue. The child-login and
-refund/chargeback tests are wired into `.github/workflows/resume-postgres-races.yml`,
-and the focused synthetic dispute-form edge sweep is wired into
-`.github/workflows/responsive-smoke.yml`; CI has not run on this tree. The selected dispute, payer-statement,
+it models the database protocol, not managed GoTrue. CI run `47646101279`
+passed the selected PostgreSQL race steps; responsive smoke run `47646101113`
+passed all jobs, including the synthetic dispute-form edge sweep. These are
+runner/fixture checks, not hosted role/session evidence. The child-login and
+refund/chargeback tests remain wired into `.github/workflows/resume-postgres-races.yml`,
+and the responsive sweep remains in `.github/workflows/responsive-smoke.yml`.
+The selected dispute, payer-statement,
 API-privilege and staff-attention suites passed 45/45. The
 current candidate tree passed typecheck, lint,
 `npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and
@@ -125,7 +134,10 @@ were changed. Read-only connected checks reconfirmed hosted migration history
 through `20261281175000`; migrations 760–790 remain local, and Vercel lists no
 projects. Supabase Auth metadata still shows secure email change enabled but
 old-address notifications off, no SMTP host, Google nonce checking skipped, and
-password updates without current-password or reauthentication requirements. The
+password updates without current-password or reauthentication requirements.
+The local `/account/password` route now verifies ordinary changes server-side,
+with recovery and child-first exceptions checked against verified server state;
+this does not change the hosted setting or block direct Auth API calls. The
 Auth-config response also returned a Google OAuth secret unredacted; its value
 is not recorded here. Rotate it through the secure Supabase and Google Cloud
 controls. Full hosted Auth/PostgREST and deployed-browser behavior remain
@@ -883,7 +895,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 387 migrations and 191 suites.** The full current local DB run passed 2,919/2,919 across 191 suites with candidate `20261281180000_payment_dispute_chargeback_ledger.sql`; the selected dispute, payer-statement, API-privilege and staff-attention suites passed 45/45. The full web suite passed 3,140/3,140. Typecheck, lint, `npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and production build passed; the modeled-grants check matched 1,242 privileges with and without platform defaults, and `npm audit --audit-level=moderate` found zero vulnerabilities. The billing-route smoke passed against synthetic services only. The five local-only migrations 76000–80000 have not been applied to a hosted project; the candidate is not a provider integration and records no real payment by itself. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Read-only ACL counts and local PGlite tests do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
+Verification: **The current tree has 387 migrations and 191 suites.** The full current local DB run passed 2,919/2,919 across 191 suites with candidate `20261281180000_payment_dispute_chargeback_ledger.sql`; the selected dispute, payer-statement, API-privilege and staff-attention suites passed 45/45. The full web suite passed 3,153/3,153. Typecheck, lint, `npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and production build passed; the modeled-grants check matched 1,242 privileges with and without platform defaults, and `npm audit --audit-level=moderate` found zero vulnerabilities. The billing-route smoke passed against synthetic services only. The five local-only migrations 76000–80000 have not been applied to a hosted project; the candidate is not a provider integration and records no real payment by itself. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Read-only ACL counts and local PGlite tests do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
 
 ## Today's sentence
 

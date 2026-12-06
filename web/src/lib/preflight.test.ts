@@ -18,6 +18,7 @@ const COMPLETE = {
   NEXT_PUBLIC_SUPABASE_URL: 'https://abcdefghijkl.supabase.co',
   NEXT_PUBLIC_SUPABASE_ANON_KEY: `eyJhbGciOiJIUzI1NiJ9.${'a'.repeat(40)}.${'b'.repeat(40)}`,
   SUPABASE_SERVICE_ROLE_KEY: `eyJhbGciOiJIUzI1NiJ9.${'c'.repeat(40)}.${'d'.repeat(40)}`,
+  PASSWORD_RECOVERY_PROOF_SECRET: 'r'.repeat(44),
   NEXT_PUBLIC_SITE_URL: 'https://ayahspring.com',
   RESEND_API_KEY: `re_${'x'.repeat(24)}`,
   EMAIL_FROM: 'no-reply@ayahspring.com',
@@ -192,6 +193,15 @@ test('a URL that is not a URL, and a key that is not a key', () => {
 test('a secret shorter than the thing it seals is refused', () => {
   const short = runPreflight({ ...COMPLETE, OFFLINE_VAULT_SECRET: 'hunter2' });
   assert.match(blocking(short).map((f) => f.message).join(' '), /OFFLINE_VAULT_SECRET is shorter than 32/);
+});
+
+test('password recovery requires a strong, server-only proof-signing secret', () => {
+  for (const value of ['', 'r'.repeat(31)]) {
+    const result = runPreflight({ ...COMPLETE, PASSWORD_RECOVERY_PROOF_SECRET: value });
+    assert.ok(blocking(result).some((finding) => /PASSWORD_RECOVERY_PROOF_SECRET/.test(finding.message)));
+  }
+  const ready = runPreflight(COMPLETE).states.find((state) => state.subsystem.id === 'password-recovery');
+  assert.equal(ready?.ready, true);
 });
 
 test('a short CRON_SECRET is refused, because it is the only lock on the cleanup', () => {

@@ -290,18 +290,24 @@ now passes four approval/settlement-versus-chargeback interleavings through
 `npm run test:refund-chargeback-locks:postgres`. A second real-PostgreSQL scratch
 test passes child-login role locks, guardian/revocation races, consent expiry and
 guarded recovery races. Both tests are wired in
-`.github/workflows/resume-postgres-races.yml`, but CI has not run on this tree.
-These tests verify local migration-chain lock protocols on PostgreSQL 17.11, not
-managed GoTrue, hosted JWT behavior or production. After adding the required
+`.github/workflows/resume-postgres-races.yml`; CI run `47646101279` passed the
+selected PostgreSQL interleavings on this tree. These tests verify local
+migration-chain lock protocols on PostgreSQL 17.11, not managed GoTrue, hosted
+JWT behavior or production. After adding the required
 provider-confirmation attestation argument to the SQL writer, the chargeback
 race test was rerun and again passed all four interleavings. The current local
-web suite passes 3,140/3,140; `scripts/admin-route-smoke.mjs` confirms that missing
-or cross-origin writes are rejected before the chargeback RPC, and the focused
+web suite passes 3,153/3,153. `npm run test:password-route` also called the real
+password-change Next route against synthetic Auth/REST and rejected an unsigned,
+forged recovery cookie before the password writer; this is not hosted evidence.
+`scripts/admin-route-smoke.mjs` confirms that missing or cross-origin writes are
+rejected before the chargeback RPC, and the focused
 `/admin/disputes` browser edge sweep passed five widths (320, 375, 768, 1024,
 1440 px) with a synthetic lost case. The full static-route edge sweep passed 107
 routes / 214 page loads at 320 and 1440 px; 50 pages redirected to `/learn`
 under its role-less synthetic account, so those destinations are not role-based
-page coverage. These local checks do not change the hosted status: the chargeback
+page coverage. Responsive CI run `47646101113` also passed all jobs, including the
+synthetic lost-case dispute-form sweep; it is still fixture-based rather than live
+role/session evidence. These local checks do not change the hosted status: the chargeback
 candidate and interface remain local-only.
 The last hosted-test migration was applied to the test project's default `main` branch
 solely for direct PostgREST verification, and its migration-history version matches
@@ -337,7 +343,14 @@ The same read-only Auth response reports signup enabled; email confirmation
 required; Google sign-in enabled with `skip_nonce_check` enabled; six-character
 password minimum; password-update settings that require neither the current
 password nor reauthentication; no custom SMTP host; and old-address email-change
-notifications disabled. Redirect configuration includes localhost, a current
+notifications disabled. Locally, `/account/password` now checks the current
+password through a non-persistent Auth client before an ordinary update, with
+separate server-verified recovery and child-first-password paths. Recovery uses
+a 15-minute HMAC-signed HttpOnly proof and requires the server-only
+`PASSWORD_RECOVERY_PROOF_SECRET`; unsigned or altered proof is rejected. This
+protects the app form only; it does not change the hosted Auth setting or prevent
+direct Auth API updates. Provider-wide reauthentication remains an external
+release gate. Redirect configuration includes localhost, a current
 `platform-petkigz.vercel.app` origin, a preview wildcard and a separate
 `platform-ten-rose.vercel.app` callback. Do not copy these settings to production
 without reconciling the project identity, nonce setting, password policy,
@@ -1647,20 +1660,23 @@ with a written reason, out of an audit trail.
 
 ### 4.1 The environment
 
-Copy `web/.env.example` to the deployment's environment variables. Set these four
-first; the app will not start without them.
+Copy `web/.env.example` into the deployment's environment variables. The public
+Supabase pair is required for the app; add the recovery signing secret if
+password-reset links are to complete an app-mediated password change.
 
 | Variable | What breaks without it |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | nothing loads: no catalogue, no sign-in |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the browser cannot reach the database; every screen is empty or refuses |
-| `SUPABASE_SERVICE_ROLE_KEY` | coursework upload confirmation, payment webhook, trusted child-login creation and owner-reviewed removal, and private safeguarding alerts — it bypasses every policy in the schema, so it is server-only and never prefixed `NEXT_PUBLIC_` |
+| `PASSWORD_RECOVERY_PROOF_SECRET` | the recovery OTP may verify, but the app refuses the recovery exception unless it can sign and verify a short-lived proof; generate 32 random bytes with `openssl rand -base64 32`, keep server-only, and never prefix with `NEXT_PUBLIC_` |
+| `SUPABASE_SERVICE_ROLE_KEY` | optional for ordinary sign-in; required for coursework upload confirmation, payment webhook, trusted child-login creation and owner-reviewed removal, and private safeguarding alerts — it bypasses every policy in the schema, so it is server-only and never prefixed `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_SITE_URL` | certificates print a path instead of a full verification address |
 
 Then, in the order you get to them:
 
 | Variable | What it turns on | Step |
 |---|---|---|
+| `PASSWORD_RECOVERY_PROOF_SECRET` | HMAC signing of the 15-minute proof cookie minted after a verified recovery OTP; without it the app fails closed and asks for the current password | 4.1 |
 | `OFFLINE_VAULT_SECRET` | saving a lesson to a device, encrypted; unset means the save refuses rather than storing a lesson in the clear | 5 |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | uploads and playback; `/api/media` otherwise says storage is not configured | 5 |
 | `R2_MASTERS_BUCKET`, `R2_RENDITIONS_BUCKET` | optional; the defaults must match what the database derives | 5 |
@@ -1716,8 +1732,10 @@ that first build is expected to fail or to publish an empty page.
    directory in the Build Step" on. Leave every command override off.
 3. **Settings → Environments → Production → Branch Tracking**: set the
    branch to `arena/4f30fd1d-platform`, save.
-4. **Settings → Environment Variables**: the list in 4.1, for Production and
-   Preview. To begin, the three Supabase ones and `OFFLINE_VAULT_SECRET`.
+4. **Settings → Environment Variables**: add only the values needed for the
+   chosen environment. For a password-recovery test, include the public Supabase
+   pair and `PASSWORD_RECOVERY_PROOF_SECRET`; set the service-role key only for
+   workflows that require it. `OFFLINE_VAULT_SECRET` is needed for offline saves.
 5. **Deployments** → the newest deployment of `arena/4f30fd1d-platform` → ⋯ →
    **Redeploy** (or wait for the next push to the branch).
 

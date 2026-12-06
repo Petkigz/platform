@@ -4,12 +4,14 @@ import { cookies, headers } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { LOCALE_COOKIE, chooseLocale, languageShownFor, translator } from '@/lib/i18n';
+import { getPasswordRecoveryProofSecret, hasPasswordRecoveryProof, PASSWORD_RECOVERY_COOKIE } from '@/lib/password-change';
 import { PasswordForm } from '../password-form';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * Choose a new password, at the end of a reset link.
+ * Choose or change a password, either through verified recovery or from the
+ * signed-in account.
  *
  * The whole journey is translated, not just its first step: somebody who asked
  * for a link in Luganda and then landed on an English page would conclude the
@@ -25,6 +27,12 @@ export const dynamic = 'force-dynamic';
  * page says so, in the child's words (`kid.`), and asks the child to choose
  * their own. The database notes whose password it is when it changes
  * (`note_child_password_owner`); this page only reads that.
+ *
+ * An ordinary signed-in account must re-enter its current password. Only a
+ * verified recovery OTP (marked by a short-lived, user-bound HMAC-signed
+ * HttpOnly cookie) or the database-confirmed child-first-password state hides
+ * that field; the write route checks the same evidence again and never trusts
+ * this presentation.
  */
 export default async function UpdatePasswordPage() {
   if (!isSupabaseConfigured()) redirect('/');
@@ -46,6 +54,11 @@ export default async function UpdatePasswordPage() {
     () => null,
   );
   const first = mine?.isChild === true && mine.ownPassword === false;
+  const recoveryProof = hasPasswordRecoveryProof(
+    jar.get(PASSWORD_RECOVERY_COOKIE)?.value,
+    user.id,
+    getPasswordRecoveryProofSecret(),
+  );
   const kidShown = languageShownFor(code, 'kid');
   const kid = translator(kidShown.code);
   const kidFrame = kidShown.code !== code ? { lang: kidShown.code, dir: kidShown.dir } : {};
@@ -61,10 +74,10 @@ export default async function UpdatePasswordPage() {
       ) : (
         <>
           <h1>{t('auth.chooseTitle')}</h1>
-          <p className="lede">{t('auth.chooseLede')}</p>
+          {recoveryProof && <p className="lede">{t('auth.chooseLede')}</p>}
         </>
       )}
-      <PasswordForm />
+      <PasswordForm requireCurrentPassword={!first && !recoveryProof} />
     </div>
   );
 }
