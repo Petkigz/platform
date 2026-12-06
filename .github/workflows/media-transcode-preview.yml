@@ -1,0 +1,126 @@
+# One-shot Preview transcode on a standard GitHub-hosted runner. This file is
+# intentionally branch-only: the owner reports that Vercel uses `main` for
+# Production, and `main` currently contains only README.md. Because the workflow
+# is not on the default branch, do not rely on workflow_dispatch; the explicit
+# commit-message gate below follows this repository's existing probe pattern.
+#
+# BEFORE any intentional trigger:
+# 1. Create the `media-transcode-preview` GitHub Environment manually, restrict
+#    it to `arena/4f30fd1d-platform`, and require reviewer approval.
+#    Do not rely on a workflow-created environment for protection.
+# 2. Add only the Preview worker credentials to that environment's secrets:
+#    SUPABASE_URL, SUPABASE_ANON_KEY, MEDIA_WORKER_EMAIL,
+#    MEDIA_WORKER_PASSWORD, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
+#    R2_SECRET_ACCESS_KEY. Never use SUPABASE_SERVICE_ROLE_KEY here.
+# 3. Add the repository variable MEDIA_TRANSCODE_READY=ONE_PREVIEW_ASSET only
+#    after a separate decision to process the test asset. The job is skipped
+#    until this explicit arm is present.
+# 4. Add environment variable MEDIA_TRANSCODE_ASSET_ID=<the single approved
+#    test asset UUID> only after that same decision.
+#
+# Actions logs are public for this public repository. The worker's output is
+# held only in the ephemeral runner's temp directory and is never uploaded or
+# printed; the master itself is never put in the repository or an artifact.
+name: One-asset Preview media transcode
+
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-transcode-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transcode-one-preview-asset:
+    if: >-
+      github.repository == 'Petkigz/platform' &&
+      github.ref == 'refs/heads/arena/4f30fd1d-platform' &&
+      startsWith(github.event.head_commit.message, 'test: transcode preview') &&
+      vars.MEDIA_TRANSCODE_READY == 'ONE_PREVIEW_ASSET'
+    runs-on: ubuntu-latest
+    environment:
+      name: media-transcode-preview
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+
+      - name: Install ffmpeg and ffprobe
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+          ffmpeg -version >/dev/null
+          ffprobe -version >/dev/null
+
+      - name: Install the locked project dependencies
+        run: npm ci --no-audit --no-fund
+
+      # This step is deliberately before the worker and fails closed unless an
+      # asset UUID is configured and the URL is the Preview project previously
+      # reported by the owner. The worker credentials are not passed here.
+      - name: Validate the approved Preview target
+        shell: bash
+        env:
+          MEDIA_TRANSCODE_ASSET_ID: ${{ vars.MEDIA_TRANSCODE_ASSET_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$MEDIA_TRANSCODE_ASSET_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo '::error::MEDIA_TRANSCODE_ASSET_ID is missing or is not a UUID.'
+            exit 1
+          fi
+          if [[ "$SUPABASE_URL" != 'https://glhxtsgrhhvtbsnlxgxu.supabase.co' ]]; then
+            echo '::error::Refusing to run: SUPABASE_URL is not the previously reported Preview project.'
+            exit 1
+          fi
+          # The worker prints the asset UUID; mask it before any worker output
+          # could reach the public Actions log.
+          printf '::add-mask::%s\n' "$MEDIA_TRANSCODE_ASSET_ID"
+
+      - name: Transcode the single approved asset
+        shell: bash
+        env:
+          MEDIA_TRANSCODE_ASSET_ID: ${{ vars.MEDIA_TRANSCODE_ASSET_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          MEDIA_WORKER_EMAIL: ${{ secrets.MEDIA_WORKER_EMAIL }}
+          MEDIA_WORKER_PASSWORD: ${{ secrets.MEDIA_WORKER_PASSWORD }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_MASTERS_BUCKET: ayahspring-masters
+          R2_RENDITIONS_BUCKET: ayahspring-renditions
+        run: |
+          set -euo pipefail
+          log_file="$(mktemp "$RUNNER_TEMP/media-transcode.XXXXXX.log")"
+          trap 'rm -f "$log_file"' EXIT
+
+          set +e
+          npm run worker:transcode -- --asset "$MEDIA_TRANSCODE_ASSET_ID" --limit 1 >"$log_file" 2>&1
+          worker_status=$?
+          set -e
+
+          if grep -Fq 'delivery.transcode is off' "$log_file"; then
+            echo '::error::The delivery.transcode gate is off; no rendition was created.'
+            exit 1
+          fi
+          if grep -Fq 'no master needs encoding' "$log_file" || grep -Fq 'nothing planned' "$log_file"; then
+            echo '::error::The worker found no eligible media to encode; verify the Preview asset and its status.'
+            exit 1
+          fi
+          if [[ "$worker_status" -ne 0 ]]; then
+            echo "::error::The worker exited with status $worker_status. Detailed output is withheld because this repository is public."
+            exit "$worker_status"
+          fi
+
+          echo 'The worker exited successfully. Verify the delivery copy and playback in Preview before treating the test as complete.'
