@@ -41,12 +41,34 @@
   --warn-bg:     #fdf8ec;
   --warn-border: #e8d9b0;
 
-  /* Type. */
+  /* Type roles. Keep the default device-first and local: no font service or
+     blocking request. The shared display face distinguishes key page heads,
+     the public front door and the certificate; Arabic and code have dedicated stacks. */
   --font-device: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
                  'Helvetica Neue', Arial, sans-serif;
-  --font: var(--font-device);
+  --font-ui: var(--font-device);
+  --font: var(--font-ui);
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype',
+                  'Book Antiqua', 'Times New Roman', serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New',
+                 'Traditional Arabic', 'Geeza Pro', 'Segoe UI', 'Arial', serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* The letters a reader may ask for instead (see "The letters", below). */
   --font-letters: 'OpenDyslexic', var(--font-device);
+
+  /* Type scale and leading. Page-specific display sizing may use clamp(), but
+     body copy and headings share this scale so one change stays coherent. */
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.05rem;
+  --text-h1: 1.85rem;
+  --text-h2: 1.15rem;
+  --text-h3: 1rem;
+  --text-display: clamp(2.1rem, 4.6vw, 3.15rem);
+  --leading-body: 1.55;
+  --leading-heading: 1.2;
+  --leading-display: 1.08;
 
   /* Elevation — subtle, because a white surface on white needs a hairline. */
   --shadow-sm: 0 1px 2px rgba(6, 61, 34, 0.06);
@@ -64,7 +86,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.55;
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -204,12 +226,12 @@ a:hover { color: var(--green-600); text-decoration: underline; }
    Type
    -------------------------------------------------------------------------- */
 
-h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.02em; color: var(--green-900); }
-h2 { font-size: 1.15rem; margin: 2rem 0 0.75rem; letter-spacing: -0.01em; color: var(--green-900); }
-h3 { font-size: 1rem;    margin: 1.25rem 0 0.4rem; color: var(--green-900); }
+h1 { font-size: var(--text-h1); line-height: var(--leading-heading); margin: 0 0 0.5rem; letter-spacing: -0.02em; color: var(--green-900); }
+h2 { font-size: var(--text-h2); line-height: var(--leading-heading); margin: 2rem 0 0.75rem; letter-spacing: -0.01em; color: var(--green-900); }
+h3 { font-size: var(--text-h3); line-height: var(--leading-heading); margin: 1.25rem 0 0.4rem; color: var(--green-900); }
 p  { margin: 0 0 1rem; }
 
-.lede { font-size: 1.05rem; color: var(--text-soft); max-width: 34rem; }
+.lede { font-size: var(--text-lg); color: var(--text-soft); max-width: 34rem; }
 .muted  { color: var(--muted); }
 .danger { color: var(--danger); }
 .eyebrow {
@@ -293,11 +315,10 @@ p  { margin: 0 0 1rem; }
    same offline as the certificate sheet. */
 
 .display {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua',
-               'Times New Roman', serif;
-  font-size: clamp(2.1rem, 4.6vw, 3.15rem);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: var(--leading-display);
   letter-spacing: -0.02em;
   color: var(--green-900);
   margin: 0 0 1rem;
@@ -676,8 +697,7 @@ input:focus, select:focus, textarea:focus {
    4. Slightly larger. Arabic glyphs sit lower and read smaller at the same
       size, so it is set a step up to match the Latin text beside it. */
 .arabic {
-  font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New',
-               'Traditional Arabic', 'Geeza Pro', 'Segoe UI', 'Arial', serif;
+  font-family: var(--font-arabic);
   letter-spacing: 0 !important;
   line-height: 2;
   font-size: 1.15em;
@@ -1401,7 +1421,7 @@ textarea { resize: vertical; min-height: 4rem; }
 .switch:disabled { opacity: 0.6; cursor: progress; }
 
 .lessons code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-code);
   color: var(--green-900);
 }
 
@@ -1471,9 +1491,9 @@ textarea { resize: vertical; min-height: 4rem; }
    else. One brand is one shape, so this is the star at a smaller size. */
 .certificate-mark { width: 1rem; height: 1rem; flex: none; color: var(--green-700); vertical-align: -0.12em; }
 .certificate-kicker { margin: 2.25rem 0 0.25rem; color: var(--green-700); font-size: 0.8rem; font-weight: 750; letter-spacing: 0.2em; text-transform: uppercase; }
-.certificate-sheet h1 { margin: 0; color: var(--green-900); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 500; }
+.certificate-sheet h1 { margin: 0; color: var(--green-900); font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 500; }
 .certificate-intro { margin: 1.75rem 0 0.25rem; color: var(--muted); }
-.certificate-learner { margin: 0; color: var(--green-900); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.8rem, 4vw, 3rem); }
+.certificate-learner { margin: 0; color: var(--green-900); font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); }
 .certificate-copy { color: var(--muted); }
 .certificate-sheet h2 { margin: 0.5rem 0; color: var(--green-800); font-size: clamp(1.25rem, 3vw, 2rem); }
 .certificate-footer { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: 2rem; margin-top: auto; padding-top: 2rem; text-align: start; }
@@ -1706,7 +1726,7 @@ html:has(.policy-notice) { scroll-padding-bottom: 8rem; }
 .claim-form > label { font-weight: 600; }
 .claim-form > input, .claim-form > select { width: 100%; max-width: 24rem; }
 .claim-form > .notice, .claim-done > .notice { justify-self: stretch; margin: 0.25rem 0; overflow-wrap: anywhere; }
-.claim-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+.claim-code { font-family: var(--font-code); letter-spacing: 0.08em; }
 .claim-help { margin: 0 0 0.75rem; font-size: 0.9rem; }
 .claim-done > p { margin: 0; }
 .claim-note { margin: 0 0 0.75rem; }
@@ -2242,7 +2262,7 @@ html[data-motion='reduce'] *::after {
 .home-panel .assurances li:last-child { border-bottom: 0; padding-bottom: 0; }
 .home-study { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: #fff; }
 .home-study h2, .home-how h2 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 500;
   letter-spacing: -.025em;
@@ -2315,7 +2335,7 @@ html[data-motion='reduce'] *::after {
    feature flags and unavailable states remain exactly as provided by the app. */
 .discovery-page { max-width: none; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 .discovery-page > h1 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   color: var(--green-900);
   font-weight: 500;
   font-size: clamp(2.4rem, 4vw, 3.6rem);
@@ -2382,7 +2402,7 @@ html[data-motion='reduce'] *::after {
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 .learner-welcome h1 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3vw, 3rem);
   font-weight: 500;
   line-height: 1.15;
@@ -2439,7 +2459,7 @@ html[data-motion='reduce'] *::after {
   padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 .lesson-page .page-head h1 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 3.5vw, 3.5rem);
   font-weight: 500;
   line-height: 1.12;
@@ -2512,7 +2532,7 @@ html[data-motion='reduce'] *::after {
   margin-bottom: 1.5rem;
 }
 .course-workspace-head h1 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.5vw, 3.5rem);
   font-weight: 500;
   line-height: 1.12;
@@ -2548,7 +2568,7 @@ html[data-motion='reduce'] *::after {
   margin-bottom: 1.5rem;
 }
 .companion-head h1 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.5vw, 3.25rem);
   font-weight: 500;
   line-height: 1.15;
@@ -2644,7 +2664,7 @@ html[data-motion='reduce'] *::after {
 .prayer-actions .notice { justify-self: stretch; max-width: 72ch; margin: 0; }
 .prayer-result { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .prayer-result h3 {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 500;
   line-height: 1.25;
@@ -2690,7 +2710,7 @@ html[data-motion='reduce'] *::after {
 .hijri-date { margin: 1.25rem 0; }
 .hijri-date strong {
   display: block;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: 500;
   line-height: 1.2;

@@ -1,18 +1,32 @@
 import type { NextConfig } from 'next';
 
+/**
+ * Add only policy directives that do not disturb the app's framework scripts.
+ * A production response is embeddable by this origin only. The local preview
+ * parent is an Arena-controlled origin that is not available to this config,
+ * so development intentionally omits frame-ancestors rather than breaking the
+ * preview or allowing an invented allowlist.
+ */
+export function securityContentPolicy(environment: string | undefined = process.env.NODE_ENV): string {
+  const directives = ["object-src 'none'", "base-uri 'self'"];
+  if (environment === 'production') directives.unshift("frame-ancestors 'self'");
+  return directives.join('; ');
+}
+
 const nextConfig: NextConfig = {
   // The sandbox preview is served from a host we do not control, so the dev
   // server must not restrict by origin.
   allowedDevOrigins: ['*.e2b.app'],
   poweredByHeader: false,
-  // Arena embeds previews cross-origin; add a frame policy only after its
-  // embedding origin is known, or X-Frame-Options/frame-ancestors may break it.
+  // Keep a narrow CSP now; scripts remain unconstrained until the app can
+  // supply nonces for Next's generated and inline bootstrap scripts.
   async headers() {
     return [{
       source: '/:path*',
       headers: [
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Content-Security-Policy', value: securityContentPolicy() },
         // One year on this host only. No includeSubDomains/preload: preview and
         // operator-controlled sibling hosts have separate lifecycle decisions.
         { key: 'Strict-Transport-Security', value: 'max-age=31536000' },

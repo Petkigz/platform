@@ -167,6 +167,15 @@ jobs:
             node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Staff console responsive test::${s}`)' "$RUNNER_TEMP/admin-responsive.log"
             exit 1
           fi
+      - name: Check the finance dispute form at responsive widths with a synthetic lost case
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+          EDGE_SWEEP_STAFF: '1'
+          EDGE_SWEEP_WIDTHS: '320,375,768,1024,1440'
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          node scripts/edge-sweep.mjs /admin/disputes
       - name: Check the review queue and a reviewer's register with synthetic data
         env:
           RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs

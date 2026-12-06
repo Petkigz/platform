@@ -105,6 +105,8 @@ export async function run(ctx) {
       ['authenticated', 'public.translation_review_queue()', true],
       ['anon', 'public.enrolment_progress_summary(uuid)', false],
       ['authenticated', 'public.enrolment_progress_summary(uuid)', true],
+      ['anon', 'public.record_payment_chargeback(uuid,bigint,text,text,text,boolean)', false],
+      ['authenticated', 'public.record_payment_chargeback(uuid,bigint,text,text,text,boolean)', true],
       ['service_role', 'public.enrolment_progress_summary(uuid)', true],
       ['anon', 'public.evaluate_completion(uuid)', false],
       ['authenticated', 'public.evaluate_completion(uuid)', true],

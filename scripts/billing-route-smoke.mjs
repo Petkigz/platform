@@ -46,16 +46,17 @@ const STATEMENT = {
       billingAccountId: ACCOUNT, displayName: 'The Okello <family>', billingCountry: 'UG', billingCurrency: 'UGX',
       currencies: [
         // Three decimals, and nothing has moved: only something waiting.
-        { currencyCode: 'KWD', chargedMinor: '0', refundedMinor: '0', netMinor: '0', moved: [], notYetMoney: [waiting('refund', 'failed', '5000')] },
+        { currencyCode: 'KWD', chargedMinor: '0', refundedMinor: '0', chargebackMinor: '0', returnedMinor: '0', netMinor: '0', moved: [], notYetMoney: [waiting('refund', 'failed', '5000')] },
         {
-          currencyCode: 'UGX', chargedMinor: '90000', refundedMinor: '12000', netMinor: '78000',
+          currencyCode: 'UGX', chargedMinor: '90000', refundedMinor: '12000', chargebackMinor: '7000', returnedMinor: '19000', netMinor: '71000',
           moved: [
             moved('charge', '2026-11-19T09:14:00Z', FIRST_ORDER, 'AS-00000001', '50000', 'out', 'Fiqh of prayer', '50000'),
             // No title: the database writes "Order <number>" in English.
             moved('charge', '2026-11-19T10:00:00Z', NO_TITLE, 'AS-00000002', '40000', 'out', 'Order AS-00000002', '90000'),
             moved('refund', '2026-11-21T12:30:00Z', FIRST_ORDER, 'AS-00000001', '12000', 'in', 'Fiqh of prayer', '78000'),
+            moved('chargeback', '2026-11-22T07:00:00Z', FIRST_ORDER, 'AS-00000001', '7000', 'in', 'Fiqh of prayer', '71000'),
             // A kind this page has never heard of, with an Arabic title and no order.
-            moved('goodwill_credit', '2026-11-22T08:00:00Z', null, null, '0', 'in', 'سيرة النبي', '78000'),
+            moved('goodwill_credit', '2026-11-22T08:00:00Z', null, null, '0', 'in', 'سيرة النبي', '71000'),
           ],
           notYetMoney: [
             waiting('refund_request', 'requested', '5000', { reason: 'أريد استرداد المبلغ <b>الآن</b>' }),
@@ -72,7 +73,7 @@ const STATEMENT = {
             waiting('voucher', 'held', '1000', { orderId: null, orderNumber: null }),
           ],
         },
-        { currencyCode: 'USD', chargedMinor: '1999', refundedMinor: '0', netMinor: '1999', moved: [moved('charge', '2026-11-19T09:14:00Z', DOLLARS, null, '1999', 'out', 'Tajwid <for> beginners', '1999')], notYetMoney: [] },
+        { currencyCode: 'USD', chargedMinor: '1999', refundedMinor: '0', chargebackMinor: '0', returnedMinor: '0', netMinor: '1999', moved: [moved('charge', '2026-11-19T09:14:00Z', DOLLARS, null, '1999', 'out', 'Tajwid <for> beginners', '1999')], notYetMoney: [] },
       ],
     },
     // On an account, and nothing paid on it.
@@ -136,7 +137,7 @@ try {
   const has = (text, pieces, label) => { for (const piece of pieces) assert.ok(text.includes(piece), `${label} lacks: ${piece}`); };
   const none = (text, words, label) => { for (const word of words) assert.ok(!text.includes(word), `${label} says "${word}"`); };
   // English a page in another language must not say.
-  const ENGLISH = ['What you have paid', 'Account settings', 'Money that has moved', 'Billed in', 'Paid', 'Returned', 'Net paid', 'Payment', 'Refund', 'Not counted yet', 'None of this', 'Asked for', 'Approved', 'Declined', 'payment service', 'Your bank', 'The case', 'You wrote', 'Still waiting', 'Asking for a refund', 'platform’s record', 'My orders', 'Subscriptions', 'Help', 'Nothing has', 'Browse', 'Uganda'];
+  const ENGLISH = ['What you have paid', 'Account settings', 'Money that has moved', 'Billed in', 'Paid', 'Refunded', 'Chargebacks', 'Total returned', 'Returned', 'Net paid', 'Payment', 'Refund', 'Chargeback', 'Not counted yet', 'None of this', 'Asked for', 'Approved', 'Declined', 'payment service', 'Your bank', 'The case', 'You wrote', 'Still waiting', 'Asking for a refund', 'platform’s record', 'My orders', 'Subscriptions', 'Help', 'Nothing has', 'Browse', 'Uganda'];
   const date = (code, iso) => new Intl.DateTimeFormat(code, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short', timeZone: 'UTC' }).format(new Date(iso));
   const card = (main, code) => { const parts = main.split(`<div class="card statement-card" data-currency="${code}">`); assert.equal(parts.length, 2, `${code} card`); return parts[1].split('<div class="card statement-card"')[0].split('</section>')[0]; };
   // The page without the names its rows are marked with, which are the database's on purpose.
@@ -168,22 +169,29 @@ try {
     assert.equal(seen.main.split('data-account="true"').length - 1, 2, 'accounts drawn');
     assert.equal(seen.main.split('<div class="card statement-card"').length - 1, 3, 'one card for each currency');
 
-    // Shillings: three sums, four movements in order, a running figure that ends on the net one.
+    // Shillings: separate refund, chargeback and combined-return sums, then a
+    // five-row ledger whose running figure ends on the net one.
     const ugx = card(seen.main, 'UGX');
     has(ugx, ['<div data-sum="paid"><div class="n"><bdi dir="ltr">UGX 90000</bdi></div><div class="l">Paid</div></div>',
-      '<div data-sum="returned"><div class="n"><bdi dir="ltr">UGX 12000</bdi></div><div class="l">Returned</div></div>',
-      '<div data-sum="net"><div class="n"><bdi dir="ltr">UGX 78000</bdi></div><div class="l">Net paid</div></div>', '<ul class="lessons stacked" data-moved-list="list">'], 'the shilling sums');
+      '<div data-sum="refunded"><div class="n"><bdi dir="ltr">UGX 12000</bdi></div><div class="l">Refunded</div></div>',
+      '<div data-sum="chargebacks"><div class="n"><bdi dir="ltr">UGX 7000</bdi></div><div class="l">Chargebacks</div></div>',
+      '<div data-sum="returned"><div class="n"><bdi dir="ltr">UGX 19000</bdi></div><div class="l">Total returned</div></div>',
+      '<div data-sum="net"><div class="n"><bdi dir="ltr">UGX 71000</bdi></div><div class="l">Net paid</div></div>',
+      '<ul class="lessons stacked" data-moved-list="list">'], 'the shilling sums');
     const movements = rows(ugx, '<li class="statement-row" data-moved=');
-    assert.equal(movements.length, 4);
+    assert.equal(movements.length, 5);
     has(movements[0], ['"charge" data-direction="out">', '<strong>Payment: <bdi>Fiqh of prayer</bdi></strong>', `<p class="meta statement-when"><bdi>${date('en', '2026-11-19T09:14:00Z')}</bdi><a href="/orders/${FIRST_ORDER}/receipt"><bdi dir="ltr">AS-00000001</bdi></a></p>`,
       '<p class="meta" data-amount="true">Paid: <bdi dir="ltr">UGX 50000</bdi></p>', '<p class="muted order-line" data-after="true">Net paid after this: <bdi dir="ltr">UGX 50000</bdi></p>'], 'a payment');
     // No title: "payment", and the number beside it, not the database's English.
     has(movements[1], ['<strong>Payment</strong>', `<a href="/orders/${NO_TITLE}/receipt"><bdi dir="ltr">AS-00000002</bdi></a>`, 'Paid: <bdi dir="ltr">UGX 40000</bdi>', 'Net paid after this: <bdi dir="ltr">UGX 90000</bdi>'], 'a payment with no title');
     has(movements[2], ['"refund" data-direction="in">', '<strong>Refund: <bdi>Fiqh of prayer</bdi></strong>', 'Returned: <bdi dir="ltr">UGX 12000</bdi>', 'Net paid after this: <bdi dir="ltr">UGX 78000</bdi>'], 'a refund');
     none(movements[2], ['Paid:'], 'a refund');
+    has(movements[3], ['"chargeback" data-direction="in">', '<strong>Chargeback: <bdi>Fiqh of prayer</bdi></strong>',
+      `<p class="meta statement-when"><bdi>${date('en', '2026-11-22T07:00:00Z')}</bdi><a href="/orders/${FIRST_ORDER}/receipt"><bdi dir="ltr">AS-00000001</bdi></a></p>`,
+      'Chargeback: <bdi dir="ltr">UGX 7000</bdi>', 'Net paid after this: <bdi dir="ltr">UGX 71000</bdi>'], 'a chargeback');
     // A kind with no word: still drawn, by its title, as money that came back.
-    has(movements[3], ['"other" data-direction="in">', '<strong><bdi>سيرة النبي</bdi></strong>', `<p class="meta statement-when"><bdi>${date('en', '2026-11-22T08:00:00Z')}</bdi></p>`, 'Returned: <bdi dir="ltr">UGX 0</bdi>'], 'a movement with no word');
-    none(movements[3], ['<a href'], 'a movement with no order');
+    has(movements[4], ['"other" data-direction="in">', '<strong><bdi>سيرة النبي</bdi></strong>', `<p class="meta statement-when"><bdi>${date('en', '2026-11-22T08:00:00Z')}</bdi></p>`, 'Returned: <bdi dir="ltr">UGX 0</bdi>'], 'a movement with no word');
+    none(movements[4], ['<a href'], 'a movement with no order');
 
     // What has not moved: each kind and state in the page's own words.
     has(ugx, ['<div class="statement-waiting" data-waiting-list="true"><h3>Not counted yet</h3><p class="muted">None of this has moved money, so none of it changes the net paid figure above.</p>'], 'what is waiting');
@@ -197,7 +205,7 @@ try {
       ['"refund" data-state="rfPending">', 'Refund: <bdi dir="ltr">UGX 3000</bdi>', 'Sent to the payment service. Waiting for it to confirm.'],
       ['"dispute" data-state="dpOpen">', 'Case with your bank: <bdi dir="ltr">UGX 50000</bdi>', 'Your bank has a case open. Nothing has moved in this record.'],
       ['"dispute" data-state="dpWon">', 'Case with your bank: <bdi dir="ltr">UGX 2500</bdi>', 'The case was decided in the platform’s favour, so nothing was returned.'],
-      ['"dispute" data-state="dpLost">', 'Case with your bank: <bdi dir="ltr">UGX 2400</bdi>', 'The case was decided in your favour. This record has no entry for it, so the figures above do not include it.'],
+      ['"dispute" data-state="dpLost">', 'Case with your bank: <bdi dir="ltr">UGX 2400</bdi>', 'The case was decided in your favour. No chargeback is recorded for this amount, so it is not in the totals above.'],
       ['"dispute" data-state="dpWithdrawn">', 'Case with your bank: <bdi dir="ltr">UGX 2300</bdi>', 'The case was withdrawn.'],
     ];
     sentences.forEach(([marker, amount, sentence], i) => has(waits[i], [marker, `<strong>${amount}</strong>`, `<p class="meta">${sentence}</p>`, `<a href="/orders/${FIRST_ORDER}/receipt"><bdi dir="ltr">AS-00000001</bdi></a>`], `waiting ${i}`));
@@ -212,7 +220,9 @@ try {
 
     // Dollars in major units, and an order with no number links by the word "receipt".
     const usd = card(seen.main, 'USD');
-    has(usd, ['<bdi dir="ltr">USD 19.99</bdi></div><div class="l">Paid</div>', '<bdi dir="ltr">USD 0.00</bdi></div><div class="l">Returned</div>', '<strong>Payment: <bdi>Tajwid &lt;for&gt; beginners</bdi></strong>', `<a href="/orders/${DOLLARS}/receipt">Receipt</a>`, 'Paid: <bdi dir="ltr">USD 19.99</bdi>'], 'the dollar card');
+    has(usd, ['<bdi dir="ltr">USD 19.99</bdi></div><div class="l">Paid</div>',
+      '<div class="l">Refunded</div>', '<div class="l">Chargebacks</div>', '<bdi dir="ltr">USD 0.00</bdi></div><div class="l">Total returned</div>',
+      '<strong>Payment: <bdi>Tajwid &lt;for&gt; beginners</bdi></strong>', `<a href="/orders/${DOLLARS}/receipt">Receipt</a>`, 'Paid: <bdi dir="ltr">USD 19.99</bdi>'], 'the dollar card');
     none(usd, ['1999', 'data-waiting-list'], 'the dollar card');
     // Three decimals; nothing moved, which is said, and one thing waiting.
     const kwd = card(seen.main, 'KWD');
@@ -244,9 +254,12 @@ try {
     seen = await get('/billing', 'ar');
     assert.match(seen.html, /<title>ما دفعتَه/);
     has(seen.main, ['<h1>ما دفعتَه</h1>', '<a href="/account">إعدادات الحساب</a>', '<p class="muted"><bdi>أوغندا</bdi> · عملة الفوترة: <bdi dir="ltr">UGX</bdi></p>',
-      '<bdi dir="ltr">UGX 90000</bdi></div><div class="l">المدفوع</div>', '<div class="l">المُعاد</div>', '<div class="l">صافي المدفوع</div>',
-      '<strong>دفعة: <bdi>Fiqh of prayer</bdi></strong>', '<strong>دفعة</strong>', '<strong>استرداد: <bdi>Fiqh of prayer</bdi></strong>', `<bdi>${date('ar', '2026-11-19T09:14:00Z')}</bdi>`,
-      'المدفوع: <bdi dir="ltr">UGX 50000</bdi>', 'المُعاد: <bdi dir="ltr">UGX 12000</bdi>', 'صافي المدفوع بعد هذا: <bdi dir="ltr">UGX 78000</bdi>',
+      '<bdi dir="ltr">UGX 90000</bdi></div><div class="l">المدفوع</div>', '<div class="l">المُعاد</div>',
+      'المبالغ المعادة عبر الاعتراض المصرفي', 'إجمالي المبالغ المعادة', '<div class="l">صافي المدفوع</div>',
+      '<strong>دفعة: <bdi>Fiqh of prayer</bdi></strong>', '<strong>دفعة</strong>', '<strong>استرداد: <bdi>Fiqh of prayer</bdi></strong>',
+      '<strong>استرداد عبر اعتراض مصرفي: <bdi>Fiqh of prayer</bdi></strong>', `<bdi>${date('ar', '2026-11-19T09:14:00Z')}</bdi>`,
+      'المدفوع: <bdi dir="ltr">UGX 50000</bdi>', 'المُعاد: <bdi dir="ltr">UGX 12000</bdi>',
+      'مبلغ الاعتراض المصرفي: <bdi dir="ltr">UGX 7000</bdi>', 'صافي المدفوع بعد هذا: <bdi dir="ltr">UGX 71000</bdi>',
       '<h3>لم يُحتسب بعد</h3>', 'استرداد مطلوب: <bdi dir="ltr">UGX 5000</bdi>', '<p class="meta">طُلب. لم يقرّر أحد بعد.</p>', '<p class="meta">أُرسل إلى جهة الدفع. بانتظار تأكيدها.</p>',
       'قضية لدى مصرفك: <bdi dir="ltr">UGX 50000</bdi>', '<p class="meta">لدى مصرفك قضية مفتوحة. لم يتحرّك شيء في هذا السجل.</p>', 'المكتوب في الطلب: <bdi>أريد استرداد المبلغ &lt;b&gt;الآن&lt;/b&gt;</bdi>',
       'ما زال بالانتظار في هذا الحساب: <bdi dir="ltr">12</bdi>', 'طلب الاسترداد لا يعيد المال. الاسترداد المكتمل هو الذي يعيده.', '<strong>هذا سجل المنصة، لا سجل مصرفك.</strong>', '<a href="/orders">طلباتي</a>', '<a href="/support">المساعدة</a>',
@@ -255,8 +268,9 @@ try {
     none(visible(seen.main), [...ENGLISH, 'lang="en"', 'SYNTHETIC'], 'the Arabic page');
     seen = await get('/billing', 'fr');
     // French puts a no-break space before a colon and a semicolon.
-    has(seen.main, ['<h1>Ce que vous avez payé</h1>', '<bdi>Ouganda</bdi> · Devise de facturation\u00a0: <bdi dir="ltr">UGX</bdi>', '<div class="l">Net payé</div>', '<strong>Paiement\u00a0: <bdi>Fiqh of prayer</bdi></strong>', '<strong>Remboursement\u00a0: <bdi>Fiqh of prayer</bdi></strong>',
-      'Payé\u00a0: <bdi dir="ltr">UGX 50000</bdi>', 'Restitué\u00a0: <bdi dir="ltr">UGX 12000</bdi>', 'Net payé après cela\u00a0: <bdi dir="ltr">UGX 78000</bdi>', `<bdi>${date('fr', '2026-11-19T09:14:00Z')}</bdi>`,
+    has(seen.main, ['<h1>Ce que vous avez payé</h1>', '<bdi>Ouganda</bdi> · Devise de facturation\u00a0: <bdi dir="ltr">UGX</bdi>', '<div class="l">Net payé</div>', '<div class="l">Remboursé</div>', '<div class="l">Rétrofacturations</div>', '<div class="l">Total restitué</div>', '<strong>Paiement\u00a0: <bdi>Fiqh of prayer</bdi></strong>', '<strong>Remboursement\u00a0: <bdi>Fiqh of prayer</bdi></strong>', '<strong>Rétrofacturation\u00a0: <bdi>Fiqh of prayer</bdi></strong>',
+      'Payé\u00a0: <bdi dir="ltr">UGX 50000</bdi>', 'Restitué\u00a0: <bdi dir="ltr">UGX 12000</bdi>',
+      'Rétrofacturation\u00a0: <bdi dir="ltr">UGX 7000</bdi>', 'Net payé après cela\u00a0: <bdi dir="ltr">UGX 71000</bdi>', `<bdi>${date('fr', '2026-11-19T09:14:00Z')}</bdi>`,
       'Rien de tout cela n’a fait bouger d’argent\u00a0; rien de tout cela ne modifie donc le net payé ci-dessus.', 'Remboursement demandé\u00a0: <bdi dir="ltr">UGX 5000</bdi>', 'Litige auprès de votre banque\u00a0: <bdi dir="ltr">UGX 50000</bdi>',
       'Vous avez écrit\u00a0: <bdi>', 'Encore en attente sur ce compte\u00a0: <bdi dir="ltr">12</bdi>', '<bdi dir="ltr">USD 19,99</bdi>'.replace(',', '.')], 'the French page');
     none(visible(seen.main), ENGLISH, 'the French page');
@@ -268,7 +282,7 @@ try {
     assert.match(seen.main, /<div class="page" lang="en" dir="ltr">/, 'Hausa is not given the English page, marked');
     has(seen.main, ['<h1>What you have paid</h1>', 'Net paid after this: <bdi dir="ltr">UGX 78000</bdi>', '<bdi>Uganda</bdi>'], 'the Hausa page');
   }
-  console.log('What you have paid: signed out goes to sign in and reads nothing; two accounts, one of them quiet, and a card for each of three currencies; sums in major units (UGX 90000, USD 19.99, KWD 0.000); four movements as a list with a running figure that ends on the net one, a payment with no title said as "payment" and a kind with no word still drawn; eleven things waiting, nine in the page’s own sentences and none in the database’s, a state and a kind with no word given an amount and no sentence; what the payer typed kept as typed; a count across currencies and no total; no account, and five kinds of unread, each said as itself; Arabic and French by the reader’s choice, Hausa in English, marked.');
+  console.log('What you have paid: signed out goes to sign in and reads nothing; two accounts, one of them quiet, and a card for each of three currencies; distinct refund, chargeback, combined-return and net totals in major units (UGX 90000, USD 19.99, KWD 0.000); a five-row movement list with the running figure ending on the net, a payment with no title said as "payment" and an unknown kind still drawn; eleven things waiting, nine in the page’s own sentences and none in the database’s, a state and a kind with no word given an amount and no sentence; what the payer typed kept as typed; a count across currencies and no total; no account, and five kinds of unread, each said as itself; Arabic and French by the reader’s choice, Hausa in English, marked.');
 
   // ============================================================== a browser
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
@@ -305,10 +319,10 @@ try {
         // What the payer typed in Arabic starts from the right, even in an English page.
         const typed = tab.locator('[data-reason] bdi').first();
         assert.equal(await typed.evaluate((el) => getComputedStyle(el).direction), 'rtl');
-        // Every line that has an order leads to its receipt: three movements and
+        // Every line that has an order leads to its receipt: four movements and
         // ten things waiting in shillings, one in dinars, one in dollars.
         const links = await tab.locator('main a[href*="/receipt"]').count();
-        assert.equal(links, 15, `/billing ${code} ${width}: receipt links`);
+        assert.equal(links, 16, `/billing ${code} ${width}: receipt links`);
         // An order's number is never broken in two.
         const broken = await tab.locator('main a[href*="/receipt"]').evaluateAll((els) => els.filter((el) => el.getClientRects().length > 1).length);
         assert.equal(broken, 0, `/billing ${code} ${width}: an order's number is broken across lines`);

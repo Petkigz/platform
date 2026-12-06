@@ -71,6 +71,8 @@ const state = {
   write: 'ok',
   // How the revenue share's writer answers: 'ok' or 'other'.
   share: 'ok',
+  // The internal ledger id returned by the synthetic provider-confirmed chargeback RPC.
+  chargebackTransactionId: '901796a8-83ea-4a36-9ea5-e922f3c36ac7',
   // How much of a platform there is: counts of subjects, courses, published versions, reviewers.
   facts: { subject_areas: 0, courses: 0, course_versions: 0, reviewer_profiles: 0 },
 };
@@ -104,6 +106,13 @@ const fake = createServer(async (req, res) => {
   if (path === '/rest/v1/rpc/set_revenue_share_percent') {
     if (state.share === 'ok') { state.percent = payload.p_percent; return send(payload.p_percent); }
     res.writeHead(400); return send({ code: 'P0001', message: 'SYNTHETIC refusal of the share', details: null, hint: null });
+  }
+  if (path === '/rest/v1/rpc/record_payment_chargeback') {
+    if (payload?.p_provider_confirmed !== true) {
+      res.writeHead(400);
+      return send({ code: '22023', message: 'SYNTHETIC provider confirmation was not attested', details: null, hint: null });
+    }
+    return send(state.chargebackTransactionId);
   }
   if (Object.hasOwn(state.facts, table)) {
     res.setHeader('content-range', `*/${state.facts[table]}`);
@@ -169,8 +178,51 @@ try {
   assert.equal(response.status, 307); assert.equal(response.headers.get('location'), '/');
   assert.equal(asked(), 0);
 
-  // ------------------------------------------------- the owner, in English
+  // A browser-origin write to the dispute route: the real Next route gets an
+  // explicitly synthetic Auth/REST response. This does not prove hosted RLS,
+  // finance membership, or a real provider event.
   state.who = 'owner';
+  const chargebackPayload = {
+    action: 'record_chargeback',
+    disputeId: '2f714d79-2a93-4957-8b1a-63fda87b0f09',
+    amountMinor: '6000',
+    providerReference: 'SYNTHETIC-CB-002',
+    evidenceReference: 'restricted/synthetic-case-002',
+    reason: 'Synthetic provider-confirmed chargeback event.',
+    providerConfirmed: true,
+  };
+  const postDispute = (payload, extraHeaders = {}) => fetch(`http://localhost:${port}/api/admin/disputes`, {
+    method: 'POST',
+    headers: { cookie, 'content-type': 'application/json', ...extraHeaders },
+    body: JSON.stringify(payload),
+    redirect: 'manual',
+    signal: AbortSignal.timeout(90000),
+  });
+  const chargebackCalls = () => calls.filter((call) => call.path === '/rest/v1/rpc/record_payment_chargeback');
+  const chargebacksBeforeCsrf = chargebackCalls().length;
+  let apiResponse = await postDispute(chargebackPayload);
+  assert.equal(apiResponse.status, 403, 'a write without an Origin must be rejected');
+  assert.equal(chargebackCalls().length, chargebacksBeforeCsrf, 'a missing-Origin write reached the RPC');
+  apiResponse = await postDispute(chargebackPayload, { origin: 'https://outside.example.test' });
+  assert.equal(apiResponse.status, 403, 'a cross-origin write must be rejected');
+  assert.equal(chargebackCalls().length, chargebacksBeforeCsrf, 'a cross-origin write reached the RPC');
+  assert.equal(apiResponse.headers.get('cache-control'), 'private, no-store');
+
+  apiResponse = await postDispute({ ...chargebackPayload, providerConfirmed: false }, { origin: `http://localhost:${port}` });
+  const unconfirmedResponse = await apiResponse.json();
+  assert.equal(apiResponse.status, 400, `a missing provider attestation must be rejected: ${JSON.stringify(unconfirmedResponse)}`);
+  assert.equal(chargebackCalls().length, chargebacksBeforeCsrf, 'an unconfirmed chargeback reached the RPC');
+  assert.match(unconfirmedResponse.message, /provider has recorded this chargeback/i);
+
+  apiResponse = await postDispute(chargebackPayload, { origin: `http://localhost:${port}` });
+  assert.equal(apiResponse.status, 200, 'an explicitly provider-confirmed synthetic event should be recordable');
+  assert.deepEqual(await apiResponse.json(), { ok: true, transactionId: state.chargebackTransactionId });
+  const syntheticChargebackCall = chargebackCalls().at(-1);
+  assert.equal(syntheticChargebackCall?.payload?.p_provider_confirmed, true);
+  assert.equal(syntheticChargebackCall?.payload?.p_amount_minor, '6000');
+  assert.equal(syntheticChargebackCall?.signedIn, true);
+
+  // ------------------------------------------------- the owner, in English
   let full = await page('/admin', { cookie, 'accept-language': 'en' });
   assert.match(full, /<title>Administration[^<]*<\/title>/);
   let en = inner(full);
@@ -541,6 +593,7 @@ try {
     console.log('Staff console in a browser, the switchboard: in English, Arabic and Tamil the switchboard carries no language mark and the only English marked inside it is a group the page has not heard of and a flag’s precondition; a switch pressed against a stand-in that says only the platform admin may, that refuses in its own words, that answers with a gateway’s page, and against a connection that is cut, stays as it was and says which in the reader’s language, with the stand-in’s sentence marked as English; a change that is made turns it on, and pressed three times before its answer comes it is written once. In Persian the revenue share form reads ۱۰۱ and refuses it, refuses a missing reason, sends nothing for either, shows the stand-in’s refusal marked as English, and saves ۴۰ as 40; the field opens with ۳۰ and keeps ۴۰, and the figure beside the heading becomes ۴۰ once the page is drawn again.');
     console.log('Staff console in a browser: the owner’s page and a support agent’s, in English, Arabic and Tamil at 320, 390 and 1440 pixels, and at 320 with the largest text in the dyslexia font, with a flag register of long keys, do not scroll sideways; the console’s word in the main navigation is the reader’s, unmarked, and is the current page; in Arabic the sentence beside a link starts after the link.');
   }
+  console.log('Disputes API smoke passed: missing/cross-site Origin and an unconfirmed provider event are rejected before the chargeback RPC; the confirmed fixture sends bounded event data through the synthetic RPC. Not real Auth, role grants, RLS, a provider event or payment settlement.');
   console.log('Staff console HTTP smoke passed. Not real Auth, RLS, `is_privileged()`, `has_role()` or `staff_attention()`; nobody here is staff, and no speaker has read the translations.');
 } catch (e) { console.error(logs.slice(-4000)); throw e; }
 finally {

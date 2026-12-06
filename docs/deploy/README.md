@@ -196,9 +196,27 @@ error.
 
 ### 1.3 Apply the migrations
 
-386 files in `supabase/migrations/`, ordered by filename — the 14-digit
+387 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
-before it exists. The latest local file is
+before it exists. The latest local file is the **candidate**
+`20261281180000_payment_dispute_chargeback_ledger.sql`. It records an externally
+provider-confirmed chargeback event through a finance/platform-admin-only
+writer; dispute/chargeback rows are finance/platform-admin-only, direct writes
+use audited RPCs, and support/governance cannot read chargeback ledger/reference
+rows through related tables. Shared audit metadata omits provider/evidence
+references, chargeback reason and dispute-resolution notes. The migration does
+not call a payment provider or move funds. Its focused local PGlite dispute,
+payer-statement, API-privilege and staff-attention suites passed 45/45. The web
+app now has an exact same-origin, finance/platform-admin-only `/api/admin/disputes`
+recording path and `/admin/disputes` form for a `lost` case. The operator must
+attest that the provider has already recorded the event; the SQL writer requires
+the same explicit attestation, but does not independently verify the provider.
+It records the evidence reference (not an upload) and writes a distinct internal
+settled debit; it never contacts a provider or initiates a transfer. A missing
+migration or stale PostgREST schema hides the form and the API fails closed.
+The synthetic admin-route smoke exercises Origin rejection, the confirmation
+check, role gating and RPC arguments; it is not a hosted Auth/RLS/provider test.
+The migration and interface have not been applied to any hosted project. The previous, committed latest local file is
 `20261281179000_api_role_context_compatibility.sql`; it preserves trusted SQL-owner
 calls to entitlement/share helpers while keeping browser-role lookups caller-scoped,
 and restores anon's access to the guarded `has_role` wrapper. Before it,
@@ -207,31 +225,36 @@ messages and prevents legacy queued SMS rows from reaching the dispatcher.
 `20261281177000_notification_email_launch_scope.sql` clarifies the email-only flag
 purpose without changing its off value, and
 `20261281176000_signed_in_free_media_previews.sql` removes anonymous SELECT on
-lesson resources and keeps preview URLs behind sign-in. All four pending migrations
-passed the full local PGlite migration/test run (2,913 database checks); none has been
-applied to a hosted project. The latest committed and hosted-test-verified migration
+lesson resources and keeps preview URLs behind sign-in. Those four pending migrations
+passed the earlier full local PGlite migration/test run (2,913 database checks).
+The full local run including candidate `20261281180000_payment_dispute_chargeback_ledger.sql`
+then passed 2,919/2,919 across 191 suites in 24m46s. These are local-harness checks only;
+none of the pending migrations has been applied to a hosted project. The latest committed and hosted-test-verified migration
 remains `20261281175000_api_routine_execute_boundaries.sql`, which removes inherited
 `PUBLIC EXECUTE` from public routines, restores intentional API/RLS grants and
 adds caller-scoped wrappers around learner progress and completion RPCs. It was
 applied only to the connected non-production Supabase test project's default
 branch as migration version `20261281175000`; it has not been applied to production
-or deployed. Do not promote any pending local migration without separate approval.
-A manual, test-only path for these four exact pending files is prepared in
-`.github/workflows/supabase-test-386.yml` and
-`scripts/hosted-migration-386.mjs`; it has **not** been dispatched. It has no
-push or pull-request trigger, pins the target to project ref
-`glhxtsgrhhvtbsnlxgxu`, requires an exact typed confirmation and the protected
-`ayahspring-test-migration-apply` environment, and refuses unless hosted history
-is exactly the 382-version prefix and the local chain/fingerprints match. Before
-applying, it compares the hosted schema, API-role grants, routine/policy
-fingerprints and launch-gate values to the local PGlite reference; rehearses the
-four existing SQL files in one transaction and rolls back; and requires the CLI
-dry-run to name exactly migrations 76000–79000 in order. It then applies the
-original timestamped files without rewriting history and checks all 386 versions,
-the resulting schema and grants, unchanged aggregate state, and five launch gates
-still `false`. Configure required reviewers **before** adding environment
-secrets/readiness variables or dispatching it. No hosted migration has been run
-or approved by this preparation step, and this workflow is not for production.
+or deployed. Do not promote the pending local migrations without separate approval.
+A manual, test-only path was prepared for the previous four exact pending files
+in `.github/workflows/supabase-test-386.yml` and
+`scripts/hosted-migration-386.mjs`; it has **not** been dispatched and does not
+include this chargeback candidate. Because its allowlist and expected version
+count predate migration 80000, do not dispatch it without updating and reviewing
+those guards. It has no push or pull-request trigger, pins
+the target to project ref `glhxtsgrhhvtbsnlxgxu`, requires an exact typed
+confirmation and the protected `ayahspring-test-migration-apply` environment,
+and refuses unless hosted history is exactly the 382-version prefix and the local
+chain/fingerprints match. Before applying, it compares the hosted schema, API-role
+grants, routine/policy fingerprints and launch-gate values to the local PGlite
+reference; rehearses the four existing SQL files in one transaction and rolls
+back; and requires the CLI dry-run to name exactly migrations 76000–79000 in
+order. It then applies the original timestamped files without rewriting history
+and checks all 386 versions, the resulting schema and grants, unchanged aggregate
+state, and five launch gates still `false`. Configure required reviewers **before**
+adding environment secrets/readiness variables or dispatching it. No hosted
+migration has been run or approved by this preparation step, and this workflow
+is not for production.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
@@ -249,14 +272,37 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Test-project migration state (last verified 2026-10-15):** the connected non-production Supabase
+**Test-project migration state (last verified 2026-12-06):** the connected non-production Supabase
 test project `glhxtsgrhhvtbsnlxgxu` records the committed migration prefix through
-`20261281175000_api_routine_execute_boundaries.sql`. The four newer local migrations,
+`20261281175000_api_routine_execute_boundaries.sql`. The five newer local migrations,
 `20261281176000_signed_in_free_media_previews.sql`,
 `20261281177000_notification_email_launch_scope.sql`,
-`20261281178000_notification_email_only_enforcement.sql` and
-`20261281179000_api_role_context_compatibility.sql`, were only applied in the
+`20261281178000_notification_email_only_enforcement.sql`,
+`20261281179000_api_role_context_compatibility.sql` and the candidate
+`20261281180000_payment_dispute_chargeback_ledger.sql`, were applied only in the
 local PGlite harness; none was applied to the hosted test project or production.
+The candidate was exercised by selected local PGlite dispute, payer-statement,
+API-privilege and staff-attention suites (45/45); direct authenticated finance
+inserts into `financial_transactions` are denied and direct UPDATE/DELETE return
+no ledger rows. It records an externally provider-confirmed event, not a provider
+integration or funds transfer. A disposable PostgreSQL 17.11 scratch-database test
+now passes four approval/settlement-versus-chargeback interleavings through
+`npm run test:refund-chargeback-locks:postgres`. A second real-PostgreSQL scratch
+test passes child-login role locks, guardian/revocation races, consent expiry and
+guarded recovery races. Both tests are wired in
+`.github/workflows/resume-postgres-races.yml`, but CI has not run on this tree.
+These tests verify local migration-chain lock protocols on PostgreSQL 17.11, not
+managed GoTrue, hosted JWT behavior or production. After adding the required
+provider-confirmation attestation argument to the SQL writer, the chargeback
+race test was rerun and again passed all four interleavings. The current local
+web suite passes 3,140/3,140; `scripts/admin-route-smoke.mjs` confirms that missing
+or cross-origin writes are rejected before the chargeback RPC, and the focused
+`/admin/disputes` browser edge sweep passed five widths (320, 375, 768, 1024,
+1440 px) with a synthetic lost case. The full static-route edge sweep passed 107
+routes / 214 page loads at 320 and 1440 px; 50 pages redirected to `/learn`
+under its role-less synthetic account, so those destinations are not role-based
+page coverage. These local checks do not change the hosted status: the chargeback
+candidate and interface remain local-only.
 The last hosted-test migration was applied to the test project's default `main` branch
 solely for direct PostgREST verification, and its migration-history version matches
 the local filename. No production migration or deployment occurred. Before applying
@@ -271,6 +317,39 @@ function-body hash matches the locally tested source, and history then contained
 381 entries through `20261281174000`. A
 safe live insert check produced the expected disabled-feature refusal and left
 no row behind. `commerce.refunds` remains `false`.
+
+**Read-only connector recheck (2026-12-06):** the project reference resolves to
+`platform`, marked `ACTIVE_HEALTHY`; Auth, DB, REST and Storage health checks
+were healthy, and the database reports PostgreSQL 17.11. The project record says
+it was created 2026-11-12, before this recheck; `supabase.list_projects` returned
+an empty list despite the reference-specific project result. The migration history
+still ends at `20261281175000`; `payment_dispute_chargebacks` is absent, and
+`payment_disputes.pd_read`/`pd_write` still use broad `staff_only()` conditions.
+The authenticated role retains broad table grants for the dispute tables and
+provider-reference table; metadata alone does not establish caller scope. A
+read-only SQL-role check on this project found `anon` SELECT on
+`payment_disputes` denied, and `authenticated` with no subject claim saw zero
+rows. This does not exercise a JWT-backed PostgREST request or verify access for
+a real user. The new chargeback restrictions remain local only. No hosted writes
+were made.
+
+The same read-only Auth response reports signup enabled; email confirmation
+required; Google sign-in enabled with `skip_nonce_check` enabled; six-character
+password minimum; password-update settings that require neither the current
+password nor reauthentication; no custom SMTP host; and old-address email-change
+notifications disabled. Redirect configuration includes localhost, a current
+`platform-petkigz.vercel.app` origin, a preview wildcard and a separate
+`platform-ten-rose.vercel.app` callback. Do not copy these settings to production
+without reconciling the project identity, nonce setting, password policy,
+notification delivery and callback origins. No provider secret values are
+recorded here.
+
+**Credential exposure follow-up:** an earlier connector response included the
+OAuth client-secret field. Its value is intentionally not recorded or repeated.
+Treat that credential as exposed until the project owner confirms notification,
+rotates it at the OAuth provider and in Supabase, and verifies sign-in with the
+replacement configuration. Those actions have not been verified here; no hosted
+Auth write was made.
 
 Migration 381 was applied once through a guarded Supabase database transaction
 for the existing test project only; no production project was touched and no
@@ -1653,13 +1732,19 @@ Build locally first if you want to find a problem before Vercel does:
 npm ci && npm run build
 ```
 
-**Deployed on 2026-11-27**, by the owner's hand (the connector stayed
-read-only): Vercel project `platform`, Production tracking
-`arena/4f30fd1d-platform`, at `https://platform-ten-rose.vercel.app`. Fetched
-from outside the same morning: the home page lists the catalogue's subjects
-from the hosted database, and `/sign-in` shows email and password and no
-Google button (the flag is off). Not looked at: any signed-in page, and which
-variables beyond the public Supabase pair are set.
+**Repository-reported Vercel deployment (reported date 2026-11-27; not independently
+verified):** the reported deployment date is before this recheck, but the record
+is not independently confirmed. A read-only Vercel project search for `platform`
+and `ayahspring` returned no projects; listing teams was denied for insufficient
+permissions. Do not use this recorded URL as authority to redeploy, change
+environment variables or infer current production state until the Vercel account
+scope and project are verified. No deployment was made in this session.
+
+The repository report names Vercel project `platform`, Production tracking
+`arena/4f30fd1d-platform`, at `https://platform-ten-rose.vercel.app`. It says the
+home page listed catalogue subjects from the hosted database and `/sign-in`
+showed email/password without a Google button. Signed-in pages and variables
+beyond the public Supabase pair were not checked in that report.
 
 ### 4.3 Supabase side of sign-in
 
@@ -1669,10 +1754,21 @@ Authentication → **URL Configuration**:
 - **Redirect URLs:** add `https://ayahspring.vercel.app/auth/callback` and, for
   local work, `http://localhost:3000/auth/callback`
 
-Authentication → **Providers** → **Email**: on. Confirm-email is your choice;
-with no email provider configured yet (step 7) a confirmation mail cannot be
-delivered, so while you are setting up, either turn confirmation off or confirm
-accounts from the Users table.
+Authentication → **Providers** → **Email**: on, with confirmation required for
+any public deployment. Until a verified SMTP sender is configured in step 7,
+confirm only isolated test accounts from the dashboard; do not disable email
+confirmation on a public project just to make setup easier.
+
+**Before enabling real sign-in:** keep Google OIDC nonce checking enabled (or
+leave Google sign-in off); use exact production callback URLs and remove localhost,
+retired hosts and unreviewed preview wildcards from production redirects. Set the
+Auth password minimum to at least the app's eight-character requirement, require
+current-password/reauthentication for sensitive changes where supported, and test
+password reset, recovery and session revocation. Keep secure email change on and
+old-address change notifications on where supported. Leave
+`ACCOUNT_EMAIL_CHANGE_READY` unset until confirmation links, sender identity,
+notifications and server-side behavior have all been verified. Auth settings
+are provider configuration, not SQL migrations.
 
 **Leave phone sign-in off** until an SMS provider exists. The code path is built
 and tested; Supabase's phone provider needs Twilio or similar, which is the first
@@ -2196,6 +2292,14 @@ loses the passphrase loses every copy made with it.**
 
 ### 12.3 What has been tried, and what has not
 
+**Timestamp and verification (rechecked 2026-12-06):** the run records below
+are dated 2026-11-26, before this recheck, and read-only GitHub metadata for run
+`45846024710` reports the same date. The run logs and artifact metadata are
+available, but the artifact payload could not be downloaded or decrypted; the
+recorded size still differs by 178 bytes from GitHub metadata. Treat the copy
+contents as unverified, and note that the reported rehearsal used local scratch
+PostgreSQL, not a hosted restore. No hosted restore is claimed or recorded here.
+
 - **The drill** (workflow "Backup drill on a scratch database", no secret, no
   approval): a scratch database built from this repository's migrations (369
   at the time) and two invented accounts was copied with the same CLI commands, thrown
@@ -2237,24 +2341,33 @@ loses the passphrase loses every copy made with it.**
     with a value, a new column on an empty table, a table found nowhere
     else). Run `45844781633`: the column was added and reported, and all
     194 tables and 480 rows came back the same.
-- **The second run against the project passed and kept its copy.** Run
-  `45846024710`, approved by the owner, finished 2026-11-26 20:39 UTC with
-  the passphrase secret in place. The project: PostgreSQL 17.11, 193 tables,
-  810 functions, 281 policies, 205 triggers, 476 rows. The copy: schema
-  2,723,614 bytes, data 218,326 bytes (192 tables of `public`; no Auth table
-  holds a row yet, so 26 were left out, with the 10 storage and webhook
-  tables). Put back into an empty PostgreSQL 17.11 and found the same: every
-  table's rows, every sequence, the counts, and the 1,476 privileges of
-  `anon` and `authenticated` with the same 4 defaults. Kept as the run's
-  artifact `ayahspring-backup-45846024710`: `ayahspring-2026-11-26.tar.gz.gpg`,
+- **Repository-reported second run against the project (artifact contents unverified).**
+  The run record for `45846024710` says it was approved by the owner and finished
+  2026-11-26 20:39 UTC with the passphrase secret in place. It reports a
+  PostgreSQL 17.11 project with 193 tables, 810 functions, 281 policies,
+  205 triggers and 476 rows. The reported copy contains schema 2,723,614 bytes
+  and data 218,326 bytes (192 tables of `public`; no Auth table holds a row yet,
+  so 26 were left out, with the 10 storage and webhook tables). The report says
+  it was put back into an empty PostgreSQL 17.11 scratch database and matched
+  table rows, sequences, counts and 1,476 API-role privileges with 4 defaults.
+  The report names artifact `ayahspring-backup-45846024710`:
+  `ayahspring-2026-11-26.tar.gz.gpg`,
   528,746 bytes, sha256
-  `0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3`,
-  which opened again with the passphrase to the same bytes. GitHub deletes
-  it on 2027-02-24: download it before then.
-- **What that run did not show:** a copy that holds accounts. The project
-  has none, so the path that adds newer Auth columns to the scratch database
-  has run in the drill only, never against the project's real Auth tables.
-  Run the job again after the first people have signed up.
+  `0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3`;
+  the run record says it opened again with the passphrase to the same bytes.
+  Read-only GitHub API metadata reports an artifact size of 528,924 bytes. The
+  178-byte difference
+  remains unresolved: a `gh run download` attempt failed at the artifact-storage
+  redirect, so no payload was obtained or decrypted. The logged scratch-database
+  rehearsal is not a hosted restore. GitHub deletes the artifact on 2027-02-24;
+  retrieve it before then if an authorized, reachable download path is available.
+- **What that run did not show:** an account-bearing copy. The 2026-11-26 run
+  reported no Auth rows at that time; a read-only count on 2026-12-06 now finds
+  one Auth user. The path that reconciles newer Auth columns has run in the
+  scratch drill, not against this project's current Auth tables, and no restore
+  containing that account has been rehearsed. After owner approval, run the
+  protected backup job again and verify a restore before treating account
+  coverage as proven.
 - **Never tried, and not possible on the free tier with two projects in use:**
   a restore into a new *hosted* project. The scratch database is local.
 

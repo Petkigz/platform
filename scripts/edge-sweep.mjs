@@ -10,7 +10,9 @@
 // switch is on. So this sees each page's frame and its empty state — not a
 // page full of real rows, not a dynamic route (`[id]`), and not any page that
 // redirects away for a signed-in account with no role. Those are counted and
-// printed rather than passed off as covered. Chromium only, `next dev`.
+// printed rather than passed off as covered. `EDGE_SWEEP_STAFF=1` supplies a
+// synthetic finance role and lost dispute for a focused `/admin/disputes` run;
+// it is fixture rendering, not proof of live authorization. Chromium only, `next dev`.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -47,13 +49,38 @@ const user = { id: '0ca318e2-8b44-4a64-9b58-2af31ab941c7', aud: 'authenticated',
 const exp = Math.floor(Date.now() / 1000) + 3600;
 const token = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ sub: user.id, role: 'authenticated', exp })}.fake`;
 const session = { access_token: token, refresh_token: 'fake-refresh', token_type: 'bearer', expires_in: 3600, expires_at: exp, user };
+// A focused synthetic staff fixture lets a local operator sweep finance pages
+// without making the full static-route run grant a role to every screen.
+const staffFixture = process.env.EDGE_SWEEP_STAFF === '1';
+const disputeFixture = {
+  id: '2f714d79-2a93-4957-8b1a-63fda87b0f09',
+  financial_transaction_id: 'cc9d389b-bb67-42bb-8a86-8ee6dfb1858b',
+  order_id: '4dc2122e-59fc-4ddb-96bc-51825dbf55f9',
+  dispute_type: 'chargeback',
+  provider: 'Synthetic provider',
+  provider_reference: 'SYNTHETIC-CAPTURE',
+  disputed_amount_minor: '6000',
+  currency_code: 'UGX',
+  status: 'lost',
+  opened_at: '2026-10-15T09:00:00.000Z',
+  resolution_notes: 'Synthetic provider dispute outcome.',
+};
 const fake = createServer((req, res) => {
   res.setHeader('content-type', 'application/json');
   res.setHeader('access-control-allow-origin', '*');
   res.setHeader('access-control-allow-headers', '*');
   if (req.url === '/auth/v1/user') { res.end(JSON.stringify(user)); return; }
   if (req.url.startsWith('/rest/v1/rpc/setting_bool')) { res.end('true'); return; }
+  if (req.url.startsWith('/rest/v1/rpc/has_role')) { res.end(staffFixture ? 'true' : 'false'); return; }
   if (req.url.startsWith('/rest/v1/rpc/')) { res.end('[]'); return; }
+  if (req.url.startsWith('/rest/v1/payment_disputes')) {
+    res.setHeader('content-range', staffFixture ? '*/1' : '*/0');
+    res.end(staffFixture ? JSON.stringify([disputeFixture]) : '[]');
+    return;
+  }
+  if (req.url.startsWith('/rest/v1/payment_dispute_chargebacks')) {
+    res.setHeader('content-range', '*/0'); res.end('[]'); return;
+  }
   if (req.url.startsWith('/rest/v1/')) { res.setHeader('content-range', '*/0'); res.end('[]'); return; }
   res.statusCode = 404; res.end('{}');
 });
@@ -135,4 +162,5 @@ try {
 }
 if (redirected.size) console.log(`${redirected.size} route(s) redirected for this account, so the page measured was the destination:\n  ${[...redirected].join('\n  ')}`);
 assert.deepEqual(problems, [], `${problems.length} layout problem(s)`);
-console.log(`Edge sweep passed: ${only.length} static routes, ${checked} page loads at ${widths.join('/')}px, none scrolling sideways and nothing within ${MIN_GUTTER}px of the edge. Empty synthetic backend, static routes only, Chromium, next dev.`);
+const fixtureSummary = staffFixture ? 'synthetic finance role with one lost-dispute row' : 'empty synthetic backend';
+console.log(`Edge sweep passed: ${only.length} static routes, ${checked} page loads at ${widths.join('/')}px, none scrolling sideways and nothing within ${MIN_GUTTER}px of the edge. ${fixtureSummary}; static routes only; Chromium, next dev.`);

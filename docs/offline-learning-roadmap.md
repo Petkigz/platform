@@ -67,7 +67,7 @@ Use a disposable test learner and non-production data. Capture pass/fail and non
 ## What is blocked in this workspace
 
 1. **Physical Android Chrome run:** no Android device or browser session is available to this sandbox. Node's in-memory worker harness and fake IndexedDB tests are useful regression checks, not substitutes for the chosen target.
-2. **Live secret configuration check:** the actual deployment secret store and runtime are not being changed or inspected here. The secret must be configured by an authorized operator and never supplied to this agent.
+2. **Live secret configuration check:** Vercel project listing returned no projects in the current account scope, and team listing was denied for this connection. The actual deployment secret store/runtime therefore cannot be identified or inspected here. Reconnect Vercel with the owning account/team permissions, then have an authorized operator verify the secret by presence and successful save behavior only; never supply its value to this agent.
 3. **Risk acceptance:** only the owner can decide whether delayed revocation, tamperable local clocks/storage, and lack of physical-erasure proof are acceptable for the intended release.
 4. **Enablement:** no production/test deployment or feature-flag change is authorized by this roadmap. Keep `learning.offline` off until the evidence and decision gates above are complete.
 

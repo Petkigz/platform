@@ -12,41 +12,89 @@ checkout; live-money collection remains gated.
 
 The active work is the five roadmap areas named in the 2026-10-15 launch-scope
 decision: notifications/reminders, offline learning, account settings, media
-storage/video, and dated cohorts/marked assignments. This local pass adds a
-signed-in boundary for free-preview resources and server/Auth password
-reauthentication for email changes; it also caches the offline playback key and
-enforces the email-only outbox scope. Email-change/free-preview tests passed
-10/10; `DB_SUITES=resources` passed 18/18 including a direct SQL `anon` role
-check; and the combined local flags/offline/delivery/messages selection passed
-87/87. The full web suite passed 3,125/3,125, including an in-memory Cache API/network
-harness that bundles the actual offline worker and covers install/activate, exact
-asset precache, online-navigation non-caching, rejected-fetch fallback marking,
-API pass-through, direct-asset handling and sign-out cleanup. New lifecycle tests
-also verify false/unreadable-flag cleanup, preserve unrelated root workers, and
-continue cache-removal attempts when worker APIs or individual cache deletions fail. The complete local
-DB suite first exposed 14 caller-scope/execute-boundary regressions; migration
-`20261281179000_api_role_context_compatibility.sql` restored trusted SQL-owner
-context while keeping API callers scoped. The affected DB selections passed
-143/143, then the full DB suite passed 2,913/2,913 across 191 suites. Typecheck,
-lint, repository checks, `git diff --check`, the platform grant checker and
-production build passed on the 386-migration tree.
+storage/video, and dated cohorts/marked assignments. Earlier local work added a
+signed-in boundary for free-preview resources, server/Auth password
+reauthentication for email changes, offline playback-key caching and the
+email-only outbox scope. Those decisions and their test evidence remain in the
+implementation history below.
+
+This follow-up adds the **candidate**, not hosted-applied migration
+`20261281180000_payment_dispute_chargeback_ledger.sql`. It records a separately
+provider-confirmed chargeback through a finance/platform-admin-only writer;
+`lost` alone is not a financial movement. The writer requires a settled credit
+capture and references to the external event/evidence, and checks chargebacks
+against the original capture and remaining value after completed and pending
+refunds. The payer statement counts only recorded ledger movements and keeps
+unrecorded dispute value separate. Payment-dispute and chargeback rows are
+finance/platform-admin-only; direct case/chargeback writes and dispute-reference
+inserts use the audited RPCs. Support/governance cannot read chargeback ledger
+or reference rows through related tables. Shared audit events omit provider/
+evidence references, chargeback reason, and dispute-resolution notes. The
+chargeback lock order was reviewed as dispute → capture → order; refund approval
+locks request → order, while settlement updates the refund and its ledger trigger
+updates the order before commit. The chargeback path reads, but does not lock,
+refund rows. A real PostgreSQL 17.11 scratch-database test now passes four
+interleavings covering approval and settlement on either side of the chargeback;
+the reusable CI step is wired but has not run yet. This verifies the local
+migration chain, not the hosted schema. Selected local PGlite dispute,
+payer-statement, API-privilege, and staff-attention suites passed 45/45. The local web app now exposes a same-origin, finance/platform-admin-only
+recording action on `/admin/disputes` for a lost case. Both the route and SQL
+writer require an explicit operator attestation that the provider already
+recorded the event; this is an attestation, not independent provider
+verification. Amount, provider event/evidence references and reason are bounded,
+recorded transactions appear in the finance-only page, and the form is withheld
+when the migration/schema is missing. A synthetic Next route smoke checks the
+Origin, role, confirmation and RPC boundary. The action records only an internal
+settled ledger debit: no evidence upload, provider call or transfer. The
+migration/UI have not been hosted-applied or deployed.
+
+The complete local web suite now passes **3,140/3,140**.
+The full current local PGlite DB run passed **2,919/2,919 across 191 suites**
+with the chargeback candidate in 24m46s; this validates the local harness, not a
+hosted project. A separate PostgreSQL 17.11 child-login race test passed role locks,
+guardian/revocation races, consent expiry and guarded password-recovery races;
+it models the database protocol, not managed GoTrue. The child-login and
+refund/chargeback tests are wired into `.github/workflows/resume-postgres-races.yml`,
+and the focused synthetic dispute-form edge sweep is wired into
+`.github/workflows/responsive-smoke.yml`; CI has not run on this tree. The selected dispute, payer-statement,
+API-privilege and staff-attention suites passed 45/45. The
+current candidate tree passed typecheck, lint,
+`npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and
+the production build. `npm run test:prayer-component` also passed separately;
+the aggregate `npm test` was not rerun after its earlier 20-minute timeout in
+`test:db`; the standalone current DB suite now passes but takes 24m46s.
+The modeled grants check matched **1,242 privileges** with and without platform
+defaults; `npm audit --audit-level=moderate` found zero vulnerabilities. The
+billing-route smoke passed with synthetic services only, not real Auth, RLS,
+statements or payments. The dispute route smoke also passes with synthetic
+Auth/REST and verifies the origin/confirmation boundary, not hosted RLS. The local
+Chromium sweep passed 107 static routes / 214 loads at 320 and 1440 px; 50
+role-protected pages redirected under the role-less fixture. `/admin/disputes`
+separately passed at 320, 375, 768, 1024 and 1440 px with a synthetic lost case.
+Responsive-web screen blueprints and design-system notes remain documentation,
+not evidence of owner approval, usability review or native iOS/Android design or
+device review.
 
 Follow-up decisions and the latest read-only checks: the owner selected a
-manual, test-project-only path for migrations 76000–79000. A protected,
-version-preserving workflow is prepared in `.github/workflows/supabase-test-386.yml`
-with its guarded runner and tests; it has not been dispatched, and no hosted
-migration was applied. A read-only Supabase query confirmed
+manual, test-project-only path for migrations 76000–79000. Its protected,
+version-preserving workflow in `.github/workflows/supabase-test-386.yml` was
+prepared for that four-file prefix, has not been dispatched, and predates the
+80000 chargeback candidate; do not dispatch it without re-reviewing its allowlist
+and version guards. Neither those four files nor the chargeback candidate have
+been applied to a hosted project; `20261281175000_api_routine_execute_boundaries.sql`
+remains the last hosted-test-verified migration. A read-only Supabase query confirmed
 `delivery.notifications`, `learning.offline`, `learning.assignments`,
 `learning.cohorts` and `learning.previews` are all `false`; none was changed.
 The owner says notification-provider setup is still needed. Android Chrome is
 the chosen offline-test target, but exact device/OS/browser versions and hands-on
-results are still outstanding. The Vercel project listing remains empty; the
-owner plans to reconnect the owning account/team. The owner explicitly deferred the safeguarding owner/escalation path and
+results are still outstanding. The connected Vercel project listing returned no projects in the current scope; team listing was denied for this connection. Reconnect the owning account/team before checking deployment secrets. The owner explicitly deferred the safeguarding owner/escalation path and
 ffmpeg-worker host/budget; assignments and cohorts stay off, and no worker is
 to be deployed. The Android target is a physical device with current stable
 Chrome when testing can be arranged; its model, OS/browser versions and results
-remain outstanding. The owner requested safe steps for rotating the exposed
-Google OAuth secret; rotation remains unverified and no secret value is recorded.
+remain outstanding. An earlier connector response returned the Google OAuth client-secret field
+unredacted; its value is intentionally omitted. Owner notification, rotation
+through Google Cloud and Supabase, and verification of the replacement
+configuration remain pending; no hosted credential write was made.
 The new runner's safety tests passed 9/9, its relevant database regression
 selection passed 83/83, and `npm run check:repo` plus `git diff --check` passed.
 No deployment, provider setting, credential, feature flag or production data
@@ -317,12 +365,23 @@ missing is a merchant account, so none of it has been exercised against a live
 provider — a business fact, not a build task. At that point the roadmap still
 named a missing receipt; since then, `/orders/[id]/receipt` and the payer-visible
 `/billing` statement have been implemented. The receipt counts only completed
-refunds as returned, and the statement is membership-scoped and keeps requests,
-pending refunds and disputes separate from money moved. The `financial_transactions`
-ledger remains staff-only. Dispute cases are still an internal audited workflow:
-there is no provider-evidence submission or chargeback-outcome writer, so a
-recorded outcome does not post to the ledger. Renewal and failed-payment retry
-remain open. The same audit closed the course-approval row, whose note still
+refunds as returned, and the membership-scoped statement keeps requests, pending
+refunds and dispute status separate from recorded money movements. The
+`financial_transactions` ledger remains staff-only. Candidate migration
+`20261281180000_payment_dispute_chargeback_ledger.sql` adds an append-only,
+finance/platform-admin writer and read policy for a separately
+provider-confirmed event and an evidence reference; it does not submit evidence,
+contact a provider or move funds. Support/governance roles cannot read the
+new evidence record or its related chargeback ledger/reference rows; the shared
+audit omits provider/evidence references and reason. A dispute becoming `lost` still does not post a chargeback. The selected
+local PGlite dispute, payer-statement, API-privilege and staff-attention
+tests pass 45/45; the candidate remains unhosted, but the local `/admin/disputes`
+form and exact same-origin API path now record an explicitly attested,
+provider-confirmed event only after the case is lost. The local route smoke rejects
+cross-origin and unconfirmed requests and confirms the RPC payload; it uses a
+synthetic Auth/REST service, not hosted RLS or provider verification. The form
+records an internal ledger movement only. Renewal and failed-payment retry remain
+open. The same audit closed the course-approval row, whose note still
 claimed an appeals queue was missing when `/admin/appeals` is built and
 privileged-only.
 
@@ -824,7 +883,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 386 migrations and 191 suites.** Focused email-change/free-preview tests passed 10/10; `DB_SUITES=resources` passed 18/18 including a direct SQL `anon` permission check; the combined `flags,offline download,offline saves,delivery contract,messages` DB selection passed 87/87; and the affected API-helper selections passed 143/143. The complete local DB suite passed 2,913/2,913 across 191 suites after migration `20261281179000_api_role_context_compatibility.sql` fixed the 14 regressions found by its first full run. The cohort/assignment/coursework selection passed 175/175, and the notification/messaging selection passed 66/66. Offline clock/key-storage tests are included in the full web suite, which passed 3,113/3,113. Typecheck, lint, `npm run check:repo`, `git diff --check`, `scripts/platform-grants-check.mjs` and the production build passed. The grant checker found 1,243 privileges, identical with and without modeled platform defaults. The four latest migrations—`20261281176000_signed_in_free_media_previews.sql`, `20261281177000_notification_email_launch_scope.sql`, `20261281178000_notification_email_only_enforcement.sql` and `20261281179000_api_role_context_compatibility.sql`—were tested locally only; none was applied to a hosted project. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. No hosted flags, provider settings, production data or deployments changed; local test harness toggles were restored. The separate hosted Auth/PostgREST and Vercel reviews remain outside this five-area pass.
+Verification: **The current tree has 387 migrations and 191 suites.** The full current local DB run passed 2,919/2,919 across 191 suites with candidate `20261281180000_payment_dispute_chargeback_ledger.sql`; the selected dispute, payer-statement, API-privilege and staff-attention suites passed 45/45. The full web suite passed 3,140/3,140. Typecheck, lint, `npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and production build passed; the modeled-grants check matched 1,242 privileges with and without platform defaults, and `npm audit --audit-level=moderate` found zero vulnerabilities. The billing-route smoke passed against synthetic services only. The five local-only migrations 76000–80000 have not been applied to a hosted project; the candidate is not a provider integration and records no real payment by itself. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Read-only ACL counts and local PGlite tests do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
 
 ## Today's sentence
 

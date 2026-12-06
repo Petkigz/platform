@@ -7,15 +7,15 @@
 //
 // The two rules this suite is really about:
 //
-//   1. Only money that moved is in the balance. A request is not a refund, an
-//      approval is not a transfer, and a refund sent to a provider is not a
-//      refund until the provider confirms it.
+//   1. Only settled money is in the balance. A request is not a refund, an
+//      approval is not a transfer, and a lost dispute is not a chargeback entry
+//      until finance records the provider-confirmed movement and evidence ref.
 //   2. It is the caller's own money. A definer function does not run under RLS,
 //      so membership is checked inside it — the mistake that once made
 //      `my_plan_summary()` return every subscription on the platform.
 //
-// The invariant test at the end ties the projection to the ledger: whatever the
-// statement calls a completed refund is exactly the refund the ledger recorded.
+// The invariant tests tie the projection to the ledger: every displayed refund
+// and chargeback is exactly a settled transaction recorded in the financial ledger.
 
 export async function run(ctx) {
   const {
@@ -119,6 +119,11 @@ export async function run(ctx) {
     asActor(staff, 'select public.complete_refund($1,$2,$3)',
       [txnId, `REF-OUT-${txnId.slice(0, 8)}`, staff]);
 
+  const recordChargeback = (staff, disputeId, amountMinor, providerReference, evidenceReference = 'provider-case/export.pdf') =>
+    asActor(staff, 'select public.record_payment_chargeback($1,$2,$3,$4,$5,$6)',
+      [disputeId, amountMinor, providerReference, evidenceReference, 'Provider settlement confirmed outside the platform', true])
+      .then((r) => r.rows[0].record_payment_chargeback);
+
   const currencyOf = (statement, code) =>
     statement.accounts[0].currencies.find((c) => c.currencyCode === code);
 
@@ -172,6 +177,8 @@ export async function run(ctx) {
     assert(ugx, 'no UGX section');
     assert(ugx.chargedMinor === '30000', `charged ${ugx.chargedMinor}`);
     assert(ugx.refundedMinor === '0', `refunded ${ugx.refundedMinor}`);
+    assert(ugx.chargebackMinor === '0', `chargeback ${ugx.chargebackMinor}`);
+    assert(ugx.returnedMinor === '0', `returned ${ugx.returnedMinor}`);
     assert(ugx.netMinor === '30000', `net ${ugx.netMinor}`);
     assert(ugx.moved.length === 1, `${ugx.moved.length} movements`);
 
@@ -196,6 +203,8 @@ export async function run(ctx) {
     const ugx = currencyOf(await statementFor(userId), 'UGX');
     assert(ugx.chargedMinor === '90000', `charged ${ugx.chargedMinor}`);
     assert(ugx.refundedMinor === '30000', `refunded ${ugx.refundedMinor}`);
+    assert(ugx.chargebackMinor === '0', `chargeback ${ugx.chargebackMinor}`);
+    assert(ugx.returnedMinor === '30000', `returned ${ugx.returnedMinor}`);
     assert(ugx.netMinor === '60000', `net ${ugx.netMinor}`);
 
     const refund = ugx.moved.find((m) => m.kind === 'refund');
@@ -317,7 +326,7 @@ export async function run(ctx) {
     assert(declined.reason === 'I would like it back', 'the customer reason was dropped');
   });
 
-  await test('a lost dispute stays outside the balance until a chargeback writer exists', async () => {
+  await test('a lost dispute stays separate until the provider-confirmed chargeback is recorded', async () => {
     const { userId, account } = await newAccount('Statement Disputed');
     const order = await paidOrder(account, { totalMinor: 50000 });
     const capture = (await scalar(
@@ -332,7 +341,7 @@ export async function run(ctx) {
     const chargebacks = await one(
       `select count(*)::int n from public.financial_transactions
         where order_id = $1 and transaction_type = 'chargeback'`, [order]);
-    assert(chargebacks === 0, 'a dispute resolution wrote a chargeback without a writer');
+    assert(chargebacks === 0, 'a dispute outcome alone wrote a chargeback without provider-confirmed settlement');
 
     const ugx = currencyOf(await statementFor(userId), 'UGX');
     assert(ugx.netMinor === '50000', 'a lost dispute moved the balance without a ledger entry');
@@ -340,12 +349,62 @@ export async function run(ctx) {
     assert(dispute, 'the decided dispute is not listed at all');
     assert(dispute.status === 'lost', `dispute status ${dispute.status}`);
     assert(dispute.amountMinor === '50000', `dispute amount ${dispute.amountMinor}`);
-    assert(/record has no entry/i.test(dispute.says), `it did not name the ledger gap: ${dispute.says}`);
+    assert(/no chargeback is recorded/i.test(dispute.says), `it did not name the ledger gap: ${dispute.says}`);
   });
 
   // -------------------------------------------------------------------------
   console.log('\nCurrencies and shape');
   // -------------------------------------------------------------------------
+
+  await test('provider-confirmed partial chargebacks are movements and reduce the payer balance once', async () => {
+    const { userId, account } = await newAccount('Statement Chargeback');
+    const order = await paidOrder(account, { totalMinor: 50000, title: 'Prayer foundations' });
+    const capture = await scalar(
+      `select id, provider_reference from public.financial_transactions
+        where order_id = $1 and transaction_type = 'capture' and status = 'settled' limit 1`, [order]);
+    const disputeId = (await asActor(admin,
+      `select public.open_payment_dispute($1,$2,'chargeback',50000,'UGX',$3) id`,
+      [capture.id, order, capture.provider_reference])).rows[0].id;
+    await asActor(admin,
+      `select public.update_payment_dispute($1,'under_review','Finance reviewed the provider notice')`, [disputeId]);
+    await asActor(admin,
+      `select public.update_payment_dispute($1,'lost','Provider confirmed the payer prevailed')`, [disputeId]);
+
+    const before = currencyOf(await statementFor(userId), 'UGX');
+    assert(before.netMinor === '50000' && before.chargebackMinor === '0');
+    assert(before.notYetMoney.some((row) => row.kind === 'dispute' && row.amountMinor === '50000'),
+      'the unrecorded dispute was not shown separately from money moved');
+
+    const first = await recordChargeback(admin, disputeId, 20000, 'CB-STATEMENT-1');
+    const partial = currencyOf(await statementFor(userId), 'UGX');
+    assert(partial.refundedMinor === '0', `a chargeback was mislabelled as refund: ${partial.refundedMinor}`);
+    assert(partial.chargebackMinor === '20000', `chargeback total ${partial.chargebackMinor}`);
+    assert(partial.returnedMinor === '20000', `returned total ${partial.returnedMinor}`);
+    assert(partial.netMinor === '30000', `partial chargeback net ${partial.netMinor}`);
+    const moved = partial.moved.find((row) => row.kind === 'chargeback');
+    assert(moved && moved.direction === 'in' && moved.amountMinor === '20000');
+    assert(moved.description === 'Prayer foundations' && moved.orderId === order);
+    assert(moved.runningMinor === '30000', `partial running balance ${moved.runningMinor}`);
+    const outstanding = partial.notYetMoney.find((row) => row.kind === 'dispute');
+    assert(outstanding && outstanding.status === 'lost' && outstanding.amountMinor === '30000',
+      'the unrecorded remainder of a partial chargeback disappeared');
+
+    const replay = await recordChargeback(admin, disputeId, 20000, 'CB-STATEMENT-1');
+    assert(replay === first, 'replaying the same provider event produced another ledger entry');
+    await recordChargeback(admin, disputeId, 30000, 'CB-STATEMENT-2');
+    const settled = currencyOf(await statementFor(userId), 'UGX');
+    assert(settled.chargebackMinor === '50000' && settled.returnedMinor === '50000');
+    assert(settled.refundedMinor === '0' && settled.netMinor === '0');
+    assert(settled.moved.filter((row) => row.kind === 'chargeback').length === 2);
+    assert(settled.moved.at(-1)?.runningMinor === '0', 'the last running balance is not the net');
+    assert(!settled.notYetMoney.some((row) => row.kind === 'dispute'),
+      'a fully recorded chargeback remains in the waiting section');
+
+    const ledger = await one(
+      `select count(*)::int n from public.financial_transactions
+        where order_id = $1 and transaction_type = 'chargeback' and status = 'settled'`, [order]);
+    assert(ledger === 2, `recorded ${ledger} chargeback movements for two provider events`);
+  });
 
   await test('two currencies are two sections, never one added number', async () => {
     const { userId, account } = await newAccount('Statement Two Currencies');

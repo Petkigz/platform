@@ -1856,15 +1856,23 @@ learner-journey and sandbox checks form part of the adopted acceptance criteria.
 This settles the topic only; the syllabus and lesson count remain open. The earlier
 recommendation of an eight-to-ten-lesson course was not adopted.
 
-### D11. Which screens to design first — recommendation needs reassessment
+### D11. Key-screen design scope — baseline documented
 
-The earlier five-screen ordering was never adopted by the owner. Its premise
-("50 inventoried, 0 designed") is stale: `ROADMAP.md` now says the planned screens
-are built. Built does not necessarily mean visually designed, so whether a new
-design pass is needed remains open; no replacement screen order has been chosen.
+The old five-screen recommendation was never adopted, and its premise
+("50 inventoried, 0 designed") is stale. This design pass now records a fresh,
+journey-led baseline in `docs/design-system.md`: catalogue, course detail, buy
+confirmation, lesson study, one-child guardian view, and public certificate
+verification. The order follows the first-release learner journey and includes
+its child/guardian boundary; it is the scope of this design deliverable, not a
+new product-growth or live-payment decision. `SCREENS.md` distinguishes these
+six blueprints from its `READY`/`BLOCKED` implementation-dependency counts.
 
-**Earlier recommendation, not adopted:** `/`, `/courses/[slug]`, the lesson page,
-`/learn`, and the certificate.
+D11 is closed for the documented responsive **web** design scope. Native Android
+and iOS implementations remain separate Phase 7 work, with device/browser review
+still required; this does not claim that native screens are designed or built.
+
+**Historical recommendation, not adopted:** `/`, `/courses/[slug]`, the lesson
+page, `/learn`, and the certificate.
 
 ### D12. Price floors per currency — policy decided; values and enforcement open
 

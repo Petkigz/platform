@@ -75,7 +75,7 @@ function sayable(statement: Statement): boolean {
   for (const account of statement.accounts) {
     for (const c of account.currencies) {
       const amounts = [
-        c.chargedMinor, c.refundedMinor, c.netMinor,
+        c.chargedMinor, c.refundedMinor, c.chargebackMinor, c.returnedMinor, c.netMinor,
         ...c.moved.flatMap((m) => [m.amountMinor, m.runningMinor]),
         ...c.notYetMoney.map((w) => w.amountMinor),
       ];
@@ -108,9 +108,17 @@ function CurrencyCard({ section, t, when }: { section: CurrencySection } & Said)
           <div className="n"><bdi dir="ltr">{money(section.chargedMinor)}</bdi></div>
           <div className="l">{t('billing.sumPaid')}</div>
         </div>
-        <div data-sum="returned">
+        <div data-sum="refunded">
           <div className="n"><bdi dir="ltr">{money(section.refundedMinor)}</bdi></div>
           <div className="l">{t('billing.sumReturned')}</div>
+        </div>
+        <div data-sum="chargebacks">
+          <div className="n"><bdi dir="ltr">{money(section.chargebackMinor)}</bdi></div>
+          <div className="l">{t('billing.sumChargeback')}</div>
+        </div>
+        <div data-sum="returned">
+          <div className="n"><bdi dir="ltr">{money(section.returnedMinor)}</bdi></div>
+          <div className="l">{t('billing.sumReturnedTotal')}</div>
         </div>
         <div data-sum="net">
           <div className="n"><bdi dir="ltr">{money(section.netMinor)}</bdi></div>
@@ -143,6 +151,7 @@ function CurrencyCard({ section, t, when }: { section: CurrencySection } & Said)
                   <strong>
                     {kind === 'charge' && (title ? <Ending words={t('billing.mvPaymentFor')} gap="what" value={title} /> : t('billing.mvPayment'))}
                     {kind === 'refund' && (title ? <Ending words={t('billing.mvRefundFor')} gap="what" value={title} /> : t('billing.mvRefund'))}
+                    {kind === 'chargeback' && (title ? <Ending words={t('billing.mvChargebackFor')} gap="what" value={title} /> : t('billing.mvChargeback'))}
                     {kind === null && (title ? <bdi>{title}</bdi> : t('orders.anOrder'))}
                   </strong>
                 </div>
@@ -154,7 +163,9 @@ function CurrencyCard({ section, t, when }: { section: CurrencySection } & Said)
                 )}
                 <p className="meta" data-amount>
                   <Ending
-                    words={t(row.direction === 'in' ? 'billing.mvReturned' : 'billing.mvPaid')}
+                    words={t(kind === 'chargeback'
+                      ? 'billing.mvChargebackAmount'
+                      : row.direction === 'in' ? 'billing.mvReturned' : 'billing.mvPaid')}
                     gap="amount"
                     value={money(row.amountMinor)}
                     ltr
@@ -304,7 +315,7 @@ function AccountSection({ account, language, t, when }: { account: StatementAcco
  * Dates are said with their zone, in UTC, because a server does not know the
  * reader's clock. A country is named in the reader's language.
  *
- * Thirty-seven sentences in twenty-seven languages (`messages/billing.ts`),
+ * Forty-two sentences in twenty-seven languages (`messages/billing.ts`),
  * unreviewed; a language held for review reads the page in English, whole,
  * under `lang="en"`.
  *

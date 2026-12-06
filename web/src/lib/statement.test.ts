@@ -38,6 +38,8 @@ const account = {
       currencyCode: 'UGX',
       chargedMinor: '30000',
       refundedMinor: '0',
+      chargebackMinor: '0',
+      returnedMinor: '0',
       netMinor: '30000',
       moved: [movement],
       notYetMoney: [],
@@ -55,9 +57,41 @@ test('a well-formed statement is read as it was sent', () => {
   assert.equal(statement.accounts.length, 1);
   const section = statement.accounts[0]!.currencies[0]!;
   assert.equal(section.currencyCode, 'UGX');
+  assert.equal(section.chargebackMinor, '0');
+  assert.equal(section.returnedMinor, '0');
   assert.equal(section.netMinor, '30000');
   assert.equal(section.moved[0]!.amountMinor, '30000');
   assert.equal(section.moved[0]!.direction, 'out');
+});
+
+test('chargeback movements and totals stay distinct from refunds', () => {
+  const chargeback = {
+    ...movement,
+    kind: 'chargeback',
+    occurredAt: '2026-10-02T09:00:00Z',
+    amountMinor: '5000',
+    direction: 'in' as const,
+    runningMinor: '25000',
+  };
+  const statement = parseStatement({
+    accounts: [{
+      ...account,
+      currencies: [{
+        ...account.currencies[0],
+        refundedMinor: '0',
+        chargebackMinor: '5000',
+        returnedMinor: '5000',
+        netMinor: '25000',
+        moved: [movement, chargeback],
+      }],
+    }],
+  });
+  const section = statement.accounts[0]!.currencies[0]!;
+  assert.equal(section.refundedMinor, '0');
+  assert.equal(section.chargebackMinor, '5000');
+  assert.equal(section.returnedMinor, '5000');
+  assert.equal(section.netMinor, '25000');
+  assert.equal(movementKindOf(section.moved[1]!.kind), 'chargeback');
 });
 
 test('a movement keeps the order it belongs to', () => {
@@ -206,22 +240,26 @@ test('the account keeps its own currency even before anything is bought', () => 
 // ------------------------------------------------- what the page says of a row
 
 const MIGRATION = readFileSync(
-  resolve(import.meta.dirname, '../../../supabase/migrations/20261266000100_payer_statement.sql'),
+  resolve(import.meta.dirname, '../../../supabase/migrations/20261281180000_payment_dispute_chargeback_ledger.sql'),
   'utf8',
 );
 
 /** The states `my_statement()` writes a sentence for, by the kind of row. */
 function statesInMigration(): Record<string, string[]> {
-  const starts: [string, string][] = [
-    ['refund_request', "select 'refund_request'::text as kind"],
-    ['refund', "select 'refund', rt.created_at"],
-    ['dispute', "select 'dispute', d.opened_at"],
+  const starts: [string, string, string][] = [
+    ['refund_request', "select 'refund_request'::text as kind", 'case r.status'],
+    ['refund', "select 'refund', rt.created_at", 'case rt.status'],
+    ['dispute', "select 'dispute', d.opened_at", 'case d.status'],
   ];
   const found: Record<string, string[]> = {};
-  for (const [kind, marker] of starts) {
+  for (const [kind, marker, statusCase] of starts) {
     const at = MIGRATION.indexOf(marker);
     assert.ok(at > 0, `the migration no longer has: ${marker}`);
-    const block = MIGRATION.slice(at, MIGRATION.indexOf(' end', at));
+    const caseAt = MIGRATION.indexOf(statusCase, at);
+    assert.ok(caseAt > at, `the migration no longer has ${statusCase} for ${kind}`);
+    const end = MIGRATION.indexOf('\n             end', caseAt);
+    assert.ok(end > caseAt, `the migration no longer closes the ${kind} status case`);
+    const block = MIGRATION.slice(caseAt, end);
     const states = [...block.matchAll(/when '([a-z_]+)'\s+then '/gu)].map((m) => m[1] ?? '');
     assert.ok(states.length > 0, `no states found for ${kind}`);
     found[kind] = states;
@@ -260,6 +298,7 @@ test('a kind or a state the page has never heard of is nothing, not something el
   assert.equal(waitingStateOf('__proto__', 'open'), null);
   assert.equal(movementKindOf('charge'), 'charge');
   assert.equal(movementKindOf('refund'), 'refund');
+  assert.equal(movementKindOf('chargeback'), 'chargeback');
   assert.equal(movementKindOf('adjustment'), null);
 });
 

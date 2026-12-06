@@ -31,6 +31,8 @@ jobs:
           createdb -h /var/run/postgresql ayahspring_assessment_lock_test
           createdb -h /var/run/postgresql ayahspring_review_lock_test
           createdb -h /var/run/postgresql ayahspring_stale_read_lock_test
+          createdb -h /var/run/postgresql ayahspring_child_lock_test
+          createdb -h /var/run/postgresql ayahspring_refund_chargeback_lock_test
       - name: Run selected real PostgreSQL interleavings
         env:
           RESUME_LOCK_TEST: '1'
@@ -55,3 +57,15 @@ jobs:
           PGHOST: /var/run/postgresql
           PGDATABASE: ayahspring_stale_read_lock_test
         run: node supabase/tests/stale_read_lock_protocol.postgres.mjs
+      - name: Child login and guardian changes serialize safely
+        env:
+          CHILD_LOGIN_LOCK_TEST: '1'
+          PGHOST: /var/run/postgresql
+          PGDATABASE: ayahspring_child_lock_test
+        run: node supabase/tests/child_login_lock_protocol.postgres.mjs
+      - name: Refund approval and chargeback take the order lock in either order
+        env:
+          REFUND_CHARGEBACK_LOCK_TEST: '1'
+          PGHOST: /var/run/postgresql
+          PGDATABASE: ayahspring_refund_chargeback_lock_test
+        run: node supabase/tests/refund_chargeback_lock_protocol.postgres.mjs

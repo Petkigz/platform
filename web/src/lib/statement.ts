@@ -42,6 +42,8 @@ export type CurrencySection = {
   currencyCode: string;
   chargedMinor: string;
   refundedMinor: string;
+  chargebackMinor: string;
+  returnedMinor: string;
   netMinor: string;
   moved: Movement[];
   notYetMoney: WaitingItem[];
@@ -151,6 +153,8 @@ export function parseStatement(raw: unknown): Statement {
           currencyCode: currency(c.currencyCode, `${at} code`),
           chargedMinor: minor(c.chargedMinor, `${at} charged`),
           refundedMinor: minor(c.refundedMinor, `${at} refunded`),
+          chargebackMinor: minor(c.chargebackMinor, `${at} chargeback`),
+          returnedMinor: minor(c.returnedMinor, `${at} returned`),
           netMinor: minor(c.netMinor, `${at} net`),
           moved: list(c.moved).map((m, k) => parseMovement(m, `${at} movement ${k + 1}`)),
           notYetMoney: list(c.notYetMoney).map((w, k) => parseWaiting(w, `${at} waiting ${k + 1}`)),
@@ -247,8 +251,8 @@ export function waitingStateOf(kind: string, status: string | null): WaitingStat
  * word for. The direction is still known for the third, so it is still
  * counted and still drawn.
  */
-export function movementKindOf(kind: string): 'charge' | 'refund' | null {
-  return kind === 'charge' || kind === 'refund' ? kind : null;
+export function movementKindOf(kind: string): 'charge' | 'refund' | 'chargeback' | null {
+  return kind === 'charge' || kind === 'refund' || kind === 'chargeback' ? kind : null;
 }
 
 /**
