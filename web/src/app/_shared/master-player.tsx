@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type MasterResponse = {
   ok?: boolean;
@@ -14,6 +14,8 @@ type MasterResponse = {
     expiresAt: string;
   };
 };
+
+const REQUEST_TIMEOUT_MS = 15_000;
 
 /**
  * Watch one uploaded master.
@@ -37,40 +39,77 @@ export function MasterPlayer({
   /** What the button says. Staff are looking before they confirm; a teacher is not. */
   label?: string;
 }) {
+  const requestController = useRef<AbortController | null>(null);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
   const [data, setData] = useState<MasterResponse['data'] | null>(null);
   const [error, setError] = useState('');
 
+  useEffect(() => () => requestController.current?.abort(), []);
+
   async function watch() {
+    requestController.current?.abort();
+    const controller = new AbortController();
+    requestController.current = controller;
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+
     setOpen(true);
     setBusy(true);
     setError('');
     setUrl(null);
     setData(null);
+
     try {
       const response = await fetch(`/api/media/master?asset=${encodeURIComponent(assetId)}`, {
         cache: 'no-store',
+        signal: controller.signal,
       });
-      const result = (await response.json().catch(() => ({}))) as MasterResponse;
-      if (!response.ok || !result.data?.url) {
-        throw new Error(result.message ?? 'That file could not be opened.');
+      const result = (await response.json().catch(() => null)) as MasterResponse | null;
+      if (requestController.current !== controller) return;
+      if (!response.ok || result?.ok !== true || !result.data?.url) {
+        setError(result?.message ?? 'That file could not be opened.');
+        return;
       }
       setData(result.data);
       setUrl(result.data.url);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'That file could not be opened.');
+    } catch {
+      if (requestController.current === controller) {
+        setError(
+          timedOut
+            ? 'Opening the file took too long. Check your connection and try again.'
+            : controller.signal.aborted
+              ? ''
+              : 'The file could not be opened because the server could not be reached. Try again.',
+        );
+      }
     } finally {
-      setBusy(false);
+      clearTimeout(timeout);
+      if (requestController.current === controller) {
+        requestController.current = null;
+        setBusy(false);
+      }
     }
   }
 
   function close() {
+    requestController.current?.abort();
+    requestController.current = null;
     setOpen(false);
+    setBusy(false);
     setUrl(null);
     setData(null);
     setError('');
+  }
+
+  function mediaFailed() {
+    setUrl(null);
+    setData(null);
+    setError('The link was created, but your browser could not load this media. Check the connection or file format, then try again.');
   }
 
   if (!open) {
@@ -82,10 +121,10 @@ export function MasterPlayer({
   }
 
   return (
-    <div style={{ display: 'grid', gap: '0.5rem', marginTop: '0.5rem' }}>
-      {busy && <p className="muted">Opening the file…</p>}
+    <div style={{ display: 'grid', gap: '0.5rem', marginTop: '0.5rem' }} aria-busy={busy}>
+      {busy && <p className="muted" role="status" aria-live="polite">Opening the file…</p>}
 
-      {error && <p className="muted">{error}</p>}
+      {error && <p className="notice error" role="alert" aria-live="assertive">{error}</p>}
 
       {url && data?.kind === 'video' && (
         <video
@@ -93,6 +132,7 @@ export function MasterPlayer({
           playsInline
           preload="metadata"
           src={url}
+          onError={mediaFailed}
           aria-label={data.displayName ?? 'Uploaded file'}
           style={{
             width: '100%',
@@ -110,6 +150,7 @@ export function MasterPlayer({
           controls
           preload="metadata"
           src={url}
+          onError={mediaFailed}
           aria-label={data.displayName ?? 'Uploaded file'}
           style={{ width: '100%' }}
         >

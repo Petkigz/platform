@@ -3,6 +3,11 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
+type ModerationAction = 'quarantine' | 'withdraw' | 'verify';
+type ModerationResponse = { ok?: boolean; error?: string };
+
+const REQUEST_TIMEOUT_MS = 30_000;
+
 /**
  * What staff can do about one uploaded master: finish it, hold it, or end it.
  *
@@ -25,12 +30,15 @@ export function ModerateForm({
   canVerify: boolean;
 }) {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [refreshPending, startTransition] = useTransition();
+  const [busyAction, setBusyAction] = useState<ModerationAction | null>(null);
   const [reason, setReason] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [tone, setTone] = useState<'info' | 'error'>('info');
+  const busy = busyAction !== null || refreshPending;
 
-  async function act(action: 'quarantine' | 'withdraw' | 'verify') {
+  async function act(action: ModerationAction) {
+    if (busyAction !== null) return;
     setMessage(null);
 
     if (action !== 'verify' && reason.trim().length === 0) {
@@ -39,44 +47,69 @@ export function ModerateForm({
       return;
     }
 
-    const res = await fetch('/api/admin/media', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(
-        action === 'verify' ? { action, assetId } : { action, assetId, reason },
-      ),
-    });
-    const json = (await res.json().catch(() => ({}))) as { error?: string };
+    setBusyAction(action);
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
 
-    if (!res.ok) {
+    try {
+      const res = await fetch('/api/admin/media', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(
+          action === 'verify' ? { action, assetId } : { action, assetId, reason },
+        ),
+        signal: controller.signal,
+      });
+      const json = (await res.json().catch(() => null)) as ModerationResponse | null;
+
+      if (!res.ok || json?.ok !== true) {
+        setTone('error');
+        setMessage(
+          typeof json?.error === 'string'
+            ? json.error
+            : 'The server did not confirm that action. Refresh the queue before retrying; it may already have been recorded.',
+        );
+        return;
+      }
+
+      setTone('info');
+      setReason('');
+      setMessage(
+        action === 'verify'
+          ? 'Verified and available. The object is in storage at the size that was declared, so it can now be attached to a lesson and encoded.'
+          : action === 'quarantine'
+            ? 'Quarantined. It stops being servable now, and every rendition derived from it stops with it.'
+            : 'Withdrawn. The row is tombstoned and the object survives, because a rights request may have to be matched to it later.',
+      );
+      startTransition(() => router.refresh());
+    } catch {
       setTone('error');
-      setMessage(json.error ?? 'That was not recorded.');
-      return;
+      setMessage(
+        timedOut
+          ? 'The request took too long. Refresh the queue before retrying; the action may already have been recorded.'
+          : 'The server could not be reached. Refresh the queue before retrying; the action may already have been recorded.',
+      );
+    } finally {
+      clearTimeout(timeout);
+      setBusyAction(null);
     }
-
-    setTone('info');
-    setReason('');
-    setMessage(
-      action === 'verify'
-        ? 'Verified and available. The object is in storage at the size that was declared, so it can now be attached to a lesson and encoded.'
-        : action === 'quarantine'
-          ? 'Quarantined. It stops being servable now, and every rendition derived from it stops with it.'
-          : 'Withdrawn. The row is tombstoned and the object survives, because a rights request may have to be matched to it later.',
-    );
-    startTransition(() => router.refresh());
   }
 
   return (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <div style={{ display: 'grid', gap: '0.75rem' }} aria-busy={busy}>
       {canVerify && (
         <div>
           <button
             type="button"
             className="btn"
-            disabled={pending}
-            onClick={() => act('verify')}
+            disabled={busy}
+            onClick={() => void act('verify')}
           >
-            Verify and make available
+            {busyAction === 'verify' ? 'Checking storage…' : 'Verify and make available'}
           </button>
           <p className="muted" style={{ fontSize: '0.9rem', marginTop: '0.35rem' }}>
             Asks storage whether the file arrived and whether it is the size the
@@ -96,6 +129,7 @@ export function ModerateForm({
           maxLength={2000}
           placeholder="Rights complaint reference, report number, what was found"
           style={{ width: '100%' }}
+          disabled={busy}
         />
       </div>
 
@@ -103,23 +137,27 @@ export function ModerateForm({
         <button
           type="button"
           className="btn secondary"
-          disabled={pending}
-          onClick={() => act('quarantine')}
+          disabled={busy}
+          onClick={() => void act('quarantine')}
         >
-          Quarantine — hold it for review
+          {busyAction === 'quarantine' ? 'Quarantining…' : 'Quarantine — hold it for review'}
         </button>
         <button
           type="button"
           className="btn danger"
-          disabled={pending}
-          onClick={() => act('withdraw')}
+          disabled={busy}
+          onClick={() => void act('withdraw')}
         >
-          Withdraw — end its use
+          {busyAction === 'withdraw' ? 'Withdrawing…' : 'Withdraw — end its use'}
         </button>
       </div>
 
       {message && (
-        <p className={tone === 'error' ? 'error' : 'muted'} role="status">
+        <p
+          className={tone === 'error' ? 'notice error' : 'notice info'}
+          role={tone === 'error' ? 'alert' : 'status'}
+          aria-live={tone === 'error' ? 'assertive' : 'polite'}
+        >
           {message}
         </p>
       )}
