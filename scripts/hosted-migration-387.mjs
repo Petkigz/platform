@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // A one-step, guarded migration of the AyahSpring non-production Supabase
 // project from the exact hosted 382-version prefix (through 20261281175000)
-// to the exact local 386-version chain. It preserves the four existing
+// to the exact local 387-version chain. It preserves the five existing
 // timestamped migration versions; it never repairs history, resets a database,
 // squashes files or accepts a caller-supplied target. Do not use for production.
 //
-// The owner must dispatch the manual workflow, configure its protected GitHub
-// environment, and set the explicit readiness variables. This script is not run
-// by pushes. It rehearses all four SQL files on the hosted database in one
-// transaction and rolls them back before asking the CLI to apply them.
+// A push-triggered workflow accepts one exact commit subject on the fixed
+// non-production branch. Its protected GitHub environment still requires owner
+// approval and readiness variables. It rehearses all five SQL files on the
+// hosted database in one transaction, rolls them back, then applies them. Only
+// after the exact 387-version chain is verified does this deployment set the
+// CODE-gated transcode switch on in this test project; production is untouched.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -35,22 +37,23 @@ const caPath = fileURLToPath(new URL('../certs/supabase-prod-ca-2021.crt', impor
 const harnessPath = fileURLToPath(new URL('../supabase/tests/harness.sql', import.meta.url));
 
 export const APPLIED_COUNT = 382;
-export const TOTAL_COUNT = 386;
+export const TOTAL_COUNT = 387;
 export const APPLIED_HASH = '133f30b697636c28805beaa5f04827715a91e941c6fc5eb936b9993967728561';
 export const PENDING = [
   '20261281176000_signed_in_free_media_previews.sql',
   '20261281177000_notification_email_launch_scope.sql',
   '20261281178000_notification_email_only_enforcement.sql',
   '20261281179000_api_role_context_compatibility.sql',
+  '20261281180000_payment_dispute_chargeback_ledger.sql',
 ];
-export const PENDING_HASH = '07ed3970ee5b9e313ba00c39119e921605b30fb3c983a9beddca76425e32d9c3';
+export const PENDING_HASH = 'b234321348ce0889e01519d329f236c56a0af1d5d442d80a913de9e4dd819333';
 export const REFERENCE_BEFORE_HASH = 'd95eb768c6c32750d485ca9ed1fcbfd3465715239802081ac96aaca9b166bae1';
-export const REFERENCE_AFTER_HASH = '2b976d942c061a55ddeed94ed7961b94dd2b7fc03a4cd5053c95a34f9247c7c5';
+export const REFERENCE_AFTER_HASH = 'f92589ed1ed7eb0c148e7782de41cbd07d90362f5ba8ffdaffadebe1e867a143';
 
-// This state query returns counts and five non-secret feature-flag values only.
-// It never selects account identities, message bodies, or addresses. The four
-// migrations may change policy/function metadata, but must not turn on a gate
-// or alter rows in these unrelated tables.
+// This state query returns counts and non-secret feature-flag values only. It
+// never selects account identities, message bodies, or addresses. The five
+// schema migrations must leave aggregate data and gates unchanged; the separate
+// final deployment step may change only delivery.transcode from false to true.
 export const STATE = `
 select current_database()::text as database,
        current_user::text as actor,
@@ -68,7 +71,19 @@ select current_database()::text as database,
            'learning.cohorts',
            'learning.offline',
            'learning.previews'
-         )) as launch_flags`;
+         )) as launch_flags,
+       (select lower(trim(value_text))
+          from public.platform_settings
+         where key = 'delivery.transcode') as delivery_transcode,
+       (select value_type
+          from public.platform_settings
+         where key = 'delivery.transcode') as delivery_transcode_type,
+       (select gate_type
+          from public.platform_settings
+         where key = 'delivery.transcode') as delivery_transcode_gate,
+       (select setting_kind
+          from public.platform_settings
+         where key = 'delivery.transcode') as delivery_transcode_kind`;
 
 // Inventory catches signatures, while this additionally pins every public
 // routine's arguments, return type, security properties, search_path, body and
@@ -119,6 +134,7 @@ const STATE_KEYS = [
   'lesson_resources',
   'launch_flags',
 ];
+export const DELIVERY_TRANSCODE_KEY = 'delivery.transcode';
 export const REQUIRED_FLAGS_OFF = [
   'delivery.notifications=false',
   'learning.assignments=false',
@@ -145,9 +161,9 @@ export function localChainProblem(names = localMigrations(), hashOf = chainHash)
     return 'the first 382 local migrations differ from the exact prefix recorded on the test project';
   }
   if (pending.length !== PENDING.length || pending.some((name, i) => name !== PENDING[i])) {
-    return 'the four local migrations after the hosted prefix are not the reviewed files in order';
+    return 'the five local migrations after the hosted prefix are not the reviewed files in order';
   }
-  if (hashOf(pending) !== PENDING_HASH) return 'one or more of the four pending migrations differ from the reviewed bytes';
+  if (hashOf(pending) !== PENDING_HASH) return 'one or more of the five pending migrations differ from the reviewed bytes';
   return null;
 }
 
@@ -160,20 +176,88 @@ export function unsafeInsideTransaction(sql) {
 }
 
 function normalizedState(row) {
-  return Object.fromEntries(STATE_KEYS.map((key) => [
-    key,
-    key === 'launch_flags' ? (row?.[key] ?? '') : Number(row?.[key]),
-  ]));
+  return {
+    ...Object.fromEntries(STATE_KEYS.map((key) => [
+      key,
+      key === 'launch_flags' ? (row?.[key] ?? '') : Number(row?.[key]),
+    ])),
+    delivery_transcode: row?.delivery_transcode == null
+      ? null
+      : String(row.delivery_transcode).trim().toLowerCase(),
+    delivery_transcode_type: row?.delivery_transcode_type ?? null,
+    delivery_transcode_gate: row?.delivery_transcode_gate ?? null,
+    delivery_transcode_kind: row?.delivery_transcode_kind ?? null,
+  };
 }
 
 export function flagsAreOff(row) {
   return row?.launch_flags === REQUIRED_FLAGS_OFF;
 }
 
+export function deliveryTranscodeIs(row, expected) {
+  return row?.delivery_transcode === expected
+    && row?.delivery_transcode_type === 'boolean'
+    && row?.delivery_transcode_gate === 'code'
+    && row?.delivery_transcode_kind === 'flag';
+}
+
 function sameState(a, b) {
   return STATE_KEYS.every((key) => (key === 'launch_flags'
     ? String(a?.[key] ?? '') === String(b?.[key] ?? '')
     : Number(a?.[key]) === Number(b?.[key])));
+}
+
+/** Enable only the reviewed CODE-gated switch, within a narrow row-locked transaction. */
+export async function enableDeliveryTranscode(client) {
+  let transactionStarted = false;
+  try {
+    await client.query('begin');
+    transactionStarted = true;
+    await client.query("set local lock_timeout = '15s'");
+    await client.query("set local statement_timeout = '30s'");
+    const { rows = [], rowCount = rows.length } = await client.query(`
+      select key, value_type, value_text, gate_type, setting_kind
+        from public.platform_settings
+       where key = '${DELIVERY_TRANSCODE_KEY}'
+       for update
+    `);
+    const flag = rows[0];
+    if (rowCount !== 1 || !flag
+        || flag.key !== DELIVERY_TRANSCODE_KEY
+        || flag.value_type !== 'boolean'
+        || flag.value_text !== 'false'
+        || flag.gate_type !== 'code'
+        || flag.setting_kind !== 'flag') {
+      throw new Error('The delivery switch is not in its exact expected off/code/flag state.');
+    }
+
+    // The database guard requires the same explicit deploy-only GUC as a
+    // migration. It is transaction-local and applies to this single key only.
+    await client.query("set local app.bypassing_code_flag = 'on'");
+    const updated = await client.query(`
+      update public.platform_settings
+         set value_text = 'true', updated_at = now()
+       where key = '${DELIVERY_TRANSCODE_KEY}'
+         and value_type = 'boolean'
+         and value_text = 'false'
+         and gate_type = 'code'
+         and setting_kind = 'flag'
+      returning key, value_type, value_text, gate_type, setting_kind
+    `);
+    if (updated.rowCount !== 1 || updated.rows?.[0]?.key !== DELIVERY_TRANSCODE_KEY
+        || updated.rows[0].value_type !== 'boolean'
+        || updated.rows[0].value_text !== 'true'
+        || updated.rows[0].gate_type !== 'code'
+        || updated.rows[0].setting_kind !== 'flag') {
+      throw new Error('The delivery switch did not update exactly once.');
+    }
+    await client.query('commit');
+    transactionStarted = false;
+    return { ok: true };
+  } catch {
+    if (transactionStarted) await client.query('rollback').catch(() => {});
+    return { ok: false };
+  }
 }
 
 async function queryLines(client, sql) {
@@ -220,13 +304,21 @@ export async function testedSnapshots(names = localMigrations()) {
     await db.exec(readFileSync(harnessPath, 'utf8'));
     let before;
     let after;
+    let beforeState;
+    let afterState;
     for (let i = 0; i < names.length; i += 1) {
       await db.exec(readFileSync(`${migrationsDir}/${names[i]}`, 'utf8'));
-      if (i + 1 === APPLIED_COUNT) before = await readSnapshot(db);
-      if (i + 1 === TOTAL_COUNT) after = await readSnapshot(db);
+      if (i + 1 === APPLIED_COUNT) {
+        before = await readSnapshot(db);
+        beforeState = await readState(db);
+      }
+      if (i + 1 === TOTAL_COUNT) {
+        after = await readSnapshot(db);
+        afterState = await readState(db);
+      }
     }
-    if (!before || !after) throw new Error('reference chain is incomplete');
-    return { before, after };
+    if (!before || !after || !beforeState || !afterState) throw new Error('reference chain is incomplete');
+    return { before, after, beforeState, afterState };
   } finally {
     await db.close();
   }
@@ -276,10 +368,11 @@ export async function rehearse(client, pending, readSql) {
 
 /**
  * The apply plan is injectable for regression tests. A partial history is never
- * resumed: only the exact 382-version baseline may enter the apply path. If the
- * exact 386 chain is already present, it performs read-only verification only.
+ * resumed: only the exact 382-version baseline may enter the apply path. If
+ * the exact 387 chain is already present, it verifies it and may perform only
+ * the separately authorized, row-locked delivery.transcode enablement.
  */
-export async function plan386({
+export async function plan387({
   client,
   runCli,
   target,
@@ -289,54 +382,102 @@ export async function plan386({
   readSql,
   inspectDatabase = inspect,
   rehearseDatabase = rehearse,
+  enableTranscode = enableDeliveryTranscode,
   log = () => {},
 }) {
   let applyStarted = false;
   const all = [...applied, ...pending];
   const liveSnapshotProblems = (wanted, actual) => snapshotProblems(wanted, actual);
+  const exactHistoryProblems = (actual) => historyMatches(actual.history, all)
+    ? []
+    : [`migration history records ${actual.history.length} versions instead of the exact 387-version chain`];
+
+  async function enableAndVerify(before) {
+    let update;
+    try {
+      update = await enableTranscode(client);
+    } catch {
+      update = { ok: false };
+    }
+    let after;
+    try {
+      after = await inspectDatabase(client);
+    } catch {
+      return { ok: false, message: 'The 387-version schema is verified, but delivery.transcode enablement could not be verified. Stop and inspect the exact flag row before retrying.' };
+    }
+    const historyProblems = exactHistoryProblems(after);
+    const schemaProblems = liveSnapshotProblems(expected.after, after);
+    if (!update?.ok) {
+      return { ok: false, message: 'The 387-version schema is present, but the guarded delivery.transcode update did not complete with a confirmed result. Stop and inspect before retrying.' };
+    }
+    if (historyProblems.length || schemaProblems.length
+        || !sameState(before.state, after.state)
+        || !flagsAreOff(after.state)
+        || !deliveryTranscodeIs(after.state, 'true')) {
+      return { ok: false, message: 'The delivery.transcode update ran, but final verification did not match the exact 387-version schema, unchanged aggregate state, five false launch gates and true CODE-gated switch. Stop and inspect.' };
+    }
+    log('Verified the exact 387-version schema; only delivery.transcode changed from false to true in the separately guarded deploy transaction.');
+    return {
+      ok: true,
+      message: 'The exact 387-version schema is verified; aggregate state is unchanged; the five unrelated launch gates remain false; delivery.transcode is enabled through the guarded CODE-flag deploy transaction. This does not verify deployed Auth, PostgREST, email delivery, offline devices, R2 or safeguarding.',
+    };
+  }
+
   try {
     const before = await inspectDatabase(client);
     if (before.row?.database !== 'postgres' || before.row?.actor !== 'postgres'
         || !['none', 'postgres'].includes(before.row?.role)) {
       return { ok: false, message: 'Not started: the connection is not to the pinned test database as postgres with the expected SQL-owner role context.' };
     }
-    if (!flagsAreOff(before.state)) {
-      return { ok: false, message: 'Not started: one or more launch feature gates are not false. Keep them off and inspect the test project.' };
-    }
 
     if (historyMatches(before.history, all)) {
       const problems = liveSnapshotProblems(expected.after, before);
-      if (problems.length) return { ok: false, message: `Nothing applied: the 386-version history is present but verification differs (${problems.join('; ')}).` };
-      return { ok: true, message: 'Nothing applied: the exact 386 migration versions, tested schema and API-role privileges are already present; all five launch gates remain false.' };
+      if (problems.length) return { ok: false, message: `Nothing changed: the 387-version history is present but verification differs (${problems.join('; ')}).` };
+      if (!flagsAreOff(before.state)) {
+        return { ok: false, message: 'Nothing changed: one or more unrelated launch gates are not false. Keep them off and inspect the test project.' };
+      }
+      if (deliveryTranscodeIs(before.state, 'true')) {
+        return { ok: true, message: 'Nothing applied: the exact 387 migration versions, tested schema and API-role privileges are present; the five unrelated launch gates remain false; delivery.transcode is already enabled.' };
+      }
+      if (!deliveryTranscodeIs(before.state, 'false')) {
+        return { ok: false, message: 'Nothing changed: delivery.transcode is missing or is not explicitly false. Stop and inspect the test project.' };
+      }
+      log('The exact 387-version schema is already present; enabling only delivery.transcode through its guarded deploy transaction.');
+      return enableAndVerify(before);
     }
 
     if (!historyMatches(before.history, applied)) {
       return { ok: false, message: `Not started: hosted history is not exactly the reviewed 382-version prefix (it records ${before.history.length}). Stop and inspect; this runner will not repair or resume a partial chain.` };
     }
+    if (!flagsAreOff(before.state) || !deliveryTranscodeIs(before.state, 'false')) {
+      return { ok: false, message: 'Not started: one or more launch gates are not false, or delivery.transcode is missing or enabled. Keep the unrelated gates off and inspect the test project.' };
+    }
     const beforeProblems = liveSnapshotProblems(expected.before, before);
     if (beforeProblems.length) {
       return { ok: false, message: `Not started: hosted schema, API-role privileges or routine/policy definitions differ from the tested 382-version prefix (${beforeProblems.join('; ')}).` };
     }
-    log('Preflight passed: exact test-project identity, 382 migration versions, tested schema/grants, and five false launch gates.');
+    log('Preflight passed: exact test-project identity, 382 migration versions, tested schema/grants, five false launch gates, and delivery.transcode explicitly false.');
 
     const trial = await rehearseDatabase(client, pending, readSql);
     if (!trial.ok) return { ok: false, message: `Not applied. ${trial.message}` };
-    if (!sameState(before.state, trial.state) || !flagsAreOff(trial.state)) {
+    if (!sameState(before.state, trial.state) || !flagsAreOff(trial.state)
+        || !deliveryTranscodeIs(trial.state, 'false')) {
       return { ok: false, message: 'Not applied: the rolled-back rehearsal changed aggregate data state or a launch gate. Stop and inspect.' };
     }
     const trialProblems = liveSnapshotProblems(expected.after, trial);
     if (trialProblems.length) {
-      return { ok: false, message: `Not applied: the rolled-back rehearsal differs from the tested 386-version schema/grants (${trialProblems.join('; ')}).` };
+      return { ok: false, message: `Not applied: the rolled-back rehearsal differs from the tested 387-version schema/grants (${trialProblems.join('; ')}).` };
     }
 
     const afterTrial = await inspectDatabase(client);
     if (!historyMatches(afterTrial.history, applied)
         || !sameState(before.state, afterTrial.state)
         || !flagsAreOff(afterTrial.state)
+        || !deliveryTranscodeIs(afterTrial.state, 'false')
         || liveSnapshotProblems(expected.before, afterTrial).length) {
       return { ok: false, message: 'Not applied: after rollback, history, aggregate state or schema changed. Stop and inspect.' };
     }
-    log('Hosted rehearsal matched the tested 386-version schema and rolled back; no migration version or row change was left behind.');
+    log('Hosted rehearsal matched the tested 387-version schema and rolled back; no migration version or row change was left behind.');
 
     const dry = await runCli(['db', 'push', `--remote=${target}`, '--skip-vault', '--dry-run']);
     if (dry.code !== 0) {
@@ -344,17 +485,18 @@ export async function plan386({
       return { ok: false, message: `Not applied: Supabase CLI dry-run failed${categories.length ? ` (${categories.join('; ')})` : ''}.` };
     }
     if (!pendingMatchesLocal(extractMigrationNames(dry.output ?? ''), pending)) {
-      return { ok: false, message: 'Not applied: CLI dry-run did not name exactly the four reviewed migrations in order.' };
+      return { ok: false, message: 'Not applied: CLI dry-run did not name exactly the five reviewed migrations in order.' };
     }
 
     const recheck = await inspectDatabase(client);
     if (!historyMatches(recheck.history, applied)
         || !sameState(before.state, recheck.state)
         || !flagsAreOff(recheck.state)
+        || !deliveryTranscodeIs(recheck.state, 'false')
         || liveSnapshotProblems(expected.before, recheck).length) {
       return { ok: false, message: 'Not applied: the hosted project changed during the rehearsal or CLI dry-run.' };
     }
-    log('CLI dry-run names exactly the four pinned files; applying them in timestamp order with original migration versions.');
+    log('CLI dry-run names exactly the five reviewed files; applying them in timestamp order with original migration versions.');
 
     applyStarted = true;
     const apply = await runCli(['db', 'push', `--remote=${target}`, '--skip-vault', '--yes']);
@@ -369,16 +511,18 @@ export async function plan386({
       return { ok: false, message: `CLI reported failure after apply started${categories.length ? ` (${categories.join('; ')})` : ''}; history now records ${after.history.length} migration(s). Stop and inspect; do not retry blindly.` };
     }
     if (!historyMatches(after.history, all)) {
-      return { ok: false, message: `CLI reported success, but hosted history is not the exact 386-version chain (it records ${after.history.length}). Stop and inspect.` };
+      return { ok: false, message: `CLI reported success, but hosted history is not the exact 387-version chain (it records ${after.history.length}). Stop and inspect.` };
     }
-    if (!sameState(before.state, after.state) || !flagsAreOff(after.state)) {
-      return { ok: false, message: 'All 386 versions are recorded, but aggregate state changed or a launch gate is not false. Stop and inspect.' };
+    if (!sameState(before.state, after.state) || !flagsAreOff(after.state)
+        || !deliveryTranscodeIs(after.state, 'false')) {
+      return { ok: false, message: 'All 387 versions are recorded, but aggregate state changed or a launch gate is not false. Stop and inspect.' };
     }
     const afterProblems = liveSnapshotProblems(expected.after, after);
     if (afterProblems.length) {
-      return { ok: false, message: `All 386 versions are recorded, but tested schema/grants differ (${afterProblems.join('; ')}). Stop and inspect.` };
+      return { ok: false, message: `All 387 versions are recorded, but tested schema/grants differ (${afterProblems.join('; ')}). Stop and inspect.` };
     }
-    return { ok: true, message: 'Applied and verified: hosted history is exactly 386 versions through 20261281179000; schema, routine/policy definitions and API-role privileges match local PGlite; aggregate state is unchanged; all five launch gates remain false. This does not verify deployed Auth, PostgREST, email delivery, offline devices, R2 or safeguarding.' };
+    log('All five migrations are applied and the 387-version schema is verified; enabling only delivery.transcode as a separate guarded step.');
+    return enableAndVerify(after);
   } catch {
     return { ok: false, message: applyStarted
       ? 'Apply outcome or post-apply verification is unknown. Stop; compare migration history and schema before any retry.'
@@ -404,8 +548,8 @@ async function main() {
   const value = process.env.AYAHSPRING_TEST_DATABASE_URL || '';
   const password = process.env.AYAHSPRING_TEST_DATABASE_PASSWORD || '';
   if (process.env.AYAHSPRING_TEST_APPLY_READY !== 'yes'
-      || process.env.AYAHSPRING_TEST_MIGRATION_386_READY !== 'yes') {
-    return fail('Not started: both the protected environment apply approval and migration-386 readiness variable must equal "yes".');
+      || process.env.AYAHSPRING_TEST_MIGRATION_387_READY !== 'yes') {
+    return fail('Not started: both the protected environment apply approval and migration-387 readiness variable must equal "yes".');
   }
   if (!password || !Object.values(databaseUrlChecks(value)).every(Boolean)) {
     return fail('Not started: the database URL/password is missing or does not identify the pinned non-production Supabase project.');
@@ -428,7 +572,7 @@ async function main() {
     expected = await testedSnapshots(names);
     if (snapshotFingerprint(expected.before) !== REFERENCE_BEFORE_HASH
         || snapshotFingerprint(expected.after) !== REFERENCE_AFTER_HASH) {
-      return fail('Not started: the PGlite schema, grants or routine/policy reference differs from the reviewed 382/386 fingerprints.');
+      return fail('Not started: the PGlite schema, grants or routine/policy reference differs from the reviewed 382/387 fingerprints.');
     }
   } catch {
     return fail('Not started: the local PGlite before/after references could not be rebuilt from the pinned chain.');
@@ -448,7 +592,7 @@ async function main() {
   });
   try {
     await client.connect();
-    const result = await plan386({
+    const result = await plan387({
       client,
       runCli: cli,
       target,

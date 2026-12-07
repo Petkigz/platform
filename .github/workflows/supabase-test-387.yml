@@ -1,0 +1,71 @@
+# Push-gated, one-time migration of the connected non-production Supabase
+# project from the exact hosted 382-version prefix through 20261281175000 to
+# five reviewed timestamped files 76000–80000. The repository default branch
+# does not contain this branch-only workflow, so workflow_dispatch is not
+# available; the exact commit subject below is the sole trigger. Required
+# reviewer approval on ayahspring-test-migration-apply remains mandatory before
+# the job can access database secrets. Never use this workflow for production.
+name: Apply Supabase test migrations 383–387 (protected)
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+permissions:
+  contents: read
+concurrency:
+  group: ayahspring-supabase-test-migrations-387
+  cancel-in-progress: false
+jobs:
+  apply-387:
+    if: >-
+      github.repository == 'Petkigz/platform' &&
+      github.ref == 'refs/heads/arena/4f30fd1d-platform' &&
+      github.event.head_commit.message == 'test: apply ayahspring test migrations 387 to non-production'
+    runs-on: ubuntu-latest
+    environment: ayahspring-test-migration-apply
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the reviewed commit is checked out
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+      # Run code and database tests before any database credential is passed to a process.
+      - name: Install reviewed project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check repository and guarded migration regressions
+        run: |
+          npm run check:repo
+          node --test scripts/hosted-migration-387.test.mjs
+      - name: Run affected database regressions against local PGlite
+        env:
+          DB_SUITES: resources,flags,delivery contract,messages,API function privileges,payment_disputes
+        run: npm run test:db
+      - name: Run refund-chargeback interleavings against disposable PostgreSQL
+        run: |
+          set -euo pipefail
+          sudo service postgresql start
+          if ! sudo -u postgres psql -tAc "select 1 from pg_roles where rolname = '$USER'" | grep -qx 1; then
+            sudo -u postgres createuser --superuser "$USER"
+          fi
+          createdb -h /var/run/postgresql ayahspring_refund_chargeback_lock_test
+          REFUND_CHARGEBACK_LOCK_TEST=1 \
+            PGHOST=/var/run/postgresql \
+            PGDATABASE=ayahspring_refund_chargeback_lock_test \
+            npm run test:refund-chargeback-locks:postgres
+      # Install the pinned CLI before the apply step receives the database secrets.
+      - name: Install pinned Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ayahspring-cli" --no-save --no-audit --no-fund supabase@3.1.0
+          test "$("$RUNNER_TEMP/ayahspring-cli/node_modules/.bin/supabase" --version)" = '3.1.0'
+      - name: Rehearse, dry-run, apply exactly 76000–80000, verify 387 versions, and enable delivery.transcode
+        run: node scripts/hosted-migration-387.mjs
+        env:
+          SUPABASE_CLI_BIN: ${{ runner.temp }}/ayahspring-cli/node_modules/.bin/supabase
+          AYAHSPRING_TEST_DATABASE_URL: ${{ secrets.AYAHSPRING_TEST_DATABASE_URL }}
+          AYAHSPRING_TEST_DATABASE_PASSWORD: ${{ secrets.AYAHSPRING_TEST_DATABASE_PASSWORD }}
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_MIGRATION_387_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_387_READY }}

@@ -236,25 +236,34 @@ adds caller-scoped wrappers around learner progress and completion RPCs. It was
 applied only to the connected non-production Supabase test project's default
 branch as migration version `20261281175000`; it has not been applied to production
 or deployed. Do not promote the pending local migrations without separate approval.
-A manual, test-only path was prepared for the previous four exact pending files
-in `.github/workflows/supabase-test-386.yml` and
-`scripts/hosted-migration-386.mjs`; it has **not** been dispatched and does not
-include this chargeback candidate. Because its allowlist and expected version
-count predate migration 80000, do not dispatch it without updating and reviewing
-those guards. It has no push or pull-request trigger, pins
-the target to project ref `glhxtsgrhhvtbsnlxgxu`, requires an exact typed
-confirmation and the protected `ayahspring-test-migration-apply` environment,
-and refuses unless hosted history is exactly the 382-version prefix and the local
-chain/fingerprints match. Before applying, it compares the hosted schema, API-role
-grants, routine/policy fingerprints and launch-gate values to the local PGlite
-reference; rehearses the four existing SQL files in one transaction and rolls
-back; and requires the CLI dry-run to name exactly migrations 76000–79000 in
-order. It then applies the original timestamped files without rewriting history
-and checks all 386 versions, the resulting schema and grants, unchanged aggregate
-state, and five launch gates still `false`. Configure required reviewers **before**
-adding environment secrets/readiness variables or dispatching it. No hosted
-migration has been run or approved by this preparation step, and this workflow
-is not for production.
+The guarded test-only path is now pinned for all five exact pending files in
+`.github/workflows/supabase-test-387.yml` and
+`scripts/hosted-migration-387.mjs`. The default branch is `main` and does not
+contain this branch-only workflow, so it uses one exact commit-subject trigger
+rather than `workflow_dispatch`; it has no pull-request trigger. The job is
+restricted to `arena/4f30fd1d-platform`, pins the target to project ref
+`glhxtsgrhhvtbsnlxgxu`, and still waits for required reviewer approval in the
+protected `ayahspring-test-migration-apply` environment before any database
+secret is made available. Its only trigger is the exact commit subject
+`test: apply ayahspring test migrations 387 to non-production`; both environment
+variables `AYAHSPRING_TEST_APPLY_READY` and
+`AYAHSPRING_TEST_MIGRATION_387_READY` must be set to `yes`. The runner refuses
+unless hosted history is exactly
+the reviewed 382-version prefix, the local chain is exactly 387 files with the
+five expected migration names and reviewed hashes, the hosted schema/API-role
+grants/routine/policy fingerprints match their PGlite references, all five
+unrelated launch gates are false, and `delivery.transcode` is an explicitly
+false CODE-gated flag. It rehearses all five files in one transaction and rolls
+back, requires the CLI dry-run to name exactly migrations 76000–80000 in order,
+then applies the original timestamped versions and verifies the exact 387-version
+schema and unchanged aggregate data. Only after that verification, it can update
+`delivery.transcode` alone in a row-locked transaction using the database's
+explicit deploy-only code-flag GUC, and verifies the final state again. The
+pre-secret regressions include `payment_disputes` and the real-PostgreSQL
+refund/chargeback interleaving test. Required reviewer protection must remain
+intact; this workflow is not for production. At this documentation point, no
+hosted migration or flag change has yet been confirmed by a completed protected
+run.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
@@ -1938,7 +1947,13 @@ WantedBy=multi-user.target
 machine for hours; the loop comes back. On a machine that is not always on, a
 `cron` entry every ten minutes is the same thing.
 
-**6.5** Switch the feature on: `/admin/settings` → `delivery.transcode` → on.
+**6.5** `delivery.transcode` is CODE-gated: `/admin/settings` cannot enable it.
+Use only a reviewed, protected deploy after the worker, ffmpeg, R2 credentials,
+staff identity and learner playback route are ready. For the authorized one-asset
+Preview check, `.github/workflows/media-transcode-preview.yml` pins the approved
+asset UUID, refuses any other target, runs with `--asset … --limit 1`, and keeps
+its `media-transcode-preview` reviewer approval. Do not run an unfiltered queue
+for that check. Keep this switch false until those preconditions are satisfied.
 
 **What a failure looks like now.** If an encode fails and leaves the file with no
 playable copy, the uploader and the course's author are told inside the app, with

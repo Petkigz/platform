@@ -84,30 +84,37 @@ Responsive-web screen blueprints and design-system notes remain documentation,
 not evidence of owner approval, usability review or native iOS/Android design or
 device review.
 
-Follow-up decisions and the latest read-only checks: the owner selected a
-manual, test-project-only path for migrations 76000–79000. Its protected,
-version-preserving workflow in `.github/workflows/supabase-test-386.yml` was
-prepared for that four-file prefix, has not been dispatched, and predates the
-80000 chargeback candidate; do not dispatch it without re-reviewing its allowlist
-and version guards. Neither those four files nor the chargeback candidate have
-been applied to a hosted project; `20261281175000_api_routine_execute_boundaries.sql`
-remains the last hosted-test-verified migration. A read-only Supabase query confirmed
-`delivery.notifications`, `learning.offline`, `learning.assignments`,
-`learning.cohorts` and `learning.previews` are all `false`; none was changed.
-The owner says notification-provider setup is still needed. Android Chrome is
-the chosen offline-test target, but exact device/OS/browser versions and hands-on
-results are still outstanding. The connected Vercel project listing returned no projects in the current scope; team listing was denied for this connection. Reconnect the owning account/team before checking deployment secrets. The owner explicitly deferred the safeguarding owner/escalation path and
-ffmpeg-worker host/budget; assignments and cohorts stay off, and no worker is
-to be deployed. The Android target is a physical device with current stable
-Chrome when testing can be arranged; its model, OS/browser versions and results
-remain outstanding. An earlier connector response returned the Google OAuth client-secret field
-unredacted; its value is intentionally omitted. Owner notification, rotation
-through Google Cloud and Supabase, and verification of the replacement
-configuration remain pending; no hosted credential write was made.
-The new runner's safety tests passed 9/9, its relevant database regression
-selection passed 83/83, and `npm run check:repo` plus `git diff --check` passed.
-No deployment, provider setting, credential, feature flag or production data
-was changed.
+Follow-up decisions and latest checks (2026-10-15): the user authorized a
+strictly non-production guarded rollout for the reuploaded asset
+`07b35700-eafa-4406-9b16-94a424f43719` only: apply exactly migrations
+`20261281176000`–`20261281180000`, then enable only `delivery.transcode`, then run
+the one-asset Preview transcode. No production change, batch or unfiltered worker
+run is authorized. The latest read-only check found exactly 382 hosted migration
+versions through `20261281175000_api_routine_execute_boundaries.sql`; the target
+asset is `available` with zero renditions and `delivery.transcode=false`
+(CODE-gated).
+The user confirms the Preview target/readiness variables and worker secrets are
+configured; no secret values are recorded here.
+
+The repository default branch is `main` and its tree contains only `README.md`,
+not this branch-only workflow. The guarded path was therefore updated to use one
+exact commit-subject push trigger on `arena/4f30fd1d-platform`; the protected
+`ayahspring-test-migration-apply` environment still requires Petkigz's reviewer
+approval before database credentials are released. GitHub authentication works;
+actions metadata 403s are an integration permission limitation, not evidence of
+a GitHub outage. The runner now pins the 382-version hosted prefix, the exact
+five pending migration names and hashes, and the tested 387-version schema;
+it rehearses and rolls back, dry-runs exactly 76000–80000, applies only those
+versions, verifies the result, and enables only `delivery.transcode` in a
+row-locked deploy transaction. Its pre-secret tests include the
+`payment_disputes` suite and disposable-PostgreSQL refund/chargeback races.
+The runner tests passed 14/14, affected PGlite suites passed 97/97, and
+`npm run check:repo` passed. The real PostgreSQL race harness could not run in
+this sandbox because PostgreSQL is not installed; the protected workflow sets
+up a disposable PostgreSQL instance for it. As of this note, no hosted migration,
+flag change or worker run has occurred; the next step is push the reviewed exact
+trigger commit, wait for the required approval, and verify hosted state before
+the separately gated one-asset Preview run.
 
 The other launch gates remain closed. `delivery.notifications` is email-only; the in-app centre is separate, SMS and
 push are out, and migration 780 suppresses new SMS and excludes legacy SMS from
@@ -123,16 +130,19 @@ server-rendered. Keep `learning.offline` off until browser/expiry/revocation and
 secure `OFFLINE_VAULT_SECRET` checks are complete; the ordered device-test matrix and workspace blockers are in [`docs/offline-learning-roadmap.md`](docs/offline-learning-roadmap.md). `/account` continues to
 collect only display name, preferred language and time zone; email changes stay
 behind `ACCOUNT_EMAIL_CHANGE_READY=0` because old-address notification, delivery
-to both addresses and the deployed callback are unverified. R2 remains selected,
-but real credentials, bucket/CORS and first-party delivery are unverified; the
-ffmpeg worker remains deferred until an approved host and budget exist. The local
-ClamAV adapter is limited to 25 MiB and owner-triggered quarantine inspection; it
-is not connected to upload or access gates. Assignments and cohorts remain off
-until every upload path is scanned fail-closed and safeguarding/hosting
-prerequisites are verified. No flags, providers, production data or deployments
-were changed. Read-only connected checks reconfirmed hosted migration history
-through `20261281175000`; migrations 760–790 remain local, and Vercel lists no
-projects. Supabase Auth metadata still shows secure email change enabled but
+to both addresses and the deployed callback are unverified. R2 remains selected;
+for the separately authorized single Preview asset run, the user confirms the
+Preview target/readiness and worker secrets are configured. This does not
+authorize broader worker deployment or processing. Outside that one-asset test,
+R2 credential, bucket/CORS and first-party delivery evidence remain open. The
+local ClamAV adapter is limited to 25 MiB and owner-triggered quarantine
+inspection; it is not connected to upload or access gates. Assignments and
+cohorts remain off until every upload path is scanned fail-closed and
+safeguarding/hosting prerequisites are verified. No hosted migration, feature
+flag, provider setting, production data or deployment has changed yet. The last
+read-only connected check confirmed hosted migration history through
+`20261281175000`; the five exact pending migrations 76000–80000 remain local
+until the protected approval/run. Supabase Auth metadata still shows secure email change enabled but
 old-address notifications off, no SMTP host, Google nonce checking skipped, and
 password updates without current-password or reauthentication requirements.
 The local `/account/password` route now verifies ordinary changes server-side,

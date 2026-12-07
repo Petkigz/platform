@@ -15,8 +15,9 @@
 # 3. Add the repository variable MEDIA_TRANSCODE_READY=ONE_PREVIEW_ASSET only
 #    after a separate decision to process the test asset. The job is skipped
 #    until this explicit arm is present.
-# 4. Add environment variable MEDIA_TRANSCODE_ASSET_ID=<the single approved
-#    test asset UUID> only after that same decision.
+# 4. Add environment variable MEDIA_TRANSCODE_ASSET_ID with the one authorized
+#    test asset UUID only after that same decision. This workflow hard-pins the
+#    UUID below and will refuse every other asset; it is not a queue runner.
 #
 # Actions logs are public for this public repository. The worker's output is
 # held only in the ephemeral runner's temp directory and is never uploaded or
@@ -75,8 +76,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
         run: |
           set -euo pipefail
-          if [[ ! "$MEDIA_TRANSCODE_ASSET_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
-            echo '::error::MEDIA_TRANSCODE_ASSET_ID is missing or is not a UUID.'
+          if [[ "$MEDIA_TRANSCODE_ASSET_ID" != '07b35700-eafa-4406-9b16-94a424f43719' ]]; then
+            echo '::error::Refusing to run: MEDIA_TRANSCODE_ASSET_ID is not the one specifically approved Preview asset.'
             exit 1
           fi
           if [[ "$SUPABASE_URL" != 'https://glhxtsgrhhvtbsnlxgxu.supabase.co' ]]; then
