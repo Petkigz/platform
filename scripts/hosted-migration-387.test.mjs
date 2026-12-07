@@ -161,6 +161,12 @@ test('the PGlite schema/grant/routine/policy fingerprints are pinned before and 
   assert.equal(snapshotFingerprint(expected.before), REFERENCE_BEFORE_HASH);
   assert.equal(snapshotFingerprint(expected.after), REFERENCE_AFTER_HASH);
   assert.notEqual(snapshotFingerprint(expected.before), snapshotFingerprint(expected.after));
+  assert.equal(
+    expected.before.security.some((line) => /^(?:policy|rls)\|(?:public\.)?analytics_events_\d{4}_\d{2}/.test(line)),
+    false,
+  );
+  assert.ok(expected.before.inventory.some((line) => line.startsWith('partition-security|analytics_events|child|')
+    && line.includes('|bound=monthly-utc|') && line.endsWith('|name-matches=true|policies=none')));
   assert.equal(flagsAreOff(expected.beforeState), true);
   assert.equal(flagsAreOff(expected.afterState), true);
   assert.equal(deliveryTranscodeIs(expected.beforeState, 'false'), true);

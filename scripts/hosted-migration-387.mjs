@@ -47,8 +47,8 @@ export const PENDING = [
   '20261281180000_payment_dispute_chargeback_ledger.sql',
 ];
 export const PENDING_HASH = 'b234321348ce0889e01519d329f236c56a0af1d5d442d80a913de9e4dd819333';
-export const REFERENCE_BEFORE_HASH = 'd95eb768c6c32750d485ca9ed1fcbfd3465715239802081ac96aaca9b166bae1';
-export const REFERENCE_AFTER_HASH = 'f92589ed1ed7eb0c148e7782de41cbd07d90362f5ba8ffdaffadebe1e867a143';
+export const REFERENCE_BEFORE_HASH = '2ab6927a57aaa0c96736d4e58c9385697c8d3d3f5018fc83c16cd6bc9e28177b';
+export const REFERENCE_AFTER_HASH = '8427d04ac606113089c2cf660c383a8f60c0897baa5348d64520f7f241378a0b';
 
 // This state query returns counts and non-secret feature-flag values only. It
 // never selects account identities, message bodies, or addresses. The five
@@ -90,6 +90,16 @@ select current_database()::text as database,
 // comment, plus every policy expression and table RLS setting. Body text is
 // represented only by a digest; it is never logged.
 export const SECURITY_FACTS = `
+with analytics_event_partitions as (
+  -- These child names vary by the month in which each project was migrated.
+  -- INVENTORY fingerprints their monthly bounds, RLS and policies without the
+  -- date-specific name, so omit their duplicate name-bearing facts here.
+  select i.inhrelid
+    from pg_inherits i
+    join pg_class parent on parent.oid = i.inhparent
+   where parent.relnamespace = 'public'::regnamespace
+     and parent.relname = 'analytics_events'
+)
 select 'routine|' || p.oid::regprocedure::text
        || '|arguments=' || pg_get_function_arguments(p.oid)
        || '|result=' || pg_get_function_result(p.oid)
@@ -117,6 +127,9 @@ select 'policy|' || p.polrelid::regclass::text || '|' || p.polname
   join pg_class c on c.oid = p.polrelid
   join pg_namespace n on n.oid = c.relnamespace
  where n.nspname = 'public'
+   and not exists (
+     select 1 from analytics_event_partitions aep where aep.inhrelid = p.polrelid
+   )
 union all
 select 'rls|' || c.relname
        || '|enabled=' || c.relrowsecurity::text
@@ -124,6 +137,9 @@ select 'rls|' || c.relname
   from pg_class c
  where c.relnamespace = 'public'::regnamespace
    and c.relkind in ('r', 'p')
+   and not exists (
+     select 1 from analytics_event_partitions aep where aep.inhrelid = c.oid
+   )
 order by 1`;
 
 const STATE_KEYS = [
