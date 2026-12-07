@@ -2,8 +2,10 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
+import { directorySummary, parseDirectory } from '@/lib/directory';
 import { fetchRoleRoster } from '@/lib/roles';
 import { RoleForm } from './role-form';
+import { RoleGrantForm } from './role-grant-form';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +22,11 @@ export const dynamic = 'force-dynamic';
  * is "who can administer this platform right now", and the privileged group is
  * the one that matters.
  */
-export default async function AdminRolesPage() {
+export default async function AdminRolesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   if (!isSupabaseConfigured()) redirect('/');
 
   const supabase = await createClient();
@@ -45,6 +51,21 @@ export default async function AdminRolesPage() {
 
   const { roles, assignments } = await fetchRoleRoster(supabase);
 
+  // The roster above only has accounts that already hold a role. Search the
+  // staff directory separately so an owner can appoint a first role to any
+  // existing account without inventing a second identity lookup.
+  const { q } = await searchParams;
+  const query = typeof q === 'string' ? q.trim().slice(0, 200) : '';
+  const { data: directoryData, error: directoryError } = await supabase.rpc('staff_directory', {
+    p_kind: 'accounts',
+    p_search: query || null,
+    p_limit: 50,
+  });
+  if (directoryError) throw new Error(directoryError.message);
+  const directory = parseDirectory(directoryData);
+  if (directory.kind !== 'accounts') throw new Error('The account directory returned the wrong list.');
+  const activeAccounts = directory.rows.filter((account) => account.status === 'active');
+
   // Names for everyone who holds a role. RLS decides which profiles come back;
   // nothing here filters by the reader.
   const holderIds = Array.from(new Set(assignments.map((a) => a.user_id)));
@@ -62,6 +83,7 @@ export default async function AdminRolesPage() {
 
   const privilegedRoles = roles.filter((r) => r.is_privileged);
   const otherRoles = roles.filter((r) => !r.is_privileged);
+  const grantableRoles = canAppointPrivileged ? roles : otherRoles;
 
   const nameOf = (id: string) => {
     const p = profiles.get(id);
@@ -83,19 +105,61 @@ export default async function AdminRolesPage() {
       </p>
       <p className="muted">
         Roles decide what a person may do, and every check in the database reads
-        them. Granting or revoking needs a written reason, which goes on the
-        audit trail. The last privileged account cannot be removed — appoint
-        someone else first.
+        them. Privileged grants and all revocations need a written reason, which
+        goes on the audit trail. The last privileged account cannot be removed —
+        appoint someone else first.
       </p>
       {!canAppointPrivileged && (
         <p className="notice">
           The privileged roles — support, governance, finance and platform admin
           — belong to the platform admin. You can appoint the ordinary ones:
-          teaching, guardianship, reviewing. If somebody needs more than that,
-          the owner is who to ask, and the request is a sentence rather than a
-          form.
+          teaching, guardianship and reviewing. Ask the platform admin for a
+          privileged appointment.
         </p>
       )}
+
+      <section className="section" aria-labelledby="grant-role-heading">
+        <div className="outline-h">
+          <h3 id="grant-role-heading">Grant a role to an account</h3>
+        </div>
+        <p className="muted">
+          Search active accounts by name or email, including accounts with no
+          role. Grants are audited; privileged roles require a written reason
+          and are only available to the platform admin.
+        </p>
+        <form method="get" className="row" style={{ gap: '0.5rem', marginBottom: '1rem' }}>
+          <label className="eyebrow" htmlFor="role-account-search" style={{ alignSelf: 'center' }}>
+            Find account
+          </label>
+          <input
+            id="role-account-search"
+            name="q"
+            type="search"
+            defaultValue={query}
+            placeholder="A name or email address"
+            autoComplete="off"
+            maxLength={200}
+            style={{ flex: '1 1 18rem' }}
+          />
+          <button type="submit" className="btn secondary">Search</button>
+          {query && <Link className="btn ghost" href="/admin/roles">Clear</Link>}
+        </form>
+        <p className="muted">{directorySummary(directory, 'account')}</p>
+        <p className="meta">{activeAccounts.length} active account{activeAccounts.length === 1 ? '' : 's'} in these results.</p>
+        {activeAccounts.length > 0 && grantableRoles.length > 0 ? (
+          <RoleGrantForm
+            accounts={activeAccounts}
+            roles={grantableRoles}
+            actorUserId={user.id}
+          />
+        ) : (
+          <p className="empty">
+            {activeAccounts.length === 0
+              ? 'No active accounts match this search.'
+              : 'No roles are available to grant from this account.'}
+          </p>
+        )}
+      </section>
 
       {([
         ['Privileged', privilegedRoles],
@@ -146,12 +210,11 @@ export default async function AdminRolesPage() {
 
       <section className="section">
         <div className="outline-h">
-          <h3>Change someone&apos;s role</h3>
+          <h3>Change roles held by someone</h3>
         </div>
         <p className="muted">
-          Only people who already have a profile are listed. A privileged role
-          is the platform admin&rsquo;s to give, so nobody can grant one to
-          themselves — or to anybody else.
+          This section shows current role holders. Use the form above to grant a
+          first role or add another role to an account.
         </p>
 
         {assignments.length === 0 ? (
