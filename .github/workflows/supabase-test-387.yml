@@ -2,7 +2,9 @@
 # project from the exact hosted 382-version prefix through 20261281175000 to
 # five reviewed timestamped files 76000–80000. The repository default branch
 # does not contain this branch-only workflow, so workflow_dispatch is not
-# available; the exact commit subject below is the sole trigger. Required
+# available; the exact commit-subject prefix below is the sole trigger (the
+# platform adds a co-author trailer, so the whole message is not equal to it).
+# Required
 # reviewer approval on ayahspring-test-migration-apply remains mandatory before
 # the job can access database secrets. Never use this workflow for production.
 name: Apply Supabase test migrations 383–387 (protected)
@@ -20,7 +22,7 @@ jobs:
     if: >-
       github.repository == 'Petkigz/platform' &&
       github.ref == 'refs/heads/arena/4f30fd1d-platform' &&
-      github.event.head_commit.message == 'test: apply ayahspring test migrations 387 to non-production'
+      startsWith(github.event.head_commit.message, 'test: apply ayahspring test migrations 387 to non-production')
     runs-on: ubuntu-latest
     environment: ayahspring-test-migration-apply
     timeout-minutes: 60

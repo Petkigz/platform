@@ -244,7 +244,7 @@ rather than `workflow_dispatch`; it has no pull-request trigger. The job is
 restricted to `arena/4f30fd1d-platform`, pins the target to project ref
 `glhxtsgrhhvtbsnlxgxu`, and still waits for required reviewer approval in the
 protected `ayahspring-test-migration-apply` environment before any database
-secret is made available. Its only trigger is the exact commit subject
+secret is made available. Its only trigger is a commit whose subject starts
 `test: apply ayahspring test migrations 387 to non-production`; both environment
 variables `AYAHSPRING_TEST_APPLY_READY` and
 `AYAHSPRING_TEST_MIGRATION_387_READY` must be set to `yes`. The runner refuses
