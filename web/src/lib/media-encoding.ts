@@ -42,7 +42,8 @@ export type CopyState = {
 
 export type Delivery = CopyState & {
   assetId: string;
-  assetStatus: MediaAsset['status'];
+  /** Absent when an RPC omitted the master state; callers must not infer it. */
+  assetStatus?: MediaAsset['status'];
 };
 
 /**
@@ -61,13 +62,18 @@ export function parseDelivery(rows: unknown): Delivery[] {
     const row = raw as Record<string, unknown>;
     const assetId = row.asset_id ?? row.assetId;
     if (!assetId) continue;
+    const rawStatus = row.asset_status ?? row.assetStatus;
+    const assetStatus = rawStatus === 'pending' || rawStatus === 'available' ||
+      rawStatus === 'quarantined' || rawStatus === 'deleted'
+      ? rawStatus
+      : undefined;
     parsed.push({
       assetId: String(assetId),
       // `lesson_delivery_state` names it `asset_status`; `my_media_delivery`
       // leaves it out because its rows all come from the same library. A missing
-      // status is `available`: both functions filter tombstoned masters out, and
-      // claiming anything else would invent a quarantine nobody applied.
-      assetStatus: (row.asset_status ?? row.assetStatus ?? 'available') as MediaAsset['status'],
+      // or unknown value stays absent: callers with the asset row must join its
+      // status rather than turning the omission into a claim of verification.
+      ...(assetStatus ? { assetStatus } : {}),
       available: count(row.available_copies ?? row.available),
       pending: count(row.pending_copies ?? row.pending),
       failed: count(row.failed_copies ?? row.failed),
@@ -133,6 +139,15 @@ function reason(raw: string | null): string {
 export function deliveryOf(row: CopyState & { assetStatus?: MediaAsset['status'] } | null | undefined): DeliveryVerdict | null {
   if (!row) return null;
 
+  if (!row.assetStatus) {
+    return {
+      kind: 'unverified',
+      ready: false,
+      sentence:
+        'The file status could not be confirmed here. Refresh before relying on it; until its status is known, a learner gets no player.',
+    };
+  }
+
   if (row.assetStatus === 'quarantined') {
     return {
       kind: 'held',
@@ -192,7 +207,7 @@ export function deliveryOf(row: CopyState & { assetStatus?: MediaAsset['status']
     kind: 'silent',
     ready: false,
     sentence:
-      'Verified, but no delivery copy has been made from it yet, so there is no player to give anyone. This is the one case that looks finished and does not play.',
+      'Verified, but no learner-ready delivery copy exists yet. The uploaded master is separate from the copies served in a lesson; until a delivery copy is made, learners get no player.',
   };
 }
 

@@ -24,7 +24,7 @@ const previewLib = read('lib/lesson-preview.ts');
 
 test('the media library asks for the delivery state rather than inferring it', () => {
   assert.match(mediaPage, /rpc\('my_media_delivery'\)/);
-  assert.match(mediaPage, /deliveryOf\(delivery\.get\(asset\.id\)/);
+  assert.match(mediaPage, /deliveryOf\(\s*deliveryRow \? \{ \.\.\.deliveryRow, assetStatus: asset\.status \} : null/);
 
   // Reading `media_renditions` here would answer a different question: the read
   // policy admits only copies that are `available`, so a queue and a failure
@@ -36,7 +36,9 @@ test('the media library asks for the delivery state rather than inferring it', (
     !/<span className="badge">Ready<\/span>/.test(mediaPage),
     '"Ready" on its own is the claim this page was built to stop making',
   );
-  assert.match(mediaPage, /No player yet/);
+  assert.match(mediaPage, /No learner player yet/);
+  assert.match(mediaPage, /label="Preview uploaded master"/);
+  assert.match(mediaPage, /it does not create a learner player/);
   assert.match(mediaPage, /badge">Plays</);
 });
 
@@ -109,6 +111,6 @@ test('both screens share one copy of the six verdicts', () => {
 
   // A verified master with nothing encoded is the state that looks finished, and
   // it is not the same as a queue: they need different people.
-  assert.equal(deliveryOf({ available: 0, pending: 0, failed: 0, videoReady: false, audioReady: false, failureReason: null })?.kind, 'silent');
-  assert.equal(deliveryOf({ available: 0, pending: 1, failed: 0, videoReady: false, audioReady: false, failureReason: null })?.kind, 'encoding');
+  assert.equal(deliveryOf({ assetStatus: 'available', available: 0, pending: 0, failed: 0, videoReady: false, audioReady: false, failureReason: null })?.kind, 'silent');
+  assert.equal(deliveryOf({ assetStatus: 'available', available: 0, pending: 1, failed: 0, videoReady: false, audioReady: false, failureReason: null })?.kind, 'encoding');
 });

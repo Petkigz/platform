@@ -193,7 +193,13 @@ export default async function TeachMediaPage() {
         ) : (
           <ul className="lessons">
             {assets.map((asset) => {
-              const verdict = deliveryOf(delivery.get(asset.id) ?? null);
+              const deliveryRow = delivery.get(asset.id);
+              // `my_media_delivery()` omits the master's status. Use the row we
+              // already loaded from `media_assets`, so a pending upload cannot
+              // be labelled Verified just because the delivery RPC left it out.
+              const verdict = deliveryOf(
+                deliveryRow ? { ...deliveryRow, assetStatus: asset.status } : null,
+              );
               return (
                 <li key={asset.id}>
                   <span className="n">{MEDIA_STATUS_LABEL[asset.status]}</span>
@@ -222,10 +228,10 @@ export default async function TeachMediaPage() {
                   {verdict?.ready ? (
                     <span className="badge">Plays</span>
                   ) : asset.status === 'available' ? (
-                    <span className="badge neutral">No player yet</span>
+                    <span className="badge neutral">No learner player yet</span>
                   ) : null}
                   <span style={{ display: 'block', marginTop: '0.4rem' }}>
-                    <MasterPlayer assetId={asset.id} />
+                    <MasterPlayer assetId={asset.id} label="Preview uploaded master" />
                   </span>
                 </li>
               );
@@ -234,11 +240,10 @@ export default async function TeachMediaPage() {
         )}
 
         <p className="muted" style={{ fontSize: '0.9rem', marginTop: '0.75rem' }}>
-          A file&apos;s status and whether it plays are two different things. Staff verify
-          the file; a separate step makes the delivery copies a learner is actually
-          served, and a file can be verified and still have no player. The line under
-          each name is that second answer, and it is the one a lesson will give a
-          learner.
+          Verification confirms the uploaded master. “Preview uploaded master” plays
+          that original only; it does not create a learner player. A separate step
+          makes the delivery copy used in a lesson. The line under each name tells
+          you whether a learner gets that player.
         </p>
 
         <p className="muted" style={{ fontSize: '0.9rem' }}>

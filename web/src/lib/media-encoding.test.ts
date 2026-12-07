@@ -21,6 +21,7 @@ function copies(over: Partial<State> = {}): State {
     videoReady: false,
     audioReady: false,
     failureReason: null,
+    assetStatus: 'available',
     ...over,
   };
 }
@@ -73,8 +74,9 @@ test('a verified file with no copies at all is the dangerous case, and is named'
   const verdict = deliveryOf(copies());
   assert.equal(verdict?.kind, 'silent');
   assert.equal(verdict?.ready, false);
-  assert.match(verdict?.sentence ?? '', /no delivery copy/);
-  assert.match(verdict?.sentence ?? '', /looks finished and does not play/);
+  assert.match(verdict?.sentence ?? '', /no learner-ready delivery copy/);
+  assert.match(verdict?.sentence ?? '', /uploaded master is separate/);
+  assert.match(verdict?.sentence ?? '', /learners get no player/);
 });
 
 test('a file waiting for verification says nothing is encoded from it', () => {
@@ -144,20 +146,26 @@ test('counts arrive as numbers, strings or nulls, and are read the same way', ()
   assert.equal(row?.failureReason, null);
 });
 
-test('a library row without an asset status is assumed usable', () => {
-  // `my_media_delivery` omits the column: every row it returns comes from the
-  // library, which already filters tombstoned masters. Defaulting to anything
-  // else would invent a quarantine nobody applied.
+test('a library row without an asset status is not treated as verified', () => {
+  // `my_media_delivery` omits the column. The media-library page has the
+  // authoritative status from `media_assets`; a parser alone must not infer
+  // verification from a missing field.
   const [row] = parseDelivery([
     { asset_id: 'a-2', available_copies: 1, pending_copies: 0, failed_copies: 0, video_ready: true },
   ]);
-  assert.equal(row?.assetStatus, 'available');
-  assert.equal(deliveryOf(row ?? null)?.kind, 'plays');
+  assert.equal(row?.assetStatus, undefined);
+  assert.equal(deliveryOf(row ?? null)?.kind, 'unverified');
+  assert.match(deliveryOf(row ?? null)?.sentence ?? '', /status could not be confirmed/);
+  assert.equal(
+    deliveryOf(row ? { ...row, assetStatus: 'available' } : null)?.kind,
+    'plays',
+    'the caller can restore the actual status from the asset row',
+  );
 });
 
 test('an empty failure reason is no reason, not an empty sentence', () => {
   const [row] = parseDelivery([
-    { asset_id: 'a-3', available_copies: 0, failed_copies: 1, failure_reason: '   ' },
+    { asset_id: 'a-3', asset_status: 'available', available_copies: 0, failed_copies: 1, failure_reason: '   ' },
   ]);
   assert.equal(row?.failureReason, null);
   assert.match(deliveryOf(row ?? null)?.sentence ?? '', /reported no reason/);
@@ -190,8 +198,8 @@ test('a response that is not a list is no rows, not a crash', () => {
 
 test('rows are looked up by asset, because a lesson lists files by resource', () => {
   const rows = parseDelivery([
-    { asset_id: 'a-5', available_copies: 1, video_ready: true },
-    { asset_id: 'a-6', available_copies: 0, pending_copies: 1 },
+    { asset_id: 'a-5', asset_status: 'available', available_copies: 1, video_ready: true },
+    { asset_id: 'a-6', asset_status: 'available', available_copies: 0, pending_copies: 1 },
   ]);
   const map = byAsset(rows);
   assert.equal(map.get('a-5')?.videoReady, true);
