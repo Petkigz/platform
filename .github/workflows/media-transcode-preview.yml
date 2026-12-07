@@ -66,6 +66,9 @@ jobs:
       - name: Install the locked project dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Test public-log-safe worker failure classification
+        run: node --test scripts/media-transcode-preview-diagnostics.test.mjs
+
       # This step is deliberately before the worker and fails closed unless an
       # asset UUID is configured and the URL is the Preview project previously
       # reported by the owner. The worker credentials are not passed here.
@@ -120,7 +123,12 @@ jobs:
             exit 1
           fi
           if [[ "$worker_status" -ne 0 ]]; then
-            echo "::error::The worker exited with status $worker_status. Detailed output is withheld because this repository is public."
+            failure_class="$(node scripts/media-transcode-preview-diagnostics.mjs "$log_file")"
+            case "$failure_class" in
+              r2-configuration-missing|worker-environment-incomplete|worker-sign-in-failed|flag-unreadable-or-worker-not-staff|worker-not-staff|asset-not-eligible-for-library-transcoding|master-bucket-mismatch|master-checksum-mismatch|master-download-failed|ffprobe-failed|ffmpeg-failed|rendition-upload-failed|rendition-database-operation-failed|worker-candidate-query-failed|rendition-processing-failed|unclassified-worker-failure) ;;
+              *) failure_class='unclassified-worker-failure' ;;
+            esac
+            echo "::error::The worker exited with status $worker_status (safe category: $failure_class). Detailed output is withheld because this repository is public."
             exit "$worker_status"
           fi
 
