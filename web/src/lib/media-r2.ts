@@ -117,6 +117,21 @@ export function isR2Configured(env: MediaEnv = process.env): boolean {
   return readR2Config(env) !== null;
 }
 
+/**
+ * Node's fetch streams unknown-length bodies with chunked transfer encoding.
+ * R2 presigned PUTs need an explicit Content-Length, so derive the header from
+ * the completed file's stat result while preserving the headers the URL signed.
+ */
+export function workerUploadHeaders(
+  signedHeaders: Record<string, string>,
+  byteSize: number,
+): Record<string, string> {
+  if (!Number.isSafeInteger(byteSize) || byteSize <= 0) {
+    throw new R2RequestError('a worker upload requires a positive, known content length');
+  }
+  return { ...signedHeaders, 'content-length': String(byteSize) };
+}
+
 export function requireR2Config(env: MediaEnv = process.env): R2Config {
   const config = readR2Config(env);
   if (!config) throw new R2NotConfiguredError();

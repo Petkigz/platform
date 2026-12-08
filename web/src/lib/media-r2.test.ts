@@ -39,6 +39,7 @@ import {
   requireR2Config,
   signRequest,
   uriEncode,
+  workerUploadHeaders,
   xmlElementText,
   xmlElements,
   xmlOptionalText,
@@ -348,6 +349,15 @@ test('a rendition upload is a PUT against the renditions bucket, with its type s
   // header. That is what keeps the type in the database the type in the bucket.
   assert.deepEqual(signed.requiredHeaders, { 'content-type': 'video/mp4' });
   assert.ok(signed.url.includes('X-Amz-Signature='));
+});
+
+test('streamed rendition uploads send an exact Content-Length without changing signed headers', () => {
+  assert.deepEqual(
+    workerUploadHeaders({ 'content-type': 'video/mp4' }, 1_587_103),
+    { 'content-type': 'video/mp4', 'content-length': '1587103' },
+  );
+  assert.throws(() => workerUploadHeaders({ 'content-type': 'audio/mp4' }, 0), R2RequestError);
+  assert.throws(() => workerUploadHeaders({ 'content-type': 'video/mp4' }, Number.MAX_SAFE_INTEGER + 1), R2RequestError);
 });
 
 test('the worker cannot cross the two buckets over', () => {

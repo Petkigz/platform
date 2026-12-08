@@ -70,6 +70,7 @@ import {
   presignMasterDownload,
   presignRenditionUpload,
   readR2Config,
+  workerUploadHeaders,
   requireR2Config,
   type R2Config,
 } from '../lib/media-r2.ts';
@@ -269,11 +270,16 @@ async function uploadRendition(
   path: string,
 ): Promise<void> {
   const signed = presignRenditionUpload(r2, key, { contentType });
+  const byteSize = (await stat(path)).size;
+  // Node's streamed fetch otherwise uses chunked transfer encoding. R2 needs
+  // the exact length on a presigned PUT; the added header is not part of the
+  // signature, while the signed content-type is preserved unchanged.
+  const headers = workerUploadHeaders(signed.requiredHeaders, byteSize);
   // `duplex` is required by Node when the body is a stream and is not in the
   // DOM's RequestInit, hence the widened type rather than a bare cast.
   const init: RequestInit & { duplex: string } = {
     method: 'PUT',
-    headers: signed.requiredHeaders,
+    headers,
     body: Readable.toWeb(createReadStream(path)) as unknown as BodyInit,
     duplex: 'half',
   };
