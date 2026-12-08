@@ -125,7 +125,7 @@ jobs:
           if [[ "$worker_status" -ne 0 ]]; then
             failure_class="$(node scripts/media-transcode-preview-diagnostics.mjs "$log_file")"
             case "$failure_class" in
-              r2-configuration-missing|worker-environment-incomplete|worker-sign-in-failed|flag-unreadable-or-worker-not-staff|worker-not-staff|asset-not-eligible-for-library-transcoding|master-bucket-mismatch|master-checksum-mismatch|master-download-failed|ffprobe-failed|ffmpeg-failed|rendition-upload-failed|rendition-database-operation-failed|worker-candidate-query-failed|rendition-processing-failed|unclassified-worker-failure) ;;
+              r2-configuration-missing|worker-environment-incomplete|worker-sign-in-failed|flag-unreadable-or-worker-not-staff|worker-not-staff|asset-not-eligible-for-library-transcoding|master-bucket-mismatch|master-checksum-mismatch|master-download-failed|ffprobe-failed|ffmpeg-failed|rendition-upload-failed|rendition-upload-http-[1-5][0-9][0-9]|rendition-database-operation-failed|worker-candidate-query-failed|rendition-processing-failed|unclassified-worker-failure) ;;
               *) failure_class='unclassified-worker-failure' ;;
             esac
             echo "::error::The worker exited with status $worker_status (safe category: $failure_class). Detailed output is withheld because this repository is public."

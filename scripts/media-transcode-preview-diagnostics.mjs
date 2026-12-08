@@ -24,6 +24,8 @@ const CATEGORIES = [
 
 export function classifyWorkerFailure(output) {
   const text = typeof output === 'string' ? output : '';
+  const uploadStatus = text.match(/R2 refused the upload of .*[(]HTTP ([1-5][0-9]{2})[)]/i)?.[1];
+  if (uploadStatus) return `rendition-upload-http-${uploadStatus}`;
   return CATEGORIES.find(([pattern]) => pattern.test(text))?.[1] ?? 'unclassified-worker-failure';
 }
 
