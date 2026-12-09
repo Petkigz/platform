@@ -1904,8 +1904,10 @@ Each separate reset may grant one set of up to five quiz attempts, using the sam
 cap across all age bands as the initial, post-cooldown, and course-retake sets.
 The learner's course teacher/instructor or an authorized course administrator
 may approve a reset on a case-by-case basis; no fixed trigger is set. At most
-one separate reset may be granted per learner. Exact quiz questions, scoring
-criteria, and numeric thresholds remain open. The owner selected potential fallback availability across all learner bands,
+one separate reset may be granted per learner. Each quiz question is weighted
+equally in the score. Exact quiz questions, question-specific scoring details,
+and numeric thresholds remain open. The owner selected potential fallback
+availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
 accuracy check before any learner access; this does not replace independent
@@ -2157,8 +2159,8 @@ No provider signup or production deployment is assumed complete.
   authoring/review and safeguards for written or video materials and any live-session
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
-  source set and qualified reviewer are settled), exact quiz questions, scoring
-  criteria and numeric thresholds;
+  source set and qualified reviewer are settled), exact quiz questions,
+  question-specific scoring details, and numeric thresholds;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
