@@ -12,10 +12,10 @@ you. Do not treat it as settled, and do not build on it until it moves up.
 
 | Choice | Owner-set position |
 |---|---|
-| Course | The target is ten lesson entries; the owner approved a soft maximum of 12. The graded assessment counts as one of the lesson entries within both the target and cap. More than 12 entries require a scope review or a follow-on course. This is a content-design ceiling, not a platform cap. The shared course has common outcomes: young learners ages 5–8, 9–11, and 12–16; ages 17+ follow adult learning. Age-appropriate materials are still to be designed. |
+| Course | The target is ten lesson entries; the owner approved a soft maximum of 12. The graded assessment counts within both and occupies the final integrated-practice/review entry. More than 12 entries require a scope review or a follow-on course. This is a content-design ceiling, not a platform cap. The shared course has common outcomes: young learners ages 5–8, 9–11, and 12–16; ages 17+ follow adult learning. Age-appropriate materials are still to be designed. |
 | Editions | Prepare Arabic and English in parallel; neither is offered until both have been independently reviewed. |
 | Language fallback | A clearly labeled machine-translation fallback may serve editions outside the initial Arabic/English pair when no reviewed edition is available. It cannot replace or bypass the review gate for either initial edition. Provider, privacy, cost, child-safety and assessment rules remain open; exact label wording and display remain to be designed. |
-| Content status | The owner chose to keep work at neutral-topic-map level until the source set and qualified reviewer are identified. The draft is at `docs/content/prayer-foundations-outline.md`; it is not approved religious teaching. Assessment design and its slot among the candidate topics remain open. |
+| Content status | The owner chose to keep work at neutral-topic-map level until the source set and qualified reviewer are identified. The draft is at `docs/content/prayer-foundations-outline.md`; it is not approved religious teaching. Assessment design remains open; its final-entry placement is settled. |
 
 ## Decided — product
 

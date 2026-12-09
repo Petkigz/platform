@@ -6,13 +6,13 @@
 
 - **Topic:** Prayer Foundations.
 - **Audience:** young learners ages 5–16 and adult learners ages 17+, within a shared course and common outcomes. The owner set the learner bands as 5–8, 9–11, and 12–16; ages 17 and above follow adult learning. Age-appropriate materials for the youth bands and adult learning have not been designed.
-- **Length:** the target is ten lesson entries; the owner approved a soft maximum of 12. The graded assessment occupies one lesson entry and counts within both the ten-entry target and 12-entry soft maximum. Any expansion beyond 12 requires a scope review or a follow-on course. This is a course-design ceiling, not a platform cap: the importer allows 300 lessons per file (up to 50 sections and 100 lessons per section) and supports multiple files for larger outlines. The assessment's slot in the map remains open.
+- **Length:** the target is ten lesson entries; the owner approved a soft maximum of 12. The graded assessment occupies one lesson entry and counts within both the ten-entry target and 12-entry soft maximum. It is assigned to the final integrated-practice/review entry. Any expansion beyond 12 requires a scope review or a follow-on course. This is a course-design ceiling, not a platform cap: the importer allows 300 lessons per file (up to 50 sections and 100 lessons per section) and supports multiple files for larger outlines. Assessment design remains open.
 - **Language editions:** Arabic and English, prepared in parallel. The owner noted that source materials are in Arabic while English is more widely used; the selected plan is parallel development, not language-first sequencing. Neither edition is to be offered until both have received independent subject-qualified review.
 - **Translation preference:** use reviewed editions where available. If an edition outside the initial Arabic/English pair has no reviewed version, the owner allows a clearly labeled machine-translation fallback. That fallback cannot replace or bypass the independent-review gate for either initial edition. Its provider, privacy notice, cost limits, availability to children, and assessment restrictions still need safe implementation decisions. No lesson prose or machine-translation output has been requested.
 
-## Proposed topic inventory (not yet a finalized lesson schedule)
+## Proposed ten-entry topic map (final entry includes assessment)
 
-The following ten headings are assistant-proposed candidate topics, not approved lessons. They deliberately name topics, not answers; the review notes identify decisions to make from approved sources, not claims about what the answers should be. The owner decided the graded assessment must occupy one of the ten target lesson entries. The current ten topic candidates have not been reconciled with that assessment entry, so the final schedule must combine or revise the candidates; no slot or combination has been chosen.
+The ten headings below are assistant-proposed topic candidates, not approved lesson content. They deliberately name topics, not answers; the review notes identify decisions to make from approved sources, not claims about what the answers should be. The owner assigned the graded assessment to the final integrated-practice/review entry, so the ten-entry target includes it. The topic content, assessment format, and criteria remain open.
 
 | Candidate | Topic | Review boundary before drafting lesson text |
 |---|---|---|
@@ -25,11 +25,11 @@ The following ten headings are assistant-proposed candidate topics, not approved
 | 7 | Prayer structure and beginning | Approve the sequence, terms, and any differences in presentation or practice. |
 | 8 | Recitation | Verify exact Arabic text against a named edition; review pronunciation material, transliteration, meaning, and rights separately. |
 | 9 | Transitions, completion, and common questions | Include only source-backed examples; label differences or omit questions without an approved answer. |
-| 10 | Integrated practice and review | Use scenarios that apply already-approved material and introduce no new rulings. |
+| 10 | Integrated practice, graded assessment, and review | Use scenarios that apply already-approved material and introduce no new rulings; assessment format and criteria remain open. |
 
 ## Assessment and certificate boundary
 
-The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The owner decided the graded assessment occupies one lesson entry and counts within the ten-entry target and 12-entry soft maximum. Its design and which candidate topic slot it uses remain open; the ten proposed topic headings above have not yet been reconciled to this requirement. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
+The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The owner decided the graded assessment occupies one lesson entry, counts within the ten-entry target and 12-entry soft maximum, and is included in the final integrated-practice/review entry. The assessment format, questions, criteria, and certificate policy remain open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
 
 ## Language and product prerequisites
 
