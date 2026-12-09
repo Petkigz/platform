@@ -1887,11 +1887,11 @@ The owner chose to keep work at neutral-topic-map level until the source set and
 qualified reviewer are identified. The draft is at
 [`docs/content/prayer-foundations-outline.md`](content/prayer-foundations-outline.md);
 it is not approved religious teaching. The owner selected a short-quiz format
-with age-appropriate question styles for each band and common outcomes. Quiz
-question counts will vary by learner band; exact counts remain open. The
-credential policy requires completing the required course work and passing
-the quiz for a course-completion record, plus a separate achievement certificate
-for passing.
+with age-appropriate question styles for each band and common outcomes. The owner
+selected age-banded quiz lengths of 10 questions for ages 5–8, 12 for ages 9–11,
+15 for ages 12–16, and 20 for 17+ adult learners. The credential policy requires
+completing the required course work and passing the quiz for a course-completion
+record, plus a separate achievement certificate for passing.
 The required/optional lesson list is deferred until the topic map, source set,
 and qualified reviewer are settled. Age-adapted passing standards for common
 outcomes use a minimum number of correct answers per band; exact per-band
@@ -2163,8 +2163,7 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions,
-  per-band question counts, question-specific scoring details, and per-band
-  minimum-correct thresholds;
+  question-specific scoring details, and per-band minimum-correct thresholds;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2194,7 +2193,8 @@ No provider signup or production deployment is assumed complete.
   integrated-practice/review entry; its short-quiz format and age-appropriate
   question styles are settled. Age-adapted passing standards for common outcomes use a minimum
   number of correct answers per band; exact per-band thresholds remain open.
-  Question counts vary by learner band; exact counts remain open. The graded
+  The owner selected age-banded quiz lengths of 10 questions for ages 5–8,
+  12 for ages 9–11, 15 for ages 12–16, and 20 for 17+ adult learners. The graded
   short quiz allows each learner up to five attempts in the initial set, with
   the same cap across age bands. After those are exhausted, one
   additional set of up to five attempts is allowed after a 24-hour cooldown. After
