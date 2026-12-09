@@ -1852,23 +1852,27 @@ learner-journey and sandbox checks form part of the adopted acceptance criteria.
 
 ### D10. Prayer Foundations — topic and course scope selected; content approval open
 
-**Owner choices:** Prayer Foundations is the first course; it has ten lessons and
-serves young learners ages 5–16 in bands 5–8, 9–11, and 12–16, plus adult
-learners aged 17 and above, with common outcomes in a shared course. Age-appropriate
-materials for the youth bands and adult learning still need to be designed. The Arabic and
-English editions are to be developed in parallel, and neither is offered until
-both have been independently reviewed. A clearly labeled machine-translation
-fallback may serve editions outside that initial pair when no reviewed edition is
-available; it cannot replace or bypass the review gate for Arabic or English.
+**Owner choices:** Prayer Foundations is the first course; the target is ten
+lesson entries, with an approved soft maximum of 12. Any expansion beyond 12
+requires a scope review or a follow-on course; this is a content-design
+ceiling, not a platform cap. The shared course has common outcomes for young
+learners in bands 5–8, 9–11, and 12–16, plus adult learning for ages 17 and above.
+Age-appropriate materials for the youth bands and adult learning still need to be
+designed. The Arabic and English editions are to be developed in parallel, and
+neither is offered until both have been independently reviewed. A clearly labeled
+machine-translation fallback may serve editions outside that initial pair when no
+reviewed edition is available; it cannot replace or bypass the review gate for
+Arabic or English.
 
 The owner chose to keep work at neutral-topic-map level until the source set and
 qualified reviewer are identified. The draft is at
 [`docs/content/prayer-foundations-outline.md`](content/prayer-foundations-outline.md);
 it is not approved religious teaching. Assessment design (including whether an
-assessment counts inside or outside the ten lessons), the fallback provider,
-privacy, cost, child-safety and assessment rules remain open. The earlier
-eight-to-ten-lesson recommendation is superseded by the owner's ten-lesson choice;
-it does not approve the topic headings or lesson content.
+assessment occupies a lesson entry within the 12-entry soft cap or is a separate
+component), the fallback provider, privacy, cost, child-safety and assessment rules
+remain open. The earlier eight-to-ten-lesson recommendation is superseded by the
+owner's ten-entry target and 12-entry soft maximum; it does not approve the topic
+headings or lesson content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2098,8 +2102,9 @@ No provider signup or production deployment is assumed complete.
   privacy, cost and safety rules; the intended currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
   the initial Arabic/English pair, but cannot bypass their review gate. The
-  ten-lesson Prayer Foundations topic map is a draft, not approved teaching. D11
-  remains an unadopted screen-order recommendation whose premise needs
+  10-entry target map for Prayer Foundations (12-entry soft maximum) is a
+  draft, not approved teaching. D11 remains an unadopted screen-order
+  recommendation whose premise needs
   reassessment; don't treat it as an owner decision.
 - A1–A5 were completed on 2026-11-02.
 - Remaining work is not limited to paid services or nine accounts. It includes

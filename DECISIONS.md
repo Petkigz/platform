@@ -12,7 +12,7 @@ you. Do not treat it as settled, and do not build on it until it moves up.
 
 | Choice | Owner-set position |
 |---|---|
-| Course | Ten lessons in a shared course with common outcomes: young learners ages 5–8, 9–11, and 12–16; learners aged 17 and above follow adult learning. Age-appropriate materials for the youth bands and adult learning are still to be designed. |
+| Course | The target is ten lesson entries; the owner approved a soft maximum of 12. More than 12 entries require a scope review or a follow-on course. This is a content-design ceiling, not a platform cap. The shared course has common outcomes: young learners ages 5–8, 9–11, and 12–16; ages 17+ follow adult learning. Age-appropriate materials are still to be designed. |
 | Editions | Prepare Arabic and English in parallel; neither is offered until both have been independently reviewed. |
 | Language fallback | A clearly labeled machine-translation fallback may serve editions outside the initial Arabic/English pair when no reviewed edition is available. It cannot replace or bypass the review gate for either initial edition. Provider, privacy, cost, child-safety and assessment rules remain open; exact label wording and display remain to be designed. |
 | Content status | The owner chose to keep work at neutral-topic-map level until the source set and qualified reviewer are identified. The draft is at `docs/content/prayer-foundations-outline.md`; it is not approved religious teaching. Assessment design remains open. |

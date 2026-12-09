@@ -6,7 +6,7 @@
 
 - **Topic:** Prayer Foundations.
 - **Audience:** young learners ages 5–16 and adult learners ages 17+, within a shared course and common outcomes. The owner set the learner bands as 5–8, 9–11, and 12–16; ages 17 and above follow adult learning. Age-appropriate materials for the youth bands and adult learning have not been designed.
-- **Length:** ten lessons. Whether a graded assessment is inside or outside that count remains undecided.
+- **Length:** the target is ten lesson entries; the owner approved a soft maximum of 12. Any expansion beyond 12 requires a scope review or a follow-on course. This is a course-design ceiling, not a platform cap: the importer allows 300 lessons per file (up to 50 sections and 100 lessons per section) and supports multiple files for larger outlines. Whether the assessment occupies a lesson entry or is a separate component remains undecided.
 - **Language editions:** Arabic and English, prepared in parallel. The owner noted that source materials are in Arabic while English is more widely used; the selected plan is parallel development, not language-first sequencing. Neither edition is to be offered until both have received independent subject-qualified review.
 - **Translation preference:** use reviewed editions where available. If an edition outside the initial Arabic/English pair has no reviewed version, the owner allows a clearly labeled machine-translation fallback. That fallback cannot replace or bypass the independent-review gate for either initial edition. Its provider, privacy notice, cost limits, availability to children, and assessment restrictions still need safe implementation decisions. No lesson prose or machine-translation output has been requested.
 
@@ -29,7 +29,7 @@ These headings deliberately name topics, not answers. The review notes identify 
 
 ## Assessment and certificate boundary
 
-The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The assessment is part of the product acceptance journey, but its design and whether it is counted inside or outside the ten lessons are still open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
+The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The assessment is part of the product acceptance journey, but its design and whether it occupies one of the lesson entries within the 12-entry soft cap or is a separate course component remain open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
 
 ## Language and product prerequisites
 
