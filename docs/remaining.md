@@ -1855,12 +1855,13 @@ learner-journey and sandbox checks form part of the adopted acceptance criteria.
 **Owner choices:** Prayer Foundations is the first course; the target is ten
 lesson entries, with an approved soft maximum of 12. The graded assessment counts
 as one lesson entry within both the target and soft maximum and is assigned to the
-final integrated-practice/review entry. Any expansion beyond 12 requires a scope
-review or a follow-on course; this is a content-design ceiling, not a platform cap. The shared course has common outcomes for young
-learners in bands 5–8, 9–11, and 12–16, plus adult learning for ages 17 and above.
-Age-appropriate materials for the youth bands and adult learning still need to be
-designed. The Arabic and English editions are to be developed in parallel, and
-neither is offered until both have been independently reviewed. A clearly labeled
+final integrated-practice/review entry. Within the shared course, age-banded
+assessment versions cover 5–8, 9–11, 12–16, and adult learning for ages 17+,
+while measuring common outcomes. Any expansion beyond 12 requires a scope review
+or a follow-on course; this is a content-design ceiling, not a platform cap.
+Age-appropriate materials for these groups still need to be designed. The Arabic
+and English editions are to be developed in parallel, and neither is offered
+until both have been independently reviewed. A clearly labeled
 machine-translation fallback may serve editions outside that initial pair when no
 reviewed edition is available; it cannot replace or bypass the review gate for
 Arabic or English.
@@ -2097,8 +2098,9 @@ No provider signup or production deployment is assumed complete.
 - D9, D10, D12 and D13 have owner choices. Part 2 keeps open the pilot
   acceptance checks and checkout test environment; for D10, source selection and
   qualified review (work stays at map level until resolved), age-appropriate
-  materials for the selected youth bands and adult learners, assessment design,
-  and the fallback's provider, privacy, cost and safety rules; the intended
+  materials for the selected youth bands and adult learners, assessment format,
+  questions, criteria and certificate policy, and the fallback's provider,
+  privacy, cost and safety rules; the intended
   currencies and floor amounts; and the support-staff name. The fallback scope is
   set: it may serve editions outside the initial Arabic/English pair, but cannot
   bypass their review gate. The graded assessment is assigned to the final

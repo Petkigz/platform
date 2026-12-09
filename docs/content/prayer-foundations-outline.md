@@ -25,11 +25,11 @@ The ten headings below are assistant-proposed topic candidates, not approved les
 | 7 | Prayer structure and beginning | Approve the sequence, terms, and any differences in presentation or practice. |
 | 8 | Recitation | Verify exact Arabic text against a named edition; review pronunciation material, transliteration, meaning, and rights separately. |
 | 9 | Transitions, completion, and common questions | Include only source-backed examples; label differences or omit questions without an approved answer. |
-| 10 | Integrated practice, graded assessment, and review | Use scenarios that apply already-approved material and introduce no new rulings; assessment format and criteria remain open. |
+| 10 | Integrated practice, graded assessment, and review | Use scenarios that apply already-approved material and introduce no new rulings; use age-banded assessment versions with common outcomes. Assessment format and criteria remain open. |
 
 ## Assessment and certificate boundary
 
-The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The owner decided the graded assessment occupies one lesson entry, counts within the ten-entry target and 12-entry soft maximum, and is included in the final integrated-practice/review entry. The assessment format, questions, criteria, and certificate policy remain open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
+The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The owner decided the graded assessment occupies one lesson entry, counts within the ten-entry target and 12-entry soft maximum, and is included in the final integrated-practice/review entry. The assessment is to be age-banded for learners ages 5–8, 9–11, and 12–16, plus adult learning for ages 17+, while measuring the shared outcomes. Its format, questions, criteria, and certificate policy remain open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
 
 ## Language and product prerequisites
 
