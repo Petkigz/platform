@@ -1853,9 +1853,9 @@ learner-journey and sandbox checks form part of the adopted acceptance criteria.
 ### D10. Prayer Foundations — topic and course scope selected; content approval open
 
 **Owner choices:** Prayer Foundations is the first course; it has ten lessons and
-serves adults and young learners ages 5–17 through the shared-course goal and
-common outcomes. Age-banded materials are to be created within the shared course;
-the exact bands and adult-learner treatment remain undecided. The Arabic and
+serves young learners ages 5–16 in bands 5–8, 9–11, and 12–16, plus adult
+learners aged 17 and above, with common outcomes in a shared course. Age-appropriate
+materials for the youth bands and adult learning still need to be designed. The Arabic and
 English editions are to be developed in parallel, and neither is offered until
 both have been independently reviewed. A clearly labeled machine-translation
 fallback may serve editions outside that initial pair when no reviewed edition is
@@ -2092,8 +2092,9 @@ No provider signup or production deployment is assumed complete.
   exists for parts of several decisions; the individual sections identify gaps.
 - D9, D10, D12 and D13 have owner choices. Part 2 keeps open the pilot
   acceptance checks and checkout test environment; for D10, source selection and
-  qualified review (work stays at map level until resolved), exact age bands and
-  adult-learner treatment, assessment design, and the fallback's provider,
+  qualified review (work stays at map level until resolved), age-appropriate
+  materials for the selected youth bands and adult learners, assessment design,
+  and the fallback's provider,
   privacy, cost and safety rules; the intended currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
   the initial Arabic/English pair, but cannot bypass their review gate. The
