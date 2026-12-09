@@ -196,26 +196,36 @@ error.
 
 ### 1.3 Apply the migrations
 
-389 files in `supabase/migrations/`, ordered by filename — the 14-digit
+390 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is the **candidate**
-`20261281182000_owner_governance_staff_boundaries.sql`. It limits manual
-`instructor` grants to `platform_admin` or `governance_admin`, preserves the
-teaching-application decision flow and all other ordinary-role grant rules, and
-removes authenticated direct INSERT/UPDATE/DELETE on role assignments and
-appeal rows so filing and decisions go through audited RPCs. Staff appeal reads
-and decisions are limited to platform/governance; appellants keep their own filing,
-while support and finance cannot read the queue or decide appeals. The roles and
-appeals pages/API and `/admin` grouping follow those database checks. It has not
-been applied to any hosted project.
+`20261281183000_policy_change_email.sql`. It queues a service email in the same
+transaction as publication for confirmed addresses that accepted an earlier
+version of that same acceptance-required policy; the existing suppression list
+and dispatcher remain authoritative. The message includes the effective date
+and a configured policy link, not the full policy text. The existing in-app
+notice is unchanged. Neither the RPC nor the tests send an email, and this
+candidate has not been applied to a hosted project or used to change hosted
+policy data.
 
-On this 389-migration candidate tree, the full local PGlite suite passed
-2,924/2,924 across 191 suites in 26m07s; the `roles` suite passed 19/19 after
-adding the finance ordinary-role grant regression. The full web suite passed
-3,169/3,169 across 35 suites. Typecheck, lint, production build, repository
-checks and `git diff --check` passed. The platform-grants comparison found
-1,236 effective API-role privileges on both the PGlite build with Supabase
-defaults and the build without them. These are local checks only, not hosted
+The previous local candidate,
+`20261281182000_owner_governance_staff_boundaries.sql`, limits manual
+`instructor` grants to `platform_admin` or `governance_admin`, preserves the
+teaching-application decision flow and other ordinary-role grant rules, and
+removes authenticated direct writes on role assignments and appeal rows so
+filing and decisions go through audited RPCs. Staff appeal reads and decisions
+are limited to platform/governance; appellants keep their own filing, while
+support and finance cannot read the queue or decide appeals. It has not been
+applied to any hosted project.
+
+On the 390-migration candidate tree, the full local PGlite suite applied the
+complete migration chain and passed 2,925/2,925 across 191 suites, including the
+policy-email/outbox cases for confirmed recipients, suppressions, publication-
+time queueing, API privileges and the no-send boundary. The full web suite passed
+3,180/3,180. Repository checks, typecheck, lint, production build and
+`git diff --check` passed. The prior platform-grants comparison found 1,236
+effective API-role privileges on both the PGlite build with Supabase defaults
+and the build without them. These are local checks only, not hosted
 PostgREST/RLS evidence.
 
 The previous local candidate,
@@ -287,7 +297,7 @@ explicit deploy-only code-flag GUC, and verifies the final state again. The
 pre-secret regressions include `payment_disputes` and the real-PostgreSQL
 refund/chargeback interleaving test. Required reviewer protection must remain
 intact; this workflow is not for production. Its reviewed target chain remains
-exactly 387 files; the live tree has 389. Its exact local-chain preflight
+exactly 387 files; the live tree has 390. Its exact local-chain preflight
 therefore refuses the current tree before connecting. It is not a route to apply
 the two new candidates. A successor rollout needs its own reviewed runner and
 approval. No hosted migration or flag change has been made for these candidates.

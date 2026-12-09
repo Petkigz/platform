@@ -51,12 +51,14 @@ export async function run(ctx) {
     const rows = (await q(
       `select code, channel, purpose, subject_template
          from public.message_templates order by code`)).rows;
-    assert(rows.length === 2, `expected 2 templates, found ${rows.length}`);
+    assert(rows.length === 3, `expected 3 templates, found ${rows.length}`);
     assert(rows.every((r) => r.channel === 'email'), 'every seeded template is email');
     assert(rows.some((r) => r.code === 'receipt_email' && r.purpose === 'receipt'),
       'no receipt template');
     assert(rows.some((r) => r.code === 'invite_email' && r.purpose === 'invite'),
       'no invite template');
+    assert(rows.some((r) => r.code === 'policy_change_email' && r.purpose === 'account'),
+      'no policy-change template');
     assert(rows.every((r) => r.subject_template && r.subject_template.length > 0),
       'an email template has no subject');
   });

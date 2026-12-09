@@ -25,17 +25,23 @@ protection, not provider-wide enforcement. Those decisions and their test eviden
 the implementation history below.
 
 The latest local **candidate**, not hosted-applied, migration is
-`20261281182000_owner_governance_staff_boundaries.sql`. Manual `instructor`
-grants now require `platform_admin` or `governance_admin`; the teaching-application
-decision flow is unchanged, and support/finance retain every other existing
-ordinary-role grant. Authenticated direct writes to role-assignment rows are
-removed so the audited RPCs are the write path. Direct authenticated INSERT,
-UPDATE and DELETE on appeal rows are also revoked: appellants file through the
-existing audited appeal RPC, and staff decisions go through `decide_appeal()`.
-Only platform/governance admins can read the staff appeals queue or successfully
-decide through its RPC; support and finance get no queue access, including when
-assigned an appeal. Appellants retain access to their own filing. The `/admin/appeals` page,
-POST route and console link follow the same boundary.
+`20261281183000_policy_change_email.sql`. On publication it atomically queues a
+service email for confirmed addresses that accepted an earlier version of the
+same acceptance-required policy; it respects the existing outbox suppression
+list and includes the effective date and a configured policy link, not the full
+policy text. The existing in-app notice is unchanged. The admin UI reports outbox
+rows, not sent mail; the migration and tests do not contact a provider or alter
+hosted policy data.
+
+The previous local candidate,
+`20261281182000_owner_governance_staff_boundaries.sql`, limits manual
+`instructor` grants to `platform_admin` or `governance_admin`; the teaching-
+application decision flow is unchanged, and support/finance retain every other
+existing ordinary-role grant. Authenticated direct writes to role-assignment and
+appeal rows are removed so filing and decisions use audited RPCs. Only
+platform/governance admins can read the appeals queue or decide through its RPC;
+appellants retain access to their own filing. The `/admin/appeals` page, POST
+route and console link follow the same boundary.
 
 The previous local candidate,
 `20261281181000_plan_catalogue_owner_boundary.sql`, makes subscription plans,
@@ -923,7 +929,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 389 migrations and 191 DB suites.** The full local PGlite run passed **2,924/2,924** across 191 suites in 26m07s; after adding the finance-side ordinary-role regression, the focused `roles` suite passed 19/19. The full web suite passed **3,169/3,169** across 35 suites. Typecheck, lint, production build, `npm run check:repo` and `git diff --check` pass. `node scripts/platform-grants-check.mjs` found the same 1,236 effective API-role privileges with and without hosted platform defaults. The pinned 387-migration workflow tests pass 14/14 and safely refuse the newer 389-file tree rather than applying only their older five migrations. Both latest migrations are local candidates, not hosted-applied; the committed `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Local PGlite/ACL checks do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
+Verification: **The current tree has 390 migrations and 191 DB suites.** The full local PGlite run applied the complete migration chain and passed **2,925/2,925** across 191 suites, including the focused policy-email/outbox cases for confirmed recipients, suppression handling, publication-time queueing, API grants and the no-send boundary. The full web suite passed **3,180/3,180**. `npm run check:repo`, `npm run lint`, `npm run typecheck`, `npm run build` and `git diff --check` pass. The prior platform-grants comparison found 1,236 effective API-role privileges with and without hosted platform defaults. The pinned 387-migration workflow has only its older five-migration chain; it does not apply this 390-file tree. The policy-email and prior local migrations are candidates, not hosted-applied; the committed `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Local PGlite/ACL checks do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No email was sent, no hosted flags, provider settings, production policy data or deployments changed; the test harness uses synthetic data only.
 
 ## Today's sentence
 

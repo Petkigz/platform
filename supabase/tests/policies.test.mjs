@@ -264,6 +264,94 @@ export async function run(ctx) {
     eq(terms.acceptedAt, null, 'acceptance of a version nobody has read');
   });
 
+  await test('publication queues policy email rows for confirmed previous accepters and honours suppressions', async () => {
+    const confirmed = await account('policy-email-confirmed@example.com', 'Confirmed policy reader');
+    const suppressed = await account('policy-email-suppressed@example.com', 'Suppressed policy reader');
+    const unverified = await account('policy-email-unverified@example.com', 'Unverified policy reader');
+    const neverAccepted = await account('policy-email-new@example.com', 'New policy reader');
+    await q('update auth.users set email_confirmed_at = now() where id = any($1::uuid[])',
+      [[confirmed, suppressed, neverAccepted]]);
+
+    await whileRolledBack(admin, async () => {
+      const created = (await q(
+        'select public.create_policy_document($1,$2,$3,$4,$5) as r',
+        ['email-policy-probe', 'Email notice test policy',
+          'A test policy for checking policy-change email recipients.', 'everyone', true],
+      )).rows[0].r;
+      const policyText = 'This policy explains a rule in terms that a person can read. '.repeat(6);
+      const first = (await q('select public.save_policy_draft($1,$2,$3) as r',
+        [created.slug, policyText, 'First version.'])).rows[0].r;
+      const firstPublish = (await q('select public.approve_policy_version($1,$2,$3) as r',
+        [first.id, '2026-11-01', 'The owner reviewed the first version.'])).rows[0].r;
+      eq(firstPublish.emailNoticeRows, 0, 'first publication has no previous accepters');
+
+      for (const actor of [confirmed, suppressed, unverified]) {
+        await q('select set_config(\'request.jwt.claims\',$1,true)',
+          [JSON.stringify({ sub: actor, role: 'authenticated' })]);
+        const accepted = (await q('select public.accept_policy($1) as r', [created.slug])).rows[0].r;
+        eq(accepted.versionNumber, 1, 'the prior version accepted');
+      }
+
+      await q('select set_config(\'request.jwt.claims\',$1,true)',
+        [JSON.stringify({ sub: admin, role: 'authenticated' })]);
+      await q(`select public.suppress_address('email', $1, $2)`,
+        ['policy-email-suppressed@example.com', 'Test suppression for policy notice coverage.']);
+      const second = (await q('select public.save_policy_draft($1,$2,$3) as r',
+        [created.slug, `${policyText}\\n\\nA sentence has been clarified.`, 'Clarifies the revised step.'])).rows[0].r;
+      const approved = (await q(
+        'select public.approve_policy_version_with_origin($1,$2,$3,$4) as r',
+        [second.id, '2026-11-02', 'The owner approved the clarification.', 'https://ayahspring.example'],
+      )).rows[0].r;
+      eq(approved.emailNoticeRows, 2, 'two prior accepters have rows, including the suppressed one');
+
+      const rows = (await q(
+        `select to_address, subject, body, payload, status, provider, sent_at,
+                suppressed_reason, next_attempt_at <= now() as due_now
+           from public.outbound_messages
+          where template_code = 'policy_change_email'
+            and payload->>'slug' = $1
+            and payload->>'version' = '2'
+          order by to_address`, [created.slug])).rows;
+      eq(rows.length, 2, 'only confirmed prior accepters have outbox rows');
+
+      const queued = rows.find((row) => row.to_address === 'policy-email-confirmed@example.com');
+      assert(queued, 'the confirmed prior accepter has no row');
+      eq(queued.status, 'queued', 'the dispatcher, not the approval RPC, sends the message');
+      eq(queued.due_now, true, 'the row is queued on publication, not held until the effective date');
+      eq(queued.provider, null, 'the approval RPC did not contact an email provider');
+      eq(queued.sent_at, null, 'the approval RPC did not mark the email sent');
+      eq(queued.payload.policy_url,
+        `https://ayahspring.example/policies/${created.slug}`, 'the configured public policy link');
+      eq(queued.payload.effective_date, '2026-11-02', 'the message names the effective date');
+      assert(queued.body.includes('Clarifies the revised step.'), 'the change note is missing');
+      assert(!queued.body.includes(policyText), 'the full policy text was copied into the email');
+
+      const suppressedRow = rows.find((row) => row.to_address === 'policy-email-suppressed@example.com');
+      assert(suppressedRow, 'the suppressed prior accepter has no record');
+      eq(suppressedRow.status, 'suppressed', 'the existing do-not-send list is honoured');
+      assert(suppressedRow.suppressed_reason.includes('Test suppression'),
+        'the suppression reason was not retained');
+
+      assert(!rows.some((row) => row.to_address === 'policy-email-unverified@example.com'),
+        'an unverified email was selected');
+      assert(!rows.some((row) => row.to_address === 'policy-email-new@example.com'),
+        'an account with no earlier acceptance was selected');
+
+      await q('savepoint duplicate_publish');
+      await rejects(
+        () => q('select public.approve_policy_version_with_origin($1,$2,$3,$4)',
+          [second.id, '2026-11-02', 'The owner approved the clarification.', 'https://ayahspring.example']),
+        /already_decided/,
+      );
+      await q('rollback to savepoint duplicate_publish');
+      const count = (await q(
+        `select count(*)::int n from public.outbound_messages
+          where template_code = 'policy_change_email'
+            and payload->>'slug' = $1 and payload->>'version' = '2'`, [created.slug])).rows[0].n;
+      eq(count, 2, 'a refused second publication queues no duplicate rows');
+    });
+  });
+
   await test('a version in force cannot be rewritten or deleted', async () => {
     const live = await liveOf('terms');
 

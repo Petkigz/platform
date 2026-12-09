@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { createClient } from '@/lib/supabase/client';
+import { siteOrigin } from '@/lib/site';
 import {
   approvalProblem,
   canPublish,
@@ -143,22 +144,29 @@ export function PolicyEditor({
     setBusy(true);
     try {
       const supabase = createClient();
-      const { data, error } = await supabase.rpc('approve_policy_version', {
+      const { data, error } = await supabase.rpc('approve_policy_version_with_origin', {
         p_version_id: doc.draft.id,
         p_effective: effective,
         p_reason: reason,
+        p_site_origin: siteOrigin(),
       });
       if (error) {
         setNotice({ tone: 'error', text: describePolicyError(error.message) });
         return;
       }
-      const approved = data as { versionNumber?: number; replaced?: string | null } | null;
+      const approved = data as {
+        versionNumber?: number;
+        replaced?: string | null;
+        emailNoticeRows?: number;
+      } | null;
+      const emailNoticeRows = Number(approved?.emailNoticeRows ?? 0);
       setNotice({
         tone: 'done',
         text: `Version ${approved?.versionNumber ?? doc.draft.versionNumber} is now in force. `
           + (approved?.replaced
             ? 'The version it replaced is retired, and stays readable in the history.'
-            : 'It is the first version of this document to take effect.'),
+            : 'It is the first version of this document to take effect.')
+          + ` ${emailNoticeRows} policy email ${emailNoticeRows === 1 ? 'notice' : 'notices'} recorded in the outbox; this does not confirm delivery.`,
       });
       setOpen(null);
       setReason('');

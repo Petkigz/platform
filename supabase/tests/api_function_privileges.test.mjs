@@ -79,6 +79,12 @@ export async function run(ctx) {
     const expected = [
       ['anon', 'public.has_role(uuid,text)', true],
       ['authenticated', 'public.has_role(uuid,text)', true],
+      ['anon', 'public.approve_policy_version(uuid,date,text)', false],
+      ['authenticated', 'public.approve_policy_version(uuid,date,text)', true],
+      ['anon', 'public.approve_policy_version_with_origin(uuid,date,text,text)', false],
+      ['authenticated', 'public.approve_policy_version_with_origin(uuid,date,text,text)', true],
+      ['anon', 'public.approve_policy_version_core(uuid,date,text,text)', false],
+      ['authenticated', 'public.approve_policy_version_core(uuid,date,text,text)', false],
       ['anon', 'public.refundable_amount(uuid)', false],
       ['authenticated', 'public.refundable_amount(uuid)', false],
       ['anon', 'public.has_declared_adult(uuid)', false],
