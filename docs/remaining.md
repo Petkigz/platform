@@ -1887,12 +1887,14 @@ The required/optional lesson list is deferred until the topic map, source set,
 and qualified reviewer are settled. The passing standard is age-adapted by band
 with common outcomes. The owner chose limited quiz attempts; the exact cap and
 other retry rules, questions, scoring criteria, and numeric thresholds remain
-open. The fallback provider, privacy, cost, and child-safety safeguards remain open.
-Whether unreviewed machine-translated material may affect graded results or
-credential eligibility is deferred until those safeguards and review arrangements
-are considered. The earlier eight-to-ten-lesson
-recommendation is superseded by the owner's ten-entry target and 12-entry soft
-maximum; this does not approve the topic headings or lesson content.
+open. The owner selected potential fallback availability across all learner bands,
+but none may receive it until age-appropriate safeguards and review arrangements
+are designed. The fallback provider, privacy, cost, and child-safety details
+remain open. Whether unreviewed machine-translated material may affect graded
+results or credential eligibility is deferred until those safeguards are
+considered. The earlier eight-to-ten-lesson recommendation is superseded by the
+owner's ten-entry target and 12-entry soft maximum; this does not approve the topic
+headings or lesson content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2122,9 +2124,10 @@ No provider signup or production deployment is assumed complete.
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions, scoring
   criteria, numeric thresholds and quiz attempt cap/retry details; the fallback's
-  provider, privacy, cost and safety safeguards; and whether unreviewed machine
-  translation may affect graded results or credentials (deferred pending safeguard
-  review); the intended currencies and floor amounts; and
+  provider, privacy, cost and child-safety safeguards; age-appropriate safeguards
+  and review arrangements before any band may use fallback; and the deferred
+  assessment-use decision for unreviewed machine translation; the intended
+  currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
   the initial Arabic/English pair, but cannot bypass their review gate. The graded assessment is assigned to the final
   integrated-practice/review entry; its short-quiz format and age-appropriate
