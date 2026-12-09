@@ -1881,12 +1881,14 @@ qualified reviewer are identified. The draft is at
 it is not approved religious teaching. The owner selected a short-quiz format
 with age-appropriate question styles for each band and common outcomes. The
 credential policy requires completing the required course work and passing
-the quiz for a course-completion record, plus a separate achievement certificate for passing.
+the quiz for a course-completion record, plus a separate achievement certificate
+for passing.
 The required/optional lesson list is deferred until the topic map, source set,
 and qualified reviewer are settled. The passing standard is age-adapted by band
-with common outcomes. Exact quiz questions, scoring criteria, numeric thresholds,
-and retry rules remain open. The fallback's provider, privacy, cost, child-safety
-and assessment rules also remain open. The earlier eight-to-ten-lesson
+with common outcomes. The owner chose limited quiz attempts; the exact cap and
+other retry rules, questions, scoring criteria, and numeric thresholds remain
+open. The fallback's provider, privacy, cost, child-safety and assessment rules
+also remain open. The earlier eight-to-ten-lesson
 recommendation is superseded by the owner's ten-entry target and 12-entry soft
 maximum; this does not approve the topic headings or lesson content.
 
@@ -2117,13 +2119,15 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions, scoring
-  criteria, numeric thresholds and retry rules, and the fallback's provider,
+  criteria, numeric thresholds and quiz attempt cap/retry details, and the
+  fallback's provider,
   privacy, cost and safety rules; the intended currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
   the initial Arabic/English pair, but cannot bypass their review gate. The graded assessment is assigned to the final
   integrated-practice/review entry; its short-quiz format and age-appropriate
   question styles are settled. Passing standards are age-adapted by band for common
-  outcomes. The credential split is also set: a
+  outcomes. Quiz attempts are capped; exact cap and other retry details remain
+  open. The credential split is also set: a
   course-completion record requiring completion of required work and a passing
   quiz; a separate achievement certificate also marks passing. The required/optional
   lesson list is deferred until the topic map, source set and qualified reviewer are
