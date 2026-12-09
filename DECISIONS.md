@@ -12,10 +12,10 @@ you. Do not treat it as settled, and do not build on it until it moves up.
 
 | Choice | Owner-set position |
 |---|---|
-| Course | Ten lessons, for adults and young learners ages 5–17, with the shared-course goal and common outcomes. Age-appropriate treatment across this range is not designed yet. |
+| Course | Ten lessons, for adults and young learners ages 5–17, with the shared-course goal and common outcomes. Age-banded materials are selected; exact bands and adult-learner treatment remain open. |
 | Editions | Prepare Arabic and English in parallel; neither is offered until both have been independently reviewed. |
-| Language fallback | Use reviewed editions plus a clearly labeled machine-translation fallback when a reviewed edition is unavailable. How the fallback interacts with the paired Arabic/English release gate remains unresolved; it must not bypass that gate. |
-| Content status | Only a neutral topic-map draft exists at `docs/content/prayer-foundations-outline.md`. It is not approved religious teaching. Sources, qualified reviewers, age adaptations, assessment design, and fallback safeguards remain open. |
+| Language fallback | A clearly labeled machine-translation fallback may serve editions outside the initial Arabic/English pair when no reviewed edition is available. It cannot replace or bypass the review gate for either initial edition. Provider, privacy, cost, child-safety and assessment rules remain open; exact label wording and display remain to be designed. |
+| Content status | The owner chose to keep work at neutral-topic-map level until the source set and qualified reviewer are identified. The draft is at `docs/content/prayer-foundations-outline.md`; it is not approved religious teaching. Assessment design remains open. |
 
 ## Decided — product
 
