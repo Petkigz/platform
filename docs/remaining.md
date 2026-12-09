@@ -1896,8 +1896,10 @@ and qualified reviewer are settled. The passing standard is age-adapted by band
 with common outcomes. The graded short quiz allows each learner up to five
 attempts in the initial set, with the same cap across all age bands. After those
 are exhausted, one additional set of up to five attempts is allowed after a
-24-hour cooldown. Any further reset or course-retake rules remain open. Exact quiz
-questions, scoring criteria, and numeric thresholds remain open. The owner selected potential fallback availability across all learner bands,
+24-hour cooldown. After the additional set is exhausted, a course retake may
+grant another set of quiz attempts; retake eligibility, frequency, and any
+separate reset path remain open. Exact quiz questions, scoring criteria, and
+numeric thresholds remain open. The owner selected potential fallback availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
 accuracy check before any learner access; this does not replace independent
@@ -2150,9 +2152,9 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions, scoring
-  criteria and numeric thresholds; further reset or course-retake rules after the
-  additional set following the 24-hour cooldown; fallback
-  provider selection and cost; its retention and model-training terms must be
+  criteria and numeric thresholds; course-retake eligibility/frequency and any
+  separate reset path after the additional set following the 24-hour cooldown;
+  fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
   before any learner access; this is separate from independent subject-qualified
@@ -2182,9 +2184,10 @@ No provider signup or production deployment is assumed complete.
   question styles are settled. Passing standards are age-adapted by band for common
   outcomes. The graded short quiz allows each learner up to five attempts in the
   initial set, with the same cap across age bands. After those are exhausted, one
-  additional set of up to five attempts is allowed after a 24-hour cooldown. Any
-  further reset or course-retake rules remain open. The
-  credential split is also set: a
+  additional set of up to five attempts is allowed after a 24-hour cooldown. After
+  the additional set is exhausted, a course retake may grant another set of quiz
+  attempts; retake eligibility, frequency, and any separate reset path remain
+  open. The credential split is also set: a
   course-completion record requiring completion of required work and a passing
   quiz; a separate achievement certificate also marks passing. The required/optional
   lesson list is deferred until the topic map, source set and qualified reviewer are
