@@ -1898,9 +1898,10 @@ attempts in the initial set, with the same cap across all age bands. After those
 are exhausted, one additional set of up to five attempts is allowed after a
 24-hour cooldown. After the additional set is exhausted, one course retake may
 grant one further set of up to five quiz attempts, with the same cap across all
-age bands as the initial and post-cooldown sets. Retake eligibility conditions
-and any separate reset path remain open. Exact quiz questions, scoring criteria,
-and numeric thresholds remain open. The owner selected potential fallback availability across all learner bands,
+age bands as the initial and post-cooldown sets. The retake requires the learner
+to complete the required course work again before receiving its attempt set; any
+separate reset path remains open. Exact quiz questions, scoring criteria, and
+numeric thresholds remain open. The owner selected potential fallback availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
 accuracy check before any learner access; this does not replace independent
@@ -2153,9 +2154,8 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions, scoring
-  criteria and numeric thresholds; eligibility conditions for the one course
-  retake, plus any separate reset path after the additional set following the
-  24-hour cooldown;
+  criteria and numeric thresholds; any separate reset path after the additional
+  set following the 24-hour cooldown;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2189,8 +2189,9 @@ No provider signup or production deployment is assumed complete.
   additional set of up to five attempts is allowed after a 24-hour cooldown. After
   the additional set is exhausted, one course retake may grant one further set of
   up to five quiz attempts, with the same cap across all age bands as the initial
-  and post-cooldown sets. Retake eligibility conditions and any separate reset
-  path remain open. The credential split is also set: a
+  and post-cooldown sets. The retake requires the learner to complete the
+  required course work again before receiving its attempt set; any separate
+  reset path remains open. The credential split is also set: a
   course-completion record requiring completion of required work and a passing
   quiz; a separate achievement certificate also marks passing. The required/optional
   lesson list is deferred until the topic map, source set and qualified reviewer are
