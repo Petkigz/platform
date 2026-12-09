@@ -1909,8 +1909,11 @@ The learner's course teacher/instructor or an authorized course administrator
 may approve a reset on a case-by-case basis; no fixed trigger is set. At most
 one separate reset may be granted per learner. All quiz questions have equal
 weight and are scored all-or-nothing: correct answers earn full item credit;
-incorrect answers earn zero. Exact quiz questions, question-specific scoring
-details remain open. The owner selected potential fallback
+incorrect answers earn zero. Exact quiz questions and question-specific scoring
+details remain open. Instructors and teachers may also give their own tests in their
+respective courses; whether those tests are required, how they are scored, or whether
+they affect course completion or credentials remains unspecified. The owner selected
+potential fallback
 availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
@@ -2164,7 +2167,8 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions,
-  question-specific scoring details;
+  question-specific scoring details, and the scoring, administration, and
+  course-completion or credential role of instructor- or teacher-created tests;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2197,8 +2201,11 @@ No provider signup or production deployment is assumed complete.
   9 out of 12 for ages 9–11, 12 out of 15 for ages 12–16, and 16 out of 20 for
   17+ adult learners.
   The owner selected age-banded quiz lengths of 10 questions for ages 5–8,
-  12 for ages 9–11, 15 for ages 12–16, and 20 for 17+ adult learners. The graded
-  short quiz allows each learner up to five attempts in the initial set, with
+  12 for ages 9–11, 15 for ages 12–16, and 20 for 17+ adult learners. The owner
+  also decided that instructors and teachers may give their own tests in their
+  respective courses; whether those tests are required, how they are scored, or
+  whether they affect course completion or credentials remains unspecified. The
+  graded short quiz allows each learner up to five attempts in the initial set, with
   the same cap across age bands. After those are exhausted, one
   additional set of up to five attempts is allowed after a 24-hour cooldown. After
   the additional set is exhausted, one course retake may grant one further set of
