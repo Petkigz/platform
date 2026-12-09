@@ -1866,13 +1866,14 @@ machine-translation fallback may serve editions outside that initial pair when n
 reviewed edition is available; it cannot replace or bypass the review gate for
 Arabic or English.
 
-**Owner-noted authoring risk and approach:** most teachers and instructors prefer
-live teaching and videos, so documented lesson material for some specific teachings
-may be harder to obtain. The owner allows video as primary teaching material with
-a written outline or transcript captured for review. This does not change the
-subject-qualified review gate. How live sessions may be recorded, consent/privacy/
-retention/rights, accessibility, transcript quality, and review of the complete
-learner-facing lesson are handled remains open.
+**Authoring formats and supply risk:** some teachers and instructors may prefer
+live/video teaching, while others may prefer written work; obtaining written
+documentation for some specific teachings may be harder. A lesson may use written
+materials, video, or both, as available and preferred; no single format or pairing
+is required for every lesson. Independent subject-qualified review still applies
+to the learner-facing materials provided. Whether to record live sessions and any
+related consent, privacy, retention, rights, and accessibility safeguards remain
+open.
 
 The owner chose to keep work at neutral-topic-map level until the source set and
 qualified reviewer are identified. The draft is at
@@ -2105,11 +2106,11 @@ No provider signup or production deployment is assumed complete.
   exists for parts of several decisions; the individual sections identify gaps.
 - D9, D10, D12 and D13 have owner choices. Part 2 keeps open the pilot
   acceptance checks and checkout test environment; for D10, source selection and
-  qualified review (work stays at map level until resolved), operational safeguards
-  for video-led material and live-session capture, age-appropriate materials for the
-  selected youth bands and adult learners, assessment format, questions, criteria
-  and certificate policy, and the fallback's provider, privacy, cost and safety
-  rules; the intended
+  qualified review (work stays at map level until resolved), format-flexible
+  authoring/review and safeguards for written or video materials and any live-session
+  recording, age-appropriate materials for the selected youth bands and adult
+  learners, assessment format, questions, criteria and certificate policy, and the
+  fallback's provider, privacy, cost and safety rules; the intended
   currencies and floor amounts; and the support-staff name. The fallback scope is
   set: it may serve editions outside the initial Arabic/English pair, but cannot
   bypass their review gate. The graded assessment is assigned to the final
