@@ -18,22 +18,22 @@ media delivery and cohorts/assignments are recorded in
 
 The progress split above is the sum of the marks in this file and is updated
 when a task changes state. The technical figures from the tree — the migrations,
-the running schema, the App Router and the two test suites — are dated readings;
-they did not change with this status update. The previous line said *11 done ·
-9 part · 16 todo · 13 blocked · 4 conflict (53 total)*, which was wrong about
-the total before it was wrong about the split: the checklist had grown to 59 rows
-and the header had not. The five conflict rows are resolved below, each with the
+the running schema, the App Router and the two test suites — are dated readings,
+not status marks. The current branch candidate and verification are recorded
+separately below. The previous line said *11 done · 9 part · 16 todo · 13 blocked
+· 4 conflict (53 total)*, which was wrong about the total before it was wrong
+about the split: the checklist had grown to 59 rows and the header had not. The five conflict rows are resolved below, each with the
 date of the decision that ended it and where that decision is recorded.
 
 **A technical number in this file is a measurement with a date, not a memory.**
 Where a figure appears without a date it is the 2026-11-03 reading: 164 ordinary
 public tables, 283 policies, 80 flags and 18 controls, 128 page routes and 117
-route handlers. The current local tree has 387 migration files. The latest is the
-candidate `20261281180000_payment_dispute_chargeback_ledger.sql`: its selected
-local PGlite dispute, payer-statement, API-privilege and staff-attention tests passed 45/45. The
-writer records a separately provider-confirmed event; it does not contact a
-provider or move funds. It has not been applied to a hosted project. The four
-preceding local-only migrations,
+route handlers. At that reading, the local tree had 387 migration files. The
+latest local candidate then was `20261281180000_payment_dispute_chargeback_ledger.sql`:
+its selected local PGlite dispute, payer-statement, API-privilege and
+staff-attention tests passed 45/45. The writer records a separately provider-
+confirmed event; it does not contact a provider or move funds. It had not been
+applied to a hosted project. The four preceding local-only migrations,
 `20261281176000_signed_in_free_media_previews.sql`,
 `20261281177000_notification_email_launch_scope.sql`,
 `20261281178000_notification_email_only_enforcement.sql` and
@@ -44,6 +44,16 @@ was applied only to the connected non-production Supabase test project's default
 branch for direct API verification. No production migration or deployment occurred. Before migration 600,
 the database suite passed 2 598 assertions in 170 suites; after migrations 600–650,
 58 focused child-login, handover, flag and RPC-contract checks passed. The full database rerun, previously pending after concurrent source changes, passed in CI on `c936de2` (run `47326692566`). The web suite passed 2 072 tests.
+
+**Current local candidate (not hosted-applied):** the tree has 390 migration
+files; the latest is `20261281183000_policy_change_email.sql`. It queues a policy-
+change email in the publication transaction for confirmed addresses that accepted
+an earlier version of the same acceptance-required policy. It uses the existing
+outbox suppression path, includes the effective date and configured policy link,
+and does not copy the full policy text. The in-app notice is unchanged. Full local
+PGlite passed 2,925/2,925 across 191 suites; the full web suite passed 3,180/3,180.
+Repository checks, lint, typecheck, production build and `git diff --check` passed.
+No email was sent and no hosted policy data or deployment changed.
 
 ---
 
@@ -129,7 +139,7 @@ money through.*
 
 - [ ] Build the Android app experience — *one Expo codebase: this and iOS are the same build, not two tasks*
 - [ ] Build the iOS app experience
-- [!] Implement notifications and reminders — **Implemented:** in-app centre, derived class/renewal reminders, event writers/outbox and a Resend email dispatcher. **Decision (2026-10-15):** launch scope is in-app plus email only; SMS and push are out. Migration `20261281177000_notification_email_launch_scope.sql` documents email-only scope without changing the flag; migration `20261281178000_notification_email_only_enforcement.sql` suppresses new SMS rows and excludes legacy queued SMS from worker results. `delivery.notifications` remains off. Before outbound email, verify `RESEND_API_KEY`, sender/domain DNS, protected `CRON_SECRET`, staff worker account, scheduler and end-to-end delivery. Local contract/DB and route-smoke tests do not establish provider setup or real delivery.
+- [!] Implement notifications and reminders — **Implemented locally:** in-app centre, derived class/renewal reminders, event writers/outbox, Resend dispatcher and policy-change email queueing. **Decision (2026-10-15):** launch scope is in-app plus email only; SMS and push are out. Migrations `20261281177000_notification_email_launch_scope.sql` and `20261281178000_notification_email_only_enforcement.sql` document email-only scope and suppress new SMS rows while excluding legacy queued SMS from worker results. The local candidate `20261281183000_policy_change_email.sql` queues a service notice in the publication transaction for confirmed addresses that accepted an earlier version of the same acceptance-required policy; it respects suppression, includes the effective date and configured policy link, and leaves the in-app notice unchanged. **No email is sent by publication; `delivery.notifications` remains off.** The full local PGlite suite passes 2,925/2,925 across 191 suites, but provider setup and real delivery remain unverified. Before outbound email, verify `RESEND_API_KEY`, sender/domain DNS, protected `CRON_SECRET`, the staff worker account, the deployed dispatch invocation and end-to-end delivery.
 - [!] Implement offline learning where supported — *Plus-only entitlement, three-device cap and 30-day expiry remain unchanged. Local implementation now fetches the per-save key at save time, wraps it under a non-extractable origin-local WebCrypto key in IndexedDB, and opens playback without requesting the key. Online opens use a separate status-only authorization check; offline opens use the saved expiry and a 5-minute high-water clock guard. Fake IndexedDB tests cover offline key availability, expiry, clock rollback, online revocation response and local erase ordering; SQL regressions cover Plus/device/save revocation. **Local page-fallback slice now implemented and focused-tested:** a separately bundled, generic shell is pre-cached by a worker registered only from authenticated `/downloads` when the flag reads true; only a failed same-origin `/downloads` navigation falls back, never personalized HTML, API/session responses or media. Sign-out and an online false/unreadable flag clear the shell and unregister the worker. A Node in-memory Cache API/network harness bundles and executes the worker, testing install/activate, exact asset precache, online-navigation non-caching, rejected-fetch fallback marking, API pass-through, direct-asset handling and sign-out cleanup. Lifecycle tests also cover false/unreadable-flag cleanup while preserving unrelated root workers and attempting all shell-cache deletions after worker API errors. **Still not full verified offline support:** detailed remaining steps, evidence matrix and blockers are tracked in [`docs/offline-learning-roadmap.md`](docs/offline-learning-roadmap.md). the normal page remains server-rendered, physical Android/Chrome behavior is untested, local clocks/storage are not tamper-proof, and a disconnected device cannot learn of revocation until reconnecting. Keep `learning.offline` off until browser/device tests, local-copy erasure/evidence semantics and secure `OFFLINE_VAULT_SECRET` configuration are verified.*
 - [x] Add analytics and reporting — **Implementation complete.** The nine-event vocabulary is closed in `analytics_event_codes` and instrumented at all owning pages/routes (lesson/course/plan views, catalogue search, checkout, download, live join, and the two refusal paths). Signed-out visitors are not tracked; the flag ships off under owner control. Admin/staff reports and the teacher course aggregates are implemented; cohort learner progress is separately limited to active members in the pinned course version and excludes self-paced learners. Retention was decided on 2026-10-22: keep event rows indefinitely, append-only, and de-identify actor references on account closure. Verification: focused `analytics events` and `learner analytics` DB suites passed 43 assertions; analytics and cohort helper tests passed 43/43; a new wiring test now requires every DB-accepted event code to appear at its live call site; TypeScript typecheck passed. No real-world analytics has been enabled or deployed.
 - [ ] Prepare international currencies, languages and payment expansion
