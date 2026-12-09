@@ -1863,8 +1863,11 @@ Age-appropriate materials for these groups still need to be designed. The Arabic
 and English editions are to be developed in parallel, and neither is offered
 until both have been independently reviewed. A clearly labeled
 machine-translation fallback may serve editions outside that initial pair when no
-reviewed edition is available; it cannot replace or bypass the review gate for
-Arabic or English. The owner selected this English base notice:
+edition with independent subject-qualified review is available; it cannot replace
+or bypass the review gate for Arabic or English. Each fallback edition must receive
+a bilingual human translation-accuracy check before any learner access; this
+check does not replace independent subject-qualified review of course content.
+The owner selected this English base notice:
 “Machine-translated; may be inaccurate.” It does not separately state review
 status. Show it before first use only, with no persistent marker afterward.
 Age-appropriate adaptations and UI details remain to be designed.
@@ -1892,9 +1895,12 @@ with common outcomes. The owner chose limited quiz attempts; the exact cap and
 other retry rules, questions, scoring criteria, and numeric thresholds remain
 open. The owner selected potential fallback availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
-are designed. Learners under 18—including 17-year-olds in the adult-learning
-band—need guardian or teacher approval before their first machine-translation
-fallback use; continuous supervision is not required. The owner set a privacy
+are designed. Each fallback edition must receive a bilingual human translation-
+accuracy check before any learner access; this does not replace independent
+subject-qualified review of course content. Learners under 18—including
+17-year-olds in the adult-learning band—need guardian or teacher approval before
+their first machine-translation fallback use; continuous supervision is not
+required. The owner set a privacy
 boundary for an external translation provider: its retention and model-training
 terms must be reviewed before use, and learner or account data must never be
 sent to it. No provider is approved or selected; provider choice, cost, and
@@ -1902,10 +1908,11 @@ further child-safety details remain open. The owner selected this English base
 notice: “Machine-translated; may be inaccurate.” It does not separately state
 review status. Show it before first use only, with no persistent marker
 afterward. Age-appropriate adaptations and UI details remain to be designed.
-Whether unreviewed
-machine-translated material may affect graded results or credential eligibility
-is deferred until provider, child-safety, and age-appropriate review safeguards
-are considered.
+Whether a fallback edition that has received the required bilingual human
+translation-accuracy check but has not received independent subject-qualified
+review of its course content may affect graded results or credential eligibility
+is deferred until provider, privacy, child-safety, and age-appropriate review
+safeguards are considered.
 The earlier eight-to-ten-lesson recommendation is superseded by the owner's
 ten-entry target and 12-entry soft maximum; this does not approve the topic
 headings or lesson content.
@@ -2140,17 +2147,25 @@ No provider signup or production deployment is assumed complete.
   criteria, numeric thresholds and quiz attempt cap/retry details; fallback
   provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
+  implement the required bilingual translation-accuracy check for each fallback
+  before any learner access; this is separate from independent subject-qualified
+  review of course content;
   guardian or teacher approval before an under-18 learner's first fallback use
   (including 17-year-olds; continuous supervision not required); remaining
   child-safety safeguards; age-appropriate adaptations and UI details for the
   selected English base notice;
   age-appropriate safeguards and review arrangements
   before any band may use fallback; and the deferred assessment-use decision
-  for unreviewed machine translation; the intended
+  on whether a fallback edition that has received the required bilingual human
+  translation-accuracy check but has not received independent subject-qualified
+  review of its course content may affect grades or credentials; the intended
   currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
-  the initial Arabic/English pair, but cannot bypass their review gate. The English
-  base notice is set: “Machine-translated; may be inaccurate.” It does not
+  the initial Arabic/English pair, but cannot bypass their review gate. Each
+  fallback edition must receive a bilingual human translation-accuracy check before
+  any learner access; this does not replace independent subject-qualified review
+  of course content. The English base notice is set:
+  “Machine-translated; may be inaccurate.” It does not
   separately state review status and appears before first use only, with no
   persistent marker afterward. Age-appropriate adaptations and UI details remain
   open. The graded assessment is assigned to the final
