@@ -1,0 +1,43 @@
+# Prayer Foundations — initial course outline
+
+**Status: draft topic map only.** This document contains no approved religious instruction, rulings, quotations, transliteration, or lesson prose. It is not ready to publish or to enter into the course catalogue. Select an approved source set and qualified reviewer before drafting substantive lesson text; each language edition must then receive independent review before either is offered.
+
+## Owner-selected scope
+
+- **Topic:** Prayer Foundations.
+- **Audience:** adults and young learners ages 5–17, with a shared topic map. Age-appropriate explanations and activities have not been designed; this age range spans several distinct developmental bands and must be addressed before learner-facing content is written.
+- **Length:** ten lessons. Whether a graded assessment is inside or outside that count remains undecided.
+- **Language editions:** Arabic and English, prepared in parallel. The owner noted that source materials are in Arabic while English is more widely used; the selected plan is parallel development, not language-first sequencing. Neither edition is to be offered until both have received independent subject-qualified review.
+- **Translation preference:** the owner selected reviewed editions plus a clearly labeled machine-translation fallback when a reviewed edition is unavailable. How that fallback interacts with the Arabic/English paired-release gate is unresolved; it must not be used to bypass the stated hold on offering those initial editions. Its provider, privacy notice, cost limits, availability to children, and assessment restrictions also need a safe implementation decision. No lesson prose or machine-translation output has been requested.
+
+## Proposed ten-lesson topic map
+
+These headings deliberately name topics, not answers. The review notes identify decisions to make from approved sources; they are not claims about what the answer should be.
+
+| # | Topic | Review boundary before drafting lesson text |
+|---|---|---|
+| 1 | Course orientation and learning goals | Set the scope, explain how to use the course, and identify questions outside its scope. |
+| 2 | Daily-prayer map and key terms | Select the approved terminology and Arabic forms; document transliteration and translation conventions. |
+| 3 | Prayer times and planning | Choose the source and level of detail; identify any regional or methodological differences that must be labeled. |
+| 4 | Preparation: place, clothing, cleanliness, and direction | Confirm which topics are in scope and which source-backed positions or differences are taught. |
+| 5 | Purification concepts | Approve definitions, scope, and any distinctions the course needs to explain. |
+| 6 | Wudu practice | Approve the sequence and wording from the selected sources; identify differences rather than implying universal agreement. |
+| 7 | Prayer structure and beginning | Approve the sequence, terms, and any differences in presentation or practice. |
+| 8 | Recitation | Verify exact Arabic text against a named edition; review pronunciation material, transliteration, meaning, and rights separately. |
+| 9 | Transitions, completion, and common questions | Include only source-backed examples; label differences or omit questions without an approved answer. |
+| 10 | Integrated practice and review | Use scenarios that apply already-approved material and introduce no new rulings. |
+
+## Assessment and certificate boundary
+
+The acceptance journey requires a learner to complete an assessment and verify an eligible certificate. The assessment is part of the product acceptance journey, but its design and whether it is counted inside or outside the ten lessons are still open. Its Arabic and English versions must follow the independent-review gate before either edition is offered. **Recommended safeguard, pending owner approval:** an unreviewed machine translation must not determine a graded result or certificate eligibility.
+
+## Language and product prerequisites
+
+1. **Name the source set and reviewer.** No primary source, edition, school/framework, or subject-qualified reviewer has been selected in this outline. A reviewer must independently approve both the Arabic and English editions; the contributor-licence draft also still needs legal review before teacher acceptance.
+2. **Reconcile the course-language model before implementation.** The database has an older per-course-version `language` column and one-published-version-per-language index. The later course-language implementation adds `courses.language_code` and describes one language per course, while the current editor/catalogue use that course-level field. There is no complete learner-facing translation workflow. The current course-language seed has 14 entries; the interface has 47 offered locales. Do not treat the existing interface picker or `platform.translate` as course translation.
+3. **Keep machine translation distinct from approval.** The existing `platform.translate` switch is off and is for reader-requested translation of user-authored text, not course lessons. If course-text fallback uses an external provider, lesson content may be sent outside the platform; review data handling and cost before use. Any fallback also needs clear user-visible labeling and safeguards for children. A machine result is not an approved course edition.
+4. **Plan for the age span.** The shared topic map does not establish that one explanation is suitable for ages 5–17 and adults. Decide age-specific language and activities before drafting the learner-facing text; do not quietly treat the entire span as one reading level.
+
+## Publication gate
+
+No course record, migration, production write, or learner-facing lesson content was created by this proposal. Before publication: approve the source list and age-appropriate scope; author both editions; have an independent, subject-qualified reviewer review each edition; configure the assessment and certificate policy; and verify that the language-specific versions are selected and displayed accurately. Any publication gate must explicitly confirm these conditions; this draft itself is not approval.

@@ -1850,11 +1850,25 @@ sandbox. Its one-teacher/one-course scale now defines only the acceptance
 baseline; the broader pilot requires at least two teachers and two courses. The
 learner-journey and sandbox checks form part of the adopted acceptance criteria.
 
-### D10. The first course topic — decided; course plan open
+### D10. Prayer Foundations — topic and course scope selected; content approval open
 
-**Owner choice (2026-12-01):** the first course topic is **prayer foundations**.
-This settles the topic only; the syllabus and lesson count remain open. The earlier
-recommendation of an eight-to-ten-lesson course was not adopted.
+**Owner choices:** Prayer Foundations is the first course; it has ten lessons and
+serves adults and young learners ages 5–17 through the shared-course goal and
+common outcomes. The Arabic and English editions are to be developed in parallel,
+and neither is offered until both have been independently reviewed. The owner
+also selected reviewed editions plus a clearly labeled machine-translation
+fallback when a reviewed edition is unavailable. How that fallback interacts
+with the paired Arabic/English release gate remains unresolved; it must not bypass
+the hold on those initial editions.
+
+The neutral topic-map draft is at
+[`docs/content/prayer-foundations-outline.md`](content/prayer-foundations-outline.md).
+It is not approved religious teaching. The sources, qualified reviewers,
+age-specific adaptations, assessment design (including whether an assessment
+counts inside or outside the ten lessons), and safe implementation of any machine
+fallback remain open. The earlier eight-to-ten-lesson recommendation is superseded
+by the owner's ten-lesson choice; it does not approve the topic headings or lesson
+content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2076,11 +2090,14 @@ No provider signup or production deployment is assumed complete.
 
 - D1–D8 have owner choices, some revised after the original recommendations. Code
   exists for parts of several decisions; the individual sections identify gaps.
-- D9, D10, D12 and D13 have owner choices dated 2026-12-01. Part 2 keeps open the
-  pilot minimums and measurable criteria, checkout test environment, course
-  syllabus and lesson count, intended currencies and floor amounts, and the
-  support-staff name. D11 remains an unadopted screen-order recommendation whose
-  premise needs reassessment; don't treat it as an owner decision.
+- D9, D10, D12 and D13 have owner choices. Part 2 keeps open the pilot
+  acceptance checks and checkout test environment; for D10, source selection,
+  qualified review, age-specific adaptations, assessment design, and the
+  machine-fallback release and safety policy; the intended currencies and floor
+  amounts; and the support-staff name. The ten-lesson Prayer Foundations topic
+  map is a draft, not approved teaching. D11 remains an unadopted screen-order
+  recommendation whose premise needs reassessment; don't treat it as an owner
+  decision.
 - A1–A5 were completed on 2026-11-02.
 - Remaining work is not limited to paid services or nine accounts. It includes
   implementation, privacy and security work, testing, content, operational setup,
