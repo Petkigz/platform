@@ -1893,8 +1893,9 @@ credential policy requires completing the required course work and passing
 the quiz for a course-completion record, plus a separate achievement certificate
 for passing.
 The required/optional lesson list is deferred until the topic map, source set,
-and qualified reviewer are settled. The passing standard is age-adapted by band
-with common outcomes. The graded short quiz allows each learner up to five
+and qualified reviewer are settled. Age-adapted passing standards for common
+outcomes use a minimum number of correct answers per band; exact per-band
+thresholds remain open. The graded short quiz allows each learner up to five
 attempts in the initial set, with the same cap across all age bands. After those
 are exhausted, one additional set of up to five attempts is allowed after a
 24-hour cooldown. After the additional set is exhausted, one course retake may
@@ -2162,8 +2163,8 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions,
-  per-band question counts, question-specific scoring details, and numeric
-  thresholds;
+  per-band question counts, question-specific scoring details, and per-band
+  minimum-correct thresholds;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2191,10 +2192,11 @@ No provider signup or production deployment is assumed complete.
   placement; exact wording and remaining UI details remain open. The graded
   assessment is assigned to the final
   integrated-practice/review entry; its short-quiz format and age-appropriate
-  question styles are settled. Passing standards are age-adapted by band for common
-  outcomes. Question counts vary by learner band; exact counts remain open. The
-  graded short quiz allows each learner up to five attempts in the initial set,
-  with the same cap across age bands. After those are exhausted, one
+  question styles are settled. Age-adapted passing standards for common outcomes use a minimum
+  number of correct answers per band; exact per-band thresholds remain open.
+  Question counts vary by learner band; exact counts remain open. The graded
+  short quiz allows each learner up to five attempts in the initial set, with
+  the same cap across age bands. After those are exhausted, one
   additional set of up to five attempts is allowed after a 24-hour cooldown. After
   the additional set is exhausted, one course retake may grant one further set of
   up to five quiz attempts, with the same cap across all age bands as the initial
