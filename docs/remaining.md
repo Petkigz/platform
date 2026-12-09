@@ -1883,11 +1883,12 @@ with age-appropriate question styles for each band and common outcomes. The
 credential policy requires completing the required course work and passing
 the quiz for a course-completion record, plus a separate achievement certificate for passing.
 The required/optional lesson list is deferred until the topic map, source set,
-and qualified reviewer are settled. Exact questions, scoring criteria, pass
-threshold, and retry rules remain open. The fallback's provider, privacy, cost,
-child-safety and assessment rules also remain open. The earlier eight-to-ten-lesson recommendation is superseded by the owner's
-ten-entry target and 12-entry soft maximum; this does not approve the topic
-headings or lesson content.
+and qualified reviewer are settled. The passing standard is age-adapted by band
+with common outcomes. Exact quiz questions, scoring criteria, numeric thresholds,
+and retry rules remain open. The fallback's provider, privacy, cost, child-safety
+and assessment rules also remain open. The earlier eight-to-ten-lesson
+recommendation is superseded by the owner's ten-entry target and 12-entry soft
+maximum; this does not approve the topic headings or lesson content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2116,13 +2117,13 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions, scoring
-  criteria, pass threshold and retry rules, and the fallback's provider, privacy,
-  cost and safety rules; the intended currencies and floor amounts; and the
-  support-staff name. The fallback scope is
-  set: it may serve editions outside the initial Arabic/English pair, but cannot
-  bypass their review gate. The graded assessment is assigned to the final
-  integrated-practice/review entry; its short-quiz format, age-appropriate question
-  styles and common outcomes are settled. The credential split is also set: a
+  criteria, numeric thresholds and retry rules, and the fallback's provider,
+  privacy, cost and safety rules; the intended currencies and floor amounts; and
+  the support-staff name. The fallback scope is set: it may serve editions outside
+  the initial Arabic/English pair, but cannot bypass their review gate. The graded assessment is assigned to the final
+  integrated-practice/review entry; its short-quiz format and age-appropriate
+  question styles are settled. Passing standards are age-adapted by band for common
+  outcomes. The credential split is also set: a
   course-completion record requiring completion of required work and a passing
   quiz; a separate achievement certificate also marks passing. The required/optional
   lesson list is deferred until the topic map, source set and qualified reviewer are
