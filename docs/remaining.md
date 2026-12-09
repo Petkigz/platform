@@ -1893,9 +1893,10 @@ selected age-banded quiz lengths of 10 questions for ages 5–8, 12 for ages 9�
 completing the required course work and passing the quiz for a course-completion
 record, plus a separate achievement certificate for passing.
 The required/optional lesson list is deferred until the topic map, source set,
-and qualified reviewer are settled. Age-adapted passing standards for common
-outcomes use a minimum number of correct answers per band; exact per-band
-thresholds remain open. The graded short quiz allows each learner up to five
+and qualified reviewer are settled. The owner selected age-adapted passing
+thresholds for the common outcomes: at least 7 correct out of 10 questions for
+ages 5–8, 9 out of 12 for ages 9–11, 12 out of 15 for ages 12–16, and 16 out of
+20 for 17+ adult learners. The graded short quiz allows each learner up to five
 attempts in the initial set, with the same cap across all age bands. After those
 are exhausted, one additional set of up to five attempts is allowed after a
 24-hour cooldown. After the additional set is exhausted, one course retake may
@@ -1909,7 +1910,7 @@ may approve a reset on a case-by-case basis; no fixed trigger is set. At most
 one separate reset may be granted per learner. All quiz questions have equal
 weight and are scored all-or-nothing: correct answers earn full item credit;
 incorrect answers earn zero. Exact quiz questions, question-specific scoring
-details, and numeric thresholds remain open. The owner selected potential fallback
+details remain open. The owner selected potential fallback
 availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
@@ -2163,7 +2164,7 @@ No provider signup or production deployment is assumed complete.
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
   source set and qualified reviewer are settled), exact quiz questions,
-  question-specific scoring details, and per-band minimum-correct thresholds;
+  question-specific scoring details;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2191,8 +2192,10 @@ No provider signup or production deployment is assumed complete.
   placement; exact wording and remaining UI details remain open. The graded
   assessment is assigned to the final
   integrated-practice/review entry; its short-quiz format and age-appropriate
-  question styles are settled. Age-adapted passing standards for common outcomes use a minimum
-  number of correct answers per band; exact per-band thresholds remain open.
+  question styles are settled. The owner selected age-adapted passing thresholds
+  for the common outcomes: at least 7 correct out of 10 questions for ages 5–8,
+  9 out of 12 for ages 9–11, 12 out of 15 for ages 12–16, and 16 out of 20 for
+  17+ adult learners.
   The owner selected age-banded quiz lengths of 10 questions for ages 5–8,
   12 for ages 9–11, 15 for ages 12–16, and 20 for 17+ adult learners. The graded
   short quiz allows each learner up to five attempts in the initial set, with
