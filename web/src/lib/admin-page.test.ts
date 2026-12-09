@@ -325,3 +325,23 @@ test('the page draws the switchboard from the catalogue and hands the forms thei
   assert.doesNotMatch(form, /type="number"|Number\(percent\)/u);
   assert.match(form, /noValidate/u);
 });
+
+test('the policy and institution administration links match their route gates', () => {
+  const policyLink = CONSOLE_LINKS.shared.find((link) => link.href === '/admin/policies');
+  assert.ok(policyLink, 'policy administration belongs to the shared privileged section');
+  assert.match(PAGE, /if \(privileged !== true\) redirect\('\/'\)/u);
+  assert.match(PAGE, /sections\.moderation \? \([\s\S]*?CONSOLE_LINKS\.shared\.map\(linkLine\)/u);
+
+  const policyPage = strip(read('../app/admin/policies/page.tsx'));
+  assert.match(policyPage, /supabase\.rpc\('is_privileged',\s*\{\s*p_user_id: user\.id\s*\}\)/u);
+  assert.match(policyPage, /if \(privileged !== true\) redirect\('\/'\)/u);
+  assert.match(policyPage, /<PolicyEditor register=\{register\} isOwner=\{isOwner === true\} \/>/u);
+
+  assert.ok(CONSOLE_LINKS.institution.some((link) => link.href === '/admin/institutions'));
+  assert.match(PAGE, /sections\.publication \? \([\s\S]*?CONSOLE_LINKS\.institution\.map\(linkLine\)/u);
+  const institutionPage = strip(read('../app/admin/institutions/page.tsx'));
+  for (const role of ['platform_admin', 'governance_admin']) {
+    assert.match(institutionPage, new RegExp(`p_role_code: '${role}'`, 'u'));
+  }
+  assert.match(institutionPage, /platform !== true && governance !== true/u);
+});

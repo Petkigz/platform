@@ -53,6 +53,11 @@ test('the language switch is reachable by a crawler and by a stranger', () => {
   assert.equal(isDisallowed('/language'), false);
 });
 
+test('the prospective institution overview is public and included in the sitemap', () => {
+  assert.ok(PUBLIC_ROUTES.some((route) => route.path === '/institutions'));
+  assert.equal(isDisallowed('/institutions'), false);
+});
+
 test('nothing public is accidentally disallowed', () => {
   for (const route of PUBLIC_ROUTES) {
     assert.equal(isDisallowed(route.path), false, `${route.path} is public but disallowed`);

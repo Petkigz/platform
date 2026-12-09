@@ -215,7 +215,7 @@ describe('reading preferences', () => {
     // unless that one element says the difference is meant.
     const layout = readFileSync(new URL('../app/layout.tsx', import.meta.url), 'utf8');
     assert.match(layout, /__html: A11Y_BOOT/);
-    assert.match(layout, /<html lang=\{code\} dir=\{directionOf\(code\)\} suppressHydrationWarning>/);
+    assert.match(layout, /<html lang=\{code\} dir=\{directionOf\(code\)\} \{\.\.\.themeAttributes\(theme\)\} suppressHydrationWarning>/);
     // And it is said nowhere else in the layout: a difference inside the page is still reported.
     assert.equal(layout.split('suppressHydrationWarning').length - 1, 1);
     // The script writes on that element and no other.

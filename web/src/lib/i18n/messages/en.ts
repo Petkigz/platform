@@ -44,6 +44,15 @@ export const en = {
   'action.save': 'Save',
   'action.cancel': 'Cancel',
 
+  'chrome.theme': 'Theme',
+  'chrome.themeChange': 'Change theme',
+  'chrome.themeSystem': 'System',
+  'chrome.themeDark': 'Dark',
+  'chrome.themeLight': 'Light',
+
+  'auth.verseToday': 'A verse for today',
+  'auth.verseCitation': 'Qur’an {reference}',
+
   'region.africa': 'Africa',
   'region.middleEast': 'Middle East',
   'region.asia': 'Asia',

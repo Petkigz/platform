@@ -9,6 +9,7 @@ import { oauthRedirectUrl } from '@/lib/oauth';
 import { useT } from '@/lib/i18n/client';
 import { signInAddress } from '@/lib/child-login';
 import { PasswordInput } from '@/components/password-input';
+import { GoogleMark } from '@/components/google-mark';
 
 /**
  * D3: both email+password and phone OTP.
@@ -150,12 +151,13 @@ export function SignInForm({
         <>
           <button
             type="button"
-            className="btn secondary"
+            className="btn secondary google-auth-btn"
             style={{ width: '100%', marginTop: '0.5rem' }}
             onClick={signInWithGoogle}
             disabled={busy}
           >
-            {t('auth.google')}
+            <GoogleMark />
+            <span>{t('auth.google')}</span>
           </button>
           <p className="muted" style={{ textAlign: 'center', margin: '0.75rem 0', fontSize: '0.85rem' }}>
             {t('auth.orGoogle')}

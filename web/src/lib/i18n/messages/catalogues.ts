@@ -4,6 +4,7 @@ import { AFRICA_SOUTH } from './africa-south.ts';
 import { AFRICA_WEST } from './africa-west.ts';
 import { AUTH } from './auth-east.ts';
 import { AUTH_EXTRA } from './auth-extra.ts';
+import { FRONTDOOR } from './frontdoor.ts';
 import { AUTH_SOUTH } from './auth-south.ts';
 import { AUTH_WEST } from './auth-west.ts';
 import { AUTH_WORLD } from './auth-world.ts';
@@ -836,6 +837,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   AUTH_WORLD,
   // The hints, the two "or" lines, and the three confirmations.
   AUTH_EXTRA,
+  // The theme control and the verse citation in the shared front door.
+  FRONTDOOR,
   // The shelf: the catalogue, its filters, its pager and the words on a card.
   SHELF_AFRICA,
   SHELF_WORLD,

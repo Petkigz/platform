@@ -510,8 +510,73 @@ function appRoutes() {
       fail('contrast', `${fgName} on ${bgName} is ${value.toFixed(2)}:1, under the 4.5 AA asks of normal text`);
     }
   }
+  const parseTokens = (block) => new Map(
+    [...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)]
+      .map((match) => [match[1], match[2].toLowerCase()]),
+  );
+  const darkBlock = css.match(/html\[data-theme='dark'\]\s*\{([^}]*)\}/u)?.[1] ?? '';
+  const systemDarkBlock = css.match(
+    /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme\]\)\s*\{([^}]*)\}/u,
+  )?.[1] ?? '';
+  const darkTokens = parseTokens(darkBlock);
+  const systemDarkTokens = parseTokens(systemDarkBlock);
+  let systemDarkMatches = Boolean(darkBlock && systemDarkBlock);
+  if (!systemDarkMatches) {
+    fail('contrast', 'the explicit or system dark palette is missing, so its colors cannot be compared');
+  }
+  for (const [name, value] of darkTokens) {
+    if (systemDarkTokens.get(name) !== value) {
+      systemDarkMatches = false;
+      fail('contrast', `system dark --${name} does not match the explicit dark palette`);
+    }
+  }
+
+  // The dark palette uses dark foregrounds on its bright green buttons rather
+  // than reusing the light theme's white button labels.
+  const DARK_PAIRS = [
+    ['text', 'bg'],
+    ['text', 'surface'],
+    ['text-soft', 'bg'],
+    ['text-soft', 'surface'],
+    ['text-soft', 'green-50'],
+    ['muted', 'bg'],
+    ['muted', 'surface'],
+    ['muted', 'surface-2'],
+    ['muted', 'green-50'],
+    ['green-600', 'surface'],
+    ['green-600', 'bg'],
+    ['green-700', 'surface'],
+    ['green-700', 'bg'],
+    ['green-700', 'green-100'],
+    ['green-800', 'green-50'],
+    ['green-900', 'green-100'],
+    ['button-text', 'green-700'],
+    ['button-text', 'green-600'],
+    ['button-text', 'green-800'],
+    ['danger', 'danger-bg'],
+    ['danger-button-text', 'danger'],
+    ['band-text', 'band-start'],
+    ['band-text', 'band-end'],
+  ];
+  let darkLowest = { ratio: Infinity, pair: '' };
+  for (const [fgName, bgName] of DARK_PAIRS) {
+    const fg = darkTokens.get(fgName);
+    const bg = darkTokens.get(bgName);
+    if (!fg || !bg) {
+      fail('contrast', `--${fgName} or --${bgName} is missing from the dark palette, so the pair cannot be measured`);
+      continue;
+    }
+    const value = ratio(fg, bg);
+    if (value < darkLowest.ratio) darkLowest = { ratio: value, pair: `${fgName} on ${bgName}` };
+    if (value < 4.5) {
+      fail('contrast', `dark ${fgName} on ${bgName} is ${value.toFixed(2)}:1, under the 4.5 AA asks of normal text`);
+    }
+  }
+
   process.stdout.write(
-    `contrast: ${PAIRS.length} pairs, lowest ${lowest.ratio.toFixed(2)}:1 (${lowest.pair})\n`,
+    `contrast: light ${PAIRS.length} pairs, lowest ${lowest.ratio.toFixed(2)}:1 (${lowest.pair}); `
+      + `dark ${DARK_PAIRS.length} pairs, lowest ${darkLowest.ratio.toFixed(2)}:1 (${darkLowest.pair}); `
+      + `system dark ${systemDarkMatches ? 'matches explicit dark' : 'differs from explicit dark'}\n`,
   );
 }
 

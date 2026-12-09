@@ -10,6 +10,7 @@ import {
 import { I18nProvider } from '@/lib/i18n/client';
 import Link from 'next/link';
 import { siteOrigin } from '@/lib/site';
+import { parseTheme, THEME_COOKIE, themeAttributes } from '@/lib/theme';
 import { organisationJsonLd, websiteJsonLd } from '@/lib/structured-data';
 import { JsonLdScript } from './_shared/json-ld';
 import { BrandMark } from './_shared/brand-mark';
@@ -112,6 +113,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     acceptLanguage: hdrs.get('accept-language'),
   });
 
+  const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
   const t = translator(code);
   const locale = localeByCode(code);
   const readingLabel = languageShownFor(code, 'account');
@@ -128,7 +130,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // did not send. That is the intent, and React is told so: without this it
     // reports the difference on every page a reader with a preference opens.
     // It covers this element's attributes only, not anything inside it.
-    <html lang={code} dir={directionOf(code)} suppressHydrationWarning>
+    <html lang={code} dir={directionOf(code)} {...themeAttributes(theme)} suppressHydrationWarning>
       <body>
         {/*
           Reading preferences are applied before the first paint. The script is
@@ -158,6 +160,20 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 getStarted: t('action.getStarted'),
                 signOut: t('action.signOut'),
                 area: t('footer.area'),
+              }}
+              theme={{
+                initialTheme: theme,
+                words: {
+                  legend: t('chrome.theme'),
+                  change: t('chrome.themeChange'),
+                  choices: {
+                    system: t('chrome.themeSystem'),
+                    dark: t('chrome.themeDark'),
+                    light: t('chrome.themeLight'),
+                  },
+                },
+                lang: locale.code,
+                dir: locale.dir,
               }}
             />
 
@@ -219,6 +235,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             {/* The terms belong where a person looks for them, not only on the
                 screen they are forced to open. It is public and it is short. */}
             <Link href="/policies">{t('footer.terms')}</Link>
+            {/* Public institution information is separate from `/institution`,
+                which is an authenticated member portal. */}
+            <Link href="/institutions">{t('inst.title')}</Link>
             <Link href="/support">{t('footer.help')}</Link>
             {/* The one door a stranger needs: an employer or a school holding a
                 printed certificate has a number and nothing else, and there is

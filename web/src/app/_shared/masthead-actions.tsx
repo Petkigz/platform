@@ -9,6 +9,7 @@ import {
 } from '@/lib/session';
 
 import { sessionOnce } from './session-once';
+import { ThemeControl, type ThemeControlProps } from './theme-control';
 
 /**
  * The two buttons at the right of the masthead.
@@ -20,7 +21,13 @@ import { sessionOnce } from './session-once';
  * as it was: the worst outcome here is a header that is slightly stale, never
  * one that offers a signed-in learner a sign-in button again.
  */
-export function MastheadActions({ labels }: { labels?: MastheadLabels } = {}) {
+export function MastheadActions({
+  labels,
+  theme,
+}: {
+  labels?: MastheadLabels;
+  theme?: ThemeControlProps;
+} = {}) {
   const [session, setSession] = useState<SessionSummary>(NOBODY);
 
   useEffect(() => {
@@ -36,6 +43,7 @@ export function MastheadActions({ labels }: { labels?: MastheadLabels } = {}) {
 
   return (
     <div className="masthead-actions">
+      {theme ? <ThemeControl {...theme} /> : null}
       {mastheadActions(session, labels).map((action) => {
         const className = action.emphasis === 'primary' ? 'btn' : 'btn ghost';
         // Who is signed in goes in the accessible name only. The button keeps

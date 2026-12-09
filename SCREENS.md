@@ -3,7 +3,7 @@
 This file began as the inventory that was missing: the plan had 85 tables and 121
 endpoints and **zero screens** — `screen: 1`, `navigation: 0`, `page structure: 0`
 in the whole project record. Both of those numbers have been re-measured since
-(2026-11-03): **160 tables** and **138 page routes with 117 route handlers**. The
+(2026-11-03): **160 tables** and **139 page routes with 117 route handlers**. The
 history is kept because it explains why this file exists; the counts below are the
 ones to use.
 
@@ -19,7 +19,7 @@ Status:
 
 ---
 
-## 1. Public / marketing — 7
+## 1. Public / marketing — 8
 
 | # | Screen | Status |
 |---|---|---|
@@ -30,6 +30,7 @@ Status:
 | 5 | Course catalogue | **BUILT** — `/catalogue`, with subject chips from the seeded `subject_areas` taxonomy. *(2026-10-26)* **A row of language chips, behind `learning.multi_language`**, offered only for languages somebody has actually written a live course in — a filter that returns nothing makes the shelf look empty. Each chip prints the language in its own script (`العربية`), with `dir="auto"` on the span so it reads the right way round inside an English page. The filter runs in `catalogue_page()` beside the subject, audience and age-band filters, so the count and the list cannot disagree; `lang` joins the canonical address, and `?lang=all` is the plain catalogue. The row appears only when there is more than one language to choose between: one language is a label, not a filter. *(2026-10-24)* **The card answers the two questions a buyer asks before opening anything**: how much is in it (`3 sections · 12 lessons · 1h 35m`, with a `+` when some lessons declare no length) and what it would cost *them* (`catalogue_cards()` resolves every card's price through `course_price_for_me()` — the same resolver the order writer uses — in one call for the whole shelf). Three price states are styled differently: a figure is a charge, **Free** is the platform's, **Included in your access** is access the reader already holds, and *Not available in your country yet* is deliberately not dressed as a price. Nothing is summed: each card carries its own currency and there is no total anywhere. The same card is used by `/young` and `/adults` (`_shared/course-shelf-card.tsx`), because three near-identical copies is three places to forget *(2026-10-30)* **The shelf speaks the reader's language.** The whole of it — the heading, the lede, both audience doors, the search box and its accessible name, the audience select, the subject chips, the language row, the count above the grid, `Showing 1–24 of 137`, both pagers and the three different empty states — comes from the catalogue, in all fifty-one languages, because this is the screen a stranger meets before they have an account and a translated frame around an English shelf is not a translated page. The numbers are the reader's own: `Intl.NumberFormat` gives Persian ۱ and Bengali ১, and the digits are the locale's own CLDR answer rather than a format we typed (Arabic, Urdu and Hindi resolve to Latin numerals — the Arabic-speaking world is split between the two systems, and picking one would be inventing a region for a reader we have not met). In an RTL language the pager's arrows turn with the words: a left-pointing arrow beside the Arabic word for "previous" points at the wrong page. **The card's own words do not move.** A course's title and description are rendered as their author wrote them, in their own language and direction, on a page that may be running in a third — that is what `textProps()` and `ArabicInline` are for, and a test fails if the shelf ever tries to translate them | *(2026-10-24)* **It says how many there are, and you can reach the rest.** The browse path and the search path were two queries that disagreed: browsing never filtered `suspended_at` (a course taken down stayed browsable while search hid it) and applied the subject filter in TypeScript *after* the limit (a subject sorting past the sixtieth letter showed nothing at all). Both now go through `catalogue_page()`, which filters subject, audience and age band in SQL, excludes suspended courses, and returns a page of ranked ids **with the true total**. `/catalogue`, `/young` and `/adults` are paged, twenty-four at a time, and each says either `5 courses` or `Showing 25–48 of 137` — a limit that is not disclosed is read as the whole shelf. Page links keep every filter, `page=1` is never written into a URL, and a nonsense page number lands on page one rather than erroring. `search_catalogue()` still exists and now delegates, so there is one definition of what matches |
 | 6 | Search and filter | **BUILT** — `/catalogue?q=&subject=&audience=`, matched and ranked by `search_catalogue()` across course name, subject and a public teacher's name *(2026-10-24)* **It also searches inside lessons**, behind `learning.lesson_search`: an "Inside lessons" list under the shelf, with the matched words marked and a line saying whether the match was in the lesson title or its introduction. Titles match for anyone who may read the version; an introduction only for somebody who may study that lesson, and the snippet is built from the visible text so a hidden description cannot leak through it. A preview lesson links to its own address — the one place a visitor can open it — and everything else links to its course. The box says it searches lessons only while that flag is on |
 | 7 | Pricing and subscriptions | **BUILT as two screens** *(rewritten 2026-11-23)* — `/plans` lists what is on sale, in the reader's language for the twenty-seven languages with nothing held (unreviewed) and in English, marked, for the rest: one card for each plan and period, Basic above Plus with the shelf's name on the card and one sentence saying Plus is the VIP package, the price said with the period it pays for, the places for adults and children, and what the plan opens. `/plans/[id]` is where one plan is paid for. Both stay closed while `commerce.subscriptions` is off, which is how it ships, and read nothing about a plan until it is on. No price has been *set* on the hosted project, and nothing renews: when the period ends the plan ends, and both pages say so. Taking payment still needs P12 |
+| 7a | **For schools and institutions** | **BUILT** — `/institutions` is a public overview for prospective organisations, distinct from the authenticated member portal at `/institution`. It links to the catalogue and member portal, explains institutional course codes and aggregate reporting, and states that browsing does not create membership, set a price, accept an order or issue an invoice. |
 
 ## 2. Access — 3  *(missing from the source list entirely)*
 
@@ -267,8 +268,8 @@ experience; native Android/iOS implementation and device review are still open.
 
 | | |
 |---|---|
-| Numbered screen IDs | **50**, plus 19a, 19b, 20a, 20b, 20c, 31a, 31b, 31c, 31d, 33b, 35a, 35b, 35c, 35d, 35e, 35f, 35g, 35h and 43b — **69 rows** |
-| Routed | **138 page routes**, every one of them a screen somebody can be sent to. The line here said *121 page routes … three are not screens (`/_not-found`, `/sign-out`, `/auth/confirm`), so 118 are routed* — and both halves were wrong, in the ways the note below sets out |
+| Numbered screen IDs | **50**, plus 7a, 19a, 19b, 20a, 20b, 20c, 31a, 31b, 31c, 31d, 33b, 35a, 35b, 35c, 35d, 35e, 35f, 35g, 35h and 43b — **70 rows** |
+| Routed | **139 page routes**, every one of them a screen somebody can be sent to. The line here said *121 page routes … three are not screens (`/_not-found`, `/sign-out`, `/auth/confirm`), so 118 are routed* — and both halves were wrong, in the ways the note below sets out |
 | Built but never inventoried | **70** route rows in section 11 — four were added on 2026-11-02 by the reconciliation below. The line said 50 while the section held 66 |
 | Drawn in a browser other than Chromium | **6** *(2026-11-26)*: `/progress`, `/certificates`, `/handover`, `/family/guardians`, `/verify` (and `/verify/[number]`) and `/admin/connections`, in Chrome, Firefox and WebKit, by `scripts/drawn-pages-smoke.mjs` against a stand-in Supabase. Every other route has only ever been drawn in Chromium. The drawings found `/family/guardians` 549 wide at 320 and `/progress` and `/verify/[number]` off the side for an unbreakable title; all three were fixed |
 | Ready to design now | **1** |
@@ -287,24 +288,25 @@ in the app root — a convention file that Next serves as `/_not-found` and whic
 therefore a second arithmetic error, which is why the old figure had to be
 subtracted twice to reach a number that was never right either.
 
-**Which files are not routes.** None: every one of the 128 `page.tsx` files is a
+**Which files are not routes.** None: every one of the 139 `page.tsx` files is a
 route, with no duplicates, no parallel or intercepted routes, and no `_`-prefixed
 folder hiding one. The nearest thing to an exception is `/account/export/print`,
 which is a page precisely so that the browser's own print dialog can be the PDF
 renderer — it is a route and a screen, and it is listed now as one.
 
-The 69 rows and the 128 routed screens are not the same number and should not be.
+The 70 rows and the 139 routed screens are not the same number and should not be.
 Some rows are states of one screen — the four mobile home/learning rows are
 responsive states of #11 and #14 — while some screens in section 11 answer to
-several rows, and three routes are not screens at all. Both numbers are given,
-measured from the inventory and from the build, so neither misleads. An earlier
+several rows. The three excluded paths described above are not page routes. Both
+numbers are given, measured from the inventory and from the build, so neither
+misleads. An earlier
 "40 built" figure counted inventoried rows only: not wrong about what it counted,
 but a reader would have taken it for the whole picture.
 
 The four mobile home/learning rows in the source are responsive states of
-screens #11 and #14, not four separate designs. The seven additional rows are
-19a, 19b, 20a, 20b, 20c, 31a and 31b; after collapsing the responsive states,
-this is 53 distinct screens. Mobile adds only #49 and #50.
+screens #11 and #14, not four separate designs. The eight additional rows are
+7a, 19a, 19b, 20a, 20b, 20c, 31a and 31b; after collapsing the responsive states,
+this is 54 distinct screens. Mobile adds only #49 and #50.
 
 
 ## Missing from the source's list of 48

@@ -8,6 +8,7 @@ import { oauthRedirectUrl } from '@/lib/oauth';
 import { useT } from '@/lib/i18n/client';
 import { SIGNUP_KEY, storeSignupAgreement } from '@/lib/policy-notice';
 import { PasswordInput } from '@/components/password-input';
+import { GoogleMark } from '@/components/google-mark';
 
 /**
  * The box somebody ticks before an account is made. The words come from the
@@ -181,12 +182,13 @@ export function SignUpForm({ googleEnabled, agreement }: { googleEnabled: boolea
         <>
           <button
             type="button"
-            className="btn secondary"
+            className="btn secondary google-auth-btn"
             style={{ width: '100%', marginTop: '0.5rem' }}
             onClick={signUpWithGoogle}
             disabled={busy}
           >
-            {t('auth.google')}
+            <GoogleMark />
+            <span>{t('auth.google')}</span>
           </button>
           <p className="muted" style={{ textAlign: 'center', margin: '0.75rem 0', fontSize: '0.85rem' }}>
             {t('auth.orCreate')}
