@@ -21,8 +21,11 @@ export async function POST(request: Request) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return fail('Sign in first.', 401);
-  const { data: privileged } = await supabase.rpc('is_privileged', { p_user_id: user.id });
-  if (privileged !== true) return fail('Only platform staff may manage plans.', 403);
+  const { data: owner } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'platform_admin',
+  });
+  if (owner !== true) return fail('Only the platform admin may manage plans.', 403);
 
   let fn: string;
   let args: Record<string, unknown>;
@@ -114,7 +117,7 @@ export async function POST(request: Request) {
       ? 'That feature code cannot be sold. The permitted codes come from plan_feature_codes(), and a new one needs a rule that honours it.'
       : error.message;
     const status = /cannot be sold/i.test(message) ? 400
-      : /only platform staff/i.test(message) ? 403
+      : /only (?:the )?platform (?:admin|staff)/i.test(message) ? 403
       : /not found|does not exist/i.test(message) ? 404
       : 409;
     return fail(message, status);

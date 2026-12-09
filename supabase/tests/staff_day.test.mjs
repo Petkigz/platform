@@ -304,15 +304,43 @@ export async function run(ctx) {
       'the owner lost the platform');
   });
 
-  await test('but support can appoint an ordinary role — that is their work too', async () => {
-    const friend = await newUser('staffday-teacher-friend@example.com');
-    await asActor(friend, `insert into public.user_profiles (user_id, display_name)
-                           values ($1,'A teacher') on conflict do nothing`, [friend]);
+  await test('only platform or governance may manually grant instructor; other ordinary grants stay staff-wide', async () => {
+    const supportTarget = await newUser('staffday-support-teacher@example.com');
+    const financeTarget = await newUser('staffday-finance-teacher@example.com');
+    const governanceTarget = await newUser('staffday-governance-teacher@example.com');
+    const ordinaryTarget = await newUser('staffday-billing-friend@example.com');
+    for (const [userId, name] of [
+      [supportTarget, 'Support target'],
+      [financeTarget, 'Finance target'],
+      [governanceTarget, 'Governance target'],
+      [ordinaryTarget, 'Billing target'],
+    ]) {
+      await q(`insert into public.user_profiles (user_id, display_name)
+               values ($1,$2) on conflict do nothing`, [userId, name]);
+    }
 
+    await rejects(() => asActor(support, 'select public.assign_role($1,$2,$3)',
+      [supportTarget, 'instructor', 'Manual appointment']),
+      /only the platform admin or governance admin may grant the instructor role/i);
+    await rejects(() => asActor(finance, 'select public.assign_role($1,$2,$3)',
+      [financeTarget, 'instructor', 'Manual appointment']),
+      /only the platform admin or governance admin may grant the instructor role/i);
+    assert(!(await q('select public.has_role($1,$2) h', [supportTarget, 'instructor'])
+      .then((r) => r.rows[0].h)), 'support granted an instructor role');
+    assert(!(await q('select public.has_role($1,$2) h', [financeTarget, 'instructor'])
+      .then((r) => r.rows[0].h)), 'finance granted an instructor role');
+
+    await asActor(governance, 'select public.assign_role($1,$2,$3)',
+      [governanceTarget, 'instructor', 'Governance appointment']);
+    assert(await q('select public.has_role($1,$2) h', [governanceTarget, 'instructor'])
+      .then((r) => r.rows[0].h), 'governance could not appoint a teacher');
+
+    // This exception is only for manual instructor grants. Support retains the
+    // existing authority to grant other ordinary roles.
     await asActor(support, 'select public.assign_role($1,$2,$3)',
-      [friend, 'instructor', 'Applying to teach']);
-    assert(await q('select public.has_role($1,$2) h', [friend, 'instructor'])
-      .then((r) => r.rows[0].h), 'a support agent could not appoint a teacher');
+      [ordinaryTarget, 'billing_manager', 'Family billing access']);
+    assert(await q('select public.has_role($1,$2) h', [ordinaryTarget, 'billing_manager'])
+      .then((r) => r.rows[0].h), 'support lost an unrelated ordinary-role grant');
   });
 
   await test('the owner closes the help desk again at the end of the day', async () => {

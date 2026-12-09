@@ -824,7 +824,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 192 of 4451 sentences, which is 4%. Nothing holds a floor under
+  // 194 of 4453 sentences, which is 4%. Nothing holds a floor under
   // it any more: the owner chose on 2026-11-17 to keep these languages in the
   // picker and show the number. The count is pinned here so that it moves only
   // when somebody means it to, and is seen when it does. It moved from 55% to
@@ -913,11 +913,11 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // twenty-six for the page of one class for its teacher: who is in it and where each of them stands (4.49%, now 4%), then
   // eighty-six for a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in (4.40%, still 4%), then
   // 54 for the teacher's live-classes page: scheduling, cancellation and recordings (4.33%, still 4%), then five for draft curriculum edits and removals and four for subscription learner removal (4436 sentences in all, 4.33%, still 4%).
-  // Ten more account-page strings for email changes and five chargeback-statement terms make 4451 in all, 192 translated, 4.31%, still 4%.
+  // Ten more account-page strings for email changes, five chargeback-statement terms and two password-visibility labels make 4453 in all, 194 translated, 4.36%, still 4%.
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
-    assert.equal(coverageOf(code).translated, 192, code);
-    assert.equal(coverageOf(code).total, 4451);
+    assert.equal(coverageOf(code).translated, 194, code);
+    assert.equal(coverageOf(code).total, 4453);
     assert.equal(coverageOf(code).percent, 4, code);
   }
   // The browser check of the language page types this number, and twice

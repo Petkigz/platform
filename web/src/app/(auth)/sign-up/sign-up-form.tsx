@@ -7,6 +7,7 @@ import { toE164 } from '@/lib/phone';
 import { oauthRedirectUrl } from '@/lib/oauth';
 import { useT } from '@/lib/i18n/client';
 import { SIGNUP_KEY, storeSignupAgreement } from '@/lib/policy-notice';
+import { PasswordInput } from '@/components/password-input';
 
 /**
  * The box somebody ticks before an account is made. The words come from the
@@ -217,8 +218,17 @@ export function SignUpForm({ googleEnabled, agreement }: { googleEnabled: boolea
         )}
 
         <label htmlFor="password">{t('auth.password')}</label>
-        <input id="password" type="password" autoComplete="new-password" required
-               minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+        <PasswordInput
+          id="password"
+          ariaLabel={t('auth.password')}
+          autoComplete="new-password"
+          required
+          minLength={8}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          showPasswordLabel={t('auth.showPassword')}
+          hidePasswordLabel={t('auth.hidePassword')}
+        />
         <p className="muted" style={{ fontSize: '0.8rem' }}>
           {t('auth.passwordNote')}
         </p>

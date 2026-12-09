@@ -124,6 +124,8 @@ export const en = {
   'auth.signInLede': 'Welcome back.',
   'auth.email': 'Email',
   'auth.password': 'Password',
+  'auth.showPassword': 'Show password',
+  'auth.hidePassword': 'Hide password',
   'auth.mobile': 'Mobile number',
   'auth.countryCode': 'Country code',
   'auth.otpCode': 'Text message code',

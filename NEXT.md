@@ -24,9 +24,27 @@ permits direct Auth API updates without reauthentication, so this is local app
 protection, not provider-wide enforcement. Those decisions and their test evidence remain in
 the implementation history below.
 
-This follow-up adds the **candidate**, not hosted-applied migration
-`20261281180000_payment_dispute_chargeback_ledger.sql`. It records a separately
-provider-confirmed chargeback through a finance/platform-admin-only writer;
+The latest local **candidate**, not hosted-applied, migration is
+`20261281182000_owner_governance_staff_boundaries.sql`. Manual `instructor`
+grants now require `platform_admin` or `governance_admin`; the teaching-application
+decision flow is unchanged, and support/finance retain every other existing
+ordinary-role grant. Authenticated direct writes to role-assignment rows are
+removed so the audited RPCs are the write path. Direct authenticated INSERT,
+UPDATE and DELETE on appeal rows are also revoked: appellants file through the
+existing audited appeal RPC, and staff decisions go through `decide_appeal()`.
+Only platform/governance admins can read the staff appeals queue or successfully
+decide through its RPC; support and finance get no queue access, including when
+assigned an appeal. Appellants retain access to their own filing. The `/admin/appeals` page,
+POST route and console link follow the same boundary.
+
+The previous local candidate,
+`20261281181000_plan_catalogue_owner_boundary.sql`, makes subscription plans,
+plan versions, entitlements, plan-version prices and feature-tier rules writable
+only by `platform_admin`; the feature-tier rule readers are privileged-staff-only,
+matching the table's staff-read policy. Product prices remain on their existing
+privileged-staff path. The new page and API gates also require `platform_admin`.
+Earlier local candidate `20261281180000_payment_dispute_chargeback_ledger.sql`
+records a separately provider-confirmed chargeback through a finance/platform-admin-only writer;
 `lost` alone is not a financial movement. The writer requires a settled credit
 capture and references to the external event/evidence, and checks chargebacks
 against the original capture and remaining value after completed and pending
@@ -905,7 +923,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 387 migrations and 191 suites.** The full current local DB run passed 2,919/2,919 across 191 suites with candidate `20261281180000_payment_dispute_chargeback_ledger.sql`; the selected dispute, payer-statement, API-privilege and staff-attention suites passed 45/45. The full web suite passed 3,153/3,153. Typecheck, lint, `npm run check:repo`, `git diff --check`, the PostgREST schema-snapshot check and production build passed; the modeled-grants check matched 1,242 privileges with and without platform defaults, and `npm audit --audit-level=moderate` found zero vulnerabilities. The billing-route smoke passed against synthetic services only. The five local-only migrations 76000–80000 have not been applied to a hosted project; the candidate is not a provider integration and records no real payment by itself. The committed migration `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Read-only ACL counts and local PGlite tests do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
+Verification: **The current tree has 389 migrations and 191 DB suites.** The full local PGlite run passed **2,924/2,924** across 191 suites in 26m07s; after adding the finance-side ordinary-role regression, the focused `roles` suite passed 19/19. The full web suite passed **3,169/3,169** across 35 suites. Typecheck, lint, production build, `npm run check:repo` and `git diff --check` pass. `node scripts/platform-grants-check.mjs` found the same 1,236 effective API-role privileges with and without hosted platform defaults. The pinned 387-migration workflow tests pass 14/14 and safely refuse the newer 389-file tree rather than applying only their older five migrations. Both latest migrations are local candidates, not hosted-applied; the committed `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Local PGlite/ACL checks do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No hosted flags, provider settings, production data or deployments changed; local test-harness toggles were restored.
 
 ## Today's sentence
 

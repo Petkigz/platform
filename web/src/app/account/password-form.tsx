@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useT } from '@/lib/i18n/client';
+import { PasswordInput } from '@/components/password-input';
 
 /**
  * The password-change form. The route verifies an ordinary account's current
@@ -65,40 +66,46 @@ export function PasswordForm({ requireCurrentPassword }: { requireCurrentPasswor
       {requireCurrentPassword && (
         <>
           <label htmlFor="current-password">{t('auth.password')}</label>
-          <input
+          <PasswordInput
             id="current-password"
-            type="password"
+            ariaLabel={t('auth.password')}
             autoComplete="current-password"
             maxLength={1024}
             required
             value={currentPassword}
             onChange={(event) => setCurrentPassword(event.target.value)}
             disabled={busy}
+            showPasswordLabel={t('auth.showPassword')}
+            hidePasswordLabel={t('auth.hidePassword')}
           />
           <Link href="/forgot-password">{t('auth.forgot')}</Link>
         </>
       )}
       <label htmlFor="new-password">{t('auth.newPassword')}</label>
-      <input
+      <PasswordInput
         id="new-password"
-        type="password"
+        ariaLabel={t('auth.newPassword')}
         autoComplete="new-password"
         maxLength={1024}
         required
         value={password}
         onChange={(event) => setPassword(event.target.value)}
         disabled={busy}
+        showPasswordLabel={t('auth.showPassword')}
+        hidePasswordLabel={t('auth.hidePassword')}
       />
       <label htmlFor="confirm-password">{t('auth.confirmPassword')}</label>
-      <input
+      <PasswordInput
         id="confirm-password"
-        type="password"
+        ariaLabel={t('auth.confirmPassword')}
         autoComplete="new-password"
         maxLength={1024}
         required
         value={confirmation}
         onChange={(event) => setConfirmation(event.target.value)}
         disabled={busy}
+        showPasswordLabel={t('auth.showPassword')}
+        hidePasswordLabel={t('auth.hidePassword')}
       />
       {error && <div className="notice error" role="alert">{error}</div>}
       <button type="submit" className="btn" disabled={busy}>

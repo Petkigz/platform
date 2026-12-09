@@ -130,6 +130,14 @@ export async function run(ctx) {
   const decidedAppeal = (who, appealId, outcome, summary) =>
     asActor(who, 'select public.decide_appeal($1,$2,$3)', [appealId, outcome, summary]);
 
+  async function staffWith(code) {
+    const userId = await newUser(`gov-boundary-${code}-${crypto.randomUUID().slice(0, 6)}@example.com`);
+    await newProfile(userId, code);
+    await asActor(admin, 'select public.assign_role($1,$2,$3)',
+      [userId, code, `Assign ${code} for governance boundary test`]);
+    return userId;
+  }
+
   // -------------------------------------------------------------------
   // Reporting
   // -------------------------------------------------------------------
@@ -390,6 +398,59 @@ export async function run(ctx) {
       assert(row.status === 'submitted', `status was ${row.status}`);
       assert(row.related_decision_id === r.decision, 'appeal points at the wrong decision');
     });
+  });
+
+  await test('only platform and governance staff can read or decide the staff appeal queue', async () => {
+    const r = await rejectedVersion();
+    const appealId = (await filedAppeal(teacher, r.decision,
+      'The citation is in footnote two.')).rows[0].id;
+    const support = await staffWith('support_agent');
+    const finance = await staffWith('finance_admin');
+    const governance = await staffWith('governance_admin');
+
+    const visible = async (actor) => (await asActor(actor,
+      'select count(*)::int n from public.governance_appeals where id = $1', [appealId])).rows[0].n;
+
+    // An assignment is not an authority grant. This closes the old assigned_to
+    // read clause for both support and finance, as well as the broad is_privileged clause.
+    await q('update public.governance_appeals set assigned_to = $1 where id = $2',
+      [support, appealId]);
+    assert(await visible(support) === 0, 'support read an appeal assigned to them');
+    await rejects(() => decidedAppeal(support, appealId, 'upheld', 'Support decision'),
+      /only the platform admin or governance admin may decide appeals/i);
+
+    await q('update public.governance_appeals set assigned_to = $1 where id = $2',
+      [finance, appealId]);
+    assert(await visible(finance) === 0, 'finance read an appeal assigned to them');
+    await rejects(() => decidedAppeal(finance, appealId, 'upheld', 'Finance decision'),
+      /only the platform admin or governance admin may decide appeals/i);
+
+    assert(await visible(admin) === 1, 'the platform admin cannot read the staff appeal queue');
+    assert(await visible(governance) === 1, 'governance cannot read the staff appeal queue');
+
+    const rights = await scalar(
+      `select has_table_privilege('authenticated', 'public.governance_appeals', 'select') as can_read,
+              has_table_privilege('authenticated', 'public.governance_appeals', 'insert') as can_insert,
+              has_table_privilege('authenticated', 'public.governance_appeals', 'update') as can_update,
+              has_table_privilege('authenticated', 'public.governance_appeals', 'delete') as can_delete`);
+    assert(rights.can_read, 'the appeal table lost SELECT needed for appellant RLS reads');
+    assert(!rights.can_insert && !rights.can_update && !rights.can_delete,
+      'direct appeal DML would bypass the filing/decision RPCs or audit trail');
+    await rejects(() => asActor(governance,
+      `insert into public.governance_appeals (related_decision_id, submitted_by, appeal_reason)
+       select related_decision_id, $1, 'Direct insert bypass'
+         from public.governance_appeals where id = $2`, [governance, appealId]),
+    /permission denied/i);
+    await rejects(() => asActor(governance,
+      `update public.governance_appeals set status = 'upheld' where id = $1`, [appealId]),
+    /permission denied/i);
+    await rejects(() => asActor(governance,
+      `delete from public.governance_appeals where id = $1`, [appealId]),
+    /permission denied/i);
+
+    await decidedAppeal(governance, appealId, 'upheld', 'The rejection stands.');
+    const row = await scalar('select status from public.governance_appeals where id = $1', [appealId]);
+    assert(row.status === 'upheld', `governance decision was not recorded: ${row.status}`);
   });
 
   await test('someone who is not the author cannot appeal', async () => {

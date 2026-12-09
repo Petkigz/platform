@@ -374,8 +374,13 @@ export async function decideAppeal(
   });
   if (error) {
     const msg = error.message.toLowerCase();
-    if (msg.includes('only staff may decide')) {
-      return { ok: false, status: 403, error: 'Only staff can decide an appeal.' };
+    if (msg.includes('only the platform admin or governance admin may decide appeals')
+        || msg.includes('only staff may decide')) {
+      return {
+        ok: false,
+        status: 403,
+        error: 'Only the platform admin or governance admin can decide appeals.',
+      };
     }
     if (msg.includes('your own decision')) {
       return {

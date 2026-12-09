@@ -22,10 +22,11 @@ control.
 | **Scholar** (reviewer) | `/review` | Apply to review, record qualifications, review what they are assigned, declare conflicts | Review without a verified qualification in the subject; assign themselves work; check somebody else's credential | `is_authorised_reviewer()`, `verify_reviewer_qualification()`, `cra_write` (staff only) |
 | **Institution administrator** *(2026-10-26)* | `/institution` | Brand their institution, claim its domain, create and revoke its API keys, read a report of its own counts, appoint another administrator inside it | Appoint a teacher, publish a course, see a learner's name or a row per person, buy seats, move money, hold any platform staff power | `is_institution_admin()`, `institution_report_data()` (counts only), `can_appoint_teacher()` (does not consult this at all) |
 | **Institution member** *(2026-10-26)* | `/institution` | Read the institution's name and its report, leave it | See the domain tokens, the key list or the branding fields | `my_institution()` returns domains and keys only to an administrator |
-| **Governance staff** | `/admin` |  Check a reviewer's person, grant and withdraw review scopes, hear conflicts, run the reviewer register, record that a check on a teacher happened, work the incident register, read the policy register | Decide a credential (the owner, or a convened board), publish content themselves, publish a policy, change money | `record_reviewer_qualification()`, `set_reviewer_authorization()`, RLS on the register |
-| **Support agent** | `/admin/support` | Read and answer support cases, triage reports and appeals | See passwords, change a payment, manage plans or promotions, appoint a teacher | `is_privileged()` plus the money-family policies that exclude support |
-| **Finance staff** | `/admin/orders` | Adjust orders, reconcile payments, see the money report, manage refunds, work the payout queue, set the refund hold | Publish courses, decide credentials, create promotions | `add_order_adjustment()`, `is_finance()` predicates |
+| **Governance staff** | `/admin` | Check a reviewer's person, grant and withdraw review scopes, hear conflicts, run the reviewer register, decide teaching applications, make manual instructor appointments, read and decide staff appeals, record that a check on a teacher happened, work the incident register, read the policy register | Decide a credential (the owner, or a convened board), publish content themselves, publish a policy, change money, manage subscription plans or prices | `can_appoint_teacher()` and `decide_teaching_application()`, the instructor branch of `assign_role()`, the `governance_appeals` read policy and `decide_appeal()`; plan catalogue requires `platform_admin` |
+| **Support agent** | `/admin/support` | Read and answer support cases, triage reports, grant ordinary roles other than a manual `instructor` appointment | Read or decide staff appeals, manually grant `instructor`, see passwords, change a payment, manage plans or promotions | `is_privileged()` for general support and ordinary-role work; `assign_role()` reserves manual instructor grants for platform/governance; appeal RLS and RPC exclude support |
+| **Finance staff** | `/admin/orders` | Adjust orders, reconcile payments, see the money report, manage refunds, work the payout queue, set the refund hold, grant ordinary roles other than a manual `instructor` appointment | Read or decide staff appeals, manually grant `instructor`, publish courses, decide credentials, create promotions, manage subscription plans or prices | `add_order_adjustment()`, `is_finance()` predicates; `assign_role()` reserves manual instructor grants for platform/governance; appeal RLS and RPC exclude finance; plan catalogue requires `platform_admin` |
 | **Platform owner** | `/admin` | Everything: flags, roles, plans and prices, promotions, credentials, publish a policy version with its date and a written reason, record a screening check against any teacher, merchants and keys in the deployment's environment (never in a screen), open an institution and name its first administrator | Nothing is above them; the record in `DECISIONS.md` is what constrains the use of that power | `platform_admin` in `has_role()`, owner-only triggers |
+
 
 ## The three boundaries that were leaks
 
@@ -67,6 +68,25 @@ control.
    the learner page for everybody else — so the one staff member who most needs a
    "what is waiting" list was shown a catalogue. Both are staff, and both now
    land in the console, filtered to their own queues and their own links.
+
+6. **Manual instructor grants and the staff appeals queue have narrower owners
+   (confirmed 2026-10-15).** The existing teaching-application flow remains the
+   route an applicant uses: only the platform or governance admin can decide it,
+   and approval grants `instructor` in the same transaction. A manual
+   `assign_role(..., 'instructor', ...)` grant is also limited to those two roles.
+   The older staff-wide rule for other ordinary-role grants is unchanged: support
+   and finance may still grant them, just not `instructor`. The `/admin/roles`
+   form reflects this, while the database RPC is the authority.
+
+   The staff appeals queue is readable and decidable only by `platform_admin` and
+   `governance_admin`. Support and finance cannot read appeals through the table,
+   including one assigned to them, and the `decide_appeal()` RPC denies their
+   attempts. An appellant may still read their own filing; that is not access to
+   the staff queue. Decisions
+   use the existing RPC, preserving the reviewer's independence check and audit;
+   direct authenticated appeal INSERT, UPDATE and DELETE are revoked so filing
+   and decisions cannot bypass their audited RPCs. `/admin/appeals` is grouped
+   with publication work, not shared moderation links.
 
 ## What is deliberately not done yet
 

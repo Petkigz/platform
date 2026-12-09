@@ -526,6 +526,34 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--green-500);
 }
 
+/* Password visibility is an explicit action, not an unlabeled eye icon. Keep
+   the button next to its field, with a phone-sized target and room for longer
+   translated labels to wrap rather than widen the page. */
+.password-field { display: flex; align-items: stretch; gap: 0.5rem; min-width: 0; }
+.password-field > input { flex: 1 1 0; width: 0; min-width: 0; }
+.password-visibility {
+  flex: 0 1 auto;
+  max-width: 48%;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--green-800);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.password-visibility:hover { background: var(--green-50); border-color: var(--green-100); }
+.password-visibility:disabled { opacity: 0.55; cursor: not-allowed; }
+
 .row { display: flex; gap: 0.5rem; }
 .row > :first-child { flex: 0 0 6.5rem; }
 

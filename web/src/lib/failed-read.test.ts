@@ -108,9 +108,10 @@ test('what is still open on the staff and teaching pages is counted, so it can o
     }
   }
   // A gate that drops its error fails closed: the page says "not allowed".
-  // That is wrong about why, and safe. The others are reads of a list or a
-  // row on a staff or teaching page and are the ones still to look at.
-  assert.equal(gates, 31);
+  // That is wrong about why, and safe. The roles and appeals screens now ask
+  // the more specific platform/governance questions, and those added checks are
+  // counted here too. The others are list/row reads still to look at.
+  assert.equal(gates, 33);
   // Four more were removed from `/teach/[courseId]/live` when the class list,
   // time zone, recording-presence and room-setting reads began surfacing an
   // unread state instead of silently drawing empty data.

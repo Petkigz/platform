@@ -26,6 +26,22 @@ export async function run(ctx) {
     }
   }
 
+  async function staffWithRole(code) {
+    const userId = await newUser(`plans-${code}@example.com`);
+    await newProfile(userId, `Plans ${code}`);
+    await grantRole(userId, code, admin);
+    return userId;
+  }
+
+  const support = await staffWithRole('support_agent');
+  const finance = await staffWithRole('finance_admin');
+  const governance = await staffWithRole('governance_admin');
+  const nonOwnerStaff = [
+    ['support', support],
+    ['finance', finance],
+    ['governance', governance],
+  ];
+
   async function makePlan(code='family-monthly', { tier = 'basic' } = {}) {
     return (await asActor(admin, 'select public.create_plan($1,$2,$3,$4) id',
       [code, 'Family monthly', 'Household access', tier])).rows[0].id;
@@ -37,7 +53,7 @@ export async function run(ctx) {
       [planId, 4, 2, interval, 'Initial terms'])).rows[0].id;
   }
 
-  await test('only privileged staff may create a plan', async () => {
+  await test('a platform admin can create a plan and a learner cannot', async () => {
     await rejects(
       () => asActor(stranger, "select public.create_plan('stranger-plan','X',null)"),
       /only platform staff may create a plan/i,
@@ -47,6 +63,73 @@ export async function run(ctx) {
     assert(row.code === 'family-monthly');
     assert(row.name === 'Family monthly');
     assert(row.status === 'draft', 'a new plan must not be on sale');
+  });
+
+  await test('plan administration is owner-only at RPC and direct-table boundaries', async () => {
+    const plan = await makePlan('owner-only-boundary');
+    const version = await makeVersion(plan);
+    const subject = (await q("select id from public.subject_areas where code='quran' limit 1")).rows[0].id;
+    const entitlement = (await asActor(admin,
+      "select public.add_plan_entitlement($1,'catalogue',$2,null,null) id", [version, subject])).rows[0].id;
+    const price = (await asActor(admin,
+      "select public.set_plan_price($1,15000,'UGX',null) id", [version])).rows[0].id;
+
+    for (const [role, actor] of nonOwnerStaff) {
+      await rejects(() => asActor(actor,
+        'select public.create_plan($1,$2,$3)', [`${role}-cannot-create-plan`, 'No access', null]),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        "select public.create_plan_version($1,0,1,'month',null)", [plan]),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        "select public.add_plan_entitlement($1,'catalogue',$2,null,null)", [version, subject]),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        "select public.set_plan_price($1,20000,'UGX',null)", [version]),
+      /only the platform admin may manage subscription (?:plans|plan prices)/i);
+      await rejects(() => asActor(actor,
+        'select public.activate_plan_version($1)', [version]),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        'select public.set_plan_tier($1,$2)', [plan, 'plus']),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        'select public.remove_plan_entitlement($1)', [entitlement]),
+      /only the platform admin may manage subscription plans/i);
+      await rejects(() => asActor(actor,
+        'select public.set_feature_tier_requirement($1,$2)', ['offline_downloads', 'plus']),
+      /only the platform admin may manage subscription plans/i);
+    }
+
+    await rejects(() => asActor(support,
+      `insert into public.plans (code, name, status)
+       values ('direct-support-plan', 'No access', 'draft')`),
+    /only the platform admin may manage subscription plans/i);
+    await rejects(() => asActor(support,
+      `insert into public.prices
+         (plan_version_id, amount_minor, currency_code, billing_interval, market, status)
+       values ($1, 20000, 'UGX', 'month', 'UG', 'active')`, [version]),
+    /only the platform admin may manage subscription plan prices/i);
+    const directUpdate = await asActor(support,
+      'update public.plans set tier = $2 where id = $1 returning id', [plan, 'plus']);
+    assert(directUpdate.rows.length === 0, 'support changed a plan through direct table access');
+    const directPriceUpdate = await asActor(support,
+      'update public.prices set amount_minor = 20000 where id = $1 returning id', [price]);
+    assert(directPriceUpdate.rows.length === 0, 'support changed a plan price through direct table access');
+
+    const state = (await q(`select p.tier, p.status, pv.status as version_status,
+        (select count(*)::int from public.plan_entitlements where plan_version_id = pv.id) as entitlements,
+        (select count(*)::int from public.prices where plan_version_id = pv.id and status = 'active') as active_prices,
+        (select max(amount_minor)::int from public.prices where plan_version_id = pv.id and status = 'active') as active_price_amount
+      from public.plans p join public.plan_versions pv on pv.plan_id = p.id where pv.id = $1`, [version])).rows[0];
+    assert(state.tier === 'basic', 'a refused tier change modified the plan');
+    assert(state.status === 'draft', 'a refused activation changed the plan');
+    assert(state.version_status === 'draft', 'a refused activation changed the plan version');
+    assert(state.entitlements === 1, 'a refused entitlement was written or removed');
+    assert(state.active_prices === 1, 'a refused repricing changed the active price');
+    assert(state.active_price_amount === 15000, 'a refused direct price edit changed the active price');
+    assert((await q('select count(*)::int n from public.plans where code like $1', ['%-cannot-create-plan'])).rows[0].n === 0,
+      'a refused plan creation wrote a plan');
   });
 
   await test('plan codes and names are validated', async () => {

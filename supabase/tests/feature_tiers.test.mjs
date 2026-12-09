@@ -32,8 +32,8 @@ export async function run(ctx) {
     return r;
   }
 
-  const requires = (code) =>
-    q('select public.plan_feature_requires_tier($1) t', [code]).then((r) => r.rows[0].t);
+  const requires = (code, who = admin) =>
+    asActor(who, 'select public.plan_feature_requires_tier($1) t', [code]).then((r) => r.rows[0].t);
 
   const setRule = (who, code, tier) =>
     asActor(who, 'select public.set_feature_tier_requirement($1,$2) r', [code, tier])
@@ -81,6 +81,13 @@ export async function run(ctx) {
     const someoneWhoTeaches = await teacher();
     await rejects(() => setRule(someoneWhoTeaches, 'offline_downloads', 'basic'),
       /only platform staff/);
+  });
+
+  await test('the tier-rule RPC readers obey the staff-only table boundary', async () => {
+    await rejects(() => requires('offline_downloads', stranger),
+      /only platform staff may read plan feature tiers/i);
+    await rejects(() => rules(stranger),
+      /only platform staff may read plan feature tiers/i);
   });
 
   await test('a typo cannot quietly restrict a code no plan carries', async () => {

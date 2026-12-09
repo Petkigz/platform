@@ -8,7 +8,7 @@ import { DecideAppealForm } from './decide-form';
 export const dynamic = 'force-dynamic';
 
 /**
- * Appeals waiting on a decision.
+ * The staff appeal queue, readable only by the platform and governance admins.
  *
  * This queue is the reason the scholarly gate is defensible rather than merely
  * strict. Without it a reviewer's word is final and unreviewable, which puts a
@@ -30,8 +30,15 @@ export default async function AdminAppealsPage() {
 
   if (!user) redirect('/sign-in?next=/admin/appeals');
 
-  const { data: privileged } = await supabase.rpc('is_privileged', { p_user_id: user.id });
-  if (privileged !== true) redirect('/');
+  const { data: platformAdmin } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'platform_admin',
+  });
+  const { data: governanceAdmin } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'governance_admin',
+  });
+  if (platformAdmin !== true && governanceAdmin !== true) redirect('/');
 
   const appeals = await fetchAppealQueue(supabase);
 

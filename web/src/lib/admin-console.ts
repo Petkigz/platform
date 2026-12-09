@@ -205,6 +205,11 @@ export const CONSOLE_LINKS = {
       note: 'console.nReviewers',
     },
     {
+      href: '/admin/appeals',
+      label: 'staff.lAppeals',
+      note: 'console.nAppeals',
+    },
+    {
       href: '/admin/screenings',
       label: 'staff.lScreenings',
       note: 'console.nScreenings',
@@ -300,11 +305,6 @@ export const CONSOLE_LINKS = {
       note: 'console.nMessages',
     },
     {
-      href: '/admin/plans',
-      label: 'staff.lPlans',
-      note: 'console.nPlans',
-    },
-    {
       href: '/admin/panels',
       label: 'staff.lPanels',
       note: 'console.nPanels',
@@ -340,14 +340,16 @@ export const CONSOLE_LINKS = {
       note: 'console.nGuardians',
     },
     {
-      href: '/admin/appeals',
-      label: 'staff.lAppeals',
-      note: 'console.nAppeals',
-    },
-    {
       href: '/admin/roles',
       label: 'tq.roles',
       note: 'console.nRoles',
+    },
+  ],
+  owner: [
+    {
+      href: '/admin/plans',
+      label: 'staff.lPlans',
+      note: 'console.nPlans',
     },
   ],
 } as const satisfies Record<string, readonly ConsoleLink[]>;

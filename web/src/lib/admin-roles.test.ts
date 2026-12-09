@@ -15,6 +15,16 @@ test('the roles page searches the account directory so first-time role holders c
   assert.match(ROLES_PAGE, /directorySummary\(directory, 'account'\)/u);
 });
 
+test('manual instructor grants are limited in the role choices to platform or governance admins', () => {
+  assert.match(ROLES_PAGE, /p_role_code:\s*'governance_admin'/u);
+  assert.match(ROLES_PAGE, /const canAppointInstructor = canAppointPrivileged \|\| governanceAdmin === true/u);
+  assert.match(ROLES_PAGE, /role\.code !== 'instructor' \|\| canAppointInstructor/u);
+  // An ordinary staff member may still revoke an instructor role already held.
+  assert.match(ROLES_PAGE, /held\.includes\('instructor'\)/u);
+  // The separate teaching-application workflow remains explicitly present.
+  assert.match(ROLES_PAGE, /teaching applications still use\s+their existing owner\/governance decision flow/u);
+});
+
 test('the first-role form submits through the audited role API with a required reason for privileged roles', () => {
   assert.match(GRANT_FORM, /action:\s*'assign'/u);
   assert.match(GRANT_FORM, /userId,/u);

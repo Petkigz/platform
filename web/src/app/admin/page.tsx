@@ -371,6 +371,7 @@ export default async function AdminPage() {
         <div {...boardMark} data-staff-switchboard>
           <h2 style={{ marginTop: '2.5rem' }}>{tb('switch.title')}</h2>
           <p className="lede">{tb('switch.lede')}</p>
+          {CONSOLE_LINKS.owner.map(linkLine)}
 
           <RevenueShareForm currentPercent={revenueSharePercent} shownPercent={nb(revenueSharePercent)} words={shareWords} />
 

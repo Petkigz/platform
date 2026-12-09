@@ -11,8 +11,11 @@ export default async function AdminPlansPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/sign-in?next=/admin/plans');
-  const { data: privileged } = await supabase.rpc('is_privileged', { p_user_id: user.id });
-  if (privileged !== true) redirect('/');
+  const { data: owner } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'platform_admin',
+  });
+  if (owner !== true) redirect('/admin');
 
   const [plansResult, subjectsResult, featureResult, rulesResult] = await Promise.all([
     supabase

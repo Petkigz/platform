@@ -83,6 +83,58 @@ export async function run(ctx) {
       `roles are [${roles.join(', ')}]; instructor was not granted`);
   });
 
+  await test('only platform or governance may manually grant instructor; other ordinary grants stay staff-wide', async () => {
+    const support = await newPerson('role-instructor-support@example.com', 'Support');
+    const finance = await newPerson('role-instructor-finance@example.com', 'Finance');
+    const governance = await newPerson('role-instructor-governance@example.com', 'Governance');
+    const supportTarget = await newPerson('role-instructor-support-target@example.com', 'Support Target');
+    const financeTarget = await newPerson('role-instructor-finance-target@example.com', 'Finance Target');
+    const governanceTarget = await newPerson('role-instructor-governance-target@example.com', 'Governance Target');
+    const financeOrdinaryTarget = await newPerson('role-finance-billing-target@example.com', 'Finance Billing Target');
+
+    await assign(admin, support, 'support_agent', 'Support duty');
+    await assign(admin, finance, 'finance_admin', 'Finance duty');
+    await assign(admin, governance, 'governance_admin', 'Governance duty');
+
+    await rejects(() => assign(support, supportTarget, 'instructor', 'Manual appointment'),
+      /only the platform admin or governance admin may grant the instructor role/i);
+    await rejects(() => assign(finance, financeTarget, 'instructor', 'Manual appointment'),
+      /only the platform admin or governance admin may grant the instructor role/i);
+    assert(!(await activeRoles(supportTarget)).includes('instructor'));
+    assert(!(await activeRoles(financeTarget)).includes('instructor'));
+
+    // The exception is only for manual instructor grants. Support and finance
+    // retain their existing authority over every other ordinary role.
+    await assign(support, supportTarget, 'billing_manager', 'Family billing access');
+    assert((await activeRoles(supportTarget)).includes('billing_manager'));
+    await assign(finance, financeOrdinaryTarget, 'billing_manager', 'Family billing access');
+    assert((await activeRoles(financeOrdinaryTarget)).includes('billing_manager'));
+
+    // The teaching-application gate's existing owner/governance appointment
+    // authority is mirrored for the manual instructor path.
+    await assign(governance, governanceTarget, 'instructor', 'Governance appointment');
+    assert((await activeRoles(governanceTarget)).includes('instructor'));
+  });
+
+  await test('authenticated users cannot write role rows directly; reads remain available', async () => {
+    const person = await newPerson('role-direct-write@example.com', 'RPC Only');
+    await assign(admin, person, 'instructor', 'Existing audited path');
+
+    const rights = await scalar(
+      `select has_table_privilege('authenticated', 'public.user_role_assignments', 'select') as can_read,
+              has_table_privilege('authenticated', 'public.user_role_assignments', 'insert') as can_insert,
+              has_table_privilege('authenticated', 'public.user_role_assignments', 'update') as can_update,
+              has_table_privilege('authenticated', 'public.user_role_assignments', 'delete') as can_delete`);
+    assert(rights.can_read, 'the staff roster lost its SELECT grant');
+    assert(!rights.can_insert && !rights.can_update && !rights.can_delete,
+      'authenticated table DML would bypass the audited role RPCs');
+
+    await rejects(() => asActor(admin,
+      `insert into public.user_role_assignments (user_id, role_id, assigned_by)
+       select $1, id, $2 from public.roles where code = 'instructor'`, [person, admin]),
+    /permission denied/i);
+  });
+
   await test('granting the same role twice is a no-op, not a collision', async () => {
     const person = await newPerson('role-teach2@example.com', 'Repeat Teacher');
 

@@ -29,6 +29,10 @@ import {
 } from './hosted-migration-dry-run.mjs';
 
 const names = localMigrations();
+// This protected runner remains pinned to its reviewed 387-version target even
+// after newer local candidates are added. The current tree must therefore fail
+// its preflight rather than silently extending the older hosted rollout.
+const reviewedNames = names.slice(0, TOTAL_COUNT);
 const history = (files) => files.map((file) => {
   const match = file.match(/^(\d{14})_(.+)\.sql$/);
   return { version: match[1], name: match[2] };
@@ -68,7 +72,7 @@ function fakePlan({
   dryOutput,
   applyResult = { code: 0, output: '' },
   initialFiles = names.slice(0, APPLIED_COUNT),
-  postApplyFiles = names,
+  postApplyFiles = reviewedNames,
   initialTranscode = 'false',
   initialState = {},
   enableResult = { ok: true },
@@ -124,9 +128,10 @@ function fakePlan({
 }
 
 test('the pinned hosted 382-prefix and five pending migration bytes are exact', () => {
-  assert.equal(names.length, TOTAL_COUNT);
-  assert.equal(names[APPLIED_COUNT - 1], '20261281175000_api_routine_execute_boundaries.sql');
-  assert.deepEqual(names.slice(APPLIED_COUNT), PENDING);
+  assert.ok(names.length >= TOTAL_COUNT, 'the repository is missing part of the reviewed chain');
+  assert.equal(reviewedNames.length, TOTAL_COUNT);
+  assert.equal(reviewedNames[APPLIED_COUNT - 1], '20261281175000_api_routine_execute_boundaries.sql');
+  assert.deepEqual(reviewedNames.slice(APPLIED_COUNT), PENDING);
   assert.deepEqual(PENDING, [
     '20261281176000_signed_in_free_media_previews.sql',
     '20261281177000_notification_email_launch_scope.sql',
@@ -134,12 +139,14 @@ test('the pinned hosted 382-prefix and five pending migration bytes are exact', 
     '20261281179000_api_role_context_compatibility.sql',
     '20261281180000_payment_dispute_chargeback_ledger.sql',
   ]);
-  assert.equal(names.at(-1), '20261281180000_payment_dispute_chargeback_ledger.sql');
-  assert.equal(chainHash(names.slice(0, APPLIED_COUNT)), APPLIED_HASH);
-  assert.equal(chainHash(names.slice(APPLIED_COUNT)), PENDING_HASH);
-  assert.equal(localChainProblem(names), null);
-  assert.match(localChainProblem([...names, '20261281180000_unreviewed.sql']), /exactly 387/);
-  assert.match(localChainProblem(names, (part) => part.length === APPLIED_COUNT ? APPLIED_HASH : 'tampered'), /reviewed bytes/);
+  assert.equal(reviewedNames.at(-1), '20261281180000_payment_dispute_chargeback_ledger.sql');
+  assert.equal(chainHash(reviewedNames.slice(0, APPLIED_COUNT)), APPLIED_HASH);
+  assert.equal(chainHash(reviewedNames.slice(APPLIED_COUNT)), PENDING_HASH);
+  assert.equal(localChainProblem(reviewedNames), null);
+  assert.match(localChainProblem(names), /exactly 387/,
+    'the older guarded rollout must refuse a tree with later local candidates');
+  assert.match(localChainProblem([...reviewedNames, '20261281180000_unreviewed.sql']), /exactly 387/);
+  assert.match(localChainProblem(reviewedNames, (part) => part.length === APPLIED_COUNT ? APPLIED_HASH : 'tampered'), /reviewed bytes/);
 });
 
 test('every pending migration is safe to rehearse in one rollback transaction', () => {
@@ -157,7 +164,7 @@ function readMigration(name) {
 }
 
 test('the PGlite schema/grant/routine/policy fingerprints are pinned before and after 387', async () => {
-  const expected = await testedSnapshots(names);
+  const expected = await testedSnapshots(reviewedNames);
   assert.equal(snapshotFingerprint(expected.before), REFERENCE_BEFORE_HASH);
   assert.equal(snapshotFingerprint(expected.after), REFERENCE_AFTER_HASH);
   assert.notEqual(snapshotFingerprint(expected.before), snapshotFingerprint(expected.after));
@@ -275,7 +282,7 @@ test('an exact 382 baseline rehearses, dry-runs and applies the five files, then
 });
 
 test('an already-applied exact chain can enable the switch without replaying migrations', async () => {
-  const fake = fakePlan({ initialFiles: names });
+  const fake = fakePlan({ initialFiles: reviewedNames });
   const result = await fake.run();
   assert.equal(result.ok, true, result.message);
   assert.deepEqual(fake.cliCalls, []);
@@ -285,7 +292,7 @@ test('an already-applied exact chain can enable the switch without replaying mig
 });
 
 test('an exact chain with the switch already enabled is read-only and idempotent', async () => {
-  const fake = fakePlan({ initialFiles: names, initialTranscode: 'true' });
+  const fake = fakePlan({ initialFiles: reviewedNames, initialTranscode: 'true' });
   const result = await fake.run();
   assert.equal(result.ok, true, result.message);
   assert.match(result.message, /already enabled/);

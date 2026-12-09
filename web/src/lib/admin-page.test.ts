@@ -115,6 +115,38 @@ test('the page says its top from the catalogue, and marks what the database wrot
   }
 });
 
+test('subscription plan administration is an owner-only dashboard and route surface', () => {
+  assert.deepEqual(CONSOLE_LINKS.owner.map((link) => link.href), ['/admin/plans']);
+  const sharedHrefs: readonly string[] = CONSOLE_LINKS.shared.map((link) => link.href);
+  assert.ok(!sharedHrefs.includes('/admin/plans'));
+  assert.ok(PAGE.includes('{CONSOLE_LINKS.owner.map(linkLine)}'));
+
+  const planPage = read('../app/admin/plans/page.tsx');
+  const planApi = read('../app/api/admin/plans/route.ts');
+  for (const source of [planPage, planApi]) {
+    assert.match(source, /supabase\.rpc\('has_role',\s*\{\s*p_user_id: user\.id,\s*p_role_code: 'platform_admin',\s*\}\)/u);
+    assert.doesNotMatch(source, /supabase\.rpc\('is_privileged'/u);
+  }
+  assert.match(planPage, /if \(owner !== true\) redirect\('\/admin'\)/u);
+  assert.match(planApi, /if \(owner !== true\) return fail\('Only the platform admin may manage plans\.', 403\)/u);
+});
+
+test('staff appeals are a platform/governance-only route and dashboard section', () => {
+  assert.ok(CONSOLE_LINKS.publication.some((link) => link.href === '/admin/appeals'));
+  const sharedHrefs: readonly string[] = CONSOLE_LINKS.shared.map((link) => link.href);
+  assert.ok(!sharedHrefs.includes('/admin/appeals'));
+
+  const appealsPage = read('../app/admin/appeals/page.tsx');
+  const appealsApi = read('../app/api/admin/appeals/route.ts');
+  for (const source of [appealsPage, appealsApi]) {
+    for (const role of ['platform_admin', 'governance_admin']) {
+      assert.match(source, new RegExp(`p_role_code: '${role}'`, 'u'));
+    }
+    assert.doesNotMatch(source, /supabase\.rpc\('is_privileged'/u);
+    assert.match(source, /platformAdmin !== true && governanceAdmin !== true/u);
+  }
+});
+
 // The second part (`console.`), 2026-11-28: the word in the navigation and the sentence beside each link.
 const NOTE_KEYS = (Object.keys(en) as (keyof typeof en)[]).filter((key) => key.startsWith('console.'));
 

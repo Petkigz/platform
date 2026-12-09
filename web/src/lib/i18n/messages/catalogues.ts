@@ -10,6 +10,7 @@ import { AUTH_WORLD } from './auth-world.ts';
 import { SHELF_AFRICA } from './shelf-africa.ts';
 import { SHELF_WORLD } from './shelf-world.ts';
 import { AUTH_RESET } from './auth-reset.ts';
+import { AUTH_VISIBILITY } from './auth-visibility.ts';
 import { DOORS } from './doors.ts';
 import { HOME_AFRICA_EAST } from './home-africa-east.ts';
 import { HOME_AFRICA_SOUTH } from './home-africa-south.ts';
@@ -840,6 +841,8 @@ export const WRITTEN: Partial<Record<LocaleCode, Partial<Messages>>> = merge(
   SHELF_WORLD,
   // The password screens: a reset link, and the new password after it.
   AUTH_RESET,
+  // The label on the shared reveal/re-hide control.
+  AUTH_VISIBILITY,
   // The two doors: the children's shelf and the adults' shelf.
   DOORS,
   // The front door itself, which used to be the one page in English.

@@ -196,17 +196,42 @@ error.
 
 ### 1.3 Apply the migrations
 
-387 files in `supabase/migrations/`, ordered by filename — the 14-digit
+389 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is the **candidate**
-`20261281180000_payment_dispute_chargeback_ledger.sql`. It records an externally
-provider-confirmed chargeback event through a finance/platform-admin-only
-writer; dispute/chargeback rows are finance/platform-admin-only, direct writes
-use audited RPCs, and support/governance cannot read chargeback ledger/reference
-rows through related tables. Shared audit metadata omits provider/evidence
-references, chargeback reason and dispute-resolution notes. The migration does
-not call a payment provider or move funds. Its focused local PGlite dispute,
-payer-statement, API-privilege and staff-attention suites passed 45/45. The web
+`20261281182000_owner_governance_staff_boundaries.sql`. It limits manual
+`instructor` grants to `platform_admin` or `governance_admin`, preserves the
+teaching-application decision flow and all other ordinary-role grant rules, and
+removes authenticated direct INSERT/UPDATE/DELETE on role assignments and
+appeal rows so filing and decisions go through audited RPCs. Staff appeal reads
+and decisions are limited to platform/governance; appellants keep their own filing,
+while support and finance cannot read the queue or decide appeals. The roles and
+appeals pages/API and `/admin` grouping follow those database checks. It has not
+been applied to any hosted project.
+
+On this 389-migration candidate tree, the full local PGlite suite passed
+2,924/2,924 across 191 suites in 26m07s; the `roles` suite passed 19/19 after
+adding the finance ordinary-role grant regression. The full web suite passed
+3,169/3,169 across 35 suites. Typecheck, lint, production build, repository
+checks and `git diff --check` passed. The platform-grants comparison found
+1,236 effective API-role privileges on both the PGlite build with Supabase
+defaults and the build without them. These are local checks only, not hosted
+PostgREST/RLS evidence.
+
+The previous local candidate,
+`20261281181000_plan_catalogue_owner_boundary.sql`, limits plan, price,
+entitlement and feature-tier writes to `platform_admin`, and limits the feature-tier
+rule readers to privileged staff; its local PGlite `plans`, `feature_tiers` and
+`products` suites passed 61/61, including the unaffected staff-only product-price
+path. It has not been applied to a hosted project. Earlier, the chargeback
+candidate `20261281180000_payment_dispute_chargeback_ledger.sql`,
+records an externally provider-confirmed chargeback event through a
+finance/platform-admin-only writer; dispute/chargeback rows are finance/platform-admin-only,
+direct writes use audited RPCs, and support/governance cannot read chargeback
+ledger/reference rows through related tables. Shared audit metadata omits
+provider/evidence references, chargeback reason and dispute-resolution notes. The
+migration does not call a payment provider or move funds. Its focused local PGlite
+dispute, payer-statement, API-privilege and staff-attention suites passed 45/45. The web
 app now has an exact same-origin, finance/platform-admin-only `/api/admin/disputes`
 recording path and `/admin/disputes` form for a `lost` case. The operator must
 attest that the provider has already recorded the event; the SQL writer requires
@@ -261,9 +286,11 @@ schema and unchanged aggregate data. Only after that verification, it can update
 explicit deploy-only code-flag GUC, and verifies the final state again. The
 pre-secret regressions include `payment_disputes` and the real-PostgreSQL
 refund/chargeback interleaving test. Required reviewer protection must remain
-intact; this workflow is not for production. At this documentation point, no
-hosted migration or flag change has yet been confirmed by a completed protected
-run.
+intact; this workflow is not for production. Its reviewed target chain remains
+exactly 387 files; the live tree has 389. Its exact local-chain preflight
+therefore refuses the current tree before connecting. It is not a route to apply
+the two new candidates. A successor rollout needs its own reviewed runner and
+approval. No hosted migration or flag change has been made for these candidates.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while

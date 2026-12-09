@@ -67,10 +67,13 @@ test('the layout hands the reader’s own catalogue to every client component', 
 });
 
 test('the sign-in screen reads differently in every other language', () => {
-  // Four words that no language renders identically. If one of these came back
-  // in English the catalogue would look complete and read as English, which is
-  // worse than an obviously missing translation.
-  const keys = ['auth.signInTitle', 'auth.password', 'auth.noAccount', 'auth.forgot'] as const;
+  // These labels are the first words a person needs on the front door. If one
+  // came back in English the catalogue would look complete and read as English,
+  // which is worse than an obviously missing translation.
+  const keys = [
+    'auth.signInTitle', 'auth.password', 'auth.noAccount', 'auth.forgot',
+    'auth.showPassword', 'auth.hidePassword',
+  ] as const;
 
   // Asked of the files, so a language withheld from readers is still held to it.
   for (const locale of LOCALES.filter((l) => l.code !== 'en')) {

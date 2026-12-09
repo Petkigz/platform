@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { Say } from '@/components/say';
+import { PasswordInput } from '@/components/password-input';
 import { passwordCode, usernameCode } from '@/lib/child-login';
 import type { ChildLoginAge } from '@/lib/child-login-age';
 import { childLoginOutcomeOf, type ChildLoginCode } from '@/lib/child-login-outcome';
@@ -58,6 +59,8 @@ export type ChildLoginWords = {
   give: string;
   username: string;
   password: string;
+  showPasswordLabel: string;
+  hidePasswordLabel: string;
   firstPassword: string;
   confirmTwelve: string;
   making: string;
@@ -303,7 +306,16 @@ export function ChildLoginCard({
         ) : (
           <div>
             <label htmlFor={`reset-password-${learnerId}`}>{words.newPassword}</label>
-            <input id={`reset-password-${learnerId}`} type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput
+              id={`reset-password-${learnerId}`}
+              ariaLabel={words.newPassword}
+              autoComplete="new-password"
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              showPasswordLabel={words.showPasswordLabel}
+              hidePasswordLabel={words.hidePasswordLabel}
+            />
             <p className="muted">{words.resetNote}</p>
             <button type="button" className="btn" disabled={busy} onClick={() => void resetPassword()}>
               {busy ? words.checking : words.change}
@@ -380,13 +392,15 @@ export function ChildLoginCard({
             placeholder="amina.k"
           />
           <label htmlFor={`password-${learnerId}`}>{words.password}</label>
-          <input
+          <PasswordInput
             id={`password-${learnerId}`}
-            type="password"
+            ariaLabel={words.password}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
             minLength={8}
+            showPasswordLabel={words.showPasswordLabel}
+            hidePasswordLabel={words.hidePasswordLabel}
           />
           <p className="muted" style={{ fontSize: '0.85rem' }}>
             <Say text={words.firstPassword} parts={parts(null)} />

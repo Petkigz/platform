@@ -333,6 +333,24 @@ test('deciding your own appeal is a 403, not a bad form', async () => {
   }
 });
 
+test('support or finance refused by the appeal boundary gets a precise 403', async () => {
+  const { client } = stubRpc({
+    error: { message: 'only the platform admin or governance admin may decide appeals' },
+  });
+
+  const res = await decideAppeal(client, {
+    appealId: 'a-1',
+    outcome: 'upheld',
+    summary: 'Not a permitted role.',
+  });
+
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 403);
+    assert.match(res.error, /platform admin or governance admin/i);
+  }
+});
+
 test('an outcome the database does not recognise is refused', async () => {
   const { client, calls } = stubRpc();
 

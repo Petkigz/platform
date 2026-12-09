@@ -8,6 +8,7 @@ import { toE164, isE164 } from '@/lib/phone';
 import { oauthRedirectUrl } from '@/lib/oauth';
 import { useT } from '@/lib/i18n/client';
 import { signInAddress } from '@/lib/child-login';
+import { PasswordInput } from '@/components/password-input';
 
 /**
  * D3: both email+password and phone OTP.
@@ -202,13 +203,15 @@ export function SignInForm({
               onChange={(e) => setEmail(e.target.value)}
             />
             <label htmlFor="password">{t('auth.password')}</label>
-            <input
+            <PasswordInput
               id="password"
-              type="password"
+              ariaLabel={t('auth.password')}
               autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              showPasswordLabel={t('auth.showPassword')}
+              hidePasswordLabel={t('auth.hidePassword')}
             />
           </>
         ) : (

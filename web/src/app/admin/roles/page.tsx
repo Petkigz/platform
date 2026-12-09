@@ -39,15 +39,20 @@ export default async function AdminRolesPage({
   const { data: privileged } = await supabase.rpc('is_privileged', { p_user_id: user.id });
   if (privileged !== true) redirect('/');
 
-  // `assign_role()` lets any staff member appoint an ordinary role, and only the
-  // platform admin appoint a privileged one. A support agent could hand out
-  // `platform_admin` until this unit; the form below offers exactly what the
-  // function allows, so nobody is shown a choice that will be refused.
+  // `assign_role()` keeps the broad ordinary-role rule except for manual
+  // instructor appointments, which belong to the platform or governance admin.
+  // Only the platform admin may appoint a privileged role. The form offers what
+  // the function allows; the RPC remains the authority if a request is forged.
   const { data: platformAdmin } = await supabase.rpc('has_role', {
     p_user_id: user.id,
     p_role_code: 'platform_admin',
   });
+  const { data: governanceAdmin } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'governance_admin',
+  });
   const canAppointPrivileged = platformAdmin === true;
+  const canAppointInstructor = canAppointPrivileged || governanceAdmin === true;
 
   const { roles, assignments } = await fetchRoleRoster(supabase);
 
@@ -83,7 +88,9 @@ export default async function AdminRolesPage({
 
   const privilegedRoles = roles.filter((r) => r.is_privileged);
   const otherRoles = roles.filter((r) => !r.is_privileged);
-  const grantableRoles = canAppointPrivileged ? roles : otherRoles;
+  const grantableRoles = canAppointPrivileged
+    ? roles
+    : otherRoles.filter((r) => r.code !== 'instructor' || canAppointInstructor);
 
   const nameOf = (id: string) => {
     const p = profiles.get(id);
@@ -112,9 +119,10 @@ export default async function AdminRolesPage({
       {!canAppointPrivileged && (
         <p className="notice">
           The privileged roles — support, governance, finance and platform admin
-          — belong to the platform admin. You can appoint the ordinary ones:
-          teaching, guardianship and reviewing. Ask the platform admin for a
-          privileged appointment.
+          — belong to the platform admin. Manual instructor appointments belong
+          to the platform or governance admin; teaching applications still use
+          their existing owner/governance decision flow. Your other ordinary-role
+          grants follow the existing staff rule.
         </p>
       )}
 
@@ -125,7 +133,9 @@ export default async function AdminRolesPage({
         <p className="muted">
           Search active accounts by name or email, including accounts with no
           role. Grants are audited; privileged roles require a written reason
-          and are only available to the platform admin.
+          and are only available to the platform admin. A manual instructor
+          grant requires the platform or governance admin; other ordinary-role
+          grants keep the existing staff-wide rule.
         </p>
         <form method="get" className="row" style={{ gap: '0.5rem', marginBottom: '1rem' }}>
           <label className="eyebrow" htmlFor="role-account-search" style={{ alignSelf: 'center' }}>
@@ -223,17 +233,27 @@ export default async function AdminRolesPage({
           </div>
         ) : (
           <div style={{ display: 'grid', gap: '1rem' }}>
-            {holderIds.map((id) => (
-              <RoleForm
-                key={id}
-                userId={id}
-                userName={nameOf(id)}
-                roles={canAppointPrivileged ? roles : otherRoles}
-                held={assignments
-                  .filter((a) => a.user_id === id)
-                  .map((a) => a.role_code)}
-              />
-            ))}
+            {holderIds.map((id) => {
+              const held = assignments
+                .filter((a) => a.user_id === id)
+                .map((a) => a.role_code);
+              // Support/finance can still revoke an instructor assignment, but
+              // cannot select it as a new grant. Governance and the owner may do
+              // both; every other ordinary-role rule is unchanged.
+              const changeableRoles = canAppointPrivileged
+                ? roles
+                : otherRoles.filter((role) =>
+                    role.code !== 'instructor' || canAppointInstructor || held.includes('instructor'));
+              return (
+                <RoleForm
+                  key={id}
+                  userId={id}
+                  userName={nameOf(id)}
+                  roles={changeableRoles}
+                  held={held}
+                />
+              );
+            })}
           </div>
         )}
       </section>

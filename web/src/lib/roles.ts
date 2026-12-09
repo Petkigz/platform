@@ -83,6 +83,13 @@ function refusal(message: string): RoleResult {
   if (m.includes('sign in to')) {
     return { ok: false, status: 401, error: 'Sign in first.' };
   }
+  if (m.includes('only the platform admin or governance admin may grant the instructor role')) {
+    return {
+      ok: false,
+      status: 403,
+      error: 'Only the platform admin or governance admin can make a manual instructor appointment. Teaching applications still use their existing decision flow.',
+    };
+  }
   if (m.includes('only staff may')) {
     return { ok: false, status: 403, error: 'Only staff can change roles.' };
   }

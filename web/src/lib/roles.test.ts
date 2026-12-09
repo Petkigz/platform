@@ -142,6 +142,27 @@ test('a privileged role is the owner’s to give, and the refusal says so', asyn
   }
 });
 
+test('the manual instructor boundary is a 403 with the teaching-application route named', async () => {
+  const { client } = stubRpc({
+    error: {
+      message: 'only the platform admin or governance admin may grant the instructor role',
+    },
+  });
+
+  const res = await assignRole(client, {
+    userId: 'u-1',
+    roleCode: 'instructor',
+    reason: 'Manual appointment',
+  });
+
+  assert.equal(res.ok, false);
+  if (!res.ok) {
+    assert.equal(res.status, 403);
+    assert.match(res.error, /platform admin or governance admin/i);
+    assert.match(res.error, /teaching applications/i);
+  }
+});
+
 test('a missing reason for a privileged grant is explained', async () => {
   const { client } = stubRpc({
     error: { message: 'granting the privileged role platform_admin requires a written reason' },

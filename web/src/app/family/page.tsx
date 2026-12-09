@@ -363,6 +363,8 @@ async function FamilyBlock({
     give: t('family.loginGive'),
     username: t('family.loginUsername'),
     password: t('auth.password'),
+    showPasswordLabel: t('auth.showPassword'),
+    hidePasswordLabel: t('auth.hidePassword'),
     firstPassword: t('family.loginFirstPassword'),
     confirmTwelve: t('family.loginConfirmTwelve'),
     making: t('family.loginMaking'),

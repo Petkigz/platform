@@ -36,9 +36,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Sign in to decide an appeal.' }, { status: 401 });
   }
 
-  const { data: privileged } = await supabase.rpc('is_privileged', { p_user_id: user.id });
-  if (privileged !== true) {
-    return NextResponse.json({ error: 'Only staff can decide appeals.' }, { status: 403 });
+  const { data: platformAdmin } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'platform_admin',
+  });
+  const { data: governanceAdmin } = await supabase.rpc('has_role', {
+    p_user_id: user.id,
+    p_role_code: 'governance_admin',
+  });
+  if (platformAdmin !== true && governanceAdmin !== true) {
+    return NextResponse.json(
+      { error: 'Only the platform admin or governance admin can decide appeals.' },
+      { status: 403 },
+    );
   }
 
   const result = await decideAppeal(supabase, (body ?? {}) as Record<string, unknown>);

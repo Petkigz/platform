@@ -402,6 +402,8 @@ export default async function AccountPage() {
           unavailable: t('account.emailChangeUnavailable'),
           noPassword: t('account.emailChangeNoPassword'),
           currentPassword: t('account.emailChangeCurrentPassword'),
+          showPasswordLabel: t('auth.showPassword'),
+          hidePasswordLabel: t('auth.hidePassword'),
           newAddress: t('account.emailChangeNewAddress'),
           submit: t('account.emailChangeSubmit'),
           working: t('auth.working'),

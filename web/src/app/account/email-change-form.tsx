@@ -5,6 +5,7 @@ import {
   validateAccountEmailChange,
   type AccountEmailChangeAvailability,
 } from '@/lib/email-change';
+import { PasswordInput } from '@/components/password-input';
 
 /** The account page supplies its own server-rendered words. */
 export type EmailChangeFormWords = {
@@ -14,6 +15,8 @@ export type EmailChangeFormWords = {
   unavailable: string;
   noPassword: string;
   currentPassword: string;
+  showPasswordLabel: string;
+  hidePasswordLabel: string;
   newAddress: string;
   submit: string;
   working: string;
@@ -95,14 +98,16 @@ export function EmailChangeForm({
           ) : (
             <form onSubmit={submit} noValidate style={{ display: 'grid', gap: '0.65rem' }}>
               <label htmlFor="account-current-password">{words.currentPassword}</label>
-              <input
+              <PasswordInput
                 id="account-current-password"
-                type="password"
+                ariaLabel={words.currentPassword}
                 autoComplete="current-password"
                 required
                 value={currentPassword}
                 onChange={(event) => setCurrentPassword(event.target.value)}
                 disabled={busy}
+                showPasswordLabel={words.showPasswordLabel}
+                hidePasswordLabel={words.hidePasswordLabel}
               />
               <label htmlFor="account-new-sign-in-email">{words.newAddress}</label>
               <input
