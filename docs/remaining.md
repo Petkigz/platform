@@ -1889,15 +1889,17 @@ with common outcomes. The owner chose limited quiz attempts; the exact cap and
 other retry rules, questions, scoring criteria, and numeric thresholds remain
 open. The owner selected potential fallback availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
-are designed. The owner set a privacy boundary for an external translation
-provider: its retention and model-training terms must be reviewed before use,
-and learner or account data must never be sent to it. No provider is approved or
-selected; provider choice, cost, and child-safety details remain open. Whether
-unreviewed machine-translated material may affect graded results or credential
-eligibility is deferred until provider, child-safety, and age-appropriate review
-safeguards are considered. The earlier eight-to-ten-lesson recommendation is superseded by the
-owner's ten-entry target and 12-entry soft maximum; this does not approve the topic
-headings or lesson content.
+are designed. Learners under 18—including 17-year-olds in the adult-learning
+band—need guardian or teacher approval before their first machine-translation
+fallback use; continuous supervision is not required. The owner set a privacy
+boundary for an external translation provider: its retention and model-training terms must be reviewed
+before use, and learner or account data must never be sent to it. No provider is
+approved or selected; provider choice, cost, and further child-safety details
+remain open. Whether unreviewed machine-translated material may affect graded
+results or credential eligibility is deferred until provider, child-safety, and
+age-appropriate review safeguards are considered. The earlier eight-to-ten-lesson
+recommendation is superseded by the owner's ten-entry target and 12-entry soft
+maximum; this does not approve the topic headings or lesson content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2129,9 +2131,11 @@ No provider signup or production deployment is assumed complete.
   criteria, numeric thresholds and quiz attempt cap/retry details; fallback
   provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
+  guardian or teacher approval before an under-18 learner's first fallback use
+  (including 17-year-olds; continuous supervision not required); remaining
   child-safety safeguards; age-appropriate safeguards and review arrangements
-  before any band may use fallback; and the deferred assessment-use decision for
-  unreviewed machine translation; the intended
+  before any band may use fallback; and the deferred assessment-use decision for unreviewed
+  machine translation; the intended
   currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
   the initial Arabic/English pair, but cannot bypass their review gate. The graded assessment is assigned to the final
