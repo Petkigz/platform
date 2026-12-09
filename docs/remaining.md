@@ -1904,9 +1904,10 @@ Each separate reset may grant one set of up to five quiz attempts, using the sam
 cap across all age bands as the initial, post-cooldown, and course-retake sets.
 The learner's course teacher/instructor or an authorized course administrator
 may approve a reset on a case-by-case basis; no fixed trigger is set. At most
-one separate reset may be granted per learner. Each quiz question is weighted
-equally in the score. Exact quiz questions, question-specific scoring details,
-and numeric thresholds remain open. The owner selected potential fallback
+one separate reset may be granted per learner. All quiz questions have equal
+weight and are scored all-or-nothing: correct answers earn full item credit;
+incorrect answers earn zero. Exact quiz questions, question-specific scoring
+details, and numeric thresholds remain open. The owner selected potential fallback
 availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Each fallback edition must receive a bilingual human translation-
