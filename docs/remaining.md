@@ -1853,8 +1853,9 @@ learner-journey and sandbox checks form part of the adopted acceptance criteria.
 ### D10. Prayer Foundations — topic and course scope selected; content approval open
 
 **Owner choices:** Prayer Foundations is the first course; the target is ten
-lesson entries, with an approved soft maximum of 12. Any expansion beyond 12
-requires a scope review or a follow-on course; this is a content-design
+lesson entries, with an approved soft maximum of 12. The graded assessment counts
+as one lesson entry within both the target and soft maximum. Any expansion beyond
+12 requires a scope review or a follow-on course; this is a content-design
 ceiling, not a platform cap. The shared course has common outcomes for young
 learners in bands 5–8, 9–11, and 12–16, plus adult learning for ages 17 and above.
 Age-appropriate materials for the youth bands and adult learning still need to be
@@ -1867,10 +1868,9 @@ Arabic or English.
 The owner chose to keep work at neutral-topic-map level until the source set and
 qualified reviewer are identified. The draft is at
 [`docs/content/prayer-foundations-outline.md`](content/prayer-foundations-outline.md);
-it is not approved religious teaching. Assessment design (including whether an
-assessment occupies a lesson entry within the 12-entry soft cap or is a separate
-component), the fallback provider, privacy, cost, child-safety and assessment rules
-remain open. The earlier eight-to-ten-lesson recommendation is superseded by the
+it is not approved religious teaching. Assessment design and assignment of its
+required entry to one of the proposed topic slots remain open, as do the fallback
+provider, privacy, cost, child-safety and assessment rules. The earlier eight-to-ten-lesson recommendation is superseded by the
 owner's ten-entry target and 12-entry soft maximum; it does not approve the topic
 headings or lesson content.
 
@@ -2097,15 +2097,14 @@ No provider signup or production deployment is assumed complete.
 - D9, D10, D12 and D13 have owner choices. Part 2 keeps open the pilot
   acceptance checks and checkout test environment; for D10, source selection and
   qualified review (work stays at map level until resolved), age-appropriate
-  materials for the selected youth bands and adult learners, assessment design,
-  and the fallback's provider,
-  privacy, cost and safety rules; the intended currencies and floor amounts; and
-  the support-staff name. The fallback scope is set: it may serve editions outside
-  the initial Arabic/English pair, but cannot bypass their review gate. The
-  10-entry target map for Prayer Foundations (12-entry soft maximum) is a
-  draft, not approved teaching. D11 remains an unadopted screen-order
-  recommendation whose premise needs
-  reassessment; don't treat it as an owner decision.
+  materials for the selected youth bands and adult learners, assessment design
+  and reconciliation of its required entry with the ten-entry target, and the
+  fallback's provider, privacy, cost and safety rules; the intended currencies
+  and floor amounts; and the support-staff name. The fallback scope is set: it may
+  serve editions outside the initial Arabic/English pair, but cannot bypass their
+  review gate. The ten proposed topic headings still need reconciliation with the
+  assessment entry; the map is a draft, not approved teaching. D11 remains an unadopted screen-order recommendation whose premise
+  needs reassessment; don't treat it as an owner decision.
 - A1–A5 were completed on 2026-11-02.
 - Remaining work is not limited to paid services or nine accounts. It includes
   implementation, privacy and security work, testing, content, operational setup,
