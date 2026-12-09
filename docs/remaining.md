@@ -1864,7 +1864,10 @@ and English editions are to be developed in parallel, and neither is offered
 until both have been independently reviewed. A clearly labeled
 machine-translation fallback may serve editions outside that initial pair when no
 reviewed edition is available; it cannot replace or bypass the review gate for
-Arabic or English.
+Arabic or English. The owner selected a minimum label disclosure identifying the
+fallback as machine-translated and warning that it may be inaccurate, without a
+separate review-status statement; exact age-appropriate wording and display
+remain to be designed.
 
 **Authoring formats and supply risk:** some teachers and instructors may prefer
 live/video teaching, while others may prefer written work; obtaining written
@@ -1892,14 +1895,18 @@ but none may receive it until age-appropriate safeguards and review arrangements
 are designed. Learners under 18—including 17-year-olds in the adult-learning
 band—need guardian or teacher approval before their first machine-translation
 fallback use; continuous supervision is not required. The owner set a privacy
-boundary for an external translation provider: its retention and model-training terms must be reviewed
-before use, and learner or account data must never be sent to it. No provider is
-approved or selected; provider choice, cost, and further child-safety details
-remain open. Whether unreviewed machine-translated material may affect graded
-results or credential eligibility is deferred until provider, child-safety, and
-age-appropriate review safeguards are considered. The earlier eight-to-ten-lesson
-recommendation is superseded by the owner's ten-entry target and 12-entry soft
-maximum; this does not approve the topic headings or lesson content.
+boundary for an external translation provider: its retention and model-training
+terms must be reviewed before use, and learner or account data must never be
+sent to it. No provider is approved or selected; provider choice, cost, and
+further child-safety details remain open. The owner selected a minimum label
+disclosure: identify fallback material as machine-translated and warn that it may
+be inaccurate, without a separate review-status statement; exact age-appropriate
+wording and display remain to be designed. Whether unreviewed machine-translated
+material may affect graded results or credential eligibility is deferred until
+provider, child-safety, and age-appropriate review safeguards are considered.
+The earlier eight-to-ten-lesson recommendation is superseded by the owner's
+ten-entry target and 12-entry soft maximum; this does not approve the topic
+headings or lesson content.
 
 ### D11. Key-screen design scope — baseline documented
 
@@ -2133,12 +2140,16 @@ No provider signup or production deployment is assumed complete.
   reviewed before use, and learner or account data must never be sent to it;
   guardian or teacher approval before an under-18 learner's first fallback use
   (including 17-year-olds; continuous supervision not required); remaining
-  child-safety safeguards; age-appropriate safeguards and review arrangements
-  before any band may use fallback; and the deferred assessment-use decision for unreviewed
-  machine translation; the intended
+  child-safety safeguards; final age-appropriate label wording and display;
+  age-appropriate safeguards and review arrangements
+  before any band may use fallback; and the deferred assessment-use decision
+  for unreviewed machine translation; the intended
   currencies and floor amounts; and
   the support-staff name. The fallback scope is set: it may serve editions outside
-  the initial Arabic/English pair, but cannot bypass their review gate. The graded assessment is assigned to the final
+  the initial Arabic/English pair, but cannot bypass their review gate. The minimum
+  label disclosure is set: identify fallback as machine-translated and warn it may
+  be inaccurate, without a separate review-status statement; age-appropriate
+  wording and display remain open. The graded assessment is assigned to the final
   integrated-practice/review entry; its short-quiz format and age-appropriate
   question styles are settled. Passing standards are age-adapted by band for common
   outcomes. Quiz attempts are capped; exact cap and other retry details remain
