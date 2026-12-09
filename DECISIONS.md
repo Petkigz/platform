@@ -16,6 +16,7 @@ you. Do not treat it as settled, and do not build on it until it moves up.
 | Editions | Prepare Arabic and English in parallel; neither is offered until both have been independently reviewed. |
 | Language fallback | A clearly labeled machine-translation fallback may serve editions outside the initial Arabic/English pair when no reviewed edition is available. It cannot replace or bypass the review gate for either initial edition. Provider, privacy, cost, child-safety and assessment rules remain open; exact label wording and display remain to be designed. |
 | Content status | The owner chose to keep work at neutral-topic-map level until the source set and qualified reviewer are identified. The draft is at `docs/content/prayer-foundations-outline.md`; it is not approved religious teaching. Assessment placement and age-banding are settled; format, questions, criteria, and certificate policy remain open. |
+| Authoring risk (owner observation, not a scope change) | Most teachers and instructors prefer live teaching and videos, so documented lesson material for some specific teachings may be harder to obtain. Whether to create a live/video-first capture-to-documentation workflow remains open. |
 
 ## Decided — product
 
