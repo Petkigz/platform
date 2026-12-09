@@ -1906,16 +1906,30 @@ to complete the required course work again before receiving its attempt set.
 Each separate reset may grant one set of up to five quiz attempts, using the same
 cap across all age bands as the initial, post-cooldown, and course-retake sets.
 The learner's course teacher/instructor or an authorized course administrator
-may approve a reset on a case-by-case basis; no fixed trigger is set. At most
-one separate reset may be granted per learner. All quiz questions have equal
-weight and are scored all-or-nothing: correct answers earn full item credit;
-incorrect answers earn zero. Exact quiz questions and question-specific scoring
-details remain open. The owner also decided that instructors and teachers may give
-their own tests in their respective courses. For each course, its instructor decides
-whether a test is supplemental, required, or replaces another course assessment,
-and whether it affects course completion or credentials. Scoring and attempt rules
-remain unspecified. This does not relax the common-outcome, source-selection,
-subject-qualified-review, or Arabic/English offer gates. The owner selected
+may approve a reset on a case-by-case basis; no fixed trigger is set. For the
+standard shared Prayer Foundations quiz, at most one separate reset may be
+granted per learner. Questions in the shared Prayer
+Foundations quiz have equal weight and are scored all-or-nothing: correct answers
+earn full item credit; incorrect answers earn zero. Exact questions and
+question-specific scoring details for the shared Prayer Foundations quiz remain
+open.
+
+The owner also decided that instructors and teachers may give their own tests in
+their respective courses. For each course, its instructor decides whether a test
+is supplemental, required, or replaces another course assessment; whether it
+affects course completion or credentials; and its scoring approach. The selected
+question counts and passing thresholds apply only to the shared Prayer Foundations
+quiz. Each instructor-created test follows the shared quiz's attempt schedule: up
+to five initial attempts; after those are exhausted, one additional set of up to
+five after a 24-hour cooldown; after that set is exhausted, one course retake may
+grant up to five further attempts after required coursework is repeated; and one
+separate reset may grant up to five attempts. A course teacher/instructor or an
+authorized course administrator may approve a reset case by case, with no fixed
+trigger. At most one separate reset may be granted per learner per
+instructor-created test. The standard shared Prayer Foundations quiz retains its
+at-most-one-separate-reset-per-learner limit. This does not relax the
+common-outcome, source-selection, subject-qualified-review, or Arabic/English
+offer gates. The owner selected
 potential fallback
 availability across all learner bands,
 but none may receive it until age-appropriate safeguards and review arrangements
@@ -2169,9 +2183,8 @@ No provider signup or production deployment is assumed complete.
   authoring/review and safeguards for written or video materials and any live-session
   recording, age-appropriate materials for the selected youth bands and adult
   learners, the required/optional lesson list (deferred until the topic map,
-  source set and qualified reviewer are settled), exact quiz questions,
-  question-specific scoring details, and scoring, attempt/retake, and
-  operational rules for instructor- or teacher-created tests;
+  source set and qualified reviewer are settled), exact questions and
+  question-specific scoring details for the shared Prayer Foundations quiz;
   fallback provider selection and cost; its retention and model-training terms must be
   reviewed before use, and learner or account data must never be sent to it;
   implement the required bilingual translation-accuracy check for each fallback
@@ -2207,10 +2220,21 @@ No provider signup or production deployment is assumed complete.
   12 for ages 9–11, 15 for ages 12–16, and 20 for 17+ adult learners. The owner
   also decided that instructors and teachers may give their own tests in their
   respective courses. For each course, its instructor decides whether a test is
-  supplemental, required, or replaces another course assessment, and whether it
-  affects completion or credentials. Scoring and attempt rules remain unspecified.
-  This does not relax the common-outcome, source-selection, subject-qualified-review,
-  or Arabic/English offer gates. The graded short quiz allows each learner up to five
+  supplemental, required, or replaces another course assessment; whether it
+  affects completion or credentials; and its scoring approach. The selected
+  question counts and passing thresholds apply only to the shared Prayer
+  Foundations quiz. Each instructor-created test follows the shared quiz's
+  attempt schedule: up to five initial attempts; after those are exhausted, one
+  additional set of up to five after a 24-hour cooldown; after that set is
+  exhausted, one course retake may grant up to five further attempts after
+  required coursework is repeated; and one separate reset may grant up to five
+  attempts. A course teacher/instructor or an authorized course administrator
+  may approve a reset case by case, with no fixed trigger. At most one separate
+  reset may be granted per learner per instructor-created test. The standard
+  shared Prayer Foundations quiz retains its at-most-one-separate-reset-per-
+  learner limit. This does not relax the common-outcome, source-selection,
+  subject-qualified-review, or Arabic/English offer gates. The graded short quiz
+  allows each learner up to five
   attempts in the initial set, with
   the same cap across age bands. After those are exhausted, one
   additional set of up to five attempts is allowed after a 24-hour cooldown. After
@@ -2222,7 +2246,8 @@ No provider signup or production deployment is assumed complete.
   same cap across all age bands as the initial, post-cooldown, and course-retake
   sets. The learner's course teacher/instructor or an authorized course
   administrator may approve a reset on a case-by-case basis; no fixed trigger is
-  set. At most one separate reset may be granted per learner. The credential
+  set. For the standard shared Prayer Foundations quiz, at most one separate
+  reset may be granted per learner. The credential
   split is also set: a
   course-completion record requiring completion of required work and a passing
   quiz; a separate achievement certificate also marks passing. The required/optional
