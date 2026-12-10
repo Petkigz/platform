@@ -1870,9 +1870,8 @@ check does not replace independent subject-qualified review of course content.
 The owner selected this English base notice:
 “Machine-translated; may be inaccurate.” It does not separately state review
 status. Show it before first use only, with no persistent marker afterward.
-Simpler, age-appropriate equivalents may be used for younger learner bands while
-preserving the same disclosure meaning and first-use-only placement; exact wording
-and UI details remain open.
+Use the selected English base notice unchanged across all learner bands;
+no simplified age-specific variants are selected. Exact UI details remain open.
 
 **Authoring formats and supply risk:** some teachers and instructors may prefer
 live/video teaching, while others may prefer written work; obtaining written
@@ -1945,9 +1944,9 @@ sent to it. No provider is approved or selected; provider choice, cost, and
 further child-safety details remain open. The owner selected this English base
 notice: “Machine-translated; may be inaccurate.” It does not separately state
 review status. Show it before first use only, with no persistent marker
-afterward. Simpler, age-appropriate equivalents may be used for younger learner
-bands while preserving the same disclosure meaning and first-use-only placement;
-exact wording and UI details remain open.
+afterward. Use the selected English base notice unchanged across all learner
+bands; no simplified age-specific variants are selected. Exact UI details remain
+open.
 Whether a fallback edition that has received the required bilingual human
 translation-accuracy check but has not received independent subject-qualified
 review of its course content may affect graded results or credential eligibility
@@ -2192,8 +2191,8 @@ No provider signup or production deployment is assumed complete.
   review of course content;
   guardian or teacher approval before an under-18 learner's first fallback use
   (including 17-year-olds; continuous supervision not required); remaining
-  child-safety safeguards; exact age-appropriate notice wording and remaining
-  UI details for the selected English base notice;
+  child-safety safeguards; remaining UI details for the selected English base
+  notice;
   age-appropriate safeguards and review arrangements
   before any band may use fallback; and the deferred assessment-use decision
   on whether a fallback edition that has received the required bilingual human
@@ -2207,10 +2206,10 @@ No provider signup or production deployment is assumed complete.
   of course content. The English base notice is set:
   “Machine-translated; may be inaccurate.” It does not
   separately state review status and appears before first use only, with no
-  persistent marker afterward. Simpler, age-appropriate equivalents may be used for younger
-  learner bands, preserving the same disclosure meaning and first-use-only
-  placement; exact wording and remaining UI details remain open. The graded
-  assessment is assigned to the final
+  persistent marker afterward. Use the selected English base notice unchanged
+  across all learner bands; no simplified age-specific variants are selected.
+  Exact UI details remain open. The graded assessment is assigned to the
+  final
   integrated-practice/review entry; its short-quiz format and age-appropriate
   question styles are settled. The owner selected age-adapted passing thresholds
   for the common outcomes: at least 7 correct out of 10 questions for ages 5–8,
