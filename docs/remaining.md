@@ -1884,7 +1884,10 @@ related consent, privacy, retention, rights, and accessibility safeguards remain
 open.
 
 The owner chose to keep work at neutral-topic-map level until the source set and
-qualified reviewer are identified. The draft is at
+qualified reviewer are identified. The owner deferred further work on
+age-appropriate fallback safeguards, a translation-provider candidate and terms,
+and safeguards for recording live sessions until the source/reviewer gate is
+resolved or the relevant item-specific prerequisite is ready. The draft is at
 [`docs/content/prayer-foundations-outline.md`](content/prayer-foundations-outline.md);
 it is not approved religious teaching. The owner selected a short-quiz format
 with age-appropriate question styles for each band and common outcomes. The owner
