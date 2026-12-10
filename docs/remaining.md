@@ -1869,9 +1869,10 @@ a bilingual human translation-accuracy check before any learner access; this
 check does not replace independent subject-qualified review of course content.
 The owner selected this English base notice:
 “Machine-translated; may be inaccurate.” It does not separately state review
-status. Show it before first use only, with no persistent marker afterward.
-Use the selected English base notice unchanged across all learner bands;
-no simplified age-specific variants are selected. Exact UI details remain open.
+status. On a learner's first fallback use, show the notice inline immediately
+above the fallback content; do not show it on later visits or leave a persistent
+marker. Use the selected English base notice unchanged across all learner bands;
+no simplified age-specific variants are selected.
 
 **Authoring formats and supply risk:** some teachers and instructors may prefer
 live/video teaching, while others may prefer written work; obtaining written
@@ -1943,10 +1944,10 @@ terms must be reviewed before use, and learner or account data must never be
 sent to it. No provider is approved or selected; provider choice, cost, and
 further child-safety details remain open. The owner selected this English base
 notice: “Machine-translated; may be inaccurate.” It does not separately state
-review status. Show it before first use only, with no persistent marker
-afterward. Use the selected English base notice unchanged across all learner
-bands; no simplified age-specific variants are selected. Exact UI details remain
-open.
+review status. On a learner's first fallback use, show the notice inline
+immediately above the fallback content; do not show it on later visits or leave
+a persistent marker. Use the selected English base notice unchanged across all
+learner bands; no simplified age-specific variants are selected.
 Whether a fallback edition that has received the required bilingual human
 translation-accuracy check but has not received independent subject-qualified
 review of its course content may affect graded results or credential eligibility
@@ -2191,8 +2192,7 @@ No provider signup or production deployment is assumed complete.
   review of course content;
   guardian or teacher approval before an under-18 learner's first fallback use
   (including 17-year-olds; continuous supervision not required); remaining
-  child-safety safeguards; remaining UI details for the selected English base
-  notice;
+  child-safety safeguards;
   age-appropriate safeguards and review arrangements
   before any band may use fallback; and the deferred assessment-use decision
   on whether a fallback edition that has received the required bilingual human
@@ -2205,10 +2205,11 @@ No provider signup or production deployment is assumed complete.
   any learner access; this does not replace independent subject-qualified review
   of course content. The English base notice is set:
   “Machine-translated; may be inaccurate.” It does not
-  separately state review status and appears before first use only, with no
-  persistent marker afterward. Use the selected English base notice unchanged
+  separately state review status. On a learner's first fallback use, show it
+  inline immediately above the fallback content; do not show it on later visits
+  or leave a persistent marker. Use the selected English base notice unchanged
   across all learner bands; no simplified age-specific variants are selected.
-  Exact UI details remain open. The graded assessment is assigned to the
+  The graded assessment is assigned to the
   final
   integrated-practice/review entry; its short-quiz format and age-appropriate
   question styles are settled. The owner selected age-adapted passing thresholds
