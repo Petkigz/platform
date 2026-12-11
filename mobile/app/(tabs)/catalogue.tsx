@@ -1,0 +1,226 @@
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+
+import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface, uiStyles } from '@/components/ui';
+import { useSession } from '@/providers/session-provider';
+import { colors, radii } from '@/theme';
+import { displayVersion, fetchCataloguePage, type CatalogueCourse } from '@ayahspring/learning-core/catalogue';
+
+const AUDIENCE: Record<string, string> = {
+  child: 'Young learners',
+  adult: 'Adults',
+  both: 'All ages',
+};
+
+export default function CatalogueScreen() {
+  const router = useRouter();
+  const { client, configured } = useSession();
+  const [courses, setCourses] = useState<CatalogueCourse[]>([]);
+  const [total, setTotal] = useState(0);
+  const [nextOffset, setNextOffset] = useState(0);
+  const [search, setSearch] = useState('');
+  const [activeSearch, setActiveSearch] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useFocusEffect(useCallback(() => {
+    if (!client) {
+      setLoading(false);
+      return;
+    }
+
+    let active = true;
+    setLoading(true);
+    setError(null);
+    void fetchCataloguePage(client, { q: activeSearch }, { limit: 24, offset: 0 })
+      .then((page) => {
+        if (!active) return;
+        setCourses(page.courses.filter((course) => displayVersion(course)));
+        setTotal(page.total);
+        setNextOffset(page.offset + page.limit);
+      })
+      .catch(() => {
+        if (active) setError('Courses could not be loaded just now. Check your connection and try again.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [client, activeSearch, refreshKey]));
+
+  async function loadMore() {
+    if (!client || loadingMore || nextOffset >= total) return;
+    setLoadingMore(true);
+    setError(null);
+    try {
+      const page = await fetchCataloguePage(client, { q: activeSearch }, { limit: 24, offset: nextOffset });
+      setCourses((current) => {
+        const known = new Set(current.map((course) => course.id));
+        return [...current, ...page.courses.filter((course) => !known.has(course.id) && displayVersion(course))];
+      });
+      setTotal(page.total);
+      setNextOffset(page.offset + page.limit);
+    } catch {
+      setError('More courses could not be loaded. Try again when the connection is steady.');
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
+  function submitSearch() {
+    const next = search.trim();
+    if (next === activeSearch) setRefreshKey((key) => key + 1);
+    else setActiveSearch(next);
+  }
+
+  return (
+    <AppScreen>
+      <BrandHeader subtitle="Learning for every stage" />
+      <PageIntro
+        eyebrow="Explore"
+        title="Find a course"
+        detail="Browse published courses and open an outline to see what you will study."
+      />
+
+      <View style={styles.searchRow}>
+        <TextInput
+          accessibilityLabel="Search courses"
+          style={styles.searchInput}
+          value={search}
+          onChangeText={setSearch}
+          onSubmitEditing={submitSearch}
+          returnKeyType="search"
+          placeholder="Search courses"
+          placeholderTextColor={colors.muted}
+          autoCapitalize="none"
+        />
+        <AppButton title="Search" onPress={submitSearch} />
+      </View>
+
+      {!configured ? (
+        <Notice title="Connect the learning service">
+          Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to mobile/.env.local, then restart Expo. Only the public anon key belongs in the app.
+        </Notice>
+      ) : null}
+
+      {error ? (
+        <StateBlock
+          title="The catalogue is unavailable"
+          detail={error}
+          action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
+        />
+      ) : null}
+
+      {loading ? <StateBlock title="Loading courses" detail="The catalogue is on its way." busy /> : null}
+
+      {!loading && configured && !error && courses.length === 0 ? (
+        <StateBlock
+          title={activeSearch ? 'No matching courses' : 'No published courses yet'}
+          detail={activeSearch ? 'Try a shorter or different search.' : 'Published courses will appear here when they are available.'}
+        />
+      ) : null}
+
+      {!loading && courses.length > 0 ? (
+        <View style={styles.list}>
+          <Text style={styles.resultCount}>
+            {activeSearch ? `Search results · ${total} ${total === 1 ? 'course' : 'courses'}` : `${total} ${total === 1 ? 'course' : 'courses'}`}
+          </Text>
+          {courses.map((course) => (
+            <CourseCard
+              key={course.id}
+              course={course}
+              onPress={() => router.push({ pathname: '/courses/[slug]', params: { slug: course.slug } })}
+            />
+          ))}
+          {nextOffset < total ? (
+            <AppButton
+              title={loadingMore ? 'Loading…' : 'Load more courses'}
+              onPress={loadMore}
+              disabled={loadingMore}
+              tone="secondary"
+            />
+          ) : null}
+          {loadingMore ? <ActivityIndicator color={colors.green} accessibilityLabel="Loading more courses" /> : null}
+          {error ? <Text style={styles.inlineError}>{error}</Text> : null}
+        </View>
+      ) : null}
+
+      {configured ? <RefreshControlNote onRefresh={() => setRefreshKey((key) => key + 1)} /> : null}
+    </AppScreen>
+  );
+}
+
+function CourseCard({ course, onPress }: { course: CatalogueCourse; onPress: () => void }) {
+  const version = displayVersion(course);
+  if (!version) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Open course: ${course.title}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.courseCard, pressed ? styles.pressed : null]}
+    >
+      <View style={styles.cardTopline}>
+        <Text style={styles.audience}>{AUDIENCE[course.audience] ?? course.audience}</Text>
+        <Text style={styles.language}>{version.language.toUpperCase()}</Text>
+      </View>
+      <Text style={styles.courseTitle} numberOfLines={2}>
+        {course.title}
+      </Text>
+      {course.description?.trim() ? (
+        <Text style={styles.description} numberOfLines={3}>{course.description.trim()}</Text>
+      ) : null}
+      <Text style={styles.openLabel}>View course <Text accessibilityElementsHidden>›</Text></Text>
+    </Pressable>
+  );
+}
+
+function RefreshControlNote({ onRefresh }: { onRefresh: () => void }) {
+  // Keep an explicit refresh control available to screen-reader and switch users.
+  return (
+    <Surface style={styles.refreshCard}>
+      <Text style={styles.refreshText}>Update the catalogue list.</Text>
+      <AppButton title="Refresh" onPress={onRefresh} tone="quiet" />
+    </Surface>
+  );
+}
+
+const styles = StyleSheet.create({
+  searchRow: { flexDirection: 'row', gap: 9, alignItems: 'stretch' },
+  searchInput: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radii.control,
+    color: colors.text,
+    backgroundColor: colors.surface,
+    fontSize: 15,
+  },
+  list: { gap: 12 },
+  resultCount: { color: colors.muted, fontSize: 13, fontWeight: '600' },
+  courseCard: {
+    padding: 17,
+    gap: 9,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    borderRadius: radii.card,
+    backgroundColor: colors.surface,
+  },
+  pressed: { opacity: 0.78 },
+  cardTopline: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
+  audience: { color: colors.green, fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 },
+  language: { color: colors.muted, fontSize: 12, fontWeight: '700' },
+  courseTitle: { color: colors.greenDark, fontSize: 20, lineHeight: 27, fontWeight: '700', writingDirection: 'auto' },
+  description: { color: colors.text, fontSize: 14, lineHeight: 21, writingDirection: 'auto' },
+  openLabel: { color: colors.green, fontWeight: '700', marginTop: 3 },
+  inlineError: { color: colors.danger, lineHeight: 21 },
+  refreshCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 },
+  refreshText: { ...uiStyles.muted, fontSize: 12 },
+});

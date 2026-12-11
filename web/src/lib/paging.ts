@@ -20,10 +20,11 @@
  * whole catalogue from the second page on.
  */
 
+import { CATALOGUE_PAGE_SIZE } from '@ayahspring/learning-core/catalogue';
 import { countLabel, formatNumber, isLocaleCode, translator } from './i18n/index.ts';
 
 /** Courses per page. Twelve rows of two on a desktop, and not a scroll away. */
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = CATALOGUE_PAGE_SIZE;
 
 /** The largest page number accepted; beyond this the shelf is not that long. */
 const MAX_PAGE = 10_000;

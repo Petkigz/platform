@@ -108,10 +108,11 @@ const GROUP_KEY = {
  *   * A declaration recorded as barring the assignment had no control, so it
  *     barred for ever; the database lets it be heard again, and so does the
  *     page. One that no longer bars has none.
- *   * A member of the convened board who is not staff is told what this page
- *     cannot show them: the read policies give them no qualification to
- *     check (found 2026-11-29; not changed here, because who may read a
- *     person's qualifications is the owner's to decide).
+ *   * A convened board member has a separate credential-decision function, but
+ *     is not allowed the full authorization-register RPC or qualification SELECT
+ *     policy. The page says that waiting credentials are hidden and supplies no
+ *     check controls for them. This is fail-closed, not a usable board workflow;
+ *     do not add a read projection without a separate owner-approved design.
  *
  * Whoever may not decide something is not offered its control: the status, a
  * grant and a declaration are governance's and the owner's; a qualification

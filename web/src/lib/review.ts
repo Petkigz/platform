@@ -932,8 +932,9 @@ async function fetchSubjectNames(
  * The whole register: every reviewer who is not closed, with what they claim, what
  * they may review, and what they have stood aside from.
  *
- * Readable by governance staff; the read policies decide what anybody else sees, and
- * a reviewer reading this gets their own row and nothing else.
+ * Governance/platform administrators and the reviewer owner receive full authorization
+ * detail from `reviewer_authorization_register()`. Other signed-in readers retain only
+ * the identifier projection allowed by RLS; they cannot read approvers or timestamps.
  */
 export async function fetchReviewerRegister(
   supabase: SupabaseClient,
@@ -956,10 +957,7 @@ export async function fetchReviewerRegister(
         + 'verified_by, valid_until')
       .in('reviewer_profile_id', ids)
       .order('created_at', { ascending: true }),
-    supabase.from('reviewer_subject_authorizations')
-      .select('id, reviewer_profile_id, subject_area_id, review_scope, status, approver, '
-        + 'approved_at, effective_from, effective_until')
-      .in('reviewer_profile_id', ids)
+    supabase.rpc('reviewer_authorization_register', { p_reviewer_profile_ids: ids })
       .order('created_at', { ascending: true }),
     supabase.from('reviewer_conflict_declarations')
       .select('id, reviewer_profile_id, course_version_id, conflict_type, description, '

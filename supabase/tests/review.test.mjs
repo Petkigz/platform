@@ -16,7 +16,7 @@
 export async function run(ctx) {
   const {
     q, test, assert, rejects,
-    asUser, asAnon, committed,
+    asUser, asAnon, asSqlAnon, committed,
     newUser, newProfile, grantRole, bootstrapAdmin,
     newInstructor, newReviewer, satisfyReview,
     newCourse, newVersion, newSection, newLesson,
@@ -250,6 +250,124 @@ export async function run(ctx) {
   // -------------------------------------------------------------------
   // Visibility
   // -------------------------------------------------------------------
+  await test('anonymous API access is limited to the public reviewer profile projection', async () => {
+    const publicProfile = await asSqlAnon(() => q(
+      `select id, reviewer_status, public_bio, verified_at
+         from public.reviewer_profiles where id = $1`, [rpReviewer]));
+    assert(publicProfile.rows.length === 1, 'the public reviewer projection was not readable');
+    assert(publicProfile.rows[0].reviewer_status === 'active', 'the public status was missing');
+
+    await rejects(() => asSqlAnon(() => q(
+      'select internal_notes from public.reviewer_profiles where id = $1', [rpReviewer])),
+    /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select * from public.reviewer_profiles where id = $1', [rpReviewer])),
+    /permission denied/);
+  });
+
+  await test('anonymous reviewer authorization reads show only current approvals and safe fields', async () => {
+    const newSubject = async (name) => (await committed(() => q(
+      `insert into public.subject_areas (code, name, status)
+       values ($1, $2, 'active') returning id`,
+      [`review.public.${crypto.randomUUID()}`, name]))).rows[0].id;
+    const publicSubjectId = await newSubject('Public authorization test');
+    const ownSubjectId = await newSubject('Own authorization test');
+
+    await committed(() => q(
+      `insert into public.reviewer_subject_authorizations
+         (reviewer_profile_id, subject_area_id, review_scope, status,
+          approver, approved_at, effective_from, effective_until)
+       values
+         ($1, $3, 'scholarly', 'active', $5, now(), now() - interval '1 day', null),
+         ($2, $3, 'scholarly', 'pending', null, null, now(), null),
+         ($2, $3, 'technical', 'revoked', null, null, now(), null),
+         ($2, $3, 'technical', 'active', $5, now() - interval '2 days',
+          now() - interval '2 days', now() - interval '1 day'),
+         ($1, $4, 'technical', 'pending', null, null, now(), null)`,
+      [rpReviewer, rpOther, publicSubjectId, ownSubjectId, admin]));
+    await committed(() => q(
+      `insert into public.reviewer_qualifications
+         (reviewer_profile_id, qualification_type, qualification_title, subject_area_id,
+          verification_status, verified_by, verified_at)
+       values ($1, 'experience', 'Review fixture qualification', $2, 'verified', $3, now())`,
+      [rpReviewer, publicSubjectId, admin]));
+
+    const publicRows = await asSqlAnon(() => q(
+      `select reviewer_profile_id, subject_area_id, review_scope
+         from public.reviewer_subject_authorizations where subject_area_id = $1`,
+      [publicSubjectId]));
+    assert(publicRows.rows.length === 1, `anonymous saw ${publicRows.rows.length} current or private authorization rows`);
+    assert(publicRows.rows[0].reviewer_profile_id === rpReviewer, 'anonymous saw the wrong reviewer');
+    assert(publicRows.rows[0].review_scope === 'scholarly', 'the public scope was missing');
+
+    const privateRows = await asSqlAnon(() => q(
+      `select reviewer_profile_id, subject_area_id, review_scope
+         from public.reviewer_subject_authorizations
+        where subject_area_id = $1 and reviewer_profile_id = $2`,
+      [publicSubjectId, rpOther]));
+    assert(privateRows.rows.length === 0, 'anonymous saw pending, revoked or expired authorization rows');
+
+    await rejects(() => asSqlAnon(() => q(
+      'select status from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select effective_until from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select approver from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select * from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select public.count_authorised_reviewers($1, $2)', [publicSubjectId, 'scholarly'])),
+    /permission denied/);
+    await rejects(() => asSqlAnon(() => q(
+      'select * from public.reviewer_authorization_register()', [])), /permission denied/);
+
+    const signedInPublic = await asUser(outsiderId, () => q(
+      `select reviewer_profile_id, subject_area_id, review_scope
+         from public.reviewer_subject_authorizations where subject_area_id = $1`,
+      [publicSubjectId]));
+    assert(signedInPublic.rows.length === 1, 'an unrelated signed-in user saw non-current authorizations');
+
+    // Signed-in non-staff readers have the same identifier projection as anon;
+    // status and administrative approval/window timestamps are not selectable.
+    await rejects(() => asUser(outsiderId, () => q(
+      'select status from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asUser(outsiderId, () => q(
+      'select effective_until from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+    await rejects(() => asUser(outsiderId, () => q(
+      'select approver from public.reviewer_subject_authorizations where subject_area_id = $1',
+      [publicSubjectId])), /permission denied/);
+
+    const authorisedCount = await asUser(teacher, () => q(
+      'select public.count_authorised_reviewers($1, $2) as n',
+      [publicSubjectId, 'scholarly']));
+    assert(authorisedCount.rows[0].n === 1, 'the count RPC did not reuse the authoritative reviewer check');
+
+    const blockedRegister = await asUser(outsiderId, () => q(
+      'select * from public.reviewer_authorization_register(array[$1::uuid])', [rpReviewer]));
+    assert(blockedRegister.rows.length === 0, 'an unrelated signed-in user read the private register RPC');
+
+    const ownPending = await asUser(reviewer, () => q(
+      `select reviewer_profile_id, subject_area_id, review_scope, status
+         from public.reviewer_authorization_register(array[$1::uuid])
+        where subject_area_id = $2`,
+      [rpReviewer, ownSubjectId]));
+    assert(ownPending.rows.length === 1, 'the reviewer could not see their own pending authorization');
+    assert(ownPending.rows[0].status === 'pending', 'the reviewer’s own status was hidden');
+
+    const staffRegister = await asUser(admin, () => q(
+      `select reviewer_profile_id, subject_area_id, review_scope, status
+         from public.reviewer_authorization_register(array[$1::uuid, $2::uuid])
+        where subject_area_id = $3`,
+      [rpReviewer, rpOther, publicSubjectId]));
+    assert(staffRegister.rows.length === 4, 'governance staff could not read the full register RPC');
+  });
+
   await test('only the assigned reviewer and staff can see an assignment', async () => {
     const v = await submittedVersion();
     const a = await assign(v.version, rpReviewer);

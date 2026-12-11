@@ -25,13 +25,39 @@ protection, not provider-wide enforcement. Those decisions and their test eviden
 the implementation history below.
 
 The latest local **candidate**, not hosted-applied, migration is
-`20261281183000_policy_change_email.sql`. On publication it atomically queues a
-service email for confirmed addresses that accepted an earlier version of the
-same acceptance-required policy; it respects the existing outbox suppression
-list and includes the effective date and a configured policy link, not the full
-policy text. The existing in-app notice is unchanged. The admin UI reports outbox
-rows, not sent mail; the migration and tests do not contact a provider or alter
-hosted policy data.
+`20261281186000_reviewer_authorization_private_register.sql`. The owner confirmed
+the anonymous authorization projection: reviewer/subject/scope identifiers
+only, for currently effective authorizations of active, non-deleted reviewers;
+no status, approver, timestamps, pending, expired or revoked records. The local
+candidates numbered 84000, 85000 and 86000 enforce the profile and authorization
+projections; ordinary signed-in direct reads are also limited to identifiers. Full
+authorization details use `reviewer_authorization_register()` only for the
+reviewer owner or governance/platform admins. `count_authorised_reviewers()`
+returns only a count and calls `is_authorised_reviewer()`, so effective dates and
+verified, unexpired subject qualifications are included. These are local
+controls and tests, not hosted verification or permission to apply remotely.
+
+Board-member compatibility is intentionally constrained: a convened scholarly
+board member may use the separate credential-decision function, but cannot read
+qualification rows or the private authorization-register RPC. The existing page
+explains that waiting credentials are hidden; a usable board credential queue
+needs a separately owner-approved minimal read projection. The read-only version
+comparison confirms 387 distinct hosted migration entries through
+`20261281180000` and six local versions after it, from `20261281181000` through
+`20261281186000`. This reconciles the version ledger, not the live schema or any
+out-of-band changes; account-bearing backup/restore evidence, schema comparison
+and an approved protected migration run remain required before apply. The
+ordered list and evidence limits are in
+`docs/security/phase-2-hosted-review.md`.
+
+The previous local candidate,
+`20261281183000_policy_change_email.sql`, atomically queues a service email on
+publication for confirmed addresses that accepted an earlier version of the
+same acceptance-required policy. It respects the outbox suppression list and
+includes the effective date and configured policy link, not the full policy
+text. The existing in-app notice is unchanged; the admin UI reports outbox rows,
+not sent mail. Neither the migration nor its tests contact an email provider or
+alter hosted policy data.
 
 The previous local candidate,
 `20261281182000_owner_governance_staff_boundaries.sql`, limits manual
@@ -78,7 +104,7 @@ Origin, role, confirmation and RPC boundary. The action records only an internal
 settled ledger debit: no evidence upload, provider call or transfer. The
 migration/UI have not been hosted-applied or deployed.
 
-The complete local web suite now passes **3,153/3,153**. The new local password-route smoke passed against a synthetic Auth/REST server: a forged unsigned recovery cookie was refused before any password update; this does not verify hosted Auth behavior.
+The complete local web suite now passes **3,153/3,153**. The new local password-route smoke passed against a synthetic Auth/REST server: a forged unsigned recovery cookie was refused before any password update. It is now wired into `.github/workflows/ci.yml`; its next CI result is pending, and the smoke does not verify hosted Auth behavior.
 The full current local PGlite DB run passed **2,919/2,919 across 191 suites**
 with the chargeback candidate in 24m46s; this validates the local harness, not a
 hosted project. A separate PostgreSQL 17.11 child-login race test passed role locks,
@@ -108,37 +134,24 @@ Responsive-web screen blueprints and design-system notes remain documentation,
 not evidence of owner approval, usability review or native iOS/Android design or
 device review.
 
-Follow-up decisions and latest checks (2026-10-15): the user authorized a
-strictly non-production guarded rollout for the reuploaded asset
-`07b35700-eafa-4406-9b16-94a424f43719` only: apply exactly migrations
-`20261281176000`–`20261281180000`, then enable only `delivery.transcode`, then run
-the one-asset Preview transcode. No production change, batch or unfiltered worker
-run is authorized. The latest read-only check found exactly 382 hosted migration
-versions through `20261281175000_api_routine_execute_boundaries.sql`; the target
-asset is `available` with zero renditions and `delivery.transcode=false`
-(CODE-gated).
-The user confirms the Preview target/readiness variables and worker secrets are
-configured; no secret values are recorded here.
+Earlier guarded Preview authorization (limited to the test project): the user
+approved exactly migrations `20261281176000`–`20261281180000`, enabling only
+`delivery.transcode`, and one transcode for the reuploaded asset
+`07b35700-eafa-4406-9b16-94a424f43719`. It did not authorize a production
+change, a batch or unfiltered worker run, or any migration after 80000. A later
+read-only migration-history query now returns 387 distinct versions through
+`20261281180000`; this is ledger evidence only, not proof of live schema, flag
+state or worker activity. No hosted migration, flag change or worker run was
+made during this local Phase 2/3 continuation. The target/secret readiness and
+asset state were not rechecked; no secret values are recorded here.
 
-The repository default branch is `main` and its tree contains only `README.md`,
-not this branch-only workflow. The guarded path was therefore updated to use one
-exact commit-subject push trigger on `arena/4f30fd1d-platform`; the protected
-`ayahspring-test-migration-apply` environment still requires Petkigz's reviewer
-approval before database credentials are released. GitHub authentication works;
-actions metadata 403s are an integration permission limitation, not evidence of
-a GitHub outage. The runner now pins the 382-version hosted prefix, the exact
-five pending migration names and hashes, and the tested 387-version schema;
-it rehearses and rolls back, dry-runs exactly 76000–80000, applies only those
-versions, verifies the result, and enables only `delivery.transcode` in a
-row-locked deploy transaction. Its pre-secret tests include the
-`payment_disputes` suite and disposable-PostgreSQL refund/chargeback races.
-The runner tests passed 14/14, affected PGlite suites passed 97/97, and
-`npm run check:repo` passed. The real PostgreSQL race harness could not run in
-this sandbox because PostgreSQL is not installed; the protected workflow sets
-up a disposable PostgreSQL instance for it. As of this note, no hosted migration,
-flag change or worker run has occurred; the next step is push the reviewed exact
-trigger commit, wait for the required approval, and verify hosted state before
-the separately gated one-asset Preview run.
+The old guarded workflow was pinned to a 382-version prefix and five migration
+files 76000–80000, so it is stale relative to the recorded hosted head and must
+not be triggered as-is. Its earlier 14/14 workflow tests, 97/97 PGlite checks
+and repository check remain historical evidence only. Any later hosted change
+requires fresh ordered history/schema reconciliation, current backup/restore
+evidence, an updated protected workflow and separate approval. The old narrow
+Preview authorization does not cover the three privacy candidates.
 
 The other launch gates remain closed. `delivery.notifications` is email-only; the in-app centre is separate, SMS and
 push are out, and migration 780 suppresses new SMS and excludes legacy SMS from
@@ -163,10 +176,14 @@ local ClamAV adapter is limited to 25 MiB and owner-triggered quarantine
 inspection; it is not connected to upload or access gates. Assignments and
 cohorts remain off until every upload path is scanned fail-closed and
 safeguarding/hosting prerequisites are verified. No hosted migration, feature
-flag, provider setting, production data or deployment has changed yet. The last
-read-only connected check confirmed hosted migration history through
-`20261281175000`; the five exact pending migrations 76000–80000 remain local
-until the protected approval/run. Supabase Auth metadata still shows secure email change enabled but
+flag, provider setting or deployment was changed during this local Phase 2/3
+continuation. The latest recorded read-only migration-history check has 387
+distinct hosted versions through `20261281180000`; six later local versions,
+`20261281181000`–`20261281186000`, remain candidates and have not been applied.
+This is version-ledger evidence only, not a live-schema comparison. The earlier
+approval and workflow for versions 76000–80000 do not authorize these later
+privacy candidates or a new apply; reconcile the ordered chain and obtain
+current approval first. Supabase Auth metadata still shows secure email change enabled but
 old-address notifications off, no SMTP host, Google nonce checking skipped, and
 password updates without current-password or reauthentication requirements.
 The local `/account/password` route now verifies ordinary changes server-side,
@@ -929,7 +946,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 390 migrations and 191 DB suites.** The full local PGlite run applied the complete migration chain and passed **2,925/2,925** across 191 suites, including the focused policy-email/outbox cases for confirmed recipients, suppression handling, publication-time queueing, API grants and the no-send boundary. The full web suite passed **3,180/3,180**. `npm run check:repo`, `npm run lint`, `npm run typecheck`, `npm run build` and `git diff --check` pass. The prior platform-grants comparison found 1,236 effective API-role privileges with and without hosted platform defaults. The pinned 387-migration workflow has only its older five-migration chain; it does not apply this 390-file tree. The policy-email and prior local migrations are candidates, not hosted-applied; the committed `20261281175000_api_routine_execute_boundaries.sql` remains the last migration verified on the connected non-production test project. Local PGlite/ACL checks do not establish hosted PostgREST privacy; direct hosted privacy review remains open. No email was sent, no hosted flags, provider settings, production policy data or deployments changed; the test harness uses synthetic data only.
+Verification: **The current tree has 393 migrations and 191 DB suites.** The ordered local `review` plus `reviewer register` suites passed **65/65**, including direct-column privacy, owner/staff register RPC access, board-member denial and authoritative reviewer counts. The full PGlite run passed **2,930/2,930** across all 191 suites, and the full web suite passed **3,181/3,181**. `node scripts/platform-grants-check.mjs` compared **1,246** API-role privileges with and without modeled Supabase defaults. `npm run typecheck`, `npm run lint`, `node scripts/repo-check.mjs` and `git diff --check` passed; Biome emitted a non-fatal schema-version notice (config 2.6.5, CLI 2.6.10). Hosted migration history still returns 387 rows through `20261281180000_payment_dispute_chargeback_ledger`; six ordered local candidates from `20261281181000` through `20261281186000` remain unapplied. Read-only hosted privilege checks confirmed `anon` can select `reviewer_profiles.internal_notes` and the historical `rsa_read` policy exposes authorization metadata; no reviewer rows or identities were queried. The three local privacy migrations remain local and hosted API verification is open. The new SQL boundary denies board-member private register/qualification reads while the separate credential-decision function remains gated by the convened-board setting; a dedicated minimal credential queue is not approved. Hosted Auth provider nonce, password reauthentication, old-address notification and OAuth-secret rotation remain open. The Vercel project listing was denied for insufficient connector scope, so no deployment target or deployed behavior was verified. Account-bearing backup/restore, RPO/RTO, retention confirmation and qualified child-privacy/legal review remain open. No hosted migrations, flags, provider settings or deployments changed; tests used synthetic data only.
 
 ## Today's sentence
 

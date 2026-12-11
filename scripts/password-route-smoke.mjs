@@ -3,9 +3,10 @@
 // format. The route must reject it before password reauthentication or update.
 // This proves local route wiring only; it is not hosted Auth or production evidence.
 import assert from 'node:assert/strict';
+import { cp, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
 const user = {
@@ -30,6 +31,31 @@ const session = {
 const forgedProof = `${user.id}.${Date.now()}.550e8400-e29b-41d4-a716-446655440000`;
 const cookie = `sb-127-auth-token=base64-${encode(session)}; ayahspring_password_recovery=${forgedProof}`;
 const calls = { authUser: 0, childState: 0, passwordReauthentication: 0, passwordUpdate: 0 };
+const root = resolve(import.meta.dirname, '..');
+const smokeRoot = await mkdtemp(resolve(root, '.password-route-smoke-'));
+const sourceWeb = resolve(root, 'web');
+const isolatedWeb = resolve(smokeRoot, 'web');
+
+// Give this smoke test its own Next build directory. A developer's preview may
+// already be using web/.next; sharing that directory makes two dev servers
+// corrupt each other's manifests and turns this route check into a 500.
+try {
+  await cp(sourceWeb, isolatedWeb, {
+    recursive: true,
+    filter(source) {
+      const pathFromWeb = relative(sourceWeb, source);
+      if (!pathFromWeb) return true;
+      return !pathFromWeb.split(sep).some((part) =>
+        part === '.next' || part === 'node_modules' || part === '.env' || part.startsWith('.env.'),
+      );
+    },
+  });
+  await symlink(resolve(root, 'node_modules'), resolve(smokeRoot, 'node_modules'), 'dir');
+  await symlink(resolve(root, 'packages'), resolve(smokeRoot, 'packages'), 'dir');
+} catch (error) {
+  await rm(smokeRoot, { recursive: true, force: true });
+  throw error;
+}
 
 const fakeSupabase = createServer(async (request, response) => {
   response.setHeader('content-type', 'application/json');
@@ -77,9 +103,8 @@ await new Promise((ready) => reservation.listen(0, '127.0.0.1', ready));
 const appPort = reservation.address().port;
 await new Promise((ready) => reservation.close(ready));
 
-const root = resolve(import.meta.dirname, '..');
-const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(appPort)], {
-  cwd: resolve(root, 'web'),
+const next = spawn(process.execPath, [resolve(smokeRoot, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(appPort)], {
+  cwd: isolatedWeb,
   detached: true,
   env: {
     ...process.env,
@@ -134,5 +159,19 @@ try {
   console.log('Password route smoke passed: forged unsigned recovery proof rejected before Auth password update. Synthetic Auth/REST only; no hosted evidence.');
 } finally {
   try { process.kill(-next.pid, 'SIGTERM'); } catch { /* the process already exited */ }
+  await new Promise((ready) => {
+    if (next.exitCode !== null || next.signalCode !== null) return ready();
+    const timeout = setTimeout(ready, 5000);
+    next.once('exit', () => { clearTimeout(timeout); ready(); });
+  });
+  if (next.exitCode === null && next.signalCode === null) {
+    try { process.kill(-next.pid, 'SIGKILL'); } catch { /* the process already exited */ }
+    await new Promise((ready) => {
+      if (next.exitCode !== null || next.signalCode !== null) return ready();
+      const timeout = setTimeout(ready, 1000);
+      next.once('exit', () => { clearTimeout(timeout); ready(); });
+    });
+  }
   await new Promise((ready) => fakeSupabase.close(ready));
+  await rm(smokeRoot, { recursive: true, force: true });
 }

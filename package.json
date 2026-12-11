@@ -12,9 +12,13 @@
     "dev": "npm run dev --workspace @ayahspring/web",
     "worker:transcode": "node --experimental-strip-types web/src/worker/transcode-worker.ts",
     "build": "npm run build --workspace @ayahspring/web",
-    "typecheck": "npm run typecheck --workspace @ayahspring/web",
+    "typecheck": "npm run typecheck --workspace @ayahspring/web && npm run typecheck --workspace @ayahspring/mobile",
+    "typecheck:web": "npm run typecheck --workspace @ayahspring/web",
+    "typecheck:mobile": "npm run typecheck --workspace @ayahspring/mobile",
     "test:web": "npm run test --workspace @ayahspring/web",
-    "test": "npm run check:repo && npm run lint && npm run test:db && npm run test:web && npm run test:prayer-component",
+    "test:mobile": "npm run test --workspace @ayahspring/mobile",
+    "mobile": "npm run start --workspace @ayahspring/mobile",
+    "test": "npm run check:repo && npm run lint && npm run test:db && npm run test:web && npm run test:mobile && npm run test:prayer-component",
     "lint": "npm run lint --workspace @ayahspring/web",
     "test:child-locks:postgres": "node supabase/tests/child_login_lock_protocol.postgres.mjs",
     "test:clamav:integration": "node --experimental-strip-types scripts/clamav-integration.mjs",
@@ -33,7 +37,17 @@
     "jsdom": "26.1.0",
     "pg": "^8.16.3"
   },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.12"
+    },
+    "react-native-gesture-handler": "3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0"
+  },
   "workspaces": [
-    "web"
+    "web",
+    "mobile",
+    "packages/learning-core"
   ]
 }

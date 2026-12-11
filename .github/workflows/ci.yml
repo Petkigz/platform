@@ -114,6 +114,9 @@ jobs:
       - name: Account page and profile route synthetic HTTP regression
         run: node scripts/account-route-smoke.mjs
 
+      - name: Password-change route synthetic Auth regression
+        run: npm run test:password-route
+
       - name: Family pages and family routes synthetic HTTP regression
         run: node scripts/family-route-smoke.mjs
 

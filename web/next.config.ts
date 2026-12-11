@@ -14,6 +14,9 @@ export function securityContentPolicy(environment: string | undefined = process.
 }
 
 const nextConfig: NextConfig = {
+  // The framework-free learning domain is a local workspace consumed by both
+  // the Next.js and Expo applications.
+  transpilePackages: ['@ayahspring/learning-core'],
   // The sandbox preview is served from a host we do not control, so the dev
   // server must not restrict by origin.
   allowedDevOrigins: ['*.e2b.app'],

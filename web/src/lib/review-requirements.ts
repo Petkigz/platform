@@ -34,7 +34,6 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ReviewScope } from './review.ts';
-import { one, type Embedded } from './embed.ts';
 import {
   panelRefusalOf,
   validateChangeAssessmentInput,
@@ -203,39 +202,28 @@ async function fetchNames(
  *
  * A requirement nobody can meet is a version that cannot publish, and the reason is
  * invisible unless somebody counts: the gate says "1 review requirement still open"
- * and does not say that no living reviewer is authorised for that subject. This is
- * the same test `is_authorised_reviewer()` applies — an active profile, an active
- * authorisation, and a window that has not closed — asked of everybody at once.
+ * and does not say that no living reviewer is authorised for that subject. The
+ * count delegates to `is_authorised_reviewer()` in SQL, so active profiles,
+ * effective start/end times, and verified unexpired subject qualifications stay
+ * identical to the assignment and recount gates. The API returns only the count;
+ * it does not need private register columns.
  */
 export async function countAuthorisedReviewers(
   supabase: SupabaseClient,
   subjectAreaId: string,
   scope: ReviewScope,
 ): Promise<number> {
-  const { data, error } = await supabase
-    .from('reviewer_subject_authorizations')
-    .select('reviewer_profile_id, effective_until, reviewer_profiles ( reviewer_status )')
-    .eq('subject_area_id', subjectAreaId)
-    .eq('review_scope', scope)
-    .eq('status', 'active');
-
-  if (error) throw new Error(error.message);
-
-  type Row = {
-    reviewer_profile_id: string;
-    effective_until: string | null;
-    reviewer_profiles: Embedded<{ reviewer_status: string }>;
-  };
-
-  const now = Date.now();
-  const live = ((data ?? []) as unknown as Row[]).filter((row) => {
-    if (one(row.reviewer_profiles)?.reviewer_status !== 'active') return false;
-    if (!row.effective_until) return true;
-    const until = new Date(row.effective_until).getTime();
-    return !Number.isNaN(until) && until > now;
+  const { data, error } = await supabase.rpc('count_authorised_reviewers', {
+    p_subject_area_id: subjectAreaId,
+    p_scope: scope,
   });
 
-  return new Set(live.map((row) => row.reviewer_profile_id)).size;
+  if (error) throw new Error(error.message);
+  if (typeof data !== 'number' || !Number.isSafeInteger(data) || data < 0) {
+    throw new Error('the database returned an invalid authorised-reviewer count');
+  }
+
+  return data;
 }
 
 /**

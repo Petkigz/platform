@@ -411,6 +411,29 @@ export async function run(ctx) {
     assert(audit[0].detail.review_scope === 'scholarly', 'the audit lost the scope');
   });
 
+  await test('the count RPC follows the authoritative effective window', async () => {
+    const count = async () => (await asActor(plainUser,
+      'select public.count_authorised_reviewers($1,$2) as n', [subject, 'scholarly'])).rows[0].n;
+    assert(await count() === 1, 'the currently eligible reviewer was not counted');
+
+    const grant = (await q(
+      `select id, effective_from from public.reviewer_subject_authorizations
+        where reviewer_profile_id = $1 and subject_area_id = $2
+          and review_scope = 'scholarly' and status = 'active'`,
+      [candidate.reviewerProfileId, subject])).rows[0];
+    await q(`update public.reviewer_subject_authorizations
+                set effective_from = now() + interval '1 day' where id = $1`, [grant.id]);
+    try {
+      assert(await authorised(candidateUser, subject, 'scholarly') === false,
+        'a future authorization passed the authoritative eligibility check');
+      assert(await count() === 0, 'a future authorization was counted');
+    } finally {
+      await q('update public.reviewer_subject_authorizations set effective_from = $2 where id = $1',
+        [grant.id, grant.effective_from]);
+    }
+    assert(await count() === 1, 'restoring the effective start did not restore the count');
+  });
+
   await test('an authorisation for a reviewer who is not verified is refused', async () => {
     const applicant = await register(plainUser);
     await rejects(() => authorise(governance, applicant.reviewerProfileId, subject,
@@ -485,6 +508,9 @@ export async function run(ctx) {
     try {
       assert(await authorised(candidateUser, subject, 'scholarly') === false,
         'an expired credential still authorised the reviewer');
+      const count = await asActor(plainUser,
+        'select public.count_authorised_reviewers($1,$2) as n', [subject, 'scholarly']);
+      assert(count.rows[0].n === 0, 'a reviewer with an expired qualification was counted');
       await rejects(() => authorise(governance, candidate.reviewerProfileId, subject,
         'scholarly', 'active'), /no verified qualification in that subject/);
     } finally {
@@ -605,9 +631,9 @@ export async function run(ctx) {
     const authorisations = await asUser(governance, () => q(
       `select id, reviewer_profile_id, subject_area_id, review_scope, status, approver,
               approved_at, effective_from, effective_until
-         from public.reviewer_subject_authorizations
-        where reviewer_profile_id = $1`, [candidate.reviewerProfileId]));
-    assert(authorisations.rows.length > 0, 'no authorisation was readable');
+         from public.reviewer_authorization_register(array[$1::uuid])`,
+      [candidate.reviewerProfileId]));
+    assert(authorisations.rows.length > 0, 'no authorisation was readable through the staff register RPC');
 
     const conflicts = await asUser(governance, () => q(
       `select id, reviewer_profile_id, course_version_id, conflict_type, description,
@@ -615,6 +641,77 @@ export async function run(ctx) {
          from public.reviewer_conflict_declarations
         where reviewer_profile_id = $1`, [candidate.reviewerProfileId]));
     assert(conflicts.rows.length > 0, 'no declaration was readable');
+  });
+
+  await test('authorization metadata is private on direct reads and the register RPC is caller-scoped', async () => {
+    const projection = await asUser(plainUser, () => q(
+      `select reviewer_profile_id, subject_area_id, review_scope
+         from public.reviewer_subject_authorizations
+        where reviewer_profile_id = $1 and subject_area_id = $2`,
+      [candidate.reviewerProfileId, subject]));
+    assert(projection.rows.length > 0, 'the signed-in public identifier projection was not readable');
+
+    await rejects(() => asUser(plainUser, () => q(
+      'select approver from public.reviewer_subject_authorizations where reviewer_profile_id = $1',
+      [candidate.reviewerProfileId])), /permission denied/);
+    await rejects(() => asUser(plainUser, () => q(
+      'select effective_until from public.reviewer_subject_authorizations where reviewer_profile_id = $1',
+      [candidate.reviewerProfileId])), /permission denied/);
+
+    const blocked = await asUser(plainUser, () => q(
+      `select id, status, approver, effective_until
+         from public.reviewer_authorization_register(array[$1::uuid])`,
+      [candidate.reviewerProfileId]));
+    assert(blocked.rows.length === 0, 'an unrelated signed-in user read private register details');
+
+    const own = await asUser(candidateUser, () => q(
+      `select id, status, approver, effective_until
+         from public.reviewer_authorization_register(array[$1::uuid])
+        where subject_area_id = $2`,
+      [candidate.reviewerProfileId, subject]));
+    assert(own.rows.length > 0, 'the reviewer could not read their own full register');
+    assert(own.rows.every((row) => row.approver !== null), 'the owner register omitted its approval detail');
+
+    const staff = await asUser(governance, () => q(
+      `select id, status, approver, effective_until
+         from public.reviewer_authorization_register(array[$1::uuid])
+        where subject_area_id = $2`,
+      [candidate.reviewerProfileId, subject]));
+    assert(staff.rows.length > 0, 'governance could not read the full register RPC');
+    assert(staff.rows.some((row) => row.approver === governance),
+      'the staff register omitted its recorded approver');
+  });
+
+  await test('a convened board member cannot read private authorization or qualification details', async () => {
+    await q(`update public.platform_settings set value_text = 'true'
+              where key = 'governance.scholar_board_active'`);
+    try {
+      const qualifications = await asUser(boardMember, () => q(
+        `select id, qualification_title, verification_status
+           from public.reviewer_qualifications
+          where reviewer_profile_id = $1`, [candidate.reviewerProfileId]));
+      assert(qualifications.rows.length === 0,
+        'a board member could read the private qualification queue');
+
+      const register = await asUser(boardMember, () => q(
+        `select id, status, approver, effective_until
+           from public.reviewer_authorization_register(array[$1::uuid])`,
+        [candidate.reviewerProfileId]));
+      assert(register.rows.length === 0,
+        'a board member could read the private authorization register');
+
+      await rejects(() => asUser(boardMember, () => q(
+        `select approver from public.reviewer_subject_authorizations
+          where reviewer_profile_id = $1`, [candidate.reviewerProfileId])),
+      /permission denied/);
+      await rejects(() => asUser(boardMember, () => q(
+        `select status from public.reviewer_subject_authorizations
+          where reviewer_profile_id = $1`, [candidate.reviewerProfileId])),
+      /permission denied/);
+    } finally {
+      await q(`update public.platform_settings set value_text = 'false'
+                where key = 'governance.scholar_board_active'`);
+    }
   });
 
   await test('staff notes and evidence references stay unreadable', async () => {

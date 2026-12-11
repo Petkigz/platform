@@ -83,7 +83,8 @@ function stubState(specs: Record<string, { data: unknown; error?: { message: str
     },
     rpc: async (fn: string, args: Record<string, unknown>) => {
       rpcCalls.push({ fn, args });
-      const spec = specs[`rpc:${fn}`];
+      const spec = specs[`rpc:${fn}`]
+        ?? (fn === 'count_authorised_reviewers' ? { data: 0 } : undefined);
       return { data: spec ? spec.data : null, error: spec?.error ?? null };
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -533,28 +534,36 @@ test('a version with nothing open says so, and asks nothing for a column list', 
   assert.equal(/\*/.test(stub.selects()), false, 'a column list asked for everything');
 });
 
-test('only reviewers who could actually close it are counted', async () => {
+test('the authorised-reviewer count uses the database authority and reads no register columns', async () => {
   const stub = stubState({
-    reviewer_subject_authorizations: {
-      data: [
-        // Active profile, open window: counts.
-        { reviewer_profile_id: 'p-1', effective_until: null, reviewer_profiles: [{ reviewer_status: 'active' }] },
-        // The same profile again, at a different scope row: still one reviewer.
-        { reviewer_profile_id: 'p-1', effective_until: '2030-01-01T00:00:00Z', reviewer_profiles: [{ reviewer_status: 'active' }] },
-        // Window closed: cannot be assigned, so cannot close a requirement.
-        { reviewer_profile_id: 'p-2', effective_until: '2020-01-01T00:00:00Z', reviewer_profiles: [{ reviewer_status: 'active' }] },
-        // Suspended reviewer: same.
-        { reviewer_profile_id: 'p-3', effective_until: null, reviewer_profiles: [{ reviewer_status: 'suspended' }] },
-      ],
-    },
+    'rpc:count_authorised_reviewers': { data: 3 },
   });
 
   const count = await countAuthorisedReviewers(stub.client, SUBJECT, 'scholarly');
 
-  assert.equal(count, 1);
-  const filters = stub.filtersOf('reviewer_subject_authorizations');
-  assert.ok(filters.some((f) => f.column === 'status' && f.value === 'active'),
-    'revoked and pending authorisations were counted');
-  assert.ok(filters.some((f) => f.column === 'review_scope' && f.value === 'scholarly'),
-    'the other scope was counted');
+  assert.equal(count, 3);
+  assert.deepEqual(stub.rpcCalls, [{
+    fn: 'count_authorised_reviewers',
+    args: { p_subject_area_id: SUBJECT, p_scope: 'scholarly' },
+  }]);
+  assert.equal(stub.tables.some((call) => call.table === 'reviewer_subject_authorizations'), false,
+    'the helper selected private authorization fields directly');
+});
+
+test('an unavailable or invalid authorised-reviewer count is not guessed', async () => {
+  const failed = stubState({
+    'rpc:count_authorised_reviewers': { data: null, error: { message: 'permission denied' } },
+  });
+  await assert.rejects(
+    () => countAuthorisedReviewers(failed.client, SUBJECT, 'technical'),
+    /permission denied/u,
+  );
+
+  const malformed = stubState({
+    'rpc:count_authorised_reviewers': { data: null },
+  });
+  await assert.rejects(
+    () => countAuthorisedReviewers(malformed.client, SUBJECT, 'technical'),
+    /invalid authorised-reviewer count/u,
+  );
 });

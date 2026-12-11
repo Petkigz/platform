@@ -165,10 +165,16 @@ function stubRegister(specs: Record<string, { data: unknown; error?: { message: 
       };
       return chain;
     },
-    rpc: async (fn: string, args: Record<string, unknown>) => {
+    rpc: (fn: string, args: Record<string, unknown>) => {
       rpcCalls.push({ fn, args });
       const reply = specs[`rpc:${fn}`];
-      return { data: reply ? reply.data : null, error: reply?.error ?? null };
+      const result = { data: reply ? reply.data : null, error: reply?.error ?? null };
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const chain: any = {};
+      chain.order = () => chain;
+      chain.then = (resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) =>
+        Promise.resolve(result).then(resolve, reject);
+      return chain;
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } as any;
@@ -556,7 +562,7 @@ const REGISTER_SPECS = {
       },
     ],
   },
-  reviewer_subject_authorizations: {
+  'rpc:reviewer_authorization_register': {
     data: [
       {
         id: 'a-1',
@@ -568,6 +574,7 @@ const REGISTER_SPECS = {
         approved_at: '2026-12-03T09:00:00Z',
         effective_from: '2026-12-03T09:00:00Z',
         effective_until: null,
+        created_at: '2026-12-03T09:00:00Z',
       },
     ],
   },
@@ -590,13 +597,19 @@ const REGISTER_SPECS = {
   subject_areas: { data: [{ id: 's-1', name: 'Tajweed' }] },
 };
 
-test('the register is read with written-out columns and no ungranted one', async () => {
+test('the register uses an explicit RPC for private authorization details', async () => {
   const stub = stubRegister(REGISTER_SPECS);
 
   const register = await fetchReviewerRegister(stub.client);
 
   const selects = stub.selects();
   assert.equal(/\*/.test(selects), false, 'a column list asked for everything');
+  assert.equal(stub.tables.some((table) => table.table === 'reviewer_subject_authorizations'), false,
+    'private authorization details were read directly from the table');
+  assert.deepEqual(stub.rpcCalls.find((call) => call.fn === 'reviewer_authorization_register'), {
+    fn: 'reviewer_authorization_register',
+    args: { p_reviewer_profile_ids: ['p-1', 'p-2'] },
+  });
   assert.equal(/internal_notes/.test(selects), false,
     'internal_notes is not granted to a client and asking for it fails the whole query');
   assert.equal(/evidence_reference/.test(selects), false,

@@ -168,6 +168,15 @@ export async function createHarness() {
     try { return await fn(); } finally { await q('rollback'); }
   }
 
+  // Exercise the actual SQL API role when a test is about database grants,
+  // rather than an authenticated connection with no JWT subject (`asAnon`).
+  async function asSqlAnon(fn) {
+    await q('begin');
+    await q(`select set_config('request.jwt.claims', '', true)`);
+    await q('set local role anon');
+    try { return await fn(); } finally { await q('rollback'); }
+  }
+
   // -------------------------------------------------------------------
   // fixtures
   // -------------------------------------------------------------------
@@ -435,7 +444,7 @@ export async function createHarness() {
   return {
     db, exec, q, count,
     test, assert, rejects,
-    asSuperuser, asUser, asAnon, committed,
+    asSuperuser, asUser, asAnon, asSqlAnon, committed,
     newUser, newProfile, grantRole, bootstrapAdmin, newInstructor, newReviewer,
     verifyGuardian,
     ensureReviewerProfile, satisfyReview,

@@ -196,10 +196,38 @@ error.
 
 ### 1.3 Apply the migrations
 
-390 files in `supabase/migrations/`, ordered by filename — the 14-digit
+393 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is the **candidate**
-`20261281183000_policy_change_email.sql`. It queues a service email in the same
+`20261281186000_reviewer_authorization_private_register.sql`. Together with
+`20261281184000_reviewer_public_profile_projection.sql` and
+`20261281185000_reviewer_subject_authorization_public_projection.sql`, it
+implements the owner-confirmed anonymous authorization scope: only reviewer,
+subject and scope identifiers for current authorizations of active, non-deleted
+reviewers; no status, approver, timestamp, pending, expired or revoked records.
+The 86000 migration also limits ordinary signed-in direct reads to the same
+identifier columns and provides `reviewer_authorization_register()` for full
+authorization details only to the reviewer owner or governance/platform admins.
+`count_authorised_reviewers()` returns only a count and calls the authoritative
+`is_authorised_reviewer()` predicate, including effective dates and verified,
+unexpired subject qualifications. A convened scholarly-board member may make a
+credential decision through a separate function but cannot read the private
+register or qualification queue; the existing page explains this limitation.
+A separately approved, minimal board credential-read projection remains open.
+These are local candidates only: tests do not authorize a hosted apply or prove
+hosted PostgREST behavior. The connected non-production project's read-only
+migration history has **387 distinct versions**, ending at
+`20261281180000_payment_dispute_chargeback_ledger`. The six ordered local
+versions after that head are `20261281181000` through `20261281186000`; this
+reconciles the version ledger only, not the live schema or out-of-band changes.
+Do not apply only the newest migration. Obtain and verify account-bearing
+backup/restore evidence, compare the hosted schema and reconcile the complete
+ordered chain through the protected workflow before any apply. None of these
+six local migrations has been applied to the hosted project. Evidence and
+limits are in `docs/security/phase-2-hosted-review.md`.
+
+The previous local candidate,
+`20261281183000_policy_change_email.sql`, queues a service email in the same
 transaction as publication for confirmed addresses that accepted an earlier
 version of that same acceptance-required policy; the existing suppression list
 and dispatcher remain authoritative. The message includes the effective date
@@ -218,15 +246,20 @@ are limited to platform/governance; appellants keep their own filing, while
 support and finance cannot read the queue or decide appeals. It has not been
 applied to any hosted project.
 
-On the 390-migration candidate tree, the full local PGlite suite applied the
-complete migration chain and passed 2,925/2,925 across 191 suites, including the
-policy-email/outbox cases for confirmed recipients, suppressions, publication-
-time queueing, API privileges and the no-send boundary. The full web suite passed
-3,180/3,180. Repository checks, typecheck, lint, production build and
-`git diff --check` passed. The prior platform-grants comparison found 1,236
-effective API-role privileges on both the PGlite build with Supabase defaults
-and the build without them. These are local checks only, not hosted
-PostgREST/RLS evidence.
+Historical local checks on the 390-migration tree passed 2,925/2,925 PGlite
+assertions and 3,180/3,180 web tests; on migration 392, the full local PGlite
+run passed 2,927/2,927 across 191 suites. On the current 393-migration tree,
+`DB_SUITES='review,reviewer register' npm run test:db` passed 65/65, and the
+full `npm run test:db` run passed 2,930/2,930 across 191 suites. The full web
+suite passed 3,181/3,181. `npm run typecheck`, `npm run lint`,
+`node scripts/repo-check.mjs` and `git diff --check` passed; Biome reported a
+non-fatal schema-version notice (config 2.6.5, CLI 2.6.10). The
+`node scripts/platform-grants-check.mjs` comparison reports **393 migrations
+and 1,246 API-role privileges**, equal with and without modeled Supabase
+defaults. `review.test.ts` and `review-requirements.test.ts` passed 24/24 and
+16/16 locally. Hosted-backup unit tests previously passed 11/11, but do not
+exercise a hosted backup or restore. These are local checks only, not hosted
+PostgREST/RLS, Auth, backup or restore evidence.
 
 The previous local candidate,
 `20261281181000_plan_catalogue_owner_boundary.sql`, limits plan, price,
@@ -251,56 +284,37 @@ settled debit; it never contacts a provider or initiates a transfer. A missing
 migration or stale PostgREST schema hides the form and the API fails closed.
 The synthetic admin-route smoke exercises Origin rejection, the confirmation
 check, role gating and RPC arguments; it is not a hosted Auth/RLS/provider test.
-The migration and interface have not been applied to any hosted project. The previous, committed latest local file is
-`20261281179000_api_role_context_compatibility.sql`; it preserves trusted SQL-owner
-calls to entitlement/share helpers while keeping browser-role lookups caller-scoped,
-and restores anon's access to the guarded `has_role` wrapper. Before it,
-`20261281178000_notification_email_only_enforcement.sql` suppresses new SMS
-messages and prevents legacy queued SMS rows from reaching the dispatcher.
-`20261281177000_notification_email_launch_scope.sql` clarifies the email-only flag
-purpose without changing its off value, and
-`20261281176000_signed_in_free_media_previews.sql` removes anonymous SELECT on
-lesson resources and keeps preview URLs behind sign-in. Those four pending migrations
-passed the earlier full local PGlite migration/test run (2,913 database checks).
-The full local run including candidate `20261281180000_payment_dispute_chargeback_ledger.sql`
-then passed 2,919/2,919 across 191 suites in 24m46s. These are local-harness checks only;
-none of the pending migrations has been applied to a hosted project. The latest committed and hosted-test-verified migration
-remains `20261281175000_api_routine_execute_boundaries.sql`, which removes inherited
-`PUBLIC EXECUTE` from public routines, restores intentional API/RLS grants and
-adds caller-scoped wrappers around learner progress and completion RPCs. It was
-applied only to the connected non-production Supabase test project's default
-branch as migration version `20261281175000`; it has not been applied to production
-or deployed. Do not promote the pending local migrations without separate approval.
-The guarded test-only path is now pinned for all five exact pending files in
-`.github/workflows/supabase-test-387.yml` and
-`scripts/hosted-migration-387.mjs`. The default branch is `main` and does not
-contain this branch-only workflow, so it uses one exact commit-subject trigger
-rather than `workflow_dispatch`; it has no pull-request trigger. The job is
-restricted to `arena/4f30fd1d-platform`, pins the target to project ref
-`glhxtsgrhhvtbsnlxgxu`, and still waits for required reviewer approval in the
-protected `ayahspring-test-migration-apply` environment before any database
-secret is made available. Its only trigger is a commit whose subject starts
-`test: apply ayahspring test migrations 387 to non-production`; both environment
-variables `AYAHSPRING_TEST_APPLY_READY` and
-`AYAHSPRING_TEST_MIGRATION_387_READY` must be set to `yes`. The runner refuses
-unless hosted history is exactly
-the reviewed 382-version prefix, the local chain is exactly 387 files with the
-five expected migration names and reviewed hashes, the hosted schema/API-role
-grants/routine/policy fingerprints match their PGlite references, all five
-unrelated launch gates are false, and `delivery.transcode` is an explicitly
-false CODE-gated flag. It rehearses all five files in one transaction and rolls
-back, requires the CLI dry-run to name exactly migrations 76000–80000 in order,
-then applies the original timestamped versions and verifies the exact 387-version
-schema and unchanged aggregate data. Only after that verification, it can update
-`delivery.transcode` alone in a row-locked transaction using the database's
-explicit deploy-only code-flag GUC, and verifies the final state again. The
-pre-secret regressions include `payment_disputes` and the real-PostgreSQL
-refund/chargeback interleaving test. Required reviewer protection must remain
-intact; this workflow is not for production. Its reviewed target chain remains
-exactly 387 files; the live tree has 390. Its exact local-chain preflight
-therefore refuses the current tree before connecting. It is not a route to apply
-the two new candidates. A successor rollout needs its own reviewed runner and
-approval. No hosted migration or flag change has been made for these candidates.
+Historical local migration context: `20261281179000_api_role_context_compatibility.sql`
+preserves trusted SQL-owner calls to entitlement/share helpers while keeping
+browser-role lookups caller-scoped; `20261281178000_notification_email_only_enforcement.sql`
+suppresses new SMS messages and excludes legacy queued SMS from dispatch;
+`20261281177000_notification_email_launch_scope.sql` clarifies the email-only
+flag; and `20261281176000_signed_in_free_media_previews.sql` removes anonymous
+lesson-resource SELECT. Their earlier full local PGlite checks passed 2,913
+assertions; the local run including chargeback candidate
+`20261281180000_payment_dispute_chargeback_ledger.sql` passed 2,919/2,919 across
+191 suites in 24m46s. These are historical local checks, not hosted API tests.
+The earlier committed migration `20261281175000_api_routine_execute_boundaries.sql`
+was applied only to the connected non-production Supabase test project's default
+branch as version `20261281175000`; it has not been applied to production or
+deployed.
+
+The guarded workflow in `.github/workflows/supabase-test-387.yml` and
+`scripts/hosted-migration-387.mjs` is now **stale and must not be triggered**.
+It pins a 382-version hosted prefix and the five migrations 76000–80000, whereas
+the latest read-only migration-history query returns 387 distinct hosted versions
+through `20261281180000` and the local tree now has 393 files. The historical
+workflow's exact-chain guard should refuse this tree, but do not rely on that as
+approval or as a substitute for reconciliation. Its former owner approval was
+limited to versions 76000–80000 and a single guarded Preview action; it does not
+authorize the six later local candidates 81000–86000 or any new remote change.
+Migration-history rows establish version identifiers only, not file checksums,
+live schema or out-of-band changes. Before any future apply, reconcile the full
+ordered chain and schema, obtain current approval and account-bearing
+backup/restore evidence, and use a reviewed, updated protected workflow. No
+privacy migration, hosted flag change or deployment was made during this local
+Phase 2/3 continuation. See `docs/security/phase-2-hosted-review.md` for the
+current reconciliation limits and open gates.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
@@ -318,19 +332,26 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Test-project migration state (last verified 2026-12-06):** the connected non-production Supabase
-test project `glhxtsgrhhvtbsnlxgxu` records the committed migration prefix through
-`20261281175000_api_routine_execute_boundaries.sql`. The five newer local migrations,
+**Test-project migration history (latest recorded read-only query):** the
+connected non-production Supabase project returned **387 rows and 387 distinct
+versions**, through `20261281180000_payment_dispute_chargeback_ledger`. The local
+tree has 393 migration files, leaving six later versions (`20261281181000`–
+`20261281186000`) outside that recorded history. This reconciles the version
+ledger only; it does not confirm the live schema, checksums or out-of-band
+changes. No version after 80000 is recorded as applied, and none of the six
+later candidates was applied during this local Phase 2/3 continuation. Obtain
+current approval, compare the complete ordered chain with hosted schema and
+verify account-bearing backup/restore evidence before any apply. The earlier
+five local migrations,
 `20261281176000_signed_in_free_media_previews.sql`,
 `20261281177000_notification_email_launch_scope.sql`,
 `20261281178000_notification_email_only_enforcement.sql`,
-`20261281179000_api_role_context_compatibility.sql` and the candidate
-`20261281180000_payment_dispute_chargeback_ledger.sql`, were applied only in the
-local PGlite harness; none was applied to the hosted test project or production.
-The candidate was exercised by selected local PGlite dispute, payer-statement,
-API-privilege and staff-attention suites (45/45); direct authenticated finance
-inserts into `financial_transactions` are denied and direct UPDATE/DELETE return
-no ledger rows. It records an externally provider-confirmed event, not a provider
+`20261281179000_api_role_context_compatibility.sql` and
+`20261281180000_payment_dispute_chargeback_ledger.sql`, have local PGlite
+coverage; the selected local PGlite dispute, payer-statement, API-privilege
+and staff-attention suites passed 45/45. Direct authenticated finance inserts
+into `financial_transactions` are denied and direct UPDATE/DELETE return no
+ledger rows. The candidate records an externally provider-confirmed event, not a provider
 integration or funds transfer. A disposable PostgreSQL 17.11 scratch-database test
 now passes four approval/settlement-versus-chargeback interleavings through
 `npm run test:refund-chargeback-locks:postgres`. A second real-PostgreSQL scratch
@@ -342,7 +363,7 @@ migration-chain lock protocols on PostgreSQL 17.11, not managed GoTrue, hosted
 JWT behavior or production. After adding the required
 provider-confirmation attestation argument to the SQL writer, the chargeback
 race test was rerun and again passed all four interleavings. The current local
-web suite passes 3,153/3,153. `npm run test:password-route` also called the real
+web suite passes 3,181/3,181. `npm run test:password-route` also called the real
 password-change Next route against synthetic Auth/REST and rejected an unsigned,
 forged recovery cookie before the password writer; this is not hosted evidence.
 `scripts/admin-route-smoke.mjs` confirms that missing or cross-origin writes are

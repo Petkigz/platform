@@ -16,12 +16,13 @@
     "test": "node --experimental-strip-types --test src/lib/*.test.ts"
   },
   "dependencies": {
+    "@ayahspring/learning-core": "*",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
     "adhan": "4.4.6",
     "next": "16.4.5",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.5",

@@ -37,6 +37,10 @@ import { one } from './embed.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
+const projectRoot = join(root, '..', '..');
+const sharedSourceRoot = join(projectRoot, 'packages', 'learning-core', 'src');
+const nativeSourceRoot = join(projectRoot, 'mobile', 'src');
+const sourceRoots = [root, sharedSourceRoot, nativeSourceRoot];
 
 type Relation = { kind: 'table' | 'view'; columns: string[] };
 type ForeignKey = { name: string; from: string; columns: string[]; to: string; unique: boolean };
@@ -229,7 +233,7 @@ function selectArgument(source: string, chain: string): { text: string | null; r
 
 function reads(): Read[] {
   const found: Read[] = [];
-  for (const path of sources(root)) {
+  for (const path of sourceRoots.flatMap(sources)) {
     const source = readFileSync(path, 'utf8');
     for (const from of source.matchAll(/\.from\(\s*'(\w+)'\s*\)/g)) {
       const chain = chainFrom(source, from.index!);
@@ -262,8 +266,12 @@ test('one() takes the object PostgREST sends and the array the client library ty
 test('the reader finds the reads it is meant to check', () => {
   // A regular expression that silently stops matching would pass everything.
   assert.ok(ALL.length >= 250, `only ${ALL.length} reads were found`);
-  const lesson = ALL.find((r) => r.file === 'lib/lessons.ts' && r.table === 'lessons');
+  const lessonPath = relative(root, join(sharedSourceRoot, 'lessons.ts'));
+  const lesson = ALL.find((r) => r.file === lessonPath && r.table === 'lessons');
   assert.ok(lesson?.select?.includes('course_sections ( title, course_version_id )'), 'the lesson read was not found');
+  const nativeCoursePath = relative(root, join(nativeSourceRoot, 'lib', 'learning-data.ts'));
+  const nativeCourse = ALL.find((r) => r.file === nativeCoursePath && r.table === 'courses');
+  assert.ok(nativeCourse?.select?.includes('course_sections ( id, title, position, lessons ( id, title, position, is_preview ) )'), 'the native course read was not found');
   const dashboard = ALL.find((r) => r.file === 'app/learn/page.tsx' && r.table === 'course_enrolments');
   assert.ok(dashboard?.select?.includes('courses ( title, slug ), course_versions ( version_number, language )'), 'a select joined with + was not read to its end');
   const reviewers = ALL.find((r) => r.file === 'lib/review.ts' && r.raw === 'REVIEWER_COLUMNS');

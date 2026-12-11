@@ -1,0 +1,39 @@
+{
+  "name": "@ayahspring/learning-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./auth": {
+      "types": "./src/auth.ts",
+      "import": "./src/auth.ts"
+    },
+    "./catalogue": {
+      "types": "./src/catalogue.ts",
+      "import": "./src/catalogue.ts"
+    },
+    "./child-login": {
+      "types": "./src/child-login.ts",
+      "import": "./src/child-login.ts"
+    },
+    "./embed": {
+      "types": "./src/embed.ts",
+      "import": "./src/embed.ts"
+    },
+    "./lessons": {
+      "types": "./src/lessons.ts",
+      "import": "./src/lessons.ts"
+    },
+    "./outline": {
+      "types": "./src/outline.ts",
+      "import": "./src/outline.ts"
+    },
+    "./progress": {
+      "types": "./src/progress.ts",
+      "import": "./src/progress.ts"
+    }
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.118.0"
+  }
+}
