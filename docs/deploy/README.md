@@ -66,9 +66,17 @@ npm audit findings at that time. This major-version override is outside the
 adapter's declared range: the narrow smoke tests do not establish complete
 compatibility, and advisories can change. Neither the candidate Next version nor
 the adapter was added to the application dependencies. Review the override and
-re-audit before adopting or deploying it. The owner confirmed their Workers plan
-is Free for a guarded provider-hosted test without real user data; no Worker has
-been deployed yet. A candidate preview-only Basic-auth gate was tested in local
+re-audit before adopting or deploying it. The main app now has web, mobile and a
+shared learning-core workspace; the isolated probe remains web-only, but copies
+`packages/learning-core` because the web package imports it. Its candidate
+manifest and lockfile now track that workspace boundary. A fresh local `npm ci`
+for the isolated probe passed, while `npm audit --audit-level=low` reported eight
+findings (one low, four moderate and three high) in the probe dependency graph.
+The suggested forced/out-of-range changes were not applied; review and test
+compatible upgrades before using the probe as a hosted-workaround. No Worker
+was deployed. The owner confirmed their Workers plan is Free for a guarded
+provider-hosted test without real user data. A candidate preview-only Basic-auth
+gate was tested in local
 Workers in run `43700125387`: absent secret, wrong credentials and direct static
 asset requests were blocked, while correct synthetic credentials served the home
 page and an asset. Follow-up run `43702472771` also built and displayed a

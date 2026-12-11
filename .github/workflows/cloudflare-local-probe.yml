@@ -32,6 +32,8 @@ jobs:
           node scripts/cloudflare-probe-lock/check.mjs
           cp scripts/cloudflare-probe-lock/package.json scripts/cloudflare-probe-lock/package-lock.json "$RUNNER_TEMP/ayah-probe/"
           cp -a web "$RUNNER_TEMP/ayah-probe/web"
+          mkdir -p "$RUNNER_TEMP/ayah-probe/packages"
+          cp -a packages/learning-core "$RUNNER_TEMP/ayah-probe/packages/"
           cp scripts/cloudflare-probe-lock/web-package.json "$RUNNER_TEMP/ayah-probe/web/package.json"
           node scripts/cloudflare-probe-lock/preview-label.mjs "$RUNNER_TEMP/ayah-probe/web/src/app/layout.tsx"
           cp scripts/cloudflare-local-probe.mjs scripts/cloudflare-prayer-synthetic.mjs scripts/cloudflare-preview-gate-smoke.mjs "$RUNNER_TEMP/ayah-probe/"

@@ -46,6 +46,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ayah-preview"
           cp scripts/cloudflare-probe-lock/package.json scripts/cloudflare-probe-lock/package-lock.json "$RUNNER_TEMP/ayah-preview/"
           cp -a web "$RUNNER_TEMP/ayah-preview/web"
+          mkdir -p "$RUNNER_TEMP/ayah-preview/packages"
+          cp -a packages/learning-core "$RUNNER_TEMP/ayah-preview/packages/"
           cp scripts/cloudflare-probe-lock/web-package.json "$RUNNER_TEMP/ayah-preview/web/package.json"
           node scripts/cloudflare-probe-lock/preview-label.mjs "$RUNNER_TEMP/ayah-preview/web/src/app/layout.tsx"
           cp scripts/cloudflare-probe-lock/preview-gate.mjs scripts/cloudflare-probe-lock/preview-worker.mjs "$RUNNER_TEMP/ayah-preview/web/"
