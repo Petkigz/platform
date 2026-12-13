@@ -23,6 +23,7 @@
 // pressed. What the form makes of a reply is `assignOutcomeOf()` in the unit
 // tests.
 import assert from 'node:assert/strict';
+import { copyFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -101,6 +102,8 @@ const fake = createServer(async (req, res) => {
   const list = (value) => (value === 'broken' ? broken() : send(value));
   if (path === '/rest/v1/rpc/is_privileged') return send(signedIn && state.staff);
   if (path === '/rest/v1/rpc/has_role') return send(signedIn && state.governance);
+  // No synthetic reviewer holds this subject; the database's count-only gate answers zero.
+  if (path === '/rest/v1/rpc/count_authorised_reviewers') return send(0);
   // The five functions behind the two panels: what `state.rpc` says, a status and what PostgREST would send with it.
   if (PANEL_FUNCTIONS.some((name) => path === `/rest/v1/rpc/${name}`)) {
     const [status, answer] = state.rpc ?? [200, {}];
@@ -139,9 +142,12 @@ await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-admin-reviews-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig, NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let logs = '';
@@ -219,6 +225,12 @@ try {
 
   let full = await page('/admin/reviews', { cookie, 'accept-language': 'en' });
   let en = inner(full);
+  const authorizationCountReads = calls.filter((call) => call.path === '/rest/v1/rpc/count_authorised_reviewers');
+  assert.deepEqual(authorizationCountReads.map((call) => call.payload), [
+    { p_subject_area_id: SUBJECT, p_scope: 'scholarly' },
+  ], 'the requirement panel did not use the count-only authorization boundary');
+  assert.equal(asked('/rest/v1/reviewer_subject_authorizations').length, 0,
+    'the requirement panel read private authorization details directly from the table');
   has(en, [
     '<div class="container section pcon-page rasg-page">', '<p class="eyebrow"><a href="/admin">Administration</a></p>', '<h1>Assign reviews</h1>',
     '<p class="lede">Courses waiting for a reviewer. Assigning one is a decision for staff: a reviewer cannot take a course for themselves, and a teacher cannot choose who reviews theirs.</p>',
@@ -563,4 +575,6 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  try { rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true }); } catch { /* temp build output only */ }
+  try { rmSync(resolve(root, 'web', smokeTsconfig), { force: true }); } catch { /* temp TypeScript config only */ }
 }

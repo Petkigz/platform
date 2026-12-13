@@ -214,7 +214,16 @@ jobs:
         run: node scripts/admin-institutions-route-smoke.mjs
 
       - name: Staff page that assigns reviews synthetic HTTP regression
-        run: node scripts/admin-reviews-route-smoke.mjs
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/admin-reviews-smoke.log"
+          if node scripts/admin-reviews-route-smoke.mjs > "$log" 2>&1; then
+            cat "$log"
+          else
+            cat "$log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Admin reviews smoke::${s}`)' "$log"
+            exit 1
+          fi
 
       - name: Teaching application synthetic HTTP regression
         run: node scripts/teach-apply-route-smoke.mjs
