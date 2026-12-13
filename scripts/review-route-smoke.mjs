@@ -292,7 +292,7 @@ try {
     const reply = await fetch(`${origin}/api/review/profile`, { method: 'POST', headers: { 'content-type': 'application/json', origin, ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body), signal: AbortSignal.timeout(90000) });
     return { status: reply.status, json: await reply.json() };
   };
-  const rpcs = () => calls.filter((c) => c.path.startsWith('/rest/v1/rpc/') && /reviewer|conflict/.test(c.path)).length;
+  const rpcs = () => calls.filter((c) => /\/rest\/v1\/rpc\/(register_as_reviewer|record_reviewer_qualification|declare_reviewer_conflict)$/.test(c.path)).length;
   const QUALIFICATION = { action: 'qualification', reviewerProfileId: PROFILE, qualificationType: 'ijazah', title: 'Hafs', institution: '', subjectAreaId: TAJWID };
   let before = rpcs();
   // What was typed is checked first: the database is not asked about something it would only refuse.
@@ -400,8 +400,8 @@ try {
 
     // ------------------------------------------- the register, in Arabic
     {
-      const before = rpcs();
       const { context, tab, errors, sent } = await open('ar', 390, null);
+      const before = rpcs();
       const main = tab.locator('main');
       const text = async () => main.innerText();
       const said = async (sentence, label) => {
