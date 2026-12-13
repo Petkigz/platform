@@ -106,8 +106,8 @@ const run = (inspectSequence, over = {}) => {
   };
 };
 
-test('the one-time chain is exactly 379 applied files plus the pinned subscription-removal migration', () => {
-  assert.equal(local.length, 380, 'no unreviewed migration may follow the pending one');
+test('the one-time chain stays pinned to its 380-version prefix and refuses later local candidates', () => {
+  assert.ok(local.length >= 380, 'the reviewed prefix is missing from the local tree');
   assert.equal(chain.length, 380);
   assert.equal(applied.length, 379);
   assert.equal(applied.at(-1), '20261281172000_draft_curriculum_edit_remove.sql');
@@ -115,7 +115,9 @@ test('the one-time chain is exactly 379 applied files plus the pinned subscripti
   assert.deepEqual(PENDING, [MIGRATION]);
   assert.equal(chainHash(applied), APPLIED_HASH);
   assert.equal(chainHash(pending), PENDING_HASH);
-  assert.equal(localChainProblem(local), null);
+  assert.equal(localChainProblem(chain), null, 'the reviewed historical prefix no longer matches');
+  assert.match(localChainProblem(local), /only local migration after the 379 is not the reviewed subscription-removal migration/,
+    'the retired one-time plan must refuse the newer local tree');
   assert.match(localChainProblem([...chain, '20270101000000_later.sql']), /not the reviewed subscription-removal migration/);
   assert.match(localChainProblem(chain.slice(0, -1)), /not the reviewed subscription-removal migration/);
   assert.match(localChainProblem(chain, () => 'changed'), /first 379 local migrations/);

@@ -14,6 +14,11 @@ export function securityContentPolicy(environment: string | undefined = process.
 }
 
 const nextConfig: NextConfig = {
+  // Synthetic route smokes isolate their build output from an open live preview.
+  distDir: process.env.AYAHSPRING_NEXT_DIST_DIR ?? '.next',
+  typescript: {
+    tsconfigPath: process.env.AYAHSPRING_NEXT_TSCONFIG_PATH ?? 'tsconfig.json',
+  },
   // The framework-free learning domain is a local workspace consumed by both
   // the Next.js and Expo applications.
   transpilePackages: ['@ayahspring/learning-core'],

@@ -27,6 +27,7 @@
 // typed here rather than imported, so this fails if a catalogue changes
 // without anybody looking at the page.
 import assert from 'node:assert/strict';
+import { copyFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -145,7 +146,7 @@ const fake = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const path = url.pathname;
   const payload = body ? JSON.parse(body) : null;
-  calls.push({ method: req.method, path, payload, signedIn });
+  calls.push({ method: req.method, path, payload, signedIn, query: Object.fromEntries(url.searchParams.entries()) });
   const send = (value) => res.end(JSON.stringify(value));
   const broken = (what) => { res.writeHead(500); return send({ code: 'XX000', message: `SYNTHETIC ${what} failure`, details: null, hint: null }); };
   const name = path.startsWith('/rest/v1/rpc/') ? path.slice('/rest/v1/rpc/'.length) : null;
@@ -177,12 +178,49 @@ const fake = createServer(async (req, res) => {
   const table = path.slice('/rest/v1/'.length);
   const shown = state.register === 'board' ? state.rows.reviewers.filter((r) => r.reviewer_status === 'active') : state.rows.reviewers;
   const ofShown = (rows) => rows.filter((row) => shown.some((r) => r.id === row.reviewer_profile_id));
+  if (name === 'reviewer_authorization_register') {
+    if (!signedIn) {
+      res.writeHead(401);
+      return send({ code: '42501', message: 'SYNTHETIC sign-in required for the private authorization register', details: null, hint: null });
+    }
+    if (state.register === 'broken') return broken('authorization register');
+    const requested = Array.isArray(payload?.p_reviewer_profile_ids)
+      ? payload.p_reviewer_profile_ids
+      : null;
+    const privilegedReader = state.owner || state.governance;
+    const visibleProfiles = new Set(state.rows.reviewers
+      .filter((reviewer) => (requested === null || requested.includes(reviewer.id))
+        && (privilegedReader || reviewer.user_id === user.id))
+      .map((reviewer) => reviewer.id));
+    // The SECURITY DEFINER RPC filters rows by caller; an ordinary signed-in
+    // reader gets an empty list, not boolean false and not a permission error.
+    return send(state.register === 'empty' ? [] : state.rows.grants
+      .filter((grant) => visibleProfiles.has(grant.reviewer_profile_id)));
+  }
   if (table === 'reviewer_profiles') {
     if (state.register === 'broken') return broken('register');
     return send(state.register === 'empty' ? [] : shown);
   }
   if (table === 'reviewer_qualifications') return send(state.register === 'full' ? ofShown(state.rows.qualifications) : []);
-  if (table === 'reviewer_subject_authorizations') return send(state.register === 'empty' ? [] : ofShown(state.rows.grants));
+  if (table === 'reviewer_subject_authorizations') {
+    const selected = url.searchParams.get('select');
+    if (selected !== 'reviewer_profile_id, subject_area_id, review_scope') {
+      res.writeHead(403);
+      return send({ code: '42501', message: 'SYNTHETIC only authorization identifiers may be selected', details: null, hint: null });
+    }
+    const publicRows = state.register === 'empty' ? [] : ofShown(state.rows.grants).filter((grant) => {
+      const reviewer = state.rows.reviewers.find((row) => row.id === grant.reviewer_profile_id);
+      const from = Date.parse(grant.effective_from ?? '');
+      const until = grant.effective_until ? Date.parse(grant.effective_until) : Infinity;
+      return reviewer?.reviewer_status === 'active'
+        && grant.status === 'active'
+        && Number.isFinite(from) && from <= Date.now()
+        && until > Date.now();
+    }).map(({ reviewer_profile_id, subject_area_id, review_scope }) => ({
+      reviewer_profile_id, subject_area_id, review_scope,
+    }));
+    return send(publicRows);
+  }
   if (table === 'reviewer_conflict_declarations') return send(state.register === 'full' ? ofShown(state.rows.conflicts) : []);
   if (table === 'subject_areas') {
     if (state.subjects === 'broken') return broken('subjects');
@@ -204,9 +242,12 @@ await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-reviewers-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig, NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let logs = ''; let browser;
@@ -267,6 +308,11 @@ try {
     '<nav class="rreg-groups" aria-label="Reviewer register"><a class="btn tiny " aria-current="page" data-rreg-group="all" href="/admin/reviewers">Everybody</a><a class="btn tiny ghost" data-rreg-group="waiting" href="/admin/reviewers?show=waiting">Waiting to be checked</a><a class="btn tiny ghost" data-rreg-group="verified" href="/admin/reviewers?show=verified">Verified</a><a class="btn tiny ghost" data-rreg-group="closed" href="/admin/reviewers?show=closed">Suspended or no longer reviewing</a></nav>',
     '<p class="panel-facts pcon-foot"><a href="/admin/reviews">Assign reviews</a><a href="/admin">Administration</a></p>',
   ], 'English register');
+  const privateRegisterRead = asked('reviewer_authorization_register').at(-1);
+  assert.deepEqual(privateRegisterRead?.payload, { p_reviewer_profile_ids: R.slice(1) },
+    'the owner did not use the caller-scoped private authorization register');
+  assert.equal(read('reviewer_subject_authorizations').length, 0,
+    'the owner read private authorization details directly from the table');
   assert.equal(count(en, '<section class="card pcon-panel" data-rreg-reviewer='), 5);
   // The owner is told nothing about what they cannot do, and with one verified reviewer nothing about there being none.
   lacks(en, ['data-rreg-reader', 'data-rreg-why="none-verified"', 'data-rreg-state="none"', 'data-rreg-state="unread"'], 'English register');
@@ -411,7 +457,12 @@ try {
   lacks(text(sw), [...ENGLISH, ...DATABASE_WORDS], 'the text of the Swahili register');
 
   // ------------------------------------------ a member of the convened board
-  // What the read policies give them: verified reviewers and their grants, no qualification and no declaration.
+  // The private register RPC filters to owners/governance; this board reader gets
+  // an empty array, and never reads authorization columns from the table.
+  const privateReadsBeforeBoard = asked('reviewer_authorization_register').length;
+  const directAuthorizationReadsBeforeBoard = read('reviewer_subject_authorizations').length;
+  const qualificationReadsBeforeBoard = read('reviewer_qualifications').length;
+  const conflictReadsBeforeBoard = read('reviewer_conflict_declarations').length;
   state.governance = false; state.board = true; state.convened = true; state.register = 'board';
   en = inner(await page('/admin/reviewers', { cookie, 'accept-language': 'en' }));
   has(en, [
@@ -419,11 +470,23 @@ try {
     '<strong>Waiting to be checked: 0</strong><span>Verified reviewers: 1</span><span>Barred by a declaration: 0</span><span>Subjects: 2</span>',
     '<ul class="muted pcon-small rreg-rules"><li>The document behind a qualification is not shown on any screen. Checking one is a judgement made from a document held outside this site, recorded with who made it and when.</li></ul>',
     '<h3>Qualifications: 0</h3><p class="muted">Nothing recorded yet.</p>', '<h3>Declarations: 0</h3><p class="muted">Nothing declared.</p>',
-    // With no qualification to read, the page cannot say the grant is in force, and does not.
-    '<dd data-rreg-may="0">—</dd>', '<h3>What they may review. In force: 0</h3>', 'data-rreg-why="qualification"',
+    // The private RPC returns no rows to this role; it must not fabricate a grant standing.
+    '<dd data-rreg-may="0">Not yet</dd>', '<h3>What they may review. In force: 0</h3>',
+    '<p class="muted">No subject has been granted. Until one is, this reviewer can be assigned only to a course version that names no subject to review.</p>',
   ], 'English register for a board member');
   assert.equal(count(en, 'data-rreg-reviewer='), 1);
-  lacks(en, ['data-rreg="status"', 'data-rreg="grant"', 'data-rreg="conflict"', 'data-rreg="qualification"', 'Decide their status', 'data-rreg-reader="governance"', 'data-rreg-why="none-verified"', '<button'], 'English register for a board member');
+  lacks(en, ['data-rreg="status"', 'data-rreg="grant"', 'data-rreg="conflict"', 'data-rreg="qualification"', 'data-rreg-grant=', 'data-rreg-declaration=', 'Decide their status', 'data-rreg-reader="governance"', 'data-rreg-why="none-verified"', '<button'], 'English register for a board member');
+  assert.equal(asked('reviewer_authorization_register').length, privateReadsBeforeBoard + 1,
+    'the board register did not use the caller-scoped private RPC');
+  const boardAuthorizationRead = asked('reviewer_authorization_register').at(-1);
+  assert.equal(boardAuthorizationRead?.signedIn, true);
+  assert.deepEqual(boardAuthorizationRead?.payload, { p_reviewer_profile_ids: [R[1]] });
+  assert.equal(read('reviewer_subject_authorizations').length, directAuthorizationReadsBeforeBoard,
+    'the board queried authorization rows directly instead of using the private-register boundary');
+  assert.equal(read('reviewer_qualifications').length, qualificationReadsBeforeBoard + 1,
+    'the board did not exercise its RLS-limited qualification read');
+  assert.equal(read('reviewer_conflict_declarations').length, conflictReadsBeforeBoard + 1,
+    'the board did not exercise the conflict read policy');
   state.board = false; state.convened = false; state.owner = true; state.register = 'full';
 
   // ------------------------------------------------------------ nobody yet
@@ -874,4 +937,6 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  try { rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true }); } catch { /* temp build output only */ }
+  try { rmSync(resolve(root, 'web', smokeTsconfig), { force: true }); } catch { /* temp TypeScript config only */ }
 }

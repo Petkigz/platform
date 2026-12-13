@@ -22,6 +22,7 @@
 // expected sentences are typed here rather than imported, so this fails if a
 // catalogue changes without anybody looking at the page.
 import assert from 'node:assert/strict';
+import { copyFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -141,9 +142,12 @@ await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-admin-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig, NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let logs = ''; let browser;
@@ -356,9 +360,10 @@ try {
     '<div class="notice" style="margin-top:2.5rem" data-staff-not-owner="true">The feature switches and the revenue share belong to the platform admin. The queues above and the links below are yours, and nothing on this page waits for a decision you cannot make.</div>',
     '>Support</h2>', '>Everyone’s work</h2>',
   ], 'support agent in English');
-  // Not the owner's and not money's or publication's: none of it is on the page, and the register was not read.
-  lacks(en, ['data-staff-switchboard', 'Feature flags', 'SYNTHETIC precondition', 'Before anyone can study here', '>Money</h2>', '>Publication</h2>', '/admin/orders', '/admin/reviewers', 'data-staff-dormant'], 'support agent in English');
-  assert.equal((en.match(/data-staff-link=/g) ?? []).length, 21);
+  // The role matrix gives a support agent the 18 shared moderation links and one support link (19).
+  // The platform-only plan and governance-only appeal link must not be counted for this role.
+  lacks(en, ['data-staff-switchboard', 'Feature flags', 'SYNTHETIC precondition', 'Before anyone can study here', '>Money</h2>', '>Publication</h2>', '/admin/orders', '/admin/plans', '/admin/appeals', '/admin/reviewers', 'data-staff-dormant'], 'support agent in English');
+  assert.equal((en.match(/data-staff-link=/g) ?? []).length, 19);
   const before = calls.filter((c) => c.path === '/rest/v1/platform_settings').length;
   const sw = inner(await page('/admin', { cookie, 'accept-language': 'sw' }));
   assert.equal(calls.filter((c) => c.path === '/rest/v1/platform_settings').length, before, 'the flag register was read for somebody who cannot change it');
@@ -369,9 +374,9 @@ try {
     '<p data-staff-link="/admin/support"><a href="/admin/support">Foleni ya msaada</a> — <span>maombi ambayo watu walifungua kutoka Msaada. Kuzima kipengele husimamisha mapya; hakufungi yaliyo njiani</span></p>',
   ], 'support agent in Swahili');
   lacks(sw, ['What is waiting', 'Support cases', 'Reported content', 'Everyone’s work', 'belong to the platform admin', 'requests people opened from Help', 'lang="en"', 'data-staff-switchboard', 'Swichi za vipengele</h2>', 'data-revenue-share'], 'support agent in Swahili');
-  assert.equal((sw.match(/<\/a> — <span>[^<]+<\/span><\/p>/g) ?? []).length, 21);
+  assert.equal((sw.match(/<\/a> — <span>[^<]+<\/span><\/p>/g) ?? []).length, 19);
 
-  console.log('Staff console: signed out goes to sign-in and somebody who is not staff goes home with the queues not asked for; the owner’s page whole in English and in Arabic with counts as this Node writes them for Arabic (Western digits when this was written), Persian digits pinned, French spacing kept; a queue named by its code, and one with no words here left in the database’s English and marked; all 43 links named in the reader’s language and the sentence beside each in it too, unmarked, with the flag keys and DNS left in Latin letters; the switchboard in the reader’s language with its numbers in the reader’s digits, and a flag’s precondition and a group the page has not heard of left in the database’s English and marked; the translation line said from the month the stand-in gave, and not drawn when the read fails; a held language given English in one marked frame; the setup panel gone once the platform is set up; a support agent shown 21 links, no switchboard, no money, and the register not read.');
+  console.log('Staff console: signed out goes to sign-in and somebody who is not staff goes home with the queues not asked for; the owner’s page whole in English and in Arabic with counts as this Node writes them for Arabic (Western digits when this was written), Persian digits pinned, French spacing kept; a queue named by its code, and one with no words here left in the database’s English and marked; all 43 links named in the reader’s language and the sentence beside each in it too, unmarked, with the flag keys and DNS left in Latin letters; the switchboard in the reader’s language with its numbers in the reader’s digits, and a flag’s precondition and a group the page has not heard of left in the database’s English and marked; the translation line said from the month the stand-in gave, and not drawn when the read fails; a held language given English in one marked frame; the setup panel gone once the platform is set up; a support agent shown 19 links, no switchboard, no money or governance appeals, and the register not read.');
   if (process.env.RESPONSIVE_PLAYWRIGHT && process.env.RESPONSIVE_CHROME) {
     const { chromium } = await import(pathToFileURL(process.env.RESPONSIVE_PLAYWRIGHT).href);
     browser = await chromium.launch({ executablePath: process.env.RESPONSIVE_CHROME, headless: true, args: ['--no-sandbox'] });
@@ -602,5 +607,7 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  try { rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true }); } catch { /* temp build output only */ }
+  try { rmSync(resolve(root, 'web', smokeTsconfig), { force: true }); } catch { /* temp TypeScript config only */ }
 }
 

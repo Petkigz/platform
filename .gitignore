@@ -10,6 +10,8 @@ dist/
 
 # Next.js
 web/.next/
+web/.next-smoke-*/
+web/tsconfig.smoke-*.json
 web/next-env.d.ts
 web/.env.local
 .env.local
