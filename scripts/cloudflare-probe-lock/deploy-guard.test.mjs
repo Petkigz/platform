@@ -13,7 +13,11 @@ test('preview configuration contains only the reviewed data-free bindings', () =
   const name = workerName('12345', '1');
   const c = previewConfig(name);
   assert.doesNotThrow(() => validateConfig(c, name));
-  assert.deepEqual(c.previews, {});
+  assert.deepEqual(c.previews, {
+    vars: { NEXT_PUBLIC_ALLOW_MISSING_SUPABASE: '1', NEXT_PUBLIC_SUPABASE_URL: '', NEXT_PUBLIC_SUPABASE_ANON_KEY: '' },
+    services: [{ binding: 'WORKER_SELF_REFERENCE', service: name }],
+    images: { binding: 'IMAGES' },
+  });
   assert.equal(c.assets.run_worker_first, true);
   for (const mutate of [
     (x) => { x.assets.run_worker_first = false; },
@@ -22,6 +26,8 @@ test('preview configuration contains only the reviewed data-free bindings', () =
     (x) => { x.main = '.open-next/worker.js'; },
     (x) => { x.vars.NEXT_PUBLIC_SUPABASE_URL = 'https://real.example'; },
     (x) => { x.vars.SUPABASE_SERVICE_ROLE_KEY = 'anything'; },
+    (x) => { x.previews.vars.NEXT_PUBLIC_SUPABASE_URL = 'https://real.example'; },
+    (x) => { x.previews.services[0].service = 'different'; },
     (x) => { x.routes = ['example.com/*']; },
     (x) => { x.services[0].service = 'different'; },
   ]) {

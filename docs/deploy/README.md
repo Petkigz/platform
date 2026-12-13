@@ -104,16 +104,29 @@ Build command:   npm run build:cloudflare --workspace @ayahspring/web
 Preview command: npm run preview:cloudflare --workspace @ayahspring/web
 ```
 
-The Wrangler config includes the required top-level `previews` block and the
-preview entrypoint runs the basic password gate before app routes or assets.
-Set `PREVIEW_PASSWORD` as a Cloudflare Worker Preview secret (not in Git or a
-public build variable); without it the preview fails closed with 503. Do not add
-real Supabase credentials or user data to this preview. Vercel remains the
-production app host. This setup has **not** been confirmed by a hosted Cloudflare
-build: Next compilation and type-check passed locally, but OpenNext server
-bundling was killed with exit 137 in this sandbox, so the Cloudflare build still
-needs to be run and inspected. The CI output previously stopped at Wrangler's
-missing-`previews` error; the checked-in config now supplies that block.
+The Wrangler `previews` block now explicitly defines the preview-safe variables
+and bindings; Wrangler does not inherit the production `vars`, service bindings,
+or image binding into a Worker Preview. Static assets and compatibility settings
+remain at top level. Production custom domains/routes are not copied to a branch
+Preview; use the Cloudflare-generated preview URL instead. Do not add real
+Supabase credentials or user data to this preview.
+
+The password is a per-preview secret, not a dashboard Production variable or a
+build variable. After authenticating Wrangler with Cloudflare, run this from
+`web/` to set it for the Arena preview; Wrangler prompts for the value and
+creates a new preview deployment:
+
+```sh
+npx wrangler preview secret put PREVIEW_PASSWORD \
+  --name arena-4f30fd1d-platform
+```
+
+Use a randomly generated 32–128 character value containing only letters,
+numbers, `_` or `-`. The Basic Auth username is `preview`. Never put the secret
+in Git or share it in chat. The branch preview build `971fef75-67f2-4636-81ef-c03f38e35c53`
+completed, but it returned 503 until the secret is set. A separate production-
+context build `ef89b7e4-2c9c-4398-b3ce-e8b376e33f0a` failed; it is not the Arena
+branch Preview. Vercel production settings were not changed.
 
 ---
 

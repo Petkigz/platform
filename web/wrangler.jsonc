@@ -4,7 +4,17 @@
   "compatibility_date": "2026-10-15",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
-  "previews": {},
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_ALLOW_MISSING_SUPABASE": "1",
+      "NEXT_PUBLIC_SUPABASE_URL": "",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": ""
+    },
+    "services": [
+      { "binding": "WORKER_SELF_REFERENCE", "service": "ayahspring-test-43719307687-1" }
+    ],
+    "images": { "binding": "IMAGES" }
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
