@@ -7,6 +7,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.11",
     "esbuild": "0.25.12",
+    "fake-indexeddb": "^6.2.9",
     "jsdom": "26.1.0",
     "pg": "^8.16.3"
   },
@@ -15,8 +16,6 @@
     "packages/learning-core"
   ],
   "overrides": {
-    "@opennextjs/cloudflare": {
-      "glob": "14.0.6"
-    }
+    "terser": "5.51.3"
   }
 }

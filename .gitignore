@@ -8,8 +8,10 @@ dist/
 *.log
 .DS_Store
 
-# Next.js
+# Next.js and OpenNext
 web/.next/
+web/.open-next/
+web/.wrangler/
 web/.next-smoke-*/
 web/tsconfig.smoke-*.json
 web/next-env.d.ts

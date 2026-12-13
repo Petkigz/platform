@@ -93,6 +93,28 @@ server-rendered and authenticated traffic. No hosted Worker, cache, R2 binding,
 service secret, or production configuration was created. Do not treat a
 successful build alone as proof of deployment readiness.
 
+**Current-branch Cloudflare preview (not production):** The repository now has a
+candidate data-free preview configuration for the existing test Worker
+`ayahspring-test-43719307687-1`. In Cloudflare Workers Builds, keep tracking
+branch `arena/4f30fd1d-platform`, enable Preview builds, leave Root directory at
+the repository root, and use:
+
+```text
+Build command:   npm run build:cloudflare --workspace @ayahspring/web
+Preview command: npm run preview:cloudflare --workspace @ayahspring/web
+```
+
+The Wrangler config includes the required top-level `previews` block and the
+preview entrypoint runs the basic password gate before app routes or assets.
+Set `PREVIEW_PASSWORD` as a Cloudflare Worker Preview secret (not in Git or a
+public build variable); without it the preview fails closed with 503. Do not add
+real Supabase credentials or user data to this preview. Vercel remains the
+production app host. This setup has **not** been confirmed by a hosted Cloudflare
+build: Next compilation and type-check passed locally, but OpenNext server
+bundling was killed with exit 137 in this sandbox, so the Cloudflare build still
+needs to be run and inspected. The CI output previously stopped at Wrangler's
+missing-`previews` error; the checked-in config now supplies that block.
+
 ---
 
 ## The shape of it

@@ -43,7 +43,8 @@
     },
     "react-native-gesture-handler": "3.3.0",
     "react-native-reanimated": "4.7.1",
-    "react-native-worklets": "0.13.0"
+    "react-native-worklets": "0.13.0",
+    "terser": "5.51.3"
   },
   "workspaces": [
     "web",

@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build:offline-shell": "node --experimental-strip-types ../scripts/build-offline-shell.mjs",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "preview:cloudflare": "wrangler preview",
     "dev": "npm run build:offline-shell && next dev -H 0.0.0.0 -p 3000",
     "build": "npm run build:offline-shell && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
@@ -26,9 +28,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.5",
+    "@opennextjs/cloudflare": "1.21.0",
     "@types/node": "24.10.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.173.1"
   }
 }

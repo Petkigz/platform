@@ -13,6 +13,7 @@ test('preview configuration contains only the reviewed data-free bindings', () =
   const name = workerName('12345', '1');
   const c = previewConfig(name);
   assert.doesNotThrow(() => validateConfig(c, name));
+  assert.deepEqual(c.previews, {});
   assert.equal(c.assets.run_worker_first, true);
   for (const mutate of [
     (x) => { x.assets.run_worker_first = false; },
