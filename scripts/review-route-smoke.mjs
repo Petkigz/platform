@@ -18,6 +18,7 @@
 // page. The expected sentences are typed here rather than imported, so this
 // fails if a catalogue changes without anybody looking at the page.
 import assert from 'node:assert/strict';
+import { copyFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -97,6 +98,7 @@ const fake = createServer(async (req, res) => {
   if (path === '/rest/v1/content_review_assignments') return send(on ? state.rows.assignments : []);
   if (path === '/rest/v1/reviewer_qualifications') return send(state.rows.qualifications);
   if (path === '/rest/v1/reviewer_subject_authorizations') return send([]);
+  if (path === '/rest/v1/rpc/reviewer_authorization_register') return send([]);
   if (path === '/rest/v1/reviewer_conflict_declarations') return send(state.rows.conflicts);
   if (path === '/rest/v1/subject_areas') return send(SUBJECTS);
   if (path === '/rest/v1/user_profiles') {
@@ -122,9 +124,12 @@ await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-review-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig, NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let logs = ''; let browser;
@@ -160,6 +165,11 @@ try {
   // ----------------------------------------------- on the register, with work
   let full = await page('/review', { cookie, 'accept-language': 'en' });
   let en = inner(full);
+  const privateRegisterReads = calls.filter((call) => call.path === '/rest/v1/rpc/reviewer_authorization_register');
+  assert.equal(privateRegisterReads.length, 1, 'the reviewer page did not use the caller-checked authorization-register RPC');
+  assert.deepEqual(privateRegisterReads[0]?.payload, { p_reviewer_profile_ids: [PROFILE] });
+  assert.equal(asked('reviewer_subject_authorizations').length, 0,
+    'the reviewer page read private authorization details directly from the table');
   has(en, [
     '<div class="container section review-page">', '<p class="eyebrow">Reviewing</p>', '<h1>Review queue</h1>',
     '<p class="lede">Assignments come from platform staff. You cannot assign yourself, and you cannot approve a course you wrote.</p>',
@@ -498,4 +508,6 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  try { rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true }); } catch { /* temp build output only */ }
+  try { rmSync(resolve(root, 'web', smokeTsconfig), { force: true }); } catch { /* temp TypeScript config only */ }
 }
