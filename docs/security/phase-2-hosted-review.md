@@ -20,6 +20,33 @@ authorization records, or identities were queried. No hosted migration, setting,
 branch, or deployment was changed. This result is for the connected project only
 and is not production verification.
 
+A read-only inventory found `anon` table grants on **35 public tables**: 33
+`SELECT` and 2 `INSERT`; RLS is enabled on every table in that inventory. The two
+anonymous INSERT grants are only `translation_reviews` and
+`translation_proposals`; their RLS checks require `platform.translation_reviews`,
+which currently reads `false`. `content_reports` has an anonymous INSERT policy
+in metadata but no `anon` table INSERT privilege, so that policy alone does not
+authorize a direct anonymous insert. Three granted SELECT tables (`institutions`,
+`lesson_transcripts`, `roles`) have no matching `anon` SELECT policy and remain
+default-denied by RLS. The broad `USING (true)` SELECT policies include the
+public currency, language, plan-entitlement and policy-document catalogues, plus
+`reviewer_subject_authorizations`; the last is the unresolved exposure above.
+`reviewer_profiles` is row-filtered to active profiles but its table grant still
+exposes private columns. Other catalog entries were reviewed as metadata only;
+no application rows were read.
+
+The same metadata-only settings query found `learning.previews = false`,
+`platform.translation_reviews = false`, and `teaching.public_profile = false`.
+No feature setting was changed and no worker was run. A name-based scan of
+anonymous table grants for child, learner, guardian, family, coursework,
+assignment, offline, assessment, enrolment, profile, phone and consent tables
+returned no matches. This is a name-based metadata screen, not a semantic or
+PostgREST privacy test.
+
+A fresh relation-catalog query counted **196 public tables** (195 ordinary and
+one partitioned), all with RLS enabled and none without it. RLS presence does
+not establish that each policy is safe or that the API behaves as intended.
+
 On the same date, a read-only migration-ledger query returned **387 rows / 387
 distinct versions**, latest `20261281180000`; the ledger tail from
 `20261281175000` through `20261281180000` matches the history below. This is
