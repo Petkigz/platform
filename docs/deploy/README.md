@@ -239,16 +239,22 @@ error.
 
 ### 1.3 Apply the migrations
 
-393 files in `supabase/migrations/`, ordered by filename — the 14-digit
+394 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
 before it exists. The latest local file is the **candidate**
-`20261281186000_reviewer_authorization_private_register.sql`. Together with
-`20261281184000_reviewer_public_profile_projection.sql` and
-`20261281185000_reviewer_subject_authorization_public_projection.sql`, it
-implements the owner-confirmed anonymous authorization scope: only reviewer,
-subject and scope identifiers for current authorizations of active, non-deleted
-reviewers; no status, approver, timestamp, pending, expired or revoked records.
-The 86000 migration also limits ordinary signed-in direct reads to the same
+`20261281187000_guardian_consent_write_boundary.sql`. It revokes direct
+authenticated writes to guardian relationships and verification cases, retaining
+the checked consent RPCs as the write path; this candidate has not been
+hosted-applied.
+
+The reviewer-privacy candidates
+`20261281184000_reviewer_public_profile_projection.sql`,
+`20261281185000_reviewer_subject_authorization_public_projection.sql` and
+`20261281186000_reviewer_authorization_private_register.sql` implement the
+owner-confirmed anonymous authorization scope: only reviewer, subject and scope
+identifiers for current authorizations of active, non-deleted reviewers; no
+status, approver, timestamp, pending, expired or revoked records. The 86000
+migration also limits ordinary signed-in direct reads to the same
 identifier columns and provides `reviewer_authorization_register()` for full
 authorization details only to the reviewer owner or governance/platform admins.
 `count_authorised_reviewers()` returns only a count and calls the authoritative
@@ -258,15 +264,16 @@ credential decision through a separate function but cannot read the private
 register or qualification queue; the existing page explains this limitation.
 A separately approved, minimal board credential-read projection remains open.
 These are local candidates only: tests do not authorize a hosted apply or prove
-hosted PostgREST behavior. The connected non-production project's read-only
-migration history has **387 distinct versions**, ending at
-`20261281180000_payment_dispute_chargeback_ledger`. The six ordered local
-versions after that head are `20261281181000` through `20261281186000`; this
-reconciles the version ledger only, not the live schema or out-of-band changes.
-Do not apply only the newest migration. Obtain and verify account-bearing
-backup/restore evidence, compare the hosted schema and reconcile the complete
-ordered chain through the protected workflow before any apply. None of these
-six local migrations has been applied to the hosted project. Evidence and
+hosted PostgREST behavior. The connected project's environment is unknown: the
+Supabase connector reports it healthy but does not identify it as test, staging
+or production. Its read-only migration history has **387 distinct versions**,
+ending at `20261281180000_payment_dispute_chargeback_ledger`. The seven ordered
+local versions after that head are `20261281181000` through `20261281187000`;
+this reconciles the version ledger only, not the live schema or out-of-band
+changes. Do not apply only the newest migration. Obtain and verify
+account-bearing backup/restore evidence, compare the hosted schema and reconcile
+the complete ordered chain through the protected workflow before any apply. None
+of these seven local migrations has been applied to the connected project. Evidence and
 limits are in `docs/security/phase-2-hosted-review.md`.
 
 The previous local candidate,
@@ -291,18 +298,23 @@ applied to any hosted project.
 
 Historical local checks on the 390-migration tree passed 2,925/2,925 PGlite
 assertions and 3,180/3,180 web tests; on migration 392, the full local PGlite
-run passed 2,927/2,927 across 191 suites. On the current 393-migration tree,
+run passed 2,927/2,927 across 191 suites. On the preceding 393-file tree,
 `DB_SUITES='review,reviewer register' npm run test:db` passed 65/65, and the
-full `npm run test:db` run passed 2,930/2,930 across 191 suites. The full web
-suite passed 3,181/3,181. `npm run typecheck`, `npm run lint`,
-`node scripts/repo-check.mjs` and `git diff --check` passed; Biome reported a
-non-fatal schema-version notice (config 2.6.5, CLI 2.6.10). The
-`node scripts/platform-grants-check.mjs` comparison reports **393 migrations
-and 1,246 API-role privileges**, equal with and without modeled Supabase
-defaults. `review.test.ts` and `review-requirements.test.ts` passed 24/24 and
-16/16 locally. Hosted-backup unit tests previously passed 11/11, but do not
-exercise a hosted backup or restore. These are local checks only, not hosted
-PostgREST/RLS, Auth, backup or restore evidence.
+full local `npm run test:db` run passed 2,930/2,930 across 191 suites. On the
+current 394-file chain, `npm run test:db` passed **2,932/2,932** across 191
+suites, including the ACL-matrix regression. The focused `guardians,guardian_consent`
+selection passed 22/22; the broader child/access selection passed 155/155 after
+the direct-DML denial assertions. The `deployment runbook` suite passed 14/14
+after correcting its command check to recognize valid web-workspace scripts.
+`node scripts/platform-grants-check.mjs` reported 394 migrations
+and 1,240 modeled API-role privileges, identical with and without modeled
+Supabase defaults. The full web suite previously passed 3,181/3,181; `npm run typecheck` and
+`npm run lint` passed in earlier verification. On the current tree, `npm run
+check:repo` and `git diff --check` passed.
+Biome reported a non-fatal schema-version notice (config 2.6.5, CLI 2.6.10).
+These are local checks, not hosted PostgREST/RLS, Auth, backup or restore
+evidence. Hosted-backup unit tests previously passed 11/11, but do not exercise a
+hosted backup or restore.
 
 The previous local candidate,
 `20261281181000_plan_catalogue_owner_boundary.sql`, limits plan, price,
@@ -338,26 +350,40 @@ assertions; the local run including chargeback candidate
 `20261281180000_payment_dispute_chargeback_ledger.sql` passed 2,919/2,919 across
 191 suites in 24m46s. These are historical local checks, not hosted API tests.
 The earlier committed migration `20261281175000_api_routine_execute_boundaries.sql`
-was applied only to the connected non-production Supabase test project's default
-branch as version `20261281175000`; it has not been applied to production or
-deployed.
+was recorded by the workflow as version `20261281175000` on the connected
+project's default branch. The workflow described that target as a test project,
+but the current connector does not identify the connected project's environment;
+do not infer production status or safety from the historic label.
 
 The guarded workflow in `.github/workflows/supabase-test-387.yml` and
-`scripts/hosted-migration-387.mjs` is now **stale and must not be triggered**.
-It pins a 382-version hosted prefix and the five migrations 76000–80000, whereas
-the latest read-only migration-history query returns 387 distinct hosted versions
-through `20261281180000` and the local tree now has 393 files. The historical
-workflow's exact-chain guard should refuse this tree, but do not rely on that as
-approval or as a substitute for reconciliation. Its former owner approval was
-limited to versions 76000–80000 and a single guarded Preview action; it does not
-authorize the six later local candidates 81000–86000 or any new remote change.
-Migration-history rows establish version identifiers only, not file checksums,
-live schema or out-of-band changes. Before any future apply, reconcile the full
-ordered chain and schema, obtain current approval and account-bearing
-backup/restore evidence, and use a reviewed, updated protected workflow. No
-privacy migration, hosted flag change or deployment was made during this local
-Phase 2/3 continuation. See `docs/security/phase-2-hosted-review.md` for the
-current reconciliation limits and open gates.
+`scripts/hosted-migration-387.mjs` remains **stale and must not be triggered**:
+it pins a 382-version hosted prefix and five files 76000–80000. The latest
+read-only migration history has 387 versions through `20261281180000`, while the
+local chain has 394 files.
+
+A new local, protected 387-to-394 path is now defined by
+`scripts/hosted-migration-394.mjs`, its 15 regression tests, and
+`.github/workflows/supabase-test-394.yml`. It preserves the seven existing
+migration versions and refuses anything except the exact 387-version history,
+reviewed migration bytes, and tested 387/394 schema/grant/routine/policy
+fingerprints. Before CLI apply it rehearses all seven in one hosted transaction
+and rolls back, checks that only the documented policy-email template row is
+added, requires a fresh CLI dry-run naming exactly the seven files, pins TLS to
+the known Supabase ref, and requires protected-environment, migration-readiness
+and account-bearing backup/restore attestations. A partial history or uncertain
+apply is never resumed automatically.
+
+This is a local runner/workflow addition, **not a hosted apply**. The connected
+project's environment remains unconfirmed, account-bearing backup/restore is
+not evidenced, and `20261281187000_guardian_consent_write_boundary.sql` is still
+untracked in the current Git branch. The new workflow cannot see that file
+until it is committed and pushed to this branch; it also requires the target to
+be confirmed as the intended non-production project and the protected reviewer
+approval. The owner authorized the migration operation, but no hosted migration,
+flag change or deployment has been run. Migration history alone still does not
+prove the live schema or exclude out-of-band changes. See
+`docs/security/phase-2-hosted-review.md` for the evidence limits and remaining
+gates.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
 refund requests and approval/decline transitions at the database boundary while
@@ -375,13 +401,14 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Test-project migration history (latest recorded read-only query):** the
-connected non-production Supabase project returned **387 rows and 387 distinct
-versions**, through `20261281180000_payment_dispute_chargeback_ledger`. The local
-tree has 393 migration files, leaving six later versions (`20261281181000`–
-`20261281186000`) outside that recorded history. This reconciles the version
+**Connected-project migration history (latest recorded read-only query):** the
+Supabase connector returned **387 rows and 387 distinct versions**, through
+`20261281180000_payment_dispute_chargeback_ledger`. The connector does not
+identify this project's environment as test, staging or production. The local
+tree has 394 migration files, leaving seven later versions (`20261281181000`–
+`20261281187000`) outside that recorded history. This reconciles the version
 ledger only; it does not confirm the live schema, checksums or out-of-band
-changes. No version after 80000 is recorded as applied, and none of the six
+changes. No version after 80000 is recorded as applied, and none of the seven
 later candidates was applied during this local Phase 2/3 continuation. Obtain
 current approval, compare the complete ordered chain with hosted schema and
 verify account-bearing backup/restore evidence before any apply. The earlier

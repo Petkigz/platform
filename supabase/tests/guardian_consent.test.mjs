@@ -88,6 +88,57 @@ export async function run(ctx) {
   let caseId = '';
   let relationshipId = '';
 
+  await test('guardian API roles have only the intended table privileges', async () => {
+    const privileges = (await q(
+      `select c.relname,
+              has_table_privilege('anon', c.oid, 'SELECT') as anon_select,
+              has_table_privilege('anon', c.oid, 'INSERT') as anon_insert,
+              has_table_privilege('anon', c.oid, 'UPDATE') as anon_update,
+              has_table_privilege('anon', c.oid, 'DELETE') as anon_delete,
+              has_table_privilege('authenticated', c.oid, 'INSERT') as auth_insert,
+              has_table_privilege('authenticated', c.oid, 'UPDATE') as auth_update,
+              has_table_privilege('authenticated', c.oid, 'DELETE') as auth_delete,
+              has_table_privilege('authenticated', c.oid, 'TRUNCATE') as auth_truncate,
+              has_table_privilege('authenticated', c.oid, 'REFERENCES') as auth_references,
+              has_table_privilege('authenticated', c.oid, 'TRIGGER') as auth_trigger,
+              has_table_privilege('authenticated', c.oid, 'SELECT') as auth_select
+         from pg_class c
+         join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'public'
+          and c.relname in ('guardian_relationships', 'guardian_verification_cases')
+        order by c.relname`)).rows;
+    eq(privileges.length, 2, 'guardian tables in the privilege check');
+
+    for (const row of privileges) {
+      for (const name of [
+        'anon_select', 'anon_insert', 'anon_update', 'anon_delete',
+        'auth_insert', 'auth_update', 'auth_delete', 'auth_truncate',
+        'auth_references', 'auth_trigger',
+      ]) {
+        eq(row[name], false, `${row.relname} ${name}`);
+      }
+    }
+
+    const relationship = privileges.find((row) => row.relname === 'guardian_relationships');
+    const cases = privileges.find((row) => row.relname === 'guardian_verification_cases');
+    eq(relationship.auth_select, true, 'authenticated relationship reads remain available');
+    eq(cases.auth_select, false, 'verification cases do not have table-level SELECT');
+
+    const caseColumns = (await q(
+      `select has_column_privilege('authenticated',
+                'public.guardian_verification_cases', 'id', 'SELECT') as id_select,
+              has_column_privilege('authenticated',
+                'public.guardian_verification_cases', 'status', 'SELECT') as status_select,
+              has_column_privilege('authenticated',
+                'public.guardian_verification_cases', 'guardian_statement', 'SELECT') as statement_select,
+              has_column_privilege('authenticated',
+                'public.guardian_verification_cases', 'evidence_reference', 'SELECT') as evidence_select`)).rows[0];
+    eq(caseColumns.id_select, true, 'staff queue ID projection');
+    eq(caseColumns.status_select, true, 'staff queue status projection');
+    eq(caseColumns.statement_select, true, 'staff queue statement projection');
+    eq(caseColumns.evidence_select, false, 'evidence reference stays write-only');
+  });
+
   await test('a parent asks, and the request always has somewhere to go', async () => {
     // An adult outside the family cannot open a case about somebody else's child:
     // the queue must not become a way of learning that a child exists.
@@ -126,6 +177,54 @@ export async function run(ctx) {
     await rejects(() => call(parent.owner, 'submit_guardian_consent($1,$2,$3,$4,$5)',
       [parent.childId, 'parent', 'video_call', null, STATEMENT]),
     /guardian:already_waiting/);
+  });
+
+  await test('authenticated clients cannot bypass the guardian-consent RPCs with direct writes', async () => {
+    // Even with the child's identifier, a signed-in stranger must not be able to
+    // create a verified relationship by supplying the trusted-looking columns.
+    await rejects(() => asActor(stranger.owner,
+      `insert into public.guardian_relationships
+         (guardian_user_id, learner_profile_id, relationship_type, status,
+          can_manage_profile, can_view_progress, can_manage_learning,
+          verified_at, consent_method, consent_expires_at)
+       values ($1,$2,'other','active',false,true,true,now(),'signed_declaration',
+               now() + interval '12 months')`,
+      [stranger.owner, parent.childId]),
+    /permission denied for table guardian_relationships/i);
+
+    // A family member cannot rewrite the reviewer's permissions or validity window.
+    await rejects(() => asActor(parent.owner,
+      `update public.guardian_relationships
+          set can_view_progress = true,
+              can_manage_learning = true,
+              consent_expires_at = now() + interval '12 months'
+        where id = $1`, [relationshipId]),
+    /permission denied for table guardian_relationships/i);
+
+    // Even an authorized reviewer must make a reasoned, audited decision via RPC.
+    await rejects(() => asActor(governance,
+      `insert into public.guardian_verification_cases
+         (guardian_relationship_id, status) values ($1, 'pending')`,
+      [relationshipId]),
+    /permission denied for table guardian_verification_cases/i);
+    await rejects(() => asActor(governance,
+      `update public.guardian_verification_cases set status = 'verified' where id = $1`,
+      [caseId]),
+    /permission denied for table guardian_verification_cases/i);
+    await rejects(() => asActor(governance,
+      `delete from public.guardian_verification_cases where id = $1`, [caseId]),
+    /permission denied for table guardian_verification_cases/i);
+    await rejects(() => asActor(parent.owner,
+      `delete from public.guardian_relationships where id = $1`, [relationshipId]),
+    /permission denied for table guardian_relationships/i);
+
+    await setFlag('true');
+    try {
+      eq(await call(stranger.owner, 'can_access_learner($1)', [parent.childId]), false,
+        "a stranger without a reviewed relationship remains outside the child's record");
+    } finally {
+      await setFlag(shippedFlag);
+    }
   });
 
   await test('the evidence reference is write-only, and the statement is what the reviewer reads', async () => {

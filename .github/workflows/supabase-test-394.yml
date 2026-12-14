@@ -1,0 +1,73 @@
+# Protected, one-time apply of the seven reviewed files after the exact hosted
+# 387-version prefix. This is pinned to the connected pre-launch/test project;
+# it is not a production workflow. Trigger only with the exact commit-subject
+# prefix below. Environment reviewers must approve before any database secret is
+# available to the apply job.
+name: Apply Supabase test migrations 388–394 (protected)
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+permissions:
+  contents: read
+concurrency:
+  group: ayahspring-supabase-test-migrations-394
+  cancel-in-progress: false
+jobs:
+  apply-394:
+    if: >-
+      github.repository == 'Petkigz/platform' &&
+      github.ref == 'refs/heads/arena/4f30fd1d-platform' &&
+      startsWith(github.event.head_commit.message, 'test: apply ayahspring test migrations 394 from 387 to non-production')
+    runs-on: ubuntu-latest
+    environment: ayahspring-test-migration-apply
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the reviewed commit is checked out
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      # Fail before dependency installation if the owner has not confirmed the
+      # target and account-bearing recovery. This step receives no DB secrets.
+      - name: Check protected readiness attestations
+        env:
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_TARGET_CONFIRMED: ${{ vars.AYAHSPRING_TEST_TARGET_CONFIRMED }}
+          AYAHSPRING_TEST_MIGRATION_394_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_394_READY }}
+          AYAHSPRING_TEST_ACCOUNT_BACKUP_RESTORE_VERIFIED: ${{ vars.AYAHSPRING_TEST_ACCOUNT_BACKUP_RESTORE_VERIFIED }}
+        run: |
+          test "$AYAHSPRING_TEST_APPLY_READY" = yes || { echo 'Apply readiness is not confirmed; refusing before tests or database access.'; exit 1; }
+          test "$AYAHSPRING_TEST_TARGET_CONFIRMED" = yes || { echo 'Target environment is not confirmed; refusing before tests or database access.'; exit 1; }
+          test "$AYAHSPRING_TEST_MIGRATION_394_READY" = yes || { echo 'Migration 394 readiness is not confirmed; refusing before tests or database access.'; exit 1; }
+          test "$AYAHSPRING_TEST_ACCOUNT_BACKUP_RESTORE_VERIFIED" = yes || { echo 'Account-bearing backup/restore is not verified; refusing before tests or database access.'; exit 1; }
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      # Keep database credentials out of tests, install scripts and build steps.
+      - name: Install reviewed project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check repository and exact hosted-migration guard
+        run: |
+          npm run check:repo
+          node --test scripts/hosted-migration-394.test.mjs
+      - name: Run complete local migration-backed DB suite
+        run: npm run test:db
+      - name: Install pinned Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ayahspring-cli" --no-save --no-audit --no-fund supabase@3.1.0
+          test "$("$RUNNER_TEMP/ayahspring-cli/node_modules/.bin/supabase" --version)" = '3.1.0'
+      # This script refuses unless exact history/schema, rollback rehearsal,
+      # dry-run filenames, pinned TLS, protected readiness and backup attestation
+      # all pass. Its output never includes connection strings or raw CLI output.
+      - name: Rehearse, dry-run, apply exactly 81000–87000, and verify 394 versions
+        run: node scripts/hosted-migration-394.mjs
+        env:
+          SUPABASE_CLI_BIN: ${{ runner.temp }}/ayahspring-cli/node_modules/.bin/supabase
+          AYAHSPRING_TEST_DATABASE_URL: ${{ secrets.AYAHSPRING_TEST_DATABASE_URL }}
+          AYAHSPRING_TEST_DATABASE_PASSWORD: ${{ secrets.AYAHSPRING_TEST_DATABASE_PASSWORD }}
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_TARGET_CONFIRMED: ${{ vars.AYAHSPRING_TEST_TARGET_CONFIRMED }}
+          AYAHSPRING_TEST_MIGRATION_394_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_394_READY }}
+          AYAHSPRING_TEST_ACCOUNT_BACKUP_RESTORE_VERIFIED: ${{ vars.AYAHSPRING_TEST_ACCOUNT_BACKUP_RESTORE_VERIFIED }}

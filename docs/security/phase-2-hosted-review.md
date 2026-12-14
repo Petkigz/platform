@@ -1,9 +1,146 @@
 # Phase 2 — hosted security and privacy review
 
-**Status: open. This is evidence from a read-only review of the connected
-non-production Supabase project, not a release sign-off.** No hosted database,
-Auth, storage or deployment settings were changed. No application rows were
-read during the privilege checks.
+**Status: open; not release sign-off.** Evidence comes from read-only checks
+against Supabase ref `glhxtsgrhhvtbsnlxgxu`. The Supabase `get_project` call
+confirms the name `platform`, status `ACTIVE_HEALTHY`, region `eu-west-1` and
+PostgreSQL 17.11; it does not identify the environment as production, staging or
+test. The direct project-list request was denied, and the Vercel project-list
+response was anomalous; a fresh Vercel credential validation returned `Invalid
+credentials`. Vercel project/runtime scope is therefore unverified and the
+connection needs repair. No hosted database, Auth, storage or deployment settings were changed. No learner
+or application-content rows or reviewer identities were read; Auth-user
+existence was checked separately as recorded below.
+
+## Latest read-only refresh (metadata only)
+
+A fresh Supabase `get_project` call confirms this ref is `platform`,
+`ACTIVE_HEALTHY`, in `eu-west-1`, on PostgreSQL 17.11. It has no environment
+label, so production/staging/test remains owner-confirmation only. A fresh
+service-health check reports Auth, database, Postgres user, pooler, REST,
+Storage and PgBouncer healthy; Realtime is `UNHEALTHY` with `Service health
+check failed`. REST service metadata lists `public,graphql_public` as its
+schemas; this is configuration metadata, not a role-specific HTTP test. Health
+does not establish release readiness. The branch inventory contains only the
+default `main` entry, not an isolated database
+branch. A bounded aggregate against
+`supabase_migrations.schema_migrations` returns **387 rows / 387 distinct
+versions**, latest `20261281180000`.
+
+Fresh catalog checks show RLS enabled but not forced on both
+`guardian_relationships` and `guardian_verification_cases`. `anon` has no
+table-level SELECT, INSERT, UPDATE or DELETE grants on either. `authenticated`
+has table-level SELECT on `guardian_relationships` and INSERT/UPDATE/DELETE on
+both tables, but no TRUNCATE, REFERENCES or TRIGGER privilege. The case table
+has no table-level SELECT grant; column-level SELECT includes `id`, `status` and
+`guardian_statement`, but excludes `evidence_reference`. RLS further scopes
+writes: `gr_insert` permits an active, non-billing family member of the learner
+or a privileged actor, without binding `guardian_user_id` to the caller or
+requiring the inserted row to stay pending; `gr_update` likewise permits a
+family member or privileged actor. There is no relationship DELETE policy, so
+the table-level DELETE grant alone does not authorize an authenticated row
+deletion under RLS. The case table's `gvc_admin` `ALL` policy is restricted to
+governance/platform admins. The relationship triggers are UPDATE-only; no
+relationship INSERT trigger is installed. The case table has an AFTER INSERT or
+status-update trigger. These catalog results identify a database-role path
+around the checked consent RPC for eligible family members and a direct admin
+write path on cases, but do **not** prove PostgREST/HTTP reachability. No write
+was attempted and no learner/application rows were queried.
+
+The earlier Vercel project-list response for `platform` unexpectedly contained
+Supabase-shaped project records, so it is not reliable evidence of Vercel project
+scope or deployment state. Supabase project details above come from its direct
+`get_project` call; Vercel runtime/domain behavior remains unverified. No
+external configuration was changed.
+
+## Other read-only hosted checks
+
+Project environment identification remains unresolved. The direct Supabase
+`list_projects` call was denied, but `get_project` for the known ref succeeded
+and directly confirmed `platform`, `ACTIVE_HEALTHY`, `eu-west-1` and PostgreSQL
+17.11. None of those fields labels it test, staging or production. The Vercel `list_projects` response unexpectedly returned Supabase-shaped
+records; a fresh `validate_credential` call failed with `Invalid credentials`.
+Do not treat the list response as Vercel project/runtime evidence; repair the
+Vercel connection in Arena before further Vercel checks. Read-only branch,
+ledger and catalog queries also succeeded against this Supabase ref. Confirm the
+environment with the project owner before any hosted change.
+
+The last retrieved Auth configuration snapshot reports Google sign-in enabled with
+`external_google_skip_nonce_check = true`; email signup enabled, phone signup
+disabled, and signup not globally disabled; password changes do not require the
+current password or provider-side reauthentication; secure email changes are
+enabled but email-change notifications are disabled. The hosted minimum password
+length is six and the breached-password check is off; review these against the
+approved account-security policy. TOTP enrollment/verification and refresh-token
+rotation are enabled. The configured site URL is `platform-petkigz.vercel.app`;
+the redirect allow-list also contains `platform-ten-rose.vercel.app`, localhost,
+and wildcard `platform-*-petkigz.vercel.app` URLs. Vercel and deployed callbacks
+were not checked, so reconcile these with the approved current domains before
+release. The Auth response again included a non-null Google OAuth secret field;
+its value is intentionally not reproduced or stored here. Treat it as exposed
+and rotate it with Google and Supabase, then verify the replacement.
+
+A catalog-only screen of 52 public tables whose names match child/learner/family/
+guardian/consent/age/phone/coursework/assessment/progress terms found RLS enabled
+on all 52. The core child tables in that set have no `anon` table grants. This is
+a name-based metadata screen; it does not prove API behavior or policy safety.
+The current setting `family.guardian_verification` is `true`.
+
+**High-priority hosted authorization finding — guardian consent can be bypassed
+at the SQL-role boundary.** `authenticated` has table-level `INSERT`, `UPDATE`
+and `DELETE` grants on `guardian_relationships`, with RLS enabled but not
+forced. The `gr_insert` check permits an active non-billing family member or a
+privileged actor; it does not bind `guardian_user_id` to the caller or require a
+new row to remain pending. `gr_update` likewise allows a family member or
+privileged actor. There is no relationship INSERT trigger. The only relationship
+triggers are `BEFORE UPDATE`; for non-privileged actors they block moving a
+non-active row to active and changing `verified_at`, but cannot validate an
+INSERT. Constraints require an active row to have `verified_at` and require a
+non-null expiry (when consent enforcement is on) to be later than that timestamp;
+they do not establish that an approved review occurred. The hosted
+`guardian_consent_is_current()` checks active status, `verified_at`, not-deleted
+state and, while enforcement is on, a future expiry. `can_access_learner()` then
+accepts a current relationship matching the caller in the child-family branch;
+its separate guardian-only branch additionally checks `can_view_progress`.
+Together with `family.guardian_verification=true`, the catalogs indicate an
+eligible family member could create a current relationship outside the reviewed
+submission/decision RPC. This is a metadata-derived risk; no write was attempted.
+
+`guardian_verification_cases` also has authenticated table-level DML grants, but
+its `gvc_admin` `ALL` policy restricts row access to governance/platform admins.
+Those admins can therefore write cases directly rather than use
+`decide_guardian_consent()`, bypassing its function-level reason, 1–36-month
+validity and audit-event checks (the table constraints and trigger still apply).
+No hosted write was attempted; actual PostgREST/HTTP reachability remains
+unverified. Treat this as an open SQL-role-level release blocker, not a
+confirmed HTTP exploit or production finding until the target environment is
+identified.
+
+Local migration
+`20261281187000_guardian_consent_write_boundary.sql` removes direct DML on both
+tables, drops the relationship write policies, and keeps the verification-case
+policy SELECT-only. The web consent helper uses the submission, decision,
+revocation, parent-read and staff-register RPCs; a source search found no direct
+browser write query for either table under `web/src`. This is static source
+review, not deployed-client or PostgREST verification. Local regression tests
+exercise the checked RPC path and reject direct writes. This seventh candidate
+is **local only** and has not been applied to any hosted project.
+
+The latest focused `DB_SUITES='guardians,guardian_consent' npm run test:db`
+passed **22/22**, including a new ACL-matrix regression for anon grants,
+authenticated direct DML, non-DML table privileges and column-limited case reads.
+The broader child/access selection passed **155/155** after the direct-DML denial
+assertions but before that additional ACL test; the separate account-merge,
+child-record, identity-erasure, data-rights and guardian selection passed
+**90/90** with the candidate applied. That lifecycle run exercised self-scoped
+account closure, a surviving-account-authorized merge decision, and the
+platform-admin-gated retention job. These are synthetic PGlite compatibility and
+authorization checks, not hosted verification.
+
+The requested backup dispatch was rejected by GitHub with HTTP 403
+`Resource not accessible by integration`; it created no run. A read-only check
+confirmed `ayahspring-test-dry-run` has required reviewer `Petkigz`. The
+workflow's documented branch-push trigger remains available, but no environment
+approval was made and no secrets were released by these checks.
 
 ## Follow-up verification — 2026-12-14 UTC
 
@@ -51,7 +188,9 @@ On the same date, a read-only migration-ledger query returned **387 rows / 387
 distinct versions**, latest `20261281180000`; the ledger tail from
 `20261281175000` through `20261281180000` matches the history below. This is
 ledger evidence only, not a live-schema comparison. The six local candidates
-`20261281181000`–`20261281186000` remain unapplied.
+`20261281181000`–`20261281186000` were present at that snapshot; the current
+local candidate `20261281187000_guardian_consent_write_boundary.sql` is also
+unapplied.
 
 Read-only GitHub artifact metadata for backup run `45846024710` reports a
 successful run and an unexpired artifact of **528,924 bytes**. The recorded
@@ -209,8 +348,10 @@ A fresh read-only query of `supabase_migrations.schema_migrations` returned
 **387 rows and 387 distinct versions**, from `20261015000100` through
 `20261281180000`. A bounded query from `20261281170000` onward returned 11 rows and ended at
 `20261281180000_payment_dispute_chargeback_ledger`; it returned no later hosted
-version. The local repository check confirms **393 migration files with 393
-distinct prefixes**. Compared by version, the six local migrations after the
+version. At that recorded comparison the local repository had **393 migration files
+with 393 distinct prefixes**. The current local tree has **394 files**; its
+additional candidate `20261281187000_guardian_consent_write_boundary.sql` remains
+unapplied. Compared by version, the current seven local migrations after the
 hosted head are, in order:
 
 1. `20261281181000_plan_catalogue_owner_boundary.sql`
@@ -219,17 +360,17 @@ hosted head are, in order:
 4. `20261281184000_reviewer_public_profile_projection.sql`
 5. `20261281185000_reviewer_subject_authorization_public_projection.sql`
 6. `20261281186000_reviewer_authorization_private_register.sql`
+7. `20261281187000_guardian_consent_write_boundary.sql`
 
 This reconciles the **version ledger**, not the live schema: the migration table
 does not store file checksums, and the query cannot rule out out-of-band schema
-changes. A fresh read-only branch inventory found only the default `main` branch;
-there is no isolated hosted branch available for comparison. No branch was
-created, and no default-branch diff or migration apply was attempted. Do not
-apply only the newest migration or apply remotely without ordered reconciliation
-and approval. Before any protected apply, obtain and verify the required
-account-bearing backup/restore evidence, compare the hosted schema with the
-ordered local result, and use the protected migration workflow. No migration was
-applied during this review.
+changes. The current connector does not identify the project's environment, and
+no default-branch diff or migration apply was attempted. Do not apply only the
+newest migration or apply remotely without ordered reconciliation and approval.
+Before any protected apply, obtain and verify the required account-bearing
+backup/restore evidence, compare the hosted schema with the ordered local result,
+and use the protected migration workflow. No migration was applied during this
+review.
 
 ## Other evidence gaps
 
@@ -240,39 +381,82 @@ applied during this review.
 - The previous synthetic PostgreSQL/Supabase drill proves a local scratch
   copy/restore path only. It does not prove hosted Auth coverage or recovery of
   the connected project's account data.
-- Vercel project and team listing were denied, and the subsequent credential
-  validation returned **Invalid credentials**. Repair the Vercel connection in
-  Arena before another project lookup. No deployment target, hosted header
-  check or production runtime was verified.
+- Vercel project discovery is inconclusive: a project-list response returned
+  Supabase-shaped records, and credential validation returned **Invalid
+  credentials**. Repair the Vercel connection in Arena before further project
+  checks. No Vercel deployment target, hosted-header check or production runtime
+  was verified.
 - Legal/jurisdictional retention periods and qualified child-privacy review
   remain open. Do not turn local tests, project health, or RLS-enabled counts
   into a claim that these external gates are complete.
 
+## Remaining Phase 2 evidence sequence (planned; not executed)
+
+1. **Confirm target environment and authority.** The owner says the product is
+   not launched and has requested the ordered `20261281181000`–`20261281187000`
+   chain for Supabase ref `glhxtsgrhhvtbsnlxgxu`. The connector identifies a
+   healthy project named `platform` and only/default database branch `main`, but
+   does not identify the environment. Confirm that this is the intended
+   pre-launch/test target before triggering the test-only workflow; do not infer
+   environment from the project name, health or migration history. Confirm the
+   Vercel project separately; Vercel credential validation currently fails.
+2. **Obtain an account-bearing encrypted backup.** Use an owner-authorized,
+   credentialed workflow after its permissions/approval gate is repaired; do not
+   retry the failed dispatch unchanged. Include the database and Auth rows, and
+   separately inventory/recover R2 objects because they are outside Supabase's
+   database dump. Record artifact byte size and SHA-256, encryption/key custody,
+   access controls and expiry; resolve the existing 178-byte metadata mismatch
+   without placing payloads or secrets in repository logs.
+3. **Rehearse restore in isolation.** Restore to a separately approved empty
+   target—not the project's default `main`—on a compatible PostgreSQL major.
+   Verify schema, migration history, aggregate table/Auth coverage, sequences,
+   grants and RLS, plus required R2 object integrity, without printing personal
+   data. Record start/finish times and any missing columns or objects. A scratch
+   runner rehearsal alone is not hosted/account-bearing recovery evidence.
+4. **Set recovery and privacy policy.** The owner, operations lead and qualified
+   privacy/legal reviewer must choose numeric RPO/RTO, backup frequency,
+   retention/deletion periods, storage region, encryption-key custody, access
+   audit and restore-test cadence. Record those decisions before production
+   release; none is inferred or selected in this report.
+
+The owner has authorized applying the seven migrations, but no hosted apply or
+account-bearing backup/restore has been performed. A new local guarded
+387-to-394 runner and protected workflow have been added; they have not been
+triggered and will refuse until the pending migration is tracked, the target is
+confirmed, and the protected backup/readiness attestations are present. These
+evidence steps are not permission to access accounts, create a branch/project,
+restore data, change Auth, or rotate the Google credential.
+
 ## Local verification on this tree
 
-- `DB_SUITES='review,reviewer register' npm run test:db` — **65 passed, 0
-  failed**, including anonymous projection, direct signed-in field denial,
-  owner/staff register access, unrelated-user scoping, board-member denial, and
-  authoritative-count coverage.
-- Full `npm run test:db` on all migrations — **2,930 passed, 0 failed** across
-  **191 suites**, after applying the complete local chain in PGlite.
-- Full `npm run test:web` — **3,181 passed, 0 failed**. The focused
-  `review.test.ts` and `review-requirements.test.ts` modules also pass **24/24**
-  and **16/16** respectively.
-- `npm run typecheck` passed for web and mobile; `npm run lint` passed. Biome
-  emitted a non-fatal notice that `web/biome.json` is schema 2.6.5 while the
-  installed CLI is 2.6.10.
-- `node scripts/repo-check.mjs` and `git diff --check` passed. The repository
-  check counted **393 migration files**, **191 suites**, and no structural
-  problems.
-- `node scripts/platform-grants-check.mjs` — **393 migrations**, **1,246
-  API-role privileges** identical with and without modeled Supabase defaults.
-- `node --test scripts/hosted-backup.test.mjs` — **11 passed, 0 failed** in the
-  prior local verification; it does not exercise a hosted backup or restore.
-- `npm run test:password-route` passed against synthetic Auth/REST. It rejects a
-  forged unsigned recovery proof before any password update. The isolated smoke
-  is now wired into `.github/workflows/ci.yml`; its first CI result is pending.
-  This is not hosted Auth evidence.
+- Focused `DB_SUITES='guardians,guardian_consent' npm run test:db` passed
+  **22/22** with the ACL-matrix regression for anon table privileges,
+  authenticated DML/non-DML privileges and column-limited case reads. The broader
+  child/access selection passed **155/155** after direct-DML denial assertions.
+- Full `npm run test:db` on all **394 local migrations** passed **2,932/2,932**
+  assertions across **191 suites**, including the ACL-matrix test. This is local
+  PGlite evidence, not hosted verification. The runbook suite passed **14/14**
+  after its workspace-script check was corrected.
+- `DB_SUITES='review,reviewer register' npm run test:db` reran and passed
+  **65/65**, covering the local anonymous projections and reviewer/staff/board
+  boundaries. `node scripts/platform-grants-check.mjs` reran with **394
+  migrations** and **1,240 modeled API-role privileges**, identical with and
+  without modeled Supabase defaults. Compared with the previous 1,246 count, the
+  six removed privileges are the direct INSERT/UPDATE/DELETE grants on the two
+  guardian tables. These are local checks, not hosted verification.
+- The earlier full web suite passed **3,181/3,181**; it was not rerun in this
+  continuation. `npm run typecheck`, `npm run lint`, focused review tests
+  (24/24 and 16/16), hosted-backup unit tests (11/11), and the synthetic
+  password-route smoke also passed in earlier local verification. The backup
+  test does not exercise hosted backup/restore; the password smoke does not
+  verify hosted Auth.
+- `npm run check:repo` passed after the runner/workflow edits: **394 migration
+  files, 191 suites**, with no structural problems. The new
+  `node --test scripts/hosted-migration-394.test.mjs` guard suite passed
+  **15/15**; it pins the 387/394 chain, PGlite schema fingerprints, the
+  one-template data transition, target/readiness gates, and fail-closed apply
+  paths. This test exercises no hosted write. `git diff --check` also passed.
 
-All of these are local PGlite, unit, lint and structural checks. They do not
-verify hosted PostgREST/RLS, Auth, backup, restore, or deployed behavior.
+These are local PGlite, unit, lint and structural checks using synthetic data.
+They do not verify hosted PostgREST/RLS, Auth, backup, restore, or deployed
+behavior.

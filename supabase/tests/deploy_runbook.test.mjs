@@ -46,18 +46,27 @@ export async function run(ctx) {
   // -------------------------------------------------------------------------
 
   await test('every command the runbook tells an operator to run exists', async () => {
-    // A runbook is executed by a person at the worst possible moment, so a
-    // command it names has to exist in package.json. This one was added with the
-    // preflight: the step that says `npm run preflight` is the first thing in the
-    // document, and a renamed script would make the first instruction fail.
-    const pkg = JSON.parse(readFileSync(join(here, '..', '..', 'package.json'), 'utf8'));
-    const declared = new Set(Object.keys(pkg.scripts ?? {}));
-    const commands = new Set(
-      [...runbook.matchAll(/npm run ([a-z0-9:_-]+)/gi)].map((m) => m[1]).filter(Boolean),
-    );
-    assert(commands.size > 0, 'the runbook names no npm script at all');
-    assert(commands.has('test:discussion-locks:postgres'), 'hyphenated discussion test command was not parsed');
-    const missing = [...commands].filter((c) => !declared.has(c));
+    // A runbook is executed by a person at the worst possible moment, so every
+    // command must resolve in the package it names. The current root check also
+    // accepts workspace scripts, as used by the guarded Cloudflare preview.
+    const rootDir = join(here, '..', '..');
+    const pkg = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
+    const rootScripts = new Set(Object.keys(pkg.scripts ?? {}));
+    const workspaceScripts = new Map();
+    for (const path of pkg.workspaces ?? []) {
+      const workspace = JSON.parse(readFileSync(join(rootDir, path, 'package.json'), 'utf8'));
+      workspaceScripts.set(workspace.name, new Set(Object.keys(workspace.scripts ?? {})));
+    }
+    const commands = [...runbook.matchAll(
+      /npm run ([a-z0-9:_-]+)(?:\s+--workspace\s+(@[a-z0-9/_-]+))?/gi,
+    )].map((match) => ({ script: match[1], workspace: match[2] }));
+    assert(commands.length > 0, 'the runbook names no npm script at all');
+    assert(commands.some(({ script }) => script === 'test:discussion-locks:postgres'),
+      'hyphenated discussion test command was not parsed');
+    const missing = commands.filter(({ script, workspace }) => {
+      if (workspace) return !workspaceScripts.get(workspace)?.has(script);
+      return !rootScripts.has(script);
+    }).map(({ script, workspace }) => workspace ? `${script} --workspace ${workspace}` : script);
     assert(missing.length === 0, `the runbook names scripts that do not exist: ${missing.join(', ')}`);
 
     // The Done checklist has to mention it, or the last page of the document

@@ -1,18 +1,10 @@
 // Guardian verification — verifiable parental consent.
 //
-// COPPA requires this before a US under-13 enrolls, which is what the machinery
-// was built for. The tables and the decision trigger were complete and correct
-// all along; what was missing was anything connecting them, so a request had
-// nowhere to go. Measured before the UI existed:
-//
-//   parent creates guardian_relationship  -> allowed
-//   parent creates verification case      -> refused (gvc_admin)
-//   staff creates case and approves       -> works
-//   ...and there was no UI for any of it
-//
-// These tests pin the invariants that make the workflow safe, because the
-// consequence of getting them wrong is granting an unrelated adult access to a
-// child's record.
+// Submission, review and withdrawal run through checked SECURITY DEFINER RPCs.
+// Direct table writes are revoked so clients cannot supply a verified state or
+// bypass the decision reason, validity window and audit trail. These tests pin the
+// invariants that make the workflow safe, because the consequence of getting them
+// wrong is granting an unrelated adult access to a child's record.
 
 export async function run(ctx) {
   const {
@@ -47,21 +39,32 @@ export async function run(ctx) {
     return { userId, familyId, childId };
   }
 
-  /**
-   * Create a pending request that outlives the call.
-   *
-   * Deliberately not asUser(): that rolls back, and every test below goes on to
-   * insert a guardian_verification_cases row pointing at this one, which then
-   * fails on the foreign key. The policy itself is proven separately, in its own
-   * test, where the assertion lives inside the block.
-   */
+  const consentStatement = 'I am responsible for this child and request guardian verification.';
+
+  async function asActor(actor, sql, params = []) {
+    await q('begin');
+    await q(`select set_config('request.jwt.claims',$1,true)`,
+      [JSON.stringify({ sub: actor, role: 'authenticated' })]);
+    await q('set local role authenticated');
+    try {
+      const result = await q(sql, params);
+      await q('commit');
+      return result;
+    } catch (e) {
+      await q('rollback');
+      throw e;
+    }
+  }
+
+  const call = async (actor, sql, params = []) =>
+    (await asActor(actor, sql, params)).rows[0].r;
+
+  /** Create a request and its review case through the only supported write path. */
   async function requestAs(userId, childId, type = 'parent') {
-    return committed(async () => (await q(
-      `insert into public.guardian_relationships
-         (guardian_user_id, learner_profile_id, relationship_type, status,
-          can_manage_profile, can_view_progress, can_manage_learning)
-       values ($1,$2,$3,'pending_verification',true,true,true) returning id`,
-      [userId, childId, type])).rows[0].id);
+    const result = await call(userId,
+      'select public.submit_guardian_consent($1,$2,$3,$4,$5) as r',
+      [childId, type, 'signed_declaration', null, consentStatement]);
+    return { relationshipId: result.relationshipId, caseId: result.caseId };
   }
 
   // -------------------------------------------------------------------
@@ -70,75 +73,63 @@ export async function run(ctx) {
   await test('a family member can ask to be a child’s guardian', async () => {
     const fam = await familyWithChild('gv-owner-1@example.com');
 
-    // Asserted inside the block, via RETURNING. Inside asUser() the first error
-    // aborts the transaction, so a write proven by reading it back afterwards
-    // proves nothing at all.
-    await asUser(fam.userId, async () => {
-      const relationshipId = (await q(
-        `insert into public.guardian_relationships
-           (guardian_user_id, learner_profile_id, relationship_type, status,
-            can_manage_profile, can_view_progress, can_manage_learning)
-         values ($1,$2,$3,'pending_verification',true,true,true)
-         returning id, status, verified_at`,
-        [fam.userId, fam.childId, 'parent'])).rows[0];
+    const request = await requestAs(fam.userId, fam.childId, 'parent');
+    assert(request.relationshipId, 'the request was not recorded');
+    assert(request.caseId, 'the request did not open a review case');
 
-      assert(relationshipId.id, 'the request was not recorded');
-      assert(relationshipId.status === 'pending_verification',
-        `status is '${relationshipId.status}'`);
-      assert(relationshipId.verified_at === null,
+    await asUser(fam.userId, async () => {
+      const relationship = (await q(
+        `select status, verified_at from public.guardian_relationships where id = $1`,
+        [request.relationshipId])).rows[0];
+      assert(relationship.status === 'pending_verification',
+        `status is '${relationship.status}'`);
+      assert(relationship.verified_at === null,
         'a pending relationship was already verified');
     });
   });
 
-  await test('a relationship cannot be created already active', async () => {
-    // This is what makes self-service escalation impossible: an active
-    // relationship must carry verified_at, and only a reviewer's decision
-    // sets it.
+  await test('a client cannot insert an active relationship directly', async () => {
     const fam = await familyWithChild('gv-owner-2@example.com');
+    const request = await requestAs(fam.userId, fam.childId);
 
-    await asUser(fam.userId, async () => {
-      await rejects(() => q(
-        `insert into public.guardian_relationships
-           (guardian_user_id, learner_profile_id, relationship_type, status,
-            can_manage_profile, can_view_progress, can_manage_learning)
-         values ($1,$2,'parent','active',true,true,true)`,
-        [fam.userId, fam.childId]),
-        'a guardian relationship was created active without verification');
-    });
+    // The reviewed RPC creates only a pending request. Table writes are denied,
+    // so a client cannot supply its own active status or verified_at timestamp.
+    await asUser(fam.userId, async () => rejects(() => q(
+      `insert into public.guardian_relationships
+         (guardian_user_id, learner_profile_id, relationship_type, status,
+          can_manage_profile, can_view_progress, can_manage_learning, verified_at)
+       values ($1,$2,'parent','active',false,true,true,now())`,
+      [fam.userId, fam.childId]),
+    /permission denied for table guardian_relationships/i));
+
+    const row = (await asUser(fam.userId, () => q(
+      `select status, verified_at from public.guardian_relationships where id = $1`,
+      [request.relationshipId]))).rows[0];
+    assert(row.status === 'pending_verification' && row.verified_at === null,
+      'an unreviewed request became active');
   });
 
-  await test('a parent cannot create the review case for their own request', async () => {
-    // The split is deliberate. "Who may decide that this adult is this child's
-    // parent" is a governance question, not a self-service one.
+  await test('a parent cannot write a verification case directly', async () => {
+    // The submission RPC opens the case atomically. Direct writes stay behind
+    // the audited decision path even for the person who submitted it.
     const fam = await familyWithChild('gv-owner-3@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
     await asUser(fam.userId, async () => {
       await rejects(() => q(
         `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending')`, [relationshipId]),
-        'a parent opened their own verification case');
+           (guardian_relationship_id, status) values ($1,'pending')`,
+        [request.relationshipId]),
+        /permission denied for table guardian_verification_cases/i);
     });
   });
 
   await test('an unrelated adult cannot ask about someone else’s child', async () => {
-    // 20261029000300 removed the self-nomination branch from gr_insert. Before
-    // that, any signed-in account could queue a claim against any child. It
-    // granted no access — is_verified_guardian_of() stayed false — but it put
-    // junk into the COPPA consent queue that a human has to work.
     const fam = await familyWithChild('gv-owner-4@example.com');
     const stranger = await newUser('gv-stranger@example.com');
     await newProfile(stranger, 'GV Stranger');
 
-    await asUser(stranger, async () => {
-      await rejects(() => q(
-        `insert into public.guardian_relationships
-           (guardian_user_id, learner_profile_id, relationship_type, status,
-            can_manage_profile, can_view_progress, can_manage_learning)
-         values ($1,$2,'parent','pending_verification',true,true,true)`,
-        [stranger, fam.childId]),
-        'an unrelated adult created a guardian relationship for someone else’s child');
-    });
+    await rejects(() => requestAs(stranger, fam.childId), /guardian:not_in_family/);
 
     await asUser(stranger, async () => {
       const visible = (await q(
@@ -154,22 +145,15 @@ export async function run(ctx) {
   // -------------------------------------------------------------------
   await test('approving a case makes the guardian active and verified', async () => {
     const fam = await familyWithChild('gv-owner-5@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
-    await committed(async () => {
-      const caseId = (await q(
-        `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending') returning id`,
-        [relationshipId])).rows[0].id;
-      await q(`update public.guardian_verification_cases
-                 set status='verified', reviewed_at=now(), reviewed_by=$2,
-                     decision_reason='Identity documents checked'
-               where id=$1`, [caseId, admin]);
-    });
+    await call(admin,
+      'select public.decide_guardian_consent($1,$2,$3,$4) as r',
+      [request.caseId, 'verified', 'Identity documents checked', 12]);
 
     const row = (await q(
       'select status, verified_at is not null as v from public.guardian_relationships where id=$1',
-      [relationshipId])).rows[0];
+      [request.relationshipId])).rows[0];
     assert(row.status === 'active', `status is '${row.status}', expected active`);
     assert(row.v === true, 'verified_at was not stamped on approval');
 
@@ -183,22 +167,15 @@ export async function run(ctx) {
 
   await test('rejecting a case revokes the relationship and strips access', async () => {
     const fam = await familyWithChild('gv-owner-6@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
-    await committed(async () => {
-      const caseId = (await q(
-        `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending') returning id`,
-        [relationshipId])).rows[0].id;
-      await q(`update public.guardian_verification_cases
-                 set status='rejected', reviewed_at=now(), reviewed_by=$2,
-                     decision_reason='Could not establish relationship'
-               where id=$1`, [caseId, admin]);
-    });
+    await call(admin,
+      'select public.decide_guardian_consent($1,$2,$3,$4) as r',
+      [request.caseId, 'rejected', 'Could not establish relationship', 12]);
 
     const row = (await q(
       `select status, can_manage_profile, can_view_progress, can_manage_learning
-         from public.guardian_relationships where id=$1`, [relationshipId])).rows[0];
+         from public.guardian_relationships where id=$1`, [request.relationshipId])).rows[0];
     assert(row.status === 'revoked', `status is '${row.status}', expected revoked`);
     // A rejection is not a soft no. Every requested capability must be gone,
     // or a rejected adult keeps the access they were refused.
@@ -209,63 +186,54 @@ export async function run(ctx) {
 
   await test('a rejection needs a written reason', async () => {
     const fam = await familyWithChild('gv-owner-7@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
-    await rejects(() => committed(async () => {
-      const caseId = (await q(
-        `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending') returning id`,
-        [relationshipId])).rows[0].id;
-      await q(`update public.guardian_verification_cases
-                 set status='rejected', reviewed_at=now(), reviewed_by=$2
-               where id=$1`, [caseId, admin]);
-    }), 'a rejection was recorded with no reason');
+    await rejects(() => call(admin,
+      'select public.decide_guardian_consent($1,$2,$3,$4) as r',
+      [request.caseId, 'rejected', 'no', 12]), /guardian:reason_required/);
+
+    const status = (await q(
+      'select status from public.guardian_verification_cases where id = $1',
+      [request.caseId])).rows[0].status;
+    assert(status === 'pending', `a failed decision changed the case to '${status}'`);
   });
 
-  await test('a terminal decision names who made it', async () => {
-    // Without reviewed_by the record cannot answer the only question that
-    // matters later: who consented to this?
+  await test('a terminal decision is written by the checked RPC with its reviewer and reason', async () => {
     const fam = await familyWithChild('gv-owner-8@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
-    await rejects(() => committed(async () => {
-      const caseId = (await q(
-        `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending') returning id`,
-        [relationshipId])).rows[0].id;
-      await q(`update public.guardian_verification_cases
-                 set status='verified', reviewed_at=now(),
-                     decision_reason='checked'
-               where id=$1`, [caseId]);
-    }), 'a verified decision was recorded with no reviewer');
+    await asUser(admin, async () => {
+      await rejects(() => q(
+        `update public.guardian_verification_cases
+            set status='verified', reviewed_at=now(), decision_reason='checked'
+          where id=$1`, [request.caseId]),
+      /permission denied for table guardian_verification_cases/i);
+    });
+
+    await call(admin,
+      'select public.decide_guardian_consent($1,$2,$3,$4) as r',
+      [request.caseId, 'verified', 'Identity was checked by governance staff.', 12]);
+    const decision = (await q(
+      `select status, reviewed_by, reviewed_at, decision_reason
+         from public.guardian_verification_cases where id=$1`, [request.caseId])).rows[0];
+    assert(decision.status === 'verified', `status is '${decision.status}'`);
+    assert(decision.reviewed_by === admin, 'the decision did not name its reviewer');
+    assert(decision.reviewed_at !== null, 'the decision has no timestamp');
+    assert(decision.decision_reason === 'Identity was checked by governance staff.',
+      'the decision did not retain its reason');
   });
 
   await test('only one live relationship per adult and child', async () => {
     const fam = await familyWithChild('gv-owner-9@example.com');
-    const relationshipId = await requestAs(fam.userId, fam.childId);
+    const request = await requestAs(fam.userId, fam.childId);
 
-    // Approve the first, so it is live; then a second request must not create
-    // a parallel live claim.
-    await committed(async () => {
-      const caseId = (await q(
-        `insert into public.guardian_verification_cases
-           (guardian_relationship_id, status) values ($1,'pending') returning id`,
-        [relationshipId])).rows[0].id;
-      await q(`update public.guardian_verification_cases
-                 set status='verified', reviewed_at=now(), reviewed_by=$2,
-                     decision_reason='checked'
-               where id=$1`, [caseId, admin]);
-    });
-
-    await asUser(fam.userId, async () => {
-      await rejects(() => q(
-        `insert into public.guardian_relationships
-           (guardian_user_id, learner_profile_id, relationship_type, status,
-            can_manage_profile, can_view_progress, can_manage_learning)
-         values ($1,$2,'guardian','pending_verification',true,true,true)`,
-        [fam.userId, fam.childId]),
-        'a second live guardian relationship was created for the same pair');
-    });
+    // Approve through the checked RPC. A current consent is not renewable yet,
+    // and callers cannot make a parallel pending row through table DML.
+    await call(admin,
+      'select public.decide_guardian_consent($1,$2,$3,$4) as r',
+      [request.caseId, 'verified', 'Identity documents checked', 12]);
+    await rejects(() => requestAs(fam.userId, fam.childId, 'guardian'),
+      /guardian:already_verified/);
 
     const live = await count(
       `select 1 from public.guardian_relationships
