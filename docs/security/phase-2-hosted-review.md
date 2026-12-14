@@ -5,6 +5,40 @@ non-production Supabase project, not a release sign-off.** No hosted database,
 Auth, storage or deployment settings were changed. No application rows were
 read during the privilege checks.
 
+## Follow-up verification — 2026-12-14 UTC
+
+Fresh metadata-only queries against the connected project named `platform`
+returned `anon_reviewer_profiles_select = true` and
+`anon_internal_notes_select = true`. They also returned
+`anon_authorizations_select = true`, `anon_status_select = true`,
+`anon_approver_select = true`, and
+`authenticated_authorizations_select = true`. The `rsa_read` policy on
+`reviewer_subject_authorizations` still has roles `{anon, authenticated}` and
+`USING (true)`. This reconfirms the database-role capability documented below;
+it does not prove a successful HTTP/PostgREST read. No reviewer rows, notes,
+authorization records, or identities were queried. No hosted migration, setting,
+branch, or deployment was changed. This result is for the connected project only
+and is not production verification.
+
+On the same date, a read-only migration-ledger query returned **387 rows / 387
+distinct versions**, latest `20261281180000`; the ledger tail from
+`20261281175000` through `20261281180000` matches the history below. This is
+ledger evidence only, not a live-schema comparison. The six local candidates
+`20261281181000`–`20261281186000` remain unapplied.
+
+Read-only GitHub artifact metadata for backup run `45846024710` reports a
+successful run and an unexpired artifact of **528,924 bytes**. The recorded
+report says **528,746 bytes**, so the **178-byte discrepancy remains**. I did
+not download the backup payload. The workflow's successful restore was to its
+runner scratch database, not a hosted restore; it does not prove an
+account-bearing recovery.
+
+On the same date, `DB_SUITES='review,reviewer register' npm run test:db`
+passed **65/65**; `node --test scripts/hosted-backup.test.mjs` passed **11/11**;
+and `npm run check:repo` plus `git diff --check` passed. These are local
+verification only; they do not remediate or verify the hosted project or prove
+a hosted backup/restore.
+
 ## Finding: anonymous access includes reviewer internal notes
 
 The project grants the SQL API role `anon` table-level `SELECT` on

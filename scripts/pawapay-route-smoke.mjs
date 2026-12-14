@@ -49,7 +49,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
-import { mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -248,11 +248,15 @@ await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const reservation = createServer(); await new Promise((r) => reservation.listen(0, '127.0.0.1', r));
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-pawapay-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const here = `http://127.0.0.1:${fake.address().port}`;
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
   env: {
     PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1',
+    AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig,
     NEXT_PUBLIC_SUPABASE_URL: here, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon', SUPABASE_SERVICE_ROLE_KEY: SERVICE,
     // pawaPay's address is this script. Three operators are said to be enabled on the account.
     PAWAPAY_API_TOKEN: PAWAPAY_TOKEN, PAWAPAY_BASE_URL: here, PAWAPAY_PROVIDERS: 'MPESA_KEN, MTN_MOMO_UGA, AIRTEL_OAPI_UGA',
@@ -981,4 +985,6 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true });
+  rmSync(resolve(root, 'web', smokeTsconfig), { force: true });
 }

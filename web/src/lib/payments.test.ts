@@ -795,6 +795,25 @@ test('the names without a country are one market: Uganda, or the country they na
     assert.deepEqual(availableProviders().map((p) => [p.id, p.market]), [['airtel_money', { country: 'TZ', currency: 'TZS' }]]);
     assert.equal(airtelConfigFromEnv()?.baseUrl, 'https://openapiuat.airtel.africa');
   });
+  withEnv({
+    AIRTEL_CLIENT_ID: 'synthetic-sandbox-id',
+    AIRTEL_CLIENT_SECRET: 'synthetic-sandbox-secret',
+    AIRTEL_COUNTRY: 'UG',
+    AIRTEL_BASE_URL: '',
+    AIRTEL_CURRENCY: '',
+    AIRTEL_REFUND_PATH: '',
+  }, () => {
+    assert.deepEqual(airtelConfigFromEnv(), {
+      baseUrl: 'https://openapiuat.airtel.africa',
+      clientId: 'synthetic-sandbox-id',
+      clientSecret: 'synthetic-sandbox-secret',
+      country: 'UG',
+      currency: 'UGX',
+      refundPath: '/merchant/v1/payments/refund/',
+    });
+    assert.deepEqual(getPaymentProvider('airtel_money').market, { country: 'UG', currency: 'UGX' });
+    assert.equal(getPaymentProvider('airtel_money').available, true);
+  });
 });
 
 test('a stored number is written each provider\'s way, and never cut to fit', () => {
