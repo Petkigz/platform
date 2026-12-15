@@ -35,6 +35,8 @@ jobs:
       - run: node scripts/repo-check.mjs
       - run: node scripts/cloudflare-probe-lock/check.mjs
       - run: node --test scripts/cloudflare-probe-lock/preview-gate.test.mjs scripts/cloudflare-probe-lock/preview-label.test.mjs scripts/cloudflare-probe-lock/deploy-guard.test.mjs scripts/cloudflare-probe-lock/reviewer-guard.test.mjs scripts/db-suite-watchdog.test.mjs
+      - name: Hosted PostgREST smoke guard (stubbed requests only)
+        run: node --test scripts/hosted-postgrest-smoke.test.mjs
 
   database:
     name: Full database suite

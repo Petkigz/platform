@@ -6,8 +6,10 @@ has clarified this is the sole hosted Supabase project under development, with
 no separate test/staging project or local app host. Historical `test` and
 `non-production` workflow names do not identify another instance. The Supabase
 `get_project` call confirms the name `platform`, status `ACTIVE_HEALTHY`, region
-`eu-west-1` and PostgreSQL 17.11; it does not label deployment stage. The direct
-Supabase project-list request was denied. The latest Vercel credential
+`eu-west-1` and PostgreSQL 17.11; it does not label deployment stage. The latest
+read-only Supabase `list_projects` call succeeded and included the known
+`platform` ref; it does not determine deployment stage or change the owner's
+active-project scope. The latest Vercel credential
 validation returned `Invalid credentials`; fresh read-only Vercel `list_projects`
 and `list_teams` calls both returned `Access denied` for token permissions or
 team scope. No Vercel project, domain or deployment lookup succeeded, and no
@@ -67,7 +69,9 @@ user/content rows were read in that check.
 
 A new `get_project` read still resolves ref `glhxtsgrhhvtbsnlxgxu` to
 `platform`, `ACTIVE_HEALTHY`, `eu-west-1`, PostgreSQL 17.11; it does not label
-deployment stage. The latest health response reports Auth, DB, REST, Realtime
+deployment stage. The refreshed `list_projects` call succeeded and included the
+known `platform` ref; the owner's stated active-project scope remains governing.
+The latest health response reports Auth, DB, REST, Realtime
 and Storage as `ACTIVE_HEALTHY`. Realtime's attached metadata separately reports
 `db_connected=false`, `replication_connected=false` and `connected_cluster=0`;
 treat that status/telemetry discrepancy as connectivity needing follow-up, not
@@ -77,25 +81,60 @@ read-only connector checks, with no hosted writes. The hosted reviewer
 privilege finding remains SQL-role/catalog evidence; the connector has not
 performed a JWT-backed PostgREST request.
 
+A separate read-only `get_auth_config` snapshot reported email and Google sign-in
+enabled, phone sign-in disabled, signup enabled, email auto-confirm disabled,
+JWT expiry 3,600 seconds, password minimum length 6, and HIBP password checks
+disabled. It reported both `refresh_token_rotation_enabled=true` and
+`security_refresh_token_rotation_enabled=null` (reuse interval 10 seconds), so
+the rotation fields need reconciliation. It also reported current-password and
+reauthentication requirements disabled, Google nonce-check skipping enabled,
+and a Vercel-hosted `site_url` with localhost and wildcard preview redirects.
+These are configuration observations, not a policy decision or sign-in test;
+no Auth setting was changed. The response included the Google OAuth client
+secret unredacted. Its value is deliberately not repeated or stored here; treat
+the existing secret as potentially exposed, rotate it through the Google and
+Supabase control planes, then verify OAuth sign-in before retiring the old
+credential. The available Supabase Auth update tool does not accept that
+provider secret, and no replacement secret was available in this session. The
+owner selected out-of-band rotation through Google and Supabase, then a safe
+sign-in verification; rotation has not yet been reported complete. No secret was
+provided here, and no Auth configuration or OAuth credential was changed. The
+broader Auth-hardening policy remains unselected; the connector cannot update
+all of the observed password, reauthentication, nonce-check, and provider-secret
+controls.
+
 The protected migration workflow's target/readiness/backup variables passed as
-owner attestations; that is not independent recovery evidence. Hosted backup run
-`45846024710` succeeded, created an encrypted artifact, and restored the dump to
-disposable scratch PostgreSQL on the GitHub runner. Its report said no Auth
-tables held rows at that time; the latest count-only read found 3 `auth.users`
-rows without reading identities or emails, so a current account-bearing copy
-is not established. GitHub artifact metadata lists
-an unexpired 528,924-byte package; the job report gives 528,746 bytes for the
-encrypted file and a SHA-256. Those are different packaging layers, so the
-178-byte difference alone is not evidence of corruption; the extracted file
-hash has not been compared with the report. Run `49296632715` was skipped
-because the pushed commit subject did not match the workflow's backup prefix.
-Run `49296632759` succeeded as a synthetic scratch drill with invented accounts,
-not as a copy of this hosted project. No fresh account-bearing artifact or
-hosted restore was produced in this continuation. Durable retention, RPO/RTO and
-recovery remain unverified. The owner clarified that this is the sole hosted
-project under development; legacy workflow/secret names do not mean it is a
-separate test project. The migration run did not test hosted Auth,
-PostgREST/HTTP or application behavior and is not release sign-off.
+owner attestations; that is not independent recovery evidence. The earlier
+hosted backup run `45846024710` succeeded and restored to disposable scratch, but
+reported no Auth rows at that time. The authorized run `49537225810` on
+commit `87ad01e` is reported completed successfully; all job steps passed. Its
+check-run summary reports a PostgreSQL 17.11 copy with 394 migrations and six
+non-empty Auth tables, including `users` (3), `identities` (4), `sessions` (6),
+`refresh_tokens` (9), `flow_state` (6), and `mfa_amr_claims` (6). The runner
+restored it to empty PostgreSQL 17.11 scratch and reported matching 537 rows,
+all table rows/sequences and shape counts, 1,240 API-role privileges and four
+defaults. The encrypted file was 557,915 bytes, SHA-256
+`519a8d4d5370992e878e9c7fac7a7702f459a4c8dbb18b22b807e8fddb7ba24f`; the job
+reported that GPG reopened it to identical bytes. Artifact
+`ayahspring-backup-49537225810` is an unexpired 558,093-byte public package with
+90-day retention. The package was not downloaded for an independent comparison
+of its embedded file hash; raw log retrieval returned EOF, though the check-run
+annotation exposed the summary. This is GitHub-reported account-bearing
+backup and scratch-restore evidence, not proof of a currently recent copy, a
+private durable copy, hosted restore, or RTO. The optional weekly schedule and
+public artifact do not meet the selected
+24-hour RPO / 30-day private retention targets; key custody and private storage
+remain unverified. Run `49296632715` was skipped and `49296632759` was synthetic.
+No alternate approval path or second backup run was attempted. `gh run view`
+reports this run `completed/success`, but its `createdAt` (`2026-12-15T12:12:47Z`)
+and `updatedAt` (`2026-12-15T12:23:35Z`) are later than the current review date
+(`2026-10-15`). This timestamp conflict is unresolved; do not use the run as
+proof of backup recency or RPO until reconciled. The migration-394 workflow was
+skipped for the push, so no hosted apply ran. The owner clarified
+that this is the sole hosted project under development; legacy workflow/secret
+names do not mean it is a separate test project. The backup run did not test
+hosted Auth, JWT-backed PostgREST/HTTP or application behavior and is not
+release sign-off.
 
 ## Local-only reviewer write-boundary candidate (not applied)
 
@@ -174,9 +213,11 @@ Supabase metadata has no deployment-stage field, but the owner has since
 clarified that this is the sole hosted project under development, with no
 separate test/staging project or local app host. Legacy `test` names in GitHub
 workflow/environment/secret identifiers are not evidence of another project.
-The direct Supabase `list_projects` call was denied, while `get_project` for the
-known ref confirmed `platform`, `ACTIVE_HEALTHY`, `eu-west-1` and PostgreSQL
-17.11. Vercel's earlier `list_projects` response returned Supabase-shaped
+In this earlier read-only snapshot, the direct Supabase `list_projects` call
+was denied, while `get_project` for the known ref confirmed `platform`,
+`ACTIVE_HEALTHY`, `eu-west-1` and PostgreSQL 17.11. The latest connector refresh
+now succeeds for `list_projects`, as noted above. Vercel's earlier `list_projects`
+response returned Supabase-shaped
 records; its latest credential validation again failed with `Invalid
 credentials`, so Vercel project/runtime scope remains unverified. Read-only
 branch, ledger and catalog queries succeeded against the Supabase ref. The
@@ -503,25 +544,31 @@ application behavior.
 ## Other evidence gaps
 
 - Backup unit tests passed **11/11** locally; they do not prove hosted backup
-  or restore. Hosted backup run `45846024710` succeeded and produced an encrypted
-  artifact, but its report found no Auth rows at that time; a later read-only
-  count found an Auth user. Run `49296632715` was skipped by the push-message
-  gate; `49296632759` was a successful synthetic drill with invented accounts.
-  The older run's restore was only to runner scratch. Its file/package size
-  difference is not itself an integrity failure, but the extracted artifact hash
-  has not been checked. A current account-bearing backup, durable private copy,
-  hosted restore, RPO/RTO and retention decision remain unverified.
+  or restore. GitHub reports run `49537225810` completed successfully, and its
+  summary describes an account-bearing encrypted artifact and matching scratch
+  restore; the future-dated run timestamps above leave freshness unverified. Its six
+  non-empty Auth tables include `users` (3) and `identities` (4). The public
+  558,093-byte artifact package was not downloaded, and no independent embedded-
+  file hash comparison was made. The owner selected RPO ≤24 hours, RTO ≤24 hours
+  and 30-day private encrypted retention with separate key custody; these
+  targets are not operationally evidenced. The weekly optional schedule and
+  public 90-day artifact do not satisfy them. Private durable storage and hosted
+  restore remain unverified.
 - The synthetic drill `49296632759` proves a restore path for its invented
   database only. It does not prove recovery of the sole hosted project or its
   current Auth rows.
-- Vercel project discovery is inconclusive: a project-list response returned
-  Supabase-shaped records, and credential validation returned **Invalid
-  credentials**. Repair the Vercel connection in Arena before further project
-  checks. No Vercel deployment target, hosted-header check or production runtime
-  was verified.
-- Legal/jurisdictional retention periods and qualified child-privacy review
-  remain open. Do not turn local tests, project health, or RLS-enabled counts
-  into a claim that these external gates are complete.
+- Vercel remains unverified. The latest `validate_credential` returned
+  **Invalid credentials** and `list_projects`/`list_teams` returned **Access
+  denied**. No project, deployment, domain, hosted-header check or production
+  runtime was verified. These endpoint-specific failures do not establish a
+  Vercel deployment state; review token permissions and team scope. The owner
+  plans to choose/add a domain when the project is ready; no domain was provided
+  or changed here.
+- Legal/jurisdictional retention requirements and the qualified child-privacy
+  review remain open. The owner reports that a qualified reviewer is engaged,
+  but scope, findings and written evidence are pending. Do not turn local tests,
+  project health, or RLS-enabled counts into a claim that these external gates
+  are complete.
 
 ## Remaining Phase 2 evidence and follow-up
 
@@ -532,28 +579,57 @@ application behavior.
    fingerprints, guarded-table counts and expected template row. A separate
    read-only query confirmed 394 versions through `20261281187000`. No second
    project or database branch was created. Do not rerun the chain.
-2. **Backup and recovery — partially evidenced, not current-account complete.**
-   Hosted backup run `45846024710` succeeded, produced an encrypted artifact and
-   restored to disposable runner scratch; its report said no Auth rows existed
-   then, while a later read-only count found an Auth user. The artifact metadata
-   size includes packaging overhead; the extracted file hash was not compared.
-   Run `49296632715` was skipped by its commit-message gate; `49296632759` was a
-   synthetic drill, not a backup of the hosted project. A current
-   account-bearing artifact, private durable copy, hosted recovery, RPO/RTO and
-   retention decision remain unverified. R2 objects and Auth settings/keys need
-   separate recovery paths because the database dump omits them.
-3. **Hosted behavior — still to test.** The apply runner verified schema and
-   grant fingerprints but did not issue JWT-backed PostgREST/HTTP requests or
-   exercise application journeys. Current role metadata shows authenticated
-   table-level reviewer DML grants, scoped by RLS and a self-verification guard
-   trigger; see the current privilege finding above. Validate intended behavior
-   through authorized non-destructive API tests before release. No HTTP exploit
-   was tested.
-4. **Recovery/privacy policy — still open.** The owner, operations lead and
-   qualified privacy/legal reviewer need to choose numeric RPO/RTO, backup
-   frequency, retention/deletion periods, storage region, encryption-key
-   custody, access audit and restore-test cadence. Record these before release;
-   they are not implied by a successful migration or backup rehearsal.
+2. **Backup and recovery — account-bearing copy and scratch restore now evidenced;
+   durable private and hosted recovery remain open.** Hosted backup run
+   `45846024710` succeeded but reported no Auth rows at that time. Run
+   `49296632715` was skipped by its commit-message gate; `49296632759` and
+   `49537225818` were synthetic drills. GitHub reports run `49537225810`
+   completed successfully with six non-empty Auth tables (including 3 users and
+   4 identities) and a matching scratch restore; its future-dated timestamps
+   conflict with the current review date, so recency and RPO are not established.
+   The check-run summary reports
+   537 rows, 1,240 API-role privileges and four defaults matched. It produced
+   the unexpired public artifact `ayahspring-backup-49537225810` (558,093-byte
+   package). The job's encrypted-file SHA-256 is recorded above, but the package
+   was not downloaded for independent verification. A private durable copy and
+   hosted restore remain unverified. The selected targets are RPO ≤24 hours,
+   RTO ≤24 hours, and 30-day private encrypted retention with a separately held
+   key; the optional weekly schedule/public 90-day artifact do not meet them.
+   Storage provider/region, key custodian/access audit, and restore-test cadence
+   remain unspecified. R2 objects and Auth settings/keys need separate recovery
+   paths because the database dump omits them.
+3. **Hosted behavior — read-only smoke harness prepared; hosted execution pending.**
+   The apply runner verified schema and grant fingerprints but did not issue
+   JWT-backed PostgREST/HTTP requests or exercise application journeys.
+   `scripts/hosted-postgrest-smoke.mjs` is an opt-in, GET-only check for a
+   dedicated test user: it verifies the Auth `/user` response, reads only that
+   user's `user_profiles.user_id`, checks that an anonymous request cannot see
+   that row, and optionally checks cross-user filtering with a second test
+   account. It pins requests to the known Supabase project, rejects service-role
+   keys/tokens, prints no IDs, emails, tokens, keys, or response rows, and never
+   writes. Run it only from a trusted operator machine with a short-lived,
+   dedicated test-user token held in the environment: set the exact project URL
+   and public anon/publishable key, read the token with a non-echoing prompt,
+   run `npm run smoke:hosted-postgrest`, then unset the token. Do not paste or
+   commit credentials. `npm run test:hosted-postgrest-smoke` uses mocked fetch only and
+   does not contact Supabase. No hosted HTTP request has been made. The test does
+   not exercise DML, the reviewer-write boundary, application journeys, or
+   exploitability. Current role metadata shows authenticated table-level
+   reviewer DML grants, scoped by RLS and a self-verification guard trigger; see
+   the current privilege finding above. No HTTP exploit was tested.
+4. **Recovery/privacy policy — targets selected; implementation and evidence
+   remain open.** The owner selected RPO ≤24 hours, RTO ≤24 hours, and a 30-day
+   private encrypted copy with the decryption key held separately. The optional
+   weekly schedule and public 90-day artifact do not satisfy those targets.
+   The owner selected plan-only for the private destination and hosted restore;
+   no provider/region or approved restore target has been named, so no transfer
+   or hosted restore was attempted. Specify a compliant backup frequency,
+   private storage provider/region, named
+   key custody and access controls/audit, deletion at the 30-day boundary, and
+   restore-test cadence; then verify a time-validated account-bearing backup
+   and authorized restore against the RTO. The owner reports a qualified
+   child-privacy/legal reviewer is engaged; review scope, findings and evidence
+   are still pending, as are jurisdiction-specific retention/deletion findings.
 
 The owner authorized the seven-migration apply and confirmed the target/readiness
 prerequisites. GitHub run `49296633371` on `arena/4f30fd1d-platform` commit
@@ -566,13 +642,19 @@ complete; do not rerun it.
 
 The migration workflow's account-backup/restore readiness passed as an owner
 attestation. The earlier hosted backup run and its artifact metadata were
-reviewed; the payload itself was not downloaded or hash-checked here, and no
-fresh account-bearing copy or hosted restore was performed. The push backup run
-`49296632715` skipped on its message guard; the successful `49296632759` run was
-synthetic. This does not establish durable recovery or release readiness. No
-hosted Auth setting, OAuth credential, deployment or domain was changed, and no
-HTTP/PostgREST exploit was tested. Supabase metadata does not label deployment
-stage; the owner states this is the sole hosted project under development.
+reviewed; its payload was not downloaded or hash-checked here. GitHub reports
+run `49537225810` completed successfully and its summary describes an
+account-bearing encrypted artifact with a matching disposable-scratch restore;
+its future-dated timestamps conflict with the current review date, so recency is
+unresolved. No private copy or hosted restore was performed. The push run
+`49296632715`
+skipped on its message guard; `49296632759` was synthetic. This does not
+establish durable recovery or release readiness. No hosted Auth setting, OAuth
+credential, deployment or domain was changed. The latest Auth-config read
+exposed the Google OAuth secret in its connector response; the value was not
+copied into this repository and is not repeated here. No HTTP/PostgREST exploit
+was tested. Supabase metadata does not label deployment stage; the owner states
+this is the sole hosted project under development.
 
 ## Local verification on this tree
 
@@ -589,7 +671,13 @@ stage; the owner states this is the sole hosted project under development.
   confirms the pinned hosted 387-to-394 runner fails closed when the 395th
   local-only reviewer migration is present. `node --test
   scripts/hosted-backup.test.mjs` passed **11/11**; these are unit tests, not a
-  hosted backup or restore.
+  hosted backup or restore. Push-triggered GitHub PostgREST contract run
+  `49537225654` passed against disposable PostgreSQL/PostgREST with a stand-in
+  sign-in service, and scratch backup drill `49537225818` passed with synthetic
+  data. Neither contacted the hosted project or proves hosted JWT/API behavior.
+- `npm run test:hosted-postgrest-smoke` passed **7/7** with a mocked Fetch
+  transport; these unit tests contact no hosted service. The opt-in
+  `npm run smoke:hosted-postgrest` has not been run against Supabase.
 - `node scripts/postgrest-schema-snapshot.mjs --check` passed with **199
   relations, 449 foreign keys and 395 local migrations**. The local
   `node scripts/platform-grants-check.mjs` reports **1,230 modeled API-role

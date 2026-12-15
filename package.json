@@ -6,6 +6,8 @@
   "description": "AyahSpring — Islamic e-learning platform.",
   "scripts": {
     "test:db": "node supabase/tests/run.mjs",
+    "test:hosted-postgrest-smoke": "node --test scripts/hosted-postgrest-smoke.test.mjs",
+    "smoke:hosted-postgrest": "node scripts/hosted-postgrest-smoke.mjs",
     "check:repo": "node scripts/repo-check.mjs",
     "i18n:apply": "node --experimental-strip-types scripts/i18n-apply.ts",
     "preflight": "node --experimental-strip-types scripts/preflight.ts",

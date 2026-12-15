@@ -2451,6 +2451,18 @@ another Supabase project. This runbook's backup source is the configured URL for
 that sole hosted project. A disaster-recovery destination is a separate decision;
 this document does not authorize creating or overwriting one.
 
+**Owner-selected recovery targets:** RPO no more than 24 hours; RTO within 24
+hours; keep a private encrypted copy for 30 days, with its decryption key held
+separately. These are policy targets, not evidence of operation. The optional
+weekly schedule and a GitHub Actions artifact in this public repository (90-day
+artifact retention) do not meet the selected cadence/privacy targets. No private
+destination or region, separate key custodian/access controls or restore-test
+cadence has been verified. The one authorized run's summary reports an
+account-bearing encrypted artifact and matching scratch restore, but GitHub's
+run timestamps conflict with this review date, so recency is unresolved. The
+package is public and is not a private durable copy; no hosted restore has been
+verified. That run is a one-off public-artifact exception only, not the ongoing policy.
+
 ### 12.1 What the job does
 
 `scripts/hosted-backup.mjs`, run by the workflow "Back up the hosted Supabase
@@ -2486,40 +2498,62 @@ does steps 1 to 4 and **keeps nothing**, and says so.
 
 ### 12.2 Starting it
 
-- Once the updated workflow is pushed, push a commit to
-  `arena/4f30fd1d-platform` whose subject begins
-  `backup: hosted Supabase project`. This is the currently configured one-off
-  route; the previous run `49296632715` skipped because its commit subject did
-  not match the old prefix.
-- Manual *Run workflow* becomes available only when the workflow file exists
-  on the repository's default branch. It is not on `main` at this snapshot, so
-  do not rely on manual dispatch until that changes.
+- The configured one-off route is a push on `arena/4f30fd1d-platform` with
+  subject prefix `backup: hosted Supabase project`; it was used once under the
+  owner's limited authorization. GitHub run `49537225810` for commit `87ad01e`
+  completed successfully after the environment gate and produced the encrypted
+  artifact documented below. Do not make another trigger push, manually dispatch
+  another run, or try an alternate approval route.
+- Manual *Run workflow* is available only when the workflow file exists on the
+  repository's default branch. It was absent from the last checked default-branch
+  snapshot; do not rely on manual dispatch. The protected migration workflows
+  were skipped for the reviewed push; no hosted migration ran.
 - Weekly (Sunday 03:17 UTC) runs only when the file is on `main` and repository
-  variable `AYAHSPRING_BACKUP_SCHEDULE` is `yes`.
+  variable `AYAHSPRING_BACKUP_SCHEDULE` is `yes`; even if enabled, that cadence
+  does not meet the selected 24-hour RPO.
 
 Each run waits for owner approval through the legacy GitHub Actions environment
 `ayahspring-test-dry-run`, which holds database secrets. That identifier is a
 GitHub approval/secrets boundary, not another Supabase project. Keep the
 existing environment and secret names until their settings are deliberately
-migrated; this workflow can be run repeatedly because it only reads the source.
+migrated. Read-only behavior does not by itself authorize repeat runs.
 
 To keep copies: GitHub → Settings → Environments → `ayahspring-test-dry-run`
 → *Add environment secret* → name `AYAHSPRING_BACKUP_PASSPHRASE`, value a long
 passphrase that is also written down somewhere that is not GitHub. **Whoever
-loses the passphrase loses every copy made with it.**
+loses the passphrase loses every copy made with it.** This run secret is not
+proof of the selected separate key custody: name the custodian, protect and
+audit access to the recovery key outside the public artifact store, and verify
+a decryption rehearsal before relying on it.
 
 ### 12.3 What has been tried, and what has not
 
-**Current backup evidence (read-only review):** hosted-project run
-`45846024710` succeeded, uploaded encrypted artifact
-`ayahspring-backup-45846024710`, and completed its scratch restore comparison.
-The script logged a 528,746-byte encrypted file with SHA-256
-`0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3` and said it
-opened with the passphrase to the same bytes. GitHub reports 528,924 bytes for
-the uploaded artifact package. These sizes cover different layers; the 178-byte
-difference alone is not evidence of corruption. The extracted file's hash was
-not compared with the logged SHA here. The run's restore target was disposable
-scratch PostgreSQL on GitHub Actions, not another hosted project.
+**Reported account-bearing backup and scratch restore (read-only GitHub
+check-run summary):** run `49537225810` is reported completed successfully on commit
+`87ad01e`; its job steps all report success. The summary reports PostgreSQL
+17.11, 196 tables, 854 functions, 272 policies, 225 triggers and 537 rows in
+222 tables, with 394 hosted versions recorded. Six non-empty Auth tables are in the
+copy: `flow_state` (6), `identities` (4), `mfa_amr_claims` (6), `refresh_tokens`
+(9), `sessions` (6), and `users` (3). The report says the data dump copied
+195 public tables and six Auth tables; 10 empty storage/webhook tables and 20
+empty Auth tables were left out. The runner put the copy back into empty
+PostgreSQL 17.11 scratch and
+reported identical table rows, sequences, shape counts, 1,240 `anon`/
+`authenticated` privileges and four defaults. This is an account-bearing
+backup and scratch-database rehearsal, not a hosted restore or an RTO test.
+
+The job reports encrypted file `ayahspring-2026-12-15.tar.gz.gpg`, 557,915 bytes,
+SHA-256 `519a8d4d5370992e878e9c7fac7a7702f459a4c8dbb18b22b807e8fddb7ba24f`; GPG
+reopened it to identical bytes. GitHub artifact `ayahspring-backup-49537225810`
+(ID `16878543160`) is an unexpired 558,093-byte package configured for 90 days.
+The 178-byte difference is packaging overhead, not proof of corruption. The
+artifact package was not downloaded, so its embedded `.gpg` hash has not been
+independently compared with the job report; raw log retrieval returned EOF, but
+the GitHub check-run annotation exposed this summary. The repository is public,
+so this encrypted artifact is publicly downloadable and does not meet the
+selected private 30-day retention target. Preserve it until a verified private
+copy exists; no private destination, separate key custody, or hosted restore has
+been verified. The weekly optional schedule also fails the selected 24-hour RPO.
 
 - **The drill** (workflow "Backup drill on a scratch database", no secret, no
   approval): a scratch database built from this repository's migrations (369
@@ -2530,8 +2564,9 @@ scratch PostgreSQL on GitHub Actions, not another hosted project.
   `anon` and `authenticated` and the same 4 defaults. A row deleted afterwards
   and a table handed to `anon` afterwards were each noticed. The drill runs
   again whenever a migration is added, so a migration that cannot be restored
-  is known the day it is written. The later drill `49296632759` also passed with
-  invented accounts; it is not a copy of the hosted project.
+  is known the day it is written. The later drills `49296632759` and
+  `49537225818` also passed with invented accounts; neither is a copy of the
+  hosted project.
 - The first drill failed, usefully: the data held Supabase's own storage
   tables, and the database's owner may not write one of them (`permission
   denied for table buckets_vectors`). The copy now leaves out the `storage`
@@ -2563,8 +2598,8 @@ scratch PostgreSQL on GitHub Actions, not another hosted project.
     with a value, a new column on an empty table, a table found nowhere
     else). Run `45844781633`: the column was added and reported, and all
     194 tables and 480 rows came back the same.
-- **Successful backup run against the sole hosted project (artifact not
-  extracted here).** Run `45846024710` completed with the passphrase secret in
+- **Earlier successful backup run against the sole hosted project (artifact
+  not extracted here).** Run `45846024710` completed with the passphrase secret in
   place. It reports PostgreSQL 17.11, 193 tables, 810 functions, 281 policies,
   205 triggers and 476 rows. The copy contains schema 2,723,614 bytes and data
   218,326 bytes (192 `public` tables; no Auth table held a row at that time, so
@@ -2580,12 +2615,13 @@ scratch PostgreSQL on GitHub Actions, not another hosted project.
   corruption finding. The extracted `.gpg` hash has not been compared with the
   log digest. The artifact's configured retention is 90 days; check its current
   expiry in GitHub before relying on it.
-- **What that run did not show:** a current account-bearing copy. It reported no
-  Auth rows at the time; a later read-only count found an Auth user. No backup
-  taken after that observation or restore containing the account has been
-  verified. Run `49296632715` was skipped because its commit subject failed the
-  workflow prefix guard. Run `49296632759` passed only the synthetic scratch
-  drill with invented accounts; it is not a copy of the hosted project.
+- **Limit of the earlier run `45846024710`:** it reported no Auth rows at the
+  time and did not show a current account-bearing copy. Run `49296632715` was
+  skipped by its commit-message gate; run `49296632759` was a synthetic scratch
+  drill. The completed run `49537225810` now supplies account-bearing-copy and
+  disposable-scratch-restore evidence, but not private durable retention or a
+  hosted restore. The earlier approval API call returned 403; no alternate
+  approval route or second run was attempted.
 - **Not performed:** a restore to another hosted project or back into the sole
   hosted project. The scratch database is temporary and local to the GitHub
   runner; it is only a rehearsal target, not application hosting. Any hosted
@@ -2595,12 +2631,14 @@ scratch PostgreSQL on GitHub Actions, not another hosted project.
 ### 12.4 Putting a copy back for real
 
 For a disaster-recovery event only, after explicit approval of a separate
-empty restore target, use its database address in `$NEW`. This is a runbook
-sketch, not a direction to create another project or overwrite the sole hosted
-project; this exact command line has not been run:
+empty restore target, use its database address in `$NEW`. Set `$BACKUP_GPG` to
+the encrypted `.gpg` file extracted from the selected run's artifact; verify its
+reported hash before decrypting. This is a runbook sketch, not a direction to
+create another project or overwrite the sole hosted project; this exact command
+line has not been run:
 
 ```bash
-gpg --decrypt ayahspring-2026-11-26.tar.gz.gpg | tar -xz
+gpg --decrypt "$BACKUP_GPG" | tar -xz
 psql "$NEW" -v ON_ERROR_STOP=1 --single-transaction \
   -c 'ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated' \
   -c 'ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated' \
@@ -2629,11 +2667,16 @@ Then:
   platform is bigger than a free tier.
 - Auth settings, API keys, the database password, environment variables.
 - Supabase's own storage and webhook tables (unused; see 12.3).
-- Anything written after the copy was taken. With a weekly copy, up to a
-  week of work can be lost; that figure is the owner's to choose.
+- Anything written after the copy was taken. The configured optional weekly
+  schedule, if enabled, can leave nearly seven days between scheduled copies
+  (longer if a run fails), exceeding the selected 24-hour RPO. No compliant
+  cadence has been operationally verified.
 - GitHub artifacts expire after 90 days. This repository is public, so the
-  encrypted artifact is publicly downloadable; keep a strong passphrase outside
-  GitHub and store the copy in a private, durable location before expiry.
+  encrypted artifact is publicly downloadable; it is not the selected private
+  30-day retention copy. A separately held decryption key, custodian, access
+  audit and private durable destination have not been verified. Do not treat
+  the one-off run artifact or a passphrase stored only in GitHub as proof of the
+  selected policy.
 
 ### Local quiz draft model
 

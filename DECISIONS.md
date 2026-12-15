@@ -128,6 +128,13 @@ you. Do not treat it as settled, and do not build on it until it moves up.
 | 2026-11-01 | **A class roster is readable for as long as the course exists.** The owner chose *forever* over a year: a teacher's register of the children they taught does not expire, and the ledger row stops asking a question the platform now answers by doing nothing. `cohort_learner_progress()` is unchanged, and the decision is recorded here precisely because the safer-looking default was an expiry nobody had written. |
 | 2026-11-01 | **A number in a maintained document is a claim about today, and the ones a script can count are checked.** `check:repo` now fails when `NEXT.md`, `ROADMAP.md`, `SCREENS.md`, `FLAGS.md` or the deploy runbook states a migration count the tree does not have, when the current-status `Verification:` paragraph does not name the real migration and suite counts, or when the half-built ledger gives one piece two rows. The implementation history is exempt — its counts are snapshots from their dates — and the test totals on the same line remain a claim the unit keeps true by hand, because nothing in the script can count them. |
 
+## Decided — recovery and reviewer status (2026-10-15)
+
+| Date | Decision / status |
+|---|---|
+| 2026-10-15 | **Recovery targets:** RPO no more than 24 hours; RTO within 24 hours; retain a private encrypted backup copy for 30 days, with its decryption key held separately. These are owner-selected policy targets, not evidence that the system meets them. Backup frequency, private storage provider/region, key custodian and access controls, and restore-test cadence remain open. |
+| 2026-10-15 | **Child-privacy/legal review status:** the owner reports that a qualified reviewer is engaged. This is not a completed review or sign-off; scope, findings and supporting evidence remain pending. |
+
 ---
 
 ## PROPOSED — waiting on a yes or no

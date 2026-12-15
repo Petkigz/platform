@@ -79,8 +79,8 @@ a suspended reviewer is refused. Focused PGlite regression suites passed
 rejecting the new 395th local migration. The expanded reviewer selection passed
 102/102, and the full 395-migration local DB suite passed 2,934/2,934 across
 191 suites. This candidate has **not** been applied to Supabase; the hosted privilege finding above remains current until a
-separately authorized apply and hosted verification. Local role tests do not
-establish actual PostgREST behavior. The guardian tables have no direct DML for
+separately authorized apply and hosted verification. Local SQL-role tests and the disposable PostgREST contract run do not
+establish hosted JWT/API behavior. The guardian tables have no direct DML for
 `anon` or `authenticated` after the approved boundary migration.
 
 Board-member compatibility remains intentionally constrained: a convened
@@ -93,14 +93,36 @@ secret and environment names do not mean there is a separate project. The
 protected migration's backup-readiness attestation passed, but this does not
 establish recovery readiness. Hosted backup run `45846024710` succeeded and
 created an encrypted artifact; its restore rehearsal used disposable scratch
-PostgreSQL on the GitHub runner. The report said no Auth tables held rows then; a latest count-only hosted
-query returned 3 `auth.users` rows, with no identities or emails read, so a
-current account-bearing copy is not yet evidenced. Run `49296632715` was skipped by the push-message gate;
+PostgreSQL on the GitHub runner. The report said no Auth tables held rows then; a later count-only hosted
+query returned 3 `auth.users` rows, with no identities or emails read, so that
+older run did not establish a current account-bearing copy. Run `49296632715` was skipped by the push-message gate;
 `49296632759` was a successful synthetic drill, not a copy of this project.
 The artifact-size difference is between the encrypted file and GitHub's packaged
 artifact size; it does not by itself indicate corruption, but the extracted
-file hash was not checked. Durable storage, hosted recovery, RPO/RTO and
-retention evidence remain open. The migration apply is not release sign-off.
+file hash was not checked. The single authorized run `49537225810`,
+triggered by commit `87ad01e`, is reported completed successfully after the
+protected environment gate. Its GitHub check-run summary reports an
+account-bearing copy: `auth.users` (3), `identities` (4), `sessions` (6),
+`refresh_tokens` (9), `flow_state` (6) and `mfa_amr_claims` (6). The restore to empty PostgreSQL 17.11
+scratch matched 537 rows, all table rows/sequences and shape counts, 1,240 API-
+role privileges and four defaults. The encrypted file is 557,915 bytes with
+SHA-256 `519a8d4d5370992e878e9c7fac7a7702f459a4c8dbb18b22b807e8fddb7ba24f`; the
+job reports that GPG reopened it to identical bytes. Artifact
+`ayahspring-backup-49537225810` is an unexpired, public 558,093-byte package
+configured for 90-day retention. The package was not downloaded and its embedded
+file hash was not independently checked; raw log retrieval returned EOF, though
+the GitHub check-run annotation exposes the summary. No alternate approval
+route or second run was attempted. `gh run view` reports completed/success, but
+its timestamps (`2026-12-15T12:12:47Z` and `2026-12-15T12:23:35Z`) are later than
+the current review date (`2026-10-15`); recency and RPO remain unresolved. The
+summary reports an account-bearing encrypted artifact and disposable-scratch
+restore, not a private durable copy, hosted restore, or 24-hour RTO. The selected
+targets remain RPO ≤24 hours, RTO ≤24 hours and 30-day private encrypted
+retention with separate key custody; the
+optional weekly schedule/public 90-day artifact do not meet them. No private
+destination, region, key custodian or hosted restore has been verified. The
+migration-394 workflow was skipped for this commit, so no hosted migration/apply
+ran. The migration apply is not release sign-off.
 See `docs/security/phase-2-hosted-review.md` for the evidence limits.
 
 Read-only catalog queries succeeded against Supabase ref
@@ -112,8 +134,11 @@ Storage as `ACTIVE_HEALTHY`; its Realtime metadata separately reports
 Treat that status/telemetry discrepancy as Realtime connectivity needing
 follow-up, not as a JWT-backed HTTP test or proof of full service operation. A
 count-only query of `auth.users` returned 3; no identity rows were read and no
-hosted writes were made. The direct Supabase project-list request was denied. An earlier Vercel project-list response was anomalous; fresh Vercel
-`list_projects` and `list_teams` calls both returned `Access denied` for token
+hosted writes were made. The latest Supabase `list_projects` call succeeded
+and included the known `platform` ref; it does not establish deployment stage or
+change the owner's stated scope. An earlier Vercel project-list response was
+anomalous; fresh Vercel `list_projects` and `list_teams` calls both returned
+`Access denied` for token
 permissions or team scope, and the prior credential validation returned
 `Invalid credentials`. Vercel scope/runtime remains unverified; do not infer its
 deployment state. The owner has clarified that the
@@ -125,19 +150,19 @@ privileged or active non-billing family member to insert a relationship without
 binding its guardian ID to the caller or requiring pending status. The protected
 apply has now verified the expected schema/grant fingerprint after migration
 `20261281187000`. This is not a PostgREST/HTTP behavior test; no HTTP exploit was
-attempted. The expanded local child/access PGlite set passed 155/155. Hosted Auth still reports Google nonce checking
-skipped, provider password reauthentication off, email-change notifications
-off, six-character minimum password length and HIBP screening off. The connector
-response included a non-null Google OAuth secret; its value is not stored and
-rotation with Google/Supabase remains urgent. Supabase Auth's URL allow-list
-includes localhost and broad Vercel preview patterns; Vercel runtime/domain
-behavior remains unverified. The latest push-triggered hosted-backup run
-(`49296632715`) was skipped because its commit subject did not match the
-workflow's explicit backup-message prefix. The earlier manual-dispatch 403 is
-not evidence that GitHub is disconnected; the successful hosted backup run
-`45846024710` and synthetic drill `49296632759` are distinct. See the current
-backup evidence above; the migration readiness attestation is not recovery
-verification.
+attempted. A GET-only hosted Auth/PostgREST smoke script is prepared, but has not
+been run against Supabase; see `docs/security/phase-2-hosted-review.md`. The expanded local child/access PGlite set passed 155/155. Hosted Auth
+observations include Google nonce checking skipped, provider password
+reauthentication off, email-change notifications off, a six-character minimum
+password length and HIBP screening off; these are findings, not an approved
+policy. The connector response exposed the Google OAuth secret; its value is not
+stored or repeated. The owner selected out-of-band rotation through Google and
+Supabase, then sign-in verification; rotation is not yet reported complete. No
+new secret was provided and no Auth setting changed. Auth hardening policy and
+redirect allow-list cleanup remain open pending exact policy and the chosen
+site domain. Vercel runtime/domain behavior remains unverified. The backup
+history and the timestamp caveat for run `49537225810` are recorded above; do
+not treat the migration-readiness attestation as recovery verification.
 
 The previous local candidate,
 `20261281183000_policy_change_email.sql`, atomically queues a service email on
@@ -1035,13 +1060,15 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The local tree has 395 migrations across 191 suites; the hosted ledger remains at 394 versions through `20261281187000`.** The 395th file, `20261281188000_reviewer_audited_write_boundary.sql`, is a local-only candidate and has not been applied to Supabase. The full local `npm run test:db` passed **2,934/2,934** across 191 suites. The focused reviewer selection (`review`, `reviewer register`, `review by a verified reviewer`, `suspension sets approvals aside`) passed **102/102**; the exact hosted migration-394 guard passed **15/15**; hosted-backup unit tests passed **11/11**. `node scripts/postgrest-schema-snapshot.mjs --check` passed with 199 relations, 449 foreign keys and 395 local migrations. `node scripts/platform-grants-check.mjs` reports 395 migrations and 1,230 modeled API-role privileges, the same with and without modeled Supabase defaults. After this documentation update, `npm run check:repo` and `git diff --check` passed. Earlier checks of the full web suite (3,181/3,181), typecheck and lint are historical and were not rerun here.
+Verification: **The local tree has 395 migrations across 191 suites; the hosted ledger remains at 394 versions through `20261281187000`.** The 395th file, `20261281188000_reviewer_audited_write_boundary.sql`, is a local-only candidate and has not been applied to Supabase. The full local `npm run test:db` passed **2,934/2,934** across 191 suites. The focused reviewer selection (`review`, `reviewer register`, `review by a verified reviewer`, `suspension sets approvals aside`) passed **102/102**; the exact hosted migration-394 guard passed **15/15**; hosted-backup unit tests passed **11/11**. The new `npm run test:hosted-postgrest-smoke` passed **7/7** using mocked fetch only; the opt-in hosted smoke has not run. GitHub PostgREST contract run `49537225654` passed against disposable PostgreSQL/PostgREST with a stand-in sign-in service; scratch backup drill `49537225818` passed using synthetic data. None contacted the hosted project. `node scripts/postgrest-schema-snapshot.mjs --check` passed with 199 relations, 449 foreign keys and 395 local migrations. `node scripts/platform-grants-check.mjs` reports 395 migrations and 1,230 modeled API-role privileges, the same with and without modeled Supabase defaults. After this documentation update, `npm run check:repo` and `git diff --check` passed. Earlier checks of the full web suite (3,181/3,181), typecheck and lint are historical and were not rerun here.
 
 The protected 387-to-394 runner was committed in `14f5f7d`; GitHub run `49296633371` applied exactly seven reviewed migrations. A separate read-only ledger query confirms 394 versions through `20261281187000`. Do not rerun or extend that hosted chain. The runner and ledger verify migration history/schema/grants, not application behavior or JWT-backed PostgREST/HTTP behavior.
 
 Hosted SQL-role checks found direct authenticated reviewer-table INSERT/UPDATE/DELETE grants and 42 column-level INSERT/UPDATE privilege rows. The broad `is_privileged` policies differ from the narrower governance/platform-admin RPC gate; no role assignments, reviewer writes or JWT-backed HTTP requests were checked. The local candidate closes direct table/column DML on four reviewer-register tables and preserves audited bio edits and active self-withdrawal; its focused and full local tests pass, but its hosted effect is **not verified** because it has not been applied. Guardian-consent direct DML was removed by the already-applied `20261281187000` migration; those checks also establish SQL-role/catalog state, not HTTP reachability.
 
-The previously successful hosted-backup run `45846024710` restored to disposable runner scratch but reported no Auth rows at that time; the latest count-only query found 3 `auth.users` rows, without reading identities or emails. Its extracted-file hash was not checked, and it does not establish a current account-bearing copy, durable private retention, hosted recovery, RPO/RTO or a retention decision. One fresh hosted-backup run is authorized via a reviewed push; it has not yet been triggered. Auth hardening/OAuth-secret rotation, recovery policy, qualified child-privacy/legal review and Vercel runtime/domain verification remain open. Prior Vercel project/team reads were denied and credential validation failed; these endpoint results do not establish a general connection failure or deployment state. Realtime health was previously reported unhealthy. No hosted Auth setting, deployment or domain was changed.
+The older hosted-backup run `45846024710` restored to disposable runner scratch but reported no Auth rows at that time; its extracted-file hash was not checked. The authorized run `49537225810` is reported completed successfully and its check-run summary reports an account-bearing encrypted artifact and matching disposable-scratch restore (six non-empty Auth tables, including three users); its GitHub timestamps conflict with the current review date, so recency remains unresolved. The public artifact package is 558,093 bytes; the job-reported encrypted file is 557,915 bytes, SHA-256 `519a8d4d5370992e878e9c7fac7a7702f459a4c8dbb18b22b807e8fddb7ba24f`, and GPG reopened it to identical bytes. The artifact package was not downloaded for an independent hash comparison. The run does not establish a private 30-day copy, separate key custody, hosted restore, or RTO. The owner selected RPO ≤24 hours, RTO ≤24 hours and 30-day private encrypted retention with separate key custody; the optional weekly schedule and public 90-day artifact do not meet them. Auth hardening/OAuth-secret rotation, implementation of the selected recovery targets, qualified child-privacy/legal review findings, and Vercel runtime/domain verification remain open. The owner reports that a qualified reviewer is engaged; written scope, findings and sign-off have not been provided.
+
+A read-only `get_auth_config` snapshot reported email and Google sign-in enabled, phone sign-in disabled, signups enabled, email auto-confirm disabled, JWT expiry 3,600 seconds, password minimum length 6, HIBP checking disabled, and current-password/reauthentication requirements disabled. It showed `refresh_token_rotation_enabled=true` alongside `security_refresh_token_rotation_enabled=null` (reuse interval 10 seconds); this mismatch needs reconciliation. Google nonce-check skipping is enabled, and the configured site/redirects include localhost and wildcard Vercel preview patterns. These are observations, not an approved policy or a sign-in test; no Auth setting changed. The response included the Google OAuth client secret unredacted. Its value is not repeated or copied into the repository; treat the existing secret as potentially exposed. Rotation through the Google and Supabase control planes and a verified OAuth sign-in remain outstanding. Vercel's latest `validate_credential` returned `Invalid credentials`; `list_projects` and `list_teams` returned `Access denied`. No Vercel project, deployment, or domain was verified, and no domain was changed. These endpoint-specific failures do not establish general Vercel state. Realtime health was previously reported unhealthy. No hosted Auth setting, deployment or domain was changed.
 
 ## Today's sentence
 
