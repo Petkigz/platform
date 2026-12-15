@@ -566,37 +566,59 @@ export async function run(ctx) {
     assert(await text() === false && await media() === false, 'a removed profile still reads');
   }));
 
-  await test('a suspended reviewer cannot change their own status, in any of the ways that were open; staff can; an active reviewer may still stop reviewing', () => scene(async () => {
-    // The one way a verified reviewer could ever change their own status: giving
-    // up the verification in the same statement (20261026000100 refuses the rest).
-    const mine = (user, profile, status) => as(user,
-      'update public.reviewer_profiles set reviewer_status = $2, verified_at = null, verified_by = null where id = $1 returning id', [profile, status]);
-    const stopped = await mine(second, rpSecond, 'inactive');
-    assert(stopped.rows.length === 1, 'an active reviewer could not stop reviewing');
+  await test('a suspended reviewer cannot withdraw themselves; an active reviewer can stop through the audited RPC, and staff retain the audited status path', () => scene(async () => {
+    // The prior direct UPDATE path set inactive while clearing the verification
+    // fields. The migration closes that table path and preserves the action only
+    // through the caller-bound audited RPC.
+    const withdraw = (user, note = null) => as(user,
+      'select public.withdraw_as_reviewer($1) as r', [note]);
+    const stopped = await withdraw(second, 'I no longer wish to review.');
+    assert(stopped.rows[0].r.changed === true && stopped.rows[0].r.status === 'inactive',
+      'an active reviewer could not stop reviewing through the RPC');
+    const stoppedRow = (await q(
+      'select reviewer_status s, verified_at, verified_by from public.reviewer_profiles where id = $1',
+      [rpSecond])).rows[0];
+    assert(stoppedRow.s === 'inactive' && stoppedRow.verified_at === null && stoppedRow.verified_by === null,
+      'self-withdrawal did not clear the active verification fields');
+    const stoppedAudit = await audit('reviewer.self_withdrew', rpSecond);
+    assert(stoppedAudit.length === 1 && stoppedAudit[0].actor === second,
+      'self-withdrawal was not attributed and audited');
+    assert(stoppedAudit[0].detail.from_status === 'active'
+      && stoppedAudit[0].detail.to_status === 'inactive'
+      && stoppedAudit[0].detail.previous_verified_by === owner
+      && stoppedAudit[0].detail.previous_verified_at !== null,
+    'the audit did not preserve the prior verification record');
 
     await suspend(rpFirst);
-    for (const status of ['inactive', 'applicant', 'pending_verification']) {
-      await rejects(() => mine(first, rpFirst, status), /a suspended reviewer does not change their own place on the register/);
-    }
-    // Keeping the verification was refused before this migration and still is.
-    await rejects(() => as(first, `update public.reviewer_profiles set reviewer_status = 'inactive' where id = $1`, [rpFirst]),
-      /a suspended reviewer does not change their own place|may not record their own verification/);
-    await rejects(() => as(first, `update public.reviewer_profiles set reviewer_status = 'active' where id = $1`, [rpFirst]),
-      /a suspended reviewer does not change their own place|only platform staff may move/);
+    await rejects(() => withdraw(first, 'Trying to leave while suspended.'),
+      /a suspended reviewer cannot withdraw themselves/);
+    // Direct API-role DML is refused before any row trigger or RLS policy runs.
+    await rejects(() => as(first,
+      `update public.reviewer_profiles set reviewer_status = 'inactive' where id = $1`, [rpFirst]),
+    /permission denied/);
+    await rejects(() => as(first,
+      `update public.reviewer_profiles set reviewer_status = 'active' where id = $1`, [rpFirst]),
+    /permission denied/);
     const row = (await q('select reviewer_status s, verified_at is not null as verified from public.reviewer_profiles where id = $1', [rpFirst])).rows[0];
     assert(row.s === 'suspended' && row.verified === true, 'the profile changed');
 
-    // A member of staff who is also a suspended reviewer is not held by this
-    // rule, as they are not by 20261026000100: their writes are staff writes.
+    // A staff member who is also a reviewer uses the existing, audited staff
+    // RPC; authenticated users no longer receive a direct-table exception.
     const rpStaff = await ensureReviewerProfile(governance, owner);
     await as(owner, 'select public.set_reviewer_status($1,$2,$3)', [rpStaff, 'suspended', 'Aside suite: staff, suspended as a reviewer.']);
-    assert((await mine(governance, rpStaff, 'inactive')).rows.length === 1, 'a member of staff was held by the rule for self-service writes');
+    const staffMove = await setStatus(rpStaff, 'inactive', 'Aside suite: staff status path.');
+    assert(staffMove.rows[0].r.status === 'inactive', 'staff could not use the audited status path');
 
     const byStaff = await setStatus(rpFirst, 'inactive', 'Aside suite: they asked to stop.');
     assert(byStaff.rows[0].r.status === 'inactive', 'staff could not move a suspended reviewer on');
-    // What was set aside stays set aside under the new word, and they may now leave the register's care themselves.
-    const after = await mine(first, rpFirst, 'applicant');
-    assert(after.rows.length === 1, 'somebody no longer suspended is still held');
+    // What was set aside stays set aside under the new word, and they may now
+    // finish clearing their own verification by using the audited RPC.
+    const after = await withdraw(first, 'I am no longer suspended and still wish to leave.');
+    assert(after.rows[0].r.changed === true && after.rows[0].r.status === 'inactive',
+      'a no-longer-suspended reviewer could not complete self-withdrawal');
+    assert((await q(
+      'select verified_at, verified_by from public.reviewer_profiles where id = $1', [rpFirst])).rows[0].verified_at === null,
+    'self-withdrawal did not clear verification after staff moved the profile on');
   }));
 
   await test('the approvals of a reviewer suspended before this migration stand until they are suspended again', () => scene(async () => {

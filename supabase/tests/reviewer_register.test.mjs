@@ -101,6 +101,9 @@ export async function run(ctx) {
     (await q(`select actor, detail from public.governance_audit_events
                where action = $1 and target_id = $2 order by occurred_at`,
       [action, targetId])).rows;
+  const updateBio = (actor, bio) =>
+    asActor(actor, 'select public.update_my_reviewer_bio($1) as r', [bio])
+      .then((res) => res.rows[0].r);
   const authorised = async (userId, subjectId, scope) =>
     (await q('select public.is_authorised_reviewer($1,$2,$3) as ok',
       [userId, subjectId, scope])).rows[0].ok;
@@ -109,6 +112,71 @@ export async function run(ctx) {
     `insert into public.subject_areas (code, name, status)
      values ($1,'Register Tajweed','active') returning id`,
     [`register.tajweed.${crypto.randomUUID().slice(0, 8)}`]).then((r) => r.rows[0].id));
+
+  await test('browser roles have no direct DML on reviewer-register tables; authenticated callers use audited RPCs', async () => {
+    const tableNames = [
+      'reviewer_profiles',
+      'reviewer_qualifications',
+      'reviewer_subject_authorizations',
+      'reviewer_conflict_declarations',
+    ];
+    const access = (await q(
+      `select r.role_name, c.relname as table_name,
+              has_table_privilege(r.role_name, c.oid, 'insert') as table_insert,
+              has_table_privilege(r.role_name, c.oid, 'update') as table_update,
+              has_table_privilege(r.role_name, c.oid, 'delete') as table_delete,
+              coalesce((select bool_or(has_column_privilege(r.role_name, c.oid, a.attnum, 'insert'))
+                          from pg_attribute a
+                         where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped), false) as column_insert,
+              coalesce((select bool_or(has_column_privilege(r.role_name, c.oid, a.attnum, 'update'))
+                          from pg_attribute a
+                         where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped), false) as column_update
+         from (values ('anon'::text), ('authenticated'::text)) r(role_name)
+         join pg_class c on c.relname = any($1::text[])
+         join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
+        order by r.role_name, c.relname`, [tableNames])).rows;
+    assert(access.length === tableNames.length * 2,
+      `the privilege check found ${access.length} role/table pairs`);
+    for (const row of access) {
+      for (const privilege of ['table_insert', 'table_update', 'table_delete', 'column_insert', 'column_update']) {
+        assert(row[privilege] === false,
+          `${row.role_name} retains ${privilege} on ${row.table_name}`);
+      }
+    }
+
+    const rpcAccess = (await q(
+      `select has_function_privilege('authenticated', 'public.update_my_reviewer_bio(text)', 'execute') as authenticated_bio,
+              has_function_privilege('anon', 'public.update_my_reviewer_bio(text)', 'execute') as anon_bio,
+              has_function_privilege('authenticated', 'public.withdraw_as_reviewer(text)', 'execute') as authenticated_withdraw,
+              has_function_privilege('anon', 'public.withdraw_as_reviewer(text)', 'execute') as anon_withdraw`)).rows[0];
+    assert(rpcAccess.authenticated_bio && rpcAccess.authenticated_withdraw,
+      'an authenticated caller cannot use the self-service reviewer RPCs');
+    assert(!rpcAccess.anon_bio && !rpcAccess.anon_withdraw,
+      'an anonymous caller can execute a self-service reviewer RPC');
+
+    const updates = {
+      reviewer_profiles: 'public_bio',
+      reviewer_qualifications: 'qualification_title',
+      reviewer_subject_authorizations: 'status',
+      reviewer_conflict_declarations: 'resolution_notes',
+    };
+    for (const table of tableNames) {
+      await rejects(() => asActor(plainUser,
+        `insert into public.${table} default values`), /permission denied/);
+      await rejects(() => asActor(plainUser,
+        `update public.${table} set ${updates[table]} = ${updates[table]} where false`), /permission denied/);
+      await rejects(() => asActor(plainUser,
+        `delete from public.${table} where false`), /permission denied/);
+    }
+    // The profile's former column-level INSERT grant is denied too, not just
+    // the table-level path used by DEFAULT VALUES.
+    await rejects(() => asActor(plainUser,
+      `insert into public.reviewer_profiles (user_id, public_bio) values ($1, 'not allowed')`,
+      [plainUser]), /permission denied/);
+    await rejects(() => asAnon(() => q(
+      'delete from public.reviewer_subject_authorizations where false')),
+    /permission denied/);
+  });
 
   // ---------------------------------------------------------------------
   console.log('\nOffering yourself as a reviewer');
@@ -123,6 +191,25 @@ export async function run(ctx) {
     assert(row.verified_at === null, 'registering verified the reviewer');
     assert(row.verified_by === null, 'registering named a verifier');
     assert(row.public_bio === 'I have studied tajweed for twenty years.', 'the bio was lost');
+  });
+
+  await test('an applicant changes their public biography through an audited caller-bound RPC', async () => {
+    const updated = await updateBio(candidateUser, 'A revised public biography.');
+    assert(updated.changed === true && updated.hasBio === true,
+      'the biography update did not report its change');
+    assert((await profileRow(candidate.reviewerProfileId)).public_bio === 'A revised public biography.',
+      'the biography was not updated');
+    const audit = await auditFor('reviewer.bio_updated', candidate.reviewerProfileId);
+    assert(audit.length === 1 && audit[0].actor === candidateUser,
+      'the biography update was not attributed and audited');
+    assert(audit[0].detail.had_bio === true && audit[0].detail.has_bio === true,
+      'the biography audit omitted the before/after presence');
+    assert(!Object.hasOwn(audit[0].detail, 'public_bio'),
+      'the audit duplicated the biography text');
+    const again = await updateBio(candidateUser, 'A revised public biography.');
+    assert(again.changed === false, 'an unchanged biography reported a change');
+    assert((await auditFor('reviewer.bio_updated', candidate.reviewerProfileId)).length === 1,
+      'an unchanged biography created a duplicate audit event');
   });
 
   await test('registering again reports the state they are already in', async () => {

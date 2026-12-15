@@ -169,7 +169,7 @@ export function readinessProblem(env = process.env) {
     return 'protected-environment apply readiness is not "yes"';
   }
   if (env.AYAHSPRING_TEST_TARGET_CONFIRMED !== 'yes') {
-    return 'the owner has not confirmed this is the intended non-production target';
+    return 'the owner has not confirmed this is the intended hosted project';
   }
   if (env.AYAHSPRING_TEST_MIGRATION_394_READY !== 'yes') {
     return 'migration-394 owner readiness is not "yes"';
@@ -419,7 +419,7 @@ async function main() {
   const value = process.env.AYAHSPRING_TEST_DATABASE_URL || '';
   const password = process.env.AYAHSPRING_TEST_DATABASE_PASSWORD || '';
   if (!password || !Object.values(databaseUrlChecks(value)).every(Boolean)) {
-    return fail('Not started: the URL/password is missing or does not identify the pinned non-production project.');
+    return fail('Not started: the URL/password is missing or does not identify the pinned hosted project.');
   }
   if (!trustedCaReady()) return fail('Not started: the pinned public Supabase CA is missing, changed or outside its validity period.');
 

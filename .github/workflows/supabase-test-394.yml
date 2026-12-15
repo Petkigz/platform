@@ -1,8 +1,9 @@
 # Protected, one-time apply of the seven reviewed files after the exact hosted
-# 387-version prefix. This is pinned to the connected pre-launch/test project;
-# it is not a production workflow. Trigger only with the exact commit-subject
-# prefix below. Environment reviewers must approve before any database secret is
-# available to the apply job.
+# 387-version prefix. This job targeted the owner's sole hosted project under
+# development. Legacy `test`/`non-production` names and the historic commit
+# prefix below are not separate environments. Run 49296633371 completed this
+# apply; do not rerun the chain. The original job required environment approval
+# before any database secret was available.
 name: Apply Supabase test migrations 388–394 (protected)
 on:
   push:

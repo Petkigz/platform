@@ -88,72 +88,62 @@ export async function run(ctx) {
     assert(n === 0, `${n} assignment(s) were created anyway`);
   });
 
-  await test('a reviewer can create their own profile, but not anyone else\'s', async () => {
-    // reviewer_profiles_insert only admits user_id = current_user_id(). That
-    // is why the admin assignment page can only offer reviewers who already
-    // exist, and it is asserted here so the constraint is not quietly widened.
+  await test('a reviewer registers only themselves through the caller-bound RPC', async () => {
+    // Direct table writes are closed. The registration RPC has no user-id
+    // argument, so it can create only the signed-in caller's applicant row.
     const selfId = await newUser('rev-selfmade@example.com');
     await newProfile(selfId, 'Self Made');
 
-    await asUser(selfId, async () => {
-      const r = await q(
-        `insert into public.reviewer_profiles (user_id, reviewer_status)
-         values ($1, 'applicant') returning id`, [selfId]);
-      assert(r.rows.length === 1, 'a user could not create their own reviewer profile');
-    });
-
-    await asUser(selfId, async () => {
+    const registration = await asUser(selfId, async () => {
+      const result = await q('select public.register_as_reviewer($1) as r', ['A self-registered biography.']);
+      const profile = await q('select user_id from public.reviewer_profiles where id = $1',
+        [result.rows[0].r.reviewerProfileId]);
       await rejects(() => q(
         `insert into public.reviewer_profiles (user_id, reviewer_status)
-         values ($1, 'applicant')`, [reviewer]),
-        'a user created a reviewer profile for somebody else');
+         values ($1, 'applicant')`, [reviewer]), /permission denied/);
+      return { result: result.rows[0].r, profile: profile.rows[0] };
     });
+    assert(registration.result.registered === true, 'a user could not register themselves');
+    assert(registration.result.status === 'applicant', 'self-registration did not create an applicant');
+    assert(registration.profile.user_id === selfId, 'the caller-bound RPC created a profile for somebody else');
   });
 
-  await test('a reviewer cannot verify themselves', async () => {
-    // The defect this pins: reviewer_profiles_insert and _update both admit
-    // your own row and said nothing about reviewer_status, so a single insert
-    // produced a profile reading as verified, with yourself recorded as the
-    // verifier. reviewer_profiles_read shows active profiles to anon, so the
-    // false credential was public.
+  await test('a reviewer cannot verify themselves, and direct profile writes are denied before triggers', async () => {
+    // The old direct path could insert an already-active profile or promote an
+    // applicant. Audited registration/status RPCs replace it; this SQL role now
+    // lacks direct DML, with the verification triggers retained as defense in
+    // depth if a grant is ever accidentally restored.
     const userId = await newUser('rev-selfverify@example.com');
     await newProfile(userId, 'Self Verifier');
 
-    // Straight to active in one insert.
     await asUser(userId, async () => {
       await rejects(() => q(
         `insert into public.reviewer_profiles
            (user_id, reviewer_status, verified_at, verified_by)
-         values ($1, 'active', now(), $1)`, [userId]),
-        'a user inserted their own profile already verified');
+         values ($1, 'active', now(), $1)`, [userId]), /permission denied/);
     });
 
-    // The two-step version: register as an applicant, then promote yourself.
-    await committed(async () => {
-      await q(`insert into public.reviewer_profiles (user_id, reviewer_status)
-               values ($1, 'applicant')`, [userId]);
+    const registration = await asUser(userId, async () => {
+      const result = await q('select public.register_as_reviewer(null) as r');
+      const row = await q(
+        'select reviewer_status s, verified_at v from public.reviewer_profiles where user_id = $1',
+        [userId]);
+      return { result: result.rows[0].r, row: row.rows[0] };
     });
+    assert(registration.result.status === 'applicant', 'the caller could not register as an applicant');
+    assert(registration.row.s === 'applicant', `the profile ended up '${registration.row.s}'`);
+    assert(registration.row.v === null, 'the profile carried a verified_at timestamp');
 
-    await asUser(userId, async () => {
-      await rejects(() => q(
-        `update public.reviewer_profiles
-            set reviewer_status = 'active', verified_at = now(), verified_by = $1
-          where user_id = $1`, [userId]),
-        'a user promoted their own profile to active');
+    await asUser(userId, () => rejects(() => q(
+      `update public.reviewer_profiles
+          set reviewer_status = 'active', verified_at = now(), verified_by = $1
+        where user_id = $1`, [userId]), /permission denied/));
 
-      // Recording the verification without changing status is the same act.
-      await rejects(() => q(
-        `update public.reviewer_profiles
-            set verified_at = now(), verified_by = $1
-          where user_id = $1`, [userId]),
-        'a user recorded their own verification');
-    });
-
-    const row = (await q(
-      'select reviewer_status s, verified_at v from public.reviewer_profiles where user_id = $1',
-      [userId])).rows[0];
-    assert(row.s === 'applicant', `the profile ended up '${row.s}'`);
-    assert(row.v === null, 'the profile carried a verified_at timestamp');
+    // The second write would record verification without changing status.
+    await asUser(userId, () => rejects(() => q(
+      `update public.reviewer_profiles
+          set verified_at = now(), verified_by = $1
+        where user_id = $1`, [userId]), /permission denied/));
   });
 
   await test('an unverified profile is not offered for assignment', async () => {
@@ -185,19 +175,22 @@ export async function run(ctx) {
     assert(row.b === admin, 'verified_by was not the admin who did it');
   });
 
-  await test('self-registration as an applicant still works', async () => {
-    // Guard against over-blocking: the fix is about verification, not about
-    // applying. If this fails, the trigger has been scoped too widely and
-    // nobody can ask to become a reviewer.
+  await test('self-registration as an applicant still works through the audited RPC', async () => {
+    // The direct table path is closed, but applying remains available through
+    // the caller-bound function; becoming an applicant is not verification.
     const userId = await newUser('rev-applicant2@example.com');
     await newProfile(userId, 'Applicant Two');
 
-    await asUser(userId, async () => {
-      const r = await q(
-        `insert into public.reviewer_profiles (user_id, reviewer_status, public_bio)
-         values ($1, 'applicant', 'I would like to review.') returning id`, [userId]);
-      assert(r.rows.length === 1, 'a user could not apply to become a reviewer');
+    const result = await asUser(userId, async () => {
+      const registered = await q('select public.register_as_reviewer($1) as r', ['I would like to review.']);
+      const profile = await q('select reviewer_status, public_bio from public.reviewer_profiles where user_id = $1',
+        [userId]);
+      return { registered: registered.rows[0].r, profile: profile.rows[0] };
     });
+    assert(result.registered.registered === true, 'a user could not apply to become a reviewer');
+    assert(result.registered.status === 'applicant', 'self-registration did not create an applicant');
+    assert(result.profile.reviewer_status === 'applicant', 'the application did not preserve the applicant state');
+    assert(result.profile.public_bio === 'I would like to review.', 'the registration biography was lost');
   });
 
   await test('a privileged admin can create an assignment', async () => {

@@ -127,10 +127,11 @@ function fakePlan({
   };
 }
 
-test('the 387-file prefix and exact seven pending migration bytes are pinned', () => {
-  assert.equal(names.length, TOTAL_COUNT);
+test('the hosted 387-to-394 chain stays pinned and refuses the local-only reviewer candidate', () => {
+  assert.equal(names.length, TOTAL_COUNT + 1);
+  assert.equal(names.at(-1), '20261281188000_reviewer_audited_write_boundary.sql');
   assert.equal(names[APPLIED_COUNT - 1], '20261281180000_payment_dispute_chargeback_ledger.sql');
-  assert.deepEqual(names.slice(APPLIED_COUNT), PENDING);
+  assert.deepEqual(all.slice(APPLIED_COUNT), PENDING);
   assert.deepEqual(PENDING, [
     '20261281181000_plan_catalogue_owner_boundary.sql',
     '20261281182000_owner_governance_staff_boundaries.sql',
@@ -142,11 +143,12 @@ test('the 387-file prefix and exact seven pending migration bytes are pinned', (
   ]);
   assert.equal(chainHash(applied), APPLIED_HASH);
   assert.equal(chainHash(PENDING), PENDING_HASH);
-  assert.equal(localChainProblem(names), null);
-  assert.match(localChainProblem(names.slice(0, -1)), /393 files/);
-  assert.match(localChainProblem([...names, '20261281188000_unreviewed.sql']), /395 files/);
-  assert.match(localChainProblem(names, (part) => part.length === APPLIED_COUNT ? APPLIED_HASH : 'tampered'), /pending migration bytes/);
-  assert.match(localChainProblem(names, () => 'tampered'), /387 local migrations/);
+  assert.equal(localChainProblem(all), null);
+  assert.match(localChainProblem(names), /395 files instead of exactly 394/);
+  assert.match(localChainProblem(all.slice(0, -1)), /393 files/);
+  assert.match(localChainProblem([...all, '20261281188000_unreviewed.sql']), /395 files/);
+  assert.match(localChainProblem(all, (part) => part.length === APPLIED_COUNT ? APPLIED_HASH : 'tampered'), /pending migration bytes/);
+  assert.match(localChainProblem(all, () => 'tampered'), /387 local migrations/);
 });
 
 test('the newest migration must be tracked before a hosted workflow can run', () => {

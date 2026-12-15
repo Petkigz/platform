@@ -1,10 +1,11 @@
-// A copy of the AyahSpring test project's database, and a rehearsal of putting
-// it back. The free tier keeps no backups, so this is the only copy there is.
+// A copy of the owner's sole hosted Supabase project's database, and a
+// rehearsal of putting it back. Provider-managed backup/point-in-time recovery
+// coverage for this project has not been independently verified.
 //
 // What one run does, in order:
 //
-//   1. Checks the address names the test project and the pinned certificate
-//      authority is the one expected. Nothing is contacted before that.
+//   1. Checks the address names the configured hosted project and the pinned
+//      certificate authority is the one expected. Nothing is contacted before that.
 //   2. Reads the hosted database inside a READ ONLY transaction and takes its
 //      measure: how many rows each table holds and a fingerprint of them, the
 //      sequences, how many functions, policies, triggers, views and types
@@ -262,8 +263,8 @@ const sha256 = (path) => new Promise((resolve, reject) => {
   stream.on('error', reject); stream.on('data', (chunk) => hash.update(chunk)); stream.on('end', () => resolve(hash.digest('hex')));
 });
 
-// Where the copy is taken from. `hosted` is the test project. `local` is the
-// drill: the scratch database itself, filled from this repository's migrations,
+// Where the copy is taken from. `hosted` is the owner's hosted project. `local`
+// is the drill: the scratch database itself, filled from this repository's migrations,
 // copied, emptied and filled again from the copy. The drill needs no secret and
 // no approval, and tries every step of this file but the connection.
 function sourceOf(env) {
@@ -295,7 +296,7 @@ async function copy(env, { say, fail }) {
   let client; let dumpTarget; let cwd;
   if (source.kind === 'hosted') {
     const value = env.AYAHSPRING_TEST_DATABASE_URL || ''; const password = env.AYAHSPRING_TEST_DATABASE_PASSWORD || '';
-    if (!password || !Object.values(databaseUrlChecks(value)).every(Boolean)) return fail('Not started: the database URL or password secret is missing, or does not name the test project.');
+    if (!password || !Object.values(databaseUrlChecks(value)).every(Boolean)) return fail('Not started: the database URL or password secret is missing, or does not name the configured hosted project.');
     if (!trustedCaReady()) return fail('Not started: the pinned public Supabase CA is missing, changed or outside its validity period.');
     const target = verifiedTlsUrl(value, password);
     const parsed = new URL(target);

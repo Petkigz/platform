@@ -18,6 +18,12 @@ allowance, but its subscription/signup requirements must be checked; do not assu
 no card is required. No alternative commercial host has been proven to run this app.
 The owner has not approved paid services.
 
+**Current environment note:** The owner states there is one hosted Supabase
+project under development, with no separate test/staging project and no local
+application host. Historical “test project” labels in this runbook are legacy
+workflow terminology, not a second database. The domain will be added when the
+project is ready; no domain or deployment change is implied by this runbook.
+
 **Cloudflare Workers feasibility probe (local only):** An isolated copy used
 OpenNext Cloudflare 1.20.12, Wrangler 4.162.0 and Next.js 16.4.2, which the
 app was pinned to at the time (it is on 16.4.5 since 2026-11-23).
@@ -239,15 +245,24 @@ error.
 
 ### 1.3 Apply the migrations
 
-394 files in `supabase/migrations/`, ordered by filename — the 14-digit
-prefix is a timestamp, and the order is not cosmetic: a table cannot be referenced
-before it exists. The latest local file is the **candidate**
-`20261281187000_guardian_consent_write_boundary.sql`. It revokes direct
-authenticated writes to guardian relationships and verification cases, retaining
-the checked consent RPCs as the write path; this candidate has not been
-hosted-applied.
+395 files in `supabase/migrations/`, ordered by filename — the 14-digit
+prefix is a timestamp, and the order is not cosmetic: a table
+cannot be referenced before it exists. The hosted project is recorded at 394
+versions through `20261281187000_guardian_consent_write_boundary.sql`. That file
+and the six preceding migrations removed direct authenticated writes on guardian
+relationships and verification cases and were applied together by the protected
+workflow described below.
 
-The reviewer-privacy candidates
+The 395th file,
+`20261281188000_reviewer_audited_write_boundary.sql`, is a **local-only
+candidate**. It has not been applied to Supabase and is not included in the
+verified hosted history. Do not run a general `supabase db push` or loop over the
+full local directory against the connected project: the reviewed hosted runner
+is pinned to the exact 394-version history and fails closed when it sees this
+extra migration. A hosted apply requires separate approval and a newly reviewed
+plan.
+
+The reviewer-privacy migrations
 `20261281184000_reviewer_public_profile_projection.sql`,
 `20261281185000_reviewer_subject_authorization_public_projection.sql` and
 `20261281186000_reviewer_authorization_private_register.sql` implement the
@@ -263,66 +278,94 @@ unexpired subject qualifications. A convened scholarly-board member may make a
 credential decision through a separate function but cannot read the private
 register or qualification queue; the existing page explains this limitation.
 A separately approved, minimal board credential-read projection remains open.
-These are local candidates only: tests do not authorize a hosted apply or prove
-hosted PostgREST behavior. The connected project's environment is unknown: the
-Supabase connector reports it healthy but does not identify it as test, staging
-or production. Its read-only migration history has **387 distinct versions**,
-ending at `20261281180000_payment_dispute_chargeback_ledger`. The seven ordered
-local versions after that head are `20261281181000` through `20261281187000`;
-this reconciles the version ledger only, not the live schema or out-of-band
-changes. Do not apply only the newest migration. Obtain and verify
-account-bearing backup/restore evidence, compare the hosted schema and reconcile
-the complete ordered chain through the protected workflow before any apply. None
-of these seven local migrations has been applied to the connected project. Evidence and
-limits are in `docs/security/phase-2-hosted-review.md`.
+**Apply status:** GitHub run `49296633371` on commit `14f5f7d` completed
+successfully. The guarded runner passed the readiness gate, local checks, hosted
+rollback rehearsal, exact CLI dry-run, apply and post-apply verification. It
+requires the exact 394-version chain, tested schema/API-grant fingerprints,
+unchanged guarded-table aggregate counts and exactly one expected policy-email
+template. A separate read-only query against Supabase ref
+`glhxtsgrhhvtbsnlxgxu` confirms 394 migration rows, latest
+`20261281187000`, and all seven requested versions. Read-only role checks also
+confirm the reviewer-column boundaries and no direct guardian-table DML for
+`anon`/`authenticated`; these do not test HTTP/PostgREST behavior. Do not rerun
+this chain.
 
-The previous local candidate,
-`20261281183000_policy_change_email.sql`, queues a service email in the same
+The owner clarifies this is the sole hosted project under development; Supabase
+metadata does not label deployment stage. The protected migration workflow's
+backup-readiness gate was an owner attestation, not independent recovery proof.
+Hosted backup run `45846024710` succeeded and restored to disposable GitHub-runner
+scratch, but it reported no Auth rows at the time; the latest count-only read
+found 3 `auth.users` rows, without reading identities or emails. Run `49296632715` was skipped by the commit-prefix gate, while
+`49296632759` was a synthetic drill only. The artifact size difference is between
+the encrypted file and GitHub's packaged artifact; the extracted-file hash has
+not been checked. Current account-bearing and durable recovery remain
+unverified. Read-only reviewer privilege checks also found authenticated
+reviewer-table DML grants scoped by RLS. The hosted roles catalog marks
+`support_agent`, `finance_admin`, `governance_admin` and `platform_admin` as
+privileged; no user-role assignments were queried. The write policies use broad
+`is_privileged` authority, while the audited status and authorization RPCs
+require `governance_admin` or `platform_admin`. For an active authenticated
+holder of a broader role, direct SQL-role writes could bypass that narrower
+gate, validation and audit. This is not proven HTTP/PostgREST behavior; no
+reviewer DML was attempted.
+The migration workflow did not exercise hosted HTTP/PostgREST behavior. No Auth
+setting, deployment or domain was changed or verified. Application and release
+readiness remain separate; see `docs/security/phase-2-hosted-review.md` for
+scope and evidence limits.
+
+Migration `20261281183000_policy_change_email.sql` queues a service email in
+the same
 transaction as publication for confirmed addresses that accepted an earlier
 version of that same acceptance-required policy; the existing suppression list
 and dispatcher remain authoritative. The message includes the effective date
 and a configured policy link, not the full policy text. The existing in-app
-notice is unchanged. Neither the RPC nor the tests send an email, and this
-candidate has not been applied to a hosted project or used to change hosted
-policy data.
+notice is unchanged. Migration `20261281183000` was applied in run
+`49296633371`; it inserts the reviewed template row but neither the RPC nor the
+tests send an email. Actual delivery remains subject to the separate outbox,
+provider and dispatch controls.
 
-The previous local candidate,
-`20261281182000_owner_governance_staff_boundaries.sql`, limits manual
+Migration `20261281182000_owner_governance_staff_boundaries.sql` limits manual
 `instructor` grants to `platform_admin` or `governance_admin`, preserves the
 teaching-application decision flow and other ordinary-role grant rules, and
 removes authenticated direct writes on role assignments and appeal rows so
 filing and decisions go through audited RPCs. Staff appeal reads and decisions
 are limited to platform/governance; appellants keep their own filing, while
-support and finance cannot read the queue or decide appeals. It has not been
-applied to any hosted project.
+support and finance cannot read the queue or decide appeals. Migration
+`20261281182000` was applied in run `49296633371`; the runner verified the
+expected schema/grants, but no HTTP/PostgREST behavior was tested.
 
 Historical local checks on the 390-migration tree passed 2,925/2,925 PGlite
 assertions and 3,180/3,180 web tests; on migration 392, the full local PGlite
 run passed 2,927/2,927 across 191 suites. On the preceding 393-file tree,
 `DB_SUITES='review,reviewer register' npm run test:db` passed 65/65, and the
-full local `npm run test:db` run passed 2,930/2,930 across 191 suites. On the
-current 394-file chain, `npm run test:db` passed **2,932/2,932** across 191
-suites, including the ACL-matrix regression. The focused `guardians,guardian_consent`
-selection passed 22/22; the broader child/access selection passed 155/155 after
-the direct-DML denial assertions. The `deployment runbook` suite passed 14/14
-after correcting its command check to recognize valid web-workspace scripts.
-`node scripts/platform-grants-check.mjs` reported 394 migrations
-and 1,240 modeled API-role privileges, identical with and without modeled
-Supabase defaults. The full web suite previously passed 3,181/3,181; `npm run typecheck` and
-`npm run lint` passed in earlier verification. On the current tree, `npm run
-check:repo` and `git diff --check` passed.
-Biome reported a non-fatal schema-version notice (config 2.6.5, CLI 2.6.10).
-These are local checks, not hosted PostgREST/RLS, Auth, backup or restore
-evidence. Hosted-backup unit tests previously passed 11/11, but do not exercise a
-hosted backup or restore.
+full local run passed 2,930/2,930 across 191 suites. On the hosted 394-version
+chain, the full local run passed 2,932/2,932. **The current local tree has 395
+migration files**; the full `npm run test:db` run on that tree passed
+**2,934/2,934** across 191 suites. The focused reviewer selection passed
+102/102, including 64/64 for `reviewer register` plus `suspension sets
+approvals aside`; the exact hosted migration-394 guard passed 15/15, and
+`node --test scripts/hosted-backup.test.mjs` passed 11/11.
+`node scripts/postgrest-schema-snapshot.mjs --check` passed with 199 relations,
+449 foreign keys and 395 local migrations. `node scripts/platform-grants-check.mjs`
+reported 395 migrations and 1,230 modeled API-role privileges, identical with
+and without modeled Supabase defaults. The full web suite previously passed
+3,181/3,181; typecheck and lint passed in earlier verification and were not
+rerun here. After the current documentation edits, `npm run check:repo` and
+`git diff --check` passed. These local checks are not hosted
+PostgREST/RLS, Auth, backup or restore evidence. The protected workflow
+`49296633371` applied exactly seven reviewed migrations through
+`20261281187000`; it verifies the hosted 394-version chain, not the new local-only
+395th migration. Hosted-backup unit tests do not exercise a hosted backup or
+restore.
 
-The previous local candidate,
-`20261281181000_plan_catalogue_owner_boundary.sql`, limits plan, price,
+Migration `20261281181000_plan_catalogue_owner_boundary.sql` limits plan, price,
 entitlement and feature-tier writes to `platform_admin`, and limits the feature-tier
 rule readers to privileged staff; its local PGlite `plans`, `feature_tiers` and
 `products` suites passed 61/61, including the unaffected staff-only product-price
-path. It has not been applied to a hosted project. Earlier, the chargeback
-candidate `20261281180000_payment_dispute_chargeback_ledger.sql`,
+path. Migration `20261281181000` was applied in run `49296633371`; its actual
+hosted behavior was verified by the runner's schema/grant checks, not by an HTTP
+or PostgREST probe. Earlier, the chargeback migration
+`20261281180000_payment_dispute_chargeback_ledger.sql`,
 records an externally provider-confirmed chargeback event through a
 finance/platform-admin-only writer; dispute/chargeback rows are finance/platform-admin-only,
 direct writes use audited RPCs, and support/governance cannot read chargeback
@@ -357,9 +400,9 @@ do not infer production status or safety from the historic label.
 
 The guarded workflow in `.github/workflows/supabase-test-387.yml` and
 `scripts/hosted-migration-387.mjs` remains **stale and must not be triggered**:
-it pins a 382-version hosted prefix and five files 76000–80000. The latest
-read-only migration history has 387 versions through `20261281180000`, while the
-local chain has 394 files.
+it pins a 382-version hosted prefix and five files 76000–80000. The protected
+387-to-394 workflow is the only reviewed path for this chain and completed in
+run `49296633371`; the hosted ledger now records all 394 versions.
 
 A new local, protected 387-to-394 path is now defined by
 `scripts/hosted-migration-394.mjs`, its 15 regression tests, and
@@ -373,16 +416,21 @@ the known Supabase ref, and requires protected-environment, migration-readiness
 and account-bearing backup/restore attestations. A partial history or uncertain
 apply is never resumed automatically.
 
-This is a local runner/workflow addition, **not a hosted apply**. The connected
-project's environment remains unconfirmed, account-bearing backup/restore is
-not evidenced, and `20261281187000_guardian_consent_write_boundary.sql` is still
-untracked in the current Git branch. The new workflow cannot see that file
-until it is committed and pushed to this branch; it also requires the target to
-be confirmed as the intended non-production project and the protected reviewer
-approval. The owner authorized the migration operation, but no hosted migration,
-flag change or deployment has been run. Migration history alone still does not
-prove the live schema or exclude out-of-band changes. See
-`docs/security/phase-2-hosted-review.md` for the evidence limits and remaining
+This is the protected 387-to-394 runner/workflow, and it **has completed**.
+GitHub run `49296633371` on commit `14f5f7d` passed the protected readiness gate,
+repository checks, full local DB suite, hosted rollback rehearsal, exact CLI
+dry-run, apply and post-apply verification. A separate read-only query to ref
+`glhxtsgrhhvtbsnlxgxu` reports 394 migration rows, latest
+`20261281187000`, and all seven requested IDs. The runner's success condition
+also checks the tested schema/API-grant fingerprints, guarded-table counts and
+the expected template row. Do not rerun this chain.
+
+The owner attested the target and account-backup/restore readiness. The project
+metadata does not independently label the environment, and this session did not
+inspect a current backup artifact or restore evidence; the latest repository
+backup-workflow run (`49296632715`) was skipped. The migration run did not test
+hosted Auth, HTTP/PostgREST or application behavior and is not release sign-off.
+See `docs/security/phase-2-hosted-review.md` for the evidence limits and other
 gates.
 The preceding committed migration is `20261281174000_refund_feature_gate.sql`:
 `commerce.refunds` stops new
@@ -401,17 +449,15 @@ and blocks submission of an empty draft. The earlier
 `20261281171000_lesson_library_resource_writer.sql` guards attachment eligibility
 and supports external URLs.
 
-**Connected-project migration history (latest recorded read-only query):** the
-Supabase connector returned **387 rows and 387 distinct versions**, through
-`20261281180000_payment_dispute_chargeback_ledger`. The connector does not
-identify this project's environment as test, staging or production. The local
-tree has 394 migration files, leaving seven later versions (`20261281181000`–
-`20261281187000`) outside that recorded history. This reconciles the version
-ledger only; it does not confirm the live schema, checksums or out-of-band
-changes. No version after 80000 is recorded as applied, and none of the seven
-later candidates was applied during this local Phase 2/3 continuation. Obtain
-current approval, compare the complete ordered chain with hosted schema and
-verify account-bearing backup/restore evidence before any apply. The earlier
+**Pre-apply connected-project migration history (historical snapshot):** the
+Supabase connector then returned **387 rows and 387 distinct versions**, through
+`20261281180000_payment_dispute_chargeback_ledger`. That snapshot preceded
+protected run `49296633371`. The run applied and verified the seven ordered
+versions `20261281181000`–`20261281187000`; a later read-only ledger query reports
+394 rows and the expected latest version `20261281187000`. The connector does not
+identify this project's environment as test, staging or production. The runner
+checked exact history and schema/grants, but migration history alone cannot rule
+out unrelated out-of-band changes or verify HTTP/PostgREST behavior. The earlier
 five local migrations,
 `20261281176000_signed_in_free_media_previews.sql`,
 `20261281177000_notification_email_launch_scope.sql`,
@@ -2397,14 +2443,17 @@ A deployment is finished when all of these are true, in this order:
 
 ## 12. Backups, and what free does not include
 
-The free tier has **no backups**: no daily copy, no point in time to go back
-to. If the project is deleted, corrupted by a bad statement or lost with the
-account, there is nothing of Supabase's to restore from. The copy is this
-repository's own job.
+The current hosted instance has no separately confirmed provider backup or
+point-in-time recovery evidence. The owner says it is the only hosted project,
+under development; there is no separate test/staging database or local app host.
+Legacy `TEST` strings in workflow, environment and secret names do not identify
+another Supabase project. This runbook's backup source is the configured URL for
+that sole hosted project. A disaster-recovery destination is a separate decision;
+this document does not authorize creating or overwriting one.
 
 ### 12.1 What the job does
 
-`scripts/hosted-backup.mjs`, run by the workflow "Back up the Supabase test
+`scripts/hosted-backup.mjs`, run by the workflow "Back up the hosted Supabase
 project and rehearse a restore" (`.github/workflows/supabase-test-backup.yml`):
 
 1. reads the project inside one READ ONLY transaction and takes its measure:
@@ -2414,10 +2463,12 @@ project and rehearse a restore" (`.github/workflows/supabase-test-backup.yml`):
    privilege `anon` and `authenticated` hold; the migration history;
 2. has the Supabase CLI write three files (roles, schema, data), which is the
    method Supabase documents;
-3. puts the three into an **empty scratch database on the runner** (a local
-   Supabase stack of the same PostgreSQL major version that has never seen the
-   project), in one transaction, after taking away the defaults a fresh
-   Supabase database would otherwise hand `anon` and `authenticated`;
+3. puts the three into an **empty disposable scratch database on the ephemeral
+   GitHub runner** (a temporary local Supabase stack of the same PostgreSQL
+   major version that has never seen the hosted project; this does not deploy
+   or serve the application locally), in one transaction, after taking away
+   defaults a fresh Supabase database would otherwise hand `anon` and
+   `authenticated`;
 4. measures the scratch database the same way and compares. A table with a
    different number of rows, or the same number and different rows, is named.
    So is any privilege the two API roles hold on one side and not the other;
@@ -2435,16 +2486,22 @@ does steps 1 to 4 and **keeps nothing**, and says so.
 
 ### 12.2 Starting it
 
-- push a commit to the working branch whose message begins
-  `test: back up ayahspring test project`, or
-- Actions → the workflow → *Run workflow*, or
-- weekly (Sunday 03:17 UTC) once the repository variable
-  `AYAHSPRING_BACKUP_SCHEDULE` is `yes`. GitHub runs a schedule only from the
-  default branch, so that begins when the workflow is on `main`.
+- Once the updated workflow is pushed, push a commit to
+  `arena/4f30fd1d-platform` whose subject begins
+  `backup: hosted Supabase project`. This is the currently configured one-off
+  route; the previous run `49296632715` skipped because its commit subject did
+  not match the old prefix.
+- Manual *Run workflow* becomes available only when the workflow file exists
+  on the repository's default branch. It is not on `main` at this snapshot, so
+  do not rely on manual dispatch until that changes.
+- Weekly (Sunday 03:17 UTC) runs only when the file is on `main` and repository
+  variable `AYAHSPRING_BACKUP_SCHEDULE` is `yes`.
 
-Each run waits for the owner's approval, because it runs in the environment
-`ayahspring-test-dry-run`, which holds the database password. Unlike the
-migration jobs it may be run as often as wanted.
+Each run waits for owner approval through the legacy GitHub Actions environment
+`ayahspring-test-dry-run`, which holds database secrets. That identifier is a
+GitHub approval/secrets boundary, not another Supabase project. Keep the
+existing environment and secret names until their settings are deliberately
+migrated; this workflow can be run repeatedly because it only reads the source.
 
 To keep copies: GitHub → Settings → Environments → `ayahspring-test-dry-run`
 → *Add environment secret* → name `AYAHSPRING_BACKUP_PASSPHRASE`, value a long
@@ -2453,13 +2510,16 @@ loses the passphrase loses every copy made with it.**
 
 ### 12.3 What has been tried, and what has not
 
-**Timestamp and verification (rechecked 2026-12-06):** the run records below
-are dated 2026-11-26, before this recheck, and read-only GitHub metadata for run
-`45846024710` reports the same date. The run logs and artifact metadata are
-available, but the artifact payload could not be downloaded or decrypted; the
-recorded size still differs by 178 bytes from GitHub metadata. Treat the copy
-contents as unverified, and note that the reported rehearsal used local scratch
-PostgreSQL, not a hosted restore. No hosted restore is claimed or recorded here.
+**Current backup evidence (read-only review):** hosted-project run
+`45846024710` succeeded, uploaded encrypted artifact
+`ayahspring-backup-45846024710`, and completed its scratch restore comparison.
+The script logged a 528,746-byte encrypted file with SHA-256
+`0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3` and said it
+opened with the passphrase to the same bytes. GitHub reports 528,924 bytes for
+the uploaded artifact package. These sizes cover different layers; the 178-byte
+difference alone is not evidence of corruption. The extracted file's hash was
+not compared with the logged SHA here. The run's restore target was disposable
+scratch PostgreSQL on GitHub Actions, not another hosted project.
 
 - **The drill** (workflow "Backup drill on a scratch database", no secret, no
   approval): a scratch database built from this repository's migrations (369
@@ -2470,7 +2530,8 @@ PostgreSQL, not a hosted restore. No hosted restore is claimed or recorded here.
   `anon` and `authenticated` and the same 4 defaults. A row deleted afterwards
   and a table handed to `anon` afterwards were each noticed. The drill runs
   again whenever a migration is added, so a migration that cannot be restored
-  is known the day it is written.
+  is known the day it is written. The later drill `49296632759` also passed with
+  invented accounts; it is not a copy of the hosted project.
 - The first drill failed, usefully: the data held Supabase's own storage
   tables, and the database's owner may not write one of them (`permission
   denied for table buckets_vectors`). The copy now leaves out the `storage`
@@ -2502,41 +2563,41 @@ PostgreSQL, not a hosted restore. No hosted restore is claimed or recorded here.
     with a value, a new column on an empty table, a table found nowhere
     else). Run `45844781633`: the column was added and reported, and all
     194 tables and 480 rows came back the same.
-- **Repository-reported second run against the project (artifact contents unverified).**
-  The run record for `45846024710` says it was approved by the owner and finished
-  2026-11-26 20:39 UTC with the passphrase secret in place. It reports a
-  PostgreSQL 17.11 project with 193 tables, 810 functions, 281 policies,
-  205 triggers and 476 rows. The reported copy contains schema 2,723,614 bytes
-  and data 218,326 bytes (192 tables of `public`; no Auth table holds a row yet,
-  so 26 were left out, with the 10 storage and webhook tables). The report says
-  it was put back into an empty PostgreSQL 17.11 scratch database and matched
-  table rows, sequences, counts and 1,476 API-role privileges with 4 defaults.
-  The report names artifact `ayahspring-backup-45846024710`:
-  `ayahspring-2026-11-26.tar.gz.gpg`,
-  528,746 bytes, sha256
-  `0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3`;
-  the run record says it opened again with the passphrase to the same bytes.
-  Read-only GitHub API metadata reports an artifact size of 528,924 bytes. The
-  178-byte difference
-  remains unresolved: a `gh run download` attempt failed at the artifact-storage
-  redirect, so no payload was obtained or decrypted. The logged scratch-database
-  rehearsal is not a hosted restore. GitHub deletes the artifact on 2027-02-24;
-  retrieve it before then if an authorized, reachable download path is available.
-- **What that run did not show:** an account-bearing copy. The 2026-11-26 run
-  reported no Auth rows at that time; a read-only count on 2026-12-06 now finds
-  one Auth user. The path that reconciles newer Auth columns has run in the
-  scratch drill, not against this project's current Auth tables, and no restore
-  containing that account has been rehearsed. After owner approval, run the
-  protected backup job again and verify a restore before treating account
-  coverage as proven.
-- **Never tried, and not possible on the free tier with two projects in use:**
-  a restore into a new *hosted* project. The scratch database is local.
+- **Successful backup run against the sole hosted project (artifact not
+  extracted here).** Run `45846024710` completed with the passphrase secret in
+  place. It reports PostgreSQL 17.11, 193 tables, 810 functions, 281 policies,
+  205 triggers and 476 rows. The copy contains schema 2,723,614 bytes and data
+  218,326 bytes (192 `public` tables; no Auth table held a row at that time, so
+  26 Auth tables were omitted along with the 10 storage/webhook tables). The
+  report says it was restored into empty PostgreSQL 17.11 scratch on the runner
+  and matched table rows, sequences, counts, 1,476 API-role privileges and four
+  defaults. It reports encrypted file `ayahspring-2026-11-26.tar.gz.gpg`,
+  528,746 bytes, SHA-256
+  `0085de3582e742a5bbcaa9754a5b6811a2f164f235d4ceba3a0293babbeb82a3`; GPG
+  reopened it to identical bytes. GitHub reports 528,924 bytes for the
+  uploaded artifact package. Because the artifact wraps the file, these sizes
+  are not directly comparable; the 178-byte difference alone is not a
+  corruption finding. The extracted `.gpg` hash has not been compared with the
+  log digest. The artifact's configured retention is 90 days; check its current
+  expiry in GitHub before relying on it.
+- **What that run did not show:** a current account-bearing copy. It reported no
+  Auth rows at the time; a later read-only count found an Auth user. No backup
+  taken after that observation or restore containing the account has been
+  verified. Run `49296632715` was skipped because its commit subject failed the
+  workflow prefix guard. Run `49296632759` passed only the synthetic scratch
+  drill with invented accounts; it is not a copy of the hosted project.
+- **Not performed:** a restore to another hosted project or back into the sole
+  hosted project. The scratch database is temporary and local to the GitHub
+  runner; it is only a rehearsal target, not application hosting. Any hosted
+  recovery destination or in-place restore would need separate explicit
+  approval.
 
 ### 12.4 Putting a copy back for real
 
-Into a new, empty Supabase project, with its database address in `$NEW`
-(the same statements in the same order as the job's rehearsal; this exact
-command line has not been run):
+For a disaster-recovery event only, after explicit approval of a separate
+empty restore target, use its database address in `$NEW`. This is a runbook
+sketch, not a direction to create another project or overwrite the sole hosted
+project; this exact command line has not been run:
 
 ```bash
 gpg --decrypt ayahspring-2026-11-26.tar.gz.gpg | tar -xz
@@ -2570,8 +2631,9 @@ Then:
 - Supabase's own storage and webhook tables (unused; see 12.3).
 - Anything written after the copy was taken. With a weekly copy, up to a
   week of work can be lost; that figure is the owner's to choose.
-- An artifact expires after 90 days and lives on GitHub. Download the newest
-  one from time to time and keep it on a disk of your own.
+- GitHub artifacts expire after 90 days. This repository is public, so the
+  encrypted artifact is publicly downloadable; keep a strong passphrase outside
+  GitHub and store the copy in a private, durable location before expiry.
 
 ### Local quiz draft model
 

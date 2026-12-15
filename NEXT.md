@@ -3,6 +3,12 @@
 One current milestone. One current sentence. The implementation history follows
 for context; the counts in that historical log are snapshots from their dates.
 
+The owner has clarified that there is one hosted Supabase project under
+development, with no separate test/staging project and no local app host.
+Historical `test`/`non-production` wording below reflects legacy workflow and
+record labels; it does not identify a second project or environment. The
+current Supabase target is ref `glhxtsgrhhvtbsnlxgxu`, database branch `main`.
+
 ## Current status
 
 D9 is complete: the acceptance baseline is at least one teacher and at least
@@ -24,68 +30,114 @@ permits direct Auth API updates without reauthentication, so this is local app
 protection, not provider-wide enforcement. Those decisions and their test evidence remain in
 the implementation history below.
 
-The latest local **candidate**, not hosted-applied, migration is
-`20261281187000_guardian_consent_write_boundary.sql`. It removes direct
+The seven-migration chain is no longer a candidate. After the owner confirmed
+the target and readiness, the protected workflow on commit `14f5f7d` completed
+successfully in GitHub run `49296633371`. Its gate, repository checks, complete
+local DB suite, hosted rollback rehearsal, exact CLI dry-run, apply and
+post-apply verification all passed. The runner's success condition checks the
+exact 394-version history, tested schema/API-grant fingerprints, guarded-table
+aggregate counts and the single expected policy-email template. A separate
+read-only ledger query against Supabase ref `glhxtsgrhhvtbsnlxgxu` confirmed
+394 total versions, latest `20261281187000`, with all seven requested versions
+present in order. Do not rerun the chain.
+
+Migration `20261281187000_guardian_consent_write_boundary.sql` removes direct
 `authenticated` DML on guardian relationships and verification cases so the
 checked consent submission, decision and revocation RPCs remain the write path.
-The new read-only metadata review found a likely hosted guardian-consent bypass;
-its evidence and limitations are in `docs/security/phase-2-hosted-review.md`.
-The owner confirmed
-the anonymous authorization projection: reviewer/subject/scope identifiers
-only, for currently effective authorizations of active, non-deleted reviewers;
-no status, approver, timestamps, pending, expired or revoked records. The local
-candidates numbered 84000, 85000 and 86000 enforce the profile and authorization
-projections; ordinary signed-in direct reads are also limited to identifiers. Full
-authorization details use `reviewer_authorization_register()` only for the
+The reviewer migrations apply the owner-confirmed projection: reviewer/subject/
+scope identifiers only for currently effective authorizations of active,
+non-deleted reviewers; no status, approver, timestamps, pending, expired or
+revoked records. Ordinary signed-in direct authorization reads are limited to
+identifiers; full details use `reviewer_authorization_register()` only for the
 reviewer owner or governance/platform admins. `count_authorised_reviewers()`
-returns only a count and calls `is_authorised_reviewer()`, so effective dates and
-verified, unexpired subject qualifications are included. These are local
-controls and tests, not hosted verification or permission to apply remotely.
+returns only a count through `is_authorised_reviewer()`. The runner verified the
+schema and grants. `anon` cannot read reviewer `internal_notes` or authorization
+status/approver fields; the intended public projection is granted.
 
-Board-member compatibility is intentionally constrained: a convened scholarly
-board member may use the separate credential-decision function, but cannot read
-qualification rows or the private authorization-register RPC. The existing page
-explains that waiting credentials are hidden; a usable board credential queue
-needs a separately owner-approved minimal read projection. The read-only version
-comparison confirms 387 distinct hosted migration entries through
-`20261281180000` and seven local versions after it, from `20261281181000` through
-`20261281187000`. This reconciles the version ledger, not the live schema or any
-out-of-band changes. A new guarded `scripts/hosted-migration-394.mjs` runner,
-15-test suite and push-gated protected workflow now cover exactly 387-to-394;
-they preserve the local version IDs, rehearse all seven in one rollback
-transaction, compare schema/grant fingerprints and aggregate row counts, and
-require owner backup/restore readiness. They have not been triggered. The
-account-bearing backup/restore is not verified, the target environment is not
-identified by Supabase, and `20261281187000` is untracked, so the workflow still
-refuses to apply. The ordered list and evidence limits are in
-`docs/security/phase-2-hosted-review.md`.
+Read-only hosted SQL-role checks found no direct reviewer DML for `anon`, but
+authenticated has table-level INSERT/UPDATE/DELETE on `reviewer_profiles` and
+`reviewer_subject_authorizations`, plus 42 INSERT/UPDATE column-privilege rows
+across reviewer tables. RLS limits profile inserts to the caller's own
+`user_id` and updates to the caller's own row or privileged users;
+`protect_reviewer_verification` blocks self-setting `active`/`suspended` or
+self-recorded verification fields. Authorization INSERT/UPDATE and privileged
+profile UPDATE policies use the broad `is_privileged()` predicate. The hosted
+roles catalog marks `support_agent`, `finance_admin`, `governance_admin` and
+`platform_admin` as privileged; no user-role assignments were queried. The
+`set_reviewer_status()` and `set_reviewer_authorization()` RPCs instead allow
+only governance/platform admins. This is a SQL-role finding, not proof of
+PostgREST/HTTP exposure; no hosted reviewer DML or JWT-backed HTTP test was
+performed.
+
+The owner authorized a local-only candidate,
+`supabase/migrations/20261281188000_reviewer_audited_write_boundary.sql`. It
+revokes table- and column-level direct DML from `PUBLIC`, `anon` and
+authenticated on the four reviewer-register tables and routes biography edits
+and self-withdrawal through audited RPCs. Active self-withdrawal is preserved;
+a suspended reviewer is refused. Focused PGlite regression suites passed
+64/64, and the pinned hosted migration-394 guard test passed 15/15 while
+rejecting the new 395th local migration. The expanded reviewer selection passed
+102/102, and the full 395-migration local DB suite passed 2,934/2,934 across
+191 suites. This candidate has **not** been applied to Supabase; the hosted privilege finding above remains current until a
+separately authorized apply and hosted verification. Local role tests do not
+establish actual PostgREST behavior. The guardian tables have no direct DML for
+`anon` or `authenticated` after the approved boundary migration.
+
+Board-member compatibility remains intentionally constrained: a convened
+scholarly board member may use the separate credential-decision function, but
+cannot read qualification rows or the private authorization-register RPC. A
+usable board credential queue still needs a separately owner-approved minimal
+read projection. The owner clarified that this is the sole hosted Supabase
+project under development; `test`/`non-production` strings in legacy workflow,
+secret and environment names do not mean there is a separate project. The
+protected migration's backup-readiness attestation passed, but this does not
+establish recovery readiness. Hosted backup run `45846024710` succeeded and
+created an encrypted artifact; its restore rehearsal used disposable scratch
+PostgreSQL on the GitHub runner. The report said no Auth tables held rows then; a latest count-only hosted
+query returned 3 `auth.users` rows, with no identities or emails read, so a
+current account-bearing copy is not yet evidenced. Run `49296632715` was skipped by the push-message gate;
+`49296632759` was a successful synthetic drill, not a copy of this project.
+The artifact-size difference is between the encrypted file and GitHub's packaged
+artifact size; it does not by itself indicate corruption, but the extracted
+file hash was not checked. Durable storage, hosted recovery, RPO/RTO and
+retention evidence remain open. The migration apply is not release sign-off.
+See `docs/security/phase-2-hosted-review.md` for the evidence limits.
 
 Read-only catalog queries succeeded against Supabase ref
 `glhxtsgrhhvtbsnlxgxu`. Supabase `get_project` confirms `platform`,
-`ACTIVE_HEALTHY`, `eu-west-1`, PostgreSQL 17.11; it does not label the target
-production/staging/test. The service-health check marks Auth, database, REST,
-Storage, Postgres user, pooler and PgBouncer healthy, but Realtime unhealthy
-(`Service health check failed`). The direct project-list request was denied; Vercel's list response was
-anomalous and a fresh credential validation returned `Invalid credentials`.
-Vercel scope/runtime is unverified; repair the connection in Arena. Confirm the
-Supabase environment with the owner before any hosted write. Metadata shows
-`family.guardian_verification=true` and a high-priority SQL-role boundary risk:
-`authenticated` has table DML grants, while RLS policies permit a privileged or
-active non-billing family member to insert a relationship without binding its
-guardian ID to the caller or requiring a pending status. There is no relationship
-INSERT trigger; the relationship DELETE grant has no matching RLS policy. Case
-writes are policy-limited to governance/platform admins. These catalogs do not
-prove PostgREST/HTTP reachability. The candidate is local only; no direct hosted
-write or HTTP/PostgREST request was attempted. The expanded local child/access
-PGlite set passed 155/155. Hosted Auth still reports Google nonce checking
+`ACTIVE_HEALTHY`, `eu-west-1`, PostgreSQL 17.11; it does not label deployment
+stage. The owner says this is the sole hosted project under development. The latest read-only health response reports Auth, DB, REST, Realtime and
+Storage as `ACTIVE_HEALTHY`; its Realtime metadata separately reports
+`db_connected=false`, `replication_connected=false` and `connected_cluster=0`.
+Treat that status/telemetry discrepancy as Realtime connectivity needing
+follow-up, not as a JWT-backed HTTP test or proof of full service operation. A
+count-only query of `auth.users` returned 3; no identity rows were read and no
+hosted writes were made. The direct Supabase project-list request was denied. An earlier Vercel project-list response was anomalous; fresh Vercel
+`list_projects` and `list_teams` calls both returned `Access denied` for token
+permissions or team scope, and the prior credential validation returned
+`Invalid credentials`. Vercel scope/runtime remains unverified; do not infer its
+deployment state. The owner has clarified that the
+Supabase project is the sole hosted instance under development, with no separate
+test or staging project. Pre-apply metadata
+showed `family.guardian_verification=true` and a high-priority SQL-role boundary
+risk: `authenticated` had table DML grants, while RLS policies permitted a
+privileged or active non-billing family member to insert a relationship without
+binding its guardian ID to the caller or requiring pending status. The protected
+apply has now verified the expected schema/grant fingerprint after migration
+`20261281187000`. This is not a PostgREST/HTTP behavior test; no HTTP exploit was
+attempted. The expanded local child/access PGlite set passed 155/155. Hosted Auth still reports Google nonce checking
 skipped, provider password reauthentication off, email-change notifications
 off, six-character minimum password length and HIBP screening off. The connector
 response included a non-null Google OAuth secret; its value is not stored and
 rotation with Google/Supabase remains urgent. Supabase Auth's URL allow-list
 includes localhost and broad Vercel preview patterns; Vercel runtime/domain
-behavior remains unverified. The requested workflow dispatch was rejected with
-HTTP 403 before run creation; the backup environment requires reviewer approval,
-which was not granted.
+behavior remains unverified. The latest push-triggered hosted-backup run
+(`49296632715`) was skipped because its commit subject did not match the
+workflow's explicit backup-message prefix. The earlier manual-dispatch 403 is
+not evidence that GitHub is disconnected; the successful hosted backup run
+`45846024710` and synthetic drill `49296632759` are distinct. See the current
+backup evidence above; the migration readiness attestation is not recovery
+verification.
 
 The previous local candidate,
 `20261281183000_policy_change_email.sql`, atomically queues a service email on
@@ -141,8 +193,8 @@ Origin, role, confirmation and RPC boundary. The action records only an internal
 settled ledger debit: no evidence upload, provider call or transfer. The
 migration/UI have not been hosted-applied or deployed.
 
-The complete local web suite now passes **3,153/3,153**. The new local password-route smoke passed against a synthetic Auth/REST server: a forged unsigned recovery cookie was refused before any password update. It is now wired into `.github/workflows/ci.yml`; its next CI result is pending, and the smoke does not verify hosted Auth behavior.
-The full current local PGlite DB run passed **2,919/2,919 across 191 suites**
+At that earlier checkpoint, the complete local web suite passed **3,153/3,153**. The new local password-route smoke passed against a synthetic Auth/REST server: a forged unsigned recovery cookie was refused before any password update. It is now wired into `.github/workflows/ci.yml`; its next CI result is pending, and the smoke does not verify hosted Auth behavior.
+The full local PGlite DB run at that earlier checkpoint passed **2,919/2,919 across 191 suites**
 with the chargeback candidate in 24m46s; this validates the local harness, not a
 hosted project. A separate PostgreSQL 17.11 child-login race test passed role locks,
 guardian/revocation races, consent expiry and guarded password-recovery races;
@@ -176,11 +228,12 @@ approved exactly migrations `20261281176000`–`20261281180000`, enabling only
 `delivery.transcode`, and one transcode for the reuploaded asset
 `07b35700-eafa-4406-9b16-94a424f43719`. It did not authorize a production
 change, a batch or unfiltered worker run, or any migration after 80000. A later
-read-only migration-history query now returns 387 distinct versions through
-`20261281180000`; this is ledger evidence only, not proof of live schema, flag
-state or worker activity. No hosted migration, flag change or worker run was
-made during this local Phase 2/3 continuation. The target/secret readiness and
-asset state were not rechecked; no secret values are recorded here.
+that earlier read-only migration-history query returned 387 distinct versions
+through `20261281180000`; it was only a pre-apply ledger snapshot. The later
+protected run `49296633371` applied and verified versions 81000–87000. It did
+not authorize or make a flag change, unrelated worker run, or deployment; the
+previous target/secret and asset state in this section were not rechecked. No
+secret values are recorded here.
 
 The old guarded workflow was pinned to a 382-version prefix and five migration
 files 76000–80000, so it is stale relative to the recorded hosted head and must
@@ -212,15 +265,14 @@ R2 credential, bucket/CORS and first-party delivery evidence remain open. The
 local ClamAV adapter is limited to 25 MiB and owner-triggered quarantine
 inspection; it is not connected to upload or access gates. Assignments and
 cohorts remain off until every upload path is scanned fail-closed and
-safeguarding/hosting prerequisites are verified. No hosted migration, feature
-flag, provider setting or deployment was changed during this local Phase 2/3
-continuation. The latest recorded read-only migration-history check has 387
-distinct hosted versions through `20261281180000`; six later local versions,
-`20261281181000`–`20261281186000`, remain candidates and have not been applied.
-This is version-ledger evidence only, not a live-schema comparison. The earlier
-approval and workflow for versions 76000–80000 do not authorize these later
-privacy candidates or a new apply; reconcile the ordered chain and obtain
-current approval first. Supabase Auth metadata still shows secure email change enabled but
+safeguarding/hosting prerequisites are verified. The protected workflow later
+applied migrations `20261281181000`–`20261281187000` to the owner-confirmed
+Supabase target; a read-only ledger query now reports 394 distinct versions
+through `20261281187000`. Its runner verified the exact chain and expected
+schema/grants, but this does not establish hosted HTTP/PostgREST behavior. No
+hosted feature flag, Auth/provider setting or deployment was changed. The older
+approval and workflow for versions 76000–80000 remain stale and do not authorize
+any other apply. Supabase Auth metadata still shows secure email change enabled but
 old-address notifications off, no SMTP host, Google nonce checking skipped, and
 password updates without current-password or reauthentication requirements.
 The local `/account/password` route now verifies ordinary changes server-side,
@@ -983,7 +1035,13 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The current tree has 394 migrations across 191 suites.** The full local `npm run test:db` passed **2,932/2,932** across **191 suites** on all 394 migration files, including the ACL-matrix regression. Focused `guardians,guardian_consent` passed **22/22**; broader child/access passed **155/155**; `deployment runbook` passed **14/14**; lifecycle selection passed **90/90**. These are local checks, not hosted verification. The local modeled-grants check reports **1,240 API-role privileges** with and without modeled Supabase defaults. A new exact 387-to-394 CLI runner and protected workflow were added locally; the guard tests pass 15/15 and require exact history/schema fingerprints, a rolled-back hosted rehearsal, a tracked migration chain, and backup/restore readiness. The workflow is not triggered and no hosted change was made. These are synthetic/local checks, not hosted verification. The full web suite previously passed **3,181/3,181**; it was not rerun here. Hosted migration history still returns 387 rows through `20261281180000_payment_dispute_chargeback_ledger`; seven local candidates from `20261281181000` through `20261281187000` remain unapplied. The connected Supabase ref `glhxtsgrhhvtbsnlxgxu` was queried. `get_project` confirms `platform`, `ACTIVE_HEALTHY`, `eu-west-1`, PostgreSQL 17.11; it does not identify environment. Supabase `list_projects` was denied; Vercel returned Supabase-shaped records and credential validation failed with `Invalid credentials`, so project/runtime scope remains unverified and the Vercel connection needs repair. Realtime health is `UNHEALTHY` (`Service health check failed`). Confirm production/staging/test with the owner before any hosted write. Read-only catalog metadata found a high-priority guardian-consent boundary risk: both tables have RLS enabled (not forced) and authenticated table-level INSERT/UPDATE/DELETE grants. RLS narrows the relationship path: `gr_insert` permits a privileged actor or active non-billing family member, but does not bind `guardian_user_id` to the caller or require pending status; no INSERT trigger exists and active-row constraints do not establish review. The relationship DELETE grant has no matching RLS policy. `guardian_verification_cases` has an `ALL` policy only for governance/platform admins. `guardian_consent_is_current()` and `can_access_learner()` accept a matching caller's current active relationship; the catalogs indicate a family-member database-role bypass of the reviewed RPC, not proven HTTP reachability. No hosted write or HTTP/PostgREST request was attempted. Local migration `20261281187000_guardian_consent_write_boundary.sql` revokes direct DML on guardian relationships and verification cases, leaving checked RPCs as the write path; it is local only. Anonymous reviewer-profile/internal-note and reviewer-authorization metadata exposures also remain open until the projection migrations are applied through an approved path and hosted API behavior is verified. No learner/application-content rows or reviewer identities were read. Hosted Auth still reports Google nonce checking skipped, provider reauthentication off, old-address change notifications off, six-character minimum, breached-password screening off, signup enabled and a redirect allow-list with localhost and broad Vercel preview patterns. A non-null Google OAuth secret field was returned but is not stored; rotate with Google/Supabase and verify the replacement before production use. Vercel project/runtime state remains unverified. The requested backup dispatch was rejected with HTTP 403 before run creation; required environment approval was not granted, and the dispatch must not be retried. Historical run `45846024710` restored only to runner scratch; artifact metadata still differs from the recorded size by 178 bytes. Account-bearing and hosted restore, RPO/RTO, retention decision, Auth recovery evidence and qualified child-privacy/legal review remain outstanding. No hosted migration, database/Auth setting or deployment was changed. Local tests used synthetic data.
+Verification: **The local tree has 395 migrations across 191 suites; the hosted ledger remains at 394 versions through `20261281187000`.** The 395th file, `20261281188000_reviewer_audited_write_boundary.sql`, is a local-only candidate and has not been applied to Supabase. The full local `npm run test:db` passed **2,934/2,934** across 191 suites. The focused reviewer selection (`review`, `reviewer register`, `review by a verified reviewer`, `suspension sets approvals aside`) passed **102/102**; the exact hosted migration-394 guard passed **15/15**; hosted-backup unit tests passed **11/11**. `node scripts/postgrest-schema-snapshot.mjs --check` passed with 199 relations, 449 foreign keys and 395 local migrations. `node scripts/platform-grants-check.mjs` reports 395 migrations and 1,230 modeled API-role privileges, the same with and without modeled Supabase defaults. After this documentation update, `npm run check:repo` and `git diff --check` passed. Earlier checks of the full web suite (3,181/3,181), typecheck and lint are historical and were not rerun here.
+
+The protected 387-to-394 runner was committed in `14f5f7d`; GitHub run `49296633371` applied exactly seven reviewed migrations. A separate read-only ledger query confirms 394 versions through `20261281187000`. Do not rerun or extend that hosted chain. The runner and ledger verify migration history/schema/grants, not application behavior or JWT-backed PostgREST/HTTP behavior.
+
+Hosted SQL-role checks found direct authenticated reviewer-table INSERT/UPDATE/DELETE grants and 42 column-level INSERT/UPDATE privilege rows. The broad `is_privileged` policies differ from the narrower governance/platform-admin RPC gate; no role assignments, reviewer writes or JWT-backed HTTP requests were checked. The local candidate closes direct table/column DML on four reviewer-register tables and preserves audited bio edits and active self-withdrawal; its focused and full local tests pass, but its hosted effect is **not verified** because it has not been applied. Guardian-consent direct DML was removed by the already-applied `20261281187000` migration; those checks also establish SQL-role/catalog state, not HTTP reachability.
+
+The previously successful hosted-backup run `45846024710` restored to disposable runner scratch but reported no Auth rows at that time; the latest count-only query found 3 `auth.users` rows, without reading identities or emails. Its extracted-file hash was not checked, and it does not establish a current account-bearing copy, durable private retention, hosted recovery, RPO/RTO or a retention decision. One fresh hosted-backup run is authorized via a reviewed push; it has not yet been triggered. Auth hardening/OAuth-secret rotation, recovery policy, qualified child-privacy/legal review and Vercel runtime/domain verification remain open. Prior Vercel project/team reads were denied and credential validation failed; these endpoint results do not establish a general connection failure or deployment state. Realtime health was previously reported unhealthy. No hosted Auth setting, deployment or domain was changed.
 
 ## Today's sentence
 

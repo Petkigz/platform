@@ -1,30 +1,30 @@
-# A copy of the AyahSpring test project's database and a rehearsal of putting
-# it back, on a scratch database that lives and dies on the runner. The free
-# tier keeps no backups; this is the copy.
+# A backup of the owner's sole hosted Supabase project under development and a
+# rehearsal of putting it back into disposable scratch PostgreSQL on the runner.
+# There is no separate test/staging project or local app host. `TEST` in the
+# legacy GitHub secret/environment identifiers below is not an environment claim.
 #
-# It only reads the project: one READ ONLY transaction and pg_dump. It writes
-# to nothing but the runner. scripts/hosted-backup.mjs says what it measures,
-# what it compares and what it cannot do.
+# The job reads the hosted project: one READ ONLY transaction and pg_dump. It
+# writes no data to Supabase and deploys no application locally. The scratch DB
+# exists only on the ephemeral GitHub runner for the restore comparison.
+# scripts/hosted-backup.mjs says what it measures, compares and cannot do.
 #
 # How it starts:
 #   * a push to the working branch whose commit message begins
-#     "test: back up ayahspring test project" (unlike the migration jobs this
-#     one may be run as often as wanted: it changes nothing);
-#   * by hand, from the Actions page;
-#   * every Sunday, once the repository variable AYAHSPRING_BACKUP_SCHEDULE is
-#     "yes". GitHub runs a schedule only from the default branch, so that
-#     starts when this file is on `main`.
+#     "backup: hosted Supabase project" (read-only and repeatable);
+#   * by hand, after this workflow is present on the repository's default branch;
+#   * every Sunday only after this file is on `main` and the repository variable
+#     AYAHSPRING_BACKUP_SCHEDULE is "yes". A schedule always runs from default.
 #
-# The environment requires the owner's approval before the job, and so before
-# any secret, is released. A weekly run therefore waits for a click each week,
-# for as long as the environment has a required reviewer.
+# The legacy GitHub Actions environment below requires owner approval before
+# the job, and so before any secret, is released. A weekly run therefore waits
+# for approval whenever the environment has a required reviewer.
 #
 # What is kept: only if the environment has the secret
 # AYAHSPRING_BACKUP_PASSPHRASE (twenty characters or more), one encrypted file
 # as the run's artifact, for 90 days. This repository is public and so are its
 # artifacts: the plain copy never leaves the runner. Without the secret the
 # run still takes the copy, puts it back and compares, and keeps nothing.
-name: Back up the Supabase test project and rehearse a restore
+name: Back up the hosted Supabase project and rehearse a restore
 on:
   push:
     branches:
@@ -41,7 +41,7 @@ jobs:
   backup:
     if: >-
       github.repository == 'Petkigz/platform' && (
-        (github.event_name == 'push' && github.ref == 'refs/heads/arena/4f30fd1d-platform' && startsWith(github.event.head_commit.message, 'test: back up ayahspring test project')) ||
+        (github.event_name == 'push' && github.ref == 'refs/heads/arena/4f30fd1d-platform' && startsWith(github.event.head_commit.message, 'backup: hosted Supabase project')) ||
         github.event_name == 'workflow_dispatch' ||
         (github.event_name == 'schedule' && vars.AYAHSPRING_BACKUP_SCHEDULE == 'yes')
       )
