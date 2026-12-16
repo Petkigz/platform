@@ -127,9 +127,10 @@ function fakePlan({
   };
 }
 
-test('the hosted 387-to-394 chain stays pinned and refuses the local-only reviewer candidate', () => {
-  assert.equal(names.length, TOTAL_COUNT + 1);
-  assert.equal(names.at(-1), '20261281188000_reviewer_audited_write_boundary.sql');
+test('the hosted 387-to-394 chain stays pinned and refuses all local-only candidates', () => {
+  assert.equal(names.length, TOTAL_COUNT + 2);
+  assert.equal(names.at(-2), '20261281188000_reviewer_audited_write_boundary.sql');
+  assert.equal(names.at(-1), '20261281189000_coursework_file_scan_gate.sql');
   assert.equal(names[APPLIED_COUNT - 1], '20261281180000_payment_dispute_chargeback_ledger.sql');
   assert.deepEqual(all.slice(APPLIED_COUNT), PENDING);
   assert.deepEqual(PENDING, [
@@ -144,7 +145,7 @@ test('the hosted 387-to-394 chain stays pinned and refuses the local-only review
   assert.equal(chainHash(applied), APPLIED_HASH);
   assert.equal(chainHash(PENDING), PENDING_HASH);
   assert.equal(localChainProblem(all), null);
-  assert.match(localChainProblem(names), /395 files instead of exactly 394/);
+  assert.match(localChainProblem(names), /396 files instead of exactly 394/);
   assert.match(localChainProblem(all.slice(0, -1)), /393 files/);
   assert.match(localChainProblem([...all, '20261281188000_unreviewed.sql']), /395 files/);
   assert.match(localChainProblem(all, (part) => part.length === APPLIED_COUNT ? APPLIED_HASH : 'tampered'), /pending migration bytes/);

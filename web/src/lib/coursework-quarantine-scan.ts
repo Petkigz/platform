@@ -1,65 +1,26 @@
-import { createHash } from 'node:crypto';
-import { scannerTestSamples } from './coursework-clamav-self-test.ts';
-import { masterKeyAssetId, presignMasterDownload, type R2Config } from './media-r2.ts';
-import { COURSEWORK_SCAN_MAX_BYTES, scanCourseworkBytes, type CourseworkScanResult } from './coursework-clamav.ts';
+import { type R2Config } from './media-r2.ts';
+import { scanCourseworkObject } from './coursework-object-scan.ts';
 import type { QuarantineInspectionTarget } from './quarantine-inspection.ts';
 
 export type QuarantineScan =
   | { ok: true; outcome: 'clean' | 'infected'; bytes: number }
   | { ok: false; message: string; status: 409 | 502 | 503 };
 
-/** Reads a single bounded object for an owner-initiated, local, non-mutating scan.
- * The result describes these downloaded bytes only; it does not release quarantine
- * or prove any later storage read returns the same bytes. */
+/** Reads one bounded quarantined object for an owner-only, local, non-mutating
+ * scan. The scan does not release quarantine or authorize a future storage read. */
 export async function scanQuarantinedCoursework(input: {
-  target: QuarantineInspectionTarget; config: R2Config; socketPath: string;
-  fetchImpl?: typeof fetch; scan?: typeof scanCourseworkBytes;
+  target: QuarantineInspectionTarget;
+  config: R2Config;
+  socketPath: string;
+  fetchImpl?: typeof fetch;
+  scan?: typeof import('./coursework-clamav.ts').scanCourseworkBytes;
 }): Promise<QuarantineScan> {
-  const {target,config}=input;
-  let asset: string;
-  try {asset=masterKeyAssetId(target.master_key);} catch {return {ok:false,status:409,message:'The file location cannot be checked.'};}
-  if (asset.toLowerCase()!==target.asset_id.toLowerCase() || target.storage_backend!=='r2' || target.master_bucket!==config.mastersBucket)
-    return {ok:false,status:409,message:'The file location cannot be checked.'};
-  const declared=Number(target.declared_bytes);
-  if (!Number.isSafeInteger(declared) || declared<1 || declared>COURSEWORK_SCAN_MAX_BYTES)
-    return {ok:false,status:409,message:'The file size is not supported by the scanner.'};
-  // Require detection of both the harmless EICAR sample and the same sample
-  // inside a ZIP. This is not proof of freshness, broad archive coverage, or
-  // safety; a missing, slow or misconfigured scanner fails before storage GET.
-  try {
-    for (const bytes of scannerTestSamples()) {
-      const test=await (input.scan ?? scanCourseworkBytes)({bytes,socketPath:input.socketPath,timeoutMs:10_000});
-      if (!test || test.outcome!=='infected' || test.bytes!==bytes.length || test.sha256!==createHash('sha256').update(bytes).digest('hex'))
-        return {ok:false,status:503,message:'The local scanner failed its test. No file was scanned.'};
-    }
-  } catch {return {ok:false,status:503,message:'The local scanner failed its test. No file was scanned.'};}
-  let response:Response;
-  try {
-    const url=presignMasterDownload(config,target.master_key,{expiresInSeconds:60}).url;
-    response=await (input.fetchImpl ?? fetch)(url,{method:'GET',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20_000)});
-  } catch {return {ok:false,status:503,message:'Storage could not be reached. No scan was completed.'};}
-  if (!response.ok || !response.body) return {ok:false,status:502,message:'Storage did not provide the file. No scan was completed.'};
-  const length=response.headers.get('content-length');
-  if (length===null || !/^[1-9][0-9]*$/.test(length) || Number(length)!==declared) {
-    await response.body.cancel().catch(()=>{});
-    return {ok:false,status:409,message:'The reported file size does not match. No scan was completed.'};
+  const result = await scanCourseworkObject(input);
+  if (!result.ok) return result;
+  // An owner-initiated inspection has no trustworthy pre-upload checksum to
+  // compare. It still verifies that the scanner receipt matches the bytes read.
+  if (result.outcome === 'integrity_mismatch') {
+    return { ok: false, status: 409, message: 'The recorded checksum cannot be checked.' };
   }
-  const reader=response.body.getReader();const chunks:Buffer[]=[];let received=0;
-  try {
-    for (;;) {
-      const part=await reader.read();if (part.done) break;
-      received+=part.value.byteLength;
-      if (received>declared || received>COURSEWORK_SCAN_MAX_BYTES) {await reader.cancel().catch(()=>{});return {ok:false,status:409,message:'The received file is too large. No scan was completed.'};}
-      chunks.push(Buffer.from(part.value));
-    }
-  } catch {await reader.cancel().catch(()=>{});return {ok:false,status:503,message:'The file transfer was interrupted. No scan was completed.'};}
-  if (received!==declared) return {ok:false,status:409,message:'The received file was incomplete. No scan was completed.'};
-  const downloaded=Buffer.concat(chunks,received);
-  const expectedHash=createHash('sha256').update(downloaded).digest('hex');
-  let result:CourseworkScanResult;
-  try {result=await (input.scan ?? scanCourseworkBytes)({bytes:downloaded,socketPath:input.socketPath});}
-  catch {return {ok:false,status:503,message:'The local scanner failed. No scan was completed.'};}
-  if (!result || (result.outcome!=='clean' && result.outcome!=='infected') || result.bytes!==received || result.sha256!==expectedHash)
-    return {ok:false,status:503,message:'The local scanner did not return a usable result.'};
-  return {ok:true,outcome:result.outcome,bytes:received};
+  return { ok: true, outcome: result.outcome, bytes: result.bytes };
 }

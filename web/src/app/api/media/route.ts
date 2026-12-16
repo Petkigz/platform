@@ -25,11 +25,19 @@ import {
 } from '@/lib/media';
 import { shouldUploadInParts } from '@/lib/browser-upload';
 import { confirmMediaUpload } from '@/lib/media-verify';
+import { confirmCourseworkUploadWithScan } from '@/lib/coursework-upload-scan';
 import { mapCourseworkUploadError } from '@/lib/coursework-refusal';
 import { privateNoStore } from '@/lib/private-response';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
+// One bounded (25 MiB) malware scan at a time per Node process. This is not a
+// cross-instance rate limit; the deployed scanner/runtime still needs its own
+// capacity and isolation controls before either coursework flag can be enabled.
+let runningCourseworkScans = 0;
+const MAX_CONCURRENT_COURSEWORK_SCANS = 1;
 
 type Payload = {
   action?: unknown;
@@ -230,39 +238,45 @@ export async function POST(request: Request) {
   if (action === 'confirm_coursework_upload') {
     const assetId = asText(body?.assetId);
     if (!UUID.test(assetId)) return fail('That is not a file.', 400);
+    if (!isServiceRoleConfigured()) return fail('Coursework scan confirmation is not configured on the server. Please contact the platform owner.', 503);
 
-    // The same module the staff path uses, in coursework mode: it looks at the
-    // object in storage and compares its reported size before it calls the
-    // database. This route does not scan or verify the contents.
-    if (!isServiceRoleConfigured()) return fail('Coursework upload confirmation is not configured on the server. Please contact the platform owner.', 503);
-    const admin = createAdminClient();
-    const outcome = await confirmMediaUpload(supabase, assetId, {
-      config,
-      mode: 'coursework',
-      confirmCoursework: async (row, declaredBytes) => admin.rpc('confirm_coursework_upload_from_server', {
-        p_actor: user.id,
-        p_asset_id: assetId,
-        p_bucket: row.master_bucket,
-        p_key: row.master_key,
-        p_bytes: declaredBytes,
-      }),
-    });
-    if (!outcome.ok) return fail(outcome.message, outcome.status);
+    const socketPath = process.env.COURSEWORK_CLAMAV_SOCKET?.trim() ?? '';
+    if (!socketPath || !socketPath.startsWith('/') || socketPath.includes('\0')) {
+      return fail('The local coursework scanner is not configured. The file was not made available.', 503);
+    }
+    if (runningCourseworkScans >= MAX_CONCURRENT_COURSEWORK_SCANS) {
+      return fail('The local coursework scanner is busy. Try again later.', 503);
+    }
 
-    return privateJson(
-      {
-        ok: true,
-        data: {
-          assetId: outcome.assetId,
-          attachmentId: outcome.attachmentId ?? null,
-          available: true,
-          verifiedBytes: outcome.verifiedBytes,
-          contentVerified: false,
-          malwareScanned: false,
+    runningCourseworkScans++;
+    try {
+      const admin = createAdminClient();
+      const outcome = await confirmCourseworkUploadWithScan({
+        client: admin,
+        actorId: user.id,
+        assetId,
+        config,
+        socketPath,
+      });
+      if (!outcome.ok) return fail(outcome.message, outcome.status);
+
+      return privateJson(
+        {
+          ok: true,
+          data: {
+            assetId,
+            attachmentId: outcome.attachmentId,
+            available: true,
+            verifiedBytes: outcome.scannedBytes,
+            contentVerified: true,
+            malwareScanned: true,
+          },
         },
-      },
-      { status: 200 },
-    );
+        { status: 200 },
+      );
+    } finally {
+      runningCourseworkScans--;
+    }
   }
 
   // Before anything is signed: does it fit? The rule is in the database —

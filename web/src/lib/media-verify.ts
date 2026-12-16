@@ -19,17 +19,13 @@
  * whether storage reports an object with the declared size at that moment, for
  * the cost of a single request rather than transferring up to 8 GiB.
  *
- * It does **not** recompute the SHA-256 digest, and this is the honest limit of
- * it: the digest in the row is the one the uploader's browser declared. Checking
- * it needs the bytes, and the only place the bytes are already on a local disk is
- * the transcode worker, which downloads the master to encode it. That is where a
- * digest check belongs, and it is noted in `NEXT.md` rather than quietly skipped.
+ * It does **not** recompute the SHA-256 digest. The HEAD does not verify file
+ * contents, scan for malware, or prevent replacement after the check, and must
+ * not be described as proof of those things. Coursework hand-ins use the
+ * separate scan-before-confirmation path in `coursework-upload-scan.ts`.
  *
- * This check applies to this server path, not every database RPC. In particular,
- * library confirmation can still be called directly by authorized staff. The
- * coursework transition is reserved to the server. The HEAD does not verify the
- * content, scan for malware, or prevent replacement
- * after the check. It must not be described as proof of those things.
+ * This check applies to the library confirmation path, not every database RPC;
+ * authorized staff are still the only callers allowed to confirm lesson media.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -46,7 +42,7 @@ export type MasterRow = {
 };
 
 export type ConfirmOutcome =
-  | { ok: true; verifiedBytes: number; assetId: string; attachmentId?: string }
+  | { ok: true; verifiedBytes: number; assetId: string }
   | { ok: false; message: string; status: number };
 
 export type ConfirmOptions = {
@@ -54,25 +50,6 @@ export type ConfirmOptions = {
   /** Injectable so the checks can be tested without a bucket to talk to. */
   fetchImpl?: typeof fetch;
   now?: Date;
-  /** Server-only confirmation after a successful coursework storage check. */
-  confirmCoursework?: (row: MasterRow, declaredBytes: number) => Promise<{ data: unknown; error: { message: string } | null }>;
-  /**
-   * Which door this is.
-   *
-   * 'library' is the teacher's media library, and the only function that can
-   * confirm it is staff-only — that is the rule which stops an unuploaded file
-   * being published to strangers.
-   *
-   * 'coursework' is a learner's hand-in. It is private to one submission, it can
-   * never be attached to a lesson (a trigger refuses it), and the person who can
-   * vouch for a child's homework arriving is the household that sent it. So the
-   * database's narrower function may promote it — but only for a file that was
-   * declared for that submission before the bytes moved.
-   *
-   * What does NOT change between them is this module: the object is still looked
-   * at, and its size still compared, before anything is called.
-   */
-  mode?: 'library' | 'coursework';
 };
 
 /**
@@ -111,10 +88,7 @@ export async function confirmMediaUpload(
     return { ok: false, message: 'The upload record could not be checked. Refresh before trying again.', status: 502 };
   }
 
-  const coursework = options.mode === 'coursework';
-  // A previous request may have committed while its HTTP response was lost.
-  // Recheck the object, then let the database validate the available attachment.
-  if (row.status !== 'pending' && !(coursework && row.status === 'available')) {
+  if (row.status !== 'pending') {
     return {
       ok: false,
       message: `That file is already ${row.status}, so there is nothing to confirm.`,
@@ -209,18 +183,11 @@ export async function confirmMediaUpload(
     };
   }
 
-  // A coursework confirmation returns the attachment id; the library one returns
-  // a boolean. Both are asked of the database, never assumed here.
-  if (coursework && !options.confirmCoursework) {
-    return { ok: false, message: 'The server confirmation service is not configured.', status: 503 };
-  }
   let result: { data: unknown; error: { message: string } | null };
   try {
-    result = coursework
-      ? await options.confirmCoursework!(row, declaredBytes)
-      : await client.rpc('confirm_media_upload', { p_asset_id: assetId });
+    result = await client.rpc('confirm_media_upload', { p_asset_id: assetId });
   } catch {
-    return { ok: false, message: 'The confirmation response was lost. Refresh and check the file before trying again; it may already be attached.', status: 503 };
+    return { ok: false, message: 'The confirmation response was lost. Refresh and check the file before trying again.', status: 503 };
   }
   const { data: confirmed, error: confirmError } = result;
 
@@ -236,14 +203,7 @@ export async function confirmMediaUpload(
     return { ok: false, message, status };
   }
 
-  // The library door answers `true`; the coursework door answers with the new
-  // attachment's id. Anything else — false, null, an empty string — means the
-  // database did not do it, and a caller must not be told it did.
-  const done = coursework
-    ? typeof confirmed === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(confirmed)
-    : confirmed === true;
-
-  if (!done) {
+  if (confirmed !== true) {
     return {
       ok: false,
       message: 'The file was seen in storage but the database confirmation could not be verified; refresh and check before retrying.',
@@ -251,10 +211,5 @@ export async function confirmMediaUpload(
     };
   }
 
-  return {
-    ok: true,
-    verifiedBytes: reportedBytes,
-    assetId,
-    ...(coursework ? { attachmentId: String(confirmed) } : {}),
-  };
+  return { ok: true, verifiedBytes: reportedBytes, assetId };
 }

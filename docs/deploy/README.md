@@ -245,7 +245,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-395 files in `supabase/migrations/`, ordered by filename — the 14-digit
+396 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table
 cannot be referenced before it exists. The hosted project is recorded at 394
 versions through `20261281187000_guardian_consent_write_boundary.sql`. That file
@@ -254,13 +254,13 @@ relationships and verification cases and were applied together by the protected
 workflow described below.
 
 The 395th file,
-`20261281188000_reviewer_audited_write_boundary.sql`, is a **local-only
-candidate**. It has not been applied to Supabase and is not included in the
-verified hosted history. Do not run a general `supabase db push` or loop over the
-full local directory against the connected project: the reviewed hosted runner
-is pinned to the exact 394-version history and fails closed when it sees this
-extra migration. A hosted apply requires separate approval and a newly reviewed
-plan.
+`20261281188000_reviewer_audited_write_boundary.sql`, and the 396th file,
+`20261281189000_coursework_file_scan_gate.sql`, are **local-only candidates**.
+Neither has been applied to Supabase or included in the verified hosted history.
+Do not run a general `supabase db push` or loop over the full local directory
+against the connected project: the reviewed hosted runner is pinned to the exact
+394-version history and fails closed when it sees either extra migration. A
+hosted apply requires separate approval and a newly reviewed plan.
 
 The reviewer-privacy migrations
 `20261281184000_reviewer_public_profile_projection.sql`,
@@ -339,23 +339,23 @@ assertions and 3,180/3,180 web tests; on migration 392, the full local PGlite
 run passed 2,927/2,927 across 191 suites. On the preceding 393-file tree,
 `DB_SUITES='review,reviewer register' npm run test:db` passed 65/65, and the
 full local run passed 2,930/2,930 across 191 suites. On the hosted 394-version
-chain, the full local run passed 2,932/2,932. **The current local tree has 395
+chain, the full local run passed 2,932/2,932. **The current local tree has 396
 migration files**; the full `npm run test:db` run on that tree passed
-**2,934/2,934** across 191 suites. The focused reviewer selection passed
+**2,935/2,935** across 191 suites; the focused coursework-files suite passed
+39/39. The focused reviewer selection passed
 102/102, including 64/64 for `reviewer register` plus `suspension sets
 approvals aside`; the exact hosted migration-394 guard passed 15/15, and
 `node --test scripts/hosted-backup.test.mjs` passed 11/11.
-`node scripts/postgrest-schema-snapshot.mjs --check` passed with 199 relations,
-449 foreign keys and 395 local migrations. `node scripts/platform-grants-check.mjs`
-reported 395 migrations and 1,230 modeled API-role privileges, identical with
-and without modeled Supabase defaults. The full web suite previously passed
-3,181/3,181; typecheck and lint passed in earlier verification and were not
-rerun here. After the current documentation edits, `npm run check:repo` and
+`node scripts/postgrest-schema-snapshot.mjs --check` passed with 200 relations,
+450 foreign keys and 396 local migrations. `node scripts/platform-grants-check.mjs`
+reported 396 migrations and 1,230 modeled API-role privileges, identical with
+and without modeled Supabase defaults. The full web suite passed 3,182/3,182;
+web typecheck and lint pass. After the current documentation edits, `npm run check:repo` and
 `git diff --check` passed. These local checks are not hosted
 PostgREST/RLS, Auth, backup or restore evidence. The protected workflow
 `49296633371` applied exactly seven reviewed migrations through
-`20261281187000`; it verifies the hosted 394-version chain, not the new local-only
-395th migration. Hosted-backup unit tests do not exercise a hosted backup or
+`20261281187000`; it verifies the hosted 394-version chain, not either local-only
+candidate (395th or 396th). Hosted-backup unit tests do not exercise a hosted backup or
 restore.
 
 Migration `20261281181000_plan_catalogue_owner_boundary.sql` limits plan, price,
@@ -479,7 +479,7 @@ migration-chain lock protocols on PostgreSQL 17.11, not managed GoTrue, hosted
 JWT behavior or production. After adding the required
 provider-confirmation attestation argument to the SQL writer, the chargeback
 race test was rerun and again passed all four interleavings. The current local
-web suite passes 3,181/3,181. `npm run test:password-route` also called the real
+web suite passes 3,182/3,182. `npm run test:password-route` also called the real
 password-change Next route against synthetic Auth/REST and rejected an unsigned,
 forged recovery cookie before the password writer; this is not hosted evidence.
 `scripts/admin-route-smoke.mjs` confirms that missing or cross-origin writes are
@@ -2458,9 +2458,11 @@ weekly schedule and a GitHub Actions artifact in this public repository (90-day
 artifact retention) do not meet the selected cadence/privacy targets. No private
 destination or region, separate key custodian/access controls or restore-test
 cadence has been verified. The one authorized run's summary reports an
-account-bearing encrypted artifact and matching scratch restore, but GitHub's
-run timestamps conflict with this review date, so recency is unresolved. The
-package is public and is not a private durable copy; no hosted restore has been
+account-bearing encrypted artifact and matching scratch restore. Its 2026-12-15
+timestamps follow the historical 2026-10-15 review and precede the 2026-12-16
+follow-up; they are not future-dated relative to that follow-up, so the
+date-order discrepancy is resolved. One run does not establish a recurring
+RPO. The package is public and is not a private durable copy; no hosted restore has been
 verified. That run is a one-off public-artifact exception only, not the ongoing policy.
 
 ### 12.1 What the job does
@@ -3009,23 +3011,59 @@ create-only R2/CORS configuration. Test an interrupted upload, **Check upload
 again**, and **Resend same file** on a non-production bucket. A retry uses the
 existing pending entry; it does not prove bytes match the declared digest or
 remove a previously uploaded object. Signed URLs already issued can remain
-usable until expiry, and no malware scanner is connected.
+usable until expiry. The local coursework scan gate is described below; no live
+ClamAV or R2 scan has been performed.
 
-### Local quarantine malware inspection
+### Coursework malware scan gate and local quarantine inspection
 
-`COURSEWORK_CLAMAV_SOCKET` is an optional absolute Unix socket path to an
-isolated, locally maintained ClamAV daemon on the same Node server. The named
-active safeguarding owner may request a scan of an already quarantined coursework
-master in the private queue. Configure scanner limits for at least 25 MiB, enable
-warnings for encrypted files and exceeded archive limits, and keep signatures
-current. Secure the socket and scanner process; do not expose it to a network or
-send child files to an external scanner without an approved data arrangement.
+`COURSEWORK_CLAMAV_SOCKET` is a local Unix socket path to an isolated, maintained
+ClamAV daemon on the same Node server. It is required to confirm a coursework
+hand-in: a missing or unreachable socket, failed EICAR readiness check, storage
+error, timeout, malformed scanner result, size mismatch, or hash mismatch cannot
+make the file available. Do not expose the socket to a network or send child
+files to an external scanner without an approved data arrangement. The deployment
+operator must separately secure the daemon, set scan/archive limits, keep
+signatures current, and verify that the chosen host can reach the socket.
 
-This is **an on-demand inspection, not an upload or access gate**. It downloads
-at most the recorded 25 MiB, scans only those bytes, and never releases quarantine
-or changes the file's status. A clean response means no configured signature
-was reported, not that the file is safe or that a future download is unchanged. Each inspection first checks that the local scanner detects the harmless EICAR test sample both directly and inside a ZIP. This does not prove its signatures are up to date, its scan limits are safe, or its coverage is adequate.
-For an explicitly configured local daemon, run `COURSEWORK_CLAMAV_SOCKET=/absolute/path/to/clamd.sock npm run test:clamav:integration` from the repository root. The opt-in probe sends only synthetic content: a clean sample, the EICAR test sample, EICAR inside a ZIP, and a 25 MiB clean stream. It fails if those expected results do not match. It does not test R2, prove that all bytes or archive types were scanned, validate daemon limits or freshness, or enable scanning in upload/download flows. Run it against the actual daemon and settings used by the deployment; do not send private files to a test daemon.
+The local upload path obtains the asset target from a service-role-only RPC that
+rechecks the uploader, active guardian authority, draft and assignment. It makes a
+no-redirect R2 GET bounded to the 25 MiB coursework limit, checks the reported
+and streamed sizes, and hashes the exact bytes sent to ClamAV INSTREAM. Before
+fetching the private object, the daemon must detect the harmless EICAR sample both
+plain and inside a ZIP. A clean verdict is accepted only when the scanner receipt
+matches the exact bytes and their SHA-256 matches the digest declared before the
+PUT. A service-role-only transaction records an append-only receipt bound to the
+current bucket, key, checksum and size before it attaches the file. The coursework
+read gate requires the latest matching clean receipt for normal learners,
+verified guardians and course staff; unscanned/legacy files fail closed. The
+named safeguarding owner retains the existing private incident-review exception.
+
+An infected result or a clean result with a checksum mismatch records a private
+scan result, quarantines the file and places it in the existing owner-only
+coursework quarantine queue. The upload is not attached and is not released. An
+owner may restore the previous state only after review; normal access remains
+blocked until the latest scan receipt is clean. The scan gate does not delete or
+replace storage objects. The application's coursework PUT is create-only; this
+prevents browser retries from replacing the object, but the bucket/key policy and
+any other credentialed writers still require external verification. Previously
+issued signed URLs can remain usable until expiry.
+
+This code is **not proof that a file is safe**: ClamAV can miss threats, and the
+EICAR test does not prove signature freshness, format coverage, or safe handling
+of encrypted files and archive limits. The in-process scan cap is one request per
+Node process, not a deployment-wide rate limit. The owner-initiated scan of an
+already quarantined file remains non-mutating and does not release it.
+
+For a locally configured daemon, run
+`COURSEWORK_CLAMAV_SOCKET=/absolute/path/to/clamd.sock npm run test:clamav:integration`
+from the repository root. The opt-in probe sends only synthetic content: a clean
+sample, EICAR, EICAR inside a ZIP, and a 25 MiB clean stream. It does not test
+R2, prove that every archive type or byte is covered, validate production daemon
+limits or signature freshness, or exercise a hosted deployment. No live ClamAV,
+R2 or hosted Auth/RLS/storage test has been performed. Keep
+`learning.assignments` and `learning.cohorts` off until real scanner/storage
+verification, safeguarding ownership and escalation, alerts, hosted behavior,
+and a separate enablement decision are complete.
 
 ### The Translate button's key
 

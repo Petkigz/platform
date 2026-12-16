@@ -435,15 +435,22 @@ export async function run(ctx) {
     assert(attached.position === 1, `position ${attached.position}`);
   });
 
-  await test('only the trusted server can confirm after checking the exact upload record', async () => {
+  await test('only a service-role server can record a hash-bound clean scan and confirm the upload', async () => {
     const who = await learner('Trusted confirmation', { course, version });
     const other = await learner('Other confirmation', { course, version });
     const submission = await draft(who.userId, assignment, who.learnerId);
     const target = await declare(who.userId, submission);
-    const details = await scalar('select master_bucket, master_key, byte_size from public.media_assets where id=$1', [target.asset_id]);
-    const trusted = 'select public.confirm_coursework_upload_from_server($1,$2,$3,$4,$5) as id';
-    const args = [who.userId, target.asset_id, details.master_bucket, details.master_key, details.byte_size];
-    assert(!(await scalar("select has_function_privilege('anon','public.confirm_coursework_upload_from_server(uuid,uuid,text,text,bigint)','execute') as allowed")).allowed, 'anonymous role can call server confirmation');
+    const details = await scalar('select master_bucket, master_key, byte_size, checksum from public.media_assets where id=$1', [target.asset_id]);
+    const trusted = 'select public.confirm_coursework_upload_from_server($1,$2,$3,$4,$5,$6) as id';
+    const args = [who.userId, target.asset_id, details.master_bucket, details.master_key, details.byte_size, details.checksum];
+    const newSignature = 'public.confirm_coursework_upload_from_server(uuid,uuid,text,text,bigint,text)';
+    const oldSignature = 'public.confirm_coursework_upload_from_server(uuid,uuid,text,text,bigint)';
+    assert((await scalar('select to_regprocedure($1) is null as missing', [oldSignature])).missing === true, 'the old size-only server door still exists');
+    assert(!(await scalar(`select has_function_privilege('anon',$1,'execute') as allowed`, [newSignature])).allowed, 'anonymous role can call server confirmation');
+    assert(!(await scalar(`select has_function_privilege('authenticated',$1,'execute') as allowed`, [newSignature])).allowed, 'authenticated role can call server confirmation');
+    assert((await scalar(`select has_function_privilege('service_role',$1,'execute') as allowed`, [newSignature])).allowed, 'the server cannot call clean confirmation');
+    assert(!(await scalar("select has_table_privilege('authenticated','public.coursework_upload_scan_results','select') as allowed")).allowed, 'authenticated can read private scan evidence');
+    assert(!(await scalar("select has_table_privilege('service_role','public.coursework_upload_scan_results','insert') as allowed")).allowed, 'service role can bypass the scan writer');
     await refused(who.userId, 'select public.confirm_coursework_upload($1)', [target.asset_id], /permission denied/i);
     await refused(who.userId, trusted, args, /permission denied/i);
     await refused(other.userId, trusted, args, /permission denied/i);
@@ -452,13 +459,65 @@ export async function run(ctx) {
       try { const result = await q(trusted, params); await q('commit'); return result.rows[0]; }
       catch (error) { await q('rollback'); throw error; }
     };
-    await refuses(/upload record changed/, () => asServer([who.userId, target.asset_id, details.master_bucket, details.master_key, Number(details.byte_size)+1]));
-    await refuses(/upload record changed/, () => asServer([who.userId, target.asset_id, details.master_bucket, details.master_key+'-changed', details.byte_size]));
-    await refuses(/only the uploader/, () => asServer([other.userId, target.asset_id, details.master_bucket, details.master_key, details.byte_size]));
+    await refuses(/upload record or scanned bytes changed/, () => asServer([who.userId, target.asset_id, details.master_bucket, details.master_key, Number(details.byte_size)+1, details.checksum]));
+    await refuses(/upload record or scanned bytes changed/, () => asServer([who.userId, target.asset_id, details.master_bucket, details.master_key+'-changed', details.byte_size, details.checksum]));
+    await refuses(/upload record or scanned bytes changed/, () => asServer([who.userId, target.asset_id, details.master_bucket, details.master_key, details.byte_size, '0'.repeat(64)]));
+    await refuses(/only the uploader can confirm this file/, () => asServer([other.userId, target.asset_id, details.master_bucket, details.master_key, details.byte_size, details.checksum]));
     assert((await scalar('select status from public.media_assets where id=$1',[target.asset_id])).status === 'pending', 'refusal promoted the upload');
+    assert((await scalar('select count(*)::int n from public.coursework_upload_scan_results where asset_id=$1',[target.asset_id])).n === 0, 'a refused receipt was persisted');
+    assert((await scalar('select public.coursework_upload_scan_is_clean($1) as clean',[target.asset_id])).clean === false, 'an unscanned upload was considered clean');
     const first = await asServer(args); const retry = await asServer(args);
     assert(first.id === retry.id, 'server retry created another attachment');
     assert((await scalar('select status from public.media_assets where id=$1',[target.asset_id])).status === 'available', 'server confirmation did not complete');
+    assert((await scalar('select public.coursework_upload_scan_is_clean($1) as clean',[target.asset_id])).clean === true, 'matching clean scan receipt did not unlock the file');
+    assert((await scalar('select count(*)::int n from public.coursework_upload_scan_results where asset_id=$1 and outcome=$2',[target.asset_id,'clean'])).n === 2, 'retries were not recorded as distinct receipts');
+  });
+
+  await test('infected coursework is quarantined for the named owner and cannot be released without a clean rescan', async () => {
+    const who = await learner('Flagged upload', { course, version });
+    const submission = await draft(who.userId, assignment, who.learnerId);
+    const target = await declare(who.userId, submission);
+    assert((await call(who.userId,SQL_WATCH,[target.asset_id])).w === false, 'an unscanned pending upload was readable');
+    assert((await asActor(who.userId,()=>q('select * from public.master_preview_target($1)',[target.asset_id]))).rows.length === 0, 'an unscanned upload returned a storage target');
+    const details = await scalar('select master_bucket,master_key,byte_size,checksum from public.media_assets where id=$1', [target.asset_id]);
+    const targetSql = 'select * from public.coursework_upload_scan_target_from_server($1,$2)';
+    const quarantineSql = 'select public.quarantine_coursework_upload_from_server($1,$2,$3,$4,$5,$6,$7) as held';
+    const asServer = async (sql, params) => {
+      await q('begin'); await q('set local role service_role');
+      try { const result = await q(sql, params); await q('commit'); return result; }
+      catch (error) { await q('rollback'); throw error; }
+    };
+
+    const targetRows = await asServer(targetSql, [who.userId, target.asset_id]);
+    assert(targetRows.rows.length === 1 && targetRows.rows[0].checksum === details.checksum, 'server target did not return the exact declared facts');
+    await refused(who.userId, targetSql, [who.userId, target.asset_id], /permission denied/i);
+    await refuses(/available for confirmation/, () => asServer(targetSql, [admin, target.asset_id]));
+
+    const prior = (await q('select owner_user_id,configured_at from public.safeguarding_owner where singleton')).rows[0];
+    await q('delete from public.safeguarding_owner where singleton');
+    await q('select public.bootstrap_safeguarding_owner($1)', [admin]);
+    try {
+      const flagged = await asServer(quarantineSql, [who.userId,target.asset_id,details.master_bucket,details.master_key,details.byte_size,details.checksum,'infected']);
+      assert(flagged.rows[0].held === true, 'infected result did not hold the upload');
+      assert((await scalar('select status from public.media_assets where id=$1',[target.asset_id])).status === 'quarantined', 'infected upload was not quarantined');
+      assert((await scalar('select public.coursework_upload_scan_is_clean($1) as clean',[target.asset_id])).clean === false, 'infected scan was treated as clean');
+      assert((await call(who.userId,SQL_WATCH,[target.asset_id])).w === false, 'learner could open an unclean file');
+      const queue = (await asActor(admin,()=>q('select * from public.coursework_quarantine_queue(100,null)'))).rows;
+      const item = queue.find(row=>row.asset_id===target.asset_id);
+      assert(item && item.previous_status === 'pending' && /scan flagged.*manual review/i.test(item.recorded_reason), 'flagged file was not routed to the private owner queue');
+      assert((await scalar('select count(*)::int n from public.assignment_submission_assets where media_asset_id=$1',[target.asset_id])).n === 0, 'infected file became an attachment');
+      await refuses(/scan result could not be recorded/, () => asServer(quarantineSql,[who.userId,target.asset_id,details.master_bucket,details.master_key,details.byte_size,details.checksum,'clean']));
+
+      await call(admin,'select public.release_coursework_quarantine($1,$2)',[target.asset_id,'I reviewed this quarantine and its release']);
+      assert((await scalar('select status from public.media_assets where id=$1',[target.asset_id])).status === 'pending', 'owner release promoted a pending upload');
+      assert((await call(who.userId,SQL_WATCH,[target.asset_id])).w === false, 'release bypassed the latest infected scan');
+      await call(who.userId,SQL_CONFIRM,[target.asset_id]);
+      assert((await scalar('select status from public.media_assets where id=$1',[target.asset_id])).status === 'available', 'a clean rescan after owner review did not restore the upload');
+      assert((await call(who.userId,SQL_WATCH,[target.asset_id])).w === true, 'matching clean rescan did not restore normal access');
+    } finally {
+      await q('delete from public.safeguarding_owner where singleton');
+      if (prior) await q('insert into public.safeguarding_owner(singleton,owner_user_id,configured_at) values(true,$1,$2)', [prior.owner_user_id,prior.configured_at]);
+    }
   });
 
   await test('confirming twice is the same file, not a second one', async () => {
@@ -921,8 +980,8 @@ export async function run(ctx) {
       assert(entry && entry.attached === false && entry.in_revision === true, 'owner register lost detached revision context');
       await refused(unrelatedStaff, 'select * from public.legacy_coursework_review_page(null,50)', [], /coursework:not_allowed/i);
       await refused(admin, 'select * from public.legacy_coursework_review_page(null,101)', [], /page limit/i);
-      assert((await call(family.userId, SQL_WATCH, [asset])).w === true, 'verified guardian lost access to a revision file');
-      assert((await call(teacher, SQL_WATCH, [asset])).w === true, 'assigned marker lost access to a revision file');
+      assert((await call(family.userId, SQL_WATCH, [asset])).w === false, 'unscanned legacy revision bytes were exposed to the guardian');
+      assert((await call(teacher, SQL_WATCH, [asset])).w === false, 'unscanned legacy revision bytes were exposed to the marker');
       assert((await call(admin, SQL_WATCH, [asset])).w === true, 'named owner lost access to a revision file');
       assert((await call(otherTeacher, SQL_WATCH, [asset])).w === false, 'unrelated staff opened detached legacy coursework');
       assert((await asActor(otherTeacher, () => q('select id from public.media_assets where id=$1', [asset]))).rows.length === 0,
@@ -937,6 +996,7 @@ export async function run(ctx) {
       const restored = (await call(admin, 'select public.release_coursework_quarantine($1,$2) as result',
         [asset,'I reviewed this quarantine and its release'])).result;
       assert(restored === 'available', 'the owner could not restore the recorded legacy quarantine state');
+      assert((await call(family.userId, SQL_WATCH, [asset])).w === false, 'quarantine release bypassed the missing scan receipt');
       await call(admin, 'select public.quarantine_media_upload($1,$2)', [asset,'Older incident review']);
       await q('delete from public.coursework_quarantine_state where asset_id=$1',[asset]);
       const recovered=(await call(admin,'select public.review_unknown_coursework_quarantine($1,$2,$3,$4) as result',
@@ -1148,7 +1208,7 @@ export async function run(ctx) {
     const assetRows = async (actor) => (await asActor(actor, () => q(
       'select master_key from public.media_assets where id=$1', [target.asset_id]))).rows.length;
 
-    assert(await canWatch(family.userId) && await canWatch(childUser), 'guardian or learner cannot open pending coursework');
+    assert(!(await canWatch(family.userId)) && !(await canWatch(childUser)), 'unscanned pending coursework exposed master bytes');
     const pageSql='select public.assignment_submission_files_page($1,null,25) as p';
     const guardianPage=(await call(family.userId,pageSql,[submission])).p;
     const childPage=(await call(childUser,pageSql,[submission])).p;
@@ -1159,7 +1219,7 @@ export async function run(ctx) {
     assert(!(await canWatch(teacher)), 'marker opened a file before it was attached');
     assert(!(await canWatch(member)) && !(await canWatch(admin)) && !(await canWatch(otherAdmin)));
     assert((await targetRows(admin)) === 0 && (await assetRows(admin)) === 0, 'unrelated staff saw coordinates');
-    assert((await assetRows(family.userId)) === 1, 'uploader cannot confirm their pending upload');
+    assert((await assetRows(family.userId)) === 0, 'an unscanned pending upload exposed its storage row');
 
     await q('select public.bootstrap_safeguarding_owner($1)', [admin]);
     try {

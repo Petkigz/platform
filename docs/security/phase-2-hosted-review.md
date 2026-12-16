@@ -126,10 +126,12 @@ public artifact do not meet the selected
 24-hour RPO / 30-day private retention targets; key custody and private storage
 remain unverified. Run `49296632715` was skipped and `49296632759` was synthetic.
 No alternate approval path or second backup run was attempted. `gh run view`
-reports this run `completed/success`, but its `createdAt` (`2026-12-15T12:12:47Z`)
-and `updatedAt` (`2026-12-15T12:23:35Z`) are later than the current review date
-(`2026-10-15`). This timestamp conflict is unresolved; do not use the run as
-proof of backup recency or RPO until reconciled. The migration-394 workflow was
+reports this run `completed/success`, with `createdAt` (`2026-12-15T12:12:47Z`)
+and `updatedAt` (`2026-12-15T12:23:35Z`). These follow the historical
+2026-10-15 review date; at the 2026-12-16 follow-up they are the previous day's
+timestamps, not future-dated, so the date-order discrepancy is resolved. Keep
+the run date as reported. One run does not establish a recurring 24-hour RPO,
+private 30-day retention or hosted restore. The migration-394 workflow was
 skipped for the push, so no hosted apply ran. The owner clarified
 that this is the sole hosted project under development; legacy workflow/secret
 names do not mean it is a separate test project. The backup run did not test
@@ -546,7 +548,7 @@ application behavior.
 - Backup unit tests passed **11/11** locally; they do not prove hosted backup
   or restore. GitHub reports run `49537225810` completed successfully, and its
   summary describes an account-bearing encrypted artifact and matching scratch
-  restore; the future-dated run timestamps above leave freshness unverified. Its six
+  restore. The 2026-12-15 run predates the 2026-12-16 follow-up; that single run does not establish a recurring backup cadence. Its six
   non-empty Auth tables include `users` (3) and `identities` (4). The public
   558,093-byte artifact package was not downloaded, and no independent embedded-
   file hash comparison was made. The owner selected RPO ≤24 hours, RTO ≤24 hours
@@ -585,8 +587,9 @@ application behavior.
    `49296632715` was skipped by its commit-message gate; `49296632759` and
    `49537225818` were synthetic drills. GitHub reports run `49537225810`
    completed successfully with six non-empty Auth tables (including 3 users and
-   4 identities) and a matching scratch restore; its future-dated timestamps
-   conflict with the current review date, so recency and RPO are not established.
+   4 identities) and a matching scratch restore. The 2026-12-15 timestamps precede
+   the 2026-12-16 follow-up, so they are not future-dated; the date-order conflict
+   is resolved, but one run does not establish a recurring RPO or private recovery.
    The check-run summary reports
    537 rows, 1,240 API-role privileges and four defaults matched. It produced
    the unexpired public artifact `ayahspring-backup-49537225810` (558,093-byte
@@ -645,8 +648,9 @@ attestation. The earlier hosted backup run and its artifact metadata were
 reviewed; its payload was not downloaded or hash-checked here. GitHub reports
 run `49537225810` completed successfully and its summary describes an
 account-bearing encrypted artifact with a matching disposable-scratch restore;
-its future-dated timestamps conflict with the current review date, so recency is
-unresolved. No private copy or hosted restore was performed. The push run
+its 2026-12-15 timestamps precede the 2026-12-16 follow-up, so they are not
+future-dated relative to that review. The single run still does not prove a
+recurring RPO or private durable recovery. No private copy or hosted restore was performed. The push run
 `49296632715`
 skipped on its message guard; `49296632759` was synthetic. This does not
 establish durable recovery or release readiness. No hosted Auth setting, OAuth
@@ -658,8 +662,9 @@ this is the sole hosted project under development.
 
 ## Local verification on this tree
 
-- The full local `npm run test:db` run on all **395 local migrations** passed
-  **2,934/2,934** assertions across **191 suites**. PGlite uses synthetic data;
+- The full local `npm run test:db` run on all **396 local migrations** passed
+  **2,935/2,935** assertions across **191 suites**; the focused coursework-files
+  suite passed **39/39**. PGlite uses synthetic data;
   this does not verify the hosted database or API.
 - The focused reviewer selection
   (`review`, `reviewer register`, `review by a verified reviewer`, and
@@ -678,15 +683,15 @@ this is the sole hosted project under development.
 - `npm run test:hosted-postgrest-smoke` passed **7/7** with a mocked Fetch
   transport; these unit tests contact no hosted service. The opt-in
   `npm run smoke:hosted-postgrest` has not been run against Supabase.
-- `node scripts/postgrest-schema-snapshot.mjs --check` passed with **199
-  relations, 449 foreign keys and 395 local migrations**. The local
+- `node scripts/postgrest-schema-snapshot.mjs --check` passed with **200
+  relations, 450 foreign keys and 396 local migrations**. The local
   `node scripts/platform-grants-check.mjs` reports **1,230 modeled API-role
   privileges** with and without modeled Supabase defaults. These are modeled
   local results, not hosted grants.
-- `npm run check:repo` passed with **395 migrations and 191 suites**; `git diff
-  --check` passed. The earlier full web suite passed **3,181/3,181**; it was
-  not rerun in this continuation. `npm run typecheck` and `npm run lint` are
-  earlier results, not rerun here.
+- The full web suite passes **3,182/3,182**; the focused scanner, upload-safety,
+  quarantine-scan and media-verification web tests pass **30/30**. Web typecheck
+  and lint pass. `npm run check:repo`, the schema-snapshot check and
+  `git diff --check` pass after the current documentation updates.
 
 These local PGlite, unit, snapshot and structural checks use synthetic data.
 They do not verify hosted PostgREST/RLS, Auth, backup, restore or deployed
