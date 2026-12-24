@@ -43,6 +43,10 @@ export async function run(ctx) {
   const save = (actor, phone, country) =>
     call(actor, 'select public.set_my_phone($1,$2) as r', [phone, country]);
   const clear = (actor) => call(actor, 'select public.clear_my_phone() as r');
+  const consentToRenewalPrompts = (actor, version = 'renewal-prompt-test-v1') =>
+    call(actor, 'select public.set_my_renewal_prompt_consent($1) as r', [version]);
+  const optOutOfRenewalPrompts = (actor) =>
+    call(actor, 'select public.clear_my_renewal_prompt_consent() as r');
 
   const normalise = async (input, country) =>
     (await q('select public.normalise_phone_number($1,$2) as n', [input, country])).rows[0].n;
@@ -129,6 +133,43 @@ export async function run(ctx) {
     const row = await stored(person);
     eq(row.phone_e164, '+256772123456', 'the row');
     eq(row.phone_country.trim(), 'UG', 'the row country');
+  });
+
+  await test('renewal prompt consent is purpose-specific, private, and contains no phone number', async () => {
+    await flag(true);
+    await save(person, '0772123456', 'UG');
+    const consent = await consentToRenewalPrompts(person);
+    eq(consent.optedIn, true, 'the opt-in response');
+    eq(consent.consentVersion, 'renewal-prompt-test-v1', 'the consent version');
+    const row = (await q(`select consented_at,consent_version from public.subscription_renewal_prompt_consents
+      where user_id=$1`, [person])).rows[0];
+    eq(row.consent_version, 'renewal-prompt-test-v1', 'the stored consent version');
+    assert(row.consented_at !== null, 'the consent time was not stored');
+
+    const columns = (await q(`select column_name from information_schema.columns
+      where table_schema='public' and table_name='subscription_renewal_prompt_consents'`)).rows.map((r) => r.column_name);
+    assert(!columns.some((column) => /phone|number|address/i.test(column)), columns.join(', '));
+    const otherCanRead = await asUser(other, async () =>
+      (await q(`select count(*)::int n from public.subscription_renewal_prompt_consents where user_id=$1`, [person])).rows[0].n);
+    eq(otherCanRead, 0, 'another person’s consent row visible through RLS');
+
+    eq(await optOutOfRenewalPrompts(person), true, 'explicit opt-out');
+    eq((await q('select count(*)::int n from public.subscription_renewal_prompt_consents where user_id=$1', [person])).rows[0].n,
+      0, 'the consent row after opt-out');
+  });
+
+  await test('changing or clearing a phone removes its renewal-prompt opt-in', async () => {
+    await flag(true);
+    await save(person, '0772123456', 'UG');
+    await consentToRenewalPrompts(person);
+    await save(person, '+255 752 123 456', 'TZ');
+    eq((await q('select count(*)::int n from public.subscription_renewal_prompt_consents where user_id=$1', [person])).rows[0].n,
+      0, 'consent must not follow a changed number');
+
+    await consentToRenewalPrompts(person);
+    await clear(person);
+    eq((await q('select count(*)::int n from public.subscription_renewal_prompt_consents where user_id=$1', [person])).rows[0].n,
+      0, 'clearing the phone must remove its consent');
   });
 
   await test('saving again replaces the number rather than adding a second', async () => {

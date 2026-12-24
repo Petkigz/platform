@@ -1,11 +1,13 @@
 // Payment-confirmed subscription start, paid-period entitlements, household
-// allocation, and cancellation. The provider is simulated only through the
-// existing privileged manual-evidence path; live callbacks still require P12.
+// allocation, and cancellation. Recurring-mandate fixtures use the local
+// payer-consented enrollment flow; no provider is called.
+
+import { recordSyntheticRenewalMandate } from './subscription_renewal_test_helpers.mjs';
 
 export async function run(ctx) {
   const {
     q, test, assert, rejects, bootstrapAdmin, newUser, newProfile,
-    newCourse, newVersion, newSection, newLesson,
+    newCourse, newVersion, newSection, newLesson, committed,
   } = ctx;
   const admin = await bootstrapAdmin('sub-admin@example.com');
   const payer = await newUser('sub-payer@example.com');
@@ -27,6 +29,34 @@ export async function run(ctx) {
       await q('rollback');
       throw e;
     }
+  }
+
+  async function asServiceRole(sql, params = []) {
+    await q('begin');
+    await q('select set_config(\'request.jwt.claims\',$1,true)', [JSON.stringify({ role: 'service_role' })]);
+    await q('set local role service_role');
+    try {
+      const result = await q(sql, params);
+      await q('commit');
+      return result;
+    } catch (e) {
+      await q('rollback');
+      throw e;
+    }
+  }
+
+  async function setSubscriptionSwitch(value) {
+    await q("select set_config('app.bypassing_code_flag','on',false)");
+    try { await q(`update public.platform_settings set value_text=$1 where key='commerce.subscriptions'`, [value]); }
+    finally { await q("select set_config('app.bypassing_code_flag','',false)"); }
+  }
+
+  async function withSubscriptionsEnabled(run) {
+    const before = (await q(
+      `select value_text from public.platform_settings where key='commerce.subscriptions'`)).rows[0].value_text;
+    await setSubscriptionSwitch('true');
+    try { return await run(); }
+    finally { await setSubscriptionSwitch(before); }
   }
 
   // A plain INSERT can be allowed while INSERT ... RETURNING is refused by
@@ -108,8 +138,8 @@ export async function run(ctx) {
   async function createOrder(who, plan, learner=adult, accountId=account, priceId=plan.price) {
     const before=(await q(
       `select value_text from public.platform_settings where key='commerce.subscriptions'`)).rows[0].value_text;
-    // Test-only deployment override: exercise the existing checkout mechanics,
-    // not a claim that the missing renewal terms have been implemented.
+    // Test-only deployment override: exercise existing checkout mechanics,
+    // not a claim that the chosen mandate-renewal policy or worker is implemented.
     await q("select set_config('app.bypassing_code_flag','on',false)");
     try {
       await q(`update public.platform_settings set value_text='true' where key='commerce.subscriptions'`);
@@ -188,6 +218,139 @@ export async function run(ctx) {
     assert(grants.some(g=>g.scope_type==='feature' && g.feature_code==='offline_downloads'));
     assert(grants.every(g=>g.status==='active' && new Date(g.effective_until).getTime()===new Date(sub.current_period_end).getTime()),
       'grants must expire with the paid period');
+  });
+
+  await test('only a consented provider mandate grants exactly 168 hours of grace', async () => {
+    const gracePlan = await makePlan('renewal-grace-access');
+
+    async function activeSubscription(endsIn = '30 days') {
+      return committed(async () => {
+        await q("select set_config('app.subscription_writer','on',true)");
+        const subscriptionId = (await q(
+          `insert into public.subscriptions
+             (billing_account_id,plan_id,plan_version_id,status,current_period_start,current_period_end)
+           values ($1,$2,$3,'active',now()-interval '30 days',now()+$4::interval)
+           returning id`, [account, gracePlan.plan, gracePlan.version, endsIn])).rows[0].id;
+        await q(`insert into public.subscription_items(subscription_id,price_id,quantity,status)
+          values ($1,$2,1,'active')`, [subscriptionId, gracePlan.price]);
+        return subscriptionId;
+      });
+    }
+
+    async function addCourseGrant(subId, learnerId) {
+      await committed(async () => {
+        await q(`insert into public.entitlement_grants
+          (learner_profile_id,scope_type,course_id,course_version_id,source_type,source_id,status,effective_from,effective_until)
+          select $2,'course_version',$3,$4,'subscription',$1,'active',s.current_period_start,s.current_period_end
+            from public.subscriptions s where s.id=$1`, [subId, learnerId, progressCourse, progressVersion]);
+      });
+    }
+
+    async function setPeriodEnd(subId, expression) {
+      // The expression is a fixed test literal supplied below, not user input.
+      await committed(async () => {
+        await q("select set_config('app.subscription_writer','on',true)");
+        await q(`update public.subscriptions set current_period_end=${expression} where id=$1`, [subId]);
+      });
+    }
+
+    async function recordMandate(subId, ref) {
+      return recordSyntheticRenewalMandate({ asActor, asServiceRole, withSubscriptionsEnabled }, {
+        subscriptionId: subId,
+        consentingUserId: payer,
+        provider: 'synthetic_test',
+        mandateReference: ref,
+      });
+    }
+
+    const eligible = await activeSubscription();
+    await addCourseGrant(eligible, adult);
+    await committed(async () => {
+      await q(`insert into public.family_plan_allocations
+        (subscription_id,learner_profile_id,slot_type,effective_from,effective_until,status)
+        select $1,$2,'child',current_period_start,current_period_end,'active'
+          from public.subscriptions where id=$1`, [eligible, child2]);
+    });
+    assert((await q('select renewal_eligible from public.subscriptions where id=$1', [eligible])).rows[0].renewal_eligible === false,
+      'a one-off active subscription was treated as renewable');
+    const eligibleEnd = (await q(
+      'select current_period_end from public.subscriptions where id=$1', [eligible],
+    )).rows[0].current_period_end;
+    const retiredWriterArgs = [eligible, 'synthetic_test', 'blocked-while-off', payer, 'renewal-mandate-en-v1'];
+    await rejects(() => asServiceRole(
+      'select public.record_subscription_renewal_mandate($1,$2,$3,$4,$5)', retiredWriterArgs),
+      /permission denied for function record_subscription_renewal_mandate/i);
+    const gateClosed = (await asServiceRole(
+      'select public.start_subscription_renewal_enrollment($1,$2,$3,$4,$5,$6,$7,$8) result',
+      [eligible, payer, 'synthetic_test', 'renewal-mandate-en-v1', 25000, 'UGX', 'month', eligibleEnd],
+    )).rows[0].result;
+    assert(gateClosed.kind === 'unavailable' && gateClosed.reason === 'subscriptions_off',
+      'the new enrollment path did not preserve the default-off code gate');
+    await rejects(() => withSubscriptionsEnabled(() => q(
+      'select public.start_subscription_renewal_enrollment($1,$2,$3,$4,$5,$6,$7,$8)',
+      [eligible, payer, 'synthetic_test', 'renewal-mandate-en-v1', 25000, 'UGX', 'month', eligibleEnd],
+    )), /only the trusted mandate-enrollment route may start setup/i);
+    await recordMandate(eligible, 'synthetic-reference-eligible-1');
+
+    const consent = (await q(`select provider,consented_by,consent_version,mandate_reference,revoked_at
+      from public.subscription_renewal_authorizations where subscription_id=$1`, [eligible])).rows[0];
+    assert(consent.provider === 'synthetic_test' && consent.consented_by === payer &&
+      consent.consent_version === 'renewal-mandate-en-v1' && consent.revoked_at === null,
+      'provider, consent actor/version, and active state were not stored');
+    const paidEnd = (await q('select current_period_end from public.subscriptions where id=$1', [eligible])).rows[0].current_period_end;
+    const grantUntil = (await q(`select effective_until from public.entitlement_grants
+      where source_type='subscription' and source_id=$1 and learner_profile_id=$2`, [eligible, adult])).rows[0].effective_until;
+    assert(new Date(grantUntil).getTime() === new Date(paidEnd).getTime() + 168 * 60 * 60 * 1000,
+      'the authorized grant does not include exactly 168 hours');
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed,
+      'the authorized paid-period grant did not provide course access');
+
+    await setPeriodEnd(eligible, "now()-interval '167 hours'");
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed,
+      'an eligible subscription lost access before the 168-hour boundary');
+    const removed = (await asActor(payer,
+      'select public.remove_subscription_learner($1,$2) changed', [eligible, child2])).rows[0].changed;
+    assert(removed === true, 'a billing member could not remove a learner during eligible grace');
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed,
+      'removing one learner ended another learner’s eligible grace access');
+
+    await setPeriodEnd(eligible, "now()-interval '168 hours'");
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed === false,
+      'access continued at or beyond 168 hours');
+    const endedGrant = (await q(`select status from public.entitlement_grants
+      where source_type='subscription' and source_id=$1 and learner_profile_id=$2`, [eligible, adult])).rows[0];
+    assert(endedGrant.status === 'suspended', 'the expired grant was not suspended');
+    await asActor(payer, "select public.cancel_subscription($1,'Grace boundary test complete')", [eligible]);
+
+    const cancellable = await activeSubscription();
+    await addCourseGrant(cancellable, adult);
+    await recordMandate(cancellable, 'synthetic-reference-cancel-1');
+    await setPeriodEnd(cancellable, "now()-interval '1 hour'");
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed,
+      'the cancellable plan did not enter grace before cancellation');
+    await asActor(payer, "select public.cancel_subscription($1,'Stop renewal during grace')", [cancellable]);
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed === false,
+      'cancellation during grace failed to stop access at the paid boundary');
+    const revoked = (await q(`select mandate_reference,revocation_reason,consent_version
+      from public.subscription_renewal_authorizations where subscription_id=$1`, [cancellable])).rows[0];
+    assert(revoked.mandate_reference === null && revoked.revocation_reason === 'subscription_ended' &&
+      revoked.consent_version === 'renewal-mandate-en-v1',
+      'cancellation did not erase the reference while retaining minimal consent history');
+
+    const optOut = await activeSubscription();
+    await addCourseGrant(optOut, adult);
+    await recordMandate(optOut, 'synthetic-reference-optout-1');
+    await setPeriodEnd(optOut, "now()-interval '1 hour'");
+    const withdrew = (await asActor(payer,
+      'select public.revoke_subscription_renewal_mandate($1) changed', [optOut])).rows[0].changed;
+    assert(withdrew === true, 'the billing manager could not withdraw renewal consent');
+    assert((await q('select public.can_access_course_version($1,$2) allowed', [adult, progressVersion])).rows[0].allowed === false,
+      'withdrawing renewal consent left grace access open');
+    const optedOut = (await q(`select mandate_reference,revocation_reason
+      from public.subscription_renewal_authorizations where subscription_id=$1`, [optOut])).rows[0];
+    assert(optedOut.mandate_reference === null && optedOut.revocation_reason === 'user_opt_out',
+      'opt-out did not clear the mandate reference');
+    await asActor(payer, "select public.cancel_subscription($1,'Opt-out test complete')", [optOut]);
   });
 
   await test('a family member can allocate a child and receives the same bounded plan grants', async () => {

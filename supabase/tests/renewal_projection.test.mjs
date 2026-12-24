@@ -74,6 +74,20 @@ export async function run(ctx) {
     return { user, account, id };
   }
 
+  await test('the decided renewal policy stays code-gated until mandate and worker support exist', async () => {
+    const row = (await q(
+      `select value_text, gate_type, preconditions
+         from public.platform_settings where key='commerce.subscriptions'`,
+    )).rows[0];
+    assert(row.gate_type === 'code', 'subscription checkout must not be a runtime-only switch');
+    assert(row.value_text === 'false', 'the local migration must not enable checkout');
+    assert(/explicit, consented provider mandate/u.test(row.preconditions), 'preconditions do not state the explicit mandate policy');
+    assert(/\+24h, \+72h and \+120h/u.test(row.preconditions), 'preconditions do not state the retry schedule');
+    assert(/annual-to-monthly at annual term end/u.test(row.preconditions), 'preconditions do not state the annual-to-monthly boundary');
+    assert(/no registered provider adapter supports recurring mandates/iu.test(row.preconditions));
+    assert(/no reliable renewal worker/iu.test(row.preconditions));
+  });
+
   await test('only finance or the owner may look, and the window is bounded', async () => {
     await rejects(() => q('select public.platform_renewal_projection(6)'), /sign in to/i);
     await rejects(

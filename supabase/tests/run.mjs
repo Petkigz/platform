@@ -161,6 +161,10 @@ import { run as policyDecisions } from './policy_decisions.test.mjs';
 import { run as contentLicence } from './content_licence.test.mjs';
 import { run as guardianConsent } from './guardian_consent.test.mjs';
 import { run as renewalProjection } from './renewal_projection.test.mjs';
+import { run as renewalAttemptStore } from './subscription_renewal_attempt_store.test.mjs';
+import { run as renewalSettlement } from './subscription_renewal_settlement.test.mjs';
+import { run as renewalWorkerState } from './subscription_renewal_worker_state.test.mjs';
+import { run as renewalMandateOperations } from './subscription_renewal_mandate_operations.test.mjs';
 import { run as googleSignIn } from './google_sign_in.test.mjs';
 import { run as dataExport } from './data_export.test.mjs';
 import { run as restoreMyData } from './restore_my_data.test.mjs';
@@ -366,6 +370,10 @@ for (const [name, fn] of [
   ['content_licence', contentLicence],
   ['guardian_consent', guardianConsent],
   ['renewal projection', renewalProjection],
+  ['renewal attempt store', renewalAttemptStore],
+  ['renewal settlement', renewalSettlement],
+  ['renewal worker scheduler', renewalWorkerState],
+  ['renewal mandate and operations', renewalMandateOperations],
   ['google sign in', googleSignIn],
   ['data export', dataExport],
   ['restore my data', restoreMyData],

@@ -107,6 +107,19 @@ export async function run(ctx) {
     }
   }
 
+  async function withPhoneOn(fn) {
+    const before = (await scalar(
+      `select value_text from public.platform_settings where key = 'platform.phone_format'`)).value_text;
+    await q(`update public.platform_settings set value_text = 'true'
+              where key = 'platform.phone_format'`);
+    try {
+      return await fn();
+    } finally {
+      await q(`update public.platform_settings set value_text = $1
+                where key = 'platform.phone_format'`, [before]);
+    }
+  }
+
   // Deliberately ungated: a right behind a switch that ships off is not a right.
   // Nothing here has to enable anything.
   const exportAs = async (actor) => {
@@ -146,6 +159,48 @@ export async function run(ctx) {
     assert(doc.notes.length === 1, 'my note is missing');
     assert(doc.notes[0].body === 'A note I wrote');
   }));
+
+  await test('the copy carries the caller’s stored phone and phone-prompt consent, and no other person’s', async () => {
+    const me = await adult('Phone export owner');
+    const other = await adult('Phone export stranger');
+    const empty = await exportAs(other.userId);
+    assert(empty.contact && empty.contact.phoneE164 === null, 'an empty contact row was not represented clearly');
+    assert(empty.renewalPromptConsent === null, 'no consent was exported as if it existed');
+
+    await withPhoneOn(async () => {
+      await asActor(me.userId, 'select public.set_my_phone($1,$2)', ['0772123456', 'UG']);
+      await asActor(me.userId, 'select public.set_my_renewal_prompt_consent($1)', ['export-phone-prompt-v1']);
+
+      const doc = await exportAs(me.userId);
+      assert(doc.contact.phoneE164 === '+256772123456', `stored phone: ${doc.contact.phoneE164}`);
+      assert(doc.contact.phoneCountry.trim() === 'UG', `stored country: ${doc.contact.phoneCountry}`);
+      assert(typeof doc.contact.updatedAt === 'string', 'the contact update time is missing');
+      assert(doc.renewalPromptConsent.consentVersion === 'export-phone-prompt-v1', 'prompt consent version is missing');
+      assert(typeof doc.renewalPromptConsent.consentedAt === 'string', 'prompt consent time is missing');
+      assert(!JSON.stringify(doc).includes('mandate'), 'the export included renewal mandate data');
+
+      const theirCopy = await exportAs(other.userId);
+      assert(theirCopy.contact.phoneE164 === null, 'another account’s phone leaked into the copy');
+      assert(theirCopy.renewalPromptConsent === null, 'another account’s prompt consent leaked into the copy');
+
+      const audit = (await scalar(`select detail from public.governance_audit_events
+        where actor=$1 and action='data.contact_exported' order by occurred_at desc,id desc limit 1`,
+      [me.userId])).detail;
+      assert(audit.phoneIncluded === true && audit.promptConsentIncluded === true,
+        `the contact export audit recorded the wrong presence counts: ${JSON.stringify(audit)}`);
+
+      await asActor(me.userId, 'select public.clear_my_renewal_prompt_consent()');
+      const optedOut = await exportAs(me.userId);
+      assert(optedOut.renewalPromptConsent === null, 'withdrawn prompt consent remained in the export');
+      assert(optedOut.contact.phoneE164 === '+256772123456', 'withdrawing prompt consent removed the phone');
+
+      await asActor(me.userId, 'select public.clear_my_phone()');
+      const removed = await exportAs(me.userId);
+      assert(removed.contact.phoneE164 === null && removed.contact.phoneCountry === null,
+        'cleared contact details remained in the export');
+      assert(removed.renewalPromptConsent === null, 'phone removal retained its purpose consent');
+    });
+  });
 
   await test('it carries orders, and only the accounts the caller belongs to', async () => {
     const me = await adult('Paying Adult');

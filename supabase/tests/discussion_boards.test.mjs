@@ -631,7 +631,7 @@ export async function run(ctx) {
       assert(JSON.stringify(other.notIncluded) === JSON.stringify(copy.notIncluded), 'the list differs for somebody who never posted');
       // And nothing was written about the boards to make it.
       const audit = (await q(`select action from public.governance_audit_events where actor = $1 and action like 'data.%' order by action`, [writer.userId])).rows.map((r) => r.action);
-      assert(JSON.stringify([...new Set(audit)]) === JSON.stringify(['data.exported', 'data.resource_positions_exported']), `making a copy recorded ${audit}`);
+      assert(JSON.stringify([...new Set(audit)]) === JSON.stringify(['data.contact_exported', 'data.exported', 'data.resource_positions_exported']), `making a copy recorded ${audit}`);
     });
 
     await test('signed out, or as a visitor, nothing answers', async () => {

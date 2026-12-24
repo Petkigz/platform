@@ -143,6 +143,25 @@ export async function run(ctx) {
       'a saved course survived');
   });
 
+  await test('closing an account deletes its renewal phone and prompt consent', async () => {
+    const me = await adult('Renewal data should be removed');
+    await withFlag('platform.phone_format', async () => {
+      await asActor(me.userId, 'select public.set_my_phone($1,$2)', ['0772123456', 'UG']);
+      await asActor(me.userId, 'select public.set_my_renewal_prompt_consent($1)', ['renewal-prompt-test-v1']);
+    });
+    assert(await count('select 1 from public.user_contact_details where user_id=$1', [me.userId]) === 1,
+      'the test did not save a phone row');
+    assert(await count('select 1 from public.subscription_renewal_prompt_consents where user_id=$1', [me.userId]) === 1,
+      'the test did not save prompt consent');
+
+    const result = await eraseAs(me.userId, me.name);
+    assert(result.closed === true, 'the account did not close');
+    assert(await count('select 1 from public.user_contact_details where user_id=$1', [me.userId]) === 0,
+      'the closed account retained a phone row');
+    assert(await count('select 1 from public.subscription_renewal_prompt_consents where user_id=$1', [me.userId]) === 0,
+      'the closed account retained its phone-prompt consent');
+  });
+
   // ---------------------------------------------------------------------------
   // What is kept
   // ---------------------------------------------------------------------------

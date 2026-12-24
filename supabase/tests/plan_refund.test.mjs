@@ -19,7 +19,10 @@
 // the end of its period.
 //
 // Payment and the refund's settlement are the manual, staff-recorded paths.
-// No provider is involved and no money exists.
+// No provider is involved and no money exists. Renewal authorization fixtures
+// use the explicit local enrollment flow; no provider is called.
+
+import { recordSyntheticRenewalMandate } from './subscription_renewal_test_helpers.mjs';
 
 export async function run(ctx) {
   const { q, test, assert, rejects, bootstrapAdmin, newUser, newProfile } = ctx;
@@ -38,6 +41,20 @@ export async function run(ctx) {
       JSON.stringify({ sub: actor, role: 'authenticated' }),
     ]);
     await q('set local role authenticated');
+    try {
+      const result = await q(sql, params);
+      await q('commit');
+      return result;
+    } catch (e) {
+      await q('rollback');
+      throw e;
+    }
+  }
+
+  async function asServiceRole(sql, params = []) {
+    await q('begin');
+    await q(`select set_config('request.jwt.claims',$1,true)`, [JSON.stringify({ role: 'service_role' })]);
+    await q('set local role service_role');
     try {
       const result = await q(sql, params);
       await q('commit');
@@ -84,23 +101,26 @@ export async function run(ctx) {
     return { payer, account, adult, child };
   }
 
-  /** The switch ships off; it is turned on round the one call and put back. */
-  async function order(home, plan) {
+  /** The switch ships off; tests turn it on only around the call that needs it. */
+  async function setSubscriptionSwitch(value) {
+    await q(`select set_config('app.bypassing_code_flag','on',false)`);
+    try { await q(`update public.platform_settings set value_text=$1 where key='commerce.subscriptions'`, [value]); }
+    finally { await q(`select set_config('app.bypassing_code_flag','',false)`); }
+  }
+
+  async function withSubscriptionsEnabled(run) {
     const before = (await q(
       `select value_text from public.platform_settings where key='commerce.subscriptions'`)).rows[0].value_text;
-    const set = async (value) => {
-      await q(`select set_config('app.bypassing_code_flag','on',false)`);
-      try { await q(`update public.platform_settings set value_text=$1 where key='commerce.subscriptions'`, [value]); }
-      finally { await q(`select set_config('app.bypassing_code_flag','',false)`); }
-    };
-    await set('true');
-    try {
-      return (await asActor(home.payer,
+    await setSubscriptionSwitch('true');
+    try { return await run(); }
+    finally { await setSubscriptionSwitch(before); }
+  }
+
+  async function order(home, plan) {
+    return withSubscriptionsEnabled(async () =>
+      (await asActor(home.payer,
         'select * from public.create_plan_order($1,$2,$3,$4)',
-        [home.account, plan.version, plan.price, home.adult])).rows[0];
-    } finally {
-      await set(before);
-    }
+        [home.account, plan.version, plan.price, home.adult])).rows[0]);
   }
 
   let receipts = 0;
@@ -149,6 +169,14 @@ export async function run(ctx) {
 
   await test('a plan paid for from Germany has fourteen days, with nothing asked and nothing recorded', async () => {
     german = await running(germany, plan, 10 * 24);
+    await recordSyntheticRenewalMandate({ asActor, asServiceRole, withSubscriptionsEnabled }, {
+      subscriptionId: german.subscription,
+      consentingUserId: germany.payer,
+      provider: 'synthetic_test',
+      mandateReference: 'synthetic-refund-mandate-1',
+    });
+    const eligible = (await q('select renewal_eligible from public.subscriptions where id=$1', [german.subscription])).rows[0].renewal_eligible;
+    assert(eligible === true, 'the synthetic explicit mandate did not make this test plan renewal-eligible');
     const row = (await q(
       `select withdrawal_decision,withdrawal_decided_at,withdrawal_country from public.orders where id=$1`,
       [german.order])).rows[0];
@@ -226,6 +254,11 @@ export async function run(ctx) {
     const seats = await places(german.subscription);
     assert(seats.length === 2 && seats.every((s) => s.status === 'released' && s.effective_until !== null),
       `places were left: ${seats.map((s) => s.status).join(',')}`);
+    const authorization = (await q(`select mandate_reference,revocation_reason,consent_version
+      from public.subscription_renewal_authorizations where subscription_id=$1`, [german.subscription])).rows[0];
+    assert(authorization.mandate_reference === null && authorization.revocation_reason === 'subscription_ended' &&
+      authorization.consent_version === 'renewal-mandate-en-v1',
+      'a full refund left a local mandate reference active or erased its minimal consent history');
   });
 
   await test('the ending is written down: in the plan’s history and in the audit trail', async () => {

@@ -120,6 +120,66 @@ export async function run(ctx) {
       ['anon', 'public.can_access_course_version(uuid,uuid)', false],
       ['authenticated', 'public.can_access_course_version(uuid,uuid)', true],
       ['service_role', 'public.can_access_course_version(uuid,uuid)', true],
+      ['anon', 'public.subscription_access_until(uuid)', false],
+      ['authenticated', 'public.subscription_access_until(uuid)', false],
+      ['service_role', 'public.subscription_access_until(uuid)', false],
+      ['anon', 'public.record_subscription_renewal_mandate(uuid,text,text,uuid,text)', false],
+      ['authenticated', 'public.record_subscription_renewal_mandate(uuid,text,text,uuid,text)', false],
+      ['service_role', 'public.record_subscription_renewal_mandate(uuid,text,text,uuid,text)', false],
+      ['anon', 'public.my_subscription_renewal_offer(uuid)', false],
+      ['authenticated', 'public.my_subscription_renewal_offer(uuid)', true],
+      ['service_role', 'public.my_subscription_renewal_offer(uuid)', false],
+      ['anon', 'public.start_subscription_renewal_enrollment(uuid,uuid,text,text,bigint,text,text,timestamptz)', false],
+      ['authenticated', 'public.start_subscription_renewal_enrollment(uuid,uuid,text,text,bigint,text,text,timestamptz)', false],
+      ['service_role', 'public.start_subscription_renewal_enrollment(uuid,uuid,text,text,bigint,text,text,timestamptz)', true],
+      ['anon', 'public.read_subscription_renewal_enrollment(uuid,uuid)', false],
+      ['authenticated', 'public.read_subscription_renewal_enrollment(uuid,uuid)', false],
+      ['service_role', 'public.read_subscription_renewal_enrollment(uuid,uuid)', true],
+      ['anon', 'public.record_subscription_renewal_enrollment_outcome(uuid,uuid,text,text,text)', false],
+      ['authenticated', 'public.record_subscription_renewal_enrollment_outcome(uuid,uuid,text,text,text)', false],
+      ['service_role', 'public.record_subscription_renewal_enrollment_outcome(uuid,uuid,text,text,text)', true],
+      ['anon', 'public.complete_subscription_renewal_mandate_enrollment(uuid,uuid,text,text)', false],
+      ['authenticated', 'public.complete_subscription_renewal_mandate_enrollment(uuid,uuid,text,text)', false],
+      ['service_role', 'public.complete_subscription_renewal_mandate_enrollment(uuid,uuid,text,text)', true],
+      ['anon', 'public.list_subscription_renewal_attempt_operations(timestamptz,uuid,integer)', false],
+      ['authenticated', 'public.list_subscription_renewal_attempt_operations(timestamptz,uuid,integer)', false],
+      ['service_role', 'public.list_subscription_renewal_attempt_operations(timestamptz,uuid,integer)', true],
+      ['anon', 'public.get_subscription_renewal_attempt_operation(uuid)', false],
+      ['authenticated', 'public.get_subscription_renewal_attempt_operation(uuid)', false],
+      ['service_role', 'public.get_subscription_renewal_attempt_operation(uuid)', true],
+      ['anon', 'public.open_subscription_renewal_review(uuid,uuid,text,text,text)', false],
+      ['authenticated', 'public.open_subscription_renewal_review(uuid,uuid,text,text,text)', false],
+      ['service_role', 'public.open_subscription_renewal_review(uuid,uuid,text,text,text)', true],
+      ['anon', 'public.record_subscription_renewal_reconcile_audit(uuid,uuid,text)', false],
+      ['authenticated', 'public.record_subscription_renewal_reconcile_audit(uuid,uuid,text)', false],
+      ['service_role', 'public.record_subscription_renewal_reconcile_audit(uuid,uuid,text)', true],
+      ['anon', 'public.claim_subscription_renewal_attempt(uuid,timestamptz,text,text,bigint,text,smallint,timestamptz)', false],
+      ['authenticated', 'public.claim_subscription_renewal_attempt(uuid,timestamptz,text,text,bigint,text,smallint,timestamptz)', false],
+      ['service_role', 'public.claim_subscription_renewal_attempt(uuid,timestamptz,text,text,bigint,text,smallint,timestamptz)', true],
+      ['anon', 'public.record_subscription_renewal_attempt_outcome(uuid,timestamptz,text,smallint,text,text,text,text)', false],
+      ['authenticated', 'public.record_subscription_renewal_attempt_outcome(uuid,timestamptz,text,smallint,text,text,text,text)', false],
+      ['service_role', 'public.record_subscription_renewal_attempt_outcome(uuid,timestamptz,text,smallint,text,text,text,text)', true],
+      ['anon', 'public.read_subscription_renewal_attempts(uuid,timestamptz)', false],
+      ['authenticated', 'public.read_subscription_renewal_attempts(uuid,timestamptz)', false],
+      ['service_role', 'public.read_subscription_renewal_attempts(uuid,timestamptz)', true],
+      ['anon', 'public.load_due_subscription_renewal_cycles(timestamptz,integer,timestamptz,uuid)', false],
+      ['authenticated', 'public.load_due_subscription_renewal_cycles(timestamptz,integer,timestamptz,uuid)', false],
+      ['service_role', 'public.load_due_subscription_renewal_cycles(timestamptz,integer,timestamptz,uuid)', true],
+      ['anon', 'public.suspend_subscription_renewal_cycle(uuid,timestamptz,timestamptz)', false],
+      ['authenticated', 'public.suspend_subscription_renewal_cycle(uuid,timestamptz,timestamptz)', false],
+      ['service_role', 'public.suspend_subscription_renewal_cycle(uuid,timestamptz,timestamptz)', true],
+      ['anon', 'public.settle_subscription_renewal(uuid,timestamptz,text,smallint,text,text,bigint,text)', false],
+      ['authenticated', 'public.settle_subscription_renewal(uuid,timestamptz,text,smallint,text,text,bigint,text)', false],
+      ['service_role', 'public.settle_subscription_renewal(uuid,timestamptz,text,smallint,text,text,bigint,text)', true],
+      ['anon', 'public.revoke_subscription_renewal_mandate(uuid)', false],
+      ['authenticated', 'public.revoke_subscription_renewal_mandate(uuid)', true],
+      ['service_role', 'public.revoke_subscription_renewal_mandate(uuid)', false],
+      ['anon', 'public.set_my_renewal_prompt_consent(text)', false],
+      ['authenticated', 'public.set_my_renewal_prompt_consent(text)', true],
+      ['service_role', 'public.set_my_renewal_prompt_consent(text)', false],
+      ['anon', 'public.clear_my_renewal_prompt_consent()', false],
+      ['authenticated', 'public.clear_my_renewal_prompt_consent()', true],
+      ['service_role', 'public.clear_my_renewal_prompt_consent()', false],
       ['service_role', 'public.can_enrol_in_version(uuid,uuid)', true],
       ['anon', 'public.is_family_owner(uuid,uuid)', false],
       ['authenticated', 'public.is_family_owner(uuid,uuid)', true],
@@ -137,6 +197,30 @@ export async function run(ctx) {
       const got = await roleMayExecute(role, signature);
       assert(got === want,
         `${role} EXECUTE ${signature} was ${got}; expected ${want}`);
+    }
+
+    for (const role of ['anon', 'authenticated', 'service_role']) {
+      const mandateRead = (await scalar(
+        `select has_table_privilege($1,'public.subscription_renewal_authorizations','SELECT') allowed`, [role])).allowed;
+      assert(mandateRead === false, `${role} can read the opaque provider mandate reference table`);
+      for (const right of ['INSERT', 'UPDATE', 'DELETE']) {
+        const mandateWrite = (await scalar(
+          `select has_table_privilege($1,'public.subscription_renewal_authorizations',$2) allowed`, [role, right])).allowed;
+        assert(mandateWrite === false, `${role} can ${right} the opaque provider mandate reference table`);
+      }
+    }
+    assert((await scalar(`select has_table_privilege('authenticated',
+      'public.subscription_renewal_prompt_consents','SELECT') allowed`)).allowed,
+      'a user cannot inspect their own purpose-specific prompt consent');
+    for (const role of ['anon', 'service_role']) {
+      assert((await scalar(`select has_table_privilege($1,
+        'public.subscription_renewal_prompt_consents','SELECT') allowed`, [role])).allowed === false,
+        `${role} can read renewal-prompt consent metadata directly`);
+    }
+    for (const right of ['INSERT', 'UPDATE', 'DELETE']) {
+      assert((await scalar(`select has_table_privilege('authenticated',
+        'public.subscription_renewal_prompt_consents',$1) allowed`, [right])).allowed === false,
+        `authenticated can ${right} prompt consent without its writer`);
     }
 
     await rejects(
