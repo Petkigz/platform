@@ -10,7 +10,10 @@ import { isFlagEnabled } from '@/lib/flags';
 import { ageBandLabel } from '@/lib/age-band';
 import { LOCALE_COOKIE, chooseLocale, formatDateTime, formatNumber, languageShownFor, translator } from '@/lib/i18n';
 import { addableLearners, subscriptionCards, type SubCard } from '@/lib/subscriptions';
+import { parseSubscriptionRenewalOffer } from '@/lib/subscription-mandate';
+import { createRuntimeRecurringPaymentProviderRegistry, selectedRecurringPaymentProvider } from '@/lib/subscription-renewal-runtime';
 import { SubscriptionManager, type SubscriptionWords } from './subscription-manager';
+import { MandateAuthorization } from './mandate-authorization';
 
 export const dynamic = 'force-dynamic';
 
@@ -74,7 +77,11 @@ export async function generateMetadata(): Promise<Metadata> {
  * of that kind is free. The old list offered every learner the reader could
  * see, so most choices were refused.
  */
-export default async function SubscriptionsPage() {
+export default async function SubscriptionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ renewalEnrollmentId?: string; renewalSubscriptionId?: string }>;
+}) {
   if (!isSupabaseConfigured()) redirect('/');
   const supabase = await createClient();
   const {
@@ -94,7 +101,7 @@ export default async function SubscriptionsPage() {
     supabase
       .from('subscriptions')
       .select(
-        'id,status,plan_version_id,current_period_start,current_period_end,plans(name,tier),plan_versions(adult_allowance,child_allowance),family_plan_allocations(status,learner_profile_id,slot_type,learner_profiles(display_name,age_band)),billing_accounts(billing_country),order_items(orders(status))',
+        'id,status,renewal_eligible,plan_version_id,current_period_start,current_period_end,plans(name,tier),plan_versions(adult_allowance,child_allowance),family_plan_allocations(status,learner_profile_id,slot_type,learner_profiles(display_name,age_band)),billing_accounts(billing_country),order_items(orders(status))',
       )
       .order('created_at', { ascending: false })
       .then((r) => r, () => failed),
@@ -155,6 +162,34 @@ export default async function SubscriptionsPage() {
         { offlineOn: offline, now: Date.now() },
       );
 
+  const renewalOffers = new Map<string, ReturnType<typeof parseSubscriptionRenewalOffer>>();
+  if (cards !== null) {
+    await Promise.all(cards
+      .filter((card) => card.cancel === 'plan' && card.standing === 'running' && !card.renewalEligible)
+      .map(async (card) => {
+        try {
+          const { data, error } = await supabase.rpc('my_subscription_renewal_offer', {
+            p_subscription_id: card.id,
+          });
+          renewalOffers.set(card.id, error ? null : parseSubscriptionRenewalOffer(data));
+        } catch {
+          renewalOffers.set(card.id, null);
+        }
+      }));
+  }
+  const recurringRegistry = createRuntimeRecurringPaymentProviderRegistry();
+  const configuredRecurringProvider = selectedRecurringPaymentProvider(recurringRegistry);
+  const providerId = configuredRecurringProvider?.id ?? null;
+  const returnedParams = await searchParams;
+  const returnEnrollmentId = typeof returnedParams.renewalEnrollmentId === 'string'
+      && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(returnedParams.renewalEnrollmentId)
+    ? returnedParams.renewalEnrollmentId
+    : null;
+  const returnSubscriptionId = typeof returnedParams.renewalSubscriptionId === 'string'
+      && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(returnedParams.renewalSubscriptionId)
+    ? returnedParams.renewalSubscriptionId
+    : null;
+
   if (cards === null) {
     return (
       <div className="page" {...frame}>
@@ -182,6 +217,8 @@ export default async function SubscriptionsPage() {
     cancelOrderNote: t('subs.cancelOrderNote'),
     cancelPlan: t('subs.cancelPlan'),
     cancelPlanNote: t('subs.cancelPlanNote'),
+    cancelRenewingPlanNote: t('subs.cancelRenewingPlanNote'),
+    cancelGraceNote: t('subs.cancelGraceNote'),
     reason: t('subs.reason'),
     working: t('auth.working'),
     unreachable: t('auth.offline'),
@@ -248,6 +285,11 @@ export default async function SubscriptionsPage() {
           {card.standing === 'running' && card.until && (
             <p className="sub-standing">
               <Say text={t('subs.until')} parts={{ date: said(card.until) }} />
+            </p>
+          )}
+          {card.standing === 'grace' && card.graceUntil && (
+            <p className="sub-standing">
+              <Say text={t('subs.grace')} parts={{ date: said(card.graceUntil) }} />
             </p>
           )}
           {card.standing === 'stopped' && card.until && (
@@ -349,6 +391,17 @@ export default async function SubscriptionsPage() {
           </p>
         )}
 
+        {card.cancel === 'plan' && card.standing === 'running' && (
+          <MandateAuthorization
+            subscriptionId={card.id}
+            renewalEligible={card.renewalEligible}
+            offer={renewalOffers.get(card.id) ?? null}
+            providerId={providerId}
+            returnEnrollmentId={returnEnrollmentId}
+            returnSubscriptionId={returnSubscriptionId}
+          />
+        )}
+
         {((addable !== null && addable.length > 0) || removable.length > 0 || card.cancel !== null) && (
           <SubscriptionManager
             subscriptionId={card.id}
@@ -362,6 +415,8 @@ export default async function SubscriptionsPage() {
             removable={removable}
             cancel={card.cancel}
             until={card.until ? formatDateTime(locale, card.until, 'UTC') : null}
+            renewalEligible={card.renewalEligible}
+            grace={card.standing === 'grace'}
             words={words}
           />
         )}

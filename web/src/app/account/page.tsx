@@ -7,6 +7,7 @@ import { isFlagEnabled } from '@/lib/flags';
 import { ClaimLearner } from '@/components/claim-learner';
 import { ProfileForm } from './profile-form';
 import { PhoneForm } from './phone-form';
+import { RenewalPromptConsent } from './renewal-prompt-consent';
 import { EmailChangeForm } from './email-change-form';
 import { phoneCountryNames } from '@/lib/phone';
 import {
@@ -92,7 +93,8 @@ export default async function AccountPage() {
   const english = shown.code === 'en' ? {} : ({ lang: 'en', dir: 'ltr' } as const);
 
   const [referralsOn, sponsorshipOn, { data, error }, { data: learnerRows }, { data: methodsData },
-         { data: badgeData }, { data: phoneData }, { data: mergeData },
+         { data: badgeData }, { data: phoneData }, { data: renewalPromptConsentData, error: renewalPromptConsentError },
+         { data: mergeData },
          applicationsOn, { data: teachesHere }, { data: standingData },
          studentBoardOn, teacherBoardOn] = await Promise.all([
     // Inviting a friend is a link, not a form, so the card is only worth showing
@@ -124,6 +126,14 @@ export default async function AccountPage() {
     // A flag that is off and no number means no card: an empty field for a
     // feature nobody switched on is an invitation to type into a dead form.
     supabase.rpc('my_phone'),
+    // A failed or unavailable consent read is not treated as an opt-out or an
+    // opt-in, so this purpose-specific control is withheld until it is known.
+    supabase
+      .from('subscription_renewal_prompt_consents')
+      .select('consented_at,consent_version')
+      .eq('user_id', user.id)
+      .maybeSingle()
+      .then((r) => r, () => ({ data: null, error: { message: 'the consent could not be read' } })),
     // A merge request waiting on this account is the one thing on this page
     // somebody has to act on, so the count comes with it.
     supabase.rpc('my_merge_requests'),
@@ -166,6 +176,15 @@ export default async function AccountPage() {
   } | null;
   // A number is a number only as a string that has something in it.
   const storedPhone = typeof phone?.phoneE164 === 'string' && phone.phoneE164 !== '' ? phone.phoneE164 : null;
+  const promptConsentRow = renewalPromptConsentData && typeof renewalPromptConsentData === 'object'
+    && !Array.isArray(renewalPromptConsentData)
+    ? renewalPromptConsentData as { consented_at?: unknown; consent_version?: unknown }
+    : null;
+  const promptConsentHasRecord = typeof promptConsentRow?.consented_at === 'string'
+    && typeof promptConsentRow.consent_version === 'string';
+  const promptConsentKnown = renewalPromptConsentError === null
+    && (renewalPromptConsentData === null || promptConsentHasRecord);
+  const promptConsent = promptConsentKnown && promptConsentHasRecord;
   const methods = (methodsData ?? null) as {
     providers?: unknown;
     hasPassword?: unknown;
@@ -358,6 +377,22 @@ export default async function AccountPage() {
             unconfirmed: t('phone.unconfirmed'),
             paused: t('phone.paused'),
             foot: t('phone.foot'),
+          }}
+        />
+      )}
+      {promptConsentKnown && (phone?.enabled === true || storedPhone !== null || promptConsent) && (
+        <RenewalPromptConsent
+          key={`${promptConsent ? 'opted-in' : 'opted-out'}-${storedPhone === null ? 'no-phone' : 'has-phone'}`}
+          initialConsented={promptConsent}
+          mayOptIn={phone?.enabled === true && storedPhone !== null}
+          words={{
+            heading: t('phone.renewalPromptHeading'),
+            body: t('phone.renewalPromptBody'),
+            allow: t('phone.renewalPromptAllow'),
+            withdraw: t('phone.renewalPromptWithdraw'),
+            working: t('phone.renewalPromptWorking'),
+            saved: t('phone.renewalPromptSaved'),
+            failed: t('phone.renewalPromptFailed'),
           }}
         />
       )}

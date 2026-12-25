@@ -36,9 +36,9 @@ function monthLabel(month: string): string {
  *
  * The figure is a projection of committed terms: each subscription expanded at
  * its own interval and at the price pinned to the version it bought. It is not
- * a forecast of income, because **nothing charges these renewals** — there is
- * no renewal engine and no merchant account — and the page says that above the
- * numbers rather than below them.
+ * a forecast of income, because **nothing charges these renewals** — no
+ * recurring-mandate provider integration or reliable worker is established —
+ * and the page says that above the numbers rather than below them.
  */
 export default async function AdminRenewalsPage({
   searchParams,
@@ -83,9 +83,10 @@ export default async function AdminRenewalsPage({
       </p>
 
       <div className="notice warn" style={{ marginBottom: '1.5rem' }}>
-        <strong>This is not income, and nothing here charges anybody.</strong> There is no renewal engine and no
-        merchant account, so every figure below is what would fall due <em>if</em> each subscription renewed exactly
-        as written. It answers &ldquo;what have we committed to, and when&rdquo; — not &ldquo;what will arrive&rdquo;.
+        <strong>This is not income, and nothing here charges anybody.</strong> No registered adapter supports
+        recurring mandates, and no reliable renewal worker is established, so every figure below is what would fall
+        due <em>if</em> each subscription renewed exactly as written. It answers &ldquo;what have we committed to,
+        and when&rdquo; — not &ldquo;what will arrive&rdquo;.
       </div>
 
       <div className="card" style={{ padding: '1rem 1.25rem' }}>
@@ -183,6 +184,8 @@ export default async function AdminRenewalsPage({
       </p>
 
       <p style={{ marginTop: '1.5rem' }}>
+        <Link href="/admin/renewal-attempts">Private renewal attempt operations</Link>
+        {' · '}
         <Link href="/admin/money-report">Money report</Link>
         {' · '}
         <Link href="/admin/plans">Plans and prices</Link>

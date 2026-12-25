@@ -40,9 +40,10 @@ const HEADING = { fontSize: '1.15rem', margin: '2rem 0 0.5rem' } as const;
  * it says what is inside, what is deliberately outside, and why — before the
  * button, not in a FAQ nobody opens.
  *
- * **Twenty-seven languages have it** (`messages/export.ts`); a language held
- * for review reads it in English, whole, under `lang="en"`. Nobody who speaks
- * any of the twenty-seven has read them.
+ * The export and phone copy is written for **twenty-seven languages** in
+ * `messages/export.ts` and `messages/phone.ts`; a language held for review
+ * reads the page in English, whole, under `lang="en"`. Nobody who speaks any
+ * of the twenty-seven has read the translations.
  *
  * **It asks for no copy itself.** A copy is made when a button is pressed,
  * and the link to the page that prints one is not fetched ahead of a press
@@ -89,6 +90,8 @@ export default async function ExportPage() {
 
   const inside = [
     ['export.inAccount', 'export.inAccountNote'],
+    ['phone.heading', 'phone.lede'],
+    ['phone.renewalPromptHeading', 'phone.renewalPromptBody'],
     ['export.inLearners', 'export.inLearnersNote'],
     ['export.inWrote', 'export.inWroteNote'],
     ['export.inGuardians', 'export.inGuardiansNote'],

@@ -520,13 +520,14 @@ try {
     // class for its teacher. It had stayed 5% through eight parts since.
     // Nothing a Hausa reader is shown got smaller; what is counted grew.
     // 4366 later that day, with a teacher's assignments: 4.40%, still 4%.)
-    // Seven shell/auth strings are now served to a Hausa reader too: 201 of
-    // 4460, 4.51%, which rounds to 5%.
-    assert.ok(settings.includes('5%'), 'the language page does not show the current coverage number');
-    assert.ok(!settings.includes('5% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
+    // Ten D4 renewal/grace strings were added to the source catalogue: 201 of
+    // 4470 (4.4966%), which rounds to 4% for a Hausa reader whose new sections
+    // correctly fall back to English.
+    assert.ok(settings.includes('4%'), 'the language page does not show the current coverage number');
+    assert.ok(!settings.includes('4% of these interface strings'), 'the coverage sentence is in English for a Hausa reader');
     assert.deepEqual(reader.pageErrors, []);
     await reader.context.close();
-    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 5% in Hausa.`);
+    console.log(`Held for review (ha): the correction sheet opens the ${boxes} companion lines with the draft ("${draft}") and a notice that readers cannot see it; served parts carry no notice; /language shows a Hausa reader 4% in Hausa.`);
   }
 
   // ------------------------------------------------------ 6. withheld whole

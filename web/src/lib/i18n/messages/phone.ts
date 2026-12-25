@@ -69,6 +69,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.paused': 'لا تُجمع أرقام الهواتف في الوقت الحالي. يبقى رقمك محفوظًا إلى أن تحذفه.',
     'phone.foot':
       'لا يُرسل شيء إلى هذا الرقم: لا توجد خدمة مراسلة موصولة بهذه المنصة. ولا تعرضه أي شاشة للموظفين حتى الآن.',
+    'phone.renewalPromptHeading': "تنبيهات الهاتف بشأن تجديد الاشتراك",
+    'phone.renewalPromptBody': "يمكنك السماح بشكل منفصل باستخدام رقمك المحفوظ لإرسال تنبيهات هاتفية بشأن تجديد الاشتراك. هذا لا يمنح إذنًا بالدفع أو التحصيل التلقائي. لا تُرسل حاليًا أي رسائل هاتفية بشأن التجديد.",
+    'phone.renewalPromptAllow': "السماح بالتنبيهات الهاتفية بشأن التجديد",
+    'phone.renewalPromptWithdraw': "سحب الإذن",
+    'phone.renewalPromptWorking': "جارٍ الحفظ…",
+    'phone.renewalPromptSaved': "تم حفظ اختيارك بشأن التنبيهات الهاتفية.",
+    'phone.renewalPromptFailed': "تعذّر تأكيد اختيارك. أعد تحميل هذه الصفحة لمعرفة ما تم حفظه.",
   },
   ur: {
     'phone.heading': 'آپ کا فون نمبر',
@@ -110,6 +117,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'اس وقت فون نمبر جمع نہیں کیے جا رہے۔ آپ کا نمبر تب تک محفوظ رہے گا جب تک آپ اسے ہٹا نہ دیں۔',
     'phone.foot':
       'اس نمبر پر کچھ نہیں بھیجا جاتا: اس پلیٹ فارم سے پیغام رسانی کی کوئی سروس جڑی ہوئی نہیں ہے۔ عملے کی کوئی اسکرین ابھی اسے نہیں دکھاتی۔',
+    'phone.renewalPromptHeading': "تجدید کے لیے فون یاد دہانیاں",
+    'phone.renewalPromptBody': "آپ الگ سے اجازت دے سکتے ہیں کہ آپ کا محفوظ کیا گیا نمبر سبسکرپشن کی تجدید کے بارے میں فون یاد دہانیوں کے لیے استعمال ہو۔ اس سے ادائیگی یا خودکار وصولی کی اجازت نہیں ملتی۔ فی الحال فون پر تجدید کے پیغامات نہیں بھیجے جاتے۔",
+    'phone.renewalPromptAllow': "تجدید کے لیے فون یاد دہانیوں کی اجازت دیں",
+    'phone.renewalPromptWithdraw': "اجازت واپس لیں",
+    'phone.renewalPromptWorking': "محفوظ ہو رہا ہے…",
+    'phone.renewalPromptSaved': "فون یاد دہانیوں کے بارے میں آپ کی پسند محفوظ ہو گئی ہے۔",
+    'phone.renewalPromptFailed': "آپ کی پسند کی تصدیق نہیں ہو سکی۔ محفوظ شدہ حالت دیکھنے کے لیے یہ صفحہ دوبارہ لوڈ کریں۔",
   },
   fa: {
     'phone.heading': 'شمارهٔ تلفن شما',
@@ -151,6 +165,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'در حال حاضر شمارهٔ تلفن گردآوری نمی‌شود. شمارهٔ شما تا وقتی حذفش نکنید نگه داشته می‌شود.',
     'phone.foot':
       'چیزی به این شماره فرستاده نمی‌شود: هیچ سرویس پیام‌رسانی به این سکو وصل نیست. هنوز هیچ صفحه‌ای هم آن را به کارکنان نشان نمی‌دهد.',
+    'phone.renewalPromptHeading': "یادآوری‌های تلفنی تمدید",
+    'phone.renewalPromptBody': "می‌توانید جداگانه اجازه دهید شمارهٔ ذخیره‌شدهٔ شما برای یادآوری تلفنی دربارهٔ تمدید اشتراک استفاده شود. این اجازهٔ پرداخت یا برداشت خودکار نیست. اکنون هیچ پیام تلفنی برای تمدید فرستاده نمی‌شود.",
+    'phone.renewalPromptAllow': "اجازهٔ یادآوری تلفنی تمدید را بدهید",
+    'phone.renewalPromptWithdraw': "اجازه را پس بگیرید",
+    'phone.renewalPromptWorking': "در حال ذخیره…",
+    'phone.renewalPromptSaved': "انتخاب شما دربارهٔ یادآوری تلفنی ذخیره شد.",
+    'phone.renewalPromptFailed': "تأیید انتخاب شما ممکن نشد. این صفحه را دوباره بار کنید تا ببینید چه چیزی ذخیره شده است.",
   },
   'fa-af': {
     'phone.heading': 'شمارهٔ تلفون شما',
@@ -192,6 +213,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'فعلاً شمارهٔ تلفون جمع‌آوری نمی‌شود. شمارهٔ شما تا وقتی حذفش نکنید نگهداری می‌شود.',
     'phone.foot':
       'چیزی به این شماره فرستاده نمی‌شود: هیچ خدمت پیام‌رسانی به این پلتفرم وصل نیست. هنوز هیچ صفحه‌ای هم آن را به کارمندان نشان نمی‌دهد.',
+    'phone.renewalPromptHeading': "یادآوری‌های تیلفونی تمدید",
+    'phone.renewalPromptBody': "می‌توانید جداگانه اجازه دهید شمارهٔ ذخیره‌شدهٔ شما برای یادآوری تیلفونی دربارهٔ تمدید اشتراک استفاده شود. این اجازهٔ پرداخت یا برداشت خودکار نیست. اکنون هیچ پیام تیلفونی برای تمدید فرستاده نمی‌شود.",
+    'phone.renewalPromptAllow': "اجازهٔ یادآوری تیلفونی تمدید را بدهید",
+    'phone.renewalPromptWithdraw': "اجازه را پس بگیرید",
+    'phone.renewalPromptWorking': "در حال ذخیره…",
+    'phone.renewalPromptSaved': "انتخاب شما دربارهٔ یادآوری تیلفونی ذخیره شد.",
+    'phone.renewalPromptFailed': "تأیید انتخاب شما ممکن نشد. این صفحه را دوباره بار کنید تا ببینید چه چیزی ذخیره شده است.",
   },
   tr: {
     'phone.heading': 'Telefon numaranız',
@@ -233,6 +261,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Şu anda telefon numaraları toplanmıyor. Numaranız, siz kaldırana kadar saklanır.',
     'phone.foot':
       'Bu numaraya hiçbir şey gönderilmez: bu platforma bağlı bir mesajlaşma hizmeti yok. Henüz hiçbir personel ekranı da onu göstermiyor.',
+    'phone.renewalPromptHeading': "Yenileme telefon hatırlatmaları",
+    'phone.renewalPromptBody': "Kaydedilmiş numaranızın abonelik yenilemeleri için telefon hatırlatmalarında kullanılmasına ayrıca izin verebilirsiniz. Bu, ödeme ya da otomatik tahsilat izni vermez. Şu anda telefonla yenileme mesajı gönderilmiyor.",
+    'phone.renewalPromptAllow': "Yenileme telefon hatırlatmalarına izin ver",
+    'phone.renewalPromptWithdraw': "İzni geri çek",
+    'phone.renewalPromptWorking': "Kaydediliyor…",
+    'phone.renewalPromptSaved': "Telefon hatırlatmalarıyla ilgili tercihiniz kaydedildi.",
+    'phone.renewalPromptFailed': "Tercihiniz doğrulanamadı. Kaydedilen seçimi görmek için bu sayfayı yenileyin.",
   },
   id: {
     'phone.heading': 'Nomor telepon Anda',
@@ -274,6 +309,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Nomor telepon sedang tidak dikumpulkan saat ini. Nomor Anda tetap disimpan sampai Anda menghapusnya.',
     'phone.foot':
       'Tidak ada yang dikirim ke nomor ini: tidak ada layanan pesan yang terhubung ke platform ini. Belum ada pula layar staf yang menampilkannya.',
+    'phone.renewalPromptHeading': "Pengingat telepon untuk perpanjangan",
+    'phone.renewalPromptBody': "Anda dapat memberi izin terpisah agar nomor tersimpan digunakan untuk pengingat telepon tentang perpanjangan langganan. Ini bukan izin untuk pembayaran atau penagihan otomatis. Saat ini tidak ada pesan perpanjangan yang dikirim melalui telepon.",
+    'phone.renewalPromptAllow': "Izinkan pengingat perpanjangan melalui telepon",
+    'phone.renewalPromptWithdraw': "Cabut izin",
+    'phone.renewalPromptWorking': "Menyimpan…",
+    'phone.renewalPromptSaved': "Pilihan Anda tentang pengingat telepon telah disimpan.",
+    'phone.renewalPromptFailed': "Pilihan Anda tidak dapat dikonfirmasi. Muat ulang halaman ini untuk melihat yang tersimpan.",
   },
   ms: {
     'phone.heading': 'Nombor telefon anda',
@@ -316,6 +358,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Nombor telefon tidak dikumpulkan buat masa ini. Nombor anda disimpan sehingga anda membuangnya.',
     'phone.foot':
       'Tiada apa-apa dihantar ke nombor ini: tiada perkhidmatan mesej disambungkan ke platform ini. Belum ada juga skrin kakitangan yang memaparkannya.',
+    'phone.renewalPromptHeading': "Peringatan telefon untuk pembaharuan",
+    'phone.renewalPromptBody': "Anda boleh memberi kebenaran berasingan supaya nombor yang disimpan digunakan untuk peringatan telefon tentang pembaharuan langganan. Ini bukan kebenaran untuk pembayaran atau kutipan automatik. Tiada mesej pembaharuan dihantar melalui telefon buat masa ini.",
+    'phone.renewalPromptAllow': "Benarkan peringatan pembaharuan melalui telefon",
+    'phone.renewalPromptWithdraw': "Tarik balik kebenaran",
+    'phone.renewalPromptWorking': "Sedang menyimpan…",
+    'phone.renewalPromptSaved': "Pilihan anda tentang peringatan telefon telah disimpan.",
+    'phone.renewalPromptFailed': "Pilihan anda tidak dapat disahkan. Muat semula halaman ini untuk melihat perkara yang disimpan.",
   },
   bn: {
     'phone.heading': 'আপনার ফোন নম্বর',
@@ -357,6 +406,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'এই মুহূর্তে ফোন নম্বর সংগ্রহ করা হচ্ছে না। আপনি মুছে না ফেলা পর্যন্ত আপনার নম্বর রাখা থাকবে।',
     'phone.foot':
       'এই নম্বরে কিছুই পাঠানো হয় না: এই প্ল্যাটফর্মের সঙ্গে কোনো বার্তা পাঠানোর পরিষেবা যুক্ত নেই। কর্মীদের কোনো পর্দাও এখনো এটি দেখায় না।',
+    'phone.renewalPromptHeading': "নবায়নের ফোন অনুস্মারক",
+    'phone.renewalPromptBody': "সাবস্ক্রিপশন নবায়নের ফোন অনুস্মারকের জন্য আপনার সংরক্ষিত নম্বর ব্যবহারের আলাদা অনুমতি দিতে পারেন। এতে পেমেন্ট বা স্বয়ংক্রিয়ভাবে টাকা আদায়ের অনুমতি দেওয়া হয় না। এখন ফোনে নবায়নের কোনো বার্তা পাঠানো হয় না।",
+    'phone.renewalPromptAllow': "নবায়নের ফোন অনুস্মারক অনুমতি দিন",
+    'phone.renewalPromptWithdraw': "অনুমতি প্রত্যাহার করুন",
+    'phone.renewalPromptWorking': "সংরক্ষণ করা হচ্ছে…",
+    'phone.renewalPromptSaved': "ফোন অনুস্মারক সম্পর্কে আপনার পছন্দ সংরক্ষণ করা হয়েছে।",
+    'phone.renewalPromptFailed': "আপনার পছন্দ নিশ্চিত করা যায়নি। কী সংরক্ষিত আছে দেখতে এই পৃষ্ঠা আবার লোড করুন।",
   },
   hi: {
     'phone.heading': 'आपका फ़ोन नंबर',
@@ -398,6 +454,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'इस समय फ़ोन नंबर नहीं लिए जा रहे हैं। जब तक आप इसे नहीं हटाते, आपका नंबर रखा रहेगा।',
     'phone.foot':
       'इस नंबर पर कुछ नहीं भेजा जाता: इस प्लेटफ़ॉर्म से कोई संदेश सेवा जुड़ी नहीं है। स्टाफ़ की कोई स्क्रीन भी अभी इसे नहीं दिखाती।',
+    'phone.renewalPromptHeading': "नवीनीकरण के फ़ोन अनुस्मारक",
+    'phone.renewalPromptBody': "आप अलग से अनुमति दे सकते हैं कि आपका सहेजा हुआ नंबर सदस्यता के नवीनीकरण के फ़ोन अनुस्मारकों के लिए इस्तेमाल हो। इससे भुगतान या अपने-आप पैसे लेने की अनुमति नहीं मिलती। अभी फ़ोन से नवीनीकरण के संदेश नहीं भेजे जाते।",
+    'phone.renewalPromptAllow': "नवीनीकरण के फ़ोन अनुस्मारकों की अनुमति दें",
+    'phone.renewalPromptWithdraw': "अनुमति वापस लें",
+    'phone.renewalPromptWorking': "सहेजा जा रहा है…",
+    'phone.renewalPromptSaved': "फ़ोन अनुस्मारकों के बारे में आपकी पसंद सहेज ली गई है।",
+    'phone.renewalPromptFailed': "आपकी पसंद की पुष्टि नहीं हो सकी। क्या सहेजा गया है, यह देखने के लिए यह पृष्ठ फिर से लोड करें।",
   },
   fr: {
     'phone.heading': 'Votre numéro de téléphone',
@@ -441,6 +504,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Les numéros de téléphone ne sont pas recueillis pour le moment. Votre numéro est conservé jusqu’à ce que vous le supprimiez.',
     'phone.foot':
       'Rien n’est envoyé à ce numéro : aucun service de messagerie n’est relié à cette plateforme. Aucun écran du personnel ne l’affiche encore.',
+    'phone.renewalPromptHeading': "Rappels téléphoniques de renouvellement",
+    'phone.renewalPromptBody': "Vous pouvez autoriser séparément l’utilisation de votre numéro enregistré pour recevoir des rappels téléphoniques concernant le renouvellement des abonnements. Cela n’autorise pas un paiement ni un prélèvement automatique. Aucun message de renouvellement par téléphone n’est envoyé pour le moment.",
+    'phone.renewalPromptAllow': "Autoriser les rappels téléphoniques de renouvellement",
+    'phone.renewalPromptWithdraw': "Retirer cette autorisation",
+    'phone.renewalPromptWorking': "Enregistrement…",
+    'phone.renewalPromptSaved': "Votre choix concernant les rappels téléphoniques a été enregistré.",
+    'phone.renewalPromptFailed': "Votre choix n’a pas pu être confirmé. Rechargez cette page pour voir ce qui est enregistré.",
   },
   es: {
     'phone.heading': 'Su número de teléfono',
@@ -482,6 +552,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'En este momento no se están recogiendo números de teléfono. Su número se conserva hasta que usted lo quite.',
     'phone.foot':
       'No se envía nada a este número: no hay ningún servicio de mensajería conectado a esta plataforma. Ninguna pantalla del personal lo muestra todavía.',
+    'phone.renewalPromptHeading': "Avisos telefónicos de renovación",
+    'phone.renewalPromptBody': "Puedes permitir por separado que tu número guardado se use para avisos telefónicos sobre la renovación de suscripciones. Esto no autoriza pagos ni cobros automáticos. Por ahora no se envían mensajes telefónicos de renovación.",
+    'phone.renewalPromptAllow': "Permitir avisos telefónicos de renovación",
+    'phone.renewalPromptWithdraw': "Retirar el permiso",
+    'phone.renewalPromptWorking': "Guardando…",
+    'phone.renewalPromptSaved': "Tu elección sobre los avisos telefónicos se ha guardado.",
+    'phone.renewalPromptFailed': "No se pudo confirmar tu elección. Recarga esta página para ver qué se guardó.",
   },
   pt: {
     'phone.heading': 'O seu número de telefone',
@@ -523,6 +600,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'De momento, não estão a ser recolhidos números de telefone. O seu número fica guardado até o remover.',
     'phone.foot':
       'Nada é enviado para este número: não há nenhum serviço de mensagens ligado a esta plataforma. Nenhum ecrã do pessoal o mostra ainda.',
+    'phone.renewalPromptHeading': "Lembretes telefónicos de renovação",
+    'phone.renewalPromptBody': "Pode autorizar separadamente a utilização do seu número guardado para lembretes telefónicos sobre renovações de subscrições. Isto não autoriza pagamentos nem cobranças automáticas. Neste momento, não são enviadas mensagens telefónicas de renovação.",
+    'phone.renewalPromptAllow': "Permitir lembretes telefónicos de renovação",
+    'phone.renewalPromptWithdraw': "Retirar autorização",
+    'phone.renewalPromptWorking': "A guardar…",
+    'phone.renewalPromptSaved': "A sua escolha sobre os lembretes telefónicos foi guardada.",
+    'phone.renewalPromptFailed': "Não foi possível confirmar a sua escolha. Recarregue esta página para ver o que ficou guardado.",
   },
   sw: {
     'phone.heading': 'Namba yako ya simu',
@@ -564,6 +648,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Namba za simu hazikusanywi kwa sasa. Namba yako inabaki imehifadhiwa hadi utakapoiondoa.',
     'phone.foot':
       'Hakuna kinachotumwa kwa namba hii: hakuna huduma ya ujumbe iliyounganishwa na jukwaa hili. Hakuna skrini ya wafanyakazi inayoionyesha bado.',
+    'phone.renewalPromptHeading': "Ujumbe wa simu kuhusu kusasisha usajili",
+    'phone.renewalPromptBody': "Unaweza kutoa ruhusa tofauti ya kutumia nambari yako iliyohifadhiwa kwa vikumbusho vya simu kuhusu kusasisha usajili. Hii hairuhusu malipo au makato ya kiotomatiki. Kwa sasa, ujumbe wa simu kuhusu kusasisha usajili hautumwi.",
+    'phone.renewalPromptAllow': "Ruhusu vikumbusho vya simu kuhusu kusasisha usajili",
+    'phone.renewalPromptWithdraw': "Ondoa ruhusa",
+    'phone.renewalPromptWorking': "Inahifadhi…",
+    'phone.renewalPromptSaved': "Chaguo lako kuhusu vikumbusho vya simu limehifadhiwa.",
+    'phone.renewalPromptFailed': "Chaguo lako halikuweza kuthibitishwa. Pakia upya ukurasa huu ili uone kilichohifadhiwa.",
   },
   af: {
     'phone.heading': 'Jou telefoonnommer',
@@ -604,6 +695,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Telefoonnommers word tans nie ingesamel nie. Jou nommer word gehou totdat jy dit verwyder.',
     'phone.foot':
       'Niks word na hierdie nommer gestuur nie: geen boodskapdiens is aan hierdie platform gekoppel nie. Geen personeelskerm wys dit nog nie.',
+    'phone.renewalPromptHeading': "Hernuwingfoonherinnerings",
+    'phone.renewalPromptBody': "Jy kan afsonderlik toestemming gee dat jou gestoorde nommer gebruik word vir telefoonherinnerings oor intekeninghernuwings. Dit gee nie toestemming vir betaling of outomatiese invordering nie. Geen hernuwingsboodskappe word tans per telefoon gestuur nie.",
+    'phone.renewalPromptAllow': "Laat telefoonherinnerings oor hernuwing toe",
+    'phone.renewalPromptWithdraw': "Trek toestemming terug",
+    'phone.renewalPromptWorking': "Stoor tans…",
+    'phone.renewalPromptSaved': "Jou keuse oor telefoonherinnerings is gestoor.",
+    'phone.renewalPromptFailed': "Jou keuse kon nie bevestig word nie. Herlaai hierdie bladsy om te sien wat gestoor is.",
   },
   'zh-hans': {
     'phone.heading': '你的电话号码',
@@ -635,6 +733,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.unconfirmed': '没有收到答复，所以不知道你的号码是否已更改。请重新加载本页，查看保存的内容。',
     'phone.paused': '目前不收集电话号码。你的号码会一直保存，直到你将它删除。',
     'phone.foot': '不会向这个号码发送任何内容：本平台没有连接任何消息服务。目前也没有任何工作人员页面显示它。',
+    'phone.renewalPromptHeading': "续订电话提醒",
+    'phone.renewalPromptBody': "你可以单独允许平台使用你保存的号码，拨打电话提醒你续订订阅。这不代表你授权付款或自动扣款。目前不会通过电话发送续订消息。",
+    'phone.renewalPromptAllow': "允许续订电话提醒",
+    'phone.renewalPromptWithdraw': "撤回许可",
+    'phone.renewalPromptWorking': "正在保存…",
+    'phone.renewalPromptSaved': "你的电话提醒选择已保存。",
+    'phone.renewalPromptFailed': "无法确认你的选择。请重新加载此页面，查看已保存的设置。",
   },
   'zh-hant': {
     'phone.heading': '你的電話號碼',
@@ -666,6 +771,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.unconfirmed': '沒有收到回覆，所以不知道你的號碼是否已變更。請重新載入本頁，查看保存的內容。',
     'phone.paused': '目前不收集電話號碼。你的號碼會一直保存，直到你將它刪除。',
     'phone.foot': '不會向這個號碼傳送任何內容：本平台沒有連接任何訊息服務。目前也沒有任何工作人員頁面顯示它。',
+    'phone.renewalPromptHeading': "續訂電話提醒",
+    'phone.renewalPromptBody': "你可以另外允許平台使用你儲存的號碼，致電提醒你續訂訂閱。這不代表你授權付款或自動扣款。目前不會透過電話傳送續訂訊息。",
+    'phone.renewalPromptAllow': "允許續訂電話提醒",
+    'phone.renewalPromptWithdraw': "撤回許可",
+    'phone.renewalPromptWorking': "正在儲存…",
+    'phone.renewalPromptSaved': "你的電話提醒選擇已儲存。",
+    'phone.renewalPromptFailed': "無法確認你的選擇。請重新載入此頁面，查看已儲存的設定。",
   },
   vi: {
     'phone.heading': 'Số điện thoại của bạn',
@@ -706,6 +818,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hiện tại số điện thoại không được thu thập. Số của bạn vẫn được lưu cho đến khi bạn xóa.',
     'phone.foot':
       'Không có gì được gửi đến số này: không có dịch vụ nhắn tin nào được kết nối với nền tảng này. Cũng chưa có màn hình nào của nhân viên hiển thị số này.',
+    'phone.renewalPromptHeading': "Lời nhắc gia hạn qua điện thoại",
+    'phone.renewalPromptBody': "Bạn có thể cho phép riêng việc sử dụng số điện thoại đã lưu để nhắc về việc gia hạn gói đăng ký. Điều này không cho phép thanh toán hoặc tự động thu tiền. Hiện tại không có lời nhắc gia hạn nào được gửi qua điện thoại.",
+    'phone.renewalPromptAllow': "Cho phép nhắc gia hạn qua điện thoại",
+    'phone.renewalPromptWithdraw': "Rút lại sự cho phép",
+    'phone.renewalPromptWorking': "Đang lưu…",
+    'phone.renewalPromptSaved': "Lựa chọn về lời nhắc qua điện thoại của bạn đã được lưu.",
+    'phone.renewalPromptFailed': "Không thể xác nhận lựa chọn của bạn. Hãy tải lại trang này để xem nội dung đã lưu.",
   },
   th: {
     'phone.heading': 'หมายเลขโทรศัพท์ของคุณ',
@@ -745,6 +864,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.paused': 'ขณะนี้ยังไม่มีการเก็บหมายเลขโทรศัพท์ หมายเลขของคุณจะถูกเก็บไว้จนกว่าคุณจะลบ',
     'phone.foot':
       'ไม่มีการส่งสิ่งใดไปยังหมายเลขนี้: ไม่มีบริการส่งข้อความเชื่อมต่อกับแพลตฟอร์มนี้ และยังไม่มีหน้าจอของเจ้าหน้าที่ที่แสดงหมายเลขนี้',
+    'phone.renewalPromptHeading': "การแจ้งเตือนทางโทรศัพท์เรื่องการต่ออายุ",
+    'phone.renewalPromptBody': "คุณสามารถอนุญาตแยกต่างหากให้ใช้หมายเลขที่บันทึกไว้เพื่อแจ้งเตือนทางโทรศัพท์เกี่ยวกับการต่ออายุการสมัครได้ การอนุญาตนี้ไม่ใช่การอนุญาตให้ชำระเงินหรือเรียกเก็บเงินอัตโนมัติ ขณะนี้ยังไม่มีการส่งข้อความแจ้งเตือนการต่ออายุทางโทรศัพท์",
+    'phone.renewalPromptAllow': "อนุญาตการแจ้งเตือนการต่ออายุทางโทรศัพท์",
+    'phone.renewalPromptWithdraw': "ถอนการอนุญาต",
+    'phone.renewalPromptWorking': "กำลังบันทึก…",
+    'phone.renewalPromptSaved': "บันทึกการเลือกเกี่ยวกับการแจ้งเตือนทางโทรศัพท์แล้ว",
+    'phone.renewalPromptFailed': "ยืนยันการเลือกของคุณไม่ได้ โปรดโหลดหน้านี้อีกครั้งเพื่อดูข้อมูลที่บันทึกไว้",
   },
   fil: {
     'phone.heading': 'Ang numero ng iyong telepono',
@@ -788,6 +914,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hindi kinokolekta ang mga numero ng telepono sa ngayon. Iniingatan ang numero mo hanggang alisin mo ito.',
     'phone.foot':
       'Walang ipinapadala sa numerong ito: walang serbisyo ng pagmemensahe na nakakonekta sa platform na ito. Wala pa ring screen ng mga kawani na nagpapakita nito.',
+    'phone.renewalPromptHeading': "Mga paalala sa telepono para sa pag-renew",
+    'phone.renewalPromptBody': "Maaari mong hiwalay na pahintulutan ang paggamit ng naka-save mong numero para sa mga paalala sa telepono tungkol sa pag-renew ng subscription. Hindi ito pahintulot para magbayad o awtomatikong maningil. Sa ngayon, walang ipinapadalang mensahe sa telepono tungkol sa pag-renew.",
+    'phone.renewalPromptAllow': "Payagan ang mga paalala sa telepono tungkol sa pag-renew",
+    'phone.renewalPromptWithdraw': "Bawiin ang pahintulot",
+    'phone.renewalPromptWorking': "Sine-save…",
+    'phone.renewalPromptSaved': "Nai-save ang pinili mo tungkol sa mga paalala sa telepono.",
+    'phone.renewalPromptFailed': "Hindi makumpirma ang pinili mo. I-reload ang pahinang ito para makita kung ano ang na-save.",
   },
   uz: {
     'phone.heading': 'Telefon raqamingiz',
@@ -829,6 +962,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hozircha telefon raqamlari yigʻilmayapti. Raqamingiz uni olib tashlamaguningizcha saqlanadi.',
     'phone.foot':
       'Bu raqamga hech narsa yuborilmaydi: bu platformaga hech qanday xabar yuborish xizmati ulanmagan. Hozircha xodimlarning hech bir ekrani ham uni koʻrsatmaydi.',
+    'phone.renewalPromptHeading': "Yangilash haqida telefon eslatmalari",
+    'phone.renewalPromptBody': "Saqlangan raqamingizdan obunani yangilash haqida telefon orqali eslatish uchun alohida foydalanishga ruxsat berishingiz mumkin. Bu toʻlov yoki avtomatik pul yechishga ruxsat bermaydi. Hozircha yangilash haqida telefon xabarlari yuborilmaydi.",
+    'phone.renewalPromptAllow': "Yangilash haqida telefon eslatmalariga ruxsat berish",
+    'phone.renewalPromptWithdraw': "Ruxsatni bekor qilish",
+    'phone.renewalPromptWorking': "Saqlanmoqda…",
+    'phone.renewalPromptSaved': "Telefon eslatmalari boʻyicha tanlovingiz saqlandi.",
+    'phone.renewalPromptFailed': "Tanlovingizni tasdiqlab boʻlmadi. Saqlangan holatni koʻrish uchun sahifani qayta yuklang.",
   },
   kk: {
     'phone.heading': 'Телефон нөміріңіз',
@@ -869,6 +1009,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.paused': 'Қазір телефон нөмірлері жиналмайды. Нөміріңіз оны өзіңіз жойғанша сақталады.',
     'phone.foot':
       'Бұл нөмірге ештеңе жіберілмейді: бұл платформаға ешқандай хабар алмасу қызметі қосылмаған. Әзірге қызметкерлердің ешбір экраны да оны көрсетпейді.',
+    'phone.renewalPromptHeading': "Жазылымды жаңарту туралы телефон еске салулары",
+    'phone.renewalPromptBody': "Сақталған нөміріңізді жазылымды жаңарту туралы телефон еске салуларына пайдалануға бөлек рұқсат бере аласыз. Бұл төлемге немесе автоматты ақша алуға рұқсат бермейді. Қазір жаңарту туралы телефон хабарламалары жіберілмейді.",
+    'phone.renewalPromptAllow': "Жаңарту туралы телефон еске салуларына рұқсат беру",
+    'phone.renewalPromptWithdraw': "Рұқсатты қайтарып алу",
+    'phone.renewalPromptWorking': "Сақталуда…",
+    'phone.renewalPromptSaved': "Телефон еске салуларына қатысты таңдауыңыз сақталды.",
+    'phone.renewalPromptFailed': "Таңдауыңызды растау мүмкін болмады. Сақталған күйді көру үшін осы бетті қайта жүктеңіз.",
   },
   az: {
     'phone.heading': 'Telefon nömrəniz',
@@ -910,6 +1057,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Hazırda telefon nömrələri toplanmır. Nömrəniz siz onu silənə qədər saxlanılır.',
     'phone.foot':
       'Bu nömrəyə heç nə göndərilmir: bu platformaya heç bir mesajlaşma xidməti qoşulmayıb. Hələlik əməkdaşların heç bir ekranı da onu göstərmir.',
+    'phone.renewalPromptHeading': "Yenilənmə barədə telefon xatırlatmaları",
+    'phone.renewalPromptBody': "Saxlanmış nömrənizdən abunəliyin yenilənməsi barədə telefon xatırlatmaları üçün ayrıca istifadəyə icazə verə bilərsiniz. Bu, ödənişə və ya avtomatik pul tutulmasına icazə vermir. Hazırda yenilənmə barədə telefon mesajları göndərilmir.",
+    'phone.renewalPromptAllow': "Yenilənmə barədə telefon xatırlatmalarına icazə ver",
+    'phone.renewalPromptWithdraw': "İcazəni geri götür",
+    'phone.renewalPromptWorking': "Saxlanılır…",
+    'phone.renewalPromptSaved': "Telefon xatırlatmaları ilə bağlı seçiminiz saxlanıldı.",
+    'phone.renewalPromptFailed': "Seçiminizi təsdiqləmək mümkün olmadı. Saxlanmış vəziyyəti görmək üçün bu səhifəni yeniləyin.",
   },
   tg: {
     'phone.heading': 'Рақами телефони шумо',
@@ -952,6 +1106,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Ҳоло рақамҳои телефон ҷамъ карда намешаванд. Рақами шумо то вақте ки онро нест накунед, нигоҳ дошта мешавад.',
     'phone.foot':
       'Ба ин рақам ҳеҷ чиз фиристода намешавад: ба ин платформа ягон хадамоти паёмрасонӣ пайваст нест. Ҳоло ягон экрани кормандон низ онро нишон намедиҳад.',
+    'phone.renewalPromptHeading': "Ёдраскуниҳои телефонии тамдиди обуна",
+    'phone.renewalPromptBody': "Шумо метавонед алоҳида иҷозат диҳед, ки рақами сабтшудаи шумо барои ёдраскунии телефонии тамдиди обуна истифода шавад. Ин иҷозати пардохт ё гирифтани худкори маблағ нест. Ҳоло паёмҳои телефонии тамдиди обуна фиристода намешаванд.",
+    'phone.renewalPromptAllow': "Ёдраскуниҳои телефонии тамдидро иҷозат диҳед",
+    'phone.renewalPromptWithdraw': "Иҷозатро бозпас гиред",
+    'phone.renewalPromptWorking': "Сабт шуда истодааст…",
+    'phone.renewalPromptSaved': "Интихоби шумо барои ёдраскуниҳои телефонӣ сабт шуд.",
+    'phone.renewalPromptFailed': "Интихоби шуморо тасдиқ кардан нашуд. Барои дидани маълумоти сабтшуда ин саҳифаро аз нав бор кунед.",
   },
   ky: {
     'phone.heading': 'Телефон номериңиз',
@@ -993,6 +1154,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Азыр телефон номерлери чогултулбайт. Номериңиз аны өзүңүз өчүргөнгө чейин сакталат.',
     'phone.foot':
       'Бул номерге эч нерсе жөнөтүлбөйт: бул платформага эч кандай билдирүү кызматы туташтырылган эмес. Азырынча кызматкерлердин эч бир экраны да аны көрсөтпөйт.',
+    'phone.renewalPromptHeading': "Жаңыртуу тууралуу телефон эскертмелери",
+    'phone.renewalPromptBody': "Сакталган номериңизди жазылууну жаңыртуу тууралуу телефон эскертмелери үчүн өзүнчө колдонууга уруксат бере аласыз. Бул төлөмгө же автоматтык акча алууга уруксат бербейт. Учурда жаңыртуу тууралуу телефон билдирүүлөрү жөнөтүлбөйт.",
+    'phone.renewalPromptAllow': "Жаңыртуу тууралуу телефон эскертмелерине уруксат берүү",
+    'phone.renewalPromptWithdraw': "Уруксатты кайтарып алуу",
+    'phone.renewalPromptWorking': "Сакталууда…",
+    'phone.renewalPromptSaved': "Телефон эскертмелери боюнча тандооңуз сакталды.",
+    'phone.renewalPromptFailed': "Тандооңузду ырастоо мүмкүн болгон жок. Сакталган абалды көрүү үчүн бул баракты кайра жүктөңүз.",
   },
   tk: {
     'phone.heading': 'Telefon belgiňiz',
@@ -1034,6 +1202,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Häzir telefon belgileri ýygnalmaýar. Belgiňiz ony özüňiz aýyrýançaňyz saklanýar.',
     'phone.foot':
       'Bu belgä hiç zat iberilmeýär: bu platforma hiç hili habarlaşma hyzmaty birikdirilmändir. Häzirlikçe işgärleriň hiç bir ekrany hem ony görkezmeýär.',
+    'phone.renewalPromptHeading': "Täzelemek barada telefon ýatlatmalary",
+    'phone.renewalPromptBody': "Saklanan belgiňiziň abuna ýazylmany täzelemek barada telefon ýatlatmalary üçin ulanylmagyna aýratyn rugsat berip bilersiňiz. Bu tölege ýa-da awtomatik pul almaga rugsat bermeýär. Häzir täzelemek barada telefon habarlary iberilmeýär.",
+    'phone.renewalPromptAllow': "Täzelemek barada telefon ýatlatmalaryna rugsat ber",
+    'phone.renewalPromptWithdraw': "Rugsady yzyna al",
+    'phone.renewalPromptWorking': "Ýatda saklanýar…",
+    'phone.renewalPromptSaved': "Telefon ýatlatmalary baradaky saýlawyňyz ýatda saklandy.",
+    'phone.renewalPromptFailed': "Saýlawyňyzy tassyklap bolmady. Ýatda saklanan ýagdaýy görmek üçin bu sahypany täzeden ýükläň.",
   },
   ta: {
     'phone.heading': 'உங்கள் தொலைபேசி எண்',
@@ -1077,6 +1252,13 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'தற்போது தொலைபேசி எண்கள் சேகரிக்கப்படுவதில்லை. நீங்கள் நீக்கும் வரை உங்கள் எண் வைக்கப்பட்டிருக்கும்.',
     'phone.foot':
       'இந்த எண்ணுக்கு எதுவும் அனுப்பப்படுவதில்லை: இந்தத் தளத்துடன் எந்தச் செய்தி அனுப்பும் சேவையும் இணைக்கப்படவில்லை. பணியாளர்களின் எந்தத் திரையும் இதை இன்னும் காட்டுவதில்லை.',
+    'phone.renewalPromptHeading': "புதுப்பித்தல் தொடர்பான தொலைபேசி நினைவூட்டல்கள்",
+    'phone.renewalPromptBody': "சந்தா புதுப்பித்தல் பற்றிய தொலைபேசி நினைவூட்டல்களுக்கு உங்கள் சேமிக்கப்பட்ட எண்ணைப் பயன்படுத்த தனியாக அனுமதி அளிக்கலாம். இது பணம் செலுத்தவோ தானாகப் பணம் வசூலிக்கவோ அனுமதி அளிப்பதில்லை. தற்போது புதுப்பித்தல் தொடர்பான தொலைபேசி செய்திகள் அனுப்பப்படுவதில்லை.",
+    'phone.renewalPromptAllow': "புதுப்பித்தல் தொலைபேசி நினைவூட்டல்களை அனுமதி",
+    'phone.renewalPromptWithdraw': "அனுமதியைத் திரும்பப் பெறுக",
+    'phone.renewalPromptWorking': "சேமிக்கப்படுகிறது…",
+    'phone.renewalPromptSaved': "தொலைபேசி நினைவூட்டல் குறித்த உங்கள் தேர்வு சேமிக்கப்பட்டது.",
+    'phone.renewalPromptFailed': "உங்கள் தேர்வை உறுதிப்படுத்த முடியவில்லை. சேமிக்கப்பட்டதைப் பார்க்க இந்தப் பக்கத்தை மீண்டும் ஏற்றவும்.",
   },
   ne: {
     'phone.heading': 'तपाईंको फोन नम्बर',
@@ -1117,5 +1299,12 @@ export const PHONE: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'phone.paused': 'अहिले फोन नम्बरहरू सङ्कलन गरिँदैनन्। तपाईंले नहटाएसम्म तपाईंको नम्बर राखिन्छ।',
     'phone.foot':
       'यो नम्बरमा केही पनि पठाइँदैन: यस प्लेटफर्ममा कुनै सन्देश सेवा जोडिएको छैन। कर्मचारीको कुनै पनि स्क्रिनले अहिलेसम्म यसलाई देखाउँदैन।',
+    'phone.renewalPromptHeading': "नवीकरणका फोन सम्झनाहरू",
+    'phone.renewalPromptBody': "सदस्यता नवीकरणका फोन सम्झनाका लागि आफ्नो सुरक्षित नम्बर प्रयोग गर्न छुट्टै अनुमति दिन सक्नुहुन्छ। यसले भुक्तानी वा स्वचालित रूपमा रकम लिन अनुमति दिँदैन। अहिले नवीकरणका फोन सन्देशहरू पठाइँदैनन्।",
+    'phone.renewalPromptAllow': "नवीकरणका फोन सम्झनालाई अनुमति दिनुहोस्",
+    'phone.renewalPromptWithdraw': "अनुमति फिर्ता लिनुहोस्",
+    'phone.renewalPromptWorking': "सुरक्षित हुँदैछ…",
+    'phone.renewalPromptSaved': "फोन सम्झनासम्बन्धी तपाईंको रोजाइ सुरक्षित गरियो।",
+    'phone.renewalPromptFailed': "तपाईंको रोजाइ पुष्टि गर्न सकिएन। सुरक्षित भएको हेर्न यो पृष्ठ फेरि लोड गर्नुहोस्।",
   },
 };

@@ -8,7 +8,7 @@ import {
   type MastheadLabels, type SessionSummary,
 } from '@/lib/session';
 
-import { sessionOnce } from './session-once';
+import { sessionOnce, SESSION_REFRESH_EVENT } from './session-once';
 import { ThemeControl, type ThemeControlProps } from './theme-control';
 
 /**
@@ -32,12 +32,18 @@ export function MastheadActions({
 
   useEffect(() => {
     let here = true;
-    // The same answer the notice about changed documents waits for.
-    void sessionOnce().then((answer) => {
-      if (here && answer.signedIn) setSession(answer);
-    });
+    // The same answer the policy pop-up waits for. A sign-in made without a
+    // full page load invalidates the signed-out answer and asks again.
+    const update = () => {
+      void sessionOnce().then((answer) => {
+        if (here && answer.signedIn) setSession(answer);
+      });
+    };
+    update();
+    window.addEventListener(SESSION_REFRESH_EVENT, update);
     return () => {
       here = false;
+      window.removeEventListener(SESSION_REFRESH_EVENT, update);
     };
   }, []);
 

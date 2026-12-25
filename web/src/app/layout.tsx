@@ -117,8 +117,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const t = translator(code);
   const locale = localeByCode(code);
   const readingLabel = languageShownFor(code, 'account');
-  // The notice about changed documents is in the language the policy pages
-  // are in for this reader: theirs, or English marked as English.
+  // The policy pop-up is in the language the policy pages are in for this
+  // reader: theirs, or English marked as English.
   const policyShown = languageShownFor(code, 'policy');
   // "Admin" in the navigation, for staff: the console's own word for itself.
   const consoleShown = languageShownFor(code, 'console');
@@ -207,8 +207,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </main>
 
         {/* Draws nothing until somebody signed in has a document that changed
-            since they agreed to it, asked once each time the application is
-            opened: see `_shared/policy-notice.tsx`. */}
+            since they agreed to it. It opens as a modal after sign-in or at a
+            fresh application opening: see `_shared/policy-notice.tsx`. */}
         <PolicyNotice
           locale={code}
           words={{

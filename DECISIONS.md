@@ -4178,10 +4178,14 @@ renewal amount for an existing subscriber is readable from the row rather than i
 today's shelf price — and raising the price is a new version, which cannot move a subscriber
 already on the old one. A test raises it and asserts the projection does not move.
 
-What the projection is **not** is income. No renewal engine exists, no merchant account exists, and
-`commerce.checkout` is off: nothing charges any of these. `/admin/renewals` therefore says that
-above the table, and the function returns `automaticRenewal: false` so the screen cannot decide to
-sound more confident than the system is. The number answers "what have we committed to, and when".
+What the projection is **not** is income. No production renewal engine is connected: the local
+provider-neutral batch worker has a cron handler, but it is not listed in `web/vercel.json` and
+no automatic schedule is configured or deployed. The recurring-provider registry and approved
+action-origin list are empty, and provider-side enrollment/revocation/callback integration is
+incomplete. Nothing charges any of these. `/admin/renewals`
+therefore says that above the table, and the function returns `automaticRenewal: false` so the
+screen cannot decide to sound more confident than the system is. The number answers "what have we
+committed to, and when".
 
 Two smaller rules. A past-due subscription is **projected and counted as at risk** rather than
 dropped, because money owed by somebody who has not paid is the most important row on a cash-flow
@@ -7829,6 +7833,88 @@ document drifts when nothing counts it — 128 pages against a stated 121, 59 ro
 against a stated 53.
 
 
+## Subscription renewal details — DECIDED
+
+The owner resolved the D4 collection, retention, retry-timing, access-grace,
+mandate-reference and plan-change decisions:
+
+- Collect automatically only through an explicit, consented provider mandate;
+  never reuse a payer-approved one-off checkout prompt.
+- Retain a phone for renewal prompts only after opt-in; allow opt-out/deletion.
+  Retain no payment credential or token.
+- Make the initial attempt at the paid-period boundary, retry at +24h, +72h and
+  +120h, and suspend access at +168h if still unpaid. Preserve access through
+  that seven-day retry grace; cancellation preserves only the already-paid
+  period.
+- The owner permits retaining an opaque, provider-issued mandate reference with
+  its consent metadata. This is not permission to retain a payment credential or
+  token.
+- Do not prorate. Apply plan changes at the paid-period boundary, including an
+  annual-to-monthly change at the end of the paid annual term.
+- Preserve the purchased plan version/price and retain subscription records on
+  suspension.
+
+The local policy helper tests the retry schedule, suspension boundary and term
+boundary. Local database work now applies the seven-day access window and defines
+restricted consent/reference and renewal-prompt-consent storage paths. The
+account page offers separate phone-prompt opt-in and opt-out; changing or
+clearing the phone deletes that consent, and the consent table stores no phone
+number. Closing an account deletes the stored phone/prompt consent and locally
+revokes mandate references that account authorized; an already-claimed attempt
+is still reconciled. No prompt is sent by phone, and this permission is not
+payment consent. The local export wrapper in
+`20261281196000_phone_and_prompt_consent_export.sql` now includes the saved
+contact phone/country and the separate prompt-consent time/version in the
+person’s own copy, while recording presence counts rather than the phone in the
+audit detail.
+
+A provider-neutral recurring adapter contract, fake-provider-tested
+orchestrator, recurring-only registry and bounded cursor worker are implemented
+in `web/src/lib/payments/recurring.ts`,
+`web/src/lib/subscription-renewal-orchestrator.ts`,
+`web/src/lib/payments/recurring-provider-registry.ts` and
+`web/src/lib/subscription-renewal-worker.ts`. The runtime provider registry and
+action-origin allowlist are empty. Local-only migrations
+`20261281192000_subscription_renewal_attempt_store.sql` and
+`20261281193000_subscription_renewal_settlement.sql`, together with
+`web/src/lib/subscription-renewal-attempt-store.ts`, add restricted durable
+claims, reads and non-success outcomes plus a service-role-only success writer.
+The writer validates persisted attempt identity and pinned amount, then
+atomically creates the paid renewal order/capture, advances period/access and
+records success; mismatches roll back and exact replays do not extend twice.
+`20261281194000_subscription_renewal_worker.sql` adds due-cycle paging and
+idempotent grace expiry; `20261281195000_subscription_renewal_worker_state.sql`
+adds a service-only lease and durable cursor. The local cron route is not
+registered in `web/vercel.json`, and no schedule is deployed or enabled.
+`20261281197000_subscription_renewal_mandate_and_operations.sql` adds the
+payer-scoped exact-term offer, explicit-consent enrollment session, service-only
+provider-confirmed completion, and private, audited finance/platform-admin
+attempt review/reconciliation RPCs. `/subscriptions` now presents the unchecked
+payer authorization separately from phone-prompt consent; `/api/subscriptions/mandate`
+fails closed on unavailable providers, changed terms, unapproved action URLs or
+unconfirmed writes. `/admin/renewal-attempts` and `/api/admin/renewal-attempts`
+provide private review and original-key reconciliation without manual settlement.
+The local-only `20261281198000_subscription_mandate_revocation_followup.sql`
+adds a private durable queue for local withdrawal and provider-confirmed
+enrollment results that cannot be accepted locally. Pending, unknown or failed
+provider-side outcomes retain the reference and block new setup and renewal
+claims until a reviewed adapter confirms revocation. These are local scaffolding
+only: no recurring provider is selected or registered, and provider-side
+enrollment/revocation/callback integration is not complete. The runtime
+collection switch defaults off and the database `commerce.subscriptions` code
+gate remains unchanged. All nine D4-related migrations, including the separate
+caller-only export migration, remain local-only; no D4 hosted change, deployment,
+provider call, scheduled worker run or live renewal has occurred. Recovery and
+monitoring guidance is in `docs/subscription-renewals-runbook.md`.
+
+**Cancellation race, owner-approved policy: honor a provider-confirmed capture
+already in flight.** If a provider confirms a capture after cancellation began,
+book the captured amount as a paid term, keep the subscription cancelled, and do
+not create another attempt or restore renewal eligibility/grace. This is the
+approved meaning of the cancellation boundary for a previously claimed request.
+The local settlement behavior and cancellation-race test match; provider-specific
+verification remains a production prerequisite.
+
 ## D1–D8 recommendations approved — 2026-11-03
 
 The owner said to proceed with the recommendations in Part 1 of
@@ -7841,9 +7927,17 @@ bypass a feature's safety gates.
   policy rather than editing the existing version.
 - D2: no lesson transcripts for now; do not treat transcript search as a build.
 - D3: no spend alert; retain the enforced 50 GB ceiling.
-- D4: seven-day grace, three retries then suspension, no proration, upgrades at
-  the next monthly renewal, and honour the purchased version on renewal. Keep
-  records on suspension.
+- D4: preserve access through the seven-day retry grace;
+  attempt at period end, +24h, +72h and +120h, then suspend access at +168h if
+  unpaid. No proration; plan changes apply at the paid-period boundary, including
+  annual-to-monthly at annual term end. Renew only with an explicit, consented
+  provider mandate, never a one-off checkout prompt. Phone-based prompts are
+  opt-in with opt-out/deletion. Retain no payment credential/token; an opaque
+  provider mandate reference may be kept with consent metadata. Preserve the
+  purchased plan version/price and records on suspension. The owner-approved
+  cancellation policy honors a provider-confirmed capture already in flight
+  when cancellation occurs, books that paid term, and keeps cancellation in
+  force; no new attempt or grace is restored.
 - D5: finance admin up to 25% of an order; above that or where teacher earnings
   have accrued, platform admin also approves. An opener cannot approve their own
   request. Approval is an agreement, not a transfer of money.
@@ -7871,8 +7965,14 @@ After being asked each question, the owner revised the earlier blanket approval:
   excluded.
 - **D3:** alert at 80% of the monthly storage budget. The owner has not supplied
   an amount or currency; do not invent one or claim an alert is implemented.
-- **D4:** seven-day grace, three retries then suspension, no proration, upgrades
-  at next monthly renewal, purchased price version honoured, records retained.
+- **D4:** preserve access through the seven-day retry
+  grace; attempt at period end, +24h, +72h and +120h, then suspend access at
+  +168h if unpaid. No proration; apply plan changes at the paid-period boundary,
+  including annual-to-monthly at annual term end. Require an explicit, consented
+  provider mandate, never a one-off checkout prompt. Phone prompts are opt-in
+  with opt-out/deletion; retain no payment credential/token. An opaque provider
+  mandate reference may be kept with consent metadata. Preserve the purchased
+  plan version/price and records on suspension.
 - **D5:** every refund requires the owner's approval. The requester cannot approve
   their own request. Approval does not transfer money.
 - **D6:** learners and the author may reply, subject to moderation. This replaces

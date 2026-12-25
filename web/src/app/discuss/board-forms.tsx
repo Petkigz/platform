@@ -158,7 +158,7 @@ export function AgreeForm({ documents, words }: { documents: BoardAgreement[]; w
       }
       const json = (await res.json().catch(() => null)) as { ok?: unknown; reason?: unknown } | null;
       if (res.ok && json?.ok === true) {
-        // The notice under the page stops telling about a document just agreed to.
+        // The policy pop-up stops telling about a document just agreed to.
         window.dispatchEvent(new CustomEvent(AGREED_EVENT, { detail: document.slug }));
         continue;
       }

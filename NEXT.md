@@ -30,6 +30,78 @@ permits direct Auth API updates without reauthentication, so this is local app
 protection, not provider-wide enforcement. Those decisions and their test evidence remain in
 the implementation history below.
 
+The owner-approved D4 renewal policy is implemented and locally tested in nine
+local-only migrations, `20261281190000` through
+`20261281198000_subscription_mandate_revocation_followup.sql`. Automatic
+collection remains unavailable: it requires a separate, explicit, consented
+provider mandate, and a one-off checkout prompt is not authorization. The local
+retry/access projection, restricted consent/reference storage and distinct
+renewal-phone-prompt opt-in/withdrawal do not call a provider, create orders or
+charge. The provider-neutral recurring contract, hardened adapter wrapper,
+recurring-only registry and injected one-cycle orchestrator have fake-provider
+coverage for stable idempotency, exact-amount settlement and unresolved-outcome
+reconciliation. The restricted attempt store provides due-cycle reads, durable
+claims and non-success outcomes; claims re-check the code gate, current consented
+mandate, cycle, due time, pinned recurring price and absence of an unresolved
+mandate-revocation follow-up. The service-role-only
+settlement writer creates the paid renewal order, capture, term and access
+atomically; the worker provides keyset paging and grace-expiry handling. A local
+`/api/cron/subscription-renewals` handler exists, but it is not listed in
+`web/vercel.json`; no automatic schedule is configured or deployed. The payer
+consent UI/API and private finance/platform-admin review and original-key
+reconciliation UI/API also exist locally. A payer can now withdraw local renewal
+authority; a private durable queue captures the provider reference atomically on
+opt-out, cancellation/expiry, account closure or replacement. Consent-withdrawal
+parsers now accept only the route's exact `withdrawn/queued` and
+`already_withdrawn/may_be_pending` response pairs. A provider-confirmed but
+locally rejected enrollment now inserts its follow-up in the same transaction
+as the rejection; the route's immediate cleanup reuses that idempotent queue row.
+Renewal claims, enrollment completion/start and queue insertion serialize on the
+subscription row, and account closure takes parent locks before authority rows.
+A late callback from an expired setup is tested against a newer active mandate;
+while its old revoke remains unresolved, no new renewal claim is written. The
+finance/platform queue can record a private note or reconcile through a registered
+adapter; unresolved cases remain open and keep their reference until
+provider-confirmed revocation, then erase it. New collection defaults off, the
+recurring-provider registry and approved action-origin list are empty, and
+provider-side mandate enrollment/revocation/callback integration remains
+incomplete. Failed page/load paths try to release the lease without advancing
+the cursor; fake-provider coverage verifies recovery, retries and aggregate-only
+reporting.
+
+`20261281196000_phone_and_prompt_consent_export.sql` adds the caller's stored
+phone/country and renewal-prompt consent time/version to their own
+JSON/CSV/print data export; its audit records presence, never the phone or
+consent values. No credential, token or mandate reference is exported. The owner
+chose on 2026-10-15 to honor a provider-confirmed capture already in flight when
+cancellation occurs, book that paid term, and leave cancellation in force. The
+existing local settlement behavior matches this choice; do not start another
+attempt or restore renewal eligibility/grace. Keep `commerce.subscriptions`
+code-gated. All nine D4-related migrations remain local-only; none has been
+applied to Supabase or deployed, and no scheduled worker run, provider call or
+live renewal was attempted. Provider revocation follow-up is durably queued
+locally, but unresolved references remain pending until a reviewed adapter
+confirms revocation.
+
+Latest local validation (2026-10-15): ten selected database suites passed
+**99/99**, including subscriptions, renewal projection/attempts/settlement/worker,
+mandate operations, phone/export and account-erasure coverage. All **311 web
+test files** were rerun in six bounded-concurrency batches and passed **3,243/3,243**;
+the earlier unbatched web run had timed out. The focused web selection passed
+**84/84**, including the policy notice, recurring adapter, mandate/revocation,
+prompt-consent and renewal-worker tests. `npm run typecheck:web`, `npm run lint`,
+`npm run check:repo`, `git diff --check`, and `cd web && npx biome ci src` passed.
+Biome's web config now matches CLI 2.6.10 and explicitly keeps this workspace
+lint-only; no mass formatting was applied. Full database-suite verification
+remains open: the whole-run invocation exceeded 30 minutes and was stopped while
+still running, so the selected 99/99 does not replace it.
+
+A source audit of current authorization-row update paths found payer withdrawal
+and account closure take parent subscription locks first; the terminal-status
+hook already runs under its subscription update lock. Direct API-role table DML
+is revoked. PGlite covers relevant ordering, but no two-session PostgreSQL test
+ran, so concurrent lock behavior remains unverified independently.
+
 The seven-migration chain is no longer a candidate. After the owner confirmed
 the target and readiness, the protected workflow on commit `14f5f7d` completed
 successfully in GitHub run `49296633371`. Its gate, repository checks, complete
@@ -78,7 +150,8 @@ a suspended reviewer is refused. Focused PGlite regression suites passed
 64/64, and the pinned hosted migration-394 guard test passed 15/15 while
 rejecting the local-only reviewer migration. That is the 395th file; the coursework
 scan-gate candidate is the 396th. The expanded reviewer selection passed 102/102,
-and the current full local DB suite passes 2,935/2,935 across 191 suites. This candidate has **not** been applied to Supabase; the hosted privilege finding above remains current until a
+and the full local DB suite passed 2,945/2,945 across 193 suites at that earlier
+checkpoint. This candidate has **not** been applied to Supabase; the hosted privilege finding above remains current until a
 separately authorized apply and hosted verification. Local SQL-role tests and the disposable PostgREST contract run do not
 establish hosted JWT/API behavior. The guardian tables have no direct DML for
 `anon` or `authenticated` after the approved boundary migration.
@@ -559,10 +632,57 @@ form and exact same-origin API path now record an explicitly attested,
 provider-confirmed event only after the case is lost. The local route smoke rejects
 cross-origin and unconfirmed requests and confirms the RPC payload; it uses a
 synthetic Auth/REST service, not hosted RLS or provider verification. The form
-records an internal ledger movement only. Renewal and failed-payment retry remain
-open. The same audit closed the course-approval row, whose note still
-claimed an appeals queue was missing when `/admin/appeals` is built and
-privileged-only.
+records an internal ledger movement only. **D4 renewal policy is implemented locally and covered by focused tests, but
+remains non-charging and code-gated.** Collection requires a separate explicit,
+consented provider mandate; a one-off checkout prompt is not authorization.
+Renewal phone prompts use separate purpose-specific opt-in/withdrawal, and
+changing or removing a phone deletes that prompt consent. No payment credential
+or token is stored; an opaque provider-issued mandate reference may be retained
+only with consent metadata. The schedule attempts at period end, retries at
++24h, +72h and +120h, preserves access through the seven-day grace only for
+eligible renewals, and suspends at +168h if unpaid. Cancellation preserves paid
+time only; there is no proration, plan changes take effect at the paid-period
+boundary (including annual-to-monthly at annual term end), and purchased
+version/price and records are preserved. The provider-neutral recurring
+contract, safe-adapter wrapper, separate recurring registry, injected cycle
+orchestrator and cursor-based batch worker are fake-tested in
+`web/src/lib/payments/recurring.ts`, `web/src/lib/payments/recurring-adapter.ts`,
+`web/src/lib/payments/recurring-provider-registry.ts`,
+`web/src/lib/subscription-renewal-orchestrator.ts` and
+`web/src/lib/subscription-renewal-worker.ts`. Local migrations
+`20261281192000_subscription_renewal_attempt_store.sql`,
+`20261281193000_subscription_renewal_settlement.sql`,
+`20261281194000_subscription_renewal_worker.sql` and
+`20261281195000_subscription_renewal_worker_state.sql`, plus
+`web/src/lib/subscription-renewal-attempt-store.ts`, provide restricted cycle
+paging, claims, attempt reads, non-success outcomes, atomic success settlement,
+grace expiry and the service-only lease/cursor. The batch processes one ordered
+page of at most 100 cycles (default 50), returns a continuation cursor, and
+defaults new automatic collection off; it can still reconcile open attempts.
+A local cron handler exists, but no schedule is configured in `web/vercel.json`.
+The handler is not deployed. The success path records a confirmed result only and
+makes no provider call by itself. The provider registry and approved action-origin
+list are empty; no concrete recurring adapter or provider-side
+mandate-enrollment/revocation/callback integration is available. The local
+provider-neutral contract passes the durable enrollment-session UUID as the
+idempotency key and supports lookup by that key when no provider reference was
+saved. Before adapter registration, verify the provider honors both behaviors.
+The local-only `20261281198000_subscription_mandate_revocation_followup.sql`
+adds a private durable queue for unresolved provider-side revocation; pending,
+unknown or failed outcomes retain the reference and block new mandate setup and
+renewal claims until a reviewed adapter confirms revocation. The payer consent
+UI/API and private finance/platform-admin review and original-key reconciliation
+UI/API are now present locally. The owner chose on 2026-10-15 to
+honor a provider-confirmed capture already in flight when cancellation occurs as
+a paid term while leaving cancellation in force. This local behavior is
+approved; do not start another attempt or restore renewal eligibility/grace. The
+local-only migration `20261281196000_phone_and_prompt_consent_export.sql` adds
+the caller's stored phone/country and renewal-prompt consent time/version to
+their own data export, with presence-only audit details. All nine D4-related
+migrations remain local-only; no hosted migration, deployment, scheduled worker
+run, provider call or live charge has occurred. The same audit closed the course-approval row,
+whose note still claimed an appeals queue was missing when `/admin/appeals` is
+built and privileged-only.
 
 Four decisions came back from the owner on 2026-10-19, and all four are
 recorded in `DECISIONS.md`:
@@ -1062,7 +1182,7 @@ moves; `platform.search` blamed a missing index when no transcript text existed.
 Optional author-provided transcripts now exist and are searchable only when the caller may read them. Both rows
 have since been updated; their switches did not move.
 
-Verification: **The local tree has 396 migrations across 191 suites; the hosted ledger remains at 394 versions through `20261281187000`.** The 395th file, `20261281188000_reviewer_audited_write_boundary.sql`, and the 396th file, `20261281189000_coursework_file_scan_gate.sql`, are local-only candidates; neither has been applied to Supabase. The full local `npm run test:db` passed **2,935/2,935** across 191 suites; focused `DB_SUITES='coursework files'` passed **39/39**. The focused scanner, upload-safety, quarantine-scan and media-verification web tests passed **30/30**; the full `npm run test:web` passed **3,182/3,182**. The focused reviewer selection (`review`, `reviewer register`, `review by a verified reviewer`, `suspension sets approvals aside`) passed **102/102**; the exact hosted migration-394 guard passed **15/15**; hosted-backup unit tests passed **11/11**. The mocked `npm run test:hosted-postgrest-smoke` passed **7/7**; the opt-in hosted smoke has not run. GitHub PostgREST contract run `49537225654` passed against disposable PostgreSQL/PostgREST with a stand-in sign-in service; scratch backup drill `49537225818` passed using synthetic data. None contacted the hosted project. `node scripts/postgrest-schema-snapshot.mjs --check` passed with 200 relations, 450 foreign keys and 396 local migrations. `node scripts/platform-grants-check.mjs` reports 396 migrations and 1,230 modeled API-role privileges, the same with and without modeled Supabase defaults. The hosted ledger, real ClamAV/R2 integration, hosted API behavior, flags and deployment remain unchanged/unverified.
+Verification: **The current local tree has 405 migrations across 195 suites; the hosted ledger remains at 394 versions through `20261281187000`.** Local-only candidates 395–405 are `20261281188000_reviewer_audited_write_boundary.sql`, `20261281189000_coursework_file_scan_gate.sql`, and `20261281190000` through `20261281198000` for D4 renewal policy, consent, worker, export, payer enrollment/operations, and the durable private mandate-revocation follow-up; none has been applied to Supabase. Ten selected database suites passed **99/99**. The full local DB invocation exceeded 30 minutes and was stopped while still running, so a full-suite pass is not established. The full web suite passed **3,243/3,243 across 35 suites**. `npm run typecheck:web`, `npm run lint`, `npm run build`, `npm run check:repo`, `node scripts/postgrest-schema-snapshot.mjs --check`, `node scripts/platform-grants-check.mjs`, and `git diff --check` passed. The schema snapshot reports **207 relations, 467 foreign keys and 405 migrations**; the grants checker reports **1,235 modeled API-role privileges**, identical with and without modeled Supabase defaults. The local renewal cron handler remains unscheduled: it is absent from `web/vercel.json`, and no automatic schedule is configured or deployed. Its recurring-provider registry and approved action-origin list are empty; new collection defaults off. The payer-consent UI/API and private finance/platform-admin operations UI/API are local only. Unresolved provider-side mandate revocations remain queued and block new mandate setup and renewal claims; provider-specific verification remains required. PGlite regressions cover late-callback/claim ordering and account closure, and the lock order was reviewed, but no two-session PostgreSQL lock test ran here because no local PostgreSQL endpoint is configured. No D4 deployment, scheduled worker run, external provider call or live charge occurred. Keep `commerce.subscriptions` code-gated. The owner confirmed on 2026-10-15 that `orders.payment_evidence` should remain readable to every active billing-account member and privileged staff under the existing `orders_read` policy; the Group 5 regression verifies payer and invoice-only member access, privileged support access, and stranger denial. No access policy change was needed.
 
 The protected 387-to-394 runner was committed in `14f5f7d`; GitHub run `49296633371` applied exactly seven reviewed migrations. A separate read-only ledger query confirms 394 versions through `20261281187000`. Do not rerun or extend that hosted chain. The runner and ledger verify migration history/schema/grants, not application behavior or JWT-backed PostgREST/HTTP behavior.
 
@@ -1096,10 +1216,10 @@ Read it with `FLAGS.md` (the state and preconditions of each flag) and
 | **Upload cost control** | A per-file ceiling of 8 GiB that the browser can now actually reach: `lib/digest.ts` hashes a slice at a time so the checksum does not cap the size, and above 32 MiB `lib/multipart-upload.ts` sends 16 MiB parts so the transport does not either — a failed part is retried rather than the file restarted. **The cumulative quota exists too**: `media.upload_quota_gb_per_teacher` is 50 GB of master bytes, `media_upload_allowance()` answers whether one more upload fits, `my_media_storage()` reports what an account already holds, and `/api/media` refuses a `request_upload` or `initiate_multipart` that would not fit, naming the space left | A spend alert. Resuming needs the same file to be chosen again, because the checksum is what recognises it, so a half-sent file cannot be finished from the library without it; and an unfinished upload whose key was not derived from an asset can be listed but not ended, since the audit trail would have nothing to point at | **Switch:** `platform.cost_controls` ships off, so every upload passes today. The quota policy itself is decided — note that `register_media_upload()` is open to **any signed-in user**, not only teachers, because learners attach files to assignment submissions through the same table, so the setting is a quota per person rather than a role check |
 | **Assignments** (`learning.assignments`) | Task authoring, self-paced and cohort deadlines, one private submission per learner, drafts and hand-in, marking with immutable feedback, a revision loop with an append-only snapshot, and **file hand-ins**: register → presigned PUT → server-verified confirm, attach in the same transaction, listed by name for the household and the course author, opened through a redirect that re-checks permission — with the type and size ceilings checked before a byte moves, and a separate `coursework` file kind no lesson can point at. **Retention is a clock** (`20261281010000`): a year after the later of the class ending and the hand-in, thirty days after an erased learning record where that is sooner, tombstoned at once when the submission goes, with a written hold as the only thing that stops it. **And a review is a record** (`20261281011000`): append-only, staff or the marker only, never the household, a concern carrying a sentence, and `/admin/coursework` showing what nobody has looked at without gating anything; 20 database tests, 13 web tests, 12 on the clock, 15 on the review. **Local scan gate added:** the assignment/cohort confirmation route now requires a configured Unix-socket ClamAV scan, tests EICAR plain and in ZIP before fetching, bounds reads to 25 MiB, compares the exact scanned SHA-256 with the server-recorded declaration, stores an append-only receipt, blocks normal byte access without the latest matching clean receipt, and sends detected/integrity-mismatched files to the named-owner quarantine queue. This is local code, not a tested deployment. | Real maintained ClamAV/runtime and R2 verification, distributed scan capacity and signature-freshness evidence; scanning teacher library masters is a separate unresolved path; school-wide retention rules beyond the children's policy | **Decision (2026-10-15):** scan every assignment/cohort hand-in before normal access; flagged files stay held for manual review. This code path fails closed, but before rollout verify the actual scanner/storage path, isolate the worker, define limits for encrypted/archive files, name the safeguarding lead, and document access/escalation and end-to-end alerts. No hosted behavior was tested; both flags remain off. The same rule holds `learning.cohorts`. |
 | **Cohorts** | Tables, exact-version pinning, opt-in join/leave, capacity serialisation, family opt-in for children, counts on the manager and, since row 32, names and progress on the class page for the teacher who opened it, teacher manager, learner join/leave, the teacher-set `join_closes_at` window, how full each class is on the course page a joiner reads it from (`cohort_places()`, counts only — the roster stays behind `can_read_cohort_member()`), and the teacher's control over the published number (`set_cohort_capacity()`, never below the learners already in the class) | Nothing structural | The local coursework scan/access gate is implemented, but no real scanner/R2 deployment, signature freshness, safeguarding owner process or end-to-end alert path is verified. `learning.cohorts` ships `false` and stays off until these gates and a separate enablement decision pass. |
-| **Learner analytics** (`SCREENS.md` row 32) | `can_read_learner_course_progress()`, `cohort_learner_progress()`, the class page with a roster ordered by need, `teacher_course_analytics()` with enrolments/completions/certificates, `/teach/[courseId]/reports`, and the class list as a CSV a teacher downloads from the class page, recorded in the audit log before the file is sent. **The household's own view is `learner_across_courses()`** *(2026-11-02)*, read by `/family/[childId]`: every course one learner is taking, in one call, with the same completion number the certificate engine uses. It is not a teacher's route and cannot become one — its only branch is `can_access_learner()`, and the author of the course is refused by a test | Both have a file *(2026-11-02)* — the roster through `log_cohort_roster_export()` and the course report through `export_course_report()`, which audits the copy and hands back exactly what it audited | **Nothing.** Decided 2026-11-01: a roster stays readable for as long as the course exists, so the row stops asking a question the platform answers by doing nothing |
+| **Learner analytics** (`SCREENS.md` row 32) | `can_read_learner_course_progress()`, `cohort_learner_progress()`, the class page with a roster ordered by need, `teacher_course_analytics()` with enrolments/completions/certificates, `/teach/[courseId]/reports`, and the class list as a CSV a teacher downloads from the class page, recorded in the audit log before the file is sent. **The household's own view is `learner_across_courses()`** *(2026-11-02)*, read by `/family/[childId]`: every course one learner is taking, in one call, with the same completion number the certificate engine uses. It is not a teacher's route ananch is `can_access_learner()`, and the author of the course is refused by a test | Both have a file *(2026-11-02)* — the roster through `log_cohort_roster_export()` and the course report through `export_course_report()`, which audits the copy and hands back exactly what it audited | **Nothing.** Decided 2026-11-01: a roster stays readable for as long as the course exists, so the row stops asking a question the platform answers by doing nothing |
 | **Reviewer access to lesson media** | `may_review_version_media()` — an accepted or in-progress assignment and nothing else — as a third branch of `may_play_rendition()`, with the player wired into `/review/[assignmentId]`; `may_watch_master()`, `master_preview_target()` and `/api/media/master` for the uploader, staff and the version author, with `Watch` on `/teach/media` and `/admin/media`; 19 database tests, most of them refusals | Any copy for a reviewer: no download, no master, no export. Aggregate review analytics | **Nothing.** Decided 2026-10-20: "other teachers" means a reviewer checking quality for a named period, not co-teachers and not any teacher on the platform. The period is the assignment's state, so access ends with the review |
 | **Live classes with teacher-only recording** | Sessions, join windows, attendance, the roster, `/live` and the teacher's scheduling form; the room URL is `delivery.live_room_base + '/room/' + slug`. Teacher-only capture is the rule. Since 2026-11-01 a finished class can carry the **address** of a recording the teacher made elsewhere — attached by the host or staff, over https, watchable by anybody entitled to the course while their enrolment lasts, never readable from the session row, and announced once per class. *(2026-11-02)* The empty setting is now written down as a **deliberate gap** rather than a to-do: `docs/deploy/README.md` §3.3a says what an operator sets, what the refusal is, and — in as many words — what has never been verified | The media server: anything that actually carries audio and video. Hosting the bytes rather than holding a link | **Decided 2026-11-02: leave it a documented gap.** Keep the setting and the explanation, do not pin a host, and make no claim that a live class has carried a minute of audio or video. The three candidate hosts are named in the runbook, and the public `meet.jit.si` is recorded as the wrong answer for a child's classroom |
-| **Payments** | MTN MoMo and Airtel adapters, checkout, orders, refunds, reconciliation, disputes, financial adjustments, subscriptions with entitlement grants that drive access, 50% teacher-share accrual with the split snapshotted per row, and the **72-hour refund window** (2026-10-23): a customer asks within three days of the payment, staff can still open one afterwards, and a partial goodwill refund has no screen yet | Live credentials, callback verification against a real provider, automatic renewal, failed-payment retry, a merchant account | **External:** provider sandbox and merchant credentials (P12). Do not claim any of this works end to end |
+| **Payments** | MTN MoMo and Airtel one-off adapters, checkout, orders, refunds, reconciliation, disputes, financial adjustments, subscriptions with entitlement grants, 50% teacher-share accrual, and the **72-hour refund window**; plus the locally implemented D4 renewal policy and access/consent model: explicit consented mandates only (one-off checkout prompts are not authority), period-end attempt and retries at +24h/+72h/+120h, seven-day grace only for eligible renewals and suspension at +168h, cancellation through paid time only, no proration, boundary plan changes, and preservation of purchased version/price and records. Phone prompts have separate opt-in/withdrawal and consent deletion on number change/removal. No payment credential/token is stored; only an opaque provider-issued mandate reference with consent metadata is permitted. A provider-neutral recurring boundary, hardened adapter wrapper, recurring-only registry, one-cycle orchestrator and cursor batch worker have fake-provider coverage for claim-before-charge, exact-amount settlement, retries, reconciliation and worker failure isolation. Local-only migrations `20261281192000_subscription_renewal_attempt_store.sql`, `20261281193000_subscription_renewal_settlement.sql`, `20261281194000_subscription_renewal_worker.sql` and `20261281195000_subscription_renewal_worker_state.sql`, plus `web/src/lib/subscription-renewal-attempt-store.ts`, persist guarded cycle claims and outcomes, load due cycles, settle a confirmed success atomically into the paid renewal order/capture/period/access, expire access after the grace boundary and hold the durable scheduler lease/cursor. The separate `20261281196000_phone_and_prompt_consent_export.sql` adds the caller's stored phone/country and prompt-consent time/version to their own data export, with presence-only audit details. Cursor paging, service-role grants, response validation, replay and mismatch rollback are covered locally. The batch defaults new collection off. A local `/api/cron/subscription-renewals` handler exists, but it is not listed in `web/vercel.json`; no schedule is configured or deployed. The route’s recurring-provider registry and approved action-origin list are empty. The owner chose on 2026-10-15 to honor an already-confirmed in-flight capture as a paid term while keeping cancellation in force; provider-specific testing of this policy remains required. No provider is called and no live renewal is charged | A concrete recurring adapter with provider-side enrollment/revocation and callback reconciliation, provider-specific testing of the approved cancellation-race policy, and deployment/monitoring review; the local payer-consent flow and private per-attempt operations are implemented but unconfigured and untested against a provider | **External / keep code-gated:** do not enable `commerce.subscriptions` until provider mandate enrollment/revocation and callback reconciliation are integrated, the local worker path is reviewed, the owner-approved cancellation-race policy is tested with that provider, and the settlement path and scheduler are approved for a separate deployment. All renewal candidates remain local-only; no deployment, provider call or live renewal has occurred |
 | **Payouts** (`teaching.payouts`) | The whole request path: `my_earnings()` and `/teach/earnings`, `request_instructor_payout()` with a tax acknowledgement, the refund-hold setting, one open request per currency (unique index), `my_payouts()`, the finance queue at `/admin/payouts` that shows the amount asked for beside what the ledger owes today, cancellation, failure with a reason the teacher reads, and `complete_instructor_payout()` as the only function that marks an earning paid; `platform_teacher_liability()` reports the balance owed per currency | The provider call itself, and per-teacher destination details | **External:** a payout provider, and a tax treatment per country. `teaching.payouts` is CODE-gated and a trigger refuses to enable it at runtime |
 | **Guardian verification** | Tables and the flow complete — a submission the parent makes themselves, a method and a date rather than a boolean, an expiry that pauses access without deleting anything, and a withdrawal that starts the children's clock. **ON, worldwide, since 2026-11-02** (`20261281019000_guardian_verification_on.sql`): the decision of 2026-11-01 had been recorded and stated in the policy while the settings row still shipped `false`, which meant a deployment built from this repository enrolled a child on an adult's word alone. It is the stricter direction and the owner chose it knowingly, ahead of the legal review. Every verification approved before the switch lapsed at once, because those were approved without a lifetime | Nothing structural. The suite runs the gate in the configuration it ships in only in the suites that own it; most fixtures predate the switch and run with it off, and `supabase/tests/run.mjs` names that debt | **External:** legal review — still what a US under-13 enrolment rests on. The flag stays `admin_setup`-gated, so switching it off is one press |
 | **Notifications** | The in-app centre: `/notifications`, a `notifications` table with RLS on the reader, `notify_user()` writing payout sent/failed/cancelled, a failed encode, and a cancelled class, and two derived reminders computed at read time (a class within a day, a plan renewing within three) each gated on its own flag; 7 tests. The outbox has a state machine *(2026-10-24)*: a five-minute claim lease, a 5/15/60/240/720-minute backoff, a dead letter at `delivery.max_attempts`, a do-not-send list a bounce writes to, and a retry that needs a written reason. The Resend email dispatcher exists but is not configured or verified | Outbound email setup and verification; SMS/push are out of launch scope by decision (2026-10-15) | **Decision (2026-10-15):** in-app + email. Configure and verify Resend, sender/domain, `CRON_SECRET`, worker identity and scheduler before enabling `delivery.notifications`; no flag change is authorized here. |
@@ -1395,6 +1515,7 @@ answers yes only for the author of that version (or staff), only while both
 `learning.cohorts` and `delivery.analytics` are on, and only for a learner with
 an active membership of a cohort that pins exactly that version. Both flags are
 checked inside the predicate rather than in a screen, so no caller reaches the
+a screen, so no caller reaches the
 read path by forgetting one, and turning either off closes the feature without a
 deploy. A learner who left stops being visible at once — a child who leaves a
 class is precisely the case where continuing to watch their pace would be wrong —
@@ -4186,10 +4307,12 @@ memory of it, starts from the repository and not from a conversation.
   with `policy:changed` when it is not the number sent, and then records.
   `POST /api/policies` sends the version and reads nothing first.
   `GET /api/policies` answers which documents changed since the caller
-  agreed to them. `_shared/policy-notice.tsx` asks it once an opening (a
-  tab), from the root layout, after the one `/api/session` question the
-  masthead already asks (`_shared/session-once.ts`). `/notifications` lists
-  each changed document first. `lib/policy-notice.ts` is what they share.
+  agreed to them. `_shared/policy-notice.tsx` asks it after sign-in or on the
+  first page of an opening (a tab), from the root layout, after the one
+  `/api/session` question the masthead already asks (`_shared/session-once.ts`).
+  It opens a native modal; reading or hiding closes it, and hiding is only a
+  device-level acknowledgement, never agreement. `/notifications` lists each
+  changed document first. `lib/policy-notice.ts` is what they share.
   Five sentences, 27 languages (`tmp-words/u35`).
 - *The hosted job.* `scripts/hosted-migration-356.mjs` and the workflow
   "Apply Supabase test migrations 355 and 356" apply both in one run, on a
@@ -4200,8 +4323,9 @@ memory of it, starts from the repository and not from a conversation.
 - *Checked.* `supabase/tests/policy_version_shown.test.mjs` (it publishes a
   version inside a transaction it undoes, so later suites find the documents
   as they were); `lib/policy-notice.test.ts`; `scripts/policies-route-smoke.mjs`
-  in a browser (once an opening, not again on the next page, a version
-  published during a session not announced on it, put away, a failed read
+  in a browser (modal at sign-in, once an opening, not again on the next
+  page, a version published during a session not announced on it, reading
+  closes without agreeing, hide stays away for that version, a failed read
   asked again); `scripts/notifications-route-smoke.mjs`; one more check in
   `scripts/postgrest-contract.mjs` that a real request server picks the
   two-argument function and passes on `policy:changed`.
@@ -11228,8 +11352,8 @@ with. Each of these is one commit, with its test written first.
   against the hosted function with a real closed account.**
 - *The agreement nobody asked for* (`ba7b34f`). The list said "no box on
   `/sign-in`". A box there would make every returning Google user agree
-  again at each sign-in, so it was not built. Instead the notice under
-  every page asks an account that has agreed to nothing at all
+  again at each sign-in, so it was not built. Instead the modal after
+  sign-in asks an account that has agreed to nothing at all
   (`neverAsked()`; "Documents waiting for your agreement: N"), once an
   opening, with sentences the catalogue already had. `GET /api/policies`
   answers `waiting` beside `changed`. Somebody who ticked the box on

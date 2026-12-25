@@ -7,8 +7,8 @@
  *
  * So there are three places, and this module is what they share:
  *
- *   * a notice under every page, asked for once each time the application is
- *     opened and never again until the next opening;
+ *   * a modal notice after sign-in or the first page of an application
+ *     opening, once per tab and never again until a new opening;
  *   * the notifications page, which lists each changed document;
  *   * the document's own page, which already asks for the agreement.
  *

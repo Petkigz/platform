@@ -10,6 +10,7 @@ import { useT } from '@/lib/i18n/client';
 import { signInAddress } from '@/lib/child-login';
 import { PasswordInput } from '@/components/password-input';
 import { GoogleMark } from '@/components/google-mark';
+import { refreshSessionOnce } from '@/app/_shared/session-once';
 
 /**
  * D3: both email+password and phone OTP.
@@ -96,6 +97,7 @@ export function SignInForm({
         );
         router.push(mine?.isChild === true && mine.ownPassword === false ? '/account/password?first=1' : next);
         router.refresh();
+        void refreshSessionOnce();
       } else if (sentPhone) {
         const { error: err } = await supabase.auth.verifyOtp({
           phone: sentPhone,
@@ -105,6 +107,7 @@ export function SignInForm({
         if (err) throw err;
         router.push(next);
         router.refresh();
+        void refreshSessionOnce();
       } else {
         // D3: whatever the user typed, what leaves this browser is E.164.
         const normalised = toE164(phone, countryCode);

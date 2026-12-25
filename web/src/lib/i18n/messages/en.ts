@@ -1742,6 +1742,15 @@ export const en = {
     'No answer came back, so it is not known whether your number changed. Reload this page to see what is kept.',
   'phone.paused':
     'Phone numbers are not being collected at the moment. Your number is kept until you remove it.',
+  'phone.renewalPromptHeading': 'Renewal phone prompts',
+  'phone.renewalPromptBody':
+    'You may separately allow your saved number to be used for phone prompts about subscription renewals. This does not authorize a payment or automatic collection. No renewal phone messages are sent at present.',
+  'phone.renewalPromptAllow': 'Allow phone prompts about renewals',
+  'phone.renewalPromptWithdraw': 'Withdraw permission',
+  'phone.renewalPromptWorking': 'Saving…',
+  'phone.renewalPromptSaved': 'Your phone-prompt choice has been saved.',
+  'phone.renewalPromptFailed':
+    'The choice could not be confirmed. Reload this page to see what is saved.',
   'phone.foot':
     'Nothing is sent to this number: no messaging service is connected to this platform. No staff screen shows it yet.',
 
@@ -2451,6 +2460,9 @@ export const en = {
   'subs.unnamed': 'A plan that is no longer on sale',
   'subs.waiting': 'Waiting for payment. It has not started.',
   'subs.until': 'Runs until: {date}',
+  'subs.grace': 'The paid period has ended. Access continues through the renewal grace until: {date}',
+  'subs.cancelRenewingPlanNote': 'Cancelling stops future renewal attempts. It does not return money or end access before this paid-through date: {date}. After cancelling, nobody else can be added.',
+  'subs.cancelGraceNote': 'The paid period ended on {date}. Cancelling stops any renewal attempts, ends access now, and does not return any money.',
   'subs.ended': 'Ended: {date}',
   'subs.stopped': 'Cancelled. Paid for until: {date}',
   'subs.withdrawn': 'Cancelled before it was paid for.',
@@ -2538,8 +2550,8 @@ export const en = {
   'policy.agreeFailed': 'Your agreement could not be recorded. Nothing was changed.',
   'policy.agreeUnsure':
     'We could not confirm that your agreement was recorded. Open this page again to see.',
-  // The notice under every page that a document the reader agreed to has
-  // changed, asked for once each time the application is opened (2026-11-24).
+  // The pop-up after sign-in that a document the reader agreed to has changed
+  // (2026-11-24). Hiding it is acknowledgement only, not agreement.
   'policy.noticeChanged': 'Documents that changed after you agreed to them: {count}',
   'policy.noticeOpen': 'Read what changed',
   'policy.noticeDismiss': 'Hide this notice',

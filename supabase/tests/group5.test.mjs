@@ -9,7 +9,7 @@ export async function run(ctx) {
   const {
     q, count, test, assert, rejects,
     asUser, asAnon,
-    newUser, newProfile,
+    newUser, newProfile, grantRole, committed,
     bootstrapAdmin, newInstructor, newReviewer,
   } = ctx;
 
@@ -417,15 +417,41 @@ export async function run(ctx) {
   // ---------------------------------------------------------------------
   console.log('\nRow level security');
 
-  await test('a billing member sees their orders but not the ledger', async () => {
+  await test('payment evidence follows the existing billing-member order visibility', async () => {
     const { acct, userId } = await newPayer('rls-fin@example.com');
     const { order } = await newOrder(acct);
     await q('select * from public.record_payment_success($1,$2,$3,$4,null,$5)',
       [order, admin, 'manual', 'RLS1', 'Cash, receipt 7']);
 
-    const orders = await asUser(userId, () =>
-      count('select count(*)::int n from public.orders where id=$1', [order]));
-    assert(orders === 1, `a billing member saw ${orders} of their own orders`);
+    // The chosen rule is membership-based, not conditioned on payment-method
+    // management: any active member of the billing account may read the same
+    // raw order field as the payer.
+    const invoiceViewer = await newUser('rls-invoice-viewer@example.com');
+    await newProfile(invoiceViewer, 'Invoice Viewer');
+    await q(`insert into public.billing_account_memberships
+      (billing_account_id,user_id,can_view_invoices,can_manage_payment_methods,
+       can_cancel_subscriptions,status,granted_by)
+      values ($1,$2,true,false,false,'active',$3)`, [acct, invoiceViewer, userId]);
+
+    const payerEvidence = await asUser(userId, async () =>
+      (await q('select payment_evidence from public.orders where id=$1', [order])).rows[0]?.payment_evidence);
+    assert(payerEvidence === 'Cash, receipt 7', 'the payer could not read their order evidence');
+    const memberEvidence = await asUser(invoiceViewer, async () =>
+      (await q('select payment_evidence from public.orders where id=$1', [order])).rows[0]?.payment_evidence);
+    assert(memberEvidence === 'Cash, receipt 7',
+      'an active invoice-only member could not read the raw field selected for all billing members');
+
+    const support = await newUser('rls-payment-evidence-support@example.com');
+    await newProfile(support, 'Payment Evidence Support');
+    await committed(() => grantRole(support, 'support_agent', admin));
+    const staffEvidence = await asUser(support, async () =>
+      (await q('select payment_evidence from public.orders where id=$1', [order])).rows[0]?.payment_evidence);
+    assert(staffEvidence === 'Cash, receipt 7',
+      'the current privileged-staff branch of is_billing_member() changed');
+
+    const strangerEvidence = await asUser(stranger, async () =>
+      (await q('select payment_evidence from public.orders where id=$1', [order])).rows);
+    assert(strangerEvidence.length === 0, 'a stranger read another billing account\'s evidence');
 
     const ledger = await asUser(userId, () =>
       count('select count(*)::int n from public.financial_transactions'));

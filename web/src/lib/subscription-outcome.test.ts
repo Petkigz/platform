@@ -45,6 +45,7 @@ test('every sentence the subscription writers, their helper and their trigger ra
   assert.deepEqual(named('allocate_subscription_learner'), {
     'sign in to allocate a learner': 'not_signed_in',
     'that subscription is not active': 'not_running',
+    'the subscription has no valid access window': 'not_running',
     'you are not a member of this billing account': 'not_yours',
     'that learner profile is not available': 'learner_not_yours',
     'an adult slot may only be assigned to your own learner profile': 'learner_not_yours',
@@ -57,7 +58,8 @@ test('every sentence the subscription writers, their helper and their trigger ra
     'that subscription is not paid through': 'not_running',
   });
   assert.deepEqual(named('grant_subscription_plan_entitlements'), {
-    'only an active subscription can grant plan access': 'not_running',
+    'only an active subscription with a paid-through date can grant plan access': 'not_running',
+    'the subscription has no valid access window': 'not_running',
   });
   assert.deepEqual(named('enforce_family_slot_capacity'), {
     'plan version % allows % % slot(s); % already allocated': 'no_slot',

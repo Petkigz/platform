@@ -62,6 +62,7 @@ const WRITER_SENTENCES: readonly (readonly [RegExp, SubscriptionOutcome])[] = [
   // allocate_subscription_learner()
   [/sign in to allocate a learner/iu, 'not_signed_in'],
   [/that subscription is not active/iu, 'not_running'],
+  [/subscription has no valid access window/iu, 'not_running'],
   [/not a member of this billing account/iu, 'not_yours'],
   [/learner profile is not available/iu, 'learner_not_yours'],
   [/adult slot may only be assigned to your own learner profile/iu, 'learner_not_yours'],
@@ -70,7 +71,7 @@ const WRITER_SENTENCES: readonly (readonly [RegExp, SubscriptionOutcome])[] = [
   [/sign in to remove a learner/iu, 'not_signed_in'],
   [/that subscription is not paid through/iu, 'not_running'],
   // grant_subscription_plan_entitlements(), which the allocation calls
-  [/only an active subscription can grant plan access/iu, 'not_running'],
+  [/only an active subscription(?: with a paid-through date)? can grant plan access/iu, 'not_running'],
   // enforce_family_slot_capacity(), the trigger on an allocation
   [/allows \S+ \S+ slot\(s\); \S+ already allocated/iu, 'no_slot'],
 ];

@@ -11,9 +11,10 @@ Global Islamic e-learning platform for children and adults.
 | `ROADMAP.md` | All 59 tasks with completion gates |
 | `IRREVERSIBLE.md` | The nine decisions that are expensive to reverse |
 | `FLAGS.md` | Every feature, behind a flag, with its precondition |
-| `SCREENS.md` | 53 distinct screens; 12 ready to design |
+| `SCREENS.md` | Product-screen inventory and page-route coverage |
 | `IDEAS.md` | Parking lot. Nothing here is scheduled. |
-| `docs/deploy/` | **How to put this live**: project, migrations, first owner, env vars, media, encoder, email, Google — written as steps with their outputs, and the two pieces of SQL an operator pastes are executed by the test suite |
+| `docs/deploy/` | Deployment runbook: project, migrations, first owner, env vars, media, encoder, email and Google setup |
+| `docs/subscription-renewals-runbook.md` | Local-only D4 renewal worker, payer-mandate and private operations notes; not deployment approval |
 
 Those documents are how a session with no memory of the last one starts a unit,
 so the two ways they go wrong are structural checks rather than habits. `npm run
@@ -94,12 +95,20 @@ course as it was, refuses incomplete work, and revokes rather than deletes.
 
 ## Status
 
-The database stands at **147 tables, RLS on every one, 271 policies, 166
-user-defined triggers, 518 functions and 191 migrations.** The database suite
-passes **2066 tests**; the web suite passes **1634 tests**. TypeScript typecheck
-and the production build pass; Next.js emits **221 app route entries** — 120
-pages and seven generated entries (`/_not-found`, four icons and manifest, the
-robots file, the sitemap), plus 94 API routes.
+The current repository check finds **405 migrations** and **195 registered
+database suites**. The latest complete web run passed **3,243/3,243 tests across
+311 test files**. Selected database suites passed **99/99 tests**; the full
+database suite exceeded a 30-minute run and was stopped, so a full-suite pass is
+not established. `npm run check:repo` and `git diff --check` pass. The latest
+local validation also passed the web typecheck, focused lint, schema/grant checks
+and focused recurring-renewal tests; see `NEXT.md` for scope and evidence.
+
+**D4 subscription renewals remain local-only and code-gated.** Its migrations
+have not been applied to Supabase or deployed; `commerce.subscriptions` remains
+code-gated, and both the recurring-provider registry and approved mandate-action
+origins are empty, so D4 cannot initiate a recurring charge. No provider call,
+scheduled worker run or live renewal has occurred. This is not deployment
+authorization.
 
 **The policies were drafts, and the database said so.** Seven documents — terms,
 privacy, children, refunds, teaching, safeguarding, takedown — describe what the

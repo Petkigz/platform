@@ -84,6 +84,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'حفظ الدروس داخل التطبيق لمشاهدتها بلا اتصال متاح مع: {plus}',
     'subs.compare': 'قارن بين الخطط',
     'subs.refunded': 'انتهت عند إعادة ما دُفع عنها: {date}',
+    'subs.grace': "انتهت الفترة المدفوعة. يستمر الوصول خلال مهلة التجديد حتى: {date}",
+    'subs.cancelRenewingPlanNote': "إلغاء الخطة يوقف محاولات التجديد المستقبلية. لا يعيد المال ولا ينهي الوصول قبل تاريخ السداد حتى: {date}. بعد الإلغاء، لا يمكن إضافة أي شخص آخر.",
+    'subs.cancelGraceNote': "انتهت الفترة المدفوعة في {date}. الإلغاء يوقف أي محاولات تجديد وينهي الوصول الآن، ولا يعيد أي مبلغ.",
   },
   ur: {
     'subs.title': 'آپ کے پلان',
@@ -131,6 +134,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'اسباق ایپ میں محفوظ کرنا، تاکہ کنکشن کے بغیر دیکھے جا سکیں، اس کے ساتھ ملتا ہے: {plus}',
     'subs.compare': 'پلانوں کا موازنہ کریں',
     'subs.refunded': 'ادائیگی واپس ہونے پر ختم ہوا: {date}',
+    'subs.grace': "ادائیگی کی مدت ختم ہو گئی ہے۔ تجدید کی مہلت تک رسائی جاری رہے گی: {date}",
+    'subs.cancelRenewingPlanNote': "منسوخ کرنے سے آئندہ تجدید کی کوششیں رک جاتی ہیں۔ یہ رقم واپس نہیں کرتا اور ادائیگی کی اس تاریخ سے پہلے رسائی ختم نہیں کرتا: {date}۔ منسوخ کرنے کے بعد کسی اور کو شامل نہیں کیا جا سکتا۔",
+    'subs.cancelGraceNote': "ادائیگی کی مدت {date} کو ختم ہوئی۔ منسوخ کرنے سے تجدید کی تمام کوششیں رک جاتی ہیں، رسائی ابھی ختم ہو جاتی ہے، اور کوئی رقم واپس نہیں ہوتی۔",
   },
   fa: {
     'subs.title': 'طرح‌های شما',
@@ -178,6 +184,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'ذخیرهٔ درس‌ها در برنامه، برای تماشا بدون اتصال، همراه این است: {plus}',
     'subs.compare': 'مقایسهٔ طرح‌ها',
     'subs.refunded': 'با برگرداندن پرداختش پایان یافت: {date}',
+    'subs.grace': "دورهٔ پرداخت‌شده پایان یافته است. دسترسی تا پایان مهلت تمدید ادامه دارد: {date}",
+    'subs.cancelRenewingPlanNote': "لغو، تلاش‌های آینده برای تمدید را متوقف می‌کند. پولی برنمی‌گرداند و پیش از تاریخ پرداخت‌شدهٔ زیر دسترسی را پایان نمی‌دهد: {date}. پس از لغو، شخص دیگری را نمی‌توان افزود.",
+    'subs.cancelGraceNote': "دورهٔ پرداخت‌شده در {date} پایان یافت. لغو، همهٔ تلاش‌های تمدید را متوقف می‌کند، دسترسی را اکنون پایان می‌دهد و هیچ پولی را برنمی‌گرداند.",
   },
   'fa-af': {
     'subs.title': 'پلان‌های شما',
@@ -225,6 +234,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'ذخیرهٔ درس‌ها در اپلیکیشن، برای دیدن بدون اتصال، همراه این است: {plus}',
     'subs.compare': 'مقایسهٔ پلان‌ها',
     'subs.refunded': 'با برگرداندن پرداختش ختم شد: {date}',
+    'subs.grace': "دورهٔ پرداخت‌شده پایان یافته است. دسترسی تا پایان مهلت تمدید ادامه دارد: {date}",
+    'subs.cancelRenewingPlanNote': "لغو، تلاش‌های آینده برای تمدید را متوقف می‌کند. پولی پس نمی‌دهد و پیش از تاریخ پرداخت‌شدهٔ زیر دسترسی را پایان نمی‌دهد: {date}. پس از لغو، شخص دیگری را نمی‌توان افزود.",
+    'subs.cancelGraceNote': "دورهٔ پرداخت‌شده در {date} پایان یافت. لغو، همهٔ تلاش‌های تمدید را متوقف می‌کند، دسترسی را همین حالا پایان می‌دهد و هیچ پولی را پس نمی‌دهد.",
   },
   tr: {
     'subs.title': 'Planlarınız',
@@ -271,6 +283,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'Dersleri uygulamaya kaydedip bağlantı olmadan izleme şununla gelir: {plus}',
     'subs.compare': 'Planları karşılaştır',
     'subs.refunded': 'Ödemesi iade edilince sona erdi: {date}',
+    'subs.grace': "Ücretli dönem sona erdi. Erişim, yenileme ek süresinin sonuna kadar devam eder: {date}",
+    'subs.cancelRenewingPlanNote': "İptal etmek gelecekteki yenileme denemelerini durdurur. Para iadesi yapmaz ve şu ödenmiş tarihten önce erişimi sona erdirmez: {date}. İptalden sonra başka kimse eklenemez.",
+    'subs.cancelGraceNote': "Ücretli dönem {date} tarihinde sona erdi. İptal etmek tüm yenileme denemelerini durdurur, erişimi şimdi bitirir ve para iadesi yapmaz.",
   },
   id: {
     'subs.title': 'Paket Anda',
@@ -319,6 +334,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Menyimpan pelajaran di aplikasi untuk ditonton tanpa koneksi tersedia dengan: {plus}',
     'subs.compare': 'Bandingkan paket',
     'subs.refunded': 'Berakhir saat pembayarannya dikembalikan: {date}',
+    'subs.grace': "Masa berbayar telah berakhir. Akses berlanjut sampai masa tenggang perpanjangan berakhir: {date}",
+    'subs.cancelRenewingPlanNote': "Pembatalan menghentikan upaya perpanjangan berikutnya. Pembatalan tidak mengembalikan uang atau mengakhiri akses sebelum tanggal berbayar ini: {date}. Setelah dibatalkan, orang lain tidak dapat ditambahkan.",
+    'subs.cancelGraceNote': "Masa berbayar berakhir pada {date}. Pembatalan menghentikan semua upaya perpanjangan, mengakhiri akses sekarang, dan tidak mengembalikan uang.",
   },
   ms: {
     'subs.title': 'Pelan anda',
@@ -367,6 +385,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Menyimpan pelajaran dalam aplikasi untuk ditonton tanpa sambungan disertakan dengan: {plus}',
     'subs.compare': 'Bandingkan pelan',
     'subs.refunded': 'Tamat apabila bayarannya dipulangkan: {date}',
+    'subs.grace': "Tempoh berbayar telah berakhir. Akses berterusan sehingga tempoh ihsan pembaharuan tamat: {date}",
+    'subs.cancelRenewingPlanNote': "Pembatalan menghentikan percubaan pembaharuan pada masa hadapan. Wang tidak dipulangkan dan akses tidak ditamatkan sebelum tarikh berbayar ini: {date}. Selepas dibatalkan, orang lain tidak boleh ditambah.",
+    'subs.cancelGraceNote': "Tempoh berbayar berakhir pada {date}. Pembatalan menghentikan semua percubaan pembaharuan, menamatkan akses sekarang dan tidak memulangkan wang.",
   },
   bn: {
     'subs.title': 'আপনার প্ল্যান',
@@ -415,6 +436,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'পাঠ অ্যাপে সংরক্ষণ করা, যাতে সংযোগ ছাড়াই দেখা যায়, পাওয়া যায় এর সঙ্গে: {plus}',
     'subs.compare': 'প্ল্যানগুলো তুলনা করুন',
     'subs.refunded': 'এর টাকা ফেরত দেওয়ায় শেষ হয়েছে: {date}',
+    'subs.grace': "পরিশোধিত সময় শেষ হয়েছে। নবায়নের অতিরিক্ত সময় পর্যন্ত প্রবেশাধিকার থাকবে: {date}",
+    'subs.cancelRenewingPlanNote': "বাতিল করলে ভবিষ্যতের নবায়নের চেষ্টা বন্ধ হবে। এতে টাকা ফেরত দেওয়া হবে না বা এই পরিশোধিত তারিখের আগে প্রবেশাধিকার শেষ হবে না: {date}। বাতিলের পরে আর কাউকে যোগ করা যাবে না।",
+    'subs.cancelGraceNote': "পরিশোধিত সময় {date}-এ শেষ হয়েছে। বাতিল করলে সব নবায়নের চেষ্টা বন্ধ হবে, এখনই প্রবেশাধিকার শেষ হবে এবং কোনো টাকা ফেরত দেওয়া হবে না।",
   },
   hi: {
     'subs.title': 'आपकी योजनाएँ',
@@ -463,6 +487,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'पाठ ऐप में सहेजना, ताकि बिना कनेक्शन के देखे जा सकें, इसके साथ मिलता है: {plus}',
     'subs.compare': 'योजनाओं की तुलना करें',
     'subs.refunded': 'इसका भुगतान लौटाए जाने पर समाप्त हुई: {date}',
+    'subs.grace': "भुगतान की अवधि समाप्त हो गई है। नवीनीकरण की अतिरिक्त अवधि तक पहुँच जारी रहेगी: {date}",
+    'subs.cancelRenewingPlanNote': "रद्द करने से भविष्य में नवीनीकरण के प्रयास रुक जाते हैं। इससे पैसे वापस नहीं मिलते और इस भुगतान-समाप्ति तारीख से पहले पहुँच बंद नहीं होती: {date}। रद्द करने के बाद किसी और को नहीं जोड़ा जा सकता।",
+    'subs.cancelGraceNote': "भुगतान की अवधि {date} को समाप्त हुई। रद्द करने से नवीनीकरण के सभी प्रयास रुकते हैं, पहुँच अभी समाप्त होती है और कोई पैसा वापस नहीं मिलता।",
   },
   fr: {
     'subs.title': 'Vos formules',
@@ -512,6 +539,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Enregistrer des leçons dans l’application, pour les regarder sans connexion, est compris avec : {plus}',
     'subs.compare': 'Comparer les formules',
     'subs.refunded': 'Terminée au remboursement de son paiement : {date}',
+    'subs.grace': "La période payée est terminée. L’accès continue jusqu’à la fin du délai de renouvellement : {date}",
+    'subs.cancelRenewingPlanNote': "L’annulation arrête les prochaines tentatives de renouvellement. Elle ne rembourse pas et ne met pas fin à l’accès avant cette date déjà payée : {date}. Après l’annulation, personne d’autre ne peut être ajouté.",
+    'subs.cancelGraceNote': "La période payée a pris fin le {date}. L’annulation arrête toute tentative de renouvellement, met fin à l’accès maintenant et ne rembourse rien.",
   },
   es: {
     'subs.title': 'Sus planes',
@@ -559,6 +589,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Guardar lecciones en la aplicación para verlas sin conexión viene con: {plus}',
     'subs.compare': 'Comparar los planes',
     'subs.refunded': 'Terminó al devolverse su pago: {date}',
+    'subs.grace': "El período pagado ha terminado. El acceso continúa durante el plazo de renovación hasta: {date}",
+    'subs.cancelRenewingPlanNote': "Cancelar detiene los futuros intentos de renovación. No devuelve el dinero ni termina el acceso antes de esta fecha ya pagada: {date}. Después de cancelar, no se puede añadir a nadie más.",
+    'subs.cancelGraceNote': "El período pagado terminó el {date}. Cancelar detiene todos los intentos de renovación, termina el acceso ahora y no devuelve ningún dinero.",
   },
   pt: {
     'subs.title': 'Os seus planos',
@@ -606,6 +639,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'Guardar lições na aplicação, para ver sem ligação, vem com: {plus}',
     'subs.compare': 'Comparar os planos',
     'subs.refunded': 'Terminou quando o pagamento foi devolvido: {date}',
+    'subs.grace': "O período pago terminou. O acesso continua durante o prazo de renovação até: {date}",
+    'subs.cancelRenewingPlanNote': "Cancelar interrompe futuras tentativas de renovação. Não devolve o dinheiro nem termina o acesso antes desta data já paga: {date}. Depois de cancelar, não pode adicionar mais ninguém.",
+    'subs.cancelGraceNote': "O período pago terminou em {date}. Cancelar interrompe todas as tentativas de renovação, termina o acesso agora e não devolve qualquer dinheiro.",
   },
   sw: {
     'subs.title': 'Mipango yako',
@@ -654,6 +690,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Kuhifadhi masomo ndani ya programu, ili kuyatazama bila mtandao, kunapatikana na: {plus}',
     'subs.compare': 'Linganisha mipango',
     'subs.refunded': 'Uliisha malipo yake yaliporejeshwa: {date}',
+    'subs.grace': "Kipindi kilicholipiwa kimeisha. Ufikiaji utaendelea wakati wa muda wa ziada wa kusasisha hadi: {date}",
+    'subs.cancelRenewingPlanNote': "Kughairi husimamisha majaribio ya kusasisha ya baadaye. Hakurudishi pesa wala kusimamisha ufikiaji kabla ya tarehe hii iliyolipiwa: {date}. Baada ya kughairi, hakuna mtu mwingine anayeweza kuongezwa.",
+    'subs.cancelGraceNote': "Kipindi kilicholipiwa kiliisha tarehe {date}. Kughairi husimamisha majaribio yote ya kusasisha, hukomesha ufikiaji sasa, na hakurudishi pesa.",
   },
   af: {
     'subs.title': 'Jou planne',
@@ -703,6 +742,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Lesse in die toepassing stoor, om sonder verbinding te kyk, kom saam met: {plus}',
     'subs.compare': 'Vergelyk die planne',
     'subs.refunded': 'Het geëindig toe die betaling daarvoor terugbetaal is: {date}',
+    'subs.grace': "Die betaalde tydperk het geëindig. Toegang duur tot die einde van die hernuwingsgrasietydperk: {date}",
+    'subs.cancelRenewingPlanNote': "Kansellasie stop toekomstige hernuwingspogings. Dit betaal nie geld terug nie en beëindig nie toegang voor hierdie betaaldatum nie: {date}. Ná kansellasie kan niemand anders bygevoeg word nie.",
+    'subs.cancelGraceNote': "Die betaalde tydperk het op {date} geëindig. Kansellasie stop alle hernuwingspogings, beëindig toegang nou en betaal geen geld terug nie.",
   },
   'zh-hans': {
     'subs.title': '您的方案',
@@ -744,6 +786,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': '将课程保存在应用内、无需联网即可观看的功能包含于：{plus}',
     'subs.compare': '比较各方案',
     'subs.refunded': '款项退回后已结束：{date}',
+    'subs.grace': "已付费期限已结束。访问权限会在续订宽限期内持续至：{date}",
+    'subs.cancelRenewingPlanNote': "取消会停止今后的续订尝试。取消不会退款，也不会在已付费期限结束前终止访问权限：{date}。取消后，不能再添加其他人。",
+    'subs.cancelGraceNote': "已付费期限于 {date} 结束。取消会停止所有续订尝试、立即终止访问权限，且不会退款。",
   },
   'zh-hant': {
     'subs.title': '您的方案',
@@ -785,6 +830,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': '將課程儲存在應用程式內、無需連線即可觀看的功能包含於：{plus}',
     'subs.compare': '比較各個方案',
     'subs.refunded': '款項退回後已結束：{date}',
+    'subs.grace': "已付費期限已結束。存取權限會在續訂寬限期內持續至：{date}",
+    'subs.cancelRenewingPlanNote': "取消會停止今後的續訂嘗試。取消不會退款，也不會在已付費期限結束前終止存取權限：{date}。取消後，不能再新增其他人。",
+    'subs.cancelGraceNote': "已付費期限於 {date} 結束。取消會停止所有續訂嘗試、立即終止存取權限，而且不會退款。",
   },
   vi: {
     'subs.title': 'Các gói của bạn',
@@ -832,6 +880,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'Lưu bài học trong ứng dụng để xem khi không có kết nối đi kèm với: {plus}',
     'subs.compare': 'So sánh các gói',
     'subs.refunded': 'Đã kết thúc khi khoản thanh toán được trả lại: {date}',
+    'subs.grace': "Khoảng thời gian đã thanh toán đã kết thúc. Quyền truy cập tiếp tục trong thời gian gia hạn đến: {date}",
+    'subs.cancelRenewingPlanNote': "Việc hủy sẽ dừng các lần thử gia hạn trong tương lai. Việc này không hoàn tiền và không kết thúc quyền truy cập trước ngày đã thanh toán này: {date}. Sau khi hủy, không thể thêm người khác.",
+    'subs.cancelGraceNote': "Khoảng thời gian đã thanh toán kết thúc vào {date}. Hủy sẽ dừng mọi lần thử gia hạn, kết thúc quyền truy cập ngay bây giờ và không hoàn lại tiền.",
   },
   th: {
     'subs.title': 'แพ็กเกจของคุณ',
@@ -878,6 +929,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'การบันทึกบทเรียนไว้ในแอปเพื่อดูโดยไม่ต้องเชื่อมต่อมาพร้อมกับ: {plus}',
     'subs.compare': 'เปรียบเทียบแพ็กเกจ',
     'subs.refunded': 'สิ้นสุดเมื่อคืนเงินที่ชำระแล้ว: {date}',
+    'subs.grace': "ช่วงเวลาที่ชำระเงินสิ้นสุดแล้ว การเข้าถึงจะยังคงอยู่ในช่วงผ่อนผันการต่ออายุจนถึง: {date}",
+    'subs.cancelRenewingPlanNote': "การยกเลิกจะหยุดความพยายามต่ออายุในอนาคต ไม่คืนเงินและไม่สิ้นสุดการเข้าถึงก่อนวันที่ชำระเงินถึง: {date} หลังยกเลิกแล้วจะเพิ่มผู้อื่นไม่ได้",
+    'subs.cancelGraceNote': "ช่วงเวลาที่ชำระเงินสิ้นสุดเมื่อ {date} การยกเลิกจะหยุดความพยายามต่ออายุทั้งหมด สิ้นสุดการเข้าถึงทันที และไม่คืนเงิน",
   },
   fil: {
     'subs.title': 'Ang iyong mga plano',
@@ -927,6 +981,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Ang pag-save ng mga aralin sa app, para mapanood nang walang koneksyon, ay kasama sa: {plus}',
     'subs.compare': 'Ihambing ang mga plano',
     'subs.refunded': 'Natapos nang ibalik ang bayad para rito: {date}',
+    'subs.grace': "Nagtapos na ang binayarang panahon. Magpapatuloy ang access sa palugit ng pag-renew hanggang: {date}",
+    'subs.cancelRenewingPlanNote': "Ititigil ng pagkansela ang mga susunod na pagtatangka ng pag-renew. Hindi ito magbabalik ng pera o magtatapos ng access bago ang petsang bayad na ito: {date}. Pagkatapos magkansela, wala nang ibang maaaring idagdag.",
+    'subs.cancelGraceNote': "Nagtapos ang binayarang panahon noong {date}. Ititigil ng pagkansela ang lahat ng pagtatangka ng pag-renew, tatapusin ang access ngayon, at walang ibabalik na pera.",
   },
   uz: {
     'subs.title': 'Tariflaringiz',
@@ -975,6 +1032,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Darslarni ilovada saqlab, aloqasiz tomosha qilish shu bilan birga beriladi: {plus}',
     'subs.compare': 'Tariflarni solishtirish',
     'subs.refunded': 'Toʻlovi qaytarilgach tugagan: {date}',
+    'subs.grace': "Toʻlangan muddat tugadi. Yangilash uchun berilgan qoʻshimcha muddat davomida kirish {date} gacha ochiq qoladi.",
+    'subs.cancelRenewingPlanNote': "Bekor qilish kelajakdagi yangilash urinishlarini toʻxtatadi. Pul qaytarmaydi va toʻlangan muddat tugashidan oldin kirishni toʻxtatmaydi: {date}. Bekor qilgandan keyin boshqa hech kimni qoʻshib boʻlmaydi.",
+    'subs.cancelGraceNote': "Toʻlangan muddat {date} kuni tugadi. Bekor qilish barcha yangilash urinishlarini toʻxtatadi, kirishni hozir tugatadi va pulni qaytarmaydi.",
   },
   kk: {
     'subs.title': 'Тарифтеріңіз',
@@ -1023,6 +1083,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Сабақтарды қолданбада сақтап, байланыссыз көру мынамен бірге беріледі: {plus}',
     'subs.compare': 'Тарифтерді салыстыру',
     'subs.refunded': 'Төлемі қайтарылғанда аяқталды: {date}',
+    'subs.grace': "Ақылы кезең аяқталды. Жаңартудың қосымша мерзімі біткенше қолжетімділік сақталады: {date}",
+    'subs.cancelRenewingPlanNote': "Бас тарту болашақ жаңарту әрекеттерін тоқтатады. Ол ақшаны қайтармайды және осы төленген күнге дейін қолжетімділікті тоқтатпайды: {date}. Бас тартқаннан кейін басқа адамды қосу мүмкін емес.",
+    'subs.cancelGraceNote': "Ақылы кезең {date} күні аяқталды. Бас тарту барлық жаңарту әрекеттерін тоқтатып, қолжетімділікті қазір аяқтайды және ақшаны қайтармайды.",
   },
   az: {
     'subs.title': 'Tarifləriniz',
@@ -1070,6 +1133,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Dərsləri tətbiqdə saxlayıb bağlantısız izləmək bununla birlikdə verilir: {plus}',
     'subs.compare': 'Tarifləri müqayisə et',
     'subs.refunded': 'Ödənişi qaytarılanda bitib: {date}',
+    'subs.grace': "Ödənişli müddət başa çatıb. Giriş yenilənmə güzəşt müddətinin sonunadək davam edir: {date}",
+    'subs.cancelRenewingPlanNote': "Ləğv gələcək yenilənmə cəhdlərini dayandırır. Pul qaytarmır və bu ödənişli tarixdən əvvəl girişi bitirmir: {date}. Ləğvdən sonra başqa heç kim əlavə edilə bilməz.",
+    'subs.cancelGraceNote': "Ödənişli müddət {date} tarixində başa çatıb. Ləğv bütün yenilənmə cəhdlərini dayandırır, girişi indi bitirir və pul qaytarmır.",
   },
   tg: {
     'subs.title': 'Нақшаҳои шумо',
@@ -1119,6 +1185,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Нигоҳ доштани дарсҳо дар барнома барои тамошо бе пайвастшавӣ ҳамроҳи ин дода мешавад: {plus}',
     'subs.compare': 'Муқоисаи нақшаҳо',
     'subs.refunded': 'Бо баргардонидани пардохташ ба охир расид: {date}',
+    'subs.grace': "Давраи пардохтшуда анҷом ёфт. Дастрасӣ то анҷоми муҳлати имтиёзии тамдид идома мекунад: {date}",
+    'subs.cancelRenewingPlanNote': "Бекоркунӣ кӯшишҳои ояндаи тамдидро қатъ мекунад. Он пулро барнамегардонад ва дастрасиро пеш аз ин санаи пардохтшуда ба охир намерасонад: {date}. Пас аз бекоркунӣ шахси дигарро илова кардан мумкин нест.",
+    'subs.cancelGraceNote': "Давраи пардохтшуда {date} анҷом ёфт. Бекоркунӣ ҳамаи кӯшишҳои тамдидро қатъ мекунад, дастрасиро ҳоло ба охир мерасонад ва пулро барнамегардонад.",
   },
   ky: {
     'subs.title': 'Тарифтериңиз',
@@ -1167,6 +1236,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Сабактарды колдонмодо сактап, байланышсыз көрүү мунун менен кошо берилет: {plus}',
     'subs.compare': 'Тарифтерди салыштыруу',
     'subs.refunded': 'Төлөмү кайтарылганда аяктады: {date}',
+    'subs.grace': "Төлөнгөн мөөнөт аяктады. Жаңыртуунун кошумча мөөнөтү бүткөнгө чейин жеткиликтүүлүк уланат: {date}",
+    'subs.cancelRenewingPlanNote': "Жокко чыгаруу келечектеги жаңыртуу аракеттерин токтотот. Акча кайтарылбайт жана ушул төлөнгөн күнгө чейин жеткиликтүүлүк токтобойт: {date}. Жокко чыгаргандан кийин башка эч кимди кошууга болбойт.",
+    'subs.cancelGraceNote': "Төлөнгөн мөөнөт {date} күнү аяктады. Жокко чыгаруу бардык жаңыртуу аракеттерин токтотуп, жеткиликтүүлүктү азыр бүтүрөт жана акча кайтарбайт.",
   },
   tk: {
     'subs.title': 'Meýilnamalaryňyz',
@@ -1215,6 +1287,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'Sapaklary programmada saklap, baglanyşyksyz görmek şunuň bilen bilelikde berilýär: {plus}',
     'subs.compare': 'Meýilnamalary deňeşdirmek',
     'subs.refunded': 'Tölegi gaýtarylanda gutardy: {date}',
+    'subs.grace': "Tölenen döwür tamamlandy. Täzeleniş üçin berlen goşmaça möhlet gutarýança elýeterlilik dowam edýär: {date}",
+    'subs.cancelRenewingPlanNote': "Ýatyrmak geljekki täzeleniş synanyşyklaryny bes edýär. Pul yzyna gaýtarylmaýar we şu tölenen seneden öň elýeterlilik gutarmaýar: {date}. Ýatyrylandan soň başga hiç kimi goşup bolmaýar.",
+    'subs.cancelGraceNote': "Tölenen döwür {date} senesinde tamamlandy. Ýatyrmak ähli täzeleniş synanyşyklaryny bes edýär, elýeterliligi häzir gutarýar we pul yzyna gaýtarylmaýar.",
   },
   ta: {
     'subs.title': 'உங்கள் திட்டங்கள்',
@@ -1263,6 +1338,9 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
       'பாடங்களைச் செயலியில் சேமித்து, இணைப்பின்றிப் பார்த்தல் இதனுடன் கிடைக்கும்: {plus}',
     'subs.compare': 'திட்டங்களை ஒப்பிடுக',
     'subs.refunded': 'இதன் கட்டணம் திருப்பித் தரப்பட்டதும் முடிந்தது: {date}',
+    'subs.grace': "கட்டணம் செலுத்திய காலம் முடிந்தது. புதுப்பித்தலுக்கான சலுகைக் காலம் வரை அணுகல் தொடரும்: {date}",
+    'subs.cancelRenewingPlanNote': "ரத்து செய்வது எதிர்கால புதுப்பிப்பு முயற்சிகளை நிறுத்தும். இது பணத்தைத் திருப்பித் தராது; கட்டணம் செலுத்திய இந்தத் தேதி வரை அணுகலையும் நிறுத்தாது: {date}. ரத்து செய்த பிறகு வேறு யாரையும் சேர்க்க முடியாது.",
+    'subs.cancelGraceNote': "கட்டணம் செலுத்திய காலம் {date} அன்று முடிந்தது. ரத்து செய்வது புதுப்பிப்பு முயற்சிகள் அனைத்தையும் நிறுத்தி, அணுகலை இப்போது முடிக்கும்; பணம் திருப்பித் தரப்படாது.",
   },
   ne: {
     'subs.title': 'तपाईंका योजनाहरू',
@@ -1309,5 +1387,8 @@ export const SUBS: Partial<Record<LocaleCode, Partial<Messages>>> = {
     'subs.plusAdds': 'पाठहरू एपमा सुरक्षित गरेर जडानबिना हेर्ने सुविधा यससँग आउँछ: {plus}',
     'subs.compare': 'योजनाहरू तुलना गर्नुहोस्',
     'subs.refunded': 'यसको भुक्तानी फिर्ता भएपछि सकियो: {date}',
+    'subs.grace': "भुक्तानी गरिएको अवधि सकियो। नवीकरणको थप समयसम्म पहुँच जारी रहनेछ: {date}",
+    'subs.cancelRenewingPlanNote': "रद्द गर्दा भविष्यका नवीकरण प्रयासहरू रोकिन्छन्। यसले पैसा फिर्ता गर्दैन र यो भुक्तानी गरिएको मितिभन्दा अघि पहुँच समाप्त गर्दैन: {date}। रद्द गरेपछि अरू कसैलाई थप्न सकिँदैन।",
+    'subs.cancelGraceNote': "भुक्तानी गरिएको अवधि {date} मा सकियो। रद्द गर्दा नवीकरणका सबै प्रयास रोकिन्छन्, पहुँच अहिले समाप्त हुन्छ र कुनै पैसा फिर्ता हुँदैन।",
   },
 };

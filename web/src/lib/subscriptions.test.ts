@@ -7,6 +7,7 @@ import { SUB_STATUSES, WITHDRAWAL_DAYS, addableLearners, standingOfSubscription,
 const NOW = Date.parse('2026-11-23T12:00:00Z');
 const LATER = '2026-12-23T12:00:00Z';
 const EARLIER = '2026-10-23T12:00:00Z';
+const RECENT_END = '2026-11-20T12:00:00Z';
 const ME = 'user-1';
 
 const MIGRATIONS = new URL('../../../supabase/migrations/', import.meta.url);
@@ -17,6 +18,7 @@ const sql = (): string =>
 const row = (more: Record<string, unknown> = {}) => ({
   id: 'sub-1',
   status: 'active',
+  renewal_eligible: false,
   plan_version_id: 'version-1',
   current_period_end: LATER,
   plans: { name: 'Family', tier: 'plus' },
@@ -49,6 +51,9 @@ test('what is said comes from the status and the date together', () => {
   assert.equal(standingOfSubscription('active', LATER, NOW), 'running');
   // Over, and still called active by its row.
   assert.equal(standingOfSubscription('active', EARLIER, NOW), 'ended');
+  assert.equal(standingOfSubscription('active', RECENT_END, NOW, true), 'grace');
+  assert.equal(standingOfSubscription('past_due', RECENT_END, NOW, true), 'grace');
+  assert.equal(standingOfSubscription('past_due', RECENT_END, NOW), 'ended');
   assert.equal(standingOfSubscription('cancelled', LATER, NOW), 'stopped');
   assert.equal(standingOfSubscription('cancelled', EARLIER, NOW), 'ended');
   assert.equal(standingOfSubscription('cancelled', null, NOW), 'withdrawn');
@@ -92,6 +97,31 @@ test('a card says who is on the plan, what is left, and what can be done', () =>
   assert.equal(card!.tier, 'plus');
 });
 
+test('only a current renewal authorization earns grace and it ends at exactly 168 hours', () => {
+  const end = '2026-11-20T12:00:00.000Z';
+  const graceEnd = Date.parse(end) + 168 * 60 * 60 * 1000;
+  const before = cards([row({ current_period_end: end, renewal_eligible: true })])![0]!;
+  assert.equal(before.standing, 'grace');
+  assert.equal(before.graceUntil, new Date(graceEnd).toISOString());
+  assert.equal(before.takesLearners, false);
+  assert.equal(before.canRemoveLearners, true);
+  assert.equal(before.cancel, 'plan');
+  assert.equal(before.renewalEligible, true);
+
+  const atBoundary = subscriptionCards(
+    { subscriptions: [row({ current_period_end: end, renewal_eligible: true })], summary: [], entitlements: [] },
+    { offlineOn: true, now: graceEnd },
+  )![0]!;
+  assert.equal(atBoundary.standing, 'ended');
+  assert.equal(atBoundary.graceUntil, null);
+  assert.equal(atBoundary.canRemoveLearners, false);
+
+  const ordinaryOneOff = cards([row({ current_period_end: end })])![0]!;
+  assert.equal(ordinaryOneOff.standing, 'ended');
+  assert.equal(ordinaryOneOff.graceUntil, null);
+  assert.equal(ordinaryOneOff.renewalEligible, false);
+});
+
 test('what can be done follows the writers, not the stored word', () => {
   const of = (more: Record<string, unknown>) => cards([row(more)])![0]!;
   // Ordered, not paid: the order can be cancelled, and nobody can be added.
@@ -107,9 +137,10 @@ test('what can be done follows the writers, not the stored word', () => {
   // Over, though the row says active: the writer refuses an allocation by the date.
   card = of({ current_period_end: EARLIER });
   assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['ended', false, false, null]);
-  // A word nothing writes yet: the allocation writer takes `active` only.
+  // A past-due subscription cannot add anyone, but an existing learner may
+  // still be removed while the paid window (or an eligible grace) is open.
   card = of({ status: 'past_due' });
-  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['running', false, false, 'plan']);
+  assert.deepEqual([card.standing, card.takesLearners, card.canRemoveLearners, card.cancel], ['running', false, true, 'plan']);
   const source = sql();
   assert.match(source, /if not found or v_sub\.status<>'active' or v_sub\.current_period_end<=now\(\) then\s+raise exception 'that subscription is not active'/u);
   assert.match(source, /if v_sub\.status in \('cancelled','expired'\) then return false; end if;/u);

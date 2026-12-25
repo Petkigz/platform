@@ -573,7 +573,9 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // (54 more on 2026-12-01: the teacher's live-classes page, for one course.)
   // (Four more subscription-page strings: per-learner removal and its scope.)
   // Ten more account-page strings: sign-in email changes.
-  assert.equal(unwrittenKeys.length, 4179);
+  // Ten more sentences in the subscription and phone cards for the D4 grace
+  // policy and purpose-specific phone-prompt consent.
+  assert.equal(unwrittenKeys.length, 4189);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tliv.')).length, 54);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tasg.')).length, 86);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tros.')).length, 26);
@@ -620,7 +622,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('receipt.')).length, 18);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('notify.')).length, 57);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('plans.')).length, 43);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('subs.')).length, 39);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('subs.')).length, 42);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('policy.')).length, 36);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('inst.')).length, 75);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('tapply.')).length, 36);
@@ -630,7 +632,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('refer.')).length, 51);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('share.')).length, 68);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('merge.')).length, 85);
-  assert.equal(unwrittenKeys.filter((key) => key.startsWith('phone.')).length, 29);
+  assert.equal(unwrittenKeys.filter((key) => key.startsWith('phone.')).length, 36);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('restore.')).length, 69);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('reading.')).length, 48);
   assert.equal(unwrittenKeys.filter((key) => key.startsWith('export.')).length, 60);
@@ -824,7 +826,7 @@ test('the learner dashboard is written for the languages with nothing held, and 
     }
   }
   // What that costs the nineteen that are still in the picker, said out loud:
-  // 201 of 4460 sentences, which rounds to 5%. The seven frontdoor strings are
+  // 201 of 4470 sentences, which rounds to 4%. The seven frontdoor strings are
   // now served in these languages too. Nothing holds a floor under it any more:
   // the owner chose on 2026-11-17 to keep these languages in the picker and
   // show the number. The count is pinned here so that it moves only
@@ -914,12 +916,12 @@ test('the learner dashboard is written for the languages with nothing held, and 
   // twenty-six for the page of one class for its teacher: who is in it and where each of them stands (4.49%, now 4%), then
   // eighty-six for a teacher's assignments for one course: making one, opening, closing and cancelling it, whether marked work may be revised, and marking what was handed in (4.40%, still 4%), then
   // 54 for the teacher's live-classes page: scheduling, cancellation and recordings (4.33%, still 4%), then five for draft curriculum edits and removals and four for subscription learner removal (4436 sentences in all, 4.33%, still 4%).
-  // Ten more account-page strings for email changes, five chargeback-statement terms, two password-visibility labels and seven frontdoor strings make 4460 in all, 201 translated (4.51%), which rounds to 5%.
+  // Ten account-page strings, five chargeback terms, two password labels, seven frontdoor strings and ten D4 renewal/grace strings make 4470 in all; 201 translated (4.4966%), which rounds to 4%.
   // What they are shown did not get smaller; what is counted got bigger.
   for (const [code] of partly) {
     assert.equal(coverageOf(code).translated, 201, code);
-    assert.equal(coverageOf(code).total, 4460);
-    assert.equal(coverageOf(code).percent, 5, code);
+    assert.equal(coverageOf(code).total, 4470);
+    assert.equal(coverageOf(code).percent, 4, code);
   }
   // The browser check of the language page types this number, and twice
   // (2026-11-27 and 2026-11-28) it went stale and failed in CI after a push
@@ -2169,6 +2171,11 @@ test('a copy of your data is in the reader’s language, and a refusal is said w
   for (const key of unwrittenKeys.filter((k) => k.startsWith('export.'))) {
     assert.ok(page.includes(`'${key}'`) || print.includes(`'${key}'`), `${key} is translated and never shown`);
   }
+  // Phone and purpose-specific prompt-consent copy is already translated as
+  // part of the phone card, so the export list does not invent English-only
+  // labels for personal data it now returns.
+  assert.match(page, /\['phone\.heading', 'phone\.lede'\]/u);
+  assert.match(page, /\['phone\.renewalPromptHeading', 'phone\.renewalPromptBody'\]/u);
 
   // The link is handed its words and has no English of its own.
   assert.match(link, /^'use client';/u);

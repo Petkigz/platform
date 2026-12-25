@@ -8,14 +8,18 @@
  * has seven words for it and writes three: `pending` when the order is
  * placed, `active` when it is paid, `cancelled` when somebody cancels.
  * Nothing sets `expired`: a plan whose period is over is still `active` in
- * its row. So what the page says comes from the status **and the date**:
+ * its row. So what the page says comes from the status, date and explicit
+ * renewal authorization:
  *
  * - `waiting`    ordered, not paid. Nothing has started.
  * - `running`    paid, and the period has not ended.
+ * - `grace`      the paid period ended, but a live, consented provider mandate
+ *                keeps access open for no more than 168 hours.
  * - `stopped`    cancelled after it was paid, and the period has not ended.
- *                Cancelling revokes nothing: what was paid for is dated to
- *                the end of the period and stays.
- * - `ended`      the period is over, whatever the row's word is.
+ *                Cancelling revokes renewal consent and preserves only the
+ *                time already paid for.
+ * - `ended`      the paid period is over without an eligible grace, or the
+ *                168-hour grace boundary has passed.
  * - `refunded`   the period is over because the payment was returned in full:
  *                the order the plan began with says `refunded`. The database
  *                closes the paid period at that moment (migration 357), so
@@ -37,7 +41,7 @@ import { hasCourseWithdrawalRight } from './withdrawal.ts';
 export const SUB_STATUSES = ['pending', 'trialing', 'active', 'past_due', 'paused', 'cancelled', 'expired'] as const;
 export type SubStatus = (typeof SUB_STATUSES)[number];
 
-export type SubStanding = 'waiting' | 'running' | 'stopped' | 'ended' | 'refunded' | 'withdrawn' | 'unknown';
+export type SubStanding = 'waiting' | 'running' | 'grace' | 'stopped' | 'ended' | 'refunded' | 'withdrawn' | 'unknown';
 
 /** The days the law gives a buyer in the EU, the rest of the EEA or the UK to withdraw. */
 export const WITHDRAWAL_DAYS = 14;
@@ -61,6 +65,8 @@ export type SubCard = {
   standing: SubStanding;
   /** The end of the paid period, as stored, when there is one. */
   until: string | null;
+  /** The exclusive access boundary for an unpaid, uncancelled renewal grace. */
+  graceUntil: string | null;
   /** The start of the paid period, as stored. Null for a plan never paid for. */
   from: string | null;
   /** The plan's own name, or null when nothing the page read holds it. */
@@ -74,6 +80,8 @@ export type SubCard = {
   learners: SubLearner[];
   /** Places not taken, or null when the places are not known. */
   left: { adult: number; child: number } | null;
+  /** Whether an explicit, consented mandate permits automatic renewal/grace. */
+  renewalEligible: boolean;
   /** Whether the writer would put another learner on it. */
   takesLearners: boolean;
   /** Whether an allocated learner may still be removed before this paid period ends. */
@@ -110,12 +118,24 @@ const one = (value: unknown): Row | null => {
 };
 const tierOf = (value: unknown): 'basic' | 'plus' | null => (value === 'basic' || value === 'plus' ? value : null);
 
-/** What the page says about one subscription, from its status and its date. */
-export function standingOfSubscription(status: SubStatus, periodEnd: string | null, now: number): SubStanding {
+const RENEWAL_GRACE_MS = 168 * 60 * 60 * 1000;
+
+/** What the page says about one subscription, from its status, date and authorization. */
+export function standingOfSubscription(
+  status: SubStatus,
+  periodEnd: string | null,
+  now: number,
+  renewalEligible = false,
+): SubStanding {
   if (status === 'pending') return 'waiting';
   const end = periodEnd === null ? Number.NaN : Date.parse(periodEnd);
   if (Number.isNaN(end)) return status === 'cancelled' || status === 'expired' ? 'withdrawn' : 'unknown';
-  if (end <= now) return 'ended';
+  if (end <= now) {
+    if (renewalEligible && (status === 'active' || status === 'past_due') && now < end + RENEWAL_GRACE_MS) {
+      return 'grace';
+    }
+    return 'ended';
+  }
   return status === 'cancelled' || status === 'expired' ? 'stopped' : 'running';
 }
 
@@ -149,11 +169,22 @@ export function subscriptionCards(
     if (id === null || status === null) return null;
     const periodEnd = row.current_period_end === null || row.current_period_end === undefined ? null : text(row.current_period_end);
     if (periodEnd !== null && Number.isNaN(Date.parse(periodEnd))) return null;
-    const byDate = standingOfSubscription(status, periodEnd, options.now);
+    // Missing or malformed values fail closed: only the database's explicit
+    // derived true value may show a retry grace.
+    const renewalEligible = row.renewal_eligible === true;
+    const byDate = standingOfSubscription(status, periodEnd, options.now, renewalEligible);
     // The order the plan began with. Not read, or not shown to this reader,
     // is not "refunded": the plan is then said to have ended, which is true.
     const paidBy = one(one(row.order_items)?.orders);
     const standing = byDate === 'ended' && paidBy?.status === 'refunded' ? 'refunded' : byDate;
+    const graceUntil = standing === 'grace' && periodEnd !== null
+      ? new Date(Date.parse(periodEnd) + RENEWAL_GRACE_MS).toISOString()
+      : null;
+    const accessUntil = periodEnd === null
+      ? Number.NaN
+      : renewalEligible && (status === 'active' || status === 'past_due')
+        ? Date.parse(periodEnd) + RENEWAL_GRACE_MS
+        : Date.parse(periodEnd);
     // A start that is not a date is left out; the card is still drawn.
     const started = text(row.current_period_start);
     const periodStart = started !== null && !Number.isNaN(Date.parse(started)) ? started : null;
@@ -215,6 +246,8 @@ export function subscriptionCards(
       id,
       standing,
       until: periodEnd,
+      graceUntil,
+      renewalEligible,
       // A plan that was never paid for has no paid period to have begun.
       from: standing === 'waiting' || standing === 'withdrawn' ? null : periodStart,
       name: text(plan?.name) ?? text(known?.planName),
@@ -225,13 +258,14 @@ export function subscriptionCards(
       left,
       // `allocate_subscription_learner()`: the row says active and the period has not ended.
       takesLearners: status === 'active' && standing === 'running',
-      // A single learner can leave a running plan, or a cancelled plan still
-      // inside its paid-through period. A full refund closes that period now.
-      canRemoveLearners: (status === 'active' || status === 'cancelled') &&
-        periodEnd !== null && Date.parse(periodEnd) > options.now,
-      // `cancel_subscription()` does nothing to one already cancelled. One
-      // whose period is over has nothing left to cancel.
-      cancel: standing === 'waiting' ? 'order' : standing === 'running' ? 'plan' : null,
+      // One learner can leave during paid time, or an eligible active/past-due
+      // plan's grace. A cancelled plan never keeps renewal grace.
+      canRemoveLearners: (status === 'active' || status === 'past_due' || status === 'cancelled') &&
+        Number.isFinite(accessUntil) && accessUntil > options.now,
+      // In grace a member can still cancel the mandate-backed renewal attempt.
+      cancel: standing === 'waiting' ? 'order'
+        : (status === 'active' || status === 'past_due') && (standing === 'running' || standing === 'grace')
+          ? 'plan' : null,
       plusAdds: tier === 'basic' && options.offlineOn && (standing === 'waiting' || standing === 'running'),
       // A country nobody recorded keeps the benefit of the doubt, as the clock gives it.
       refundLaw: (standing === 'running' || standing === 'stopped') && inFourteenDays && hasCourseWithdrawalRight(country),

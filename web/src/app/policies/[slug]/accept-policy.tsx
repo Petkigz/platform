@@ -99,8 +99,8 @@ export function AcceptPolicy({
 
     if (res.ok && json?.ok === true && typeof json.version === 'number' && typeof json.acceptedAt === 'string') {
       setTold({ at: formatDateTime(locale, json.acceptedAt, 'UTC'), version: json.version, shown: version });
-      // The notice under the page stops telling about a document that has
-      // just been agreed to.
+      // The policy pop-up stops telling about a document that has just been
+      // agreed to.
       window.dispatchEvent(new CustomEvent(AGREED_EVENT, { detail: slug }));
       router.refresh();
       return;

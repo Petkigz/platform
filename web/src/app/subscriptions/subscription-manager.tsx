@@ -28,6 +28,8 @@ export type SubscriptionWords = {
   cancelPlan: string;
   /** With `{date}` in it: the end of what was paid for. */
   cancelPlanNote: string;
+  cancelRenewingPlanNote: string;
+  cancelGraceNote: string;
   reason: string;
   working: string;
   /** The request could not be made at all. */
@@ -66,6 +68,8 @@ export function SubscriptionManager({
   removable,
   cancel,
   until,
+  renewalEligible,
+  grace,
   words,
 }: {
   subscriptionId: string;
@@ -78,6 +82,8 @@ export function SubscriptionManager({
   cancel: 'order' | 'plan' | null;
   /** The end of the paid period, already said in the reader's language. */
   until: string | null;
+  renewalEligible: boolean;
+  grace: boolean;
   words: SubscriptionWords;
 }) {
   const router = useRouter();
@@ -233,7 +239,12 @@ export function SubscriptionManager({
           <summary>{words.cancelPlan}</summary>
           <div className="sub-form">
             <p className="muted">
-              <Say text={words.cancelPlanNote} parts={{ date: <bdi>{until ?? ''}</bdi> }} />
+              <Say
+                text={grace
+                  ? words.cancelGraceNote
+                  : renewalEligible ? words.cancelRenewingPlanNote : words.cancelPlanNote}
+                parts={{ date: <bdi>{until ?? ''}</bdi> }}
+              />
             </p>
             <label htmlFor={`sub-reason-${subscriptionId}`} className="eyebrow">
               {words.reason}

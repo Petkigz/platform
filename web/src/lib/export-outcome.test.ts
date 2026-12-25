@@ -89,7 +89,7 @@ test('each thing the database raises has a name, read out of the migration that 
   // session with no profile row. That has no sentence of its own and is told
   // as a failure, never as the limit and never as being signed out.
   const wrapper = latestDefining(/create or replace function public\.export_my_data\(\)/u);
-  assert.equal(wrapper, '20261281156000_board_reports_owner_told_export_says.sql');
+  assert.equal(wrapper, '20261281196000_phone_and_prompt_consent_export.sql');
   // The file defines another function after it; only the wrapper is read.
   const wrapperText = sql(wrapper!);
   const wrapperAt = wrapperText.indexOf('create or replace function public.export_my_data()');
@@ -106,7 +106,7 @@ test('each thing the database raises has a name, read out of the migration that 
 
 test('the limit the page prints is the one the database cuts at, and the hour holds ten', () => {
   const body = sql('20261281141000_export_eligible_learners_once.sql');
-  const wrapper = sql('20261281156000_board_reports_owner_told_export_says.sql');
+  const wrapper = sql('20261281196000_phone_and_prompt_consent_export.sql');
   const wrapperBefore = sql('20261281139000_resource_resume_export.sql');
   for (const text of [body, wrapper, wrapperBefore]) {
     const cap = /v_cap\s+constant integer := (\d+);/u.exec(text);
@@ -118,7 +118,7 @@ test('the limit the page prints is the one the database cuts at, and the hour ho
   assert.match(body, /e\.action = 'data\.exported'\s+and e\.occurred_at > now\(\) - interval '1 hour'/u);
 });
 
-test('board posts are named as left out, and the two functions that say so are the earlier ones with that added', () => {
+test('board posts are named as left out, and later export wrappers preserve that addition', () => {
   // The owner, 2026-11-25: board posts stay out of a copy, and when a post is
   // reported the owner is told and staff are not. PostgreSQL cannot wrap the
   // function it replaces, so each was copied whole into 20261281156000. A
@@ -140,11 +140,14 @@ test('board posts are named as left out, and the two functions that say so are t
       else added.push(line);
     }
     assert.equal(i, old.length, `${name}(): the earlier definition has ${old.length - i} lines the new one lost`);
-    assert.equal(
-      latestDefining(new RegExp(`create or replace function public\\.${name}\\(`, 'u')),
-      NOW,
-      `${name}() is defined again after ${NOW}`,
-    );
+    const latest = latestDefining(new RegExp(`create or replace function public\\.${name}\\(`, 'u'));
+    assert.ok(latest && latest >= NOW, `${name}() has no definition at or after ${NOW}`);
+    if (latest !== NOW) {
+      assert.ok(
+        inFile(latest!, name).join('\n').includes(added.join('\n')),
+        `${name}(): the later definition dropped the addition from ${NOW}`,
+      );
+    }
     return added;
   };
 

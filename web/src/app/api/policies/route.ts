@@ -98,9 +98,9 @@ const noStore = { 'cache-control': 'no-store' } as const;
  * Which documents changed since this reader agreed to them, and, for an
  * account that has agreed to nothing at all, which are waiting.
  *
- * Asked by the notice under every page, once each time the application is
- * opened (`_shared/policy-notice.tsx`). The root layout cannot ask on the
- * server: it knows nobody, so that pages can be drawn once for everyone.
+ * Asked by the client pop-up after sign-in or on the first page of an
+ * application opening (`_shared/policy-notice.tsx`). The root layout cannot
+ * ask on the server: it knows nobody, so pages can be drawn once for everyone.
  *
  * The answer is a slug and a version number for each document, and nothing
  * else: no title, no text, no time. A visitor is answered `signedIn: false`

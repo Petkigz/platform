@@ -109,7 +109,7 @@ test('agreeing takes that document out, and the link goes to the one document or
 test('the notice asks once an opening, only about somebody signed in, and draws nothing until there is something to tell', () => {
   const notice = read('app/_shared/policy-notice.tsx');
   // Who is signed in is the masthead's one question, shared.
-  assert.match(notice, /const session = await sessionOnce\(\);\s+if \(!session\.signedIn\) \{\s+\/\/[^\n]+\n\s+write\('session', OPENING_KEY, null\);\s+return null;/u);
+  assert.match(notice, /const session = await sessionOnce\(\);\s+if \(generation !== openingGeneration\) return null;\s+if \(!session\.signedIn\) \{\s+\/\/[^\n]+\n\s+write\('session', OPENING_KEY, null\);\s+return null;/u);
   // Once for each page loaded, however many times the notice is mounted.
   assert.match(notice, /opening \?\?= \(async \(\) => \{/u);
   assert.equal(notice.split("fetch('/api/policies'").length - 1, 1);
@@ -119,19 +119,32 @@ test('the notice asks once an opening, only about somebody signed in, and draws 
   const asks = notice.indexOf("fetch('/api/policies'");
   assert.ok(kept > 0 && asks > kept, 'the kept answer is looked for before the route is asked');
   // Only a whole answer is kept; a failed read is asked again on the next page.
-  assert.match(notice, /if \(answer === null\) return null;\s+write\('session', OPENING_KEY, storeOpening\(answer\)\);/u);
+  assert.match(notice, /if \(answer === null \|\| generation !== openingGeneration\) return null;\s+write\('session', OPENING_KEY, storeOpening\(answer\)\);/u);
+  // A client-side login invalidates the signed-out opening without a full reload.
+  assert.match(notice, /addEventListener\(SESSION_REFRESH_EVENT, refresh\)/u);
+  assert.match(notice, /openingOnce\(refresh\)/u);
   // No timer and nothing that listens for the page being looked at again.
   assert.doesNotMatch(notice, /setInterval|setTimeout|visibilitychange|addEventListener\('focus'/u);
   assert.match(notice, /if \(items\.length === 0\) return null;/u);
-  // Putting it away agrees to nothing.
+  // The announcement is a native modal, and both reading and Escape can close it.
+  assert.match(notice, /<dialog[\s\S]*aria-labelledby="policy-notice-title"/u);
+  assert.match(notice, /dialog\.showModal\(\)/u);
+  assert.match(notice, /onCancel=\{\(event\) => \{\s+event\.preventDefault\(\);\s+dismiss\(\);/u);
+  assert.match(notice, /data-policy-notice-open onClick=\{closeForReading\}/u);
+  assert.match(notice, /const dismiss = \(\) => \{\s+write\('local', DISMISSED_KEY/u);
+  // Hiding or reading the notice acknowledges it only; it never writes agreement.
   assert.doesNotMatch(notice, /method: 'POST'|supabase/u);
 
   const once = read('app/_shared/session-once.ts');
   assert.equal(once.split("fetch('/api/session'").length - 1, 1);
   assert.match(once, /asked \?\?=/u);
+  assert.match(once, /asked = null;[\s\S]*dispatchEvent\(new Event\(SESSION_REFRESH_EVENT\)\)/u);
   const masthead = read('app/_shared/masthead-actions.tsx');
   assert.doesNotMatch(masthead, /fetch\(/u);
   assert.match(masthead, /sessionOnce\(\)/u);
+  assert.match(masthead, /addEventListener\(SESSION_REFRESH_EVENT, update\)/u);
+  const signIn = read('app/(auth)/sign-in/sign-in-form.tsx');
+  assert.equal(signIn.split('void refreshSessionOnce()').length - 1, 2, 'password and phone logins refresh the shared session');
 
   // The layout stays as it was for everyone: it reads no account.
   const layout = read('app/layout.tsx');

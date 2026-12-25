@@ -23,6 +23,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { copyFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -145,6 +146,9 @@ const fake = createServer(async (req, res) => {
 });
 await new Promise((r) => fake.listen(0, '127.0.0.1', r));
 const root = resolve(import.meta.dirname, '..');
+const smokeDistDir = `.next-smoke-policies-${process.pid}`;
+const smokeTsconfig = `tsconfig.smoke-policies-${process.pid}.json`;
+copyFileSync(resolve(root, 'web/tsconfig.json'), resolve(root, 'web', smokeTsconfig));
 const rpcs = (name) => calls.filter((c) => c.path === `/rest/v1/rpc/${name}`);
 const refusal = (status, code, message) => [status, { code, message, details: null, hint: null }];
 const noAnswer = [503, { message: 'SYNTHETIC-DATABASE upstream connect error' }];
@@ -153,7 +157,7 @@ const reservation = createServer(); await new Promise((r) => reservation.listen(
 const port = reservation.address().port; await new Promise((r) => reservation.close(r));
 const next = spawn(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'dev', '-H', '0.0.0.0', '-p', String(port)], {
   cwd: resolve(root, 'web'), detached: true,
-  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, NEXT_TELEMETRY_DISABLED: '1', AYAHSPRING_NEXT_DIST_DIR: smokeDistDir, AYAHSPRING_NEXT_TSCONFIG_PATH: smokeTsconfig, NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fake.address().port}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fake-anon' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 const seen = { logs: '' };
@@ -184,6 +188,7 @@ try {
     const receive = (chunk) => { seen.logs += chunk.toString(); if (seen.logs.includes('Ready in')) { clearTimeout(timeout); resolveReady(); } };
     next.stdout.on('data', receive); next.stderr.on('data', receive);
     next.once('error', (e) => { clearTimeout(timeout); reject(e); });
+    next.once('exit', (code) => { clearTimeout(timeout); reject(new Error(`Next exited ${code}\\n${seen.logs}`)); });
     next.once('exit', (code) => { clearTimeout(timeout); reject(new Error(`Next exited ${code}\n${seen.logs}`)); });
   });
 
@@ -679,7 +684,7 @@ try {
       await notice.waitFor();
       assert.equal(asked.length, 1);
       assert.equal(await notice.getAttribute('data-policy-notice-kind'), 'waiting');
-      assert.equal((await notice.locator('p').textContent()).trim(), 'Documents waiting for your agreement: 1');
+      assert.equal((await notice.locator('h2').textContent()).trim(), 'Documents waiting for your agreement: 1');
       assert.equal(await notice.getByRole('link', { name: 'Your agreement', exact: true }).getAttribute('href'), `/policies/${TERMS}`);
       assert.equal(await notice.getByText('changed', { exact: false }).count(), 0, 'a new account was told a document had changed');
       assert.ok(await fits(tab), 'the notice widens the page');
@@ -687,7 +692,7 @@ try {
       // On the document's page the button records the agreement and the notice goes.
       await notice.getByRole('link', { name: 'Your agreement', exact: true }).click();
       await tab.waitForURL(`**/policies/${TERMS}`);
-      await tab.locator(NOTICE).waitFor();
+      await tab.locator(NOTICE).waitFor({ state: 'detached' });
       await tab.getByRole('button', { name: 'Agree to this version', exact: true }).click();
       await tab.locator(NOTICE).waitFor({ state: 'detached' });
       assert.equal(asked.length, 1, 'the notice asked again within one opening');
@@ -733,22 +738,22 @@ try {
       const { context, tab, errors, asked } = await visit('/policies', 'en', 390);
       const notice = tab.locator(NOTICE);
       await notice.waitFor();
-      assert.equal((await notice.locator('p').textContent()).trim(), 'Documents that changed after you agreed to them: 1');
-      assert.equal(await notice.getAttribute('role'), 'status');
+      assert.equal((await notice.locator('h2').textContent()).trim(), 'Documents that changed after you agreed to them: 1');
+      assert.equal(await notice.evaluate((el) => el.tagName), 'DIALOG');
+      assert.equal(await tab.getByRole('dialog').count(), 1);
       assert.equal(await notice.getByRole('link', { name: 'Read what changed', exact: true }).getAttribute('href'), `/policies/${TERMS}`);
       assert.equal(asked.length, 1);
-      // It is after the page and before the footer, and holds to the bottom
-      // of the window: nothing above it was moved to make room.
+      // The native modal overlays the page without moving it; the page remains
+      // in the document under the top-layer dialog.
       const place = await tab.evaluate(() => {
         const box = document.querySelector('[data-policy-notice]');
         const rect = box.getBoundingClientRect();
         return { afterMain: box.previousElementSibling?.tagName, beforeFooter: box.nextElementSibling?.tagName, bottom: Math.round(rect.bottom), window: window.innerHeight, position: getComputedStyle(box).position };
       });
-      assert.deepEqual({ ...place, bottom: place.bottom <= place.window }, { afterMain: 'MAIN', beforeFooter: 'FOOTER', bottom: true, window: 900, position: 'sticky' });
-      assert.ok(await fits(tab), 'the notice widens the page');
-      // It holds to the window, so it must stay short.
+      assert.deepEqual({ ...place, bottom: place.bottom <= place.window }, { afterMain: 'MAIN', beforeFooter: 'FOOTER', bottom: true, window: 900, position: 'fixed' });
+      assert.ok(await fits(tab), 'the modal widens the page');
       const tall = await notice.evaluate((el) => Math.round(el.getBoundingClientRect().height));
-      assert.ok(tall <= 160, `the notice takes ${tall}px of a 390 screen`);
+      assert.ok(tall <= 720, `the modal takes ${tall}px of a 900px screen`);
       if (process.env.RESPONSIVE_SCREENSHOTS) await tab.screenshot({ path: `${process.env.RESPONSIVE_SCREENSHOTS}/notice-en-390-window.png` });
       await shot(tab, 'notice-en-390');
 
@@ -759,14 +764,14 @@ try {
       state.history = [[TERMS, 2], ['synthetic-schools', 1]];
       await tab.goto(`${origin}/policies/${PRIVACY}`, { waitUntil: 'networkidle' });
       await notice.waitFor();
-      assert.equal((await notice.locator('p').textContent()).trim(), 'Documents that changed after you agreed to them: 1', 'a version published during the session was announced on it');
+      assert.equal((await notice.locator('h2').textContent()).trim(), 'Documents that changed after you agreed to them: 1', 'a version published during the session was announced on it');
       assert.equal(asked.length, 1, 'the notice asked again within one opening');
 
       // The next opening (a new tab) is told of both, and sent to the list of them.
       const second = await openTab(context, '/policies');
       const both = second.tab.locator(NOTICE);
       await both.waitFor();
-      assert.equal((await both.locator('p').textContent()).trim(), 'Documents that changed after you agreed to them: 2');
+      assert.equal((await both.locator('h2').textContent()).trim(), 'Documents that changed after you agreed to them: 2');
       assert.equal(await both.getByRole('link', { name: 'Read what changed', exact: true }).getAttribute('href'), '/notifications');
       assert.equal(second.asked.length, 1);
 
@@ -774,7 +779,7 @@ try {
       await second.tab.goto(`${origin}/policies/${TERMS}`, { waitUntil: 'networkidle' });
       await second.tab.locator('.policy-agree').getByRole('button', { name: 'Agree to this version', exact: true }).click();
       await second.tab.locator('[data-policy-accept="agreed"]').waitFor();
-      await both.locator('p').filter({ hasText: 'Documents that changed after you agreed to them: 1' }).waitFor();
+      await both.locator('h2').filter({ hasText: 'Documents that changed after you agreed to them: 1' }).waitFor();
       assert.equal(await both.getByRole('link', { name: 'Read what changed', exact: true }).getAttribute('href'), '/policies/synthetic-schools');
       assert.equal(second.asked.length, 1);
 
@@ -793,7 +798,7 @@ try {
       state.live['synthetic-schools'] = { ...state.live['synthetic-schools'], versionNumber: 3 };
       const fourth = await openTab(context, '/policies');
       await fourth.tab.locator(NOTICE).waitFor();
-      assert.equal((await fourth.tab.locator(`${NOTICE} p`).textContent()).trim(), 'Documents that changed after you agreed to them: 1');
+      assert.equal((await fourth.tab.locator(`${NOTICE} h2`).textContent()).trim(), 'Documents that changed after you agreed to them: 1');
       for (const one of [errors, second.errors, third.errors, fourth.errors]) assert.deepEqual(one, []);
       await context.close();
     }
@@ -816,7 +821,7 @@ try {
       let { context, tab, errors } = await visit('/policies', 'ar', 320);
       const notice = tab.locator(NOTICE);
       await notice.waitFor();
-      assert.equal((await notice.locator('p').textContent()).trim(), 'وثائق تغيّرت بعد موافقتك عليها: 1');
+      assert.equal((await notice.locator('h2').textContent()).trim(), 'وثائق تغيّرت بعد موافقتك عليها: 1');
       assert.equal(await notice.getByRole('link', { name: 'اقرأ ما تغيّر', exact: true }).count(), 1);
       assert.equal(await notice.getByRole('button', { name: 'أخفِ هذا التنبيه', exact: true }).count(), 1);
       assert.equal(await notice.evaluate((el) => getComputedStyle(el).direction), 'rtl');
@@ -830,7 +835,7 @@ try {
       await tab.locator(NOTICE).waitFor();
       assert.equal(await tab.locator(NOTICE).getAttribute('lang'), 'en');
       assert.equal(await tab.locator(NOTICE).getAttribute('dir'), 'ltr');
-      assert.equal((await tab.locator(`${NOTICE} p`).textContent()).trim(), 'Documents that changed after you agreed to them: 1');
+      assert.equal((await tab.locator(`${NOTICE} h2`).textContent()).trim(), 'Documents that changed after you agreed to them: 1');
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -844,4 +849,6 @@ finally {
   if (next.exitCode === null) await Promise.race([once(next, 'exit'), new Promise((r) => setTimeout(r, 5000))]);
   try { process.kill(-next.pid, 'SIGKILL'); } catch { /* already exited */ }
   await new Promise((r) => fake.close(r));
+  try { rmSync(resolve(root, 'web', smokeDistDir), { recursive: true, force: true }); } catch { /* temporary build output only */ }
+  try { rmSync(resolve(root, 'web', smokeTsconfig), { force: true }); } catch { /* temporary TypeScript config only */ }
 }

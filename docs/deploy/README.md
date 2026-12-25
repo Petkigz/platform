@@ -245,7 +245,7 @@ error.
 
 ### 1.3 Apply the migrations
 
-396 files in `supabase/migrations/`, ordered by filename — the 14-digit
+405 files in `supabase/migrations/`, ordered by filename — the 14-digit
 prefix is a timestamp, and the order is not cosmetic: a table
 cannot be referenced before it exists. The hosted project is recorded at 394
 versions through `20261281187000_guardian_consent_write_boundary.sql`. That file
@@ -254,12 +254,22 @@ relationships and verification cases and were applied together by the protected
 workflow described below.
 
 The 395th file,
-`20261281188000_reviewer_audited_write_boundary.sql`, and the 396th file,
-`20261281189000_coursework_file_scan_gate.sql`, are **local-only candidates**.
-Neither has been applied to Supabase or included in the verified hosted history.
+`20261281188000_reviewer_audited_write_boundary.sql`, the 396th file,
+`20261281189000_coursework_file_scan_gate.sql`, the 397th file,
+`20261281190000_subscription_renewal_policy_gate.sql`, the 398th file,
+`20261281191000_subscription_renewal_grace_and_consent.sql`, the 399th file,
+`20261281192000_subscription_renewal_attempt_store.sql`, the 400th file,
+`20261281193000_subscription_renewal_settlement.sql`, the 401st file,
+`20261281194000_subscription_renewal_worker.sql`, the 402nd file,
+`20261281195000_subscription_renewal_worker_state.sql`, the 403rd file,
+`20261281196000_phone_and_prompt_consent_export.sql`, the 404th file,
+`20261281197000_subscription_renewal_mandate_and_operations.sql`, and the
+405th file, `20261281198000_subscription_mandate_revocation_followup.sql`, are
+**local-only candidates**. None has been applied to Supabase or included in the
+verified hosted history.
 Do not run a general `supabase db push` or loop over the full local directory
 against the connected project: the reviewed hosted runner is pinned to the exact
-394-version history and fails closed when it sees either extra migration. A
+394-version history and fails closed when it sees any extra local migration. A
 hosted apply requires separate approval and a newly reviewed plan.
 
 The reviewer-privacy migrations
@@ -339,24 +349,59 @@ assertions and 3,180/3,180 web tests; on migration 392, the full local PGlite
 run passed 2,927/2,927 across 191 suites. On the preceding 393-file tree,
 `DB_SUITES='review,reviewer register' npm run test:db` passed 65/65, and the
 full local run passed 2,930/2,930 across 191 suites. On the hosted 394-version
-chain, the full local run passed 2,932/2,932. **The current local tree has 396
-migration files**; the full `npm run test:db` run on that tree passed
+chain, the full local run passed 2,932/2,932. **Before the D4 renewal-policy gate
+candidate was added, the 396-migration checkpoint** had a full `npm run test:db` run that passed
 **2,935/2,935** across 191 suites; the focused coursework-files suite passed
 39/39. The focused reviewer selection passed
 102/102, including 64/64 for `reviewer register` plus `suspension sets
 approvals aside`; the exact hosted migration-394 guard passed 15/15, and
 `node --test scripts/hosted-backup.test.mjs` passed 11/11.
-`node scripts/postgrest-schema-snapshot.mjs --check` passed with 200 relations,
-450 foreign keys and 396 local migrations. `node scripts/platform-grants-check.mjs`
-reported 396 migrations and 1,230 modeled API-role privileges, identical with
-and without modeled Supabase defaults. The full web suite passed 3,182/3,182;
-web typecheck and lint pass. After the current documentation edits, `npm run check:repo` and
-`git diff --check` passed. These local checks are not hosted
-PostgREST/RLS, Auth, backup or restore evidence. The protected workflow
-`49296633371` applied exactly seven reviewed migrations through
-`20261281187000`; it verifies the hosted 394-version chain, not either local-only
-candidate (395th or 396th). Hosted-backup unit tests do not exercise a hosted backup or
-restore.
+At that checkpoint, `node scripts/postgrest-schema-snapshot.mjs --check` passed with
+200 relations and 450 foreign keys. The matching
+`node scripts/platform-grants-check.mjs` reported 1,230 modeled API-role privileges
+on the same 396-file checkpoint, identical with and without modeled Supabase defaults. The
+full web suite passed 3,182/3,182; web typecheck and lint passed. After those
+checkpoint documentation edits, `npm run check:repo` and `git diff --check` passed.
+These local checks are not hosted PostgREST/RLS, Auth, backup or restore evidence.
+The protected workflow `49296633371` applied exactly seven reviewed migrations
+through `20261281187000`; it verifies the hosted 394-version chain, not the six
+local-only candidates (395th through 400th). Hosted-backup unit tests do not
+exercise a hosted backup or restore.
+
+The current local tree contains 405 migrations. The 397th,
+`20261281190000_subscription_renewal_policy_gate.sql`, updates the local
+subscription-switch preconditions; the 398th,
+`20261281191000_subscription_renewal_grace_and_consent.sql`, adds local-only
+mandate-gated grace and phone-prompt consent paths; the 399th,
+`20261281192000_subscription_renewal_attempt_store.sql`, adds a restricted
+attempt ledger with durable claims and non-success outcomes; the 400th,
+`20261281193000_subscription_renewal_settlement.sql`, adds the local atomic
+success-settlement writer; the 401st,
+`20261281194000_subscription_renewal_worker.sql`, adds service-role-only due-cycle
+paging and access expiry; the 402nd,
+`20261281195000_subscription_renewal_worker_state.sql`, adds a service-only lease
+and durable cursor; the 403rd,
+`20261281196000_phone_and_prompt_consent_export.sql`, adds the caller's stored
+phone and renewal-prompt consent to their own data export; the 404th,
+`20261281197000_subscription_renewal_mandate_and_operations.sql`, adds exact-term
+payer enrollment-session RPCs and private finance/platform-admin attempt
+operations; and the 405th,
+`20261281198000_subscription_mandate_revocation_followup.sql`, adds a private
+durable provider-revocation queue and blocks new mandate setup while an older
+provider-side revocation remains unresolved. None has been applied to Supabase.
+The local TypeScript worker and cron handler are not registered in
+`web/vercel.json`; no automatic schedule is configured or deployed. New
+collection defaults off, the recurring-provider registry and action-origin
+allowlist are empty, and provider-side mandate enrollment/revocation/callback
+integration remains incomplete. Payer consent UI/API and private
+review/reconciliation UI/API now exist locally, but have not been provider-tested
+or deployed. The cancellation-race policy honors a provider-confirmed in-flight
+capture as a paid term while keeping cancellation in force; do not start another
+attempt or restore renewal eligibility/grace. Provider-specific verification is
+required before production approval. Local tests use fake provider results and
+synthetic database rows only; no provider call, deployed worker run or live
+charge has occurred. The schema snapshot counts below are refreshed from all
+405 local migrations.
 
 Migration `20261281181000_plan_catalogue_owner_boundary.sql` limits plan, price,
 entitlement and feature-tier writes to `platform_admin`, and limits the feature-tier
@@ -1200,9 +1245,29 @@ privileges or to bypass history.
 **Existing installations:** the subscription safety migration preserves the current
 `commerce.subscriptions` value. If it is already on, review existing customer
 commitments and switch it off through the admin controls; the new CODE gate only
-prevents runtime re-enabling. Checkout is gated, but the chosen renewal and grace
-rules and a reliable renewal worker are not yet complete. Switching off checkout
-does not by itself cancel subscriptions or resolve existing commitments.
+prevents runtime re-enabling. The local policy includes mandate-limited 168-hour access grace and restricted
+consent/reference storage. Local-only migration
+`20261281192000_subscription_renewal_attempt_store.sql` adds a restricted durable
+attempt ledger with guarded claims, reads and non-success outcome writes;
+`20261281193000_subscription_renewal_settlement.sql` adds a service-role-only
+atomic writer that validates the persisted success identity and pinned amount,
+then records the paid renewal order and capture while advancing subscription
+period/access. `20261281194000_subscription_renewal_worker.sql` adds restricted
+keyset cycle loading and grace-expiry RPCs. The TypeScript attempt-store
+validates those replies, and `web/src/lib/subscription-renewal-worker.ts` runs a
+bounded one-page batch through injected loader/store/recurring-registry seams.
+The batch defaults new collection off, preserves reconciliation of an existing
+open attempt, and isolates sanitized per-cycle failures. Fake-provider tests
+cover the separate recurring adapter registry and batch path. There is still no
+production caller, scheduler, registered recurring provider or provider-side
+mandate enrollment/revocation/callback integration. Tests contact no provider
+and make no live charge; the synthetic settlement order exists only in the
+local database test harness. This is
+separate from the locally implemented, purpose-specific renewal-phone-prompt
+consent UI.
+Switching off checkout does not by itself cancel subscriptions or resolve
+existing commitments; no migration in this D4 work is approved for the hosted
+project.
 
 ---
 
