@@ -273,6 +273,16 @@ try {
       const errors = []; tab.on('pageerror', (e) => errors.push(String(e)));
       const saves = []; tab.on('request', (r) => { if (r.url().endsWith('/api/account') && r.method() === 'POST') saves.push(r.url()); });
       await tab.goto(`${origin}/account`, { waitUntil: 'networkidle' });
+      // The signed-in test account has an outstanding policy. This modal is
+      // intentionally top-layer and blocks the page until the reader reads or
+      // puts it away; close it without recording agreement before exercising
+      // the account form behind it.
+      const notice = tab.locator('[data-policy-notice]');
+      const dismissNotice = tab.locator('[data-policy-notice-dismiss]');
+      if (await notice.count()) {
+        await dismissNotice.click();
+        await notice.waitFor({ state: 'detached' });
+      }
       return { context, tab, errors, saves };
     };
     for (const [code, heading] of [['en', 'Account settings'], ['ar', 'إعدادات الحساب'], ['ta', 'கணக்கு அமைப்புகள்']]) {

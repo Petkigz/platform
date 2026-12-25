@@ -532,6 +532,15 @@ try {
       await tab.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
       return { context, tab, errors, sent, direct, asked };
     };
+    const dismissPolicyModal = async (tab) => {
+      const notice = tab.locator('[data-policy-notice]');
+      if (!(await notice.count())) return;
+      // The top-layer notice blocks the page until it is read or put away.
+      // These cases exercise the separate agreement form, so dismiss without
+      // recording agreement before clicking its controls.
+      await notice.locator('[data-policy-notice-dismiss]').click();
+      await notice.waitFor({ state: 'detached' });
+    };
     const shot = async (tab, name) => { if (process.env.RESPONSIVE_SCREENSHOTS) await tab.screenshot({ path: `${process.env.RESPONSIVE_SCREENSHOTS}/${name}.png`, fullPage: true }); };
     const fits = (tab) => tab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
@@ -567,6 +576,7 @@ try {
     {
       state = fresh();
       const { context, tab, errors, sent, direct } = await visit(`/policies/${TERMS}`, 'ar', 390);
+      await dismissPolicyModal(tab);
       const box = tab.locator('.policy-agree');
       const agree = box.getByRole('button', { name: 'أوافق على هذا الإصدار', exact: true });
       const says = (text) => box.locator('[data-policy-refusal]').filter({ hasText: text }).waitFor();
@@ -634,6 +644,7 @@ try {
     {
       state = fresh(); state.publishDuringWrite = 4;
       const { context, tab, errors, sent } = await visit(`/policies/${TERMS}`, 'ar', 390);
+      await dismissPolicyModal(tab);
       const box = tab.locator('.policy-agree');
       const agree = box.getByRole('button', { name: 'أوافق على هذا الإصدار', exact: true });
       calls.length = 0;
