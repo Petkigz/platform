@@ -388,13 +388,13 @@ try {
         await fits(tab, width, `export ${code} ${width}`);
         // Each name sits above its note rather than beside it in a squeezed column.
         const rows = await tab.locator('ul.lessons.stacked li').evaluateAll((els) => els.map((el) => { const name = el.querySelector('strong').getBoundingClientRect(); const note = el.querySelector('span').getBoundingClientRect(); return note.top >= name.bottom - 1; }));
-        assert.equal(rows.length, 13, `${code} ${width}: eight things inside and five outside`);
+        assert.equal(rows.length, 15, `${code} ${width}: ten things inside and five outside`);
         assert.ok(rows.every(Boolean), `${code} ${width}: a note sits beside its name`);
         assert.deepEqual(errors, [], `${code} ${width}: page errors`);
         if (process.env.RESPONSIVE_SCREENSHOTS && [390, 1440].includes(width)) await tab.screenshot({ path: `${process.env.RESPONSIVE_SCREENSHOTS}/export-${code}-${width}.png`, fullPage: true });
         await context.close();
       }
-      console.log(`Synthetic export page in ${code}: fits at 320, 390 and 1440px; thirteen names, each above its note`);
+      console.log(`Synthetic export page in ${code}: fits at 320, 390 and 1440px; fifteen names, each above its note`);
     }
 
     // The buttons, in Arabic.

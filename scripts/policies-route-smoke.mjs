@@ -113,7 +113,9 @@ const fake = createServer(async (req, res) => {
   if (path === '/rest/v1/rpc/policies_in_force') { send(state.documents.filter((d) => state.live[d.slug]).map((d) => { const { body: _text, ...row } = liveRow(d); return row; })); return; }
   if (path === '/rest/v1/rpc/policy_page') { const doc = state.documents.find((d) => d.slug === payload.p_slug); send(doc && state.live[doc.slug] ? liveRow(doc) : null); return; }
   if (!signedIn) { res.writeHead(401); res.end('{}'); return; }
-  if (path === '/rest/v1/rpc/my_policy_standing') {
+  if (path === '/rest/v1/rpc/my_notifications') { send({ unreadCount: 0, reminders: [], recent: [] }); }
+  else if (path === '/rest/v1/rpc/my_notification_preferences') { send([]); }
+  else if (path === '/rest/v1/rpc/my_policy_standing') {
     const required = state.documents.filter((d) => d.acceptance_required && state.live[d.slug]);
     send({
       acceptanceRequired: required.map((d) => ({ slug: d.slug, title: d.title, versionNumber: state.live[d.slug].versionNumber, effectiveAt: state.live[d.slug].effectiveAt, acceptedAt: state.agreed[d.slug] ?? null })),
