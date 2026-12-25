@@ -786,8 +786,14 @@ try {
       assert.equal(await both.getByRole('link', { name: 'Read what changed', exact: true }).getAttribute('href'), '/notifications');
       assert.equal(second.asked.length, 1);
 
-      // Agreeing to one, on its page, takes it out of the notice at once.
-      await second.tab.goto(`${origin}/policies/${TERMS}`, { waitUntil: 'networkidle' });
+      // Follow the notice's reading path: it closes over the notification
+      // list, then the reader opens the changed document from that list. A
+      // top-layer dialog intentionally blocks clicks on the page behind it.
+      await both.getByRole('link', { name: 'Read what changed', exact: true }).click();
+      await second.tab.waitForURL('**/notifications');
+      await both.waitFor({ state: 'detached' });
+      await second.tab.locator(`[data-changed-policy="${TERMS}"]`).getByRole('link', { name: 'Read what changed', exact: true }).click();
+      await second.tab.waitForURL(`**/policies/${TERMS}`);
       await second.tab.locator('.policy-agree').getByRole('button', { name: 'Agree to this version', exact: true }).click();
       await second.tab.locator('[data-policy-accept="agreed"]').waitFor();
       await both.locator('h2').filter({ hasText: 'Documents that changed after you agreed to them: 1' }).waitFor();
