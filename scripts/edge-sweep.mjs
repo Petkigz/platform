@@ -72,6 +72,22 @@ const fake = createServer((req, res) => {
   if (req.url === '/auth/v1/user') { res.end(JSON.stringify(user)); return; }
   if (req.url.startsWith('/rest/v1/rpc/setting_bool')) { res.end('true'); return; }
   if (req.url.startsWith('/rest/v1/rpc/has_role')) { res.end(staffFixture ? 'true' : 'false'); return; }
+  if (req.url.startsWith('/rest/v1/rpc/ai_support_summary')) {
+    // This SECURITY DEFINER RPC returns one JSON object, not a table-shaped
+    // array. Keep the stub's shape faithful so a route sweep tests layout
+    // rather than crashing while reading `topPhrases` from `[]`.
+    res.end(JSON.stringify({
+      days: 30,
+      asked: 0,
+      answered: 0,
+      refused: 0,
+      unmatched: 0,
+      withCase: 0,
+      topPhrases: [],
+      recitation: true,
+    }));
+    return;
+  }
   if (req.url.startsWith('/rest/v1/rpc/')) { res.end('[]'); return; }
   if (req.url.startsWith('/rest/v1/payment_disputes')) {
     res.setHeader('content-range', staffFixture ? '*/1' : '*/0');
