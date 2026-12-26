@@ -1,0 +1,729 @@
+### ar
+من في هذا الصف، وإلى أين وصل كل واحد منهم في الإصدار الذي يدرسه الصف.
+هذه القائمة متوقفة في هذا الموقع الآن، فلا يُعرض هنا أحد ممن في هذا الصف. التواريخ والحالة أعلاه تخص الصف نفسه ولا تتوقف على هذه القائمة.
+تعذّرت الآن قراءة من في هذا الصف. لم يتغيّر شيء. حمّل الصفحة من جديد.
+لا يُعرض من في هذا الصف إلا للمعلّم الذي أنشأه.
+لا أحد في هذا الصف بعد. المتعلّم ينضم إليه بنفسه، أو يضم الوليّ طفله إليه. لا تستطيع أن تضع أحدًا فيه.
+في هذا الصف ولا يُعرضون هنا: {count}
+في الصف
+قد يحتاجون إلى تذكير
+متوسط الإنجاز
+أنهى الدروس
+يتقدّم في الدروس
+لم يبدأ بعد
+نزّل هذه القائمة كجدول بيانات
+السطور نفسها التي في هذه الصفحة ولا شيء غيرها. الملف بالإنجليزية.
+انضم: {date}
+غير مسجّل بعد
+أيام بلا نشاط: {count}
+غير مسجّل في الإصدار الذي يدرسه هذا الصف
+ليس في هذا الإصدار دروس
+دروس بُدئت ولم تكتمل: {count}
+آخر مرة فُتح فيها درس: {date}
+لم يُفتح أي درس بعد
+التسجيل: {status}
+تعرض هذه الصفحة أسماء من في هذا الصف وتقدّمهم في الدروس، في الإصدار الذي يدرسه الصف، ما داموا فيه. لا تعرض أسرة المتعلّم ولا حسابه ولا بيانات الاتصال به. من يغادر الصف يغادر هذه الصفحة معه، والمتعلّم الذي أخذ الدورة بلا صف ليس هنا أصلًا.
+النسخة التي خرجت من الموقع تبقى حيث وضعتها، فعامل الملف كما تعامل سجلًّا ورقيًّا للحضور. كل نسخة تُسجَّل على حسابك، مع التاريخ وعدد المتعلّمين الذين كانت تضمهم.
+العودة إلى الصفوف
+### ur
+اس کلاس میں کون ہے، اور ہر ایک اُس نسخے میں کہاں تک پہنچا ہے جو کلاس پڑھتی ہے۔
+یہ فہرست اس سائٹ پر ابھی بند ہے، اس لیے اس کلاس کا کوئی فرد یہاں نہیں دکھایا جاتا۔ اوپر کی تاریخیں اور حالت کلاس کی اپنی ہیں اور اس فہرست پر منحصر نہیں۔
+اس کلاس کے لوگ ابھی پڑھے نہیں جا سکے۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کلاس میں کون ہے، یہ صرف اُس استاد کو دکھایا جاتا ہے جس نے یہ کلاس بنائی۔
+اس کلاس میں ابھی کوئی نہیں۔ سیکھنے والا خود اس میں شامل ہوتا ہے، یا سرپرست بچے کو شامل کرتا ہے۔ آپ کسی کو اس میں نہیں ڈال سکتے۔
+اس کلاس کے وہ لوگ جو یہاں نہیں دکھائے گئے: {count}
+کلاس میں
+یاد دہانی کی ضرورت ہو سکتی ہے
+اوسطاً مکمل
+مکمل کر لیا
+پڑھائی جاری ہے
+ابھی شروع نہیں کیا
+یہ فہرست اسپریڈ شیٹ کے طور پر ڈاؤن لوڈ کریں
+وہی سطریں جو اس صفحے پر ہیں، اور کچھ نہیں۔ فائل انگریزی میں ہے۔
+شامل ہوئے: {date}
+ابھی اندراج نہیں
+بغیر سرگرمی کے دن: {count}
+اُس نسخے میں اندراج نہیں جو یہ کلاس پڑھتی ہے
+اس نسخے میں کوئی سبق نہیں
+شروع کیے گئے اور نامکمل اسباق: {count}
+آخری بار سبق کھولا: {date}
+ابھی کوئی سبق نہیں کھولا گیا
+اندراج: {status}
+یہ صفحہ اس کلاس کے لوگوں کے نام اور اسباق میں اُن کی پیش رفت دکھاتا ہے، اُس نسخے میں جو کلاس پڑھتی ہے، جب تک وہ کلاس میں ہیں۔ یہ سیکھنے والے کا خاندان، اکاؤنٹ یا رابطے کی تفصیلات نہیں دکھاتا۔ جو کلاس چھوڑتا ہے وہ اس کے ساتھ یہ صفحہ بھی چھوڑ دیتا ہے، اور جس سیکھنے والے نے کورس کلاس کے بغیر لیا وہ یہاں ہے ہی نہیں۔
+جو نقل سائٹ سے باہر چلی گئی وہ وہیں رہتی ہے جہاں آپ نے اسے رکھا، اس لیے فائل کے ساتھ ویسا ہی برتاؤ کریں جیسا کاغذی حاضری رجسٹر کے ساتھ کرتے۔ ہر نقل آپ کے اکاؤنٹ کے نام درج ہوتی ہے، تاریخ اور اس میں موجود سیکھنے والوں کی تعداد کے ساتھ۔
+کلاسوں پر واپس
+### fa
+چه کسانی در این کلاس‌اند، و هر یک در نسخه‌ای که کلاس می‌خواند تا کجا پیش رفته است.
+این فهرست هم‌اکنون در این سایت خاموش است، پس هیچ‌کس از این کلاس اینجا نشان داده نمی‌شود. تاریخ‌ها و وضعیت بالا از آنِ خود کلاس‌اند و به این فهرست بستگی ندارند.
+افراد این کلاس اکنون خوانده نشدند. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+اینکه چه کسانی در این کلاس‌اند فقط به معلمی نشان داده می‌شود که آن را ساخته است.
+هنوز کسی در این کلاس نیست. یادگیرنده خودش به آن می‌پیوندد، یا سرپرست کودک را عضو آن می‌کند. شما نمی‌توانید کسی را در آن بگذارید.
+افراد این کلاس که اینجا نشان داده نشده‌اند: {count}
+در کلاس
+شاید یادآوری بخواهند
+میانگین تکمیل
+تمام کرده است
+در حال پیشروی
+هنوز شروع نکرده است
+بارگیری این فهرست به‌صورت صفحه‌گسترده
+همان سطرهای این صفحه و نه چیزی بیشتر. پرونده به انگلیسی است.
+پیوستن: {date}
+هنوز ثبت‌نام نکرده است
+روزهای بدون فعالیت: {count}
+در نسخه‌ای که این کلاس می‌خواند ثبت‌نام نکرده است
+این نسخه هیچ درسی ندارد
+درس‌های آغازشده و تمام‌نشده: {count}
+آخرین باری که درسی باز شد: {date}
+هنوز هیچ درسی باز نشده است
+ثبت‌نام: {status}
+این صفحه نام افراد این کلاس و پیشرفتشان در درس‌ها را نشان می‌دهد، در نسخه‌ای که کلاس می‌خواند و تا وقتی در کلاس‌اند. خانواده، حساب یا اطلاعات تماس یادگیرنده را نشان نمی‌دهد. کسی که کلاس را ترک کند همراه آن از این صفحه هم می‌رود، و یادگیرنده‌ای که دوره را بدون کلاس گذرانده اصلاً اینجا نیست.
+رونوشتی که از سایت بیرون رفته همان‌جا می‌ماند که شما گذاشته‌اید، پس با پرونده همان‌گونه رفتار کنید که با دفتر حضور و غیاب کاغذی. هر رونوشت به نام حساب شما ثبت می‌شود، با تاریخ و شمار یادگیرندگانی که در آن بودند.
+بازگشت به کلاس‌ها
+### fa-af
+کی‌ها در این صنف هستند، و هر کدام در نسخه‌ای که صنف می‌خواند تا کجا پیش رفته است.
+این فهرست همین حالا در این سایت خاموش است، پس هیچ‌کس از این صنف اینجا نشان داده نمی‌شود. تاریخ‌ها و وضعیت بالا از خود صنف است و به این فهرست وابسته نیست.
+افراد این صنف حالا خوانده نشدند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+اینکه کی‌ها در این صنف هستند تنها به آموزگاری نشان داده می‌شود که آن را ساخته است.
+هنوز کسی در این صنف نیست. شاگرد خودش به آن می‌پیوندد، یا سرپرست طفل را شامل آن می‌سازد. شما کسی را در آن گذاشته نمی‌توانید.
+افراد این صنف که اینجا نشان داده نشده‌اند: {count}
+در صنف
+شاید به یادآوری ضرورت داشته باشند
+اوسط تکمیل
+خلاص کرده است
+در حال پیشرفت
+هنوز شروع نکرده است
+داونلود این فهرست به شکل صفحهٔ جدولی
+همان سطرهای این صفحه و نه چیزی بیشتر. فایل به انگلیسی است.
+پیوستن: {date}
+هنوز ثبت‌نام نکرده است
+روزهای بدون فعالیت: {count}
+در نسخه‌ای که این صنف می‌خواند ثبت‌نام نکرده است
+این نسخه هیچ درسی ندارد
+درس‌های شروع‌شده و خلاص‌نشده: {count}
+آخرین باری که درسی باز شد: {date}
+هنوز هیچ درسی باز نشده است
+ثبت‌نام: {status}
+این صفحه نام افراد این صنف و پیشرفت‌شان در درس‌ها را نشان می‌دهد، در نسخه‌ای که صنف می‌خواند و تا وقتی که در صنف هستند. فامیل، حساب یا معلومات تماس شاگرد را نشان نمی‌دهد. کسی که صنف را ترک کند همراه آن از این صفحه هم می‌رود، و شاگردی که کورس را بدون صنف خوانده اصلاً اینجا نیست.
+کاپی‌ای که از سایت بیرون رفته همان‌جا می‌ماند که شما گذاشته‌اید، پس با فایل همان‌طور رفتار کنید که با کتاب حاضری کاغذی. هر کاپی به نام حساب شما ثبت می‌شود، با تاریخ و شمار شاگردانی که در آن بودند.
+برگشت به صنف‌ها
+### tr
+Bu sınıfta kimler var ve her biri sınıfın çalıştığı sürümde nereye kadar geldi.
+Bu liste şu anda bu sitede kapalı, bu yüzden bu sınıftaki kimse burada gösterilmiyor. Yukarıdaki tarihler ve durum sınıfın kendisine aittir ve bu listeye bağlı değildir.
+Bu sınıftaki kişiler şu anda okunamadı. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bu sınıfta kimlerin olduğu yalnızca sınıfı oluşturan öğretmene gösterilir.
+Bu sınıfta henüz kimse yok. Öğrenci sınıfa kendisi katılır, çocuğu ise velisi katar. Kimseyi bu sınıfa siz koyamazsınız.
+Bu sınıfta olup burada gösterilmeyenler: {count}
+Sınıfta
+Hatırlatma gerekebilir
+Ortalama tamamlama
+Bitirdi
+Üzerinde çalışıyor
+Başlamadı
+Bu listeyi elektronik tablo olarak indir
+Bu sayfadaki satırların aynısı, fazlası değil. Dosya İngilizcedir.
+Katıldı: {date}
+Henüz kayıtlı değil
+Etkinlik olmayan gün sayısı: {count}
+Bu sınıfın çalıştığı sürüme kayıtlı değil
+Bu sürümde ders yok
+Başlanıp bitirilmeyen dersler: {count}
+Son ders açma zamanı: {date}
+Henüz hiçbir ders açılmadı
+Kayıt: {status}
+Bu sayfa, bu sınıftaki kişilerin adlarını ve sınıfın çalıştığı sürümdeki ders ilerlemelerini, sınıfta oldukları sürece gösterir. Öğrencinin ailesini, hesabını veya iletişim bilgilerini göstermez. Sınıftan ayrılan kişi bu sayfadan da ayrılır; kursu sınıf olmadan alan bir öğrenci ise burada hiç yer almaz.
+Siteden çıkan bir kopya onu koyduğunuz yerde kalır; bu yüzden dosyaya kâğıt bir yoklama defterine davrandığınız gibi davranın. Her kopya, tarihi ve içerdiği öğrenci sayısıyla birlikte hesabınıza kaydedilir.
+Sınıflara dön
+### id
+Siapa saja yang ada di kelas ini, dan sejauh mana masing-masing sudah sampai pada versi yang dipelajari kelas ini.
+Daftar ini sedang dimatikan di situs ini, jadi tidak seorang pun di kelas ini ditampilkan di sini. Tanggal dan status di atas adalah milik kelas itu sendiri dan tidak bergantung pada daftar ini.
+Orang-orang di kelas ini belum dapat dibaca saat ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Siapa yang ada di kelas ini hanya ditampilkan kepada pengajar yang membuatnya.
+Belum ada siapa pun di kelas ini. Pelajar bergabung sendiri, atau wali menggabungkan seorang anak. Anda tidak dapat memasukkan siapa pun ke dalamnya.
+Orang di kelas ini yang tidak ditampilkan di sini: {count}
+Di kelas
+Mungkin perlu diingatkan
+Rata-rata selesai
+Sudah selesai
+Sedang mengerjakan
+Belum mulai
+Unduh daftar ini sebagai lembar kerja
+Baris yang sama dengan di halaman ini dan tidak lebih. Berkasnya berbahasa Inggris.
+Bergabung: {date}
+Belum terdaftar
+Hari tanpa aktivitas: {count}
+Tidak terdaftar pada versi yang dipelajari kelas ini
+Versi ini tidak memiliki pelajaran
+Pelajaran yang dimulai dan belum selesai: {count}
+Terakhir membuka pelajaran: {date}
+Belum ada pelajaran yang dibuka
+Pendaftaran: {status}
+Halaman ini menampilkan nama dan kemajuan pelajaran orang-orang di kelas ini, pada versi yang dipelajari kelas ini, selama mereka berada di dalamnya. Halaman ini tidak menampilkan keluarga, akun, atau data kontak seorang pelajar. Orang yang keluar dari kelas juga keluar dari halaman ini, dan pelajar yang mengikuti kursus tanpa kelas sama sekali tidak ada di sini.
+Salinan yang sudah keluar dari situs tetap berada di tempat Anda menaruhnya, jadi perlakukan berkas itu seperti buku daftar hadir dari kertas. Setiap salinan dicatat pada akun Anda, beserta tanggal dan jumlah pelajar yang dimuatnya.
+Kembali ke kelas-kelas
+### ms
+Siapa yang berada dalam kelas ini, dan sejauh mana setiap seorang telah sampai dalam versi yang dipelajari oleh kelas ini.
+Senarai ini dimatikan di laman ini buat masa ini, jadi tiada sesiapa dalam kelas ini ditunjukkan di sini. Tarikh dan status di atas ialah milik kelas itu sendiri dan tidak bergantung pada senarai ini.
+Orang dalam kelas ini tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Siapa yang berada dalam kelas ini hanya ditunjukkan kepada guru yang membuatnya.
+Belum ada sesiapa dalam kelas ini. Pelajar menyertainya sendiri, atau penjaga memasukkan seorang kanak-kanak. Anda tidak boleh memasukkan sesiapa ke dalamnya.
+Orang dalam kelas ini yang tidak ditunjukkan di sini: {count}
+Dalam kelas
+Mungkin perlu peringatan
+Purata siap
+Sudah tamat
+Sedang mengikutinya
+Belum bermula
+Muat turun senarai ini sebagai hamparan
+Baris yang sama seperti di halaman ini dan tidak lebih. Fail ini dalam bahasa Inggeris.
+Menyertai: {date}
+Belum mendaftar
+Hari tanpa aktiviti: {count}
+Tidak mendaftar dalam versi yang dipelajari oleh kelas ini
+Versi ini tiada pelajaran
+Pelajaran yang dimulakan dan belum selesai: {count}
+Kali terakhir membuka pelajaran: {date}
+Tiada pelajaran dibuka lagi
+Pendaftaran: {status}
+Halaman ini menunjukkan nama dan kemajuan pelajaran orang dalam kelas ini, dalam versi yang dipelajari oleh kelas ini, selagi mereka berada di dalamnya. Halaman ini tidak menunjukkan keluarga, akaun atau butiran hubungan seseorang pelajar. Sesiapa yang keluar daripada kelas turut keluar daripada halaman ini, dan pelajar yang mengikuti kursus tanpa kelas tidak ada di sini sama sekali.
+Salinan yang telah keluar dari laman ini kekal di tempat anda meletakkannya, jadi layani fail itu seperti buku daftar kertas. Setiap salinan direkodkan pada akaun anda, bersama tarikh dan bilangan pelajar yang terkandung di dalamnya.
+Kembali ke senarai kelas
+### bn
+এই ক্লাসে কারা আছে, আর ক্লাস যে সংস্করণ পড়ে তাতে প্রত্যেকে কত দূর এগিয়েছে।
+এই তালিকা এখন এই সাইটে বন্ধ আছে, তাই এই ক্লাসের কাউকে এখানে দেখানো হচ্ছে না। ওপরের তারিখ ও অবস্থা ক্লাসের নিজের, এই তালিকার ওপর নির্ভর করে না।
+এই ক্লাসের লোকদের এখন পড়া যায়নি। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এই ক্লাসে কারা আছে তা কেবল সেই শিক্ষককে দেখানো হয় যিনি ক্লাসটি তৈরি করেছেন।
+এই ক্লাসে এখনো কেউ নেই। শিক্ষার্থী নিজে এতে যোগ দেয়, অথবা অভিভাবক শিশুকে যোগ করান। আপনি কাউকে এতে রাখতে পারেন না।
+এই ক্লাসের যাদের এখানে দেখানো হয়নি: {count}
+ক্লাসে আছে
+মনে করিয়ে দেওয়া লাগতে পারে
+গড়ে সম্পন্ন
+শেষ করেছে
+পড়া চলছে
+শুরু করেনি
+এই তালিকা স্প্রেডশিট হিসেবে ডাউনলোড করুন
+এই পাতার সারিগুলোই, তার বেশি কিছু নয়। ফাইলটি ইংরেজিতে।
+যোগ দিয়েছে: {date}
+এখনো ভর্তি হয়নি
+কোনো কার্যকলাপ ছাড়া দিন: {count}
+এই ক্লাস যে সংস্করণ পড়ে তাতে ভর্তি নয়
+এই সংস্করণে কোনো পাঠ নেই
+শুরু করা কিন্তু শেষ না হওয়া পাঠ: {count}
+শেষবার পাঠ খুলেছে: {date}
+এখনো কোনো পাঠ খোলা হয়নি
+ভর্তি: {status}
+এই পাতা এই ক্লাসের লোকদের নাম ও পাঠের অগ্রগতি দেখায়, ক্লাস যে সংস্করণ পড়ে তাতে, যত দিন তারা ক্লাসে আছে। এটি শিক্ষার্থীর পরিবার, অ্যাকাউন্ট বা যোগাযোগের তথ্য দেখায় না। কেউ ক্লাস ছেড়ে গেলে এই পাতা থেকেও চলে যায়, আর যে শিক্ষার্থী ক্লাস ছাড়া কোর্সটি করেছে সে এখানে একেবারেই নেই।
+যে কপি সাইট ছেড়ে গেছে তা আপনি যেখানে রেখেছেন সেখানেই থাকে, তাই ফাইলটিকে কাগজের হাজিরা খাতার মতোই যত্নে রাখুন। প্রতিটি কপি আপনার অ্যাকাউন্টের নামে নথিভুক্ত হয়, তারিখ ও তাতে কতজন শিক্ষার্থী ছিল তা-সহ।
+ক্লাসগুলোতে ফিরে যান
+### hi
+इस कक्षा में कौन है, और कक्षा जो संस्करण पढ़ती है उसमें हर कोई कहाँ तक पहुँचा है।
+यह सूची इस साइट पर अभी बंद है, इसलिए इस कक्षा का कोई भी व्यक्ति यहाँ नहीं दिखाया जाता। ऊपर की तारीख़ें और स्थिति कक्षा की अपनी हैं और इस सूची पर निर्भर नहीं।
+इस कक्षा के लोग अभी पढ़े नहीं जा सके। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इस कक्षा में कौन है, यह केवल उस शिक्षक को दिखाया जाता है जिसने यह कक्षा बनाई।
+इस कक्षा में अभी कोई नहीं है। शिक्षार्थी ख़ुद इसमें शामिल होता है, या अभिभावक बच्चे को शामिल करता है। आप किसी को इसमें नहीं डाल सकते।
+इस कक्षा के वे लोग जो यहाँ नहीं दिखाए गए: {count}
+कक्षा में
+याद दिलाने की ज़रूरत हो सकती है
+औसतन पूरा
+पूरा कर लिया
+पढ़ाई जारी है
+अभी शुरू नहीं किया
+यह सूची स्प्रेडशीट के रूप में डाउनलोड करें
+वही पंक्तियाँ जो इस पृष्ठ पर हैं, और कुछ नहीं। फ़ाइल अंग्रेज़ी में है।
+शामिल हुए: {date}
+अभी नामांकन नहीं
+बिना गतिविधि के दिन: {count}
+उस संस्करण में नामांकन नहीं जो यह कक्षा पढ़ती है
+इस संस्करण में कोई पाठ नहीं
+शुरू किए गए और अधूरे पाठ: {count}
+आख़िरी बार पाठ खोला: {date}
+अभी कोई पाठ नहीं खोला गया
+नामांकन: {status}
+यह पृष्ठ इस कक्षा के लोगों के नाम और पाठों में उनकी प्रगति दिखाता है, उस संस्करण में जो कक्षा पढ़ती है, जब तक वे कक्षा में हैं। यह शिक्षार्थी का परिवार, खाता या संपर्क विवरण नहीं दिखाता। जो कक्षा छोड़ता है वह इसके साथ यह पृष्ठ भी छोड़ देता है, और जिस शिक्षार्थी ने कोर्स बिना कक्षा के किया वह यहाँ है ही नहीं।
+जो प्रति साइट से बाहर चली गई वह वहीं रहती है जहाँ आपने उसे रखा, इसलिए फ़ाइल के साथ वैसा ही बरताव करें जैसा काग़ज़ के हाज़िरी रजिस्टर के साथ करते। हर प्रति आपके खाते के नाम दर्ज होती है, तारीख़ और उसमें मौजूद शिक्षार्थियों की संख्या के साथ।
+कक्षाओं पर वापस
+### fr
+Qui est dans cette classe, et jusqu’où chacun est arrivé dans la version que la classe étudie.
+Cette liste est désactivée sur ce site en ce moment, donc personne de cette classe n’est affiché ici. Les dates et l’état ci-dessus appartiennent à la classe et ne dépendent pas de cette liste.
+Les personnes de cette classe n’ont pas pu être lues pour l’instant. Rien n’a été modifié. Rechargez la page.
+Seul l’enseignant qui a créé cette classe voit qui s’y trouve.
+Personne n’est encore dans cette classe. Un apprenant la rejoint lui-même, ou un tuteur y inscrit un enfant. Vous ne pouvez y placer personne.
+Personnes de cette classe qui ne sont pas affichées ici : {count}
+Dans la classe
+Un rappel peut être utile
+Achevé en moyenne
+A terminé
+En train d’avancer
+N’a pas commencé
+Télécharger cette liste sous forme de tableur
+Les mêmes lignes que sur cette page et rien de plus. Le fichier est en anglais.
+A rejoint la classe : {date}
+Pas encore inscrit
+Jours sans activité : {count}
+Non inscrit à la version que cette classe étudie
+Cette version n’a aucune leçon
+Leçons commencées et non terminées : {count}
+Dernière ouverture d’une leçon : {date}
+Aucune leçon ouverte pour l’instant
+Inscription : {status}
+Cette page montre les noms et la progression dans les leçons des personnes de cette classe, dans la version que la classe étudie, tant qu’elles y sont. Elle ne montre ni la famille, ni le compte, ni les coordonnées d’un apprenant. Quelqu’un qui quitte la classe quitte cette page avec elle, et un apprenant qui a suivi le cours sans classe n’est pas ici du tout.
+Une copie qui a quitté le site reste là où vous l’avez mise ; traitez donc le fichier comme vous traiteriez un registre papier. Chaque copie est enregistrée sur votre compte, avec la date et le nombre d’apprenants qu’elle contenait.
+Retour aux classes
+### es
+Quién está en esta clase y hasta dónde ha llegado cada uno en la versión que la clase estudia.
+Esta lista está desactivada en este sitio ahora mismo, así que aquí no se muestra a nadie de esta clase. Las fechas y el estado de arriba son de la propia clase y no dependen de esta lista.
+Las personas de esta clase no se han podido leer ahora. No se cambió nada. Vuelva a cargar la página.
+Solo al docente que creó esta clase se le muestra quién está en ella.
+Todavía no hay nadie en esta clase. El alumno se une por sí mismo, o un tutor une a un niño. Usted no puede meter a nadie en ella.
+Personas de esta clase que no se muestran aquí: {count}
+En la clase
+Quizá necesiten un recordatorio
+Completado de media
+Ha terminado
+Va avanzando
+No ha empezado
+Descargar esta lista como hoja de cálculo
+Las mismas filas que en esta página y nada más. El archivo está en inglés.
+Se unió: {date}
+Aún sin inscribirse
+Días sin actividad: {count}
+Sin inscripción en la versión que esta clase estudia
+Esta versión no tiene lecciones
+Lecciones empezadas y sin terminar: {count}
+Última vez que abrió una lección: {date}
+Aún no se ha abierto ninguna lección
+Inscripción: {status}
+Esta página muestra los nombres y el progreso en las lecciones de las personas de esta clase, en la versión que la clase estudia, mientras estén en ella. No muestra la familia, la cuenta ni los datos de contacto de un alumno. Quien deja la clase deja con ella esta página, y un alumno que hizo el curso sin clase no está aquí en absoluto.
+Una copia que ha salido del sitio se queda donde usted la ponga, así que trate el archivo como trataría un registro en papel. Cada copia queda registrada en su cuenta, con la fecha y cuántos alumnos contenía.
+Volver a las clases
+### pt
+Quem está nesta turma e até onde cada um chegou na versão que a turma estuda.
+Esta lista está desligada neste site neste momento, por isso ninguém desta turma é mostrado aqui. As datas e o estado acima pertencem à própria turma e não dependem desta lista.
+Não foi possível ler as pessoas desta turma agora. Nada foi alterado. Volte a carregar a página.
+Só o professor que criou esta turma vê quem está nela.
+Ainda não há ninguém nesta turma. O aluno entra por si próprio, ou um tutor inscreve uma criança. Não pode colocar ninguém nela.
+Pessoas desta turma que não são mostradas aqui: {count}
+Na turma
+Podem precisar de um lembrete
+Concluído em média
+Já terminou
+Está a avançar
+Ainda não começou
+Descarregar esta lista como folha de cálculo
+As mesmas linhas desta página e nada mais. O ficheiro está em inglês.
+Entrou: {date}
+Ainda sem inscrição
+Dias sem atividade: {count}
+Sem inscrição na versão que esta turma estuda
+Esta versão não tem aulas
+Aulas começadas e não terminadas: {count}
+Última vez que abriu uma aula: {date}
+Ainda nenhuma aula aberta
+Inscrição: {status}
+Esta página mostra os nomes e o progresso nas aulas das pessoas desta turma, na versão que a turma estuda, enquanto estiverem nela. Não mostra a família, a conta nem os contactos de um aluno. Quem sai da turma sai também desta página, e um aluno que fez o curso sem turma não está aqui de todo.
+Uma cópia que saiu do site fica onde a puser, por isso trate o ficheiro como trataria um registo em papel. Cada cópia fica registada na sua conta, com a data e quantos alunos continha.
+Voltar às turmas
+### sw
+Nani yumo katika darasa hili, na kila mmoja amefika wapi katika toleo ambalo darasa linasoma.
+Orodha hii imezimwa kwenye tovuti hii kwa sasa, kwa hiyo hakuna aliye katika darasa hili anayeonyeshwa hapa. Tarehe na hali zilizo hapo juu ni za darasa lenyewe na hazitegemei orodha hii.
+Watu walio katika darasa hili hawakuweza kusomwa sasa hivi. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Ni mwalimu aliyeunda darasa hili pekee anayeonyeshwa walio ndani yake.
+Bado hakuna mtu katika darasa hili. Mwanafunzi hujiunga mwenyewe, au mlezi humwunga mtoto. Huwezi kumweka mtu yeyote ndani yake.
+Walio katika darasa hili ambao hawaonyeshwi hapa: {count}
+Darasani
+Huenda wakahitaji kukumbushwa
+Wastani wa kukamilisha
+Amemaliza
+Anaendelea nalo
+Hajaanza
+Pakua orodha hii kama lahajedwali
+Mistari ileile iliyo kwenye ukurasa huu na si zaidi. Faili iko kwa Kiingereza.
+Alijiunga: {date}
+Bado hajasajiliwa
+Siku bila shughuli: {count}
+Hajasajiliwa kwenye toleo ambalo darasa hili linasoma
+Toleo hili halina vipindi
+Vipindi vilivyoanzwa na havijamalizika: {count}
+Mara ya mwisho kufungua kipindi: {date}
+Bado hakuna kipindi kilichofunguliwa
+Uandikishaji: {status}
+Ukurasa huu unaonyesha majina na maendeleo ya vipindi ya watu walio katika darasa hili, katika toleo ambalo darasa linasoma, muda wote wanapokuwa ndani yake. Hauonyeshi familia, akaunti wala mawasiliano ya mwanafunzi. Anayeondoka darasani huondoka pia kwenye ukurasa huu, na mwanafunzi aliyesoma kozi bila darasa hayupo hapa kabisa.
+Nakala iliyotoka kwenye tovuti hubaki pale ulipoiweka, kwa hiyo itunze faili kama ambavyo ungetunza rejista ya karatasi. Kila nakala hurekodiwa kwenye akaunti yako, pamoja na tarehe na idadi ya wanafunzi iliyokuwa nayo.
+Rudi kwenye madarasa
+### af
+Wie in hierdie klas is, en hoe ver elkeen gevorder het in die weergawe wat die klas bestudeer.
+Hierdie lys is tans op hierdie werf afgeskakel, dus word niemand in hierdie klas hier gewys nie. Die datums en die toestand hierbo behoort aan die klas self en hang nie van hierdie lys af nie.
+Die mense in hierdie klas kon nie nou gelees word nie. Niks is verander nie. Laai die bladsy weer.
+Net die onderwyser wat hierdie klas gemaak het, word gewys wie daarin is.
+Daar is nog niemand in hierdie klas nie. ’n Leerder sluit self aan, of ’n voog laat ’n kind aansluit. Jy kan niemand daarin plaas nie.
+Mense in hierdie klas wat nie hier gewys word nie: {count}
+In die klas
+Het dalk ’n herinnering nodig
+Gemiddeld voltooi
+Het klaargemaak
+Werk daardeur
+Het nog nie begin nie
+Laai hierdie lys as ’n sigblad af
+Dieselfde rye as op hierdie bladsy en niks meer nie. Die lêer is in Engels.
+Aangesluit: {date}
+Nog nie ingeskryf nie
+Dae sonder aktiwiteit: {count}
+Nie ingeskryf vir die weergawe wat hierdie klas bestudeer nie
+Hierdie weergawe het geen lesse nie
+Lesse wat begin en nie voltooi is nie: {count}
+Laas ’n les oopgemaak: {date}
+Nog geen les oopgemaak nie
+Inskrywing: {status}
+Hierdie bladsy wys die name en die lesvordering van die mense in hierdie klas, in die weergawe wat die klas bestudeer, solank hulle daarin is. Dit wys nie ’n leerder se gesin, rekening of kontakbesonderhede nie. Iemand wat die klas verlaat, verlaat hierdie bladsy daarmee saam, en ’n leerder wat die kursus sonder ’n klas gedoen het, is glad nie hier nie.
+’n Kopie wat die werf verlaat het, bly waar jy dit gesit het, so behandel die lêer soos jy ’n papierregister sou behandel. Elke kopie word teen jou rekening aangeteken, met die datum en hoeveel leerders daarin was.
+Terug na die klasse
+### zh-hans
+这个班级里有谁，以及每个人在班级学习的版本里学到了哪里。
+本站目前关闭了这份名单，所以这里不显示这个班级里的任何人。上面的日期和状态属于班级本身，不受这份名单影响。
+现在无法读取这个班级里的人。没有任何更改。请重新加载页面。
+只有创建这个班级的教师才能看到班级里有谁。
+这个班级里还没有人。学习者自己加入，孩子则由监护人为其加入。你不能把任何人放进来。
+在这个班级里但这里没有显示的人数：{count}
+在班级里
+可能需要提醒
+平均完成度
+已学完
+正在学习
+还没开始
+把这份名单下载为电子表格
+与本页相同的各行，没有更多内容。文件是英文的。
+加入时间：{date}
+尚未报名
+没有活动的天数：{count}
+没有报名这个班级学习的版本
+这个版本没有课
+已开始但未完成的课：{count}
+上次打开课的时间：{date}
+还没有打开过任何一节课
+报名：{status}
+本页显示这个班级里的人的姓名和学习进度，范围是班级学习的版本，并且只在他们还在班级里的时候显示。本页不显示学习者的家庭、账户或联系方式。离开班级的人也随之离开本页，没有通过班级而自行学习这门课程的学习者完全不在这里。
+副本一旦离开本站，就留在你放它的地方，所以请像对待纸质名册那样对待这个文件。每一份副本都会记在你的账户名下，并记下日期和其中有多少学习者。
+返回班级列表
+### zh-hant
+這個班級裡有誰，以及每個人在班級學習的版本裡學到了哪裡。
+本站目前關閉了這份名單，所以這裡不顯示這個班級裡的任何人。上面的日期和狀態屬於班級本身，不受這份名單影響。
+現在無法讀取這個班級裡的人。沒有任何變更。請重新載入頁面。
+只有建立這個班級的教師才能看到班級裡有誰。
+這個班級裡還沒有人。學習者自己加入，孩子則由監護人為其加入。你不能把任何人放進來。
+在這個班級裡但這裡沒有顯示的人數：{count}
+在班級裡
+可能需要提醒
+平均完成度
+已學完
+正在學習
+還沒開始
+把這份名單下載為試算表
+與本頁相同的各列，沒有更多內容。檔案是英文的。
+加入時間：{date}
+尚未報名
+沒有活動的天數：{count}
+沒有報名這個班級學習的版本
+這個版本沒有單元
+已開始但未完成的單元：{count}
+上次開啟單元的時間：{date}
+還沒有開啟過任何單元
+報名：{status}
+本頁顯示這個班級裡的人的姓名和學習進度，範圍是班級學習的版本，並且只在他們還在班級裡的時候顯示。本頁不顯示學習者的家庭、帳號或聯絡方式。離開班級的人也隨之離開本頁，沒有透過班級而自行學習這門課程的學習者完全不在這裡。
+副本一旦離開本站，就留在你放它的地方，所以請像對待紙本名冊那樣對待這個檔案。每一份副本都會記在你的帳號名下，並記下日期和其中有多少學習者。
+返回班級列表
+### vi
+Những ai đang ở trong lớp này, và mỗi người đã học đến đâu trong phiên bản mà lớp đang học.
+Danh sách này hiện đang tắt trên trang này, nên không ai trong lớp này được hiển thị ở đây. Ngày tháng và trạng thái ở trên là của chính lớp và không phụ thuộc vào danh sách này.
+Hiện chưa đọc được những người trong lớp này. Không có gì bị thay đổi. Hãy tải lại trang.
+Chỉ giáo viên đã tạo lớp này mới được xem ai đang ở trong lớp.
+Chưa có ai trong lớp này. Người học tự tham gia, hoặc người giám hộ cho trẻ tham gia. Bạn không thể đưa ai vào lớp.
+Người trong lớp này không được hiển thị ở đây: {count}
+Trong lớp
+Có thể cần nhắc nhở
+Hoàn thành trung bình
+Đã học xong
+Đang học
+Chưa bắt đầu học
+Tải danh sách này xuống dưới dạng bảng tính
+Đúng những dòng có trên trang này và không gì thêm. Tệp bằng tiếng Anh.
+Tham gia: {date}
+Chưa ghi danh
+Số ngày không hoạt động: {count}
+Chưa ghi danh vào phiên bản mà lớp này đang học
+Phiên bản này không có bài học nào
+Bài học đã bắt đầu nhưng chưa xong: {count}
+Lần cuối mở một bài học: {date}
+Chưa mở bài học nào
+Ghi danh: {status}
+Trang này hiển thị tên và tiến độ bài học của những người trong lớp này, trong phiên bản mà lớp đang học, chừng nào họ còn ở trong lớp. Trang không hiển thị gia đình, tài khoản hay thông tin liên hệ của người học. Ai rời lớp thì cũng rời khỏi trang này, và người học đã học khoá học mà không qua lớp thì hoàn toàn không có ở đây.
+Bản sao đã rời khỏi trang web sẽ nằm ở nơi bạn đặt nó, vì vậy hãy giữ tệp như cách bạn giữ một cuốn sổ điểm danh bằng giấy. Mỗi bản sao đều được ghi lại theo tài khoản của bạn, cùng ngày tháng và số người học có trong đó.
+Quay lại các lớp
+### th
+ใครอยู่ในชั้นเรียนนี้บ้าง และแต่ละคนเรียนไปถึงไหนแล้วในฉบับที่ชั้นเรียนนี้เรียน
+รายชื่อนี้ถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ จึงไม่มีใครในชั้นเรียนนี้แสดงที่นี่ วันที่และสถานะด้านบนเป็นของชั้นเรียนเองและไม่ขึ้นกับรายชื่อนี้
+ตอนนี้ยังอ่านรายชื่อคนในชั้นเรียนนี้ไม่ได้ ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+มีเพียงครูที่สร้างชั้นเรียนนี้เท่านั้นที่จะเห็นว่าใครอยู่ในชั้นเรียน
+ยังไม่มีใครอยู่ในชั้นเรียนนี้ ผู้เรียนเข้าร่วมด้วยตนเอง หรือผู้ปกครองพาเด็กเข้าร่วม คุณใส่ใครเข้ามาไม่ได้
+คนในชั้นเรียนนี้ที่ไม่ได้แสดงที่นี่: {count}
+อยู่ในชั้นเรียน
+อาจต้องเตือน
+เรียนจบโดยเฉลี่ย
+เรียนครบแล้ว
+กำลังเรียนอยู่
+ยังไม่ได้เริ่มเรียน
+ดาวน์โหลดรายชื่อนี้เป็นสเปรดชีต
+แถวเดียวกับในหน้านี้และไม่มีอะไรมากกว่านั้น ไฟล์เป็นภาษาอังกฤษ
+เข้าร่วมเมื่อ: {date}
+ยังไม่ได้ลงทะเบียน
+จำนวนวันที่ไม่มีความเคลื่อนไหว: {count}
+ไม่ได้ลงทะเบียนในฉบับที่ชั้นเรียนนี้เรียน
+ฉบับนี้ไม่มีบทเรียน
+บทเรียนที่เริ่มแล้วแต่ยังไม่จบ: {count}
+เปิดบทเรียนครั้งล่าสุด: {date}
+ยังไม่ได้เปิดบทเรียนใดเลย
+การลงทะเบียน: {status}
+หน้านี้แสดงชื่อและความคืบหน้าของบทเรียนของคนในชั้นเรียนนี้ ในฉบับที่ชั้นเรียนเรียน ตราบเท่าที่พวกเขายังอยู่ในชั้นเรียน หน้านี้ไม่แสดงครอบครัว บัญชี หรือข้อมูลติดต่อของผู้เรียน ใครออกจากชั้นเรียนก็ออกจากหน้านี้ไปด้วย และผู้เรียนที่เรียนหลักสูตรโดยไม่มีชั้นเรียนจะไม่อยู่ที่นี่เลย
+สำเนาที่ออกจากเว็บไซต์ไปแล้วจะอยู่ในที่ที่คุณวางไว้ จึงควรดูแลไฟล์เหมือนที่คุณดูแลสมุดรายชื่อที่เป็นกระดาษ สำเนาทุกฉบับถูกบันทึกไว้กับบัญชีของคุณ พร้อมวันที่และจำนวนผู้เรียนที่อยู่ในนั้น
+กลับไปที่ชั้นเรียนทั้งหมด
+### fil
+Kung sino ang nasa klaseng ito, at kung gaano na kalayo ang narating ng bawat isa sa bersyong pinag-aaralan ng klase.
+Naka-off ngayon ang listahang ito sa site na ito, kaya walang sinuman sa klaseng ito ang ipinapakita rito. Ang mga petsa at ang kalagayan sa itaas ay sa klase mismo at hindi nakasalalay sa listahang ito.
+Hindi mabasa ngayon ang mga tao sa klaseng ito. Walang nabago. I-load muli ang pahina.
+Ang gurong gumawa ng klaseng ito lamang ang pinapakitaan kung sino ang nasa loob nito.
+Wala pang sinuman sa klaseng ito. Ang mag-aaral mismo ang sumasali, o isinasali ng tagapag-alaga ang bata. Hindi mo mailalagay ang sinuman dito.
+Mga tao sa klaseng ito na hindi ipinapakita rito: {count}
+Nasa klase
+Maaaring kailangang paalalahanan
+Karaniwang natapos
+Nakatapos na
+Kasalukuyang nag-aaral
+Hindi pa nagsisimula
+I-download ang listahang ito bilang spreadsheet
+Ang mga hilerang nasa pahinang ito at wala nang iba. Nasa Ingles ang file.
+Sumali: {date}
+Hindi pa naka-enrol
+Mga araw na walang aktibidad: {count}
+Hindi naka-enrol sa bersyong pinag-aaralan ng klaseng ito
+Walang aralin ang bersyong ito
+Mga araling nasimulan at hindi pa tapos: {count}
+Huling nagbukas ng aralin: {date}
+Wala pang nabubuksang aralin
+Pagpapatala: {status}
+Ipinapakita ng pahinang ito ang mga pangalan at ang pag-usad sa mga aralin ng mga tao sa klaseng ito, sa bersyong pinag-aaralan ng klase, habang nasa loob sila nito. Hindi nito ipinapakita ang pamilya, ang account o ang mga detalye sa pakikipag-ugnayan ng isang mag-aaral. Ang umalis sa klase ay umaalis din sa pahinang ito, at ang mag-aaral na kumuha ng kurso nang walang klase ay wala rito.
+Ang kopyang nakalabas na sa site ay nananatili kung saan mo ito inilagay, kaya ituring ang file gaya ng pagturing mo sa isang talaang papel. Bawat kopya ay itinatala sa iyong account, kasama ang petsa at kung ilang mag-aaral ang laman nito.
+Bumalik sa mga klase
+### uz
+Bu sinfda kimlar bor va har biri sinf oʻrganayotgan versiyada qayergacha yetgan.
+Bu roʻyxat hozir bu saytda oʻchirilgan, shuning uchun bu sinfdagi hech kim bu yerda koʻrsatilmaydi. Yuqoridagi sanalar va holat sinfning oʻziga tegishli va bu roʻyxatga bogʻliq emas.
+Bu sinfdagi kishilarni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Bu sinfda kimlar borligi faqat uni yaratgan oʻqituvchiga koʻrsatiladi.
+Bu sinfda hali hech kim yoʻq. Oʻquvchi unga oʻzi qoʻshiladi, bolani esa vasiysi qoʻshadi. Siz hech kimni unga qoʻsha olmaysiz.
+Bu sinfda boʻlib, bu yerda koʻrsatilmaganlar: {count}
+Sinfda
+Eslatish kerak boʻlishi mumkin
+Oʻrtacha bajarilgan
+Tugatgan
+Oʻrganmoqda
+Boshlamagan
+Bu roʻyxatni elektron jadval sifatida yuklab olish
+Shu sahifadagi qatorlarning oʻzi, ortiqcha hech narsa yoʻq. Fayl ingliz tilida.
+Qoʻshilgan: {date}
+Hali yozilmagan
+Faoliyatsiz kunlar: {count}
+Bu sinf oʻrganayotgan versiyaga yozilmagan
+Bu versiyada darslar yoʻq
+Boshlangan va tugatilmagan darslar: {count}
+Oxirgi marta dars ochgan: {date}
+Hali birorta dars ochilmagan
+Yozilish: {status}
+Bu sahifa shu sinfdagi kishilarning ismlarini va sinf oʻrganayotgan versiyadagi darslar boʻyicha olgʻa siljishini, ular sinfda ekan, koʻrsatadi. Oʻquvchining oilasi, hisobi yoki aloqa maʼlumotlarini koʻrsatmaydi. Sinfni tark etgan kishi bu sahifani ham tark etadi, kursni sinfsiz oʻtgan oʻquvchi esa bu yerda umuman yoʻq.
+Saytdan chiqib ketgan nusxa siz qoʻygan joyda qoladi, shuning uchun faylga qogʻoz jurnalga qaragandek qarang. Har bir nusxa sana va unda nechta oʻquvchi boʻlgani bilan birga hisobingizga qayd etiladi.
+Sinflarga qaytish
+### kk
+Бұл сыныпта кімдер бар және әрқайсысы сынып оқып жатқан нұсқада қай жерге жетті.
+Бұл тізім қазір бұл сайтта өшірулі, сондықтан бұл сыныптағы ешкім мұнда көрсетілмейді. Жоғарыдағы күндер мен күй сыныптың өзіне тиесілі және бұл тізімге тәуелді емес.
+Бұл сыныптағы адамдарды қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Бұл сыныпта кімдер бар екені тек оны жасаған мұғалімге көрсетіледі.
+Бұл сыныпта әлі ешкім жоқ. Оқушы оған өзі қосылады, ал баланы қамқоршысы қосады. Сіз оған ешкімді қоса алмайсыз.
+Осы сыныпта болып, мұнда көрсетілмегендер: {count}
+Сыныпта
+Еске салу қажет болуы мүмкін
+Орташа орындалғаны
+Аяқтады
+Оқып жатыр
+Бастаған жоқ
+Бұл тізімді электрондық кесте ретінде жүктеп алу
+Осы беттегі жолдардың өзі, артық ештеңе жоқ. Файл ағылшын тілінде.
+Қосылған: {date}
+Әлі тіркелмеген
+Белсенділік болмаған күндер: {count}
+Бұл сынып оқып жатқан нұсқаға тіркелмеген
+Бұл нұсқада сабақ жоқ
+Басталып, аяқталмаған сабақтар: {count}
+Соңғы рет сабақ ашқан: {date}
+Әлі бірде-бір сабақ ашылған жоқ
+Жазылу: {status}
+Бұл бет осы сыныптағы адамдардың аттарын және сынып оқып жатқан нұсқадағы сабақтар бойынша ілгерілеуін, олар сыныпта болған кезде көрсетеді. Оқушының отбасын, тіркелгісін немесе байланыс деректерін көрсетпейді. Сыныптан шыққан адам осы беттен де шығады, ал курсты сыныпсыз оқыған оқушы мұнда мүлде жоқ.
+Сайттан шығып кеткен көшірме сіз қойған жерде қалады, сондықтан файлға қағаз журналға қарағандай қараңыз. Әр көшірме күнімен және онда неше оқушы болғанымен бірге тіркелгіңізге жазылады.
+Сыныптарға оралу
+### az
+Bu sinifdə kimlər var və hər biri sinfin öyrəndiyi versiyada hara qədər gəlib.
+Bu siyahı hazırda bu saytda söndürülüb, ona görə də bu sinifdəki heç kim burada göstərilmir. Yuxarıdakı tarixlər və vəziyyət sinfin özünə aiddir və bu siyahıdan asılı deyil.
+Bu sinifdəki adamları indi oxumaq mümkün olmadı. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bu sinifdə kimlərin olduğu yalnız onu yaradan müəllimə göstərilir.
+Bu sinifdə hələ heç kim yoxdur. Öyrənən ona özü qoşulur, uşağı isə qəyyumu qoşur. Siz heç kimi ora sala bilməzsiniz.
+Bu sinifdə olub burada göstərilməyənlər: {count}
+Sinifdə
+Xatırlatma lazım ola bilər
+Orta hesabla tamamlanıb
+Bitirib
+Öyrənməkdədir
+Başlamayıb
+Bu siyahını elektron cədvəl kimi endir
+Bu səhifədəki sətirlərin özü, artıq heç nə. Fayl ingilis dilindədir.
+Qoşulub: {date}
+Hələ yazılmayıb
+Fəaliyyətsiz günlər: {count}
+Bu sinfin öyrəndiyi versiyaya yazılmayıb
+Bu versiyada dərs yoxdur
+Başlanıb bitirilməyən dərslər: {count}
+Sonuncu dəfə dərs açıb: {date}
+Hələ heç bir dərs açılmayıb
+Yazılma: {status}
+Bu səhifə bu sinifdəki adamların adlarını və sinfin öyrəndiyi versiyadakı dərslər üzrə irəliləyişini, onlar sinifdə olduqca göstərir. Öyrənənin ailəsini, hesabını və ya əlaqə məlumatlarını göstərmir. Sinifdən çıxan adam bu səhifədən də çıxır, kursu sinifsiz keçən öyrənən isə burada ümumiyyətlə yoxdur.
+Saytdan çıxmış surət onu qoyduğunuz yerdə qalır, ona görə də fayla kağız jurnala yanaşdığınız kimi yanaşın. Hər surət tarixi və içində neçə öyrənənin olduğu ilə birlikdə hesabınıza qeyd olunur.
+Siniflərə qayıt
+### tg
+Дар ин синф киҳо ҳастанд ва ҳар кадом дар нусхае, ки синф меомӯзад, то куҷо расидааст.
+Ин рӯйхат ҳоло дар ин сомона хомӯш аст, бинобар ин ҳеҷ касе аз ин синф дар ин ҷо нишон дода намешавад. Санаҳо ва ҳолати дар боло овардашуда аз худи синф мебошанд ва ба ин рӯйхат вобаста нестанд.
+Одамони ин синфро ҳозир хондан муяссар нашуд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Дар ин синф киҳо будан танҳо ба муаллиме нишон дода мешавад, ки онро сохтааст.
+Дар ин синф ҳанӯз касе нест. Донишомӯз худаш ба он ҳамроҳ мешавад, ё сарпараст кӯдакро ҳамроҳ мекунад. Шумо ҳеҷ касро ба он гузошта наметавонед.
+Онҳое, ки дар ин синфанд ва дар ин ҷо нишон дода нашудаанд: {count}
+Дар синф
+Шояд ёдоварӣ лозим шавад
+Ба ҳисоби миёна анҷомёфта
+Тамом кардааст
+Омӯхта истодааст
+Оғоз накардааст
+Ин рӯйхатро ҳамчун ҷадвали электронӣ боргирӣ кунед
+Ҳамон сатрҳое, ки дар ин саҳифа ҳастанд, ва дигар ҳеҷ чиз. Файл ба забони англисӣ аст.
+Ҳамроҳ шуд: {date}
+Ҳанӯз номнавис нашудааст
+Рӯзҳои бефаъолият: {count}
+Ба нусхае, ки ин синф меомӯзад, номнавис нашудааст
+Дар ин нусха дарс нест
+Дарсҳои оғозшуда ва анҷомнаёфта: {count}
+Бори охир дарсро кушод: {date}
+Ҳанӯз ягон дарс кушода нашудааст
+Номнависӣ: {status}
+Ин саҳифа номҳои одамони ин синф ва пешрафти онҳоро дар дарсҳо нишон медиҳад, дар нусхае, ки синф меомӯзад, то даме ки онҳо дар синфанд. Оила, ҳисоб ё маълумоти тамоси донишомӯзро нишон намедиҳад. Касе, ки синфро тарк мекунад, ин саҳифаро низ тарк мекунад, ва донишомӯзе, ки курсро бе синф гузаштааст, дар ин ҷо умуман нест.
+Файли боргирифташуда, ки аз сомона берун рафтааст, ҳамон ҷое мемонад, ки шумо гузоштаед, бинобар ин бо он мисли дафтари қайди коғазӣ муносибат кунед. Ҳар боргирӣ ба ҳисоби шумо сабт мешавад, бо сана ва шумораи донишомӯзоне, ки дар он буданд.
+Бозгашт ба синфҳо
+### ky
+Бул класста кимдер бар жана ар бири класс окуп жаткан версияда каякка чейин жетти.
+Бул тизме азыр бул сайтта өчүрүлгөн, ошондуктан бул класстагы эч ким бул жерде көрсөтүлбөйт. Жогорудагы даталар менен абал класстын өзүнө таандык жана бул тизмеге көз каранды эмес.
+Бул класстагы адамдарды азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Бул класста кимдер бар экени аны түзгөн мугалимге гана көрсөтүлөт.
+Бул класста азырынча эч ким жок. Окуучу ага өзү кошулат, ал эми баланы камкорчусу кошот. Сиз ага эч кимди кошо албайсыз.
+Бул класста болуп, бул жерде көрсөтүлбөгөндөр: {count}
+Класста
+Эскертүү керек болушу мүмкүн
+Орточо аткарылганы
+Бүтүрдү
+Окуп жатат
+Баштай элек
+Бул тизмени электрондук жадыбал катары жүктөп алуу
+Ушул барактагы саптардын өзү, ашыкча эч нерсе жок. Файл англис тилинде.
+Кошулган: {date}
+Азырынча жазыла элек
+Активдүүлүк болбогон күндөр: {count}
+Бул класс окуп жаткан версияга жазылган эмес
+Бул версияда сабак жок
+Башталып, бүтпөгөн сабактар: {count}
+Акыркы жолу сабак ачкан: {date}
+Азырынча бир да сабак ачыла элек
+Жазылуу: {status}
+Бул барак ушул класстагы адамдардын аттарын жана класс окуп жаткан версиядагы сабактар боюнча илгерилөөсүн, алар класста турганда көрсөтөт. Окуучунун үй-бүлөсүн, аккаунтун же байланыш маалыматтарын көрсөтпөйт. Класстан чыккан адам бул барактан да чыгат, ал эми курсту класссыз окуган окуучу бул жерде таптакыр жок.
+Сайттан чыгып кеткен көчүрмө сиз койгон жерде калат, ошондуктан файлга кагаз журналга карагандай мамиле кылыңыз. Ар бир көчүрмө датасы жана анда канча окуучу болгону менен кошо аккаунтуңузга жазылат.
+Класстарга кайтуу
+### tk
+Bu synpda kimler bar we olaryň her biri synpyň öwrenýän wersiýasynda nirä çenli ýetdi.
+Bu sanaw häzir bu saýtda öçürilen, şonuň üçin bu synpdaky hiç kim bu ýerde görkezilmeýär. Ýokardaky seneler we ýagdaý synpyň özüne degişli we bu sanawa bagly däl.
+Bu synpdaky adamlary häzir okap bolmady. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bu synpda kimleriň bardygy diňe ony döreden mugallyma görkezilýär.
+Bu synpda entek hiç kim ýok. Okuwçy oňa özi goşulýar, çagany bolsa howandary goşýar. Siz oňa hiç kimi goşup bilmeýärsiňiz.
+Bu synpda bolup, bu ýerde görkezilmeýänler: {count}
+Synpda
+Ýatlatma gerek bolmagy mümkin
+Ortaça tamamlanany
+Tamamlady
+Öwrenýär
+Başlamady
+Bu sanawy elektron tablisa hökmünde göçürip al
+Şu sahypadaky setirleriň özi, artykmaç hiç zat ýok. Faýl iňlis dilinde.
+Goşuldy: {date}
+Entek ýazylmadyk
+Işjeňlik bolmadyk günler: {count}
+Bu synpyň öwrenýän wersiýasyna ýazylmadyk
+Bu wersiýada sapak ýok
+Başlanyp, tamamlanmadyk sapaklar: {count}
+Soňky gezek sapak açdy: {date}
+Entek ýeke sapak hem açylmady
+Ýazylma: {status}
+Bu sahypa şu synpdaky adamlaryň atlaryny we synpyň öwrenýän wersiýasyndaky sapaklar boýunça öňe gidişini, olar synpda bolan wagty görkezýär. Okuwçynyň maşgalasyny, hasabyny ýa-da habarlaşmak maglumatlaryny görkezmeýär. Synpdan çykan adam bu sahypadan hem çykýar, kursy synpsyz geçen okuwçy bolsa bu ýerde asla ýok.
+Saýtdan çykan nusga siziň goýan ýeriňizde galýar, şonuň üçin faýla kagyz žurnala garaýşyňyz ýaly garaň. Her nusga senesi we onda näçe okuwçynyň bardygy bilen bilelikde hasabyňyza ýazylýar.
+Synplara dolan
+### ta
+இந்த வகுப்பில் யார் இருக்கிறார்கள், வகுப்பு படிக்கும் பதிப்பில் ஒவ்வொருவரும் எதுவரை வந்திருக்கிறார்கள்.
+இந்தப் பட்டியல் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளது, எனவே இந்த வகுப்பில் உள்ள யாரும் இங்கே காட்டப்படுவதில்லை. மேலே உள்ள தேதிகளும் நிலையும் வகுப்புக்கே உரியவை, இந்தப் பட்டியலைச் சார்ந்தவை அல்ல.
+இந்த வகுப்பில் உள்ளவர்களை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்த வகுப்பில் யார் இருக்கிறார்கள் என்பது அதை உருவாக்கிய ஆசிரியருக்கு மட்டுமே காட்டப்படும்.
+இந்த வகுப்பில் இன்னும் யாரும் இல்லை. கற்பவர் தாமே சேர்கிறார், அல்லது பாதுகாவலர் குழந்தையைச் சேர்க்கிறார். நீங்கள் யாரையும் இதில் சேர்க்க முடியாது.
+இந்த வகுப்பில் இருந்தும் இங்கே காட்டப்படாதவர்கள்: {count}
+வகுப்பில்
+நினைவூட்டல் தேவைப்படலாம்
+சராசரியாக நிறைவு
+முடித்துவிட்டார்
+படித்துக்கொண்டிருக்கிறார்
+இன்னும் தொடங்கவில்லை
+இந்தப் பட்டியலை விரிதாளாகப் பதிவிறக்கு
+இந்தப் பக்கத்தில் உள்ள அதே வரிகள், வேறெதுவும் இல்லை. கோப்பு ஆங்கிலத்தில் உள்ளது.
+சேர்ந்தது: {date}
+இன்னும் பதிவு செய்யவில்லை
+செயல்பாடு இல்லாத நாட்கள்: {count}
+இந்த வகுப்பு படிக்கும் பதிப்பில் பதிவு செய்யவில்லை
+இந்தப் பதிப்பில் பாடங்கள் இல்லை
+தொடங்கி முடிக்காத பாடங்கள்: {count}
+கடைசியாகப் பாடம் திறந்தது: {date}
+இன்னும் எந்தப் பாடமும் திறக்கப்படவில்லை
+பதிவு: {status}
+இந்தப் பக்கம் இந்த வகுப்பில் உள்ளவர்களின் பெயர்களையும் பாடங்களில் அவர்களின் முன்னேற்றத்தையும், வகுப்பு படிக்கும் பதிப்பில், அவர்கள் வகுப்பில் இருக்கும் வரை காட்டுகிறது. கற்பவரின் குடும்பம், கணக்கு, தொடர்பு விவரங்கள் ஆகியவற்றைக் காட்டாது. வகுப்பை விட்டு வெளியேறுபவர் இந்தப் பக்கத்தையும் விட்டு வெளியேறுகிறார்; வகுப்பு இல்லாமல் பாடநெறியைப் படித்த கற்பவர் இங்கே இல்லவே இல்லை.
+தளத்தை விட்டு வெளியேறிய நகல் நீங்கள் வைத்த இடத்திலேயே இருக்கும், எனவே கோப்பைக் காகித வருகைப் பதிவேட்டைப் போலவே கையாளுங்கள். ஒவ்வொரு நகலும் உங்கள் கணக்கின் பெயரில் பதிவு செய்யப்படுகிறது, தேதியுடனும் அதில் எத்தனை கற்பவர்கள் இருந்தார்கள் என்பதுடனும்.
+வகுப்புகளுக்குத் திரும்பு
+### ne
+यो कक्षामा को को छन्, र कक्षाले पढ्ने संस्करणमा हरेक जना कहाँसम्म पुगेका छन्।
+यो सूची अहिले यो साइटमा बन्द गरिएको छ, त्यसैले यो कक्षाका कोही पनि यहाँ देखाइँदैनन्। माथिका मिति र अवस्था कक्षाकै हुन् र यो सूचीमा भर पर्दैनन्।
+यो कक्षाका मानिसहरू अहिले पढ्न सकिएन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो कक्षामा को को छन् भन्ने कुरा यो कक्षा बनाउने शिक्षकलाई मात्र देखाइन्छ।
+यो कक्षामा अहिलेसम्म कोही छैन। सिकारु आफैं सामेल हुन्छन्, वा संरक्षकले बालबालिकालाई सामेल गराउँछन्। तपाईंले कसैलाई यसमा राख्न सक्नुहुन्न।
+यो कक्षामा भएका तर यहाँ नदेखाइएका मानिस: {count}
+कक्षामा
+सम्झाउनु पर्न सक्छ
+औसतमा पूरा
+पूरा गरिसके
+पढ्दै छन्
+सुरु गरेका छैनन्
+यो सूची स्प्रेडसिटका रूपमा डाउनलोड गर्नुहोस्
+यही पृष्ठका पङ्क्तिहरू मात्र, अरू केही होइन। फाइल अङ्ग्रेजीमा छ।
+सामेल भएको: {date}
+अहिलेसम्म भर्ना भएको छैन
+गतिविधि नभएका दिन: {count}
+यो कक्षाले पढ्ने संस्करणमा भर्ना भएको छैन
+यो संस्करणमा पाठ छैन
+सुरु गरिएका तर पूरा नभएका पाठ: {count}
+अन्तिम पटक पाठ खोलेको: {date}
+अहिलेसम्म कुनै पाठ खोलिएको छैन
+भर्ना: {status}
+यो पृष्ठले यो कक्षाका मानिसहरूको नाम र पाठमा उनीहरूको प्रगति देखाउँछ, कक्षाले पढ्ने संस्करणमा, उनीहरू कक्षामा रहुन्जेल। यसले सिकारुको परिवार, खाता वा सम्पर्क विवरण देखाउँदैन। कक्षा छोड्ने व्यक्तिले यो पृष्ठ पनि सँगै छोड्छन्, र कक्षाबिना कोर्स पढेका सिकारु यहाँ हुँदै हुँदैनन्।
+साइटबाट बाहिर गएको प्रतिलिपि तपाईंले राखेकै ठाउँमा रहन्छ, त्यसैले फाइललाई कागजको हाजिरी रजिस्टरलाई जस्तै व्यवहार गर्नुहोस्। हरेक प्रतिलिपि तपाईंको खातामा दर्ता हुन्छ, मिति र त्यसमा कति जना सिकारु थिए भन्ने कुरासहित।
+कक्षाहरूमा फर्कनुहोस्

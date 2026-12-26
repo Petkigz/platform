@@ -1,0 +1,1620 @@
+### ar
+الرمز الواحد متعلّم واحد لإصدار واحد من دورة واحدة. تشتري المدرسة عددًا من الرموز، وتُنشئها في هذه الصفحة وتعطي كل متعلّم رمزًا، ومن يستخدم رمزًا يحصل على الدورة. ترى المدرسة أيّ رموزها استُخدم ومتى. لا يُعرض عليها المتعلّم ولا أي اسم أبدًا. والمدرسة التي احتفظت بسجلّ لمن أُعطي كل رمز تستطيع أن تعرف رمز مَن استُخدم.
+لم تشترِ مؤسستك أي رموز بعد. حين تشتري، يظهر الطلب هنا وتُنشئ الرموز في هذه الصفحة.
+الرموز المشتراة: {count}
+الرموز المستخدمة حاليًا: {count}
+الرموز التي لم تُنشأ بعد: {count}
+الإصدار {number}
+الفاتورة: {reference}
+تاريخ الشراء: {day}
+الرموز المُنشأة: {count}
+الرموز التي استُخدمت: {count}
+الرموز المسحوبة: {count}
+كم رمزًا تُنشئ الآن؟
+يمكنك إنشاؤها على دفعات: صف الآن والبقية لاحقًا. لا أكثر من {max} في المرة الواحدة. تُعرض الرموز مرة واحدة، فور إنشائها.
+أنشئ الرموز
+جارٍ إنشاء الرموز…
+أُنشئت كل رموز هذا الطلب.
+الرموز الجديدة
+هذه هي المرة الوحيدة التي تُعرض فيها هذه الرموز.
+لا تُحفظ من كل رمز إلا بصمته، فلا يستطيع أحد قراءته من جديد، ولا حتى من يديرون هذا الموقع. اطبعها أو انسخها أو دوّنها قبل أن تغادر هذه الصفحة.
+الرمز الذي يضيع لا يمكن عرضه ثانية ولا إنشاؤه ثانية. اسحبه من القائمة أدناه حتى لا يستخدمه من يجده، واكتب إلينا.
+إلى أن تُخفى هذه الرموز لا يمكن فعل شيء آخر في هذه الصفحة، والأرقام والقائمة أدناه لا تحسبها بعد.
+انسخ الكل
+تم النسخ
+تعذّر نسخ الرموز. حدّدها وانسخها يدويًا.
+اطبع هذه الصفحة
+احتفظتُ بها. أخفِها.
+كل رمز يعمل مرة واحدة. تبقى أحرفه الأربعة الأخيرة في هذه الصفحة، فإذا سأل أحد عن الرمز المنتهي بـ {tail} وجدته في القائمة أدناه.
+الرموز المُنشأة حتى الآن
+لم يُستخدم بعد
+استُخدم
+مسحوب
+سُحب بعد أن استُخدم
+أُنشئ في: {when}
+استُخدم في: {when}
+سبب سحبه:
+اسحب هذا الرمز
+لماذا يُسحب هذا الرمز؟
+سيتوقف الرمز عن العمل. لا يتغيّر شيء آخر.
+هذا الرمز استُخدم. سحبه ينزع الدورة من المتعلّم الذي استخدمه. يبقى العمل الذي أنجزه محفوظًا.
+يُحفظ السبب ويُعرض في هذه الصفحة. الرمز المسحوب لا يُعوَّض: لا يُنشأ رمز جديد مكانه.
+اسحب
+إلغاء
+سُحب الرمز.
+سُحب الرمز، ولم يعد المتعلّم الذي استخدمه يستطيع فتح الدورة.
+كان هذا الرمز قد سُحب من قبل. لم يتغيّر شيء.
+كيف تشتري المدرسة الرموز
+لا يُؤخذ أي دفع في هذا الموقع. تدفع المدرسة بتحويل مصرفي أو مقابل فاتورة، ويسجّل أحد أفراد فريق العمل الطلب هنا مع مرجع الفاتورة. لا شيء في هذه الصفحة يخصم مالًا من أحد، ولا شيء فيها يستطيع ردّ مال.
+لشراء رموز، اكتب إلى {address} واذكر الدورة وعدد المتعلّمين وكيف ستدفع المدرسة. حين يُسجَّل الطلب، يظهر في هذه الصفحة.
+لقد سُجّل خروجك. سجّل الدخول وحاول مرة أخرى.
+لا يستطيع فعل ذلك إلا مسؤول في هذه المؤسسة. لم يتغيّر شيء.
+رموز المدارس موقوفة الآن. لم يتغيّر شيء.
+تعذّر العثور على ذلك الطلب. لم يُنشأ أي رمز.
+تعذّر العثور على ذلك الرمز. لم يتغيّر شيء.
+لم يبقَ في هذا الطلب هذا العدد من الرموز لإنشائه. لم يُنشأ أي رمز. انظر إلى العدد أعلاه وحاول مرة أخرى.
+اكتب عددًا صحيحًا من {min} إلى {max}.
+اكتب السبب. يُحفظ السبب مع الرمز.
+تعذّر تنفيذ ذلك. لم يتغيّر شيء.
+لا نعلم هل أُنشئت الرموز. انظر في القائمة في هذه الصفحة قبل أن تحاول مرة أخرى. إن كان فيها رموز لم تُعرض عليك قط، فقد أُنشئت ولا يمكن عرضها: اسحبها واكتب إلينا.
+لم نتمكّن من التأكّد من أن الرمز سُحب. انظر في القائمة في هذه الصفحة قبل أن تحاول مرة أخرى.
+### ur
+ایک کوڈ ایک کورس کے ایک ورژن کے لیے ایک سیکھنے والا ہے۔ اسکول کچھ کوڈ خریدتا ہے، انہیں اس صفحے پر بناتا ہے اور ہر سیکھنے والے کو ایک دیتا ہے، اور جو کوڈ استعمال کرے اسے کورس مل جاتا ہے۔ اسکول دیکھتا ہے کہ اس کے کون سے کوڈ استعمال ہوئے اور کب۔ اسے سیکھنے والا یا کوئی نام کبھی نہیں دکھایا جاتا۔ جس اسکول نے لکھ رکھا ہو کہ کون سا کوڈ کسے دیا گیا تھا وہ جان سکتا ہے کہ کس کا کوڈ استعمال ہوا۔
+آپ کے ادارے نے ابھی تک کوئی کوڈ نہیں خریدا۔ جب خریدے گا تو آرڈر یہاں درج ہوگا اور آپ کوڈ اسی صفحے پر بنائیں گے۔
+خریدے گئے کوڈ: {count}
+زیرِ استعمال کوڈ: {count}
+کوڈ جو ابھی بنانے ہیں: {count}
+ورژن {number}
+انوائس: {reference}
+خریداری کی تاریخ: {day}
+بنائے گئے کوڈ: {count}
+استعمال شدہ کوڈ: {count}
+واپس لیے گئے کوڈ: {count}
+ابھی کتنے کوڈ بنانے ہیں؟
+آپ انہیں تھوڑے تھوڑے کر کے بنا سکتے ہیں: ایک جماعت ابھی، باقی بعد میں۔ ایک بار میں {max} سے زیادہ نہیں۔ کوڈ ایک ہی بار دکھائے جاتے ہیں، بنتے ہی۔
+کوڈ بنائیں
+کوڈ بنائے جا رہے ہیں…
+اس آرڈر کے سب کوڈ بنائے جا چکے ہیں۔
+نئے کوڈ
+یہ کوڈ صرف اسی ایک بار دکھائے جا رہے ہیں۔
+ہر کوڈ کا صرف نشان رکھا جاتا ہے، اس لیے کوئی اسے دوبارہ نہیں پڑھ سکتا، اس سائٹ کو چلانے والے بھی نہیں۔ یہ صفحہ چھوڑنے سے پہلے انہیں پرنٹ کریں، نقل کریں یا لکھ لیں۔
+جو کوڈ کھو جائے وہ دوبارہ نہ دکھایا جا سکتا ہے نہ دوبارہ بنایا جا سکتا ہے۔ اسے نیچے کی فہرست میں واپس لے لیں تاکہ جسے ملے وہ اسے استعمال نہ کر سکے، اور ہمیں لکھیں۔
+جب تک یہ کوڈ چھپائے نہ جائیں اس صفحے پر اور کچھ نہیں کیا جا سکتا، اور نیچے کے اعداد اور فہرست میں یہ ابھی شمار نہیں ہیں۔
+سب نقل کریں
+نقل ہو گئے
+کوڈ نقل نہیں ہو سکے۔ انہیں منتخب کر کے ہاتھ سے نقل کریں۔
+یہ صفحہ پرنٹ کریں
+میں نے انہیں محفوظ کر لیا ہے۔ انہیں چھپا دیں۔
+ہر کوڈ ایک بار کام کرتا ہے۔ اس کے آخری چار حروف اس صفحے پر رہتے ہیں، اس لیے جب کوئی {tail} پر ختم ہونے والے کوڈ کے بارے میں پوچھے تو آپ اسے نیچے کی فہرست میں ڈھونڈ سکتے ہیں۔
+اب تک بنائے گئے کوڈ
+ابھی استعمال نہیں ہوا
+استعمال ہو چکا
+واپس لیا گیا
+استعمال کے بعد واپس لیا گیا
+بنایا گیا: {when}
+استعمال ہوا: {when}
+واپس لینے کی وجہ:
+یہ کوڈ واپس لیں
+یہ کوڈ کیوں واپس لیا جا رہا ہے؟
+کوڈ کام کرنا بند کر دے گا۔ اور کچھ نہیں بدلتا۔
+یہ کوڈ استعمال ہو چکا ہے۔ اسے واپس لینے سے کورس اس سیکھنے والے سے لے لیا جاتا ہے جس نے اسے استعمال کیا۔ جو کام وہ کر چکا ہے وہ محفوظ رہتا ہے۔
+وجہ رکھی جاتی ہے اور اس صفحے پر دکھائی جاتی ہے۔ واپس لیے گئے کوڈ کا بدل نہیں ملتا: اس کی جگہ نیا کوڈ نہیں بنتا۔
+واپس لیں
+منسوخ
+کوڈ واپس لے لیا گیا۔
+کوڈ واپس لے لیا گیا، اور جس سیکھنے والے نے اسے استعمال کیا تھا وہ اب کورس نہیں کھول سکتا۔
+یہ کوڈ پہلے ہی واپس لیا جا چکا تھا۔ کچھ نہیں بدلا۔
+اسکول کوڈ کیسے خریدتا ہے
+اس سائٹ پر کوئی ادائیگی نہیں لی جاتی۔ اسکول بینک ٹرانسفر سے یا انوائس کے عوض ادا کرتا ہے، اور ہمارے عملے کا کوئی رکن آرڈر کو انوائس کے حوالے کے ساتھ یہاں درج کرتا ہے۔ اس صفحے کی کوئی چیز کسی سے رقم نہیں لیتی، اور اس کی کوئی چیز رقم واپس نہیں کر سکتی۔
+کوڈ خریدنے کے لیے {address} پر لکھیں اور بتائیں کہ کون سا کورس، کتنے سیکھنے والے اور اسکول کیسے ادا کرے گا۔ جب آرڈر درج ہو جائے گا تو وہ اس صفحے پر نظر آئے گا۔
+آپ سائن آؤٹ ہیں۔ سائن ان کریں اور دوبارہ کوشش کریں۔
+یہ صرف اس ادارے کا منتظم کر سکتا ہے۔ کچھ نہیں بدلا۔
+اسکولوں کے کوڈ ابھی بند ہیں۔ کچھ نہیں بدلا۔
+وہ آرڈر نہیں ملا۔ کوئی کوڈ نہیں بنا۔
+وہ کوڈ نہیں ملا۔ کچھ نہیں بدلا۔
+اس آرڈر میں بنانے کے لیے اتنے کوڈ باقی نہیں ہیں۔ کوئی کوڈ نہیں بنا۔ اوپر کا عدد دیکھیں اور دوبارہ کوشش کریں۔
+{min} سے {max} تک کا کوئی پورا عدد لکھیں۔
+وجہ لکھیں۔ وجہ کوڈ کے ساتھ رکھی جاتی ہے۔
+یہ نہیں ہو سکا۔ کچھ نہیں بدلا۔
+ہمیں معلوم نہیں کہ کوڈ بنے یا نہیں۔ دوبارہ کوشش کرنے سے پہلے اس صفحے کی فہرست دیکھیں۔ اگر اس میں ایسے کوڈ ہوں جو آپ کو کبھی نہیں دکھائے گئے تو وہ بن چکے ہیں اور دکھائے نہیں جا سکتے: انہیں واپس لے لیں اور ہمیں لکھیں۔
+ہم تصدیق نہیں کر سکے کہ کوڈ واپس لیا گیا۔ دوبارہ کوشش کرنے سے پہلے اس صفحے کی فہرست دیکھیں۔
+### fa
+هر کد یک یادگیرنده برای یک نسخه از یک دوره است. مدرسه شماری کد می‌خرد، آنها را در این صفحه می‌سازد و به هر یادگیرنده یکی می‌دهد، و هر کس کدی را استفاده کند دوره را می‌گیرد. مدرسه می‌بیند کدام کدهایش استفاده شده و چه زمانی. هرگز یادگیرنده یا نامی به آن نشان داده نمی‌شود. مدرسه‌ای که یادداشت کرده باشد هر کد به چه کسی داده شده، می‌تواند بفهمد کدِ چه کسی استفاده شده است.
+مؤسسهٔ شما هنوز کدی نخریده است. وقتی بخرد، سفارش اینجا فهرست می‌شود و شما کدها را در همین صفحه می‌سازید.
+کدهای خریداری‌شده: {count}
+کدهای در حال استفاده: {count}
+کدهایی که هنوز باید ساخته شود: {count}
+نسخهٔ {number}
+صورت‌حساب: {reference}
+تاریخ خرید: {day}
+کدهای ساخته‌شده: {count}
+کدهای استفاده‌شده: {count}
+کدهای پس‌گرفته‌شده: {count}
+اکنون چند کد ساخته شود؟
+می‌توانید آنها را کم‌کم بسازید: یک کلاس اکنون، بقیه بعداً. هر بار بیش از {max} تا نه. کدها یک بار نشان داده می‌شوند، همین که ساخته شدند.
+ساختن کدها
+در حال ساختن کدها…
+همهٔ کدهای این سفارش ساخته شده است.
+کدهای تازه
+این تنها باری است که این کدها نشان داده می‌شوند.
+از هر کد فقط اثر انگشتی نگه داشته می‌شود، پس هیچ‌کس نمی‌تواند آن را دوباره بخواند، حتی گردانندگان این سایت. پیش از ترک این صفحه آنها را چاپ کنید، رونوشت بردارید یا یادداشت کنید.
+کدی که گم شود نه دوباره نشان داده می‌شود و نه دوباره ساخته می‌شود. آن را در فهرست زیر پس بگیرید تا هر کس پیدایش کرد نتواند استفاده‌اش کند، و به ما بنویسید.
+تا این کدها پنهان نشوند کار دیگری در این صفحه نمی‌توان کرد، و عددها و فهرست زیر هنوز آنها را نمی‌شمارند.
+رونوشت از همه
+رونوشت شد
+رونوشت کدها ممکن نشد. آنها را برگزینید و با دست رونوشت بردارید.
+چاپ این صفحه
+آنها را نگه داشتم. پنهانشان کن.
+هر کد یک بار کار می‌کند. چهار نویسهٔ آخر آن در این صفحه می‌ماند، پس وقتی کسی دربارهٔ کدی که به {tail} ختم می‌شود پرسید، می‌توانید آن را در فهرست زیر پیدا کنید.
+کدهایی که تاکنون ساخته شده
+هنوز استفاده نشده
+استفاده‌شده
+پس‌گرفته‌شده
+پس از استفاده پس گرفته شد
+زمان ساخت: {when}
+زمان استفاده: {when}
+دلیل پس گرفتن:
+پس گرفتن این کد
+چرا این کد پس گرفته می‌شود؟
+کد از کار می‌افتد. چیز دیگری تغییر نمی‌کند.
+این کد استفاده شده است. پس گرفتن آن دوره را از یادگیرنده‌ای که استفاده‌اش کرده می‌گیرد. کاری که تاکنون انجام داده نگه داشته می‌شود.
+دلیل نگه داشته و در این صفحه نشان داده می‌شود. کدِ پس‌گرفته‌شده جایگزین نمی‌شود: کد تازه‌ای به جای آن ساخته نمی‌شود.
+پس‌گرفتن
+لغو
+کد پس گرفته شد.
+کد پس گرفته شد، و یادگیرنده‌ای که از آن استفاده کرده بود دیگر نمی‌تواند دوره را باز کند.
+این کد پیش‌تر پس گرفته شده بود. چیزی تغییر نکرد.
+مدرسه چگونه کد می‌خرد
+در این سایت هیچ پرداختی گرفته نمی‌شود. مدرسه با حوالهٔ بانکی یا در برابر صورت‌حساب می‌پردازد، و یکی از کارکنان ما سفارش را با شمارهٔ صورت‌حساب اینجا ثبت می‌کند. هیچ‌چیز در این صفحه از کسی پول نمی‌گیرد، و هیچ‌چیز در آن نمی‌تواند پولی را برگرداند.
+برای خرید کد، به {address} بنویسید و بگویید کدام دوره، چند یادگیرنده و مدرسه چگونه می‌پردازد. وقتی سفارش ثبت شد، در این صفحه فهرست می‌شود.
+شما از حساب بیرون آمده‌اید. وارد شوید و دوباره تلاش کنید.
+فقط مدیر این مؤسسه می‌تواند این کار را بکند. چیزی تغییر نکرد.
+کدهای مدرسه‌ها در حال حاضر خاموش است. چیزی تغییر نکرد.
+آن سفارش پیدا نشد. هیچ کدی ساخته نشد.
+آن کد پیدا نشد. چیزی تغییر نکرد.
+این سفارش این‌قدر کد برای ساختن ندارد. هیچ کدی ساخته نشد. عدد بالا را ببینید و دوباره تلاش کنید.
+یک عدد صحیح از {min} تا {max} بنویسید.
+دلیل را بنویسید. دلیل همراه کد نگه داشته می‌شود.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نمی‌دانیم کدها ساخته شدند یا نه. پیش از تلاش دوباره، فهرست این صفحه را ببینید. اگر کدهایی در آن است که هرگز به شما نشان داده نشده، ساخته شده‌اند و نمی‌توان نشانشان داد: آنها را پس بگیرید و به ما بنویسید.
+نتوانستیم مطمئن شویم که کد پس گرفته شده است. پیش از تلاش دوباره، فهرست این صفحه را ببینید.
+### fa-af
+هر کود یک شاگرد برای یک نسخه از یک کورس است. مکتب شماری کود می‌خرد، آنها را در این صفحه می‌سازد و به هر شاگرد یکی می‌دهد، و هر کس کودی را استفاده کند کورس را می‌گیرد. مکتب می‌بیند کدام کودهایش استفاده شده و چه وقت. هرگز شاگرد یا نامی به آن نشان داده نمی‌شود. مکتبی که یادداشت کرده باشد هر کود به چه کسی داده شده، می‌تواند بفهمد کودِ چه کسی استفاده شده است.
+مؤسسهٔ شما هنوز کودی نخریده است. وقتی بخرد، فرمایش اینجا لست می‌شود و شما کودها را در همین صفحه می‌سازید.
+کودهای خریده‌شده: {count}
+کودهای در حال استفاده: {count}
+کودهایی که هنوز باید ساخته شود: {count}
+نسخهٔ {number}
+بل: {reference}
+تاریخ خرید: {day}
+کودهای ساخته‌شده: {count}
+کودهای استفاده‌شده: {count}
+کودهای پس‌گرفته‌شده: {count}
+حالا چند کود ساخته شود؟
+می‌توانید آنها را کم‌کم بسازید: یک صنف حالا، باقی بعداً. هر بار بیشتر از {max} تا نه. کودها یک بار نشان داده می‌شوند، همین که ساخته شدند.
+ساختن کودها
+در حال ساختن کودها…
+همهٔ کودهای این فرمایش ساخته شده است.
+کودهای نو
+این تنها باری است که این کودها نشان داده می‌شوند.
+از هر کود فقط نشان انگشتی نگه داشته می‌شود، پس هیچ‌کس نمی‌تواند آن را دوباره بخواند، حتی کسانی که این سایت را پیش می‌برند. پیش از ترک این صفحه آنها را چاپ کنید، کاپی کنید یا یادداشت کنید.
+کودی که گم شود نه دوباره نشان داده می‌شود و نه دوباره ساخته می‌شود. آن را در لست زیر پس بگیرید تا هر کس پیدایش کرد نتواند استفاده‌اش کند، و به ما بنویسید.
+تا این کودها پنهان نشوند کار دیگری در این صفحه نمی‌توان کرد، و عددها و لست زیر هنوز آنها را نمی‌شمارند.
+کاپی همه
+کاپی شد
+کاپی کودها ممکن نشد. آنها را انتخاب کنید و با دست کاپی کنید.
+چاپ این صفحه
+آنها را نگه داشتم. پنهانشان کن.
+هر کود یک بار کار می‌کند. چهار حرف آخر آن در این صفحه می‌ماند، پس وقتی کسی دربارهٔ کودی که به {tail} ختم می‌شود پرسید، می‌توانید آن را در لست زیر پیدا کنید.
+کودهایی که تا حال ساخته شده
+هنوز استفاده نشده
+استفاده‌شده
+پس‌گرفته‌شده
+پس از استفاده پس گرفته شد
+وقت ساخت: {when}
+وقت استفاده: {when}
+دلیل پس گرفتن:
+پس گرفتن این کود
+چرا این کود پس گرفته می‌شود؟
+کود از کار می‌افتد. چیز دیگری تغییر نمی‌کند.
+این کود استفاده شده است. پس گرفتن آن کورس را از شاگردی که استفاده‌اش کرده می‌گیرد. کاری که تا حال انجام داده نگهداری می‌شود.
+دلیل نگه داشته و در این صفحه نشان داده می‌شود. کودِ پس‌گرفته‌شده عوض نمی‌شود: کود نوی به جای آن ساخته نمی‌شود.
+پس گرفتن
+لغو
+کود پس گرفته شد.
+کود پس گرفته شد، و شاگردی که از آن استفاده کرده بود دیگر نمی‌تواند کورس را باز کند.
+این کود قبلاً پس گرفته شده بود. چیزی تغییر نکرد.
+مکتب چگونه کود می‌خرد
+در این سایت هیچ پرداختی گرفته نمی‌شود. مکتب با حوالهٔ بانکی یا در برابر بل می‌پردازد، و یکی از کارمندان ما فرمایش را با شمارهٔ بل اینجا ثبت می‌کند. هیچ‌چیز در این صفحه از کسی پول نمی‌گیرد، و هیچ‌چیز در آن نمی‌تواند پولی را پس بدهد.
+برای خرید کود، به {address} بنویسید و بگویید کدام کورس، چند شاگرد و مکتب چگونه می‌پردازد. وقتی فرمایش ثبت شد، در این صفحه لست می‌شود.
+شما از حساب بیرون شده‌اید. داخل شوید و دوباره کوشش کنید.
+فقط مدیر این مؤسسه می‌تواند این کار را بکند. چیزی تغییر نکرد.
+کودهای مکتب‌ها فعلاً خاموش است. چیزی تغییر نکرد.
+آن فرمایش پیدا نشد. هیچ کودی ساخته نشد.
+آن کود پیدا نشد. چیزی تغییر نکرد.
+این فرمایش این‌قدر کود برای ساختن ندارد. هیچ کودی ساخته نشد. عدد بالا را ببینید و دوباره کوشش کنید.
+یک عدد تام از {min} تا {max} بنویسید.
+دلیل را بنویسید. دلیل همراه کود نگه داشته می‌شود.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نمی‌دانیم کودها ساخته شدند یا نه. پیش از کوشش دوباره، لست این صفحه را ببینید. اگر کودهایی در آن است که هرگز به شما نشان داده نشده، ساخته شده‌اند و نمی‌توان نشانشان داد: آنها را پس بگیرید و به ما بنویسید.
+نتوانستیم مطمئن شویم که کود پس گرفته شده است. پیش از کوشش دوباره، لست این صفحه را ببینید.
+### tr
+Bir kod, bir kursun bir sürümü için bir öğrencidir. Okul belli sayıda kod satın alır, kodları bu sayfada oluşturur ve her öğrenciye bir tane verir; kodu kullanan kursu alır. Okul, kodlarından hangilerinin ne zaman kullanıldığını görür. Öğrenci de bir ad da okula hiçbir zaman gösterilmez. Her kodu kime verdiğini not eden bir okul, kimin kodunun kullanıldığını anlayabilir.
+Kurumunuz henüz kod satın almadı. Satın aldığında sipariş burada listelenir ve kodları bu sayfada oluşturursunuz.
+Satın alınan kodlar: {count}
+Kullanımdaki kodlar: {count}
+Henüz oluşturulmamış kodlar: {count}
+Sürüm {number}
+Fatura: {reference}
+Satın alma tarihi: {day}
+Oluşturulan kodlar: {count}
+Kullanılan kodlar: {count}
+Geri çekilen kodlar: {count}
+Şimdi kaç kod oluşturulsun?
+Kodları azar azar oluşturabilirsiniz: şimdi bir sınıf, kalanı sonra. Bir seferde en çok {max}. Kodlar oluşturulur oluşturulmaz, bir kez gösterilir.
+Kodları oluştur
+Kodlar oluşturuluyor…
+Bu siparişteki bütün kodlar oluşturuldu.
+Yeni kodlar
+Bu kodlar yalnızca bu bir kez gösteriliyor.
+Her kodun yalnızca parmak izi saklanır; bu yüzden kimse onu yeniden okuyamaz, bu siteyi işletenler de. Bu sayfadan ayrılmadan önce kodları yazdırın, kopyalayın veya bir yere yazın.
+Kaybolan bir kod yeniden gösterilemez ve yeniden oluşturulamaz. Bulan kişi kullanamasın diye onu aşağıdaki listeden geri çekin ve bize yazın.
+Bu kodlar gizlenene kadar bu sayfada başka hiçbir şey yapılamaz; aşağıdaki sayılar ve liste de onları henüz saymaz.
+Tümünü kopyala
+Kopyalandı
+Kodlar kopyalanamadı. Onları seçip elle kopyalayın.
+Bu sayfayı yazdır
+Kodları sakladım. Gizle.
+Her kod bir kez çalışır. Son dört karakteri bu sayfada kalır; biri sonu {tail} olan kodu sorduğunda onu aşağıdaki listede bulabilirsiniz.
+Şimdiye kadar oluşturulan kodlar
+Henüz kullanılmadı
+Kullanıldı
+Geri çekildi
+Kullanıldıktan sonra geri çekildi
+Oluşturulma zamanı: {when}
+Kullanılma zamanı: {when}
+Geri çekilme nedeni:
+Bu kodu geri çek
+Bu kod neden geri çekiliyor?
+Kod çalışmayı bırakır. Başka hiçbir şey değişmez.
+Bu kod kullanılmış. Geri çekmek, kursu kodu kullanan öğrenciden alır. Öğrencinin o zamana kadar yaptığı çalışmalar saklanır.
+Neden saklanır ve bu sayfada gösterilir. Geri çekilen kodun yerine yenisi verilmez: onun yerine yeni bir kod oluşturulmaz.
+Geri çek
+İptal
+Kod geri çekildi.
+Kod geri çekildi; onu kullanan öğrenci kursu artık açamaz.
+Bu kod daha önce geri çekilmişti. Hiçbir şey değişmedi.
+Bir okul nasıl kod satın alır
+Bu sitede ödeme alınmaz. Okul banka havalesiyle veya fatura karşılığında öder; görevlilerimizden biri siparişi faturanın referansıyla buraya kaydeder. Bu sayfadaki hiçbir şey kimseden para çekmez, hiçbir şey de para iade edemez.
+Kod satın almak için {address} adresine yazın; hangi kursu, kaç öğrenci için istediğinizi ve okulun nasıl ödeyeceğini belirtin. Sipariş kaydedildiğinde bu sayfada listelenir.
+Oturumunuz kapalı. Oturum açıp yeniden deneyin.
+Bunu yalnızca bu kurumun bir yöneticisi yapabilir. Hiçbir şey değişmedi.
+Okul kodları şu anda kapalı. Hiçbir şey değişmedi.
+O sipariş bulunamadı. Hiçbir kod oluşturulmadı.
+O kod bulunamadı. Hiçbir şey değişmedi.
+Bu siparişte oluşturulacak o kadar kod kalmadı. Hiçbir kod oluşturulmadı. Yukarıdaki sayıya bakıp yeniden deneyin.
+{min} ile {max} arasında bir tam sayı yazın.
+Nedenini yazın. Neden, kodla birlikte saklanır.
+Bu yapılamadı. Hiçbir şey değişmedi.
+Kodların oluşturulup oluşturulmadığını bilmiyoruz. Yeniden denemeden önce bu sayfadaki listeye bakın. Listede size hiç gösterilmemiş kodlar varsa, oluşturulmuşlardır ve gösterilemezler: onları geri çekin ve bize yazın.
+Kodun geri çekildiğini doğrulayamadık. Yeniden denemeden önce bu sayfadaki listeye bakın.
+### id
+Satu kode adalah satu peserta didik untuk satu versi dari satu kursus. Sekolah membeli sejumlah kode, membuatnya di halaman ini, dan memberikan satu kepada tiap peserta didik; siapa pun yang memakai sebuah kode mendapat kursusnya. Sekolah melihat kode mana yang sudah dipakai dan kapan. Peserta didik maupun nama tidak pernah ditampilkan kepada sekolah. Sekolah yang mencatat siapa yang diberi tiap kode dapat mengetahui kode siapa yang sudah dipakai.
+Lembaga Anda belum membeli kode apa pun. Setelah membeli, pesanannya tercantum di sini dan Anda membuat kodenya di halaman ini.
+Kode yang dibeli: {count}
+Kode yang sedang dipakai: {count}
+Kode yang belum dibuat: {count}
+Versi {number}
+Faktur: {reference}
+Dibeli pada: {day}
+Kode yang sudah dibuat: {count}
+Kode yang sudah dipakai: {count}
+Kode yang ditarik kembali: {count}
+Berapa kode yang dibuat sekarang?
+Anda dapat membuatnya sedikit demi sedikit: satu kelas sekarang, sisanya nanti. Tidak lebih dari {max} sekaligus. Kode ditampilkan satu kali, segera setelah dibuat.
+Buat kode
+Sedang membuat kode…
+Semua kode pada pesanan ini sudah dibuat.
+Kode baru
+Hanya kali ini kode-kode ini ditampilkan.
+Hanya sidik jari tiap kode yang disimpan, jadi tidak seorang pun dapat membacanya lagi, termasuk pengelola situs ini. Cetak, salin, atau catat kode-kode ini sebelum Anda meninggalkan halaman ini.
+Kode yang hilang tidak dapat ditampilkan lagi dan tidak dapat dibuat lagi. Tarik kembali kode itu di daftar di bawah agar orang yang menemukannya tidak dapat memakainya, lalu tulislah kepada kami.
+Sebelum kode-kode ini disembunyikan, tidak ada hal lain yang dapat dilakukan di halaman ini, dan angka serta daftar di bawah belum menghitungnya.
+Salin semua
+Disalin
+Kode tidak dapat disalin. Pilih kode-kode itu dan salin secara manual.
+Cetak halaman ini
+Sudah saya simpan. Sembunyikan.
+Tiap kode berlaku satu kali. Empat karakter terakhirnya tetap ada di halaman ini, jadi saat seseorang menanyakan kode yang berakhiran {tail}, Anda dapat menemukannya di daftar di bawah.
+Kode yang sudah dibuat sejauh ini
+Belum dipakai
+Sudah dipakai
+Ditarik kembali
+Ditarik kembali setelah dipakai
+Dibuat: {when}
+Dipakai: {when}
+Alasan ditarik kembali:
+Tarik kembali kode ini
+Mengapa kode ini ditarik kembali?
+Kode akan berhenti berlaku. Tidak ada hal lain yang berubah.
+Kode ini sudah dipakai. Menariknya kembali mencabut kursus dari peserta didik yang memakainya. Pekerjaan yang sudah dikerjakannya tetap disimpan.
+Alasan disimpan dan ditampilkan di halaman ini. Kode yang ditarik kembali tidak diganti: tidak ada kode baru yang dibuat sebagai gantinya.
+Tarik kembali
+Batal
+Kode sudah ditarik kembali.
+Kode sudah ditarik kembali, dan peserta didik yang memakainya tidak dapat lagi membuka kursus itu.
+Kode ini sudah ditarik kembali sebelumnya. Tidak ada yang berubah.
+Cara sekolah membeli kode
+Tidak ada pembayaran yang diambil di situs ini. Sekolah membayar dengan transfer bank atau berdasarkan faktur, dan seorang staf kami mencatat pesanan di sini beserta referensi fakturnya. Tidak ada apa pun di halaman ini yang menagih siapa pun, dan tidak ada apa pun di sini yang dapat mengembalikan uang.
+Untuk membeli kode, tulislah ke {address} dan sebutkan kursus yang mana, berapa peserta didik, dan bagaimana sekolah akan membayar. Setelah pesanan dicatat, pesanan itu tercantum di halaman ini.
+Anda sudah keluar dari akun. Masuk lalu coba lagi.
+Hanya pengelola lembaga ini yang dapat melakukan itu. Tidak ada yang berubah.
+Kode dari sekolah sedang dimatikan saat ini. Tidak ada yang berubah.
+Pesanan itu tidak ditemukan. Tidak ada kode yang dibuat.
+Kode itu tidak ditemukan. Tidak ada yang berubah.
+Pesanan ini tidak memiliki sisa kode sebanyak itu untuk dibuat. Tidak ada kode yang dibuat. Lihat angka di atas dan coba lagi.
+Ketik bilangan bulat dari {min} sampai {max}.
+Tulis alasannya. Alasan disimpan bersama kode.
+Hal itu tidak dapat dilakukan. Tidak ada yang berubah.
+Kami tidak tahu apakah kode-kode itu sudah dibuat. Lihat daftar di halaman ini sebelum mencoba lagi. Jika di dalamnya ada kode yang tidak pernah ditampilkan kepada Anda, kode itu sudah dibuat dan tidak dapat ditampilkan: tarik kembali kode itu dan tulislah kepada kami.
+Kami tidak dapat memastikan bahwa kode sudah ditarik kembali. Lihat daftar di halaman ini sebelum mencoba lagi.
+### ms
+Satu kod ialah seorang pelajar untuk satu versi bagi satu kursus. Sekolah membeli sejumlah kod, membuatnya di halaman ini dan memberikan satu kepada setiap pelajar; sesiapa yang menggunakan sesuatu kod mendapat kursus itu. Sekolah melihat kod mana yang telah digunakan dan bila. Pelajar atau sebarang nama tidak sekali-kali ditunjukkan kepada sekolah. Sekolah yang menyimpan catatan tentang siapa yang diberi setiap kod boleh tahu kod siapa yang telah digunakan.
+Institusi anda belum membeli sebarang kod. Apabila ia membeli, pesanan itu disenaraikan di sini dan anda membuat kodnya di halaman ini.
+Kod yang dibeli: {count}
+Kod yang sedang digunakan: {count}
+Kod yang belum dibuat: {count}
+Versi {number}
+Invois: {reference}
+Dibeli pada: {day}
+Kod yang telah dibuat: {count}
+Kod yang telah digunakan: {count}
+Kod yang ditarik balik: {count}
+Berapa kod hendak dibuat sekarang?
+Anda boleh membuatnya sedikit demi sedikit: satu kelas sekarang, selebihnya kemudian. Tidak lebih daripada {max} sekali gus. Kod ditunjukkan sekali, sebaik sahaja dibuat.
+Buat kod
+Sedang membuat kod…
+Semua kod pada pesanan ini telah dibuat.
+Kod baharu
+Inilah satu-satunya kali kod-kod ini ditunjukkan.
+Hanya cap jari setiap kod yang disimpan, jadi tiada sesiapa boleh membacanya semula, termasuk pihak yang mengendalikan laman ini. Cetak, salin atau catat kod-kod ini sebelum anda meninggalkan halaman ini.
+Kod yang hilang tidak boleh ditunjukkan lagi dan tidak boleh dibuat lagi. Tarik balik kod itu dalam senarai di bawah supaya orang yang menjumpainya tidak dapat menggunakannya, dan tulis kepada kami.
+Selagi kod-kod ini belum disembunyikan, tiada perkara lain boleh dilakukan di halaman ini, dan angka serta senarai di bawah belum mengiranya.
+Salin semua
+Disalin
+Kod tidak dapat disalin. Pilih kod-kod itu dan salin dengan tangan.
+Cetak halaman ini
+Saya telah menyimpannya. Sembunyikan.
+Setiap kod berfungsi sekali. Empat aksara terakhirnya kekal di halaman ini, jadi apabila seseorang bertanya tentang kod yang berakhir dengan {tail}, anda boleh mencarinya dalam senarai di bawah.
+Kod yang telah dibuat setakat ini
+Belum digunakan
+Telah digunakan
+Ditarik balik
+Ditarik balik selepas digunakan
+Dibuat: {when}
+Digunakan: {when}
+Sebab ditarik balik:
+Tarik balik kod ini
+Mengapa kod ini ditarik balik?
+Kod itu akan berhenti berfungsi. Tiada perkara lain yang berubah.
+Kod ini telah digunakan. Menariknya balik mengambil kursus itu daripada pelajar yang menggunakannya. Kerja yang telah dibuatnya tetap disimpan.
+Sebab disimpan dan ditunjukkan di halaman ini. Kod yang ditarik balik tidak diganti: tiada kod baharu dibuat sebagai gantinya.
+Tarik balik
+Batal
+Kod telah ditarik balik.
+Kod telah ditarik balik, dan pelajar yang menggunakannya tidak lagi dapat membuka kursus itu.
+Kod ini telah pun ditarik balik sebelum ini. Tiada apa-apa yang berubah.
+Cara sekolah membeli kod
+Tiada bayaran diambil di laman ini. Sekolah membayar melalui pindahan bank atau berdasarkan invois, dan seorang kakitangan kami merekodkan pesanan di sini bersama rujukan invois itu. Tiada apa-apa di halaman ini yang mengenakan bayaran kepada sesiapa, dan tiada apa-apa di sini yang boleh memulangkan wang.
+Untuk membeli kod, tulis kepada {address} dan nyatakan kursus yang mana, berapa orang pelajar dan bagaimana sekolah akan membayar. Apabila pesanan telah direkodkan, pesanan itu disenaraikan di halaman ini.
+Anda telah log keluar. Log masuk dan cuba lagi.
+Hanya pentadbir institusi ini boleh melakukan itu. Tiada apa-apa yang berubah.
+Kod daripada sekolah dimatikan buat masa ini. Tiada apa-apa yang berubah.
+Pesanan itu tidak ditemui. Tiada kod dibuat.
+Kod itu tidak ditemui. Tiada apa-apa yang berubah.
+Pesanan ini tidak mempunyai baki kod sebanyak itu untuk dibuat. Tiada kod dibuat. Lihat angka di atas dan cuba lagi.
+Taip nombor bulat dari {min} hingga {max}.
+Tulis sebabnya. Sebab disimpan bersama kod.
+Perkara itu tidak dapat dilakukan. Tiada apa-apa yang berubah.
+Kami tidak tahu sama ada kod-kod itu telah dibuat. Lihat senarai di halaman ini sebelum mencuba lagi. Jika ada kod di dalamnya yang tidak pernah ditunjukkan kepada anda, kod itu telah dibuat dan tidak boleh ditunjukkan: tarik balik kod itu dan tulis kepada kami.
+Kami tidak dapat mengesahkan bahawa kod telah ditarik balik. Lihat senarai di halaman ini sebelum mencuba lagi.
+### bn
+একটি কোড মানে একটি কোর্সের একটি সংস্করণের জন্য একজন শিক্ষার্থী। স্কুল কিছু কোড কেনে, এই পৃষ্ঠায় সেগুলো তৈরি করে এবং প্রত্যেক শিক্ষার্থীকে একটি করে দেয়; যে কোড ব্যবহার করে সে কোর্সটি পায়। স্কুল দেখতে পায় তার কোন কোডগুলো ব্যবহার হয়েছে এবং কখন। শিক্ষার্থী বা কোনো নাম স্কুলকে কখনোই দেখানো হয় না। কোন কোড কাকে দেওয়া হয়েছিল তা যে স্কুল লিখে রেখেছে, সে বুঝতে পারে কার কোড ব্যবহার হয়েছে।
+আপনার প্রতিষ্ঠান এখনো কোনো কোড কেনেনি। কিনলে অর্ডারটি এখানে দেখানো হবে এবং আপনি এই পৃষ্ঠাতেই কোড তৈরি করবেন।
+কেনা কোড: {count}
+ব্যবহারে থাকা কোড: {count}
+এখনো তৈরি করা বাকি কোড: {count}
+সংস্করণ {number}
+চালান: {reference}
+কেনার তারিখ: {day}
+তৈরি করা কোড: {count}
+ব্যবহার হওয়া কোড: {count}
+ফিরিয়ে নেওয়া কোড: {count}
+এখন কয়টি কোড তৈরি করবেন?
+আপনি অল্প অল্প করে তৈরি করতে পারেন: এখন একটি ক্লাস, বাকিটা পরে। একবারে {max}টির বেশি নয়। কোডগুলো একবারই দেখানো হয়, তৈরি হওয়ামাত্র।
+কোড তৈরি করুন
+কোড তৈরি হচ্ছে…
+এই অর্ডারের সব কোড তৈরি হয়ে গেছে।
+নতুন কোড
+এই কোডগুলো শুধু এই একবারই দেখানো হচ্ছে।
+প্রতিটি কোডের শুধু ছাপ রাখা হয়, তাই কেউ তা আবার পড়তে পারে না, যাঁরা এই সাইট চালান তাঁরাও নন। এই পৃষ্ঠা ছাড়ার আগে কোডগুলো প্রিন্ট করুন, কপি করুন বা লিখে রাখুন।
+হারিয়ে যাওয়া কোড আবার দেখানো যায় না এবং আবার তৈরিও করা যায় না। যে পাবে সে যেন ব্যবহার করতে না পারে, সে জন্য নিচের তালিকায় সেটি ফিরিয়ে নিন এবং আমাদের লিখুন।
+এই কোডগুলো লুকানো না হওয়া পর্যন্ত এই পৃষ্ঠায় আর কিছু করা যাবে না, আর নিচের সংখ্যা ও তালিকায় এগুলো এখনো গোনা হয়নি।
+সব কপি করুন
+কপি হয়েছে
+কোডগুলো কপি করা যায়নি। সেগুলো বেছে নিয়ে হাতে কপি করুন।
+এই পৃষ্ঠা প্রিন্ট করুন
+আমি এগুলো রেখে দিয়েছি। লুকিয়ে ফেলুন।
+প্রতিটি কোড একবারই কাজ করে। তার শেষ চারটি অক্ষর এই পৃষ্ঠায় থেকে যায়, তাই কেউ {tail} দিয়ে শেষ হওয়া কোডটির কথা জিজ্ঞেস করলে আপনি নিচের তালিকায় সেটি খুঁজে পাবেন।
+এ পর্যন্ত তৈরি করা কোড
+এখনো ব্যবহার হয়নি
+ব্যবহার হয়েছে
+ফিরিয়ে নেওয়া হয়েছে
+ব্যবহারের পর ফিরিয়ে নেওয়া হয়েছে
+তৈরির সময়: {when}
+ব্যবহারের সময়: {when}
+ফিরিয়ে নেওয়ার কারণ:
+এই কোডটি ফিরিয়ে নিন
+এই কোডটি কেন ফিরিয়ে নেওয়া হচ্ছে?
+কোডটি কাজ করা বন্ধ করবে। আর কিছু বদলায় না।
+এই কোডটি ব্যবহার হয়েছে। এটি ফিরিয়ে নিলে যে শিক্ষার্থী এটি ব্যবহার করেছে তার কাছ থেকে কোর্সটি সরিয়ে নেওয়া হয়। সে যে কাজ করে ফেলেছে তা রেখে দেওয়া হয়।
+কারণটি রাখা হয় এবং এই পৃষ্ঠায় দেখানো হয়। ফিরিয়ে নেওয়া কোডের বদলি দেওয়া হয় না: তার জায়গায় নতুন কোনো কোড তৈরি হয় না।
+ফিরিয়ে নিন
+বাতিল
+কোডটি ফিরিয়ে নেওয়া হয়েছে।
+কোডটি ফিরিয়ে নেওয়া হয়েছে, আর যে শিক্ষার্থী এটি ব্যবহার করেছিল সে আর কোর্সটি খুলতে পারবে না।
+এই কোডটি আগেই ফিরিয়ে নেওয়া হয়েছিল। কিছুই বদলায়নি।
+স্কুল কীভাবে কোড কেনে
+এই সাইটে কোনো পেমেন্ট নেওয়া হয় না। স্কুল ব্যাংক ট্রান্সফারে বা চালানের বিপরীতে টাকা দেয়, আর আমাদের একজন কর্মী চালানের রেফারেন্সসহ অর্ডারটি এখানে লিখে রাখেন। এই পৃষ্ঠার কিছুই কারও কাছ থেকে টাকা কাটে না, আর এখানকার কিছুই টাকা ফেরত দিতে পারে না।
+কোড কিনতে {address} ঠিকানায় লিখুন এবং জানান কোন কোর্স, কতজন শিক্ষার্থী এবং স্কুল কীভাবে টাকা দেবে। অর্ডারটি লেখা হয়ে গেলে তা এই পৃষ্ঠায় দেখানো হবে।
+আপনি সাইন আউট অবস্থায় আছেন। সাইন ইন করে আবার চেষ্টা করুন।
+শুধু এই প্রতিষ্ঠানের একজন প্রশাসক এটি করতে পারেন। কিছুই বদলায়নি।
+স্কুলের কোড এখন বন্ধ আছে। কিছুই বদলায়নি।
+সেই অর্ডার পাওয়া যায়নি। কোনো কোড তৈরি হয়নি।
+সেই কোড পাওয়া যায়নি। কিছুই বদলায়নি।
+এই অর্ডারে তৈরি করার মতো অতগুলো কোড বাকি নেই। কোনো কোড তৈরি হয়নি। ওপরের সংখ্যাটি দেখে আবার চেষ্টা করুন।
+{min} থেকে {max} পর্যন্ত একটি পূর্ণ সংখ্যা লিখুন।
+কারণ লিখুন। কারণটি কোডের সঙ্গে রাখা হয়।
+এটি করা যায়নি। কিছুই বদলায়নি।
+কোডগুলো তৈরি হয়েছে কি না আমরা জানি না। আবার চেষ্টা করার আগে এই পৃষ্ঠার তালিকাটি দেখুন। তাতে যদি এমন কোড থাকে যা আপনাকে কখনো দেখানো হয়নি, তবে সেগুলো তৈরি হয়েছে এবং দেখানো যাবে না: সেগুলো ফিরিয়ে নিন এবং আমাদের লিখুন।
+কোডটি ফিরিয়ে নেওয়া হয়েছে কি না আমরা নিশ্চিত করতে পারিনি। আবার চেষ্টা করার আগে এই পৃষ্ঠার তালিকাটি দেখুন।
+### hi
+एक कोड यानी एक कोर्स के एक संस्करण के लिए एक शिक्षार्थी। स्कूल कुछ कोड ख़रीदता है, उन्हें इस पृष्ठ पर बनाता है और हर शिक्षार्थी को एक देता है; जो कोड इस्तेमाल करता है उसे कोर्स मिल जाता है। स्कूल देखता है कि उसके कौन से कोड इस्तेमाल हुए और कब। उसे शिक्षार्थी या कोई नाम कभी नहीं दिखाया जाता। जिस स्कूल ने लिख रखा है कि कौन सा कोड किसे दिया गया था, वह जान सकता है कि किसका कोड इस्तेमाल हुआ।
+आपकी संस्था ने अभी तक कोई कोड नहीं ख़रीदा है। जब ख़रीदेगी, तो ऑर्डर यहाँ दिखेगा और आप कोड इसी पृष्ठ पर बनाएँगे।
+ख़रीदे गए कोड: {count}
+इस्तेमाल में कोड: {count}
+कोड जो अभी बनाने हैं: {count}
+संस्करण {number}
+चालान: {reference}
+ख़रीद की तारीख़: {day}
+बनाए गए कोड: {count}
+इस्तेमाल हुए कोड: {count}
+वापस लिए गए कोड: {count}
+अभी कितने कोड बनाने हैं?
+आप इन्हें थोड़ा-थोड़ा करके बना सकते हैं: एक कक्षा अभी, बाक़ी बाद में। एक बार में {max} से ज़्यादा नहीं। कोड एक ही बार दिखाए जाते हैं, बनते ही।
+कोड बनाएँ
+कोड बनाए जा रहे हैं…
+इस ऑर्डर के सभी कोड बनाए जा चुके हैं।
+नए कोड
+ये कोड केवल इसी एक बार दिखाए जा रहे हैं।
+हर कोड की केवल छाप रखी जाती है, इसलिए कोई उसे दोबारा नहीं पढ़ सकता, इस साइट को चलाने वाले भी नहीं। यह पृष्ठ छोड़ने से पहले इन्हें प्रिंट करें, कॉपी करें या लिख लें।
+जो कोड खो जाए वह न दोबारा दिखाया जा सकता है, न दोबारा बनाया जा सकता है। उसे नीचे की सूची में वापस ले लें ताकि जिसे मिले वह उसे इस्तेमाल न कर सके, और हमें लिखें।
+जब तक ये कोड छिपाए नहीं जाते, इस पृष्ठ पर और कुछ नहीं किया जा सकता, और नीचे की संख्याओं और सूची में ये अभी गिने नहीं गए हैं।
+सब कॉपी करें
+कॉपी हो गए
+कोड कॉपी नहीं हो सके। उन्हें चुनकर हाथ से कॉपी करें।
+यह पृष्ठ प्रिंट करें
+मैंने इन्हें रख लिया है। इन्हें छिपा दें।
+हर कोड एक बार काम करता है। उसके आख़िरी चार अक्षर इस पृष्ठ पर रहते हैं, इसलिए जब कोई {tail} पर ख़त्म होने वाले कोड के बारे में पूछे, तो आप उसे नीचे की सूची में ढूँढ सकते हैं।
+अब तक बनाए गए कोड
+अभी इस्तेमाल नहीं हुआ
+इस्तेमाल हो चुका
+वापस लिया गया
+इस्तेमाल के बाद वापस लिया गया
+बनाया गया: {when}
+इस्तेमाल हुआ: {when}
+वापस लेने का कारण:
+यह कोड वापस लें
+यह कोड क्यों वापस लिया जा रहा है?
+कोड काम करना बंद कर देगा। और कुछ नहीं बदलता।
+यह कोड इस्तेमाल हो चुका है। इसे वापस लेने से कोर्स उस शिक्षार्थी से ले लिया जाता है जिसने इसे इस्तेमाल किया। जो काम वह कर चुका है वह रखा जाता है।
+कारण रखा जाता है और इस पृष्ठ पर दिखाया जाता है। वापस लिए गए कोड की भरपाई नहीं होती: उसकी जगह नया कोड नहीं बनता।
+वापस लें
+रद्द करें
+कोड वापस ले लिया गया।
+कोड वापस ले लिया गया, और जिस शिक्षार्थी ने इसे इस्तेमाल किया था वह अब कोर्स नहीं खोल सकता।
+यह कोड पहले ही वापस लिया जा चुका था। कुछ नहीं बदला।
+स्कूल कोड कैसे ख़रीदता है
+इस साइट पर कोई भुगतान नहीं लिया जाता। स्कूल बैंक ट्रांसफ़र से या चालान के बदले भुगतान करता है, और हमारे स्टाफ़ का कोई सदस्य ऑर्डर को चालान के संदर्भ के साथ यहाँ दर्ज करता है। इस पृष्ठ की कोई चीज़ किसी से पैसा नहीं लेती, और इसकी कोई चीज़ पैसा लौटा नहीं सकती।
+कोड ख़रीदने के लिए {address} पर लिखें और बताएँ कि कौन सा कोर्स, कितने शिक्षार्थी और स्कूल कैसे भुगतान करेगा। जब ऑर्डर दर्ज हो जाएगा, तो वह इस पृष्ठ पर दिखेगा।
+आप साइन आउट हैं। साइन इन करके फिर कोशिश करें।
+यह केवल इस संस्था का प्रशासक कर सकता है। कुछ नहीं बदला।
+स्कूलों के कोड अभी बंद हैं। कुछ नहीं बदला।
+वह ऑर्डर नहीं मिला। कोई कोड नहीं बना।
+वह कोड नहीं मिला। कुछ नहीं बदला।
+इस ऑर्डर में बनाने के लिए इतने कोड बाक़ी नहीं हैं। कोई कोड नहीं बना। ऊपर की संख्या देखें और फिर कोशिश करें।
+{min} से {max} तक की कोई पूर्ण संख्या लिखें।
+कारण लिखें। कारण कोड के साथ रखा जाता है।
+यह नहीं हो सका। कुछ नहीं बदला।
+हमें नहीं पता कि कोड बने या नहीं। फिर कोशिश करने से पहले इस पृष्ठ की सूची देखें। अगर उसमें ऐसे कोड हैं जो आपको कभी नहीं दिखाए गए, तो वे बन चुके हैं और दिखाए नहीं जा सकते: उन्हें वापस ले लें और हमें लिखें।
+हम पुष्टि नहीं कर सके कि कोड वापस लिया गया। फिर कोशिश करने से पहले इस पृष्ठ की सूची देखें।
+### fr
+Un code vaut pour un apprenant et une version d’un cours. L’école achète un certain nombre de codes, les crée sur cette page et en remet un à chaque apprenant ; la personne qui utilise un code obtient le cours. L’école voit lesquels de ses codes ont été utilisés et quand. Ni l’apprenant ni aucun nom ne lui sont jamais montrés. Une école qui a noté à qui chaque code a été remis peut savoir de qui le code a été utilisé.
+Votre établissement n’a encore acheté aucun code. Quand il en achètera, la commande figurera ici et vous créerez les codes sur cette page.
+Codes achetés : {count}
+Codes en cours d’utilisation : {count}
+Codes restant à créer : {count}
+Version n° {number}
+Facture : {reference}
+Achetés le : {day}
+Codes créés : {count}
+Codes utilisés : {count}
+Codes retirés : {count}
+Combien de codes créer maintenant ?
+Vous pouvez les créer en plusieurs fois : une classe maintenant, le reste plus tard. Pas plus de {max} à la fois. Les codes sont montrés une seule fois, dès qu’ils sont créés.
+Créer les codes
+Création des codes…
+Tous les codes de cette commande ont été créés.
+Les nouveaux codes
+C’est la seule fois que ces codes sont montrés.
+Seule l’empreinte de chaque code est conservée : personne ne peut donc le relire, pas même les personnes qui gèrent ce site. Imprimez-les, copiez-les ou notez-les avant de quitter cette page.
+Un code perdu ne peut être ni montré de nouveau ni créé de nouveau. Retirez-le dans la liste ci-dessous pour que la personne qui le trouve ne puisse pas l’utiliser, et écrivez-nous.
+Tant que ces codes ne sont pas masqués, rien d’autre ne peut être fait sur cette page, et les nombres et la liste ci-dessous ne les comptent pas encore.
+Tout copier
+Copié
+Les codes n’ont pas pu être copiés. Sélectionnez-les et copiez-les à la main.
+Imprimer cette page
+Je les ai conservés. Masquez-les.
+Chaque code fonctionne une seule fois. Ses quatre derniers caractères restent sur cette page : quand quelqu’un vous parle du code qui se termine par {tail}, vous pouvez le retrouver dans la liste ci-dessous.
+Codes créés jusqu’ici
+Pas encore utilisé
+Utilisé
+Retiré
+Retiré après avoir été utilisé
+Créé le : {when}
+Utilisé le : {when}
+Raison du retrait :
+Retirer ce code
+Pourquoi ce code est-il retiré ?
+Le code cessera de fonctionner. Rien d’autre ne change.
+Ce code a été utilisé. Le retirer enlève le cours à l’apprenant qui l’a utilisé. Le travail qu’il a déjà fait est conservé.
+La raison est conservée et montrée sur cette page. Un code retiré n’est pas remplacé : aucun nouveau code n’est créé à sa place.
+Retirer
+Annuler
+Le code a été retiré.
+Le code a été retiré, et l’apprenant qui l’avait utilisé ne peut plus ouvrir le cours.
+Ce code avait déjà été retiré. Rien n’a été modifié.
+Comment une école achète des codes
+Aucun paiement n’est encaissé sur ce site. L’école paie par virement bancaire ou sur facture, et un membre de notre personnel enregistre ici la commande avec la référence de la facture. Rien sur cette page ne débite qui que ce soit, et rien ici ne peut rendre de l’argent.
+Pour acheter des codes, écrivez à {address} en indiquant quel cours, combien d’apprenants et comment l’école paiera. Une fois la commande enregistrée, elle figure sur cette page.
+Vous êtes déconnecté. Connectez-vous et réessayez.
+Seul un administrateur de cet établissement peut faire cela. Rien n’a été modifié.
+Les codes des écoles sont désactivés pour le moment. Rien n’a été modifié.
+Cette commande est introuvable. Aucun code n’a été créé.
+Ce code est introuvable. Rien n’a été modifié.
+Il ne reste pas autant de codes à créer dans cette commande. Aucun code n’a été créé. Regardez le nombre ci-dessus et réessayez.
+Saisissez un nombre entier de {min} à {max}.
+Écrivez la raison. Elle est conservée avec le code.
+Cela n’a pas pu être fait. Rien n’a été modifié.
+Nous ne savons pas si les codes ont été créés. Regardez la liste sur cette page avant de réessayer. Si elle contient des codes qui ne vous ont jamais été montrés, ils ont été créés et ne peuvent pas être montrés : retirez-les et écrivez-nous.
+Nous n’avons pas pu confirmer que le code a été retiré. Regardez la liste sur cette page avant de réessayer.
+### es
+Un código es un alumno para una versión de un curso. La escuela compra una cantidad de códigos, los crea en esta página y entrega uno a cada alumno; quien usa un código obtiene el curso. La escuela ve cuáles de sus códigos se han usado y cuándo. Nunca se le muestra el alumno ni ningún nombre. Una escuela que anotó a quién le dio cada código puede saber de quién es el código que se usó.
+Su institución todavía no ha comprado ningún código. Cuando lo haga, el pedido aparecerá aquí y usted creará los códigos en esta página.
+Códigos comprados: {count}
+Códigos en uso: {count}
+Códigos que faltan por crear: {count}
+Versión {number}
+Factura: {reference}
+Fecha de compra: {day}
+Códigos creados: {count}
+Códigos usados: {count}
+Códigos retirados: {count}
+¿Cuántos códigos crear ahora?
+Puede crearlos poco a poco: una clase ahora, el resto más adelante. No más de {max} a la vez. Los códigos se muestran una sola vez, en cuanto se crean.
+Crear los códigos
+Creando los códigos…
+Ya se han creado todos los códigos de este pedido.
+Los códigos nuevos
+Esta es la única vez que se muestran estos códigos.
+Solo se guarda la huella de cada código, así que nadie puede volver a leerlo, tampoco quienes gestionan este sitio. Imprímalos, cópielos o anótelos antes de salir de esta página.
+Un código que se pierde no se puede volver a mostrar ni volver a crear. Retírelo en la lista de abajo para que quien lo encuentre no pueda usarlo, y escríbanos.
+Hasta que estos códigos se oculten no se puede hacer nada más en esta página, y las cifras y la lista de abajo todavía no los cuentan.
+Copiar todos
+Copiados
+No se pudieron copiar los códigos. Selecciónelos y cópielos a mano.
+Imprimir esta página
+Ya los he guardado. Ocúltelos.
+Cada código funciona una sola vez. Sus cuatro últimos caracteres se quedan en esta página, así que cuando alguien pregunte por el código que termina en {tail}, podrá encontrarlo en la lista de abajo.
+Códigos creados hasta ahora
+Aún sin usar
+Usado
+Retirado
+Retirado después de usarse
+Creado: {when}
+Usado: {when}
+Motivo de la retirada:
+Retirar este código
+¿Por qué se retira este código?
+El código dejará de funcionar. No cambia nada más.
+Este código ya se usó. Retirarlo le quita el curso al alumno que lo usó. El trabajo que ya hizo se conserva.
+El motivo se guarda y se muestra en esta página. Un código retirado no se repone: no se crea ningún código nuevo en su lugar.
+Retirar
+Cancelar
+El código se retiró.
+El código se retiró, y el alumno que lo usó ya no puede abrir el curso.
+Este código ya se había retirado. No se cambió nada.
+Cómo compra códigos una escuela
+En este sitio no se cobra ningún pago. La escuela paga por transferencia bancaria o contra factura, y una persona de nuestro personal registra aquí el pedido con la referencia de la factura. Nada de esta página le cobra a nadie, y nada de aquí puede devolver dinero.
+Para comprar códigos, escriba a {address} e indique qué curso, cuántos alumnos y cómo pagará la escuela. Cuando el pedido quede registrado, aparecerá en esta página.
+Su sesión está cerrada. Inicie sesión e inténtelo de nuevo.
+Solo un administrador de esta institución puede hacer eso. No se cambió nada.
+Los códigos de escuelas están desactivados por ahora. No se cambió nada.
+No se encontró ese pedido. No se creó ningún código.
+No se encontró ese código. No se cambió nada.
+A este pedido no le quedan tantos códigos por crear. No se creó ningún código. Mire la cifra de arriba e inténtelo de nuevo.
+Escriba un número entero de {min} a {max}.
+Escriba el motivo. El motivo se guarda con el código.
+Eso no se pudo hacer. No se cambió nada.
+No sabemos si los códigos se crearon. Mire la lista de esta página antes de intentarlo de nuevo. Si en ella hay códigos que nunca se le mostraron, se crearon y no se pueden mostrar: retírelos y escríbanos.
+No pudimos confirmar que el código se haya retirado. Mire la lista de esta página antes de intentarlo de nuevo.
+### pt
+Um código é um aluno para uma versão de um curso. A escola compra um certo número de códigos, cria-os nesta página e entrega um a cada aluno; quem usa um código fica com o curso. A escola vê quais dos seus códigos foram usados e quando. Nunca lhe é mostrado o aluno nem nome algum. Uma escola que anotou a quem deu cada código pode saber de quem é o código que foi usado.
+A sua instituição ainda não comprou nenhum código. Quando comprar, a encomenda aparece aqui e é nesta página que cria os códigos.
+Códigos comprados: {count}
+Códigos em uso: {count}
+Códigos ainda por criar: {count}
+Versão {number}
+Fatura: {reference}
+Data da compra: {day}
+Códigos criados: {count}
+Códigos usados: {count}
+Códigos retirados: {count}
+Quantos códigos criar agora?
+Pode criá-los aos poucos: uma turma agora, o resto mais tarde. Não mais de {max} de cada vez. Os códigos são mostrados uma só vez, logo que são criados.
+Criar os códigos
+A criar os códigos…
+Todos os códigos desta encomenda já foram criados.
+Os códigos novos
+Esta é a única vez que estes códigos são mostrados.
+Só se guarda a impressão digital de cada código, por isso ninguém o pode voltar a ler, nem quem gere este site. Imprima-os, copie-os ou anote-os antes de sair desta página.
+Um código que se perde não pode voltar a ser mostrado nem voltar a ser criado. Retire-o na lista abaixo para que quem o encontrar não o possa usar, e escreva-nos.
+Enquanto estes códigos não forem ocultados, nada mais pode ser feito nesta página, e os números e a lista abaixo ainda não os contam.
+Copiar todos
+Copiados
+Não foi possível copiar os códigos. Selecione-os e copie-os à mão.
+Imprimir esta página
+Já os guardei. Ocultar.
+Cada código funciona uma só vez. Os seus quatro últimos caracteres ficam nesta página, por isso, quando alguém perguntar pelo código que termina em {tail}, pode encontrá-lo na lista abaixo.
+Códigos criados até agora
+Ainda não usado
+Usado
+Retirado
+Retirado depois de usado
+Criado em: {when}
+Usado em: {when}
+Motivo da retirada:
+Retirar este código
+Porque está este código a ser retirado?
+O código deixa de funcionar. Nada mais muda.
+Este código já foi usado. Retirá-lo tira o curso ao aluno que o usou. O trabalho que ele já fez é guardado.
+O motivo fica guardado e é mostrado nesta página. Um código retirado não é substituído: não é criado nenhum código novo no lugar dele.
+Retirar
+Cancelar
+O código foi retirado.
+O código foi retirado, e o aluno que o usou deixa de poder abrir o curso.
+Este código já tinha sido retirado. Nada foi alterado.
+Como uma escola compra códigos
+Neste site não é cobrado nenhum pagamento. A escola paga por transferência bancária ou contra fatura, e uma pessoa do nosso pessoal regista aqui a encomenda com a referência da fatura. Nada nesta página cobra a quem quer que seja, e nada aqui pode devolver dinheiro.
+Para comprar códigos, escreva para {address} e diga qual o curso, quantos alunos e como a escola vai pagar. Quando a encomenda estiver registada, aparece nesta página.
+A sua sessão está terminada. Inicie sessão e tente de novo.
+Só um administrador desta instituição pode fazer isso. Nada foi alterado.
+Os códigos de escolas estão desligados de momento. Nada foi alterado.
+Não foi possível encontrar essa encomenda. Nenhum código foi criado.
+Não foi possível encontrar esse código. Nada foi alterado.
+Esta encomenda não tem tantos códigos por criar. Nenhum código foi criado. Veja o número acima e tente de novo.
+Escreva um número inteiro de {min} a {max}.
+Escreva o motivo. O motivo fica guardado com o código.
+Não foi possível fazer isso. Nada foi alterado.
+Não sabemos se os códigos foram criados. Veja a lista nesta página antes de tentar de novo. Se houver nela códigos que nunca lhe foram mostrados, foram criados e não podem ser mostrados: retire-os e escreva-nos.
+Não conseguimos confirmar que o código foi retirado. Veja a lista nesta página antes de tentar de novo.
+### sw
+Msimbo mmoja ni mwanafunzi mmoja kwa toleo moja la kozi moja. Shule hununua idadi fulani ya misimbo, huitengeneza kwenye ukurasa huu na humpa kila mwanafunzi mmoja; anayetumia msimbo hupata kozi. Shule huona ni misimbo yake ipi imetumika na lini. Haionyeshwi kamwe mwanafunzi wala jina lolote. Shule iliyoandika ni nani alipewa kila msimbo inaweza kujua ni msimbo wa nani uliotumika.
+Taasisi yako bado haijanunua msimbo wowote. Itakaponunua, agizo litaorodheshwa hapa na utatengeneza misimbo kwenye ukurasa huu.
+Misimbo iliyonunuliwa: {count}
+Misimbo inayotumika: {count}
+Misimbo ambayo bado haijatengenezwa: {count}
+Toleo la {number}
+Ankara: {reference}
+Tarehe ya kununua: {day}
+Misimbo iliyotengenezwa: {count}
+Misimbo iliyotumika: {count}
+Misimbo iliyoondolewa: {count}
+Misimbo mingapi itengenezwe sasa?
+Unaweza kuitengeneza kidogo kidogo: darasa moja sasa, iliyobaki baadaye. Isizidi {max} kwa mara moja. Misimbo huonyeshwa mara moja tu, mara inapotengenezwa.
+Tengeneza misimbo
+Misimbo inatengenezwa…
+Misimbo yote ya agizo hili imeshatengenezwa.
+Misimbo mipya
+Hii ndiyo mara pekee misimbo hii inaonyeshwa.
+Ni alama tu ya kila msimbo inayohifadhiwa, kwa hiyo hakuna anayeweza kuusoma tena, hata wanaoendesha tovuti hii. Ichapishe, inakili au iandike kabla ya kuondoka kwenye ukurasa huu.
+Msimbo uliopotea hauwezi kuonyeshwa tena wala kutengenezwa tena. Uondoe kwenye orodha iliyo hapa chini ili atakayeuokota asiweze kuutumia, kisha tuandikie.
+Hadi misimbo hii ifichwe, hakuna jambo lingine linaloweza kufanyika kwenye ukurasa huu, na namba na orodha iliyo hapa chini bado hazijaihesabu.
+Nakili yote
+Imenakiliwa
+Misimbo haikuweza kunakiliwa. Ichague na uinakili kwa mkono.
+Chapisha ukurasa huu
+Nimeihifadhi. Ifiche.
+Kila msimbo hufanya kazi mara moja tu. Herufi zake nne za mwisho hubaki kwenye ukurasa huu, kwa hiyo mtu akiuliza kuhusu msimbo unaoishia na {tail}, unaweza kuupata kwenye orodha iliyo hapa chini.
+Misimbo iliyotengenezwa hadi sasa
+Bado haujatumika
+Umetumika
+Umeondolewa
+Umeondolewa baada ya kutumika
+Umetengenezwa: {when}
+Umetumika: {when}
+Sababu ya kuondolewa:
+Ondoa msimbo huu
+Kwa nini msimbo huu unaondolewa?
+Msimbo utaacha kufanya kazi. Hakuna kingine kinachobadilika.
+Msimbo huu umeshatumika. Kuuondoa kunamnyang’anya kozi mwanafunzi aliyeutumia. Kazi aliyokwisha fanya huhifadhiwa.
+Sababu huhifadhiwa na huonyeshwa kwenye ukurasa huu. Msimbo ulioondolewa haufidiwi: hakuna msimbo mpya unaotengenezwa mahali pake.
+Ondoa
+Ghairi
+Msimbo umeondolewa.
+Msimbo umeondolewa, na mwanafunzi aliyeutumia hawezi tena kuifungua kozi.
+Msimbo huu ulikuwa umeshaondolewa. Hakuna kilichobadilishwa.
+Jinsi shule inavyonunua misimbo
+Hakuna malipo yanayochukuliwa kwenye tovuti hii. Shule hulipa kwa uhamisho wa benki au kwa ankara, na mfanyakazi wetu mmoja huliandika agizo hapa pamoja na kumbukumbu ya ankara. Hakuna chochote kwenye ukurasa huu kinachomtoza mtu yeyote, na hakuna chochote hapa kinachoweza kurudisha pesa.
+Ili kununua misimbo, andika kwa {address} na useme ni kozi ipi, wanafunzi wangapi na jinsi shule itakavyolipa. Agizo likishaandikwa, litaorodheshwa kwenye ukurasa huu.
+Umetoka kwenye akaunti. Ingia kisha ujaribu tena.
+Ni msimamizi wa taasisi hii pekee anayeweza kufanya hivyo. Hakuna kilichobadilishwa.
+Misimbo kutoka shuleni imezimwa kwa sasa. Hakuna kilichobadilishwa.
+Agizo hilo halikupatikana. Hakuna msimbo uliotengenezwa.
+Msimbo huo haukupatikana. Hakuna kilichobadilishwa.
+Agizo hili halina misimbo mingi kiasi hicho iliyobaki kutengenezwa. Hakuna msimbo uliotengenezwa. Angalia namba iliyo hapo juu kisha ujaribu tena.
+Andika namba kamili kuanzia {min} hadi {max}.
+Andika sababu. Sababu huhifadhiwa pamoja na msimbo.
+Hilo halikuweza kufanyika. Hakuna kilichobadilishwa.
+Hatujui kama misimbo ilitengenezwa. Angalia orodha iliyo kwenye ukurasa huu kabla ya kujaribu tena. Ikiwa ina misimbo ambayo hukuwahi kuonyeshwa, ilitengenezwa na haiwezi kuonyeshwa: iondoe kisha tuandikie.
+Hatukuweza kuthibitisha kwamba msimbo umeondolewa. Angalia orodha iliyo kwenye ukurasa huu kabla ya kujaribu tena.
+### af
+Een kode is een leerder vir een weergawe van een kursus. Die skool koop ’n aantal kodes, maak hulle op hierdie bladsy en gee een vir elke leerder; wie ’n kode gebruik, kry die kursus. Die skool sien watter van sy kodes gebruik is en wanneer. Die leerder of ’n naam word nooit vir die skool gewys nie. ’n Skool wat aangeteken het wie elke kode gekry het, kan weet wie se kode gebruik is.
+Jou instelling het nog geen kodes gekoop nie. Wanneer dit koop, word die bestelling hier gelys en maak jy die kodes op hierdie bladsy.
+Kodes gekoop: {count}
+Kodes in gebruik: {count}
+Kodes wat nog gemaak moet word: {count}
+Weergawe {number}
+Faktuur: {reference}
+Gekoop op: {day}
+Kodes gemaak: {count}
+Kodes gebruik: {count}
+Kodes teruggetrek: {count}
+Hoeveel kodes moet nou gemaak word?
+Jy kan hulle bietjie vir bietjie maak: een klas nou, die res later. Nie meer as {max} op ’n slag nie. Die kodes word een keer gewys, sodra hulle gemaak is.
+Maak die kodes
+Die kodes word gemaak…
+Al die kodes van hierdie bestelling is gemaak.
+Die nuwe kodes
+Dit is die enigste keer dat hierdie kodes gewys word.
+Slegs ’n vingerafdruk van elke kode word gehou, dus kan niemand dit weer lees nie, ook nie die mense wat hierdie werf bestuur nie. Druk hulle, kopieer hulle of skryf hulle neer voordat jy hierdie bladsy verlaat.
+’n Kode wat verlore raak, kan nie weer gewys en nie weer gemaak word nie. Trek dit in die lys hieronder terug sodat wie dit ook al kry, dit nie kan gebruik nie, en skryf aan ons.
+Totdat hierdie kodes versteek word, kan niks anders op hierdie bladsy gedoen word nie, en die getalle en die lys hieronder tel hulle nog nie.
+Kopieer almal
+Gekopieer
+Die kodes kon nie gekopieer word nie. Kies hulle en kopieer hulle met die hand.
+Druk hierdie bladsy
+Ek het hulle gebêre. Versteek hulle.
+Elke kode werk een keer. Sy laaste vier karakters bly op hierdie bladsy, dus wanneer iemand vra oor die kode wat op {tail} eindig, kan jy dit in die lys hieronder kry.
+Kodes wat tot dusver gemaak is
+Nog nie gebruik nie
+Gebruik
+Teruggetrek
+Teruggetrek nadat dit gebruik is
+Gemaak: {when}
+Gebruik: {when}
+Rede vir die terugtrekking:
+Trek hierdie kode terug
+Waarom word hierdie kode teruggetrek?
+Die kode sal ophou werk. Niks anders verander nie.
+Hierdie kode is gebruik. Om dit terug te trek, neem die kursus weg van die leerder wat dit gebruik het. Die werk wat hulle reeds gedoen het, word gehou.
+Die rede word gehou en op hierdie bladsy gewys. ’n Teruggetrekte kode word nie vervang nie: geen nuwe kode word in sy plek gemaak nie.
+Trek terug
+Kanselleer
+Die kode is teruggetrek.
+Die kode is teruggetrek, en die leerder wat dit gebruik het, kan nie meer die kursus oopmaak nie.
+Hierdie kode is reeds vroeër teruggetrek. Niks is verander nie.
+Hoe ’n skool kodes koop
+Geen betaling word op hierdie werf geneem nie. ’n Skool betaal per bankoorplasing of teen ’n faktuur, en een van ons personeellede teken die bestelling hier aan met die faktuur se verwysing. Niks op hierdie bladsy vorder geld van enigiemand nie, en niks hier kan geld teruggee nie.
+Om kodes te koop, skryf aan {address} en sê watter kursus, hoeveel leerders en hoe die skool sal betaal. Wanneer die bestelling aangeteken is, word dit op hierdie bladsy gelys.
+Jy is afgemeld. Meld aan en probeer weer.
+Slegs ’n administrateur van hierdie instelling kan dit doen. Niks is verander nie.
+Kodes van skole is op die oomblik afgeskakel. Niks is verander nie.
+Daardie bestelling kon nie gevind word nie. Geen kode is gemaak nie.
+Daardie kode kon nie gevind word nie. Niks is verander nie.
+Hierdie bestelling het nie soveel kodes oor om te maak nie. Geen kode is gemaak nie. Kyk na die getal hierbo en probeer weer.
+Tik ’n heelgetal van {min} tot {max}.
+Skryf die rede. Die rede word saam met die kode gehou.
+Dit kon nie gedoen word nie. Niks is verander nie.
+Ons weet nie of die kodes gemaak is nie. Kyk na die lys op hierdie bladsy voordat jy weer probeer. As daar kodes in is wat nooit vir jou gewys is nie, is hulle gemaak en kan hulle nie gewys word nie: trek hulle terug en skryf aan ons.
+Ons kon nie bevestig dat die kode teruggetrek is nie. Kyk na die lys op hierdie bladsy voordat jy weer probeer.
+### zh-hans
+一个代码对应一门课程的一个版本的一位学习者。学校购买一定数量的代码，在本页生成，并发给每位学习者一个；谁使用代码，谁就得到课程。学校能看到它的哪些代码已被使用以及使用时间。学校永远看不到学习者，也看不到任何姓名。如果学校记下了每个代码发给了谁，它就能知道被使用的是谁的代码。
+你的机构还没有购买任何代码。购买之后，订单会列在这里，你在本页生成代码。
+已购买的代码：{count}
+使用中的代码：{count}
+尚待生成的代码：{count}
+第 {number} 版
+发票：{reference}
+购买日期：{day}
+已生成的代码：{count}
+已使用的代码：{count}
+已撤回的代码：{count}
+现在生成多少个代码？
+可以分批生成：现在一个班，其余以后再说。一次不超过 {max} 个。代码一生成就显示，而且只显示一次。
+生成代码
+正在生成代码…
+这份订单的所有代码都已生成。
+新代码
+这些代码只在这一次显示。
+每个代码只保存它的指纹，所以没有人能再把它读出来，运营本站的人也不能。离开本页之前，请把它们打印、复制或记下来。
+丢失的代码无法再次显示，也无法重新生成。请在下面的列表中撤回它，免得捡到的人使用，并写信给我们。
+在隐藏这些代码之前，本页上不能进行其他操作，下面的数字和列表也还没有把它们算进去。
+全部复制
+已复制
+无法复制这些代码。请选中它们，手动复制。
+打印本页
+我已经保存好了。隐藏它们。
+每个代码只能使用一次。它的最后四个字符会留在本页上，所以有人问起以 {tail} 结尾的代码时，你可以在下面的列表中找到它。
+目前已生成的代码
+尚未使用
+已使用
+已撤回
+使用后被撤回
+生成时间：{when}
+使用时间：{when}
+撤回原因：
+撤回这个代码
+为什么要撤回这个代码？
+这个代码将失效。其他都不变。
+这个代码已被使用。撤回它会把课程从使用它的学习者那里收回。学习者已经完成的学习内容会保留。
+原因会保存并显示在本页上。被撤回的代码不会补发：不会生成新的代码来替代它。
+撤回
+取消
+代码已撤回。
+代码已撤回，使用过它的学习者无法再打开该课程。
+这个代码此前已经被撤回。没有任何更改。
+学校如何购买代码
+本站不收取任何款项。学校通过银行转账或凭发票付款，由我们的一位工作人员在这里登记订单并注明发票参考号。本页上没有任何东西会向任何人扣款，也没有任何东西能退款。
+要购买代码，请写信到 {address}，说明是哪门课程、多少位学习者以及学校如何付款。订单登记之后，会列在本页上。
+你已退出登录。请登录后再试。
+只有这个机构的管理员才能这样做。没有任何更改。
+学校代码目前已关闭。没有任何更改。
+找不到那份订单。没有生成任何代码。
+找不到那个代码。没有任何更改。
+这份订单剩下可生成的代码没有那么多。没有生成任何代码。请看上面的数字，然后再试。
+请输入 {min} 到 {max} 之间的整数。
+请写明原因。原因会与代码一起保存。
+无法完成这项操作。没有任何更改。
+我们不知道代码是否已经生成。再次尝试之前，请先查看本页上的列表。如果其中有从未向你显示过的代码，说明它们已经生成，而且无法显示：请撤回它们并写信给我们。
+我们无法确认代码是否已被撤回。再次尝试之前，请先查看本页上的列表。
+### zh-hant
+一個代碼對應一門課程的一個版本的一位學習者。學校購買一定數量的代碼，在本頁產生，並發給每位學習者一個；誰使用代碼，誰就得到課程。學校能看到它的哪些代碼已被使用以及使用時間。學校永遠看不到學習者，也看不到任何姓名。如果學校記下了每個代碼發給了誰，它就能知道被使用的是誰的代碼。
+你的機構還沒有購買任何代碼。購買之後，訂單會列在這裡，你在本頁產生代碼。
+已購買的代碼：{count}
+使用中的代碼：{count}
+尚待產生的代碼：{count}
+第 {number} 版
+發票：{reference}
+購買日期：{day}
+已產生的代碼：{count}
+已使用的代碼：{count}
+已撤回的代碼：{count}
+現在產生多少個代碼？
+可以分批產生：現在一個班，其餘以後再說。一次不超過 {max} 個。代碼一產生就顯示，而且只顯示一次。
+產生代碼
+正在產生代碼…
+這份訂單的所有代碼都已產生。
+新代碼
+這些代碼只在這一次顯示。
+每個代碼只保存它的指紋，所以沒有人能再把它讀出來，營運本站的人也不能。離開本頁之前，請把它們列印、複製或記下來。
+遺失的代碼無法再次顯示，也無法重新產生。請在下面的清單中撤回它，免得撿到的人使用，並寫信給我們。
+在隱藏這些代碼之前，本頁上不能進行其他操作，下面的數字和清單也還沒有把它們算進去。
+全部複製
+已複製
+無法複製這些代碼。請選取它們，手動複製。
+列印本頁
+我已經保存好了。隱藏它們。
+每個代碼只能使用一次。它的最後四個字元會留在本頁上，所以有人問起以 {tail} 結尾的代碼時，你可以在下面的清單中找到它。
+目前已產生的代碼
+尚未使用
+已使用
+已撤回
+使用後被撤回
+產生時間：{when}
+使用時間：{when}
+撤回原因：
+撤回這個代碼
+為什麼要撤回這個代碼？
+這個代碼將失效。其他都不變。
+這個代碼已被使用。撤回它會把課程從使用它的學習者那裡收回。學習者已經完成的學習內容會保留。
+原因會保存並顯示在本頁上。被撤回的代碼不會補發：不會產生新的代碼來替代它。
+撤回
+取消
+代碼已撤回。
+代碼已撤回，使用過它的學習者無法再開啟該課程。
+這個代碼此前已經被撤回。沒有任何變更。
+學校如何購買代碼
+本站不收取任何款項。學校透過銀行轉帳或憑發票付款，由我們的一位工作人員在這裡登記訂單並註明發票參考號。本頁上沒有任何東西會向任何人扣款，也沒有任何東西能退款。
+要購買代碼，請寫信到 {address}，說明是哪門課程、多少位學習者以及學校如何付款。訂單登記之後，會列在本頁上。
+你已登出。請登入後再試。
+只有這個機構的管理員才能這樣做。沒有任何變更。
+學校代碼目前已關閉。沒有任何變更。
+找不到那份訂單。沒有產生任何代碼。
+找不到那個代碼。沒有任何變更。
+這份訂單剩下可產生的代碼沒有那麼多。沒有產生任何代碼。請看上面的數字，然後再試。
+請輸入 {min} 到 {max} 之間的整數。
+請寫明原因。原因會與代碼一起保存。
+無法完成這項操作。沒有任何變更。
+我們不知道代碼是否已經產生。再次嘗試之前，請先查看本頁上的清單。如果其中有從未向你顯示過的代碼，表示它們已經產生，而且無法顯示：請撤回它們並寫信給我們。
+我們無法確認代碼是否已被撤回。再次嘗試之前，請先查看本頁上的清單。
+### vi
+Một mã là một học viên cho một phiên bản của một khóa học. Trường mua một số mã, tạo mã trên trang này và đưa cho mỗi học viên một mã; ai dùng mã thì nhận được khóa học. Trường thấy mã nào của mình đã được dùng và vào lúc nào. Trường không bao giờ được cho xem học viên hay bất kỳ tên nào. Trường nào có ghi lại mỗi mã đã được đưa cho ai thì có thể biết mã của ai đã được dùng.
+Tổ chức của bạn chưa mua mã nào. Khi tổ chức mua, đơn hàng sẽ được liệt kê ở đây và bạn tạo mã trên trang này.
+Số mã đã mua: {count}
+Số mã đang được dùng: {count}
+Số mã còn chưa tạo: {count}
+Phiên bản {number}
+Hóa đơn: {reference}
+Ngày mua: {day}
+Số mã đã tạo: {count}
+Số mã đã được dùng: {count}
+Số mã đã thu hồi: {count}
+Tạo bao nhiêu mã lúc này?
+Bạn có thể tạo dần từng ít một: một lớp bây giờ, phần còn lại để sau. Mỗi lần không quá {max} mã. Mã chỉ hiện một lần, ngay khi được tạo.
+Tạo mã
+Đang tạo mã…
+Mọi mã của đơn hàng này đã được tạo.
+Các mã mới
+Đây là lần duy nhất các mã này được hiện ra.
+Chỉ dấu vân tay của mỗi mã được giữ lại, nên không ai đọc lại được mã, kể cả những người điều hành trang này. Hãy in, sao chép hoặc ghi lại các mã trước khi rời trang này.
+Mã bị mất thì không thể hiện lại và cũng không thể tạo lại. Hãy thu hồi mã đó trong danh sách bên dưới để người nhặt được không dùng được, rồi viết cho chúng tôi.
+Cho đến khi các mã này được ẩn đi, không thể làm việc gì khác trên trang này, và các con số cùng danh sách bên dưới chưa tính đến chúng.
+Sao chép tất cả
+Đã sao chép
+Không sao chép được các mã. Hãy chọn chúng và sao chép bằng tay.
+In trang này
+Tôi đã lưu giữ các mã. Hãy ẩn đi.
+Mỗi mã chỉ dùng được một lần. Bốn ký tự cuối của mã vẫn ở lại trên trang này, nên khi có người hỏi về mã kết thúc bằng {tail}, bạn có thể tìm thấy nó trong danh sách bên dưới.
+Các mã đã tạo đến nay
+Chưa được dùng
+Đã được dùng
+Đã thu hồi
+Bị thu hồi sau khi đã dùng
+Thời điểm tạo: {when}
+Thời điểm dùng: {when}
+Lý do thu hồi:
+Thu hồi mã này
+Vì sao mã này bị thu hồi?
+Mã sẽ ngừng hoạt động. Không có gì khác thay đổi.
+Mã này đã được dùng. Thu hồi mã sẽ lấy khóa học khỏi học viên đã dùng nó. Phần học viên ấy đã học vẫn được giữ lại.
+Lý do được giữ lại và hiện trên trang này. Mã đã thu hồi không được bù: không có mã mới nào được tạo thay cho nó.
+Thu hồi
+Huỷ
+Đã thu hồi mã.
+Đã thu hồi mã, và học viên đã dùng mã không còn mở được khóa học nữa.
+Mã này đã bị thu hồi từ trước. Không có gì thay đổi.
+Trường mua mã như thế nào
+Trang này không thu khoản thanh toán nào. Trường trả bằng chuyển khoản ngân hàng hoặc theo hóa đơn, và một nhân viên của chúng tôi ghi đơn hàng vào đây cùng với số tham chiếu của hóa đơn. Không có gì trên trang này thu tiền của ai, và không có gì ở đây hoàn tiền được.
+Để mua mã, hãy viết đến {address} và cho biết khóa học nào, bao nhiêu học viên và trường sẽ trả tiền bằng cách nào. Khi đơn hàng đã được ghi, nó sẽ được liệt kê trên trang này.
+Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.
+Chỉ quản trị viên của tổ chức này mới làm được việc đó. Không có gì thay đổi.
+Mã của các trường hiện đang tắt. Không có gì thay đổi.
+Không tìm thấy đơn hàng đó. Không có mã nào được tạo.
+Không tìm thấy mã đó. Không có gì thay đổi.
+Đơn hàng này không còn nhiều mã như vậy để tạo. Không có mã nào được tạo. Hãy xem con số ở trên rồi thử lại.
+Hãy nhập một số nguyên từ {min} đến {max}.
+Hãy viết lý do. Lý do được giữ cùng với mã.
+Không thể thực hiện việc đó. Không có gì thay đổi.
+Chúng tôi không biết các mã đã được tạo hay chưa. Hãy xem danh sách trên trang này trước khi thử lại. Nếu trong đó có những mã chưa từng được hiện cho bạn, thì chúng đã được tạo và không thể hiện ra: hãy thu hồi chúng và viết cho chúng tôi.
+Chúng tôi không xác nhận được là mã đã được thu hồi. Hãy xem danh sách trên trang này trước khi thử lại.
+### th
+รหัสหนึ่งรหัสคือผู้เรียนหนึ่งคนสำหรับหลักสูตรหนึ่งหลักสูตรในฉบับหนึ่งฉบับ โรงเรียนซื้อรหัสจำนวนหนึ่ง สร้างรหัสในหน้านี้ และให้ผู้เรียนคนละหนึ่งรหัส ผู้ใดใช้รหัสก็ได้หลักสูตรนั้น โรงเรียนเห็นว่ารหัสใดของตนถูกใช้แล้วและเมื่อใด โรงเรียนไม่เห็นผู้เรียนหรือชื่อใดเลย โรงเรียนที่จดไว้ว่าให้รหัสใดแก่ใคร ก็รู้ได้ว่ารหัสของใครถูกใช้แล้ว
+สถาบันของคุณยังไม่ได้ซื้อรหัสใด เมื่อซื้อแล้ว คำสั่งซื้อจะแสดงในรายการที่นี่ และคุณสร้างรหัสในหน้านี้
+รหัสที่ซื้อ: {count}
+รหัสที่ใช้งานอยู่: {count}
+รหัสที่ยังไม่ได้สร้าง: {count}
+ฉบับที่ {number}
+ใบแจ้งหนี้: {reference}
+วันที่ซื้อ: {day}
+รหัสที่สร้างแล้ว: {count}
+รหัสที่ถูกใช้แล้ว: {count}
+รหัสที่เพิกถอนแล้ว: {count}
+จะสร้างรหัสกี่รหัสในตอนนี้
+คุณสร้างทีละน้อยได้ ตอนนี้หนึ่งชั้นเรียน ที่เหลือไว้ภายหลัง ครั้งละไม่เกิน {max} รหัส รหัสจะแสดงครั้งเดียว ทันทีที่สร้างเสร็จ
+สร้างรหัส
+กำลังสร้างรหัส…
+สร้างรหัสของคำสั่งซื้อนี้ครบทุกรหัสแล้ว
+รหัสใหม่
+รหัสเหล่านี้แสดงเพียงครั้งนี้ครั้งเดียว
+ระบบเก็บไว้เพียงลายนิ้วมือของแต่ละรหัส จึงไม่มีใครอ่านรหัสกลับมาได้อีก รวมทั้งผู้ดูแลเว็บไซต์นี้ด้วย โปรดพิมพ์ คัดลอก หรือจดรหัสไว้ก่อนออกจากหน้านี้
+รหัสที่หายไปจะแสดงอีกไม่ได้และสร้างใหม่ไม่ได้ โปรดเพิกถอนรหัสนั้นในรายการด้านล่างเพื่อไม่ให้ผู้ที่พบนำไปใช้ได้ แล้วเขียนถึงเรา
+จนกว่าจะซ่อนรหัสเหล่านี้ จะทำอย่างอื่นในหน้านี้ไม่ได้ และตัวเลขกับรายการด้านล่างยังไม่ได้นับรวมรหัสเหล่านี้
+คัดลอกทั้งหมด
+คัดลอกแล้ว
+คัดลอกรหัสไม่ได้ โปรดเลือกรหัสแล้วคัดลอกด้วยมือ
+พิมพ์หน้านี้
+ฉันเก็บรหัสไว้แล้ว ซ่อนรหัส
+แต่ละรหัสใช้ได้ครั้งเดียว อักขระสี่ตัวสุดท้ายของรหัสยังอยู่ในหน้านี้ เมื่อมีคนถามถึงรหัสที่ลงท้ายด้วย {tail} คุณจึงหารหัสนั้นได้ในรายการด้านล่าง
+รหัสที่สร้างแล้วจนถึงตอนนี้
+ยังไม่ถูกใช้
+ถูกใช้แล้ว
+เพิกถอนแล้ว
+เพิกถอนหลังจากถูกใช้แล้ว
+สร้างเมื่อ: {when}
+ใช้เมื่อ: {when}
+เหตุผลที่เพิกถอน:
+เพิกถอนรหัสนี้
+เหตุใดจึงเพิกถอนรหัสนี้
+รหัสจะหยุดใช้งานได้ ไม่มีสิ่งอื่นเปลี่ยนแปลง
+รหัสนี้ถูกใช้แล้ว การเพิกถอนจะนำหลักสูตรออกจากผู้เรียนที่ใช้รหัสนี้ งานที่ผู้เรียนทำไปแล้วจะยังเก็บไว้
+เหตุผลจะถูกเก็บไว้และแสดงในหน้านี้ รหัสที่เพิกถอนแล้วจะไม่มีการทดแทน ไม่มีการสร้างรหัสใหม่ขึ้นแทน
+เพิกถอน
+ยกเลิก
+เพิกถอนรหัสแล้ว
+เพิกถอนรหัสแล้ว และผู้เรียนที่ใช้รหัสนี้จะเปิดหลักสูตรนั้นไม่ได้อีก
+รหัสนี้ถูกเพิกถอนไปก่อนแล้ว ไม่มีสิ่งใดเปลี่ยนแปลง
+โรงเรียนซื้อรหัสอย่างไร
+เว็บไซต์นี้ไม่รับชำระเงินใด ๆ โรงเรียนชำระด้วยการโอนเงินผ่านธนาคารหรือตามใบแจ้งหนี้ และเจ้าหน้าที่ของเราคนหนึ่งจะบันทึกคำสั่งซื้อไว้ที่นี่พร้อมเลขอ้างอิงของใบแจ้งหนี้ ไม่มีสิ่งใดในหน้านี้เรียกเก็บเงินจากผู้ใด และไม่มีสิ่งใดในที่นี้คืนเงินได้
+หากต้องการซื้อรหัส โปรดเขียนถึง {address} และบอกว่าเป็นหลักสูตรใด ผู้เรียนกี่คน และโรงเรียนจะชำระเงินอย่างไร เมื่อบันทึกคำสั่งซื้อแล้ว คำสั่งซื้อจะแสดงในหน้านี้
+คุณออกจากระบบแล้ว โปรดเข้าสู่ระบบแล้วลองอีกครั้ง
+เฉพาะผู้ดูแลของสถาบันนี้เท่านั้นที่ทำสิ่งนั้นได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+รหัสจากโรงเรียนปิดอยู่ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง
+ไม่พบคำสั่งซื้อนั้น ไม่มีการสร้างรหัสใด
+ไม่พบรหัสนั้น ไม่มีสิ่งใดเปลี่ยนแปลง
+คำสั่งซื้อนี้เหลือรหัสให้สร้างไม่ถึงจำนวนนั้น ไม่มีการสร้างรหัสใด โปรดดูตัวเลขด้านบนแล้วลองอีกครั้ง
+โปรดพิมพ์จำนวนเต็มตั้งแต่ {min} ถึง {max}
+โปรดเขียนเหตุผล เหตุผลจะถูกเก็บไว้กับรหัส
+ทำสิ่งนั้นไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+เราไม่ทราบว่าสร้างรหัสแล้วหรือไม่ โปรดดูรายการในหน้านี้ก่อนลองอีกครั้ง หากในรายการมีรหัสที่ไม่เคยแสดงให้คุณเห็น แสดงว่ารหัสถูกสร้างแล้วและแสดงไม่ได้ โปรดเพิกถอนรหัสเหล่านั้นแล้วเขียนถึงเรา
+เรายืนยันไม่ได้ว่ารหัสถูกเพิกถอนแล้ว โปรดดูรายการในหน้านี้ก่อนลองอีกครั้ง
+### fil
+Ang isang code ay isang mag-aaral para sa isang bersyon ng isang kurso. Bumibili ang paaralan ng ilang code, ginagawa ang mga ito sa pahinang ito at binibigyan ng tig-isa ang bawat mag-aaral; ang gumamit ng code ang makakakuha ng kurso. Nakikita ng paaralan kung alin sa mga code nito ang nagamit na at kung kailan. Hindi kailanman ipinapakita rito ang mag-aaral o anumang pangalan. Ang paaralang nagtala kung kanino ibinigay ang bawat code ay makakaalam kung kaninong code ang nagamit.
+Wala pang nabibiling code ang iyong institusyon. Kapag bumili ito, ililista rito ang order at gagawin mo ang mga code sa pahinang ito.
+Mga code na binili: {count}
+Mga code na ginagamit: {count}
+Mga code na gagawin pa: {count}
+Bersyon {number}
+Invoice: {reference}
+Petsa ng pagbili: {day}
+Mga code na nagawa na: {count}
+Mga code na nagamit na: {count}
+Mga code na binawi: {count}
+Ilang code ang gagawin ngayon?
+Maaari mong gawin ang mga ito nang paunti-unti: isang klase ngayon, ang iba sa susunod. Hindi hihigit sa {max} sa isang pagkakataon. Minsan lang ipinapakita ang mga code, pagkagawa mismo sa mga ito.
+Gawin ang mga code
+Ginagawa ang mga code…
+Nagawa na ang lahat ng code sa order na ito.
+Ang mga bagong code
+Ngayon lang ipapakita ang mga code na ito.
+Tatak-daliri lang ng bawat code ang iniingatan, kaya walang makakabasa nito muli, kahit ang mga nagpapatakbo ng site na ito. I-print, kopyahin o isulat ang mga ito bago ka umalis sa pahinang ito.
+Ang code na nawala ay hindi na maipapakitang muli at hindi na magagawang muli. Bawiin ito sa listahan sa ibaba para hindi magamit ng makakapulot, at sumulat sa amin.
+Hangga’t hindi itinatago ang mga code na ito, wala nang ibang magagawa sa pahinang ito, at hindi pa sila kasama sa mga bilang at sa listahan sa ibaba.
+Kopyahin lahat
+Nakopya
+Hindi nakopya ang mga code. Piliin ang mga ito at kopyahin nang mano-mano.
+I-print ang pahinang ito
+Naitabi ko na ang mga ito. Itago na.
+Isang beses lang gumagana ang bawat code. Nananatili sa pahinang ito ang huling apat na character nito, kaya kapag may nagtanong tungkol sa code na nagtatapos sa {tail}, makikita mo ito sa listahan sa ibaba.
+Mga code na nagawa na sa ngayon
+Hindi pa nagagamit
+Nagamit na
+Binawi
+Binawi matapos magamit
+Ginawa: {when}
+Ginamit: {when}
+Dahilan ng pagbawi:
+Bawiin ang code na ito
+Bakit binabawi ang code na ito?
+Hihinto sa paggana ang code. Wala nang ibang magbabago.
+Nagamit na ang code na ito. Kapag binawi ito, aalisin ang kurso sa mag-aaral na gumamit nito. Nananatili ang gawaing natapos na niya.
+Iniingatan ang dahilan at ipinapakita sa pahinang ito. Hindi pinapalitan ang code na binawi: walang bagong code na ginagawa kapalit nito.
+Bawiin
+Kanselahin
+Binawi na ang code.
+Binawi na ang code, at hindi na mabubuksan ng mag-aaral na gumamit nito ang kurso.
+Nabawi na ang code na ito noon pa. Walang nabago.
+Paano bumibili ng mga code ang isang paaralan
+Walang bayad na kinukuha sa site na ito. Nagbabayad ang paaralan sa pamamagitan ng bank transfer o batay sa invoice, at itinatala rito ng isa sa aming mga kawani ang order kasama ang sanggunian ng invoice. Walang anuman sa pahinang ito ang naniningil kaninuman, at walang anuman dito ang makapagbabalik ng pera.
+Para bumili ng mga code, sumulat sa {address} at sabihin kung aling kurso, ilang mag-aaral at paano magbabayad ang paaralan. Kapag naitala na ang order, ililista ito sa pahinang ito.
+Naka-sign out ka. Mag-sign in at subukan muli.
+Isang tagapangasiwa lang ng institusyong ito ang makakagawa niyan. Walang nabago.
+Nakapatay sa ngayon ang mga code mula sa mga paaralan. Walang nabago.
+Hindi nakita ang order na iyan. Walang code na nagawa.
+Hindi nakita ang code na iyan. Walang nabago.
+Wala nang ganoon karaming code na magagawa sa order na ito. Walang code na nagawa. Tingnan ang bilang sa itaas at subukan muli.
+Mag-type ng buong bilang mula {min} hanggang {max}.
+Isulat ang dahilan. Iniingatan ang dahilan kasama ng code.
+Hindi iyon nagawa. Walang nabago.
+Hindi namin alam kung nagawa ang mga code. Tingnan ang listahan sa pahinang ito bago subukan muli. Kung may mga code doon na hindi kailanman ipinakita sa iyo, nagawa na ang mga iyon at hindi na maipapakita: bawiin ang mga iyon at sumulat sa amin.
+Hindi namin natiyak na nabawi ang code. Tingnan ang listahan sa pahinang ito bago subukan muli.
+### uz
+Bitta kod bitta kursning bitta versiyasi uchun bitta oʻquvchi. Maktab maʼlum miqdorda kod sotib oladi, ularni shu sahifada yaratadi va har bir oʻquvchiga bittadan beradi; kodni ishlatgan kishi kursni oladi. Maktab oʻz kodlaridan qaysilari va qachon ishlatilganini koʻradi. Unga oʻquvchi ham, biror ism ham hech qachon koʻrsatilmaydi. Har bir kod kimga berilganini yozib qoʻygan maktab kimning kodi ishlatilganini bila oladi.
+Muassasangiz hali birorta kod sotib olmagan. Sotib olganida buyurtma shu yerda koʻrsatiladi va kodlarni shu sahifada yaratasiz.
+Sotib olingan kodlar: {count}
+Ishlatilayotgan kodlar: {count}
+Hali yaratilmagan kodlar: {count}
+{number}-versiya
+Hisob-faktura: {reference}
+Sotib olingan sana: {day}
+Yaratilgan kodlar: {count}
+Ishlatilgan kodlar: {count}
+Qaytarib olingan kodlar: {count}
+Hozir nechta kod yaratilsin?
+Ularni oz-ozdan yaratishingiz mumkin: hozir bitta sinf, qolgani keyin. Bir martada {max} tadan koʻp emas. Kodlar yaratilishi bilanoq, bir marta koʻrsatiladi.
+Kodlarni yaratish
+Kodlar yaratilmoqda…
+Bu buyurtmaning barcha kodlari yaratilgan.
+Yangi kodlar
+Bu kodlar faqat shu bir marta koʻrsatilmoqda.
+Har bir kodning faqat barmoq izi saqlanadi, shuning uchun uni hech kim qayta oʻqiy olmaydi, bu saytni yurituvchilar ham. Bu sahifadan chiqishdan oldin ularni chop eting, nusxa oling yoki yozib oling.
+Yoʻqolgan kodni qayta koʻrsatib ham, qayta yaratib ham boʻlmaydi. Topib olgan kishi ishlata olmasligi uchun uni quyidagi roʻyxatda qaytarib oling va bizga yozing.
+Bu kodlar yashirilmaguncha bu sahifada boshqa hech narsa qilib boʻlmaydi, quyidagi sonlar va roʻyxat esa ularni hali hisobga olmaydi.
+Hammasidan nusxa olish
+Nusxa olindi
+Kodlardan nusxa olib boʻlmadi. Ularni belgilab, qoʻlda nusxa oling.
+Bu sahifani chop etish
+Ularni saqlab qoʻydim. Yashirilsin.
+Har bir kod bir marta ishlaydi. Uning oxirgi toʻrtta belgisi shu sahifada qoladi, shuning uchun kimdir {tail} bilan tugaydigan kod haqida soʻrasa, uni quyidagi roʻyxatdan topa olasiz.
+Hozirgacha yaratilgan kodlar
+Hali ishlatilmagan
+Ishlatilgan
+Qaytarib olingan
+Ishlatilgandan keyin qaytarib olingan
+Yaratilgan vaqti: {when}
+Ishlatilgan vaqti: {when}
+Qaytarib olish sababi:
+Bu kodni qaytarib olish
+Bu kod nima uchun qaytarib olinmoqda?
+Kod ishlamay qoladi. Boshqa hech narsa oʻzgarmaydi.
+Bu kod ishlatilgan. Uni qaytarib olish kursni uni ishlatgan oʻquvchidan olib qoʻyadi. Oʻquvchi bajarib boʻlgan ish saqlanadi.
+Sabab saqlanadi va shu sahifada koʻrsatiladi. Qaytarib olingan kod oʻrniga boshqasi berilmaydi: uning oʻrniga yangi kod yaratilmaydi.
+Qaytarib olish
+Bekor qilish
+Kod qaytarib olindi.
+Kod qaytarib olindi, uni ishlatgan oʻquvchi esa kursni boshqa ocha olmaydi.
+Bu kod avvalroq qaytarib olingan edi. Hech narsa oʻzgarmadi.
+Maktab kodlarni qanday sotib oladi
+Bu saytda hech qanday toʻlov olinmaydi. Maktab bank oʻtkazmasi orqali yoki hisob-faktura boʻyicha toʻlaydi, xodimlarimizdan biri esa buyurtmani hisob-faktura raqami bilan shu yerga yozib qoʻyadi. Bu sahifadagi hech narsa hech kimdan pul yechmaydi va bu yerdagi hech narsa pulni qaytara olmaydi.
+Kod sotib olish uchun {address} manziliga yozing va qaysi kurs, nechta oʻquvchi va maktab qanday toʻlashini ayting. Buyurtma yozib qoʻyilgach, u shu sahifada koʻrsatiladi.
+Siz hisobdan chiqqansiz. Kiring va qayta urinib koʻring.
+Buni faqat shu muassasaning maʼmuri qila oladi. Hech narsa oʻzgarmadi.
+Maktab kodlari hozircha oʻchirilgan. Hech narsa oʻzgarmadi.
+U buyurtma topilmadi. Birorta ham kod yaratilmadi.
+U kod topilmadi. Hech narsa oʻzgarmadi.
+Bu buyurtmada yaratish uchun shuncha kod qolmagan. Birorta ham kod yaratilmadi. Yuqoridagi songa qarang va qayta urinib koʻring.
+{min} dan {max} gacha boʻlgan butun son yozing.
+Sababini yozing. Sabab kod bilan birga saqlanadi.
+Buni bajarib boʻlmadi. Hech narsa oʻzgarmadi.
+Kodlar yaratilgan-yaratilmaganini bilmaymiz. Qayta urinishdan oldin shu sahifadagi roʻyxatga qarang. Agar unda sizga hech qachon koʻrsatilmagan kodlar boʻlsa, ular yaratilgan va ularni koʻrsatib boʻlmaydi: ularni qaytarib oling va bizga yozing.
+Kod qaytarib olinganini tasdiqlay olmadik. Qayta urinishdan oldin shu sahifadagi roʻyxatga qarang.
+### kk
+Бір код бір курстың бір нұсқасына арналған бір оқушы. Мектеп белгілі бір мөлшерде код сатып алады, оларды осы бетте жасайды және әр оқушыға біреуден береді; кодты қолданған адам курсты алады. Мектеп өз кодтарының қайсысы және қашан қолданылғанын көреді. Оған оқушы да, ешбір ат та ешқашан көрсетілмейді. Әр кодтың кімге берілгенін жазып қойған мектеп кімнің коды қолданылғанын біле алады.
+Мекемеңіз әлі ешбір код сатып алған жоқ. Сатып алғанда тапсырыс осы жерде көрсетіледі және кодтарды осы бетте жасайсыз.
+Сатып алынған кодтар: {count}
+Қолданыстағы кодтар: {count}
+Әлі жасалмаған кодтар: {count}
+{number}-нұсқа
+Шот-фактура: {reference}
+Сатып алынған күні: {day}
+Жасалған кодтар: {count}
+Қолданылған кодтар: {count}
+Қайтарып алынған кодтар: {count}
+Қазір неше код жасалсын?
+Оларды аз-аздан жасауға болады: қазір бір сынып, қалғаны кейін. Бір жолы {max} данадан артық емес. Кодтар жасалған бойда, бір рет көрсетіледі.
+Кодтарды жасау
+Кодтар жасалып жатыр…
+Бұл тапсырыстың барлық коды жасалған.
+Жаңа кодтар
+Бұл кодтар тек осы бір рет көрсетіліп тұр.
+Әр кодтың тек саусақ ізі сақталады, сондықтан оны ешкім қайта оқи алмайды, осы сайтты жүргізетіндер де. Осы беттен шықпас бұрын оларды басып шығарыңыз, көшіріңіз немесе жазып алыңыз.
+Жоғалған кодты қайта көрсету де, қайта жасау да мүмкін емес. Тауып алған адам қолдана алмауы үшін оны төмендегі тізімде қайтарып алыңыз және бізге жазыңыз.
+Бұл кодтар жасырылғанша осы бетте басқа ештеңе істеуге болмайды, ал төмендегі сандар мен тізім оларды әлі есепке алмайды.
+Барлығын көшіру
+Көшірілді
+Кодтарды көшіру мүмкін болмады. Оларды белгілеп, қолмен көшіріңіз.
+Осы бетті басып шығару
+Оларды сақтап алдым. Жасыру.
+Әр код бір рет жұмыс істейді. Оның соңғы төрт таңбасы осы бетте қалады, сондықтан біреу {tail} деп аяқталатын код туралы сұраса, оны төмендегі тізімнен таба аласыз.
+Осы уақытқа дейін жасалған кодтар
+Әлі қолданылмаған
+Қолданылған
+Қайтарып алынған
+Қолданылғаннан кейін қайтарып алынған
+Жасалған уақыты: {when}
+Қолданылған уақыты: {when}
+Қайтарып алу себебі:
+Бұл кодты қайтарып алу
+Бұл код неге қайтарып алынып жатыр?
+Код жұмысын тоқтатады. Басқа ештеңе өзгермейді.
+Бұл код қолданылған. Оны қайтарып алу курсты оны қолданған оқушыдан алып қояды. Оқушының орындап қойған жұмысы сақталады.
+Себеп сақталады және осы бетте көрсетіледі. Қайтарып алынған кодтың орнына басқасы берілмейді: оның орнына жаңа код жасалмайды.
+Қайтарып алу
+Болдырмау
+Код қайтарып алынды.
+Код қайтарып алынды, ал оны қолданған оқушы курсты енді аша алмайды.
+Бұл код бұрын қайтарып алынған болатын. Ештеңе өзгерген жоқ.
+Мектеп кодтарды қалай сатып алады
+Бұл сайтта ешқандай төлем алынбайды. Мектеп банк аударымымен немесе шот-фактура бойынша төлейді, ал қызметкерлеріміздің бірі тапсырысты шот-фактураның нөмірімен осы жерге жазып қояды. Осы беттегі ештеңе ешкімнен ақша алмайды және мұндағы ештеңе ақшаны қайтара алмайды.
+Код сатып алу үшін {address} мекенжайына жазыңыз және қай курс, неше оқушы және мектеп қалай төлейтінін айтыңыз. Тапсырыс жазылғаннан кейін ол осы бетте көрсетіледі.
+Сіз тіркелгіден шыққансыз. Кіріп, қайталап көріңіз.
+Мұны тек осы мекеменің әкімшісі жасай алады. Ештеңе өзгерген жоқ.
+Мектеп кодтары қазір өшірулі. Ештеңе өзгерген жоқ.
+Ол тапсырыс табылмады. Ешбір код жасалған жоқ.
+Ол код табылмады. Ештеңе өзгерген жоқ.
+Бұл тапсырыста жасауға сонша код қалмаған. Ешбір код жасалған жоқ. Жоғарыдағы санға қарап, қайталап көріңіз.
+{min} мен {max} аралығындағы бүтін сан жазыңыз.
+Себебін жазыңыз. Себеп кодпен бірге сақталады.
+Мұны орындау мүмкін болмады. Ештеңе өзгерген жоқ.
+Кодтардың жасалған-жасалмағанын білмейміз. Қайталап көрмес бұрын осы беттегі тізімді қараңыз. Егер онда сізге ешқашан көрсетілмеген кодтар болса, олар жасалған және оларды көрсету мүмкін емес: оларды қайтарып алыңыз және бізге жазыңыз.
+Кодтың қайтарып алынғанын растай алмадық. Қайталап көрмес бұрын осы беттегі тізімді қараңыз.
+### az
+Bir kod bir kursun bir versiyası üçün bir öyrənəndir. Məktəb müəyyən sayda kod alır, onları bu səhifədə yaradır və hər öyrənənə birini verir; kodu istifadə edən kursu alır. Məktəb kodlarından hansının nə vaxt istifadə olunduğunu görür. Öyrənən də, hər hansı ad da məktəbə heç vaxt göstərilmir. Hər kodu kimə verdiyini qeyd etmiş məktəb kimin kodunun istifadə olunduğunu bilə bilər.
+Qurumunuz hələ heç bir kod almayıb. Aldıqda sifariş burada göstərilir və kodları bu səhifədə yaradırsınız.
+Alınmış kodlar: {count}
+İstifadədə olan kodlar: {count}
+Hələ yaradılmamış kodlar: {count}
+Versiya {number}
+Hesab-faktura: {reference}
+Alınma tarixi: {day}
+Yaradılmış kodlar: {count}
+İstifadə olunmuş kodlar: {count}
+Geri götürülmüş kodlar: {count}
+İndi neçə kod yaradılsın?
+Onları az-az yarada bilərsiniz: indi bir sinif, qalanı sonra. Bir dəfəyə {max} ədəddən çox olmaz. Kodlar yaradılan kimi, bir dəfə göstərilir.
+Kodları yarat
+Kodlar yaradılır…
+Bu sifarişin bütün kodları yaradılıb.
+Yeni kodlar
+Bu kodlar yalnız bu bir dəfə göstərilir.
+Hər kodun yalnız barmaq izi saxlanılır, buna görə onu heç kim yenidən oxuya bilməz, bu saytı idarə edənlər də. Bu səhifədən çıxmazdan əvvəl onları çap edin, kopyalayın və ya yazıb götürün.
+İtən kodu nə yenidən göstərmək, nə də yenidən yaratmaq olur. Onu tapan istifadə edə bilməsin deyə aşağıdakı siyahıda geri götürün və bizə yazın.
+Bu kodlar gizlədilənə qədər bu səhifədə başqa heç nə etmək olmaz, aşağıdakı rəqəmlər və siyahı isə onları hələ saymır.
+Hamısını kopyala
+Kopyalandı
+Kodları kopyalamaq mümkün olmadı. Onları seçib əl ilə kopyalayın.
+Bu səhifəni çap et
+Onları saxladım. Gizlət.
+Hər kod bir dəfə işləyir. Onun son dörd simvolu bu səhifədə qalır, buna görə kimsə {tail} ilə bitən kod barədə soruşanda onu aşağıdakı siyahıda tapa bilərsiniz.
+İndiyədək yaradılmış kodlar
+Hələ istifadə olunmayıb
+İstifadə olunub
+Geri götürülüb
+İstifadə olunduqdan sonra geri götürülüb
+Yaradılma vaxtı: {when}
+İstifadə vaxtı: {when}
+Geri götürülmə səbəbi:
+Bu kodu geri götür
+Bu kod niyə geri götürülür?
+Kod işləməyi dayandıracaq. Başqa heç nə dəyişmir.
+Bu kod istifadə olunub. Onu geri götürmək kursu onu istifadə etmiş öyrənəndən alır. Öyrənənin artıq gördüyü iş saxlanılır.
+Səbəb saxlanılır və bu səhifədə göstərilir. Geri götürülmüş kodun əvəzi verilmir: onun yerinə yeni kod yaradılmır.
+Geri götür
+Ləğv et
+Kod geri götürüldü.
+Kod geri götürüldü, onu istifadə etmiş öyrənən isə kursu daha aça bilməz.
+Bu kod əvvəlcədən geri götürülmüşdü. Heç nə dəyişmədi.
+Məktəb kodları necə alır
+Bu saytda heç bir ödəniş alınmır. Məktəb bank köçürməsi ilə və ya hesab-faktura əsasında ödəyir, əməkdaşlarımızdan biri isə sifarişi hesab-fakturanın nömrəsi ilə burada qeyd edir. Bu səhifədəki heç nə heç kimdən pul tutmur və buradakı heç nə pulu geri qaytara bilməz.
+Kod almaq üçün {address} ünvanına yazın və hansı kurs, neçə öyrənən və məktəbin necə ödəyəcəyini bildirin. Sifariş qeyd olunduqdan sonra bu səhifədə göstərilir.
+Siz hesabdan çıxmısınız. Daxil olun və yenidən cəhd edin.
+Bunu yalnız bu qurumun idarəçisi edə bilər. Heç nə dəyişmədi.
+Məktəb kodları hazırda söndürülüb. Heç nə dəyişmədi.
+Həmin sifariş tapılmadı. Heç bir kod yaradılmadı.
+Həmin kod tapılmadı. Heç nə dəyişmədi.
+Bu sifarişdə yaratmaq üçün o qədər kod qalmayıb. Heç bir kod yaradılmadı. Yuxarıdakı rəqəmə baxın və yenidən cəhd edin.
+{min} ilə {max} arasında tam ədəd yazın.
+Səbəbini yazın. Səbəb kodla birlikdə saxlanılır.
+Bunu etmək mümkün olmadı. Heç nə dəyişmədi.
+Kodların yaradılıb-yaradılmadığını bilmirik. Yenidən cəhd etməzdən əvvəl bu səhifədəki siyahıya baxın. Orada sizə heç vaxt göstərilməmiş kodlar varsa, onlar yaradılıb və onları göstərmək olmur: onları geri götürün və bizə yazın.
+Kodun geri götürüldüyünü təsdiqləyə bilmədik. Yenidən cəhd etməzdən əvvəl bu səhifədəki siyahıya baxın.
+### tg
+Як рамз як хонанда барои як нусхаи як курс аст. Мактаб миқдоре рамз мехарад, онҳоро дар ҳамин саҳифа месозад ва ба ҳар хонанда якто медиҳад; ҳар кӣ рамзро истифода кунад, курсро мегирад. Мактаб мебинад, ки кадом рамзҳояш ва кай истифода шудаанд. Ба он ҳеҷ гоҳ на хонанда ва на ягон ном нишон дода мешавад. Мактабе, ки навиштааст ҳар рамз ба кӣ дода шудааст, метавонад донад, ки рамзи кӣ истифода шудааст.
+Муассисаи шумо ҳанӯз ягон рамз нахаридааст. Вақте ки мехарад, фармоиш дар ин ҷо номбар мешавад ва шумо рамзҳоро дар ҳамин саҳифа месозед.
+Рамзҳои харидашуда: {count}
+Рамзҳои дар истифода: {count}
+Рамзҳое, ки ҳанӯз сохта нашудаанд: {count}
+Нусхаи {number}
+Ҳисобнома-фактура: {reference}
+Санаи харид: {day}
+Рамзҳои сохташуда: {count}
+Рамзҳои истифодашуда: {count}
+Рамзҳои бозпасгирифташуда: {count}
+Ҳозир чанд рамз сохта шавад?
+Шумо метавонед онҳоро кам-кам созед: ҳозир як синф, боқимонда баъдтар. Дар як бор на бештар аз {max} адад. Рамзҳо як бор нишон дода мешаванд, ҳамин ки сохта шуданд.
+Сохтани рамзҳо
+Рамзҳо сохта мешаванд…
+Ҳамаи рамзҳои ин фармоиш сохта шудаанд.
+Рамзҳои нав
+Ин рамзҳо танҳо ҳамин як бор нишон дода мешаванд.
+Аз ҳар рамз танҳо изи ангушти он нигоҳ дошта мешавад, бинобар ин онро ҳеҷ кас дубора хонда наметавонад, ҳатто онҳое, ки ин сомонаро пеш мебаранд. Пеш аз тарк кардани ин саҳифа онҳоро чоп кунед, нусхабардорӣ кунед ё навишта гиред.
+Рамзи гумшударо на дубора нишон додан мумкин аст ва на дубора сохтан. Онро дар рӯйхати зер бозпас гиред, то касе ки ёфтааст, истифода карда натавонад, ва ба мо нависед.
+То пинҳон шудани ин рамзҳо дар ин саҳифа кори дигаре кардан мумкин нест, ва рақамҳо ва рӯйхати зер онҳоро ҳанӯз ба ҳисоб намегиранд.
+Нусхабардории ҳама
+Нусхабардорӣ шуд
+Рамзҳоро нусхабардорӣ кардан имкон нашуд. Онҳоро интихоб кунед ва бо даст нусхабардорӣ кунед.
+Чоп кардани ин саҳифа
+Онҳоро нигоҳ доштам. Пинҳон кунед.
+Ҳар рамз як маротиба кор мекунад. Чор аломати охирини он дар ин саҳифа мемонад, бинобар ин вақте касе дар бораи рамзе, ки бо {tail} анҷом меёбад, мепурсад, шумо онро дар рӯйхати зер ёфта метавонед.
+Рамзҳое, ки то ҳол сохта шудаанд
+Ҳанӯз истифода нашудааст
+Истифода шудааст
+Бозпас гирифта шудааст
+Пас аз истифода бозпас гирифта шудааст
+Вақти сохтан: {when}
+Вақти истифода: {when}
+Сабаби бозпас гирифтан:
+Бозпас гирифтани ин рамз
+Чаро ин рамз бозпас гирифта мешавад?
+Рамз аз кор мемонад. Чизи дигаре тағйир намеёбад.
+Ин рамз истифода шудааст. Бозпас гирифтани он курсро аз хонандае, ки онро истифода кардааст, мегирад. Коре, ки ӯ аллакай иҷро кардааст, нигоҳ дошта мешавад.
+Сабаб нигоҳ дошта ва дар ин саҳифа нишон дода мешавад. Рамзи бозпасгирифташуда иваз карда намешавад: ба ҷои он рамзи нав сохта намешавад.
+Бозпас гирифтан
+Бекор кардан
+Рамз бозпас гирифта шуд.
+Рамз бозпас гирифта шуд, ва хонандае, ки онро истифода карда буд, дигар курсро кушода наметавонад.
+Ин рамз аллакай пештар бозпас гирифта шуда буд. Ҳеҷ чиз тағйир наёфт.
+Мактаб рамзҳоро чӣ тавр мехарад
+Дар ин сомона ҳеҷ пардохте гирифта намешавад. Мактаб бо интиқоли бонкӣ ё аз рӯи ҳисобнома-фактура пардохт мекунад, ва яке аз кормандони мо фармоишро бо рақами ҳисобнома-фактура дар ин ҷо сабт мекунад. Ҳеҷ чиз дар ин саҳифа аз касе пул намегирад, ва ҳеҷ чиз дар ин ҷо пулро баргардонда наметавонад.
+Барои харидани рамзҳо ба {address} нависед ва гӯед, ки кадом курс, чанд хонанда ва мактаб чӣ тавр пардохт мекунад. Вақте ки фармоиш сабт шуд, он дар ин саҳифа номбар мешавад.
+Шумо аз ҳисоб баромадаед. Ворид шавед ва дубора кӯшиш кунед.
+Инро танҳо маъмури ин муассиса карда метавонад. Ҳеҷ чиз тағйир наёфт.
+Рамзҳои мактабҳо ҳоло хомӯш карда шудаанд. Ҳеҷ чиз тағйир наёфт.
+Он фармоиш ёфт нашуд. Ягон рамз сохта нашуд.
+Он рамз ёфт нашуд. Ҳеҷ чиз тағйир наёфт.
+Дар ин фармоиш барои сохтан ин қадар рамз боқӣ намондааст. Ягон рамз сохта нашуд. Ба рақами боло нигаред ва дубора кӯшиш кунед.
+Адади бутунро аз {min} то {max} нависед.
+Сабабро нависед. Сабаб ҳамроҳи рамз нигоҳ дошта мешавад.
+Ин корро иҷро кардан имкон нашуд. Ҳеҷ чиз тағйир наёфт.
+Мо намедонем, ки рамзҳо сохта шуданд ё не. Пеш аз кӯшиши дубора ба рӯйхати ин саҳифа нигаред. Агар дар он рамзҳое бошанд, ки ҳеҷ гоҳ ба шумо нишон дода нашудаанд, онҳо сохта шудаанд ва нишон додани онҳо мумкин нест: онҳоро бозпас гиред ва ба мо нависед.
+Мо тасдиқ карда натавонистем, ки рамз бозпас гирифта шудааст. Пеш аз кӯшиши дубора ба рӯйхати ин саҳифа нигаред.
+### ky
+Бир код бир курстун бир версиясы үчүн бир окуучу. Мектеп белгилүү сандагы кодду сатып алат, аларды ушул баракта түзөт жана ар бир окуучуга бирден берет; кодду колдонгон адам курсту алат. Мектеп өз коддорунун кайсынысы жана качан колдонулганын көрөт. Ага окуучу да, кандайдыр бир ат да эч качан көрсөтүлбөйт. Ар бир код кимге берилгенин жазып койгон мектеп кимдин коду колдонулганын биле алат.
+Мекемеңиз азырынча эч бир код сатып ала элек. Сатып алганда буйрутма ушул жерде көрсөтүлөт жана коддорду ушул баракта түзөсүз.
+Сатып алынган коддор: {count}
+Колдонулуп жаткан коддор: {count}
+Али түзүлө элек коддор: {count}
+{number}-версия
+Эсеп-фактура: {reference}
+Сатып алынган күнү: {day}
+Түзүлгөн коддор: {count}
+Колдонулган коддор: {count}
+Кайтарып алынган коддор: {count}
+Азыр канча код түзүлсүн?
+Аларды аз-аздан түзсөңүз болот: азыр бир класс, калганы кийин. Бир жолу {max} даанадан ашык эмес. Коддор түзүлөрү менен, бир жолу көрсөтүлөт.
+Коддорду түзүү
+Коддор түзүлүүдө…
+Бул буйрутманын бардык коддору түзүлгөн.
+Жаңы коддор
+Бул коддор ушул бир гана жолу көрсөтүлүп жатат.
+Ар бир коддун манжа изи гана сакталат, ошондуктан аны эч ким кайра окуй албайт, бул сайтты жүргүзгөндөр да. Бул барактан чыгардан мурун аларды басып чыгарыңыз, көчүрүңүз же жазып алыңыз.
+Жоголгон кодду кайра көрсөтүүгө да, кайра түзүүгө да болбойт. Таап алган адам колдоно албашы үчүн аны төмөндөгү тизмеде кайтарып алыңыз жана бизге жазыңыз.
+Бул коддор жашырылмайынча бул баракта башка эч нерсе кылууга болбойт, ал эми төмөндөгү сандар менен тизме аларды азырынча эсепке албайт.
+Баарын көчүрүү
+Көчүрүлдү
+Коддорду көчүрүү мүмкүн болгон жок. Аларды белгилеп, кол менен көчүрүңүз.
+Бул баракты басып чыгаруу
+Аларды сактап алдым. Жашыруу.
+Ар бир код бир жолу иштейт. Анын акыркы төрт белгиси ушул баракта калат, ошондуктан кимдир бирөө {tail} менен аяктаган код жөнүндө сураса, аны төмөндөгү тизмеден таба аласыз.
+Ушул убакка чейин түзүлгөн коддор
+Али колдонула элек
+Колдонулган
+Кайтарып алынган
+Колдонулгандан кийин кайтарып алынган
+Түзүлгөн убактысы: {when}
+Колдонулган убактысы: {when}
+Кайтарып алуунун себеби:
+Бул кодду кайтарып алуу
+Бул код эмне үчүн кайтарып алынууда?
+Код иштебей калат. Башка эч нерсе өзгөрбөйт.
+Бул код колдонулган. Аны кайтарып алуу курсту аны колдонгон окуучудан алып коёт. Окуучунун аткарып койгон иши сакталат.
+Себеп сакталат жана ушул баракта көрсөтүлөт. Кайтарып алынган коддун ордуна башкасы берилбейт: анын ордуна жаңы код түзүлбөйт.
+Кайтарып алуу
+Жокко чыгаруу
+Код кайтарып алынды.
+Код кайтарып алынды, ал эми аны колдонгон окуучу курсту мындан ары ача албайт.
+Бул код мурун эле кайтарып алынган болчу. Эч нерсе өзгөргөн жок.
+Мектеп коддорду кантип сатып алат
+Бул сайтта эч кандай төлөм алынбайт. Мектеп банк которуусу менен же эсеп-фактура боюнча төлөйт, ал эми кызматкерлерибиздин бири буйрутманы эсеп-фактуранын номери менен ушул жерге жазып коёт. Бул барактагы эч нерсе эч кимден акча албайт жана бул жердеги эч нерсе акчаны кайтара албайт.
+Код сатып алуу үчүн {address} дарегине жазыңыз жана кайсы курс, канча окуучу жана мектеп кантип төлөй турганын айтыңыз. Буйрутма жазылгандан кийин ал ушул баракта көрсөтүлөт.
+Сиз аккаунттан чыккансыз. Кирип, кайра аракет кылыңыз.
+Муну ушул мекеменин администратору гана жасай алат. Эч нерсе өзгөргөн жок.
+Мектеп коддору азыр өчүрүлгөн. Эч нерсе өзгөргөн жок.
+Ал буйрутма табылган жок. Эч бир код түзүлгөн жок.
+Ал код табылган жок. Эч нерсе өзгөргөн жок.
+Бул буйрутмада түзүүгө ошончо код калган эмес. Эч бир код түзүлгөн жок. Жогорудагы санды карап, кайра аракет кылыңыз.
+{min} менен {max} ортосундагы бүтүн санды жазыңыз.
+Себебин жазыңыз. Себеп код менен бирге сакталат.
+Муну аткаруу мүмкүн болгон жок. Эч нерсе өзгөргөн жок.
+Коддор түзүлгөн-түзүлбөгөнүн билбейбиз. Кайра аракет кылардан мурун ушул барактагы тизмени караңыз. Эгер анда сизге эч качан көрсөтүлбөгөн коддор болсо, алар түзүлгөн жана аларды көрсөтүүгө болбойт: аларды кайтарып алыңыз жана бизге жазыңыз.
+Коддун кайтарып алынганын ырастай алган жокпуз. Кайра аракет кылардан мурун ушул барактагы тизмени караңыз.
+### tk
+Bir kod bir kursuň bir wersiýasy üçin bir okuwçydyr. Mekdep belli bir mukdarda kod satyn alýar, olary şu sahypada döredýär we her okuwça birini berýär; kody ulanan adam kursy alýar. Mekdep öz kodlarynyň haýsysynyň we haçan ulanylandygyny görýär. Oňa okuwçy-da, haýsydyr bir at-da hiç haçan görkezilmeýär. Her koduň kime berlendigini ýazyp goýan mekdep kimiň kodunyň ulanylandygyny bilip biler.
+Edaraňyz entek hiç bir kod satyn almady. Satyn alanda sargyt şu ýerde görkezilýär we kodlary şu sahypada döredýärsiňiz.
+Satyn alnan kodlar: {count}
+Ulanylýan kodlar: {count}
+Entek döredilmedik kodlar: {count}
+Wersiýa {number}
+Hasap-faktura: {reference}
+Satyn alnan senesi: {day}
+Döredilen kodlar: {count}
+Ulanylan kodlar: {count}
+Yzyna alnan kodlar: {count}
+Häzir näçe kod döredilsin?
+Olary az-azdan döredip bilersiňiz: häzir bir synp, galany soň. Bir gezekde {max} sanydan köp däl. Kodlar döredilen badyna, bir gezek görkezilýär.
+Kodlary döretmek
+Kodlar döredilýär…
+Bu sargydyň ähli kodlary döredildi.
+Täze kodlar
+Bu kodlar diňe şu bir gezek görkezilýär.
+Her koduň diňe barmak yzy saklanýar, şonuň üçin ony hiç kim täzeden okap bilmez, bu saýty ýöredýänler hem. Bu sahypadan çykmazdan öň olary çap ediň, göçüriň ýa-da ýazyp alyň.
+Ýitirilen kody täzeden görkezip hem, täzeden döredip hem bolmaýar. Tapan adam ulanyp bilmez ýaly ony aşakdaky sanawda yzyna alyň we bize ýazyň.
+Bu kodlar gizlenýänçä bu sahypada başga hiç zat edip bolmaýar, aşakdaky sanlar we sanaw bolsa olary entek hasaba almaýar.
+Hemmesini göçürmek
+Göçürildi
+Kodlary göçürip bolmady. Olary saýlap, el bilen göçüriň.
+Bu sahypany çap etmek
+Olary saklap goýdum. Gizlemek.
+Her kod bir gezek işleýär. Onuň soňky dört nyşany şu sahypada galýar, şonuň üçin kimdir biri {tail} bilen gutarýan kod barada soranda ony aşakdaky sanawdan tapyp bilersiňiz.
+Şu wagta çenli döredilen kodlar
+Entek ulanylmadyk
+Ulanylan
+Yzyna alnan
+Ulanylandan soň yzyna alnan
+Döredilen wagty: {when}
+Ulanylan wagty: {when}
+Yzyna alynmagynyň sebäbi:
+Bu kody yzyna almak
+Bu kod näme üçin yzyna alynýar?
+Kod işlemesini bes eder. Başga hiç zat üýtgemeýär.
+Bu kod ulanyldy. Ony yzyna almak kursy ony ulanan okuwçydan alýar. Okuwçynyň eýýäm eden işi saklanýar.
+Sebäp saklanýar we şu sahypada görkezilýär. Yzyna alnan koduň öwezi berilmeýär: onuň ýerine täze kod döredilmeýär.
+Yzyna almak
+Ýatyrmak
+Kod yzyna alyndy.
+Kod yzyna alyndy, ony ulanan okuwçy bolsa kursy mundan beýläk açyp bilmez.
+Bu kod öň eýýäm yzyna alnypdy. Hiç zat üýtgemedi.
+Mekdep kodlary nähili satyn alýar
+Bu saýtda hiç hili töleg alynmaýar. Mekdep bank geçirimi bilen ýa-da hasap-faktura boýunça töleýär, işgärlerimiziň biri bolsa sargydy hasap-fakturanyň belgisi bilen şu ýere ýazyp goýýar. Bu sahypadaky hiç zat hiç kimden pul almaýar we bu ýerdäki hiç zat puly yzyna gaýtaryp bilmez.
+Kod satyn almak üçin {address} salgysyna ýazyň we haýsy kurs, näçe okuwçy we mekdebiň nähili töleýändigini aýdyň. Sargyt ýazylandan soň ol şu sahypada görkezilýär.
+Siz hasapdan çykdyňyz. Giriň we gaýtadan synanyşyň.
+Muny diňe şu edaranyň administratory edip biler. Hiç zat üýtgemedi.
+Mekdep kodlary häzir öçürilen. Hiç zat üýtgemedi.
+Ol sargyt tapylmady. Hiç bir kod döredilmedi.
+Ol kod tapylmady. Hiç zat üýtgemedi.
+Bu sargytda döretmek üçin şonça kod galmady. Hiç bir kod döredilmedi. Ýokardaky sana serediň we gaýtadan synanyşyň.
+{min} bilen {max} aralygyndaky bitin san ýazyň.
+Sebäbini ýazyň. Sebäp kod bilen bile saklanýar.
+Muny edip bolmady. Hiç zat üýtgemedi.
+Kodlaryň döredilendigini ýa-da döredilmändigini bilmeýäris. Gaýtadan synanyşmazdan öň şu sahypadaky sanawa serediň. Eger onda size hiç haçan görkezilmedik kodlar bar bolsa, olar döredildi we olary görkezip bolmaýar: olary yzyna alyň we bize ýazyň.
+Koduň yzyna alnandygyny tassyklap bilmedik. Gaýtadan synanyşmazdan öň şu sahypadaky sanawa serediň.
+### ta
+ஒரு குறியீடு என்பது ஒரு பாடநெறியின் ஒரு பதிப்புக்கு ஒரு கற்பவர். பள்ளி குறிப்பிட்ட எண்ணிக்கையில் குறியீடுகளை வாங்குகிறது, அவற்றை இந்தப் பக்கத்தில் உருவாக்குகிறது, ஒவ்வொரு கற்பவருக்கும் ஒன்றைக் கொடுக்கிறது; குறியீட்டைப் பயன்படுத்துபவருக்குப் பாடநெறி கிடைக்கும். தன் குறியீடுகளில் எவை எப்போது பயன்படுத்தப்பட்டன என்பதைப் பள்ளி பார்க்கிறது. கற்பவரோ எந்தப் பெயருமோ அதற்கு ஒருபோதும் காட்டப்படாது. ஒவ்வொரு குறியீடும் யாருக்குக் கொடுக்கப்பட்டது என்பதைக் குறித்து வைத்திருக்கும் பள்ளி, யாருடைய குறியீடு பயன்படுத்தப்பட்டது என்பதை அறிய முடியும்.
+உங்கள் நிறுவனம் இன்னும் எந்தக் குறியீட்டையும் வாங்கவில்லை. வாங்கியதும், ஆர்டர் இங்கே பட்டியலிடப்படும்; குறியீடுகளை இந்தப் பக்கத்தில் நீங்கள் உருவாக்குவீர்கள்.
+வாங்கிய குறியீடுகள்: {count}
+பயன்பாட்டில் உள்ள குறியீடுகள்: {count}
+இன்னும் உருவாக்க வேண்டிய குறியீடுகள்: {count}
+பதிப்பு {number}
+விலைப்பட்டியல்: {reference}
+வாங்கிய தேதி: {day}
+உருவாக்கிய குறியீடுகள்: {count}
+பயன்படுத்தப்பட்ட குறியீடுகள்: {count}
+திரும்பப் பெறப்பட்ட குறியீடுகள்: {count}
+இப்போது எத்தனை குறியீடுகளை உருவாக்க வேண்டும்?
+அவற்றைச் சிறிது சிறிதாக உருவாக்கலாம்: இப்போது ஒரு வகுப்பு, மீதி பின்னர். ஒரு முறையில் {max} க்கு மேல் இல்லை. குறியீடுகள் உருவாக்கப்பட்டவுடன், ஒரு முறை மட்டுமே காட்டப்படும்.
+குறியீடுகளை உருவாக்கு
+குறியீடுகள் உருவாக்கப்படுகின்றன…
+இந்த ஆர்டரின் எல்லாக் குறியீடுகளும் உருவாக்கப்பட்டுவிட்டன.
+புதிய குறியீடுகள்
+இந்தக் குறியீடுகள் இந்த ஒரு முறை மட்டுமே காட்டப்படுகின்றன.
+ஒவ்வொரு குறியீட்டின் கைரேகை மட்டுமே வைக்கப்படுகிறது, எனவே யாராலும் அதை மீண்டும் படிக்க முடியாது, இந்தத் தளத்தை நடத்துபவர்களாலும் முடியாது. இந்தப் பக்கத்தை விட்டு வெளியேறும் முன் அவற்றை அச்சிடுங்கள், நகலெடுங்கள் அல்லது எழுதி வையுங்கள்.
+தொலைந்த குறியீட்டை மீண்டும் காட்டவும் முடியாது, மீண்டும் உருவாக்கவும் முடியாது. அதைக் கண்டெடுப்பவர் பயன்படுத்த முடியாதபடி கீழே உள்ள பட்டியலில் அதைத் திரும்பப் பெறுங்கள், எங்களுக்கு எழுதுங்கள்.
+இந்தக் குறியீடுகள் மறைக்கப்படும் வரை இந்தப் பக்கத்தில் வேறு எதுவும் செய்ய முடியாது; கீழே உள்ள எண்களும் பட்டியலும் இவற்றை இன்னும் கணக்கில் சேர்க்கவில்லை.
+எல்லாவற்றையும் நகலெடு
+நகலெடுக்கப்பட்டது
+குறியீடுகளை நகலெடுக்க முடியவில்லை. அவற்றைத் தேர்ந்தெடுத்துக் கையால் நகலெடுங்கள்.
+இந்தப் பக்கத்தை அச்சிடு
+அவற்றை வைத்துக்கொண்டேன். மறைத்துவிடு.
+ஒவ்வொரு குறியீடும் ஒரு முறை மட்டுமே வேலை செய்யும். அதன் கடைசி நான்கு எழுத்துகள் இந்தப் பக்கத்தில் இருக்கும்; எனவே {tail} என முடியும் குறியீட்டைப் பற்றி யாராவது கேட்டால், கீழே உள்ள பட்டியலில் அதைக் கண்டுபிடிக்கலாம்.
+இதுவரை உருவாக்கிய குறியீடுகள்
+இன்னும் பயன்படுத்தப்படவில்லை
+பயன்படுத்தப்பட்டது
+திரும்பப் பெறப்பட்டது
+பயன்படுத்தப்பட்ட பின் திரும்பப் பெறப்பட்டது
+உருவாக்கப்பட்ட நேரம்: {when}
+பயன்படுத்தப்பட்ட நேரம்: {when}
+திரும்பப் பெற்றதற்கான காரணம்:
+இந்தக் குறியீட்டைத் திரும்பப் பெறு
+இந்தக் குறியீடு ஏன் திரும்பப் பெறப்படுகிறது?
+குறியீடு வேலை செய்வதை நிறுத்தும். வேறு எதுவும் மாறாது.
+இந்தக் குறியீடு பயன்படுத்தப்பட்டுவிட்டது. அதைத் திரும்பப் பெற்றால், அதைப் பயன்படுத்திய கற்பவரிடமிருந்து பாடநெறி எடுக்கப்படும். அவர் ஏற்கெனவே செய்த வேலை வைத்திருக்கப்படும்.
+காரணம் வைக்கப்பட்டு இந்தப் பக்கத்தில் காட்டப்படும். திரும்பப் பெறப்பட்ட குறியீட்டுக்கு மாற்று இல்லை: அதன் இடத்தில் புதிய குறியீடு உருவாக்கப்படாது.
+திரும்பப் பெறு
+ரத்து செய்
+குறியீடு திரும்பப் பெறப்பட்டது.
+குறியீடு திரும்பப் பெறப்பட்டது; அதைப் பயன்படுத்திய கற்பவரால் இனி பாடநெறியைத் திறக்க முடியாது.
+இந்தக் குறியீடு முன்பே திரும்பப் பெறப்பட்டிருந்தது. எதுவும் மாற்றப்படவில்லை.
+பள்ளி குறியீடுகளை எப்படி வாங்குகிறது
+இந்தத் தளத்தில் எந்தக் கட்டணமும் பெறப்படுவதில்லை. பள்ளி வங்கிப் பரிமாற்றம் மூலமோ விலைப்பட்டியலின் பேரிலோ செலுத்துகிறது; எங்கள் பணியாளர்களில் ஒருவர் அந்த ஆர்டரை விலைப்பட்டியலின் குறிப்பு எண்ணுடன் இங்கே பதிவு செய்கிறார். இந்தப் பக்கத்தில் உள்ள எதுவும் யாரிடமும் பணம் வசூலிக்காது; இங்குள்ள எதுவும் பணத்தைத் திருப்பித் தர முடியாது.
+குறியீடுகளை வாங்க, {address} முகவரிக்கு எழுதி, எந்தப் பாடநெறி, எத்தனை கற்பவர்கள், பள்ளி எப்படிச் செலுத்தும் என்பதைச் சொல்லுங்கள். ஆர்டர் பதிவு செய்யப்பட்டதும், அது இந்தப் பக்கத்தில் பட்டியலிடப்படும்.
+நீங்கள் வெளியேறியுள்ளீர்கள். உள்நுழைந்து மீண்டும் முயலுங்கள்.
+இந்த நிறுவனத்தின் நிர்வாகி மட்டுமே அதைச் செய்ய முடியும். எதுவும் மாற்றப்படவில்லை.
+பள்ளிகளின் குறியீடுகள் இப்போது நிறுத்தப்பட்டுள்ளன. எதுவும் மாற்றப்படவில்லை.
+அந்த ஆர்டர் கிடைக்கவில்லை. எந்தக் குறியீடும் உருவாக்கப்படவில்லை.
+அந்தக் குறியீடு கிடைக்கவில்லை. எதுவும் மாற்றப்படவில்லை.
+இந்த ஆர்டரில் உருவாக்க அத்தனை குறியீடுகள் மீதம் இல்லை. எந்தக் குறியீடும் உருவாக்கப்படவில்லை. மேலே உள்ள எண்ணைப் பார்த்து மீண்டும் முயலவும்.
+{min} முதல் {max} வரையிலான முழு எண்ணை உள்ளிடுங்கள்.
+காரணத்தை எழுதுங்கள். காரணம் குறியீட்டுடன் வைக்கப்படும்.
+அதைச் செய்ய முடியவில்லை. எதுவும் மாற்றப்படவில்லை.
+குறியீடுகள் உருவாக்கப்பட்டனவா என்பது எங்களுக்குத் தெரியவில்லை. மீண்டும் முயல்வதற்கு முன் இந்தப் பக்கத்தில் உள்ள பட்டியலைப் பாருங்கள். உங்களுக்கு ஒருபோதும் காட்டப்படாத குறியீடுகள் அதில் இருந்தால், அவை உருவாக்கப்பட்டுவிட்டன, அவற்றைக் காட்ட முடியாது: அவற்றைத் திரும்பப் பெற்று எங்களுக்கு எழுதுங்கள்.
+குறியீடு திரும்பப் பெறப்பட்டதா என்பதை எங்களால் உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயல்வதற்கு முன் இந்தப் பக்கத்தில் உள்ள பட்டியலைப் பாருங்கள்.
+### ne
+एउटा कोड भनेको एउटा कोर्सको एउटा संस्करणका लागि एक जना सिकारु हो। विद्यालयले केही सङ्ख्यामा कोड किन्छ, तिनलाई यही पृष्ठमा बनाउँछ र हरेक सिकारुलाई एउटा दिन्छ; जसले कोड प्रयोग गर्छ उसले कोर्स पाउँछ। विद्यालयले आफ्ना कुन कोड कहिले प्रयोग भए भनेर देख्छ। त्यसलाई सिकारु वा कुनै नाम कहिल्यै देखाइँदैन। कुन कोड कसलाई दिइएको थियो भनेर टिपेर राखेको विद्यालयले कसको कोड प्रयोग भयो भनेर थाहा पाउन सक्छ।
+तपाईंको संस्थाले अहिलेसम्म कुनै कोड किनेको छैन। किनेपछि अर्डर यहाँ सूचीमा देखिन्छ र तपाईंले कोडहरू यही पृष्ठमा बनाउनुहुन्छ।
+किनिएका कोड: {count}
+प्रयोगमा रहेका कोड: {count}
+अझै बनाउन बाँकी कोड: {count}
+संस्करण {number}
+बीजक: {reference}
+किनेको मिति: {day}
+बनाइएका कोड: {count}
+प्रयोग भएका कोड: {count}
+फिर्ता लिइएका कोड: {count}
+अहिले कति वटा कोड बनाउने?
+तपाईंले तिनलाई थोरै-थोरै गरेर बनाउन सक्नुहुन्छ: अहिले एउटा कक्षा, बाँकी पछि। एक पटकमा {max} भन्दा बढी होइन। कोडहरू बन्नेबित्तिकै, एक पटक मात्र देखाइन्छन्।
+कोड बनाउनुहोस्
+कोड बनाइँदै छन्…
+यो अर्डरका सबै कोड बनाइसकिएका छन्।
+नयाँ कोडहरू
+यी कोडहरू यही एक पटक मात्र देखाइँदै छन्।
+हरेक कोडको छाप मात्र राखिन्छ, त्यसैले कसैले पनि त्यसलाई फेरि पढ्न सक्दैन, यो साइट चलाउनेहरूले पनि। यो पृष्ठ छोड्नुअघि तिनलाई प्रिन्ट गर्नुहोस्, प्रतिलिपि गर्नुहोस् वा टिप्नुहोस्।
+हराएको कोड फेरि देखाउन पनि सकिँदैन, फेरि बनाउन पनि सकिँदैन। भेट्टाउनेले प्रयोग गर्न नसकोस् भनेर त्यसलाई तलको सूचीमा फिर्ता लिनुहोस्, र हामीलाई लेख्नुहोस्।
+यी कोडहरू नलुकाइएसम्म यो पृष्ठमा अरू केही गर्न सकिँदैन, र तलका सङ्ख्या र सूचीले यिनलाई अझै गनेका छैनन्।
+सबै प्रतिलिपि गर्नुहोस्
+प्रतिलिपि भयो
+कोडहरू प्रतिलिपि गर्न सकिएन। तिनलाई छानेर हातैले प्रतिलिपि गर्नुहोस्।
+यो पृष्ठ प्रिन्ट गर्नुहोस्
+मैले यिनलाई राखिसकेँ। लुकाउनुहोस्।
+हरेक कोडले एक पटक मात्र काम गर्छ। त्यसका अन्तिम चार अक्षर यो पृष्ठमा रहन्छन्, त्यसैले कसैले {tail} मा टुङ्गिने कोडबारे सोध्यो भने तपाईंले त्यसलाई तलको सूचीमा भेट्टाउन सक्नुहुन्छ।
+अहिलेसम्म बनाइएका कोड
+अझै प्रयोग भएको छैन
+प्रयोग भइसकेको
+फिर्ता लिइएको
+प्रयोग भएपछि फिर्ता लिइएको
+बनाइएको समय: {when}
+प्रयोग भएको समय: {when}
+फिर्ता लिनुको कारण:
+यो कोड फिर्ता लिनुहोस्
+यो कोड किन फिर्ता लिइँदै छ?
+कोडले काम गर्न छोड्नेछ। अरू केही परिवर्तन हुँदैन।
+यो कोड प्रयोग भइसकेको छ। यसलाई फिर्ता लिँदा यसलाई प्रयोग गर्ने सिकारुबाट कोर्स हटाइन्छ। उसले गरिसकेको काम राखिन्छ।
+कारण राखिन्छ र यो पृष्ठमा देखाइन्छ। फिर्ता लिइएको कोडको सट्टा अर्को दिइँदैन: त्यसको ठाउँमा नयाँ कोड बनाइँदैन।
+फिर्ता लिनुहोस्
+रद्द गर्नुहोस्
+कोड फिर्ता लिइयो।
+कोड फिर्ता लिइयो, र यसलाई प्रयोग गर्ने सिकारुले अब कोर्स खोल्न सक्दैन।
+यो कोड पहिले नै फिर्ता लिइसकिएको थियो। केही पनि परिवर्तन भएन।
+विद्यालयले कोड कसरी किन्छ
+यो साइटमा कुनै भुक्तानी लिइँदैन। विद्यालयले बैंक ट्रान्सफरबाट वा बीजकअनुसार तिर्छ, र हाम्रा कर्मचारीमध्ये एक जनाले अर्डरलाई बीजकको सन्दर्भसहित यहाँ दर्ता गर्छन्। यो पृष्ठको कुनै पनि कुराले कसैबाट पैसा लिँदैन, र यहाँको कुनै पनि कुराले पैसा फिर्ता गर्न सक्दैन।
+कोड किन्न {address} मा लेख्नुहोस् र कुन कोर्स, कति जना सिकारु र विद्यालयले कसरी तिर्छ भनेर भन्नुहोस्। अर्डर दर्ता भएपछि त्यो यही पृष्ठमा सूचीमा देखिन्छ।
+तपाईं साइन आउट हुनुहुन्छ। साइन इन गरेर फेरि प्रयास गर्नुहोस्।
+यो यस संस्थाको प्रशासकले मात्र गर्न सक्छ। केही पनि परिवर्तन भएन।
+विद्यालयका कोडहरू अहिले बन्द छन्। केही पनि परिवर्तन भएन।
+त्यो अर्डर भेटिएन। कुनै कोड बनाइएन।
+त्यो कोड भेटिएन। केही पनि परिवर्तन भएन।
+यो अर्डरमा बनाउनका लागि त्यति धेरै कोड बाँकी छैनन्। कुनै कोड बनाइएन। माथिको सङ्ख्या हेरेर फेरि प्रयास गर्नुहोस्।
+{min} देखि {max} सम्मको पूर्ण सङ्ख्या लेख्नुहोस्।
+कारण लेख्नुहोस्। कारण कोडसँगै राखिन्छ।
+त्यो गर्न सकिएन। केही पनि परिवर्तन भएन।
+कोडहरू बने कि बनेनन् भन्ने हामीलाई थाहा छैन। फेरि प्रयास गर्नुअघि यो पृष्ठको सूची हेर्नुहोस्। त्यसमा तपाईंलाई कहिल्यै नदेखाइएका कोड छन् भने, ती बनिसकेका छन् र देखाउन सकिँदैन: तिनलाई फिर्ता लिनुहोस् र हामीलाई लेख्नुहोस्।
+कोड फिर्ता लिइएको हामीले पुष्टि गर्न सकेनौँ। फेरि प्रयास गर्नुअघि यो पृष्ठको सूची हेर्नुहोस्।

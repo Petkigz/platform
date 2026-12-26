@@ -1,0 +1,59 @@
+# One-time, guarded application of migration 380 to the AyahSpring test project.
+# This is intentionally commit-message gated and requires approval in the
+# ayahspring-test-migration-apply GitHub environment before the DB secrets are
+# released. Configure required reviewers there; an environment name alone is
+# not an approval rule. Never use this workflow for production.
+name: Apply Supabase test migration 380
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+permissions:
+  contents: read
+concurrency:
+  group: ayahspring-supabase-test-migration-380
+  cancel-in-progress: false
+jobs:
+  apply-380:
+    if: >-
+      github.repository == 'Petkigz/platform' && github.ref == 'refs/heads/arena/4f30fd1d-platform' && startsWith(github.event.head_commit.message, 'test: apply ayahspring test migration 380')
+    runs-on: ubuntu-latest
+    environment: ayahspring-test-migration-apply
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Confirm the checked-out commit and reviewed local chain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          count=$(find supabase/migrations -maxdepth 1 -type f -name '*.sql' | wc -l)
+          test "$count" -eq 380
+          latest=$(find supabase/migrations -maxdepth 1 -type f -name '*.sql' | sort | tail -n 1)
+          test "$latest" = 'supabase/migrations/20261281173000_subscription_learner_removal.sql'
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+      # Run all local checks before exposing the database secrets to a process.
+      - name: Install reviewed dependencies and Supabase CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/ayahspring-cli" --no-save --no-audit --no-fund supabase@3.1.0
+          test "$("$RUNNER_TEMP/ayahspring-cli/node_modules/.bin/supabase" --version)" = '3.1.0'
+      - name: Rehearse the exact chain and stop-condition tests locally
+        run: node --test scripts/hosted-migration-380.test.mjs
+      - name: Generate the tested database privilege reference
+        run: node scripts/api-role-privileges.mjs --write "$RUNNER_TEMP/expected-privileges.json"
+      - name: Preflight, rehearse, apply exactly migration 380, and verify
+        run: node scripts/hosted-migration-380.mjs
+        env:
+          SUPABASE_CLI_BIN: ${{ runner.temp }}/ayahspring-cli/node_modules/.bin/supabase
+          AYAHSPRING_EXPECTED_PRIVILEGES: ${{ runner.temp }}/expected-privileges.json
+          AYAHSPRING_TEST_DATABASE_URL: ${{ secrets.AYAHSPRING_TEST_DATABASE_URL }}
+          AYAHSPRING_TEST_DATABASE_PASSWORD: ${{ secrets.AYAHSPRING_TEST_DATABASE_PASSWORD }}
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_MIGRATION_380_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_380_READY }}

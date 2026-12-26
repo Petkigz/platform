@@ -1,0 +1,32 @@
+node_modules/
+.expo/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+*.log
+.DS_Store
+
+# Next.js and OpenNext
+web/.next/
+web/.open-next/
+web/.wrangler/
+web/.next-smoke-*/
+web/tsconfig.smoke-*.json
+web/next-env.d.ts
+web/.env.local
+.env.local
+
+# Generated, versioned offline saved-lessons assets; built before Next dev/build.
+web/public/offline-downloads.js
+web/public/sw.js
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Working folders of the translation units: drafts and screenshots.
+# The record is web/src/lib/i18n/messages; these were never committed.
+tmp-words/
+tmp-shots/
+.cache/

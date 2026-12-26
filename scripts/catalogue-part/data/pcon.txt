@@ -1,0 +1,2700 @@
+### ar
+الإدارة
+الهيئات العلمية
+تبتّ هيئة من العلماء في مسألة لا ينبغي أن يحسمها مراجع واحد. المالك يُنشئ الهيئة ويحدد نصابها؛ والطاقم يفتح قضية على إصدار غير منشور من دورة؛ والأعضاء يصوّتون؛ ويسجّل القرارَ رئيسُ الهيئة أو فريق الحوكمة أو المالك.
+الهيئات: {count}
+المنعقدة: {count}
+القضايا المنتظِرة: {count}
+النشر ينتظر قرار هيئة.
+النشر لا ينتظر قرار هيئة حتى الآن.
+يمكنك قراءة هذه الصفحة وفتح قضية وتسجيل قرار. المالك وحده يُنشئ الهيئة ويمنح أعضاءها مقاعدهم ويعقدها ويحلّها.
+لا تُعدّ القضية موافَقًا عليها إلا إذا اكتمل نصاب الهيئة وكان المصوّتون بالموافقة أكثر من المصوّتين بالرفض. وما دام النشر لا ينتظر هيئة فلا شيء من هذا يؤخّر نشرًا: يمكن استعمال الهيئة قبل أن تصير لازمة. انتظار النشر من عدمه يُحدَّد في صفحة الضوابط، مع سبب مكتوب.
+الضوابط
+تعذّرت قراءة الهيئات الآن. لم يتغيّر شيء. حاول مرة أخرى بعد قليل.
+لم تُنشأ أي هيئة.
+إنشاء هيئة
+تختص الهيئة بمادة واحدة، أو بكل المواد إن لم تُختر مادة. النصاب هو عدد الأعضاء الذين يجب أن يصوّتوا قبل أن يُسجَّل قرار. تحديده لك، ولا يُقترح أي عدد.
+اسم الهيئة
+ما الذي تبتّ فيه، في جملة (اختياري)
+المادة
+كل المواد
+النصاب: كم عضوًا يجب أن يصوّت
+أنشئ الهيئة
+جارٍ العمل…
+أُنشئت الهيئة ولم تُعقد بعد. امنح أعضاءها مقاعدهم ثم اعقدها.
+منعقدة
+غير منعقدة
+منحلّة
+النصاب: {count}
+أصحاب المقاعد: {count}
+رئيس
+عضو
+تنحّى
+أُزيل
+أزِله من الهيئة
+كيف يذكر السجلّ خروجه
+السبب، ويُحفظ في السجلّ
+إلغاء
+لم يعد لهذا العضو مقعد.
+منح مقعد لعضو
+اختر مراجعًا…
+يُمنح المقعد بصفة
+امنح المقعد
+مُنح المقعد. اعقد الهيئة حين يصير أصحاب المقاعد كافين.
+لا يمكن منح مقعد لأحد الآن: لم يبقَ بلا مقعد مراجع جرى التحقق منه وعُيّن في الهيئات العلمية.
+لا يُمنح المقعد إلا لمراجع جرى التحقق منه وعيّنه المالك في الهيئات العلمية. المالك يجري التعيين في صفحة الأدوار، وفريق الحوكمة يتحقق من المراجع في سجلّ المراجعين.
+الأدوار والتعيينات
+سجلّ المراجعين
+اعقد الهيئة
+الهيئة منعقدة. يمكن فتح القضايا والإدلاء بالأصوات.
+ارفع انعقاد الهيئة
+لم تعد الهيئة منعقدة. لا يمكن التصويت على شيء ولا البتّ فيه حتى تُعقد من جديد.
+حُلَّ الهيئة
+الهيئة المنحلّة لا تُعقد من جديد، ولا يُمنح أحد مقعدًا فيها. وتبقى قضاياها في السجلّ.
+حُلّت الهيئة. وتبقى قضاياها في السجلّ.
+القضايا
+لم تُفتح أي قضية لهذه الهيئة.
+الإصدار {number}
+مسودة
+مقدَّمة للمراجعة
+موافَق عليها، غير منشورة
+منشورة
+مسحوبة
+رُفضت
+بانتظار قرار
+تمت الموافقة
+رُفضت
+سُحبت
+اكتمل النصاب. الأصوات المدلى بها: {cast}. المطلوب: {quorum}
+بانتظار اكتمال النصاب. الأصوات المدلى بها: {cast}. المطلوب: {quorum}
+الأصوات حتى الآن. موافقة: {approve}. رفض: {reject}. امتناع: {abstain}
+سجّل القرار
+قرار الهيئة
+ما الذي تقرّر، في جملة
+سُجّل القرار.
+فتح قضية على إصدار
+اختر إصدارًا من دورة…
+افتح القضية
+فُتحت القضية. يستطيع أصحاب المقاعد التصويت عليها الآن.
+لا يوجد إصدار غير منشور بانتظار قضية.
+المالك وحده يُنشئ الهيئة، ويمنح العضو مقعدًا أو يزيله، ويعقد الهيئة أو يرفع انعقادها أو يحلّها. ولفريق الحوكمة أن يفتح قضية ويسجّل قرارًا. لم يتغيّر شيء.
+لقد سُجّل خروجك. سجّل الدخول وحاول مرة أخرى.
+أعطِ الهيئة اسمًا لا يقل عن {min} أحرف.
+النصاب عدد صحيح من الأعضاء، من {min} إلى {max}.
+لم يعد ذلك موجودًا: الهيئة أو الشخص أو الإصدار أو القضية. لم يتغيّر شيء.
+هذه الهيئة منحلّة. لم يتغيّر شيء.
+لهذا الشخص مقعد في هذه الهيئة من قبل.
+اكتب السبب، في ما لا يقل عن {min} أحرف. يُحفظ في السجلّ.
+لم يعد لهذا الشخص مقعد في هذه الهيئة.
+إزالة هذا العضو تترك هيئة منعقدة بأعضاء أقل من نصابها، فلا تستطيع أن تقرّر شيئًا. ارفع انعقاد الهيئة أولًا ثم أزِل العضو.
+أصحاب المقاعد أقل من النصاب. امنح مقاعد بعدد النصاب على الأقل ثم اعقد الهيئة.
+ما زالت لهذه الهيئة قضايا منتظِرة. سجّل قرارًا في كل منها قبل حلّها.
+هذه الهيئة غير منعقدة. لا تُفتح قضية ولا يُصوَّت عليها ولا يُبتّ فيها إلا والهيئة منعقدة، والمالك وحده يعقدها.
+هذا الإصدار منشور أو مسحوب من قبل. الهيئة تقرّر قبل النشر لا بعده.
+لهذا الإصدار قضية منتظِرة لدى هيئة من قبل.
+هذه القضية حُسمت من قبل.
+اكتب ما قرّرته الهيئة، في ما لا يقل عن {min} أحرف. القرار الذي لا يستطيع أحد قراءته ليس سجلًّا.
+لم يكتمل نصاب الهيئة. لا يُسجَّل قرار حتى يصوّت عدد كافٍ من الأعضاء.
+هذا القرار يخالف الأصوات. اقرأ العدّ في القضية قبل أن تقرّر.
+تعذّر تنفيذ ذلك. لم يتغيّر شيء.
+لم نتمكّن من التأكّد من تنفيذ ذلك. افتح هذه الصفحة من جديد لترى.
+### ur
+انتظامیہ
+علمی بورڈز
+علما کا بورڈ اس سوال کا فیصلہ کرتا ہے جسے ایک اکیلے جائزہ لینے والے کو طے نہیں کرنا چاہیے۔ مالک بورڈ بناتا ہے اور اس کا کورم طے کرتا ہے؛ عملہ کسی کورس کے غیر شائع شدہ ورژن پر معاملہ کھولتا ہے؛ ارکان ووٹ دیتے ہیں؛ صدر، گورننس ٹیم یا مالک فیصلہ درج کرتا ہے۔
+بورڈ: {count}
+اجلاس جاری: {count}
+منتظر معاملات: {count}
+اشاعت بورڈ کے فیصلے کا انتظار کرتی ہے۔
+اشاعت ابھی بورڈ کے فیصلے کا انتظار نہیں کرتی۔
+آپ یہ صفحہ پڑھ سکتے ہیں، معاملہ کھول سکتے ہیں اور فیصلہ درج کر سکتے ہیں۔ بورڈ صرف مالک بناتا ہے، اس کے ارکان کو نشست دیتا ہے، اس کا اجلاس بلاتا ہے اور اسے تحلیل کرتا ہے۔
+معاملہ تبھی منظور ہوتا ہے جب بورڈ کا کورم پورا ہو اور منظوری کے ووٹ نامنظوری کے ووٹوں سے زیادہ ہوں۔ جب تک اشاعت بورڈ کا انتظار نہیں کرتی، ان میں سے کوئی چیز کسی اشاعت کو نہیں روکتی: بورڈ کو لازمی ہونے سے پہلے بھی استعمال کیا جا سکتا ہے۔ اشاعت انتظار کرے یا نہیں، یہ ضوابط کے صفحے پر تحریری وجہ کے ساتھ طے ہوتا ہے۔
+ضوابط
+بورڈ ابھی پڑھے نہیں جا سکے۔ کچھ نہیں بدلا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔
+کوئی بورڈ نہیں بنایا گیا۔
+بورڈ بنائیں
+بورڈ ایک مضمون کا ہوتا ہے، یا کوئی مضمون نہ چنا جائے تو ہر مضمون کا۔ کورم ان ارکان کی تعداد ہے جن کا ووٹ دینا فیصلہ درج ہونے سے پہلے ضروری ہے۔ یہ تعداد آپ طے کرتے ہیں؛ کوئی عدد تجویز نہیں کیا جاتا۔
+بورڈ کا نام
+یہ کس بات کا فیصلہ کرتا ہے، ایک جملے میں (اختیاری)
+مضمون
+ہر مضمون
+کورم: کتنے ارکان کا ووٹ دینا ضروری ہے
+بورڈ بنائیں
+کام جاری ہے…
+بورڈ بن گیا ہے اور اس کا اجلاس ابھی نہیں بلایا گیا۔ اس کے ارکان کو نشست دیں، پھر اجلاس بلائیں۔
+اجلاس جاری
+اجلاس نہیں بلایا گیا
+تحلیل شدہ
+کورم: {count}
+نشست رکھنے والے ارکان: {count}
+صدر
+رکن
+دستبردار ہوئے
+ہٹائے گئے
+بورڈ سے ہٹائیں
+ریکارڈ میں ان کا جانا کیسے لکھا جائے
+وجہ، جو ریکارڈ کے ساتھ رکھی جاتی ہے
+منسوخ
+اس رکن کے پاس اب نشست نہیں۔
+رکن کو نشست دیں
+جائزہ لینے والا چنیں…
+نشست بطور
+نشست دیں
+نشست دے دی گئی۔ کافی ارکان کو نشست مل جائے تو اجلاس بلائیں۔
+ابھی کسی کو نشست نہیں دی جا سکتی: ایسا کوئی جائزہ لینے والا باقی نہیں جس کی جانچ ہو چکی ہو اور جو بورڈ میں مقرر ہو۔
+نشست صرف اس جائزہ لینے والے کو دی جا سکتی ہے جس کی جانچ ہو چکی ہو اور جسے مالک نے بورڈ میں مقرر کیا ہو۔ تقرر مالک کرداروں کے صفحے پر کرتا ہے؛ گورننس ٹیم جائزہ لینے والوں کے رجسٹر پر جانچ کرتی ہے۔
+کردار اور تقرریاں
+جائزہ لینے والوں کا رجسٹر
+اجلاس بلائیں
+بورڈ کا اجلاس جاری ہے۔ معاملات کھولے اور ووٹ ڈالے جا سکتے ہیں۔
+اجلاس ختم کریں
+بورڈ کا اجلاس اب جاری نہیں۔ جب تک اجلاس دوبارہ نہ بلایا جائے کسی چیز پر ووٹ یا فیصلہ نہیں ہو سکتا۔
+بورڈ تحلیل کریں
+تحلیل شدہ بورڈ کا اجلاس دوبارہ نہیں بلایا جا سکتا، اور اس میں کسی کو نشست نہیں دی جا سکتی۔ اس کے معاملات ریکارڈ میں رہتے ہیں۔
+بورڈ تحلیل ہو گیا۔ اس کے معاملات ریکارڈ میں رہتے ہیں۔
+معاملات
+اس بورڈ کے لیے کوئی معاملہ نہیں کھولا گیا۔
+ورژن {number}
+مسودہ
+جائزے کے لیے جمع
+منظور، غیر شائع شدہ
+شائع شدہ
+واپس لیا گیا
+مسترد ہو گیا
+فیصلے کا منتظر
+منظور ہو گیا
+مسترد ہو گیا
+واپس لے لیا گیا
+کورم پورا ہے۔ ڈالے گئے ووٹ: {cast}۔ درکار: {quorum}
+کورم کا انتظار ہے۔ ڈالے گئے ووٹ: {cast}۔ درکار: {quorum}
+اب تک کے ووٹ۔ منظور: {approve}۔ نامنظور: {reject}۔ غیر جانبدار: {abstain}
+فیصلہ درج کریں
+بورڈ کا فیصلہ
+کیا طے ہوا، ایک جملے میں
+فیصلہ درج ہو گیا۔
+کسی ورژن پر معاملہ کھولیں
+کورس کا ورژن چنیں…
+معاملہ کھولیں
+معاملہ کھل گیا۔ نشست رکھنے والے ارکان اب اس پر ووٹ دے سکتے ہیں۔
+کوئی غیر شائع شدہ ورژن معاملے کا منتظر نہیں۔
+بورڈ صرف مالک بناتا ہے، رکن کو نشست دیتا یا ہٹاتا ہے، اور اجلاس بلاتا، ختم کرتا یا بورڈ تحلیل کرتا ہے۔ گورننس ٹیم معاملہ کھول سکتی ہے اور فیصلہ درج کر سکتی ہے۔ کچھ نہیں بدلا۔
+آپ سائن آؤٹ ہیں۔ سائن ان کریں اور دوبارہ کوشش کریں۔
+بورڈ کو کم از کم {min} حروف کا نام دیں۔
+کورم ارکان کی پوری تعداد ہے، {min} سے {max} تک۔
+وہ اب موجود نہیں: بورڈ، شخص، ورژن یا معاملہ۔ کچھ نہیں بدلا۔
+یہ بورڈ تحلیل ہو چکا ہے۔ کچھ نہیں بدلا۔
+اس شخص کے پاس اس بورڈ میں پہلے ہی نشست ہے۔
+وجہ لکھیں، کم از کم {min} حروف میں۔ یہ ریکارڈ کے ساتھ رکھی جاتی ہے۔
+اس شخص کے پاس اب اس بورڈ میں نشست نہیں۔
+اس رکن کو ہٹانے سے جاری اجلاس والے بورڈ کے ارکان کورم سے کم رہ جائیں گے اور وہ کچھ طے نہیں کر سکے گا۔ پہلے اجلاس ختم کریں، پھر رکن کو ہٹائیں۔
+نشست رکھنے والے ارکان کورم سے کم ہیں۔ کم از کم کورم جتنے ارکان کو نشست دیں، پھر اجلاس بلائیں۔
+اس بورڈ کے معاملات ابھی منتظر ہیں۔ تحلیل سے پہلے ہر ایک پر فیصلہ درج کریں۔
+اس بورڈ کا اجلاس نہیں بلایا گیا۔ معاملہ صرف اجلاس کے دوران کھلتا ہے، اس پر ووٹ ہوتا ہے اور فیصلہ ہوتا ہے، اور اجلاس صرف مالک بلاتا ہے۔
+وہ ورژن پہلے ہی شائع ہو چکا ہے یا واپس لیا جا چکا ہے۔ بورڈ اشاعت سے پہلے فیصلہ کرتا ہے، بعد میں نہیں۔
+اس ورژن کا ایک معاملہ پہلے ہی کسی بورڈ کا منتظر ہے۔
+اس معاملے کا فیصلہ پہلے ہی ہو چکا ہے۔
+لکھیں کہ بورڈ نے کیا طے کیا، کم از کم {min} حروف میں۔ جو فیصلہ کوئی پڑھ نہ سکے وہ ریکارڈ نہیں۔
+بورڈ کا کورم پورا نہیں ہوا۔ جب تک کافی ارکان ووٹ نہ دیں فیصلہ درج نہیں ہو سکتا۔
+یہ فیصلہ ووٹوں کے خلاف ہے۔ فیصلہ کرنے سے پہلے معاملے پر گنتی پڑھیں۔
+یہ نہیں ہو سکا۔ کچھ نہیں بدلا۔
+ہم تصدیق نہیں کر سکے کہ یہ ہو گیا۔ دیکھنے کے لیے یہ صفحہ دوبارہ کھولیں۔
+### fa
+مدیریت
+هیئت‌های علمی
+هیئتی از عالمان دربارهٔ پرسشی تصمیم می‌گیرد که یک بازبین نباید به‌تنهایی آن را فیصله دهد. مالک هیئت را ایجاد و حد نصابش را تعیین می‌کند؛ کارکنان برای نسخه‌ای منتشرنشده از یک دوره پرونده باز می‌کنند؛ اعضا رأی می‌دهند؛ رئیس، تیم حاکمیت یا مالک تصمیم را ثبت می‌کند.
+هیئت‌ها: {count}
+تشکیل‌شده: {count}
+پرونده‌های در انتظار: {count}
+انتشار منتظر تصمیم هیئت می‌ماند.
+انتشار هنوز منتظر تصمیم هیئت نمی‌ماند.
+شما می‌توانید این صفحه را بخوانید، پرونده باز کنید و تصمیم ثبت کنید. فقط مالک هیئت را ایجاد می‌کند، به اعضایش کرسی می‌دهد، آن را تشکیل می‌دهد و منحل می‌کند.
+پرونده فقط وقتی تأیید می‌شود که هیئت به حد نصاب رسیده باشد و رأی‌های موافق بیشتر از رأی‌های مخالف باشد. تا وقتی انتشار منتظر هیئت نمی‌ماند، هیچ‌یک از این‌ها انتشاری را عقب نمی‌اندازد: هیئت را می‌توان پیش از الزامی‌شدن به کار گرفت. اینکه انتشار منتظر بماند یا نه در صفحهٔ تنظیم‌های کنترلی، با دلیل نوشته‌شده، تعیین می‌شود.
+تنظیم‌های کنترلی
+هیئت‌ها اکنون خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره تلاش کنید.
+هیچ هیئتی ایجاد نشده است.
+ایجاد هیئت
+هیئت به یک موضوع می‌پردازد، یا اگر موضوعی انتخاب نشود به همهٔ موضوع‌ها. حد نصاب شمار اعضایی است که باید رأی بدهند تا بتوان تصمیمی را ثبت کرد. تعیین آن با شماست؛ هیچ عددی پیشنهاد نمی‌شود.
+نام هیئت
+دربارهٔ چه تصمیم می‌گیرد، در یک جمله (اختیاری)
+موضوع
+همهٔ موضوع‌ها
+حد نصاب: چند عضو باید رأی بدهند
+هیئت را ایجاد کنید
+در حال انجام…
+هیئت ایجاد شد و هنوز تشکیل نشده است. به اعضایش کرسی بدهید، سپس آن را تشکیل دهید.
+تشکیل‌شده
+تشکیل‌نشده
+منحل‌شده
+حد نصاب: {count}
+اعضای دارای کرسی: {count}
+رئیس
+عضو
+کناره‌گیری کرد
+برکنار شد
+برکناری از هیئت
+در سابقه رفتنش چگونه ثبت شود
+دلیل، که در سابقه نگه داشته می‌شود
+لغو
+این عضو دیگر کرسی ندارد.
+دادن کرسی به یک عضو
+بازبینی را انتخاب کنید…
+کرسی در مقام
+کرسی بدهید
+کرسی داده شد. وقتی اعضای کافی کرسی گرفتند هیئت را تشکیل دهید.
+اکنون به کسی نمی‌توان کرسی داد: بازبینی که بررسی شده و به هیئت منصوب شده باشد و کرسی نداشته باشد باقی نمانده است.
+کرسی را فقط به بازبینی می‌توان داد که بررسی شده و مالک او را به هیئت منصوب کرده باشد. مالک انتصاب را در صفحهٔ نقش‌ها انجام می‌دهد؛ تیم حاکمیت بازبین را در فهرست بازبینان بررسی می‌کند.
+نقش‌ها و انتصاب‌ها
+فهرست بازبینان
+هیئت را تشکیل دهید
+هیئت تشکیل شده است. می‌توان پرونده باز کرد و رأی داد.
+هیئت را تعطیل کنید
+هیئت دیگر تشکیل‌شده نیست. تا دوباره تشکیل نشود دربارهٔ هیچ چیز نمی‌توان رأی داد یا تصمیم گرفت.
+هیئت را منحل کنید
+هیئت منحل‌شده را نمی‌توان دوباره تشکیل داد و به کسی در آن کرسی داده نمی‌شود. پرونده‌هایش در سابقه می‌ماند.
+هیئت منحل شد. پرونده‌هایش در سابقه می‌ماند.
+پرونده‌ها
+برای این هیئت هیچ پرونده‌ای باز نشده است.
+نسخهٔ {number}
+پیش‌نویس
+فرستاده‌شده برای بازبینی
+تأییدشده، منتشرنشده
+منتشرشده
+کنارگذاشته
+رد شد
+در انتظار تصمیم
+تأیید شد
+رد شد
+پس گرفته شد
+حد نصاب رسیده است. رأی‌های داده‌شده: {cast}. لازم: {quorum}
+در انتظار حد نصاب. رأی‌های داده‌شده: {cast}. لازم: {quorum}
+رأی‌ها تا اینجا. موافق: {approve}. مخالف: {reject}. ممتنع: {abstain}
+ثبت تصمیم
+تصمیم هیئت
+چه تصمیمی گرفته شد، در یک جمله
+تصمیم ثبت شد.
+باز کردن پرونده برای یک نسخه
+نسخه‌ای از یک دوره را انتخاب کنید…
+پرونده را باز کنید
+پرونده باز شد. اعضای دارای کرسی اکنون می‌توانند به آن رأی بدهند.
+هیچ نسخهٔ منتشرنشده‌ای در انتظار پرونده نیست.
+فقط مالک هیئت را ایجاد می‌کند، به عضو کرسی می‌دهد یا او را برکنار می‌کند، و هیئت را تشکیل می‌دهد، تعطیل یا منحل می‌کند. تیم حاکمیت می‌تواند پرونده باز کند و تصمیم ثبت کند. چیزی تغییر نکرد.
+شما از حساب بیرون آمده‌اید. وارد شوید و دوباره تلاش کنید.
+به هیئت نامی با دست‌کم {min} نویسه بدهید.
+حد نصاب عددی صحیح از اعضاست، از {min} تا {max}.
+آن دیگر وجود ندارد: هیئت، شخص، نسخه یا پرونده. چیزی تغییر نکرد.
+این هیئت منحل شده است. چیزی تغییر نکرد.
+این شخص از پیش در این هیئت کرسی دارد.
+دلیل را بنویسید، با دست‌کم {min} نویسه. در سابقه نگه داشته می‌شود.
+این شخص دیگر در این هیئت کرسی ندارد.
+برکناری این عضو هیئتِ تشکیل‌شده را با اعضایی کمتر از حد نصاب باقی می‌گذارد و هیئت دیگر نمی‌تواند تصمیمی بگیرد. نخست هیئت را تعطیل کنید، سپس عضو را برکنار کنید.
+اعضای دارای کرسی کمتر از حد نصاب‌اند. دست‌کم به اندازهٔ حد نصاب کرسی بدهید، سپس هیئت را تشکیل دهید.
+این هیئت هنوز پرونده‌های در انتظار دارد. پیش از انحلال، برای هر یک تصمیمی ثبت کنید.
+این هیئت تشکیل نشده است. پرونده فقط وقتی باز می‌شود، به رأی گذاشته می‌شود و درباره‌اش تصمیم گرفته می‌شود که هیئت تشکیل شده باشد، و فقط مالک آن را تشکیل می‌دهد.
+آن نسخه پیش‌تر منتشر یا کنار گذاشته شده است. هیئت پیش از انتشار تصمیم می‌گیرد، نه پس از آن.
+آن نسخه از پیش پرونده‌ای در انتظار یک هیئت دارد.
+درباره این پرونده پیش‌تر تصمیم گرفته شده است.
+بنویسید هیئت چه تصمیمی گرفت، با دست‌کم {min} نویسه. تصمیمی که کسی نتواند بخواند سابقه نیست.
+هیئت به حد نصاب نرسیده است. تا اعضای کافی رأی ندهند تصمیمی ثبت نمی‌شود.
+این تصمیم با رأی‌ها ناسازگار است. پیش از تصمیم‌گیری شمارش را در پرونده بخوانید.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+### fa-af
+اداره
+هیئت‌های علمی
+هیئتی از عالمان دربارهٔ پرسشی تصمیم می‌گیرد که یک بازبین نباید به‌تنهایی آن را فیصله کند. مالک هیئت را ایجاد و نصابش را تعیین می‌کند؛ کارمندان برای نسخه‌ای نشرنشده از یک دوره دوسیه باز می‌کنند؛ اعضا رأی می‌دهند؛ رئیس، تیم حکومتداری یا مالک تصمیم را ثبت می‌کند.
+هیئت‌ها: {count}
+دایر شده: {count}
+دوسیه‌های در انتظار: {count}
+نشر منتظر تصمیم هیئت می‌ماند.
+نشر هنوز منتظر تصمیم هیئت نمی‌ماند.
+شما می‌توانید این صفحه را بخوانید، دوسیه باز کنید و تصمیم ثبت کنید. تنها مالک هیئت را ایجاد می‌کند، به اعضایش چوکی می‌دهد، آن را دایر و منحل می‌کند.
+دوسیه تنها وقتی تأیید می‌شود که هیئت به نصاب رسیده باشد و رای‌های موافق بیشتر از رای‌های مخالف باشد. تا وقتی نشر منتظر هیئت نمی‌ماند، هیچ‌یک از این‌ها نشری را معطل نمی‌کند: هیئت را می‌توان پیش از لازمی‌شدن به کار گرفت. اینکه نشر منتظر بماند یا نه در صفحهٔ تنظیم‌های کنترولی، با دلیل نوشته‌شده، تعیین می‌شود.
+تنظیم‌های کنترولی
+هیئت‌ها فعلاً خوانده نشد. چیزی تغییر نکرد. کمی بعد دوباره کوشش کنید.
+هیچ هیئتی ایجاد نشده است.
+ایجاد هیئت
+هیئت به یک مضمون می‌پردازد، یا اگر مضمونی انتخاب نشود به همهٔ مضمون‌ها. نصاب شمار اعضایی است که باید رأی بدهند تا تصمیمی ثبت شده بتواند. تعیین آن با شماست؛ هیچ عددی پیشنهاد نمی‌شود.
+نام هیئت
+دربارهٔ چه تصمیم می‌گیرد، در یک جمله (اختیاری)
+مضمون
+همهٔ مضمون‌ها
+نصاب: چند عضو باید رأی بدهند
+هیئت را ایجاد کنید
+در حال اجرا…
+هیئت ایجاد شد و هنوز دایر نشده است. به اعضایش چوکی بدهید، سپس آن را دایر کنید.
+دایر شده
+دایر نشده
+منحل شده
+نصاب: {count}
+اعضای دارای چوکی: {count}
+رئیس
+عضو
+کناره‌گیری کرد
+برطرف شد
+برطرفی از هیئت
+در سابقه رفتنش چگونه ثبت شود
+دلیل، که در سابقه نگه داشته می‌شود
+لغو
+این عضو دیگر چوکی ندارد.
+دادن چوکی به یک عضو
+بازبینی را انتخاب کنید…
+چوکی به حیث
+چوکی بدهید
+چوکی داده شد. وقتی اعضای کافی چوکی گرفتند هیئت را دایر کنید.
+فعلاً به کسی چوکی داده نمی‌شود: بازبینی که بررسی شده و در هیئت مقرر شده باشد و چوکی نداشته باشد باقی نمانده است.
+چوکی را تنها به بازبینی می‌توان داد که بررسی شده و مالک او را در هیئت مقرر کرده باشد. مالک تقرر را در صفحهٔ نقش‌ها انجام می‌دهد؛ تیم حکومتداری بازبین را در فهرست بازبین‌ها بررسی می‌کند.
+نقش‌ها و تقرری‌ها
+فهرست بازبین‌ها
+هیئت را دایر کنید
+هیئت دایر شده است. می‌توان دوسیه باز کرد و رأی داد.
+هیئت را تعطیل کنید
+هیئت دیگر دایر نیست. تا دوباره دایر نشود دربارهٔ هیچ چیز رأی داده یا تصمیم گرفته نمی‌شود.
+هیئت را منحل کنید
+هیئت منحل شده دوباره دایر شده نمی‌تواند و به کسی در آن چوکی داده نمی‌شود. دوسیه‌هایش در سابقه می‌ماند.
+هیئت منحل شد. دوسیه‌هایش در سابقه می‌ماند.
+دوسیه‌ها
+برای این هیئت هیچ دوسیه‌ای باز نشده است.
+نسخهٔ {number}
+پیش‌نویس
+فرستاده‌شده برای بازبینی
+تأییدشده، نشرنشده
+نشرشده
+کنارگذاشته
+رد شد
+در انتظار تصمیم
+تأیید شد
+رد شد
+پس گرفته شد
+نصاب پوره شده است. رای‌های داده‌شده: {cast}. لازم: {quorum}
+در انتظار نصاب. رای‌های داده‌شده: {cast}. لازم: {quorum}
+رای‌ها تا حال. موافق: {approve}. مخالف: {reject}. ممتنع: {abstain}
+ثبت تصمیم
+تصمیم هیئت
+چه تصمیمی گرفته شد، در یک جمله
+تصمیم ثبت شد.
+باز کردن دوسیه برای یک نسخه
+نسخه‌ای از یک دوره را انتخاب کنید…
+دوسیه را باز کنید
+دوسیه باز شد. اعضای دارای چوکی حالا می‌توانند به آن رأی بدهند.
+هیچ نسخهٔ نشرنشده‌ای در انتظار دوسیه نیست.
+تنها مالک هیئت را ایجاد می‌کند، به عضو چوکی می‌دهد یا او را برطرف می‌کند، و هیئت را دایر، تعطیل یا منحل می‌کند. تیم حکومتداری می‌تواند دوسیه باز کند و تصمیم ثبت کند. چیزی تغییر نکرد.
+شما از حساب بیرون شده‌اید. داخل شوید و دوباره کوشش کنید.
+به هیئت نامی با دست‌کم {min} حرف بدهید.
+نصاب عددی صحیح از اعضاست، از {min} تا {max}.
+آن دیگر وجود ندارد: هیئت، شخص، نسخه یا دوسیه. چیزی تغییر نکرد.
+این هیئت منحل شده است. چیزی تغییر نکرد.
+این شخص از قبل در این هیئت چوکی دارد.
+دلیل را بنویسید، با دست‌کم {min} حرف. در سابقه نگه داشته می‌شود.
+این شخص دیگر در این هیئت چوکی ندارد.
+برطرفی این عضو هیئتِ دایر شده را با اعضایی کمتر از نصاب باقی می‌گذارد و هیئت دیگر تصمیمی گرفته نمی‌تواند. نخست هیئت را تعطیل کنید، سپس عضو را برطرف کنید.
+اعضای دارای چوکی کمتر از نصاب‌اند. دست‌کم به اندازهٔ نصاب چوکی بدهید، سپس هیئت را دایر کنید.
+این هیئت هنوز دوسیه‌های در انتظار دارد. پیش از انحلال، برای هر یک تصمیمی ثبت کنید.
+این هیئت دایر نشده است. دوسیه تنها وقتی باز می‌شود، به رأی گذاشته می‌شود و درباره‌اش تصمیم گرفته می‌شود که هیئت دایر باشد، و تنها مالک آن را دایر می‌کند.
+آن نسخه قبلاً نشر یا کنار گذاشته شده است. هیئت پیش از نشر تصمیم می‌گیرد، نه پس از آن.
+آن نسخه از قبل دوسیه‌ای در انتظار یک هیئت دارد.
+درباره این دوسیه قبلاً تصمیم گرفته شده است.
+بنویسید هیئت چه تصمیمی گرفت، با دست‌کم {min} حرف. تصمیمی که کسی خوانده نتواند سابقه نیست.
+هیئت به نصاب نرسیده است. تا اعضای کافی رأی ندهند تصمیمی ثبت نمی‌شود.
+این تصمیم با رای‌ها ناسازگار است. پیش از تصمیم‌گیری شمارش را در دوسیه بخوانید.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+### tr
+Yönetim
+İlim kurulları
+Âlimlerden oluşan bir kurul, tek bir değerlendiricinin kendi başına çözmemesi gereken bir soruyu karara bağlar. Platformun sahibi kurulu oluşturur ve yeter sayısını belirler; personel bir dersin yayımlanmamış bir sürümü için dosya açar; üyeler oy verir; kararı başkan, yönetişim ekibi veya platformun sahibi kaydeder.
+Kurullar: {count}
+Toplanan: {count}
+Bekleyen dosyalar: {count}
+Yayın, bir kurulun kararını bekler.
+Yayın henüz bir kurulun kararını beklemiyor.
+Bu sayfayı okuyabilir, dosya açabilir ve karar kaydedebilirsiniz. Kurulu yalnızca platformun sahibi oluşturur, üyelerini kurula yerleştirir, kurulu toplar ve dağıtır.
+Bir dosya ancak kurul yeter sayısına ulaştığında ve onay oyları ret oylarından fazla olduğunda onaylanır. Yayın bir kurulu beklemediği sürece bunların hiçbiri bir yayını geciktirmez: kurul, zorunlu olmadan önce de kullanılabilir. Yayının bekleyip beklemeyeceği, denetim ayarları sayfasında yazılı bir gerekçeyle belirlenir.
+Denetim ayarları
+Kurullar şu anda okunamadı. Hiçbir şey değişmedi. Biraz sonra yeniden deneyin.
+Hiçbir kurul oluşturulmadı.
+Kurul oluştur
+Bir kurul tek bir konu alanını, hiçbiri seçilmezse bütün konuları kapsar. Yeter sayı, bir karar kaydedilmeden önce oy vermesi gereken üye sayısıdır. Onu siz belirlersiniz; hiçbir sayı önerilmez.
+Kurulun adı
+Neye karar verir, bir cümleyle (isteğe bağlı)
+Konu alanı
+Bütün konular
+Yeter sayı: kaç üyenin oy vermesi gerekir
+Kurulu oluştur
+Çalışıyor…
+Kurul oluşturuldu, henüz toplanmadı. Üyelerini kurula yerleştirin, sonra kurulu toplayın.
+Toplandı
+Toplanmadı
+Dağıtıldı
+Yeter sayı: {count}
+Kurulda yeri olan üyeler: {count}
+Başkan
+Üye
+Çekildi
+Çıkarıldı
+Kuruldan çıkar
+Ayrılışı kayda nasıl geçsin
+Gerekçe, kayıtla birlikte saklanır
+İptal
+Bu üyenin kurulda artık yeri yok.
+Kurula üye yerleştir
+Bir değerlendirici seçin…
+Şu sıfatla yerleştir
+Yerleştir
+Yerleştirildi. Yeterince üye yerleştirilince kurulu toplayın.
+Şu anda kimse yerleştirilemez: kontrol edilmiş ve kurul üyeliğine atanmış olup kurulda yeri olmayan değerlendirici kalmadı.
+Kurula yalnızca kontrol edilmiş ve platformun sahibinin kurul üyeliğine atadığı bir değerlendirici yerleştirilebilir. Atamayı platformun sahibi roller sayfasında yapar; yönetişim ekibi değerlendiriciyi değerlendirici kütüğünde kontrol eder.
+Roller ve atamalar
+Değerlendirici kütüğü
+Kurulu topla
+Kurul toplandı. Dosya açılabilir ve oy verilebilir.
+Kurulun oturumunu kapat
+Kurul artık toplanmış değil. Yeniden toplanana kadar hiçbir şey oylanamaz ve karara bağlanamaz.
+Kurulu dağıt
+Dağıtılan bir kurul yeniden toplanamaz ve ona kimse yerleştirilemez. Dosyaları kayıtta kalır.
+Kurul dağıtıldı. Dosyaları kayıtta kalır.
+Dosyalar
+Bu kurul için hiçbir dosya açılmadı.
+Sürüm {number}
+Taslak
+Değerlendirmeye gönderildi
+Onaylandı, yayımlanmadı
+Yayımlandı
+Kullanımdan kaldırıldı
+Reddedildi
+Karar bekliyor
+Onaylandı
+Reddedildi
+Geri çekildi
+Yeter sayı sağlandı. Verilen oy: {cast}. Gereken: {quorum}
+Yeter sayı bekleniyor. Verilen oy: {cast}. Gereken: {quorum}
+Şimdiye kadarki oylar. Onay: {approve}. Ret: {reject}. Çekimser: {abstain}
+Kararı kaydet
+Kurulun kararı
+Neye karar verildi, bir cümleyle
+Karar kaydedildi.
+Bir sürüm için dosya aç
+Bir dersin sürümünü seçin…
+Dosyayı aç
+Dosya açıldı. Kurulda yeri olan üyeler artık oy verebilir.
+Dosya bekleyen yayımlanmamış bir sürüm yok.
+Kurulu yalnızca platformun sahibi oluşturur, bir üyeyi yerleştirir veya çıkarır, kurulu toplar, oturumunu kapatır veya dağıtır. Yönetişim ekibi dosya açabilir ve karar kaydedebilir. Hiçbir şey değişmedi.
+Oturumunuz kapalı. Oturum açıp yeniden deneyin.
+Kurula en az {min} karakterlik bir ad verin.
+Yeter sayı, {min} ile {max} arasında tam bir üye sayısıdır.
+O artık yok: kurul, kişi, sürüm veya dosya. Hiçbir şey değişmedi.
+Bu kurul dağıtılmış. Hiçbir şey değişmedi.
+Bu kişinin bu kurulda zaten yeri var.
+Gerekçeyi en az {min} karakterle yazın. Kayıtla birlikte saklanır.
+Bu kişinin bu kurulda artık yeri yok.
+Bu üyeyi çıkarmak, toplanmış bir kurulu yeter sayısından az üyeyle bırakır ve kurul hiçbir şeye karar veremez. Önce kurulun oturumunu kapatın, sonra üyeyi çıkarın.
+Kurulda yeri olan üyeler yeter sayıdan az. En az yeter sayı kadar üye yerleştirin, sonra kurulu toplayın.
+Bu kurulun hâlâ bekleyen dosyaları var. Dağıtmadan önce her biri için bir karar kaydedin.
+Bu kurul toplanmış değil. Bir dosya yalnızca kurul toplanmışken açılır, oylanır ve karara bağlanır; kurulu da yalnızca platformun sahibi toplar.
+O sürüm zaten yayımlanmış veya kullanımdan kaldırılmış. Kurul yayından sonra değil, önce karar verir.
+O sürümün zaten bir kurulu bekleyen bir dosyası var.
+Bu dosya zaten karara bağlandı.
+Kurulun neye karar verdiğini en az {min} karakterle yazın. Kimsenin okuyamadığı bir karar kayıt değildir.
+Kurul yeter sayısına ulaşmadı. Yeterince üye oy verene kadar karar kaydedilemez.
+Bu karar oylarla çelişiyor. Karar vermeden önce dosyadaki sayımı okuyun.
+Bu yapılamadı. Hiçbir şey değişmedi.
+Bunun yapıldığını doğrulayamadık. Görmek için bu sayfayı yeniden açın.
+### id
+Administrasi
+Dewan keilmuan
+Dewan ulama memutuskan pertanyaan yang tidak semestinya diselesaikan sendiri oleh satu peninjau. Pemilik membuat dewan dan menetapkan kuorumnya; staf membuka perkara atas versi kursus yang belum terbit; para anggota memberi suara; ketua, tim tata kelola, atau pemilik mencatat keputusan.
+Dewan: {count}
+Bersidang: {count}
+Perkara yang menunggu: {count}
+Penerbitan menunggu keputusan dewan.
+Penerbitan belum menunggu keputusan dewan.
+Anda dapat membaca halaman ini, membuka perkara, dan mencatat keputusan. Hanya pemilik yang membuat dewan, memberi kursi kepada anggotanya, menyidangkannya, dan membubarkannya.
+Perkara disetujui hanya bila dewan telah mencapai kuorum dan suara setuju lebih banyak daripada suara menolak. Selama penerbitan tidak menunggu dewan, tidak satu pun dari ini menahan penerbitan: dewan dapat dipakai sebelum diwajibkan. Apakah penerbitan menunggu atau tidak ditetapkan di halaman pengaturan kendali, dengan alasan tertulis.
+Pengaturan kendali
+Dewan tidak dapat dibaca saat ini. Tidak ada yang berubah. Coba lagi sebentar lagi.
+Belum ada dewan yang dibuat.
+Buat dewan
+Sebuah dewan mencakup satu bidang, atau semua bidang bila tidak ada yang dipilih. Kuorum adalah jumlah anggota yang harus memberi suara sebelum keputusan dapat dicatat. Andalah yang menetapkannya; tidak ada angka yang disarankan.
+Nama dewan
+Apa yang diputuskannya, dalam satu kalimat (opsional)
+Bidang
+Semua bidang
+Kuorum: berapa anggota yang harus memberi suara
+Buat dewan
+Sedang diproses…
+Dewan sudah dibuat dan belum bersidang. Beri kursi kepada anggotanya, lalu sidangkan.
+Bersidang
+Tidak bersidang
+Dibubarkan
+Kuorum: {count}
+Anggota yang memegang kursi: {count}
+Ketua
+Anggota
+Mengundurkan diri
+Dicopot
+Copot dari dewan
+Bagaimana catatan menyebut kepergiannya
+Alasan, disimpan bersama catatan
+Batal
+Anggota itu tidak lagi memegang kursi.
+Beri kursi kepada anggota
+Pilih peninjau…
+Beri kursi sebagai
+Beri kursi
+Kursi diberikan. Sidangkan dewan setelah cukup anggota memegang kursi.
+Tidak ada yang dapat diberi kursi saat ini: tidak tersisa peninjau yang sudah diperiksa dan ditunjuk ke dewan yang belum memegang kursi.
+Kursi hanya dapat diberikan kepada peninjau yang sudah diperiksa dan yang ditunjuk pemilik ke dewan. Pemilik melakukan penunjukan di halaman peran; tim tata kelola memeriksa peninjau di daftar peninjau.
+Peran dan penunjukan
+Daftar peninjau
+Sidangkan dewan
+Dewan bersidang. Perkara dapat dibuka dan suara dapat diberikan.
+Hentikan sidang dewan
+Dewan tidak lagi bersidang. Tidak ada yang dapat diberi suara atau diputuskan sampai dewan disidangkan lagi.
+Bubarkan dewan
+Dewan yang dibubarkan tidak dapat disidangkan lagi, dan tidak seorang pun dapat diberi kursi di dalamnya. Perkaranya tetap ada dalam catatan.
+Dewan dibubarkan. Perkaranya tetap ada dalam catatan.
+Perkara
+Belum ada perkara yang dibuka untuk dewan ini.
+Versi {number}
+Draf
+Diajukan untuk ditinjau
+Disetujui, belum terbit
+Diterbitkan
+Dihentikan
+Ditolak
+Menunggu keputusan
+Disetujui
+Ditolak
+Ditarik
+Kuorum terpenuhi. Suara masuk: {cast}. Diperlukan: {quorum}
+Menunggu kuorum. Suara masuk: {cast}. Diperlukan: {quorum}
+Suara sejauh ini. Setuju: {approve}. Menolak: {reject}. Abstain: {abstain}
+Catat keputusan
+Keputusan dewan
+Apa yang diputuskan, dalam satu kalimat
+Keputusan sudah dicatat.
+Buka perkara atas sebuah versi
+Pilih versi sebuah kursus…
+Buka perkara
+Perkara dibuka. Anggota yang memegang kursi kini dapat memberi suara.
+Tidak ada versi yang belum terbit yang menunggu perkara.
+Hanya pemilik yang membuat dewan, memberi kursi kepada anggota atau mencopotnya, serta menyidangkan dewan, menghentikan sidangnya, atau membubarkannya. Tim tata kelola boleh membuka perkara dan mencatat keputusan. Tidak ada yang berubah.
+Anda sudah keluar dari akun. Masuk lalu coba lagi.
+Beri dewan nama sepanjang sedikitnya {min} karakter.
+Kuorum adalah bilangan bulat anggota, dari {min} sampai {max}.
+Itu sudah tidak ada: dewan, orang, versi, atau perkaranya. Tidak ada yang berubah.
+Dewan ini sudah dibubarkan. Tidak ada yang berubah.
+Orang itu sudah memegang kursi di dewan ini.
+Tulis alasannya, sedikitnya {min} karakter. Alasan disimpan bersama catatan.
+Orang itu tidak lagi memegang kursi di dewan ini.
+Mencopot anggota ini akan menyisakan dewan yang sedang bersidang dengan anggota lebih sedikit daripada kuorumnya, sehingga tidak dapat memutuskan apa pun. Hentikan sidang dewan dahulu, lalu copot anggota itu.
+Anggota yang memegang kursi lebih sedikit daripada kuorum. Beri kursi sedikitnya sebanyak kuorum, lalu sidangkan dewan.
+Dewan ini masih punya perkara yang menunggu. Catat keputusan untuk masing-masing sebelum membubarkannya.
+Dewan ini tidak bersidang. Perkara dibuka, diberi suara, dan diputuskan hanya selama dewan bersidang, dan hanya pemilik yang menyidangkannya.
+Versi itu sudah diterbitkan atau dihentikan. Dewan memutuskan sebelum penerbitan, bukan sesudahnya.
+Versi itu sudah punya perkara yang menunggu sebuah dewan.
+Perkara itu sudah diputuskan.
+Tulis apa yang diputuskan dewan, sedikitnya {min} karakter. Keputusan yang tidak dapat dibaca siapa pun bukanlah catatan.
+Dewan belum mencapai kuorum. Keputusan tidak dapat dicatat sampai cukup anggota memberi suara.
+Keputusan itu bertentangan dengan suara yang masuk. Baca hitungannya pada perkara sebelum memutuskan.
+Hal itu tidak dapat dilakukan. Tidak ada yang berubah.
+Kami tidak dapat memastikan bahwa hal itu telah dilakukan. Buka halaman ini lagi untuk melihatnya.
+### ms
+Pentadbiran
+Lembaga keilmuan
+Lembaga ulama memutuskan persoalan yang tidak sepatutnya diselesaikan sendirian oleh seorang penyemak. Pemilik menubuhkan lembaga dan menetapkan kuorumnya; kakitangan membuka kes terhadap versi kursus yang belum diterbitkan; ahli mengundi; pengerusi, pasukan tadbir urus atau pemilik merekodkan keputusan.
+Lembaga: {count}
+Bersidang: {count}
+Kes yang menunggu: {count}
+Penerbitan menunggu keputusan lembaga.
+Penerbitan belum menunggu keputusan lembaga.
+Anda boleh membaca halaman ini, membuka kes dan merekodkan keputusan. Hanya pemilik yang menubuhkan lembaga, memberi kerusi kepada ahlinya, memanggilnya bersidang dan membubarkannya.
+Kes diluluskan hanya apabila lembaga mencapai kuorum dan undi setuju melebihi undi tolak. Selagi penerbitan tidak menunggu lembaga, tiada satu pun daripada ini menahan penerbitan: lembaga boleh digunakan sebelum diwajibkan. Sama ada penerbitan menunggu atau tidak ditetapkan di halaman tetapan kawalan, dengan sebab bertulis.
+Tetapan kawalan
+Lembaga tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Cuba lagi sebentar lagi.
+Tiada lembaga yang ditubuhkan.
+Tubuhkan lembaga
+Sesebuah lembaga meliputi satu subjek, atau semua subjek jika tiada yang dipilih. Kuorum ialah bilangan ahli yang mesti mengundi sebelum keputusan boleh direkodkan. Andalah yang menetapkannya; tiada angka dicadangkan.
+Nama lembaga
+Apa yang diputuskannya, dalam satu ayat (pilihan)
+Subjek
+Semua subjek
+Kuorum: berapa ahli mesti mengundi
+Tubuhkan lembaga
+Sedang diproses…
+Lembaga telah ditubuhkan dan belum bersidang. Beri kerusi kepada ahlinya, kemudian panggil ia bersidang.
+Bersidang
+Tidak bersidang
+Dibubarkan
+Kuorum: {count}
+Ahli yang memegang kerusi: {count}
+Pengerusi
+Ahli
+Berundur
+Disingkirkan
+Singkirkan daripada lembaga
+Bagaimana rekod menyebut pemergiannya
+Sebab, disimpan bersama rekod
+Batal
+Ahli itu tidak lagi memegang kerusi.
+Beri kerusi kepada ahli
+Pilih penyemak…
+Beri kerusi sebagai
+Beri kerusi
+Kerusi diberikan. Panggil lembaga bersidang apabila cukup ahli memegang kerusi.
+Tiada sesiapa boleh diberi kerusi sekarang: tiada lagi penyemak yang telah disemak dan dilantik ke lembaga yang belum memegang kerusi.
+Kerusi hanya boleh diberikan kepada penyemak yang telah disemak dan yang dilantik oleh pemilik ke lembaga. Pemilik membuat pelantikan di halaman peranan; pasukan tadbir urus menyemak penyemak di daftar penyemak.
+Peranan dan pelantikan
+Daftar penyemak
+Panggil lembaga bersidang
+Lembaga bersidang. Kes boleh dibuka dan undi boleh dibuang.
+Tangguhkan sidang lembaga
+Lembaga tidak lagi bersidang. Tiada apa-apa boleh diundi atau diputuskan sehingga ia dipanggil bersidang semula.
+Bubarkan lembaga
+Lembaga yang dibubarkan tidak boleh dipanggil bersidang semula, dan tiada sesiapa boleh diberi kerusi di dalamnya. Kesnya kekal dalam rekod.
+Lembaga dibubarkan. Kesnya kekal dalam rekod.
+Kes
+Tiada kes dibuka untuk lembaga ini.
+Versi {number}
+Draf
+Dihantar untuk semakan
+Diluluskan, belum diterbitkan
+Diterbitkan
+Ditamatkan
+Ditolak
+Menunggu keputusan
+Diluluskan
+Ditolak
+Ditarik balik
+Kuorum dipenuhi. Undi dibuang: {cast}. Diperlukan: {quorum}
+Menunggu kuorum. Undi dibuang: {cast}. Diperlukan: {quorum}
+Undi setakat ini. Setuju: {approve}. Tolak: {reject}. Berkecuali: {abstain}
+Rekodkan keputusan
+Keputusan lembaga
+Apa yang diputuskan, dalam satu ayat
+Keputusan telah direkodkan.
+Buka kes terhadap satu versi
+Pilih versi sesebuah kursus…
+Buka kes
+Kes dibuka. Ahli yang memegang kerusi kini boleh mengundi.
+Tiada versi yang belum diterbitkan sedang menunggu kes.
+Hanya pemilik yang menubuhkan lembaga, memberi kerusi kepada ahli atau menyingkirkannya, serta memanggil lembaga bersidang, menangguhkan sidangnya atau membubarkannya. Pasukan tadbir urus boleh membuka kes dan merekodkan keputusan. Tiada apa-apa yang berubah.
+Anda telah log keluar. Log masuk dan cuba lagi.
+Beri lembaga nama sekurang-kurangnya {min} aksara.
+Kuorum ialah bilangan bulat ahli, daripada {min} hingga {max}.
+Itu sudah tiada: lembaga, orang, versi atau kes. Tiada apa-apa yang berubah.
+Lembaga ini telah dibubarkan. Tiada apa-apa yang berubah.
+Orang itu sudah memegang kerusi dalam lembaga ini.
+Tulis sebabnya, sekurang-kurangnya {min} aksara. Ia disimpan bersama rekod.
+Orang itu tidak lagi memegang kerusi dalam lembaga ini.
+Menyingkirkan ahli ini akan meninggalkan lembaga yang sedang bersidang dengan ahli kurang daripada kuorumnya, lalu tidak dapat memutuskan apa-apa. Tangguhkan sidang lembaga dahulu, kemudian singkirkan ahli itu.
+Ahli yang memegang kerusi kurang daripada kuorum. Beri kerusi sekurang-kurangnya sebanyak kuorum, kemudian panggil lembaga bersidang.
+Lembaga ini masih mempunyai kes yang menunggu. Rekodkan keputusan bagi setiap satu sebelum membubarkannya.
+Lembaga ini tidak bersidang. Kes dibuka, diundi dan diputuskan hanya semasa lembaga bersidang, dan hanya pemilik yang memanggilnya bersidang.
+Versi itu sudah diterbitkan atau ditamatkan. Lembaga memutuskan sebelum penerbitan, bukan selepasnya.
+Versi itu sudah mempunyai kes yang menunggu sesebuah lembaga.
+Kes itu telah diputuskan.
+Tulis apa yang diputuskan oleh lembaga, sekurang-kurangnya {min} aksara. Keputusan yang tidak dapat dibaca oleh sesiapa bukanlah rekod.
+Lembaga belum mencapai kuorum. Keputusan tidak boleh direkodkan sehingga cukup ahli mengundi.
+Keputusan itu bercanggah dengan undi. Baca kiraan pada kes sebelum memutuskan.
+Perkara itu tidak dapat dilakukan. Tiada apa-apa yang berubah.
+Kami tidak dapat mengesahkan bahawa perkara itu telah dilakukan. Buka halaman ini semula untuk melihatnya.
+### bn
+প্রশাসন
+আলেম বোর্ডসমূহ
+আলেমদের একটি বোর্ড এমন প্রশ্নের সিদ্ধান্ত নেয় যা একজন পর্যালোচকের একা মীমাংসা করা উচিত নয়। মালিক বোর্ড তৈরি করেন ও তার কোরাম ঠিক করেন; কর্মীরা কোনো কোর্সের অপ্রকাশিত সংস্করণের বিষয়ে মামলা খোলেন; সদস্যরা ভোট দেন; সভাপতি, পরিচালনা দল বা মালিক সিদ্ধান্ত নথিভুক্ত করেন।
+বোর্ড: {count}
+সভা ডাকা হয়েছে: {count}
+অপেক্ষমাণ মামলা: {count}
+প্রকাশনা বোর্ডের সিদ্ধান্তের অপেক্ষায় থাকে।
+প্রকাশনা এখনো বোর্ডের সিদ্ধান্তের অপেক্ষায় থাকে না।
+আপনি এই পাতা পড়তে, মামলা খুলতে ও সিদ্ধান্ত নথিভুক্ত করতে পারেন। কেবল মালিকই বোর্ড তৈরি করেন, সদস্যদের আসন দেন, সভা ডাকেন ও বোর্ড বিলুপ্ত করেন।
+মামলা তখনই অনুমোদিত হয় যখন বোর্ড কোরামে পৌঁছেছে এবং অনুমোদনের ভোট প্রত্যাখ্যানের ভোটের চেয়ে বেশি। যতক্ষণ প্রকাশনা বোর্ডের অপেক্ষায় থাকে না, এর কিছুই কোনো প্রকাশনা আটকে রাখে না: বাধ্যতামূলক হওয়ার আগেই বোর্ড ব্যবহার করা যায়। প্রকাশনা অপেক্ষা করবে কি না তা নিয়ন্ত্রণের পাতায় লিখিত কারণসহ ঠিক করা হয়।
+নিয়ন্ত্রণ
+বোর্ডগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। একটু পরে আবার চেষ্টা করুন।
+কোনো বোর্ড তৈরি করা হয়নি।
+বোর্ড তৈরি করুন
+একটি বোর্ড একটি বিষয় দেখে, অথবা কোনোটি বেছে না নিলে সব বিষয়। কোরাম হলো সেই সদস্যসংখ্যা যাঁদের ভোট না দিলে সিদ্ধান্ত নথিভুক্ত করা যায় না। সংখ্যাটি আপনিই ঠিক করেন; কোনো সংখ্যা প্রস্তাব করা হয় না।
+বোর্ডের নাম
+এটি কী বিষয়ে সিদ্ধান্ত নেয়, এক বাক্যে (ঐচ্ছিক)
+বিষয়
+সব বিষয়
+কোরাম: কতজন সদস্যকে ভোট দিতে হবে
+বোর্ড তৈরি করুন
+কাজ চলছে…
+বোর্ড তৈরি হয়েছে, এখনো সভা ডাকা হয়নি। সদস্যদের আসন দিন, তারপর সভা ডাকুন।
+সভা ডাকা হয়েছে
+সভা ডাকা হয়নি
+বিলুপ্ত
+কোরাম: {count}
+আসনে থাকা সদস্য: {count}
+সভাপতি
+সদস্য
+সরে দাঁড়িয়েছেন
+অপসারিত
+বোর্ড থেকে সরান
+নথিতে তাঁর চলে যাওয়া কীভাবে লেখা হবে
+কারণ, নথির সঙ্গে রাখা হয়
+বাতিল
+ওই সদস্যের আর আসন নেই।
+সদস্যকে আসন দিন
+একজন পর্যালোচক বেছে নিন…
+আসন দিন এই হিসেবে
+আসন দিন
+আসন দেওয়া হয়েছে। যথেষ্ট সদস্য আসন পেলে সভা ডাকুন।
+এখন কাউকে আসন দেওয়া যাচ্ছে না: যাচাই করা ও বোর্ডে নিয়োগ পাওয়া এমন কোনো পর্যালোচক বাকি নেই যাঁর আসন নেই।
+কেবল সেই পর্যালোচককে আসন দেওয়া যায় যাঁকে যাচাই করা হয়েছে এবং মালিক বোর্ডে নিয়োগ দিয়েছেন। মালিক ভূমিকার পাতায় নিয়োগ দেন; পরিচালনা দল পর্যালোচকদের তালিকায় পর্যালোচককে যাচাই করে।
+ভূমিকা ও নিয়োগ
+পর্যালোচকদের তালিকা
+সভা ডাকুন
+বোর্ডের সভা ডাকা হয়েছে। মামলা খোলা ও ভোট দেওয়া যাবে।
+সভা মুলতবি করুন
+বোর্ডের সভা আর চলছে না। আবার সভা না ডাকা পর্যন্ত কোনো কিছুতে ভোট বা সিদ্ধান্ত হতে পারে না।
+বোর্ড বিলুপ্ত করুন
+বিলুপ্ত বোর্ডের সভা আর ডাকা যায় না, এবং তাতে কাউকে আসন দেওয়া যায় না। এর মামলাগুলো নথিতে থেকে যায়।
+বোর্ড বিলুপ্ত হয়েছে। এর মামলাগুলো নথিতে থেকে যায়।
+মামলা
+এই বোর্ডের জন্য কোনো মামলা খোলা হয়নি।
+সংস্করণ {number}
+খসড়া
+পর্যালোচনার জন্য জমা দেওয়া
+অনুমোদিত, অপ্রকাশিত
+প্রকাশিত
+তুলে নেওয়া
+প্রত্যাখ্যাত
+সিদ্ধান্তের অপেক্ষায়
+অনুমোদিত
+প্রত্যাখ্যাত
+প্রত্যাহার করা হয়েছে
+কোরাম পূর্ণ হয়েছে। প্রদত্ত ভোট: {cast}। প্রয়োজন: {quorum}
+কোরামের অপেক্ষায়। প্রদত্ত ভোট: {cast}। প্রয়োজন: {quorum}
+এ পর্যন্ত ভোট। অনুমোদন: {approve}। প্রত্যাখ্যান: {reject}। বিরত: {abstain}
+সিদ্ধান্ত নথিভুক্ত করুন
+বোর্ডের সিদ্ধান্ত
+কী সিদ্ধান্ত হয়েছে, এক বাক্যে
+সিদ্ধান্ত নথিভুক্ত হয়েছে।
+কোনো সংস্করণের বিষয়ে মামলা খুলুন
+কোনো কোর্সের সংস্করণ বেছে নিন…
+মামলা খুলুন
+মামলা খোলা হয়েছে। আসনে থাকা সদস্যরা এখন এতে ভোট দিতে পারেন।
+কোনো অপ্রকাশিত সংস্করণ মামলার অপেক্ষায় নেই।
+কেবল মালিকই বোর্ড তৈরি করেন, সদস্যকে আসন দেন বা সরান, এবং সভা ডাকেন, মুলতবি করেন বা বোর্ড বিলুপ্ত করেন। পরিচালনা দল মামলা খুলতে ও সিদ্ধান্ত নথিভুক্ত করতে পারে। কিছুই বদলায়নি।
+আপনি সাইন আউট অবস্থায় আছেন। সাইন ইন করে আবার চেষ্টা করুন।
+বোর্ডকে অন্তত {min} অক্ষরের একটি নাম দিন।
+কোরাম সদস্যদের একটি পূর্ণসংখ্যা, {min} থেকে {max}।
+সেটি আর নেই: বোর্ড, ব্যক্তি, সংস্করণ বা মামলা। কিছুই বদলায়নি।
+এই বোর্ড বিলুপ্ত হয়েছে। কিছুই বদলায়নি।
+ওই ব্যক্তির এই বোর্ডে আগে থেকেই আসন আছে।
+কারণ লিখুন, অন্তত {min} অক্ষরে। এটি নথির সঙ্গে রাখা হয়।
+ওই ব্যক্তির এই বোর্ডে আর আসন নেই।
+এই সদস্যকে সরালে সভা চলা বোর্ডে কোরামের চেয়ে কম সদস্য থাকবে, আর বোর্ড কোনো সিদ্ধান্ত নিতে পারবে না। আগে সভা মুলতবি করুন, তারপর সদস্যকে সরান।
+আসনে থাকা সদস্য কোরামের চেয়ে কম। অন্তত কোরামের সমান সদস্যকে আসন দিন, তারপর সভা ডাকুন।
+এই বোর্ডের এখনো অপেক্ষমাণ মামলা আছে। বিলুপ্ত করার আগে প্রতিটিতে সিদ্ধান্ত নথিভুক্ত করুন।
+এই বোর্ডের সভা ডাকা হয়নি। কেবল সভা চলাকালেই মামলা খোলা হয়, তাতে ভোট হয় ও সিদ্ধান্ত হয়, আর কেবল মালিকই সভা ডাকেন।
+ওই সংস্করণ আগেই প্রকাশিত বা তুলে নেওয়া হয়েছে। বোর্ড প্রকাশনার আগে সিদ্ধান্ত নেয়, পরে নয়।
+ওই সংস্করণের একটি মামলা আগে থেকেই কোনো বোর্ডের অপেক্ষায় আছে।
+ওই বিষয়ের সিদ্ধান্ত আগেই হয়ে গেছে।
+বোর্ড কী সিদ্ধান্ত নিয়েছে তা লিখুন, অন্তত {min} অক্ষরে। যে সিদ্ধান্ত কেউ পড়তে পারে না তা নথি নয়।
+বোর্ড কোরামে পৌঁছায়নি। যথেষ্ট সদস্য ভোট না দেওয়া পর্যন্ত সিদ্ধান্ত নথিভুক্ত করা যায় না।
+ওই সিদ্ধান্ত ভোটের সঙ্গে সাংঘর্ষিক। সিদ্ধান্ত নেওয়ার আগে মামলার গণনা পড়ুন।
+এটি করা যায়নি। কিছুই বদলায়নি।
+এটি করা হয়েছে কি না আমরা নিশ্চিত করতে পারিনি। দেখতে এই পাতা আবার খুলুন।
+### hi
+प्रशासन
+विद्वत् बोर्ड
+विद्वानों का बोर्ड ऐसे सवाल का फ़ैसला करता है जिसे किसी एक समीक्षक को अकेले तय नहीं करना चाहिए। मालिक बोर्ड बनाता है और उसका कोरम तय करता है; कर्मचारी किसी कोर्स के अप्रकाशित संस्करण पर मामला खोलते हैं; सदस्य वोट देते हैं; अध्यक्ष, गवर्नेंस टीम या मालिक फ़ैसला दर्ज करता है।
+बोर्ड: {count}
+बैठक बुलाई गई: {count}
+इंतज़ार में मामले: {count}
+प्रकाशन बोर्ड के फ़ैसले का इंतज़ार करता है।
+प्रकाशन अभी बोर्ड के फ़ैसले का इंतज़ार नहीं करता।
+आप यह पृष्ठ पढ़ सकते हैं, मामला खोल सकते हैं और फ़ैसला दर्ज कर सकते हैं। बोर्ड केवल मालिक बनाता है, उसके सदस्यों को सीट देता है, उसकी बैठक बुलाता है और उसे भंग करता है।
+मामला तभी मंज़ूर होता है जब बोर्ड का कोरम पूरा हो और मंज़ूरी के वोट नामंज़ूरी के वोटों से ज़्यादा हों। जब तक प्रकाशन बोर्ड का इंतज़ार नहीं करता, इनमें से कुछ भी किसी प्रकाशन को नहीं रोकता: बोर्ड को ज़रूरी होने से पहले भी इस्तेमाल किया जा सकता है। प्रकाशन इंतज़ार करे या नहीं, यह नियंत्रण पृष्ठ पर लिखित कारण के साथ तय होता है।
+नियंत्रण
+बोर्ड अभी पढ़े नहीं जा सके। कुछ नहीं बदला। थोड़ी देर में फिर कोशिश करें।
+कोई बोर्ड नहीं बनाया गया है।
+बोर्ड बनाएँ
+बोर्ड एक विषय देखता है, या कोई विषय न चुना जाए तो हर विषय। कोरम उन सदस्यों की संख्या है जिनका वोट देना फ़ैसला दर्ज होने से पहले ज़रूरी है। यह संख्या आप तय करते हैं; कोई संख्या सुझाई नहीं जाती।
+बोर्ड का नाम
+यह किस बात का फ़ैसला करता है, एक वाक्य में (वैकल्पिक)
+विषय
+हर विषय
+कोरम: कितने सदस्यों का वोट देना ज़रूरी है
+बोर्ड बनाएँ
+काम चल रहा है…
+बोर्ड बन गया है और उसकी बैठक अभी नहीं बुलाई गई। उसके सदस्यों को सीट दें, फिर बैठक बुलाएँ।
+बैठक बुलाई गई
+बैठक नहीं बुलाई गई
+भंग
+कोरम: {count}
+सीट वाले सदस्य: {count}
+अध्यक्ष
+सदस्य
+हट गए
+हटाए गए
+बोर्ड से हटाएँ
+रिकॉर्ड में उनका जाना कैसे लिखा जाए
+कारण, जो रिकॉर्ड के साथ रखा जाता है
+रद्द करें
+उस सदस्य के पास अब सीट नहीं है।
+सदस्य को सीट दें
+समीक्षक चुनें…
+सीट इस रूप में दें
+सीट दें
+सीट दे दी गई। काफ़ी सदस्यों को सीट मिल जाए तो बैठक बुलाएँ।
+अभी किसी को सीट नहीं दी जा सकती: ऐसा कोई समीक्षक बाक़ी नहीं जिसकी जाँच हो चुकी हो, जो बोर्ड में नियुक्त हो और जिसके पास सीट न हो।
+सीट केवल उस समीक्षक को दी जा सकती है जिसकी जाँच हो चुकी हो और जिसे मालिक ने बोर्ड में नियुक्त किया हो। नियुक्ति मालिक भूमिकाओं के पृष्ठ पर करता है; गवर्नेंस टीम समीक्षकों की पंजी पर समीक्षक की जाँच करती है।
+भूमिकाएँ और नियुक्तियाँ
+समीक्षकों की पंजी
+बैठक बुलाएँ
+बोर्ड की बैठक बुलाई गई है। मामले खोले और वोट डाले जा सकते हैं।
+बैठक स्थगित करें
+बोर्ड की बैठक अब नहीं चल रही। जब तक बैठक फिर न बुलाई जाए किसी बात पर वोट या फ़ैसला नहीं हो सकता।
+बोर्ड भंग करें
+भंग बोर्ड की बैठक फिर नहीं बुलाई जा सकती, और उसमें किसी को सीट नहीं दी जा सकती। उसके मामले रिकॉर्ड में रहते हैं।
+बोर्ड भंग हो गया। उसके मामले रिकॉर्ड में रहते हैं।
+मामले
+इस बोर्ड के लिए कोई मामला नहीं खोला गया है।
+संस्करण {number}
+ड्राफ़्ट
+समीक्षा के लिए जमा
+मंज़ूर, अप्रकाशित
+प्रकाशित
+हटा लिया गया
+नामंज़ूर हुआ
+फ़ैसले के इंतज़ार में
+मंज़ूर हुआ
+नामंज़ूर हुआ
+वापस लिया गया
+कोरम पूरा है। डाले गए वोट: {cast}। ज़रूरी: {quorum}
+कोरम का इंतज़ार है। डाले गए वोट: {cast}। ज़रूरी: {quorum}
+अब तक के वोट। मंज़ूर: {approve}। नामंज़ूर: {reject}। तटस्थ: {abstain}
+फ़ैसला दर्ज करें
+बोर्ड का फ़ैसला
+क्या तय हुआ, एक वाक्य में
+फ़ैसला दर्ज हो गया।
+किसी संस्करण पर मामला खोलें
+किसी कोर्स का संस्करण चुनें…
+मामला खोलें
+मामला खुल गया। सीट वाले सदस्य अब इस पर वोट दे सकते हैं।
+कोई अप्रकाशित संस्करण मामले के इंतज़ार में नहीं है।
+बोर्ड केवल मालिक बनाता है, सदस्य को सीट देता या हटाता है, और बैठक बुलाता, स्थगित करता या बोर्ड भंग करता है। गवर्नेंस टीम मामला खोल सकती है और फ़ैसला दर्ज कर सकती है। कुछ नहीं बदला।
+आप साइन आउट हैं। साइन इन करके फिर कोशिश करें।
+बोर्ड को कम से कम {min} अक्षरों का नाम दें।
+कोरम सदस्यों की पूर्ण संख्या है, {min} से {max} तक।
+वह अब मौजूद नहीं: बोर्ड, व्यक्ति, संस्करण या मामला। कुछ नहीं बदला।
+यह बोर्ड भंग हो चुका है। कुछ नहीं बदला।
+उस व्यक्ति के पास इस बोर्ड में पहले से सीट है।
+कारण लिखें, कम से कम {min} अक्षरों में। यह रिकॉर्ड के साथ रखा जाता है।
+उस व्यक्ति के पास इस बोर्ड में अब सीट नहीं है।
+इस सदस्य को हटाने से बैठक वाले बोर्ड में कोरम से कम सदस्य रह जाएँगे और वह कुछ तय नहीं कर सकेगा। पहले बैठक स्थगित करें, फिर सदस्य को हटाएँ।
+सीट वाले सदस्य कोरम से कम हैं। कम से कम कोरम जितने सदस्यों को सीट दें, फिर बैठक बुलाएँ।
+इस बोर्ड के मामले अभी इंतज़ार में हैं। भंग करने से पहले हर एक पर फ़ैसला दर्ज करें।
+इस बोर्ड की बैठक नहीं बुलाई गई है। मामला केवल बैठक के दौरान खुलता है, उस पर वोट होता है और फ़ैसला होता है, और बैठक केवल मालिक बुलाता है।
+वह संस्करण पहले ही प्रकाशित हो चुका है या हटा लिया गया है। बोर्ड प्रकाशन से पहले फ़ैसला करता है, बाद में नहीं।
+उस संस्करण का एक मामला पहले से किसी बोर्ड के इंतज़ार में है।
+उस मामले का फ़ैसला पहले ही हो चुका है।
+लिखें कि बोर्ड ने क्या तय किया, कम से कम {min} अक्षरों में। जो फ़ैसला कोई पढ़ न सके वह रिकॉर्ड नहीं है।
+बोर्ड का कोरम पूरा नहीं हुआ है। जब तक काफ़ी सदस्य वोट न दें फ़ैसला दर्ज नहीं हो सकता।
+वह फ़ैसला वोटों के ख़िलाफ़ है। फ़ैसला करने से पहले मामले पर गिनती पढ़ें।
+यह नहीं हो सका। कुछ नहीं बदला।
+हम पुष्टि नहीं कर सके कि यह हो गया। देखने के लिए यह पृष्ठ फिर खोलें।
+### fr
+Administration
+Conseils savants
+Un conseil de savants tranche une question qu’un relecteur ne devrait pas régler seul. Le propriétaire crée un conseil et fixe son quorum ; l’équipe ouvre un dossier sur une version non publiée d’un cours ; les membres votent ; la présidence, l’équipe de gouvernance ou le propriétaire consigne la décision.
+Conseils : {count}
+Réunis : {count}
+Dossiers en attente : {count}
+La publication attend la décision d’un conseil.
+La publication n’attend pas encore la décision d’un conseil.
+Vous pouvez lire cette page, ouvrir un dossier et consigner une décision. Seul le propriétaire crée un conseil, attribue un siège à ses membres, le réunit et le dissout.
+Un dossier n’est approuvé que si le conseil a atteint son quorum et si les votes pour sont plus nombreux que les votes contre. Tant que la publication n’attend pas un conseil, rien de tout cela ne retarde une publication : un conseil peut servir avant d’être exigé. Que la publication attende ou non se règle sur la page des réglages de contrôle, avec un motif écrit.
+Réglages de contrôle
+Les conseils n’ont pas pu être lus pour l’instant. Rien n’a été modifié. Réessayez dans un instant.
+Aucun conseil n’a été créé.
+Créer un conseil
+Un conseil couvre une matière, ou toutes les matières si aucune n’est choisie. Le quorum est le nombre de membres qui doivent voter avant qu’une décision puisse être consignée. C’est à vous de le fixer ; aucun nombre n’est proposé.
+Nom du conseil
+Ce qu’il tranche, en une phrase (facultatif)
+Matière
+Toutes les matières
+Quorum : combien de membres doivent voter
+Créer le conseil
+En cours…
+Le conseil est créé et n’est pas encore réuni. Attribuez un siège à ses membres, puis réunissez-le.
+Réuni
+Non réuni
+Dissous
+Quorum : {count}
+Membres qui ont un siège : {count}
+Présidence
+Membre
+S’est retiré
+Écarté
+Retirer du conseil
+Comment le registre mentionne son départ
+Motif, conservé avec le registre
+Annuler
+Ce membre n’a plus de siège.
+Attribuer un siège à un membre
+Choisissez un relecteur…
+Siège attribué en tant que
+Attribuer le siège
+Siège attribué. Réunissez le conseil quand assez de membres ont un siège.
+Personne ne peut recevoir de siège pour l’instant : il ne reste aucun relecteur vérifié et nommé au conseil qui n’ait pas de siège.
+Seul un relecteur vérifié, et que le propriétaire a nommé au conseil, peut recevoir un siège. Le propriétaire fait la nomination sur la page des rôles ; l’équipe de gouvernance vérifie un relecteur dans le registre des relecteurs.
+Rôles et nominations
+Registre des relecteurs
+Réunir le conseil
+Le conseil est réuni. On peut ouvrir des dossiers et voter.
+Lever la séance du conseil
+Le conseil ne siège plus. Rien ne peut être voté ni tranché tant qu’il n’est pas réuni de nouveau.
+Dissoudre le conseil
+Un conseil dissous ne peut plus être réuni, et personne ne peut y recevoir de siège. Ses dossiers restent au registre.
+Le conseil est dissous. Ses dossiers restent au registre.
+Dossiers
+Aucun dossier n’a été ouvert pour ce conseil.
+Version n° {number}
+Brouillon
+Soumis à la relecture
+Approuvé, non publié
+Publié
+Retiré
+Rejeté
+En attente d’une décision
+Approuvé
+Rejeté
+Retiré
+Quorum atteint. Votes exprimés : {cast}. Requis : {quorum}
+En attente du quorum. Votes exprimés : {cast}. Requis : {quorum}
+Les votes à ce stade. Pour : {approve}. Contre : {reject}. Abstention : {abstain}
+Consigner la décision
+La décision du conseil
+Ce qui a été décidé, en une phrase
+La décision est consignée.
+Ouvrir un dossier sur une version
+Choisissez une version d’un cours…
+Ouvrir le dossier
+Le dossier est ouvert. Les membres qui ont un siège peuvent maintenant voter.
+Aucune version non publiée n’attend de dossier.
+Seul le propriétaire crée un conseil, attribue un siège à un membre ou le retire, et réunit le conseil, lève sa séance ou le dissout. L’équipe de gouvernance peut ouvrir un dossier et consigner une décision. Rien n’a été modifié.
+Vous êtes déconnecté. Connectez-vous et réessayez.
+Donnez au conseil un nom d’au moins {min} caractères.
+Un quorum est un nombre entier de membres, de {min} à {max}.
+Cela n’existe plus : le conseil, la personne, la version ou le dossier. Rien n’a été modifié.
+Ce conseil a été dissous. Rien n’a été modifié.
+Cette personne a déjà un siège dans ce conseil.
+Écrivez le motif, en au moins {min} caractères. Il est conservé avec le registre.
+Cette personne n’a plus de siège dans ce conseil.
+Retirer ce membre laisserait un conseil réuni avec moins de membres que son quorum, incapable de rien décider. Levez d’abord la séance du conseil, puis retirez le membre.
+Les membres qui ont un siège sont moins nombreux que le quorum. Attribuez au moins autant de sièges que le quorum, puis réunissez le conseil.
+Ce conseil a encore des dossiers en attente. Consignez une décision pour chacun avant de le dissoudre.
+Ce conseil n’est pas réuni. Un dossier n’est ouvert, voté et tranché que pendant qu’il l’est, et seul le propriétaire le réunit.
+Cette version est déjà publiée ou retirée. Un conseil décide avant la publication, pas après.
+Cette version a déjà un dossier en attente devant un conseil.
+Ce dossier a déjà été tranché.
+Écrivez ce que le conseil a décidé, en au moins {min} caractères. Une décision que personne ne peut lire n’est pas une trace.
+Le conseil n’a pas atteint son quorum. Aucune décision ne peut être consignée tant qu’assez de membres n’ont pas voté.
+Cette décision contredit les votes. Lisez le décompte du dossier avant de décider.
+Cela n’a pas pu être fait. Rien n’a été modifié.
+Nous n’avons pas pu confirmer que cela a été fait. Rouvrez cette page pour le voir.
+### es
+Administración
+Consejos de eruditos
+Un consejo de eruditos decide una cuestión que un solo revisor no debería resolver por su cuenta. El propietario crea un consejo y fija su cuórum; el personal abre un caso sobre una versión no publicada de un curso; los miembros votan; la presidencia, el equipo de gobernanza o el propietario registra la decisión.
+Consejos: {count}
+Convocados: {count}
+Casos en espera: {count}
+La publicación espera la decisión de un consejo.
+La publicación todavía no espera la decisión de un consejo.
+Puede leer esta página, abrir un caso y registrar una decisión. Solo el propietario crea un consejo, da un puesto a sus miembros, lo convoca y lo disuelve.
+Un caso se aprueba solo cuando el consejo ha alcanzado su cuórum y los votos a favor superan a los votos en contra. Mientras la publicación no espere a un consejo, nada de esto retrasa una publicación: un consejo puede usarse antes de ser obligatorio. Que la publicación espere o no se fija en la página de ajustes de control, con un motivo escrito.
+Ajustes de control
+No se pudieron leer los consejos en este momento. No se cambió nada. Inténtelo de nuevo en un momento.
+No se ha creado ningún consejo.
+Crear un consejo
+Un consejo abarca una materia, o todas las materias si no se elige ninguna. El cuórum es el número de miembros que deben votar antes de que pueda registrarse una decisión. Le corresponde a usted fijarlo; no se sugiere ningún número.
+Nombre del consejo
+Qué decide, en una frase (opcional)
+Materia
+Todas las materias
+Cuórum: cuántos miembros deben votar
+Crear el consejo
+Procesando…
+El consejo está creado y todavía no está convocado. Dé un puesto a sus miembros y luego convóquelo.
+Convocado
+Sin convocar
+Disuelto
+Cuórum: {count}
+Miembros con puesto: {count}
+Presidencia
+Miembro
+Renunció
+Apartado
+Quitar del consejo
+Cómo recoge el registro su salida
+Motivo, que se guarda con el registro
+Cancelar
+Ese miembro ya no tiene puesto.
+Dar un puesto a un miembro
+Elija un revisor…
+Puesto en calidad de
+Dar el puesto
+Puesto concedido. Convoque el consejo cuando haya suficientes miembros con puesto.
+Ahora no se puede dar un puesto a nadie: no queda ningún revisor comprobado y nombrado para el consejo que no tenga puesto.
+Solo puede recibir un puesto un revisor que haya sido comprobado y al que el propietario haya nombrado para el consejo. El propietario hace el nombramiento en la página de roles; el equipo de gobernanza comprueba a un revisor en el registro de revisores.
+Roles y nombramientos
+Registro de revisores
+Convocar el consejo
+El consejo está convocado. Se pueden abrir casos y emitir votos.
+Levantar la sesión del consejo
+El consejo ya no está reunido. No se puede votar ni decidir nada hasta que se convoque de nuevo.
+Disolver el consejo
+Un consejo disuelto no puede volver a convocarse, y nadie puede recibir un puesto en él. Sus casos permanecen en el registro.
+El consejo está disuelto. Sus casos permanecen en el registro.
+Casos
+No se ha abierto ningún caso para este consejo.
+Versión {number}
+Borrador
+Enviado a revisión
+Aprobado, sin publicar
+Publicado
+Retirado
+Rechazado
+A la espera de una decisión
+Aprobado
+Rechazado
+Retirado
+Hay cuórum. Votos emitidos: {cast}. Necesarios: {quorum}
+A la espera de cuórum. Votos emitidos: {cast}. Necesarios: {quorum}
+Los votos hasta ahora. A favor: {approve}. En contra: {reject}. Abstención: {abstain}
+Registrar la decisión
+La decisión del consejo
+Qué se decidió, en una frase
+La decisión está registrada.
+Abrir un caso sobre una versión
+Elija una versión de un curso…
+Abrir el caso
+El caso está abierto. Los miembros con puesto ya pueden votar.
+Ninguna versión sin publicar está a la espera de un caso.
+Solo el propietario crea un consejo, da un puesto a un miembro o lo quita, y convoca el consejo, levanta su sesión o lo disuelve. El equipo de gobernanza puede abrir un caso y registrar una decisión. No se cambió nada.
+Su sesión está cerrada. Inicie sesión e inténtelo de nuevo.
+Dé al consejo un nombre de al menos {min} caracteres.
+Un cuórum es un número entero de miembros, de {min} a {max}.
+Eso ya no existe: el consejo, la persona, la versión o el caso. No se cambió nada.
+Este consejo ha sido disuelto. No se cambió nada.
+Esa persona ya tiene un puesto en este consejo.
+Escriba el motivo, en al menos {min} caracteres. Se guarda con el registro.
+Esa persona ya no tiene un puesto en este consejo.
+Quitar a este miembro dejaría un consejo convocado con menos miembros que su cuórum, incapaz de decidir nada. Levante primero la sesión del consejo y después quite al miembro.
+Hay menos miembros con puesto que el cuórum. Dé al menos tantos puestos como el cuórum y luego convoque el consejo.
+Este consejo todavía tiene casos en espera. Registre una decisión en cada uno antes de disolverlo.
+Este consejo no está convocado. Un caso se abre, se vota y se decide solo mientras lo está, y solo el propietario lo convoca.
+Esa versión ya está publicada o retirada. Un consejo decide antes de la publicación, no después.
+Esa versión ya tiene un caso a la espera de un consejo.
+Ese caso ya se ha decidido.
+Escriba qué decidió el consejo, en al menos {min} caracteres. Una decisión que nadie puede leer no es un registro.
+El consejo no ha alcanzado su cuórum. No se puede registrar una decisión hasta que hayan votado suficientes miembros.
+Esa decisión contradice los votos. Lea el recuento del caso antes de decidir.
+Eso no se pudo hacer. No se cambió nada.
+No pudimos confirmar que eso se hizo. Abra esta página de nuevo para verlo.
+### pt
+Administração
+Conselhos de estudiosos
+Um conselho de estudiosos decide uma questão que um só revisor não deve resolver sozinho. O proprietário cria um conselho e fixa o seu quórum; a equipa abre um caso sobre uma versão não publicada de um curso; os membros votam; a presidência, a equipa de governação ou o proprietário regista a decisão.
+Conselhos: {count}
+Convocados: {count}
+Casos à espera: {count}
+A publicação espera pela decisão de um conselho.
+A publicação ainda não espera pela decisão de um conselho.
+Pode ler esta página, abrir um caso e registar uma decisão. Só o proprietário cria um conselho, dá lugar aos seus membros, o convoca e o dissolve.
+Um caso só é aprovado quando o conselho atingiu o quórum e os votos a favor são mais do que os votos contra. Enquanto a publicação não esperar por um conselho, nada disto atrasa uma publicação: um conselho pode ser usado antes de ser exigido. Se a publicação espera ou não define-se na página das definições de controlo, com um motivo escrito.
+Definições de controlo
+Não foi possível ler os conselhos neste momento. Nada foi alterado. Tente de novo daqui a pouco.
+Não foi criado nenhum conselho.
+Criar um conselho
+Um conselho abrange uma matéria, ou todas as matérias se nenhuma for escolhida. O quórum é o número de membros que têm de votar antes de uma decisão poder ser registada. Cabe-lhe a si fixá-lo; não é sugerido nenhum número.
+Nome do conselho
+O que decide, numa frase (opcional)
+Matéria
+Todas as matérias
+Quórum: quantos membros têm de votar
+Criar o conselho
+A processar…
+O conselho está criado e ainda não está convocado. Dê lugar aos seus membros e depois convoque-o.
+Convocado
+Não convocado
+Dissolvido
+Quórum: {count}
+Membros com lugar: {count}
+Presidência
+Membro
+Renunciou
+Afastado
+Retirar do conselho
+Como o registo refere a saída
+Motivo, guardado com o registo
+Cancelar
+Esse membro já não tem lugar.
+Dar lugar a um membro
+Escolha um revisor…
+Lugar na qualidade de
+Dar o lugar
+Lugar atribuído. Convoque o conselho quando houver membros suficientes com lugar.
+Não é possível dar lugar a ninguém agora: não resta nenhum revisor verificado e nomeado para o conselho que não tenha lugar.
+Só pode receber lugar um revisor que tenha sido verificado e que o proprietário tenha nomeado para o conselho. O proprietário faz a nomeação na página das funções; a equipa de governação verifica um revisor no registo de revisores.
+Funções e nomeações
+Registo de revisores
+Convocar o conselho
+O conselho está convocado. Podem abrir-se casos e expressar-se votos.
+Encerrar a sessão do conselho
+O conselho já não está reunido. Nada pode ser votado nem decidido até ser convocado de novo.
+Dissolver o conselho
+Um conselho dissolvido não pode voltar a ser convocado, e ninguém pode receber lugar nele. Os seus casos ficam no registo.
+O conselho está dissolvido. Os seus casos ficam no registo.
+Casos
+Não foi aberto nenhum caso para este conselho.
+Versão {number}
+Rascunho
+Enviado para revisão
+Aprovado, não publicado
+Publicado
+Retirado
+Rejeitado
+À espera de uma decisão
+Aprovado
+Rejeitado
+Retirado
+Há quórum. Votos expressos: {cast}. Necessários: {quorum}
+À espera de quórum. Votos expressos: {cast}. Necessários: {quorum}
+Os votos até agora. A favor: {approve}. Contra: {reject}. Abstenção: {abstain}
+Registar a decisão
+A decisão do conselho
+O que foi decidido, numa frase
+A decisão está registada.
+Abrir um caso sobre uma versão
+Escolha uma versão de um curso…
+Abrir o caso
+O caso está aberto. Os membros com lugar já podem votar.
+Nenhuma versão não publicada está à espera de um caso.
+Só o proprietário cria um conselho, dá lugar a um membro ou o retira, e convoca o conselho, encerra a sua sessão ou o dissolve. A equipa de governação pode abrir um caso e registar uma decisão. Nada foi alterado.
+A sua sessão está terminada. Inicie sessão e tente de novo.
+Dê ao conselho um nome com pelo menos {min} caracteres.
+Um quórum é um número inteiro de membros, de {min} a {max}.
+Isso já não existe: o conselho, a pessoa, a versão ou o caso. Nada foi alterado.
+Este conselho foi dissolvido. Nada foi alterado.
+Essa pessoa já tem lugar neste conselho.
+Escreva o motivo, com pelo menos {min} caracteres. Fica guardado com o registo.
+Essa pessoa já não tem lugar neste conselho.
+Retirar este membro deixaria um conselho convocado com menos membros do que o seu quórum, incapaz de decidir o que quer que seja. Encerre primeiro a sessão do conselho e depois retire o membro.
+Há menos membros com lugar do que o quórum. Dê pelo menos tantos lugares quantos o quórum e depois convoque o conselho.
+Este conselho ainda tem casos à espera. Registe uma decisão em cada um antes de o dissolver.
+Este conselho não está convocado. Um caso só é aberto, votado e decidido enquanto o estiver, e só o proprietário o convoca.
+Essa versão já está publicada ou retirada. Um conselho decide antes da publicação, não depois.
+Essa versão já tem um caso à espera de um conselho.
+Esse caso já foi decidido.
+Escreva o que o conselho decidiu, com pelo menos {min} caracteres. Uma decisão que ninguém consegue ler não é um registo.
+O conselho não atingiu o quórum. Não se pode registar uma decisão até que membros suficientes tenham votado.
+Essa decisão contradiz os votos. Leia a contagem no caso antes de decidir.
+Não foi possível fazer isso. Nada foi alterado.
+Não conseguimos confirmar que isso foi feito. Abra esta página de novo para ver.
+### sw
+Usimamizi
+Bodi za wanazuoni
+Bodi ya wanazuoni huamua swali ambalo mkaguzi mmoja hapaswi kulimaliza peke yake. Mmiliki huunda bodi na kuweka akidi yake; wafanyakazi hufungua shauri kuhusu toleo la kozi ambalo halijachapishwa; wajumbe hupiga kura; mwenyekiti, timu ya utawala au mmiliki hurekodi uamuzi.
+Bodi: {count}
+Zilizoitishwa: {count}
+Mashauri yanayosubiri: {count}
+Uchapishaji husubiri uamuzi wa bodi.
+Uchapishaji bado hausubiri uamuzi wa bodi.
+Unaweza kusoma ukurasa huu, kufungua shauri na kurekodi uamuzi. Ni mmiliki pekee anayeunda bodi, kuwapa wajumbe wake viti, kuiitisha na kuivunja.
+Shauri hukubaliwa tu pale bodi inapofikia akidi yake na kura za kukubali zikiwa nyingi kuliko za kukataa. Maadamu uchapishaji hausubiri bodi, hakuna kati ya haya kinachochelewesha uchapishaji: bodi inaweza kutumika kabla haijawa ya lazima. Kama uchapishaji unasubiri au la huwekwa kwenye ukurasa wa vidhibiti, kwa sababu iliyoandikwa.
+Vidhibiti
+Bodi hazikuweza kusomwa kwa sasa. Hakuna kilichobadilishwa. Jaribu tena baada ya muda mfupi.
+Hakuna bodi iliyoundwa.
+Unda bodi
+Bodi hushughulikia somo moja, au masomo yote ikiwa hakuna lililochaguliwa. Akidi ni idadi ya wajumbe wanaopaswa kupiga kura kabla uamuzi haujarekodiwa. Ni wewe unayeiweka; hakuna namba inayopendekezwa.
+Jina la bodi
+Inaamua nini, kwa sentensi moja (si lazima)
+Somo
+Masomo yote
+Akidi: wajumbe wangapi lazima wapige kura
+Unda bodi
+Inafanya kazi…
+Bodi imeundwa na bado haijaitishwa. Wape wajumbe wake viti, kisha iitishe.
+Imeitishwa
+Haijaitishwa
+Imevunjwa
+Akidi: {count}
+Wajumbe wenye viti: {count}
+Mwenyekiti
+Mjumbe
+Amejiuzulu
+Ameondolewa
+Ondoa kwenye bodi
+Jinsi rekodi inavyosema aliondoka
+Sababu, huhifadhiwa pamoja na rekodi
+Ghairi
+Mjumbe huyo hana kiti tena.
+Mpe mjumbe kiti
+Chagua mkaguzi…
+Mpe kiti kama
+Mpe kiti
+Kiti kimetolewa. Itisha bodi wajumbe wa kutosha wakishapata viti.
+Hakuna anayeweza kupewa kiti sasa: hajabaki mkaguzi aliyekaguliwa na kuteuliwa kwenye bodi ambaye hana kiti.
+Ni mkaguzi aliyekaguliwa, na ambaye mmiliki amemteua kwenye bodi, pekee anayeweza kupewa kiti. Mmiliki hufanya uteuzi kwenye ukurasa wa majukumu; timu ya utawala humkagua mkaguzi kwenye rejista ya wakaguzi.
+Majukumu na uteuzi
+Rejista ya wakaguzi
+Itisha bodi
+Bodi imeitishwa. Mashauri yanaweza kufunguliwa na kura kupigwa.
+Ahirisha kikao cha bodi
+Bodi haiko kikaoni tena. Hakuna kinachoweza kupigiwa kura wala kuamuliwa hadi iitishwe tena.
+Vunja bodi
+Bodi iliyovunjwa haiwezi kuitishwa tena, na hakuna anayeweza kupewa kiti ndani yake. Mashauri yake hubaki kwenye rekodi.
+Bodi imevunjwa. Mashauri yake hubaki kwenye rekodi.
+Mashauri
+Hakuna shauri lililofunguliwa kwa bodi hii.
+Toleo la {number}
+Rasimu
+Limewasilishwa kwa ukaguzi
+Limekubaliwa, halijachapishwa
+Imechapishwa
+Imeondolewa
+Imekataliwa
+Linasubiri uamuzi
+Imekubaliwa
+Imekataliwa
+Imeondolewa
+Akidi imetimia. Kura zilizopigwa: {cast}. Zinazohitajika: {quorum}
+Inasubiri akidi. Kura zilizopigwa: {cast}. Zinazohitajika: {quorum}
+Kura hadi sasa. Kukubali: {approve}. Kukataa: {reject}. Kujizuia: {abstain}
+Rekodi uamuzi
+Uamuzi wa bodi
+Kilichoamuliwa, kwa sentensi moja
+Uamuzi umerekodiwa.
+Fungua shauri kuhusu toleo
+Chagua toleo la kozi…
+Fungua shauri
+Shauri limefunguliwa. Wajumbe wenye viti sasa wanaweza kulipigia kura.
+Hakuna toleo ambalo halijachapishwa linalosubiri shauri.
+Ni mmiliki pekee anayeunda bodi, kumpa mjumbe kiti au kumwondoa, na kuitisha bodi, kuahirisha kikao chake au kuivunja. Timu ya utawala inaweza kufungua shauri na kurekodi uamuzi. Hakuna kilichobadilishwa.
+Umetoka kwenye akaunti. Ingia kisha ujaribu tena.
+Ipe bodi jina la herufi zisizopungua {min}.
+Akidi ni namba kamili ya wajumbe, kuanzia {min} hadi {max}.
+Hicho hakipo tena: bodi, mtu, toleo au shauri. Hakuna kilichobadilishwa.
+Bodi hii imevunjwa. Hakuna kilichobadilishwa.
+Mtu huyo tayari ana kiti kwenye bodi hii.
+Andika sababu, kwa herufi zisizopungua {min}. Huhifadhiwa pamoja na rekodi.
+Mtu huyo hana kiti tena kwenye bodi hii.
+Kumwondoa mjumbe huyu kutaiacha bodi iliyoitishwa na wajumbe wachache kuliko akidi yake, isiweze kuamua chochote. Ahirisha kwanza kikao cha bodi, kisha mwondoe mjumbe.
+Wajumbe wenye viti ni wachache kuliko akidi. Toa viti angalau sawa na akidi, kisha itisha bodi.
+Bodi hii bado ina mashauri yanayosubiri. Rekodi uamuzi kwa kila moja kabla ya kuivunja.
+Bodi hii haijaitishwa. Shauri hufunguliwa, hupigiwa kura na kuamuliwa tu wakati bodi imeitishwa, na ni mmiliki pekee anayeiitisha.
+Toleo hilo tayari limechapishwa au limeondolewa. Bodi huamua kabla ya uchapishaji, si baada yake.
+Toleo hilo tayari lina shauri linalosubiri bodi.
+Shauri hilo tayari limeamuliwa.
+Andika kile bodi ilichoamua, kwa herufi zisizopungua {min}. Uamuzi ambao hakuna anayeweza kuusoma si rekodi.
+Bodi haijafikia akidi yake. Uamuzi hauwezi kurekodiwa hadi wajumbe wa kutosha wapige kura.
+Uamuzi huo unapingana na kura. Soma hesabu kwenye shauri kabla ya kuamua.
+Hilo halikuweza kufanyika. Hakuna kilichobadilishwa.
+Hatukuweza kuthibitisha kwamba hilo limefanyika. Fungua ukurasa huu tena ili uone.
+### af
+Administrasie
+Rade van geleerdes
+’n Raad van geleerdes besluit oor ’n vraag wat een beoordelaar nie alleen behoort af te handel nie. Die eienaar skep ’n raad en stel sy kworum; personeel open ’n saak oor ’n ongepubliseerde weergawe van ’n kursus; die lede stem; die voorsitter, die bestuurspan of die eienaar teken die besluit aan.
+Rade: {count}
+Byeengeroep: {count}
+Sake wat wag: {count}
+Publikasie wag op ’n raad se besluit.
+Publikasie wag nog nie op ’n raad se besluit nie.
+Jy kan hierdie bladsy lees, ’n saak open en ’n besluit aanteken. Net die eienaar skep ’n raad, gee sy lede setels, roep dit byeen en ontbind dit.
+’n Saak word net goedgekeur wanneer die raad sy kworum bereik het en meer lede gestem het om goed te keur as om af te keur. Solank publikasie nie op ’n raad wag nie, hou niks hiervan ’n publikasie op nie: ’n raad kan gebruik word voordat dit vereis word. Of publikasie wag, word op die bladsy met beheerinstellings gestel, met ’n geskrewe rede.
+Beheerinstellings
+Die rade kon nie nou gelees word nie. Niks is verander nie. Probeer oor ’n oomblik weer.
+Geen raad is geskep nie.
+Skep ’n raad
+’n Raad dek een vak, of elke vak as geeneen gekies word nie. Die kworum is die getal lede wat moet stem voordat ’n besluit aangeteken kan word. Dit is joune om te stel; geen getal word voorgestel nie.
+Naam van die raad
+Waaroor dit besluit, in een sin (opsioneel)
+Vak
+Elke vak
+Kworum: hoeveel lede moet stem
+Skep die raad
+Besig…
+Die raad is geskep en nog nie byeengeroep nie. Gee sy lede setels en roep dit dan byeen.
+Byeengeroep
+Nie byeengeroep nie
+Ontbind
+Kworum: {count}
+Lede met ’n setel: {count}
+Voorsitter
+Lid
+Het uitgetree
+Verwyder
+Verwyder uit die raad
+Hoe die rekord sê hulle is weg
+Rede, wat by die rekord gehou word
+Kanselleer
+Daardie lid het nie meer ’n setel nie.
+Gee ’n lid ’n setel
+Kies ’n beoordelaar…
+Gee die setel as
+Gee die setel
+Setel gegee. Roep die raad byeen sodra genoeg lede setels het.
+Niemand kan nou ’n setel kry nie: daar is geen beoordelaar oor wat nagegaan en op die raad aangestel is en nog nie ’n setel het nie.
+Net ’n beoordelaar wat nagegaan is, en wat die eienaar op die raad aangestel het, kan ’n setel kry. Die eienaar doen die aanstelling op die rolleblad; die bestuurspan gaan ’n beoordelaar op die beoordelaarsregister na.
+Rolle en aanstellings
+Beoordelaarsregister
+Roep die raad byeen
+Die raad is byeengeroep. Sake kan geopen en stemme uitgebring word.
+Verdaag die raad
+Die raad sit nie meer nie. Oor niks kan gestem of besluit word totdat dit weer byeengeroep word nie.
+Ontbind die raad
+’n Ontbinde raad kan nie weer byeengeroep word nie, en niemand kan ’n setel daarin kry nie. Sy sake bly op rekord.
+Die raad is ontbind. Sy sake bly op rekord.
+Sake
+Geen saak is vir hierdie raad geopen nie.
+Weergawe {number}
+Konsep
+Ingedien vir beoordeling
+Goedgekeur, nie gepubliseer nie
+Gepubliseer
+Onttrek
+Verwerp
+Wag op ’n besluit
+Goedgekeur
+Afgekeur
+Teruggetrek
+Kworum bereik. Stemme uitgebring: {cast}. Nodig: {quorum}
+Wag op kworum. Stemme uitgebring: {cast}. Nodig: {quorum}
+Die stemme tot dusver. Keur goed: {approve}. Keur af: {reject}. Buite stemming: {abstain}
+Teken die besluit aan
+Die raad se besluit
+Wat besluit is, in een sin
+Die besluit is aangeteken.
+Open ’n saak oor ’n weergawe
+Kies ’n weergawe van ’n kursus…
+Open die saak
+Die saak is oop. Lede met ’n setel kan nou daaroor stem.
+Geen ongepubliseerde weergawe wag op ’n saak nie.
+Net die eienaar skep ’n raad, gee ’n lid ’n setel of verwyder hom, en roep die raad byeen, verdaag of ontbind dit. Die bestuurspan mag ’n saak open en ’n besluit aanteken. Niks is verander nie.
+Jy is afgemeld. Meld aan en probeer weer.
+Gee die raad ’n naam van minstens {min} karakters.
+’n Kworum is ’n heelgetal lede, van {min} tot {max}.
+Dit is nie meer daar nie: die raad, die persoon, die weergawe of die saak. Niks is verander nie.
+Hierdie raad is ontbind. Niks is verander nie.
+Daardie persoon het reeds ’n setel op hierdie raad.
+Skryf die rede, in minstens {min} karakters. Dit word by die rekord gehou.
+Daardie persoon het nie meer ’n setel op hierdie raad nie.
+Om hierdie lid te verwyder sou ’n byeengeroepe raad met minder lede as sy kworum laat, nie in staat om enigiets te besluit nie. Verdaag eers die raad en verwyder dan die lid.
+Minder lede het ’n setel as die kworum. Gee minstens soveel setels as die kworum en roep dan die raad byeen.
+Hierdie raad het nog sake wat wag. Teken ’n besluit oor elkeen aan voordat jy dit ontbind.
+Hierdie raad is nie byeengeroep nie. ’n Saak word net geopen, oor gestem en besluit terwyl dit is, en net die eienaar roep dit byeen.
+Daardie weergawe is reeds gepubliseer of onttrek. ’n Raad besluit voor publikasie, nie daarna nie.
+Daardie weergawe het reeds ’n saak wat op ’n raad wag.
+Daardie saak is reeds besluit.
+Skryf wat die raad besluit het, in minstens {min} karakters. ’n Besluit wat niemand kan lees nie, is nie ’n rekord nie.
+Die raad het nie sy kworum bereik nie. ’n Besluit kan nie aangeteken word totdat genoeg lede gestem het nie.
+Daardie besluit weerspreek die stemme. Lees die telling op die saak voordat jy besluit.
+Dit kon nie gedoen word nie. Niks is verander nie.
+Ons kon nie bevestig dat dit gedoen is nie. Maak hierdie bladsy weer oop om te sien.
+### zh-hans
+管理
+各学术委员会
+由学者组成的委员会，裁决不应由一位审阅者独自定夺的问题。所有者设立委员会并设定其法定人数；工作人员针对某门课程尚未发布的版本立案；成员投票；由主席、治理团队或所有者登记决定。
+委员会：{count}
+已召集：{count}
+等待中的案件：{count}
+发布须等待委员会的决定。
+发布目前尚不等待委员会的决定。
+你可以阅读本页、立案并登记决定。只有所有者可以设立委员会、给成员安排席位、召集委员会和解散委员会。
+只有在委员会达到法定人数、且赞成票多于反对票时，案件才算通过。只要发布不等待委员会，这一切都不会耽搁任何发布：委员会可以在成为必需之前就使用。发布是否等待，在控制项页面设定，并附书面理由。
+控制项
+目前无法读取委员会。没有任何更改。请稍后再试。
+尚未设立任何委员会。
+设立委员会
+一个委员会负责一个学科；如果不选，则负责所有学科。法定人数是登记决定之前必须投票的成员人数。这个数字由你设定，系统不会给出建议。
+委员会名称
+它裁决什么，用一句话说明（选填）
+学科
+所有学科
+法定人数：必须有多少成员投票
+设立委员会
+处理中…
+委员会已设立，尚未召集。先给成员安排席位，再召集委员会。
+已召集
+未召集
+已解散
+法定人数：{count}
+有席位的成员：{count}
+主席
+成员
+已退出
+已被移除
+移出委员会
+记录中如何写明其离开
+理由，随记录保存
+取消
+该成员已不再有席位。
+给成员安排席位
+选择一位审阅者…
+席位身份
+安排席位
+席位已安排。有足够成员取得席位后，请召集委员会。
+目前无法给任何人安排席位：已核实并已被任命进入委员会、且尚无席位的审阅者已经没有了。
+只有已核实、并由所有者任命进入委员会的审阅者才能取得席位。任命由所有者在角色页面进行；治理团队在审阅者名册中核实审阅者。
+角色与任命
+审阅者名册
+召集委员会
+委员会已召集。可以立案和投票。
+让委员会休会
+委员会已不在开会。在重新召集之前，任何事项都不能表决或裁决。
+解散委员会
+已解散的委员会不能再召集，也不能再给任何人安排席位。它的案件保留在记录中。
+委员会已解散。它的案件保留在记录中。
+案件
+尚未为本委员会立案。
+第 {number} 版
+草稿
+已提交审阅
+已通过，未发布
+已发布
+已停用
+已否决
+等待决定
+已通过
+已否决
+已撤回
+已达法定人数。已投票数：{cast}。所需：{quorum}
+等待达到法定人数。已投票数：{cast}。所需：{quorum}
+目前的投票。赞成：{approve}。反对：{reject}。弃权：{abstain}
+登记决定
+委员会的决定
+决定了什么，用一句话说明
+决定已登记。
+针对某个版本立案
+选择某门课程的一个版本…
+立案
+案件已立。有席位的成员现在可以投票。
+没有尚未发布的版本在等待立案。
+只有所有者可以设立委员会、给成员安排席位或移除成员，以及召集委员会、让其休会或将其解散。治理团队可以立案并登记决定。没有任何更改。
+你已退出登录。请登录后再试。
+请给委员会起一个至少 {min} 个字符的名称。
+法定人数是成员的整数人数，从 {min} 到 {max}。
+它已不存在：委员会、人员、版本或案件。没有任何更改。
+本委员会已解散。没有任何更改。
+此人在本委员会中已有席位。
+请写明理由，至少 {min} 个字符。理由随记录保存。
+此人在本委员会中已不再有席位。
+移除这位成员会使已召集的委员会成员少于法定人数，无法作出任何决定。请先让委员会休会，再移除该成员。
+有席位的成员少于法定人数。请至少安排与法定人数相同的席位，再召集委员会。
+本委员会仍有等待中的案件。解散之前，请为每个案件登记决定。
+本委员会尚未召集。只有在召集期间才能立案、表决和裁决，而且只有所有者可以召集。
+该版本已发布或已停用。委员会在发布之前裁决，而不是之后。
+该版本已有一个案件在等待委员会。
+该案件已有决定。
+请写明委员会的决定，至少 {min} 个字符。谁也读不懂的决定不算记录。
+委员会尚未达到法定人数。在足够多的成员投票之前，不能登记决定。
+该决定与投票结果相矛盾。裁决之前，请先阅读案件上的计票。
+无法完成这项操作。没有任何更改。
+我们无法确认这项操作已完成。请重新打开此页面查看。
+### zh-hant
+管理
+各學術委員會
+由學者組成的委員會，裁決不應由一位審閱者獨自定奪的問題。擁有者設立委員會並設定其法定人數；工作人員針對某門課程尚未發布的版本立案；成員投票；由主席、治理團隊或擁有者登記決定。
+委員會：{count}
+已召集：{count}
+等待中的案件：{count}
+發布須等待委員會的決定。
+發布目前尚不等待委員會的決定。
+你可以閱讀本頁、立案並登記決定。只有擁有者可以設立委員會、為成員安排席位、召集委員會和解散委員會。
+只有在委員會達到法定人數、且贊成票多於反對票時，案件才算通過。只要發布不等待委員會，這一切都不會耽擱任何發布：委員會可以在成為必需之前就使用。發布是否等待，在控制項頁面設定，並附書面理由。
+控制項
+目前無法讀取委員會。沒有任何變更。請稍後再試。
+尚未設立任何委員會。
+設立委員會
+一個委員會負責一個學科；如果不選，則負責所有學科。法定人數是登記決定之前必須投票的成員人數。這個數字由你設定，系統不會給出建議。
+委員會名稱
+它裁決什麼，用一句話說明（選填）
+學科
+所有學科
+法定人數：必須有多少成員投票
+設立委員會
+處理中…
+委員會已設立，尚未召集。先為成員安排席位，再召集委員會。
+已召集
+未召集
+已解散
+法定人數：{count}
+有席位的成員：{count}
+主席
+成員
+已退出
+已被移除
+移出委員會
+記錄中如何寫明其離開
+理由，隨記錄保存
+取消
+該成員已不再有席位。
+為成員安排席位
+選擇一位審閱者…
+席位身分
+安排席位
+席位已安排。有足夠成員取得席位後，請召集委員會。
+目前無法為任何人安排席位：已核實並已被任命進入委員會、且尚無席位的審閱者已經沒有了。
+只有已核實、並由擁有者任命進入委員會的審閱者才能取得席位。任命由擁有者在角色頁面進行；治理團隊在審閱者名冊中核實審閱者。
+角色與任命
+審閱者名冊
+召集委員會
+委員會已召集。可以立案和投票。
+讓委員會休會
+委員會已不在開會。在重新召集之前，任何事項都不能表決或裁決。
+解散委員會
+已解散的委員會不能再召集，也不能再為任何人安排席位。它的案件保留在記錄中。
+委員會已解散。它的案件保留在記錄中。
+案件
+尚未為本委員會立案。
+第 {number} 版
+草稿
+已提交審閱
+已通過，未發布
+已發布
+已停用
+已否決
+等待決定
+已通過
+已否決
+已撤回
+已達法定人數。已投票數：{cast}。所需：{quorum}
+等待達到法定人數。已投票數：{cast}。所需：{quorum}
+目前的投票。贊成：{approve}。反對：{reject}。棄權：{abstain}
+登記決定
+委員會的決定
+決定了什麼，用一句話說明
+決定已登記。
+針對某個版本立案
+選擇某門課程的一個版本…
+立案
+案件已立。有席位的成員現在可以投票。
+沒有尚未發布的版本在等待立案。
+只有擁有者可以設立委員會、為成員安排席位或移除成員，以及召集委員會、讓其休會或將其解散。治理團隊可以立案並登記決定。沒有任何變更。
+你已登出。請登入後再試。
+請為委員會取一個至少 {min} 個字元的名稱。
+法定人數是成員的整數人數，從 {min} 到 {max}。
+它已不存在：委員會、人員、版本或案件。沒有任何變更。
+本委員會已解散。沒有任何變更。
+此人在本委員會中已有席位。
+請寫明理由，至少 {min} 個字元。理由隨記錄保存。
+此人在本委員會中已不再有席位。
+移除這位成員會使已召集的委員會成員少於法定人數，無法作出任何決定。請先讓委員會休會，再移除該成員。
+有席位的成員少於法定人數。請至少安排與法定人數相同的席位，再召集委員會。
+本委員會仍有等待中的案件。解散之前，請為每個案件登記決定。
+本委員會尚未召集。只有在召集期間才能立案、表決和裁決，而且只有擁有者可以召集。
+該版本已發布或已停用。委員會在發布之前裁決，而不是之後。
+該版本已有一個案件在等待委員會。
+該案件已有決定。
+請寫明委員會的決定，至少 {min} 個字元。誰也讀不懂的決定不算記錄。
+委員會尚未達到法定人數。在足夠多的成員投票之前，不能登記決定。
+該決定與投票結果相矛盾。裁決之前，請先閱讀案件上的計票。
+無法完成這項操作。沒有任何變更。
+我們無法確認這項操作已完成。請重新開啟此頁面查看。
+### vi
+Quản trị
+Các hội đồng học giả
+Một hội đồng học giả quyết định câu hỏi mà một người duyệt không nên tự mình giải quyết. Chủ sở hữu lập hội đồng và đặt số phiếu tối thiểu; nhân viên mở hồ sơ về một phiên bản chưa xuất bản của một khóa học; các thành viên biểu quyết; chủ tịch, nhóm quản trị hoặc chủ sở hữu ghi nhận quyết định.
+Hội đồng: {count}
+Đã triệu tập: {count}
+Hồ sơ đang chờ: {count}
+Việc xuất bản chờ quyết định của một hội đồng.
+Việc xuất bản hiện chưa chờ quyết định của hội đồng.
+Bạn có thể đọc trang này, mở hồ sơ và ghi nhận quyết định. Chỉ chủ sở hữu mới lập hội đồng, xếp ghế cho thành viên, triệu tập và giải thể hội đồng.
+Một hồ sơ chỉ được chấp thuận khi hội đồng đã đủ số phiếu tối thiểu và số phiếu tán thành nhiều hơn số phiếu bác bỏ. Chừng nào việc xuất bản chưa chờ hội đồng thì không điều gì ở đây cản trở việc xuất bản: hội đồng có thể được dùng trước khi trở thành bắt buộc. Việc xuất bản có chờ hay không được đặt ở trang thiết lập kiểm soát, kèm lý do bằng văn bản.
+Thiết lập kiểm soát
+Hiện không đọc được các hội đồng. Không có gì thay đổi. Hãy thử lại sau giây lát.
+Chưa có hội đồng nào được lập.
+Lập hội đồng
+Một hội đồng phụ trách một môn học, hoặc mọi môn học nếu không chọn môn nào. Số phiếu tối thiểu là số thành viên phải biểu quyết trước khi có thể ghi nhận một quyết định. Con số này do bạn đặt; không có con số nào được gợi ý.
+Tên hội đồng
+Hội đồng quyết định điều gì, trong một câu (không bắt buộc)
+Môn học
+Mọi môn học
+Số phiếu tối thiểu: bao nhiêu thành viên phải biểu quyết
+Lập hội đồng
+Đang xử lý…
+Hội đồng đã được lập và chưa được triệu tập. Hãy xếp ghế cho các thành viên rồi triệu tập.
+Đã triệu tập
+Chưa triệu tập
+Đã giải thể
+Số phiếu tối thiểu: {count}
+Thành viên có ghế: {count}
+Chủ tịch
+Thành viên
+Đã rút lui
+Đã bị gỡ
+Gỡ khỏi hội đồng
+Sổ ghi việc họ rời đi như thế nào
+Lý do, được lưu cùng hồ sơ ghi chép
+Huỷ
+Thành viên đó không còn ghế nữa.
+Xếp ghế cho một thành viên
+Chọn một người duyệt…
+Xếp ghế với tư cách
+Xếp ghế
+Đã xếp ghế. Hãy triệu tập hội đồng khi đủ thành viên có ghế.
+Hiện không thể xếp ghế cho ai: không còn người duyệt nào đã được kiểm tra và bổ nhiệm vào hội đồng mà chưa có ghế.
+Chỉ người duyệt đã được kiểm tra và được chủ sở hữu bổ nhiệm vào hội đồng mới có thể được xếp ghế. Chủ sở hữu bổ nhiệm trên trang vai trò; nhóm quản trị kiểm tra người duyệt trên sổ đăng ký người duyệt.
+Vai trò và bổ nhiệm
+Sổ đăng ký người duyệt
+Triệu tập hội đồng
+Hội đồng đã được triệu tập. Có thể mở hồ sơ và bỏ phiếu.
+Tạm ngừng họp hội đồng
+Hội đồng không còn họp nữa. Không thể biểu quyết hay quyết định điều gì cho đến khi hội đồng được triệu tập lại.
+Giải thể hội đồng
+Hội đồng đã giải thể không thể được triệu tập lại, và không ai có thể được xếp ghế trong đó. Các hồ sơ của nó vẫn được lưu lại.
+Hội đồng đã giải thể. Các hồ sơ của nó vẫn được lưu lại.
+Hồ sơ
+Chưa có hồ sơ nào được mở cho hội đồng này.
+Phiên bản {number}
+Bản nháp
+Đã gửi để duyệt
+Đã chấp thuận, chưa xuất bản
+Đã xuất bản
+Đã ngừng
+Đã bị bác bỏ
+Đang chờ quyết định
+Đã được chấp thuận
+Đã bị bác bỏ
+Đã rút lại
+Đã đủ số phiếu tối thiểu. Số phiếu đã bỏ: {cast}. Cần: {quorum}
+Đang chờ đủ số phiếu tối thiểu. Số phiếu đã bỏ: {cast}. Cần: {quorum}
+Số phiếu đến lúc này. Tán thành: {approve}. Bác bỏ: {reject}. Phiếu trắng: {abstain}
+Ghi nhận quyết định
+Quyết định của hội đồng
+Điều đã được quyết định, trong một câu
+Quyết định đã được ghi nhận.
+Mở hồ sơ về một phiên bản
+Chọn một phiên bản của khóa học…
+Mở hồ sơ
+Hồ sơ đã được mở. Các thành viên có ghế giờ có thể biểu quyết.
+Không có phiên bản chưa xuất bản nào đang chờ hồ sơ.
+Chỉ chủ sở hữu mới lập hội đồng, xếp ghế cho thành viên hoặc gỡ thành viên, và triệu tập, tạm ngừng họp hoặc giải thể hội đồng. Nhóm quản trị có thể mở hồ sơ và ghi nhận quyết định. Không có gì thay đổi.
+Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.
+Hãy đặt cho hội đồng một tên dài ít nhất {min} ký tự.
+Số phiếu tối thiểu là một số nguyên thành viên, từ {min} đến {max}.
+Thứ đó không còn nữa: hội đồng, người, phiên bản hoặc hồ sơ. Không có gì thay đổi.
+Hội đồng này đã giải thể. Không có gì thay đổi.
+Người đó đã có ghế trong hội đồng này rồi.
+Hãy viết lý do, ít nhất {min} ký tự. Lý do được lưu cùng hồ sơ ghi chép.
+Người đó không còn ghế trong hội đồng này nữa.
+Gỡ thành viên này sẽ khiến một hội đồng đang họp còn ít thành viên hơn số phiếu tối thiểu và không thể quyết định điều gì. Hãy tạm ngừng họp hội đồng trước, rồi gỡ thành viên.
+Số thành viên có ghế ít hơn số phiếu tối thiểu. Hãy xếp ít nhất đủ số ghế bằng số phiếu tối thiểu, rồi triệu tập hội đồng.
+Hội đồng này vẫn còn hồ sơ đang chờ. Hãy ghi nhận quyết định cho từng hồ sơ trước khi giải thể.
+Hội đồng này chưa được triệu tập. Hồ sơ chỉ được mở, biểu quyết và quyết định trong lúc hội đồng được triệu tập, và chỉ chủ sở hữu mới triệu tập.
+Phiên bản đó đã được xuất bản hoặc đã ngừng dùng. Hội đồng quyết định trước khi xuất bản, không phải sau đó.
+Phiên bản đó đã có một hồ sơ đang chờ hội đồng.
+Hồ sơ đó đã được quyết định rồi.
+Hãy viết hội đồng đã quyết định điều gì, ít nhất {min} ký tự. Một quyết định không ai đọc được thì không phải là bản ghi.
+Hội đồng chưa đủ số phiếu tối thiểu. Không thể ghi nhận quyết định cho đến khi đủ thành viên biểu quyết.
+Quyết định đó trái với các phiếu bầu. Hãy đọc kết quả kiểm phiếu trong hồ sơ trước khi quyết định.
+Không thể thực hiện việc đó. Không có gì thay đổi.
+Chúng tôi không thể xác nhận việc đó đã được thực hiện. Hãy mở lại trang này để xem.
+### th
+การดูแลระบบ
+คณะกรรมการผู้ทรงความรู้
+คณะกรรมการผู้ทรงความรู้ตัดสินคำถามที่ผู้ตรวจทานคนเดียวไม่ควรชี้ขาดเอง เจ้าของตั้งคณะกรรมการและกำหนดองค์ประชุม เจ้าหน้าที่เปิดเรื่องต่อเวอร์ชันของคอร์สที่ยังไม่เผยแพร่ สมาชิกลงคะแนน แล้วประธาน ทีมกำกับดูแล หรือเจ้าของเป็นผู้บันทึกคำตัดสิน
+คณะกรรมการ: {count}
+เรียกประชุมแล้ว: {count}
+เรื่องที่รออยู่: {count}
+การเผยแพร่รอคำตัดสินของคณะกรรมการ
+การเผยแพร่ยังไม่รอคำตัดสินของคณะกรรมการ
+คุณอ่านหน้านี้ เปิดเรื่อง และบันทึกคำตัดสินได้ มีเพียงเจ้าของที่ตั้งคณะกรรมการ ให้ที่นั่งแก่สมาชิก เรียกประชุม และยุบคณะกรรมการ
+เรื่องจะได้รับอนุมัติก็ต่อเมื่อคณะกรรมการครบองค์ประชุมและเสียงเห็นชอบมากกว่าเสียงไม่เห็นชอบ ตราบใดที่การเผยแพร่ยังไม่รอคณะกรรมการ สิ่งเหล่านี้จะไม่หน่วงการเผยแพร่ใด ๆ คณะกรรมการใช้งานได้ก่อนที่จะเป็นข้อบังคับ การเผยแพร่จะรอหรือไม่นั้นกำหนดในหน้าการตั้งค่าควบคุม พร้อมเหตุผลเป็นลายลักษณ์อักษร
+การตั้งค่าควบคุม
+อ่านคณะกรรมการไม่ได้ในขณะนี้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดลองอีกครั้งในอีกสักครู่
+ยังไม่มีการตั้งคณะกรรมการ
+ตั้งคณะกรรมการ
+คณะกรรมการหนึ่งชุดดูแลหนึ่งวิชา หรือทุกวิชาหากไม่เลือกวิชาใด องค์ประชุมคือจำนวนสมาชิกที่ต้องลงคะแนนก่อนจะบันทึกคำตัดสินได้ คุณเป็นผู้กำหนดจำนวนนี้ ระบบไม่เสนอตัวเลขใดให้
+ชื่อคณะกรรมการ
+ตัดสินเรื่องอะไร ในหนึ่งประโยค (ไม่บังคับ)
+วิชา
+ทุกวิชา
+องค์ประชุม: ต้องมีสมาชิกกี่คนลงคะแนน
+ตั้งคณะกรรมการ
+กำลังดำเนินการ…
+ตั้งคณะกรรมการแล้วและยังไม่ได้เรียกประชุม ให้ที่นั่งแก่สมาชิกก่อน แล้วจึงเรียกประชุม
+เรียกประชุมแล้ว
+ยังไม่เรียกประชุม
+ยุบแล้ว
+องค์ประชุม: {count}
+สมาชิกที่มีที่นั่ง: {count}
+ประธาน
+สมาชิก
+ลาออกแล้ว
+ถูกถอดแล้ว
+ถอดออกจากคณะกรรมการ
+บันทึกจะระบุการออกของสมาชิกอย่างไร
+เหตุผล ซึ่งเก็บไว้กับบันทึก
+ยกเลิก
+สมาชิกคนนั้นไม่มีที่นั่งแล้ว
+ให้ที่นั่งแก่สมาชิก
+เลือกผู้ตรวจทาน…
+ให้ที่นั่งในฐานะ
+ให้ที่นั่ง
+ให้ที่นั่งแล้ว เรียกประชุมคณะกรรมการเมื่อมีสมาชิกที่มีที่นั่งมากพอ
+ขณะนี้ยังให้ที่นั่งแก่ใครไม่ได้ ไม่เหลือผู้ตรวจทานที่ผ่านการตรวจสอบและได้รับแต่งตั้งเข้าคณะกรรมการซึ่งยังไม่มีที่นั่ง
+ให้ที่นั่งได้เฉพาะผู้ตรวจทานที่ผ่านการตรวจสอบและเจ้าของแต่งตั้งเข้าคณะกรรมการแล้วเท่านั้น เจ้าของแต่งตั้งในหน้าบทบาท ส่วนทีมกำกับดูแลตรวจสอบผู้ตรวจทานในทะเบียนผู้ตรวจทาน
+บทบาทและการแต่งตั้ง
+ทะเบียนผู้ตรวจทาน
+เรียกประชุมคณะกรรมการ
+เรียกประชุมคณะกรรมการแล้ว เปิดเรื่องและลงคะแนนได้
+เลิกประชุมคณะกรรมการ
+คณะกรรมการไม่ได้ประชุมอยู่แล้ว จะลงคะแนนหรือตัดสินเรื่องใดไม่ได้จนกว่าจะเรียกประชุมอีกครั้ง
+ยุบคณะกรรมการ
+คณะกรรมการที่ยุบแล้วเรียกประชุมอีกไม่ได้ และให้ที่นั่งแก่ใครในนั้นไม่ได้ เรื่องของคณะกรรมการยังคงอยู่ในบันทึก
+ยุบคณะกรรมการแล้ว เรื่องของคณะกรรมการยังคงอยู่ในบันทึก
+เรื่อง
+ยังไม่มีการเปิดเรื่องสำหรับคณะกรรมการนี้
+ฉบับที่ {number}
+ฉบับร่าง
+ส่งให้ตรวจทานแล้ว
+อนุมัติแล้ว ยังไม่เผยแพร่
+เผยแพร่แล้ว
+ยุติแล้ว
+ไม่อนุมัติ
+รอคำตัดสิน
+อนุมัติแล้ว
+ไม่อนุมัติ
+ถอนแล้ว
+ครบองค์ประชุมแล้ว เสียงที่ลงแล้ว: {cast} ต้องการ: {quorum}
+รอให้ครบองค์ประชุม เสียงที่ลงแล้ว: {cast} ต้องการ: {quorum}
+คะแนนเสียงจนถึงตอนนี้ เห็นชอบ: {approve} ไม่เห็นชอบ: {reject} งดออกเสียง: {abstain}
+บันทึกคำตัดสิน
+คำตัดสินของคณะกรรมการ
+ตัดสินว่าอย่างไร ในหนึ่งประโยค
+บันทึกคำตัดสินแล้ว
+เปิดเรื่องต่อเวอร์ชันหนึ่ง
+เลือกเวอร์ชันของคอร์ส…
+เปิดเรื่อง
+เปิดเรื่องแล้ว สมาชิกที่มีที่นั่งลงคะแนนได้แล้ว
+ไม่มีเวอร์ชันที่ยังไม่เผยแพร่ซึ่งรอการเปิดเรื่อง
+มีเพียงเจ้าของที่ตั้งคณะกรรมการ ให้ที่นั่งแก่สมาชิกหรือถอดสมาชิก และเรียกประชุม เลิกประชุม หรือยุบคณะกรรมการ ทีมกำกับดูแลเปิดเรื่องและบันทึกคำตัดสินได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+คุณออกจากระบบแล้ว โปรดเข้าสู่ระบบแล้วลองอีกครั้ง
+ตั้งชื่อคณะกรรมการให้ยาวอย่างน้อย {min} ตัวอักษร
+องค์ประชุมคือจำนวนเต็มของสมาชิก ตั้งแต่ {min} ถึง {max}
+สิ่งนั้นไม่มีอยู่แล้ว ไม่ว่าจะเป็นคณะกรรมการ บุคคล เวอร์ชัน หรือเรื่อง ไม่มีสิ่งใดเปลี่ยนแปลง
+คณะกรรมการนี้ถูกยุบแล้ว ไม่มีสิ่งใดเปลี่ยนแปลง
+บุคคลนั้นมีที่นั่งในคณะกรรมการนี้อยู่แล้ว
+เขียนเหตุผลอย่างน้อย {min} ตัวอักษร เหตุผลจะเก็บไว้กับบันทึก
+บุคคลนั้นไม่มีที่นั่งในคณะกรรมการนี้แล้ว
+การถอดสมาชิกคนนี้จะทำให้คณะกรรมการที่เรียกประชุมแล้วมีสมาชิกน้อยกว่าองค์ประชุม และตัดสินอะไรไม่ได้ ให้เลิกประชุมคณะกรรมการก่อน แล้วจึงถอดสมาชิก
+สมาชิกที่มีที่นั่งน้อยกว่าองค์ประชุม ให้ที่นั่งอย่างน้อยเท่ากับองค์ประชุม แล้วจึงเรียกประชุมคณะกรรมการ
+คณะกรรมการนี้ยังมีเรื่องที่รออยู่ บันทึกคำตัดสินของแต่ละเรื่องก่อนยุบ
+คณะกรรมการนี้ยังไม่ได้เรียกประชุม เรื่องจะเปิด ลงคะแนน และตัดสินได้เฉพาะขณะที่เรียกประชุมแล้วเท่านั้น และมีเพียงเจ้าของที่เรียกประชุมได้
+เวอร์ชันนั้นเผยแพร่หรือเลิกใช้ไปแล้ว คณะกรรมการตัดสินก่อนการเผยแพร่ ไม่ใช่หลังจากนั้น
+เวอร์ชันนั้นมีเรื่องที่รอคณะกรรมการอยู่แล้ว
+เรื่องนั้นตัดสินไปแล้ว
+เขียนว่าคณะกรรมการตัดสินอย่างไร อย่างน้อย {min} ตัวอักษร คำตัดสินที่ไม่มีใครอ่านได้ไม่นับเป็นบันทึก
+คณะกรรมการยังไม่ครบองค์ประชุม จะบันทึกคำตัดสินไม่ได้จนกว่าสมาชิกจะลงคะแนนมากพอ
+คำตัดสินนั้นขัดกับคะแนนเสียง โปรดอ่านผลนับคะแนนในเรื่องก่อนตัดสิน
+ทำสิ่งนั้นไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+เรายืนยันไม่ได้ว่าทำสิ่งนั้นแล้ว โปรดเปิดหน้านี้อีกครั้งเพื่อดู
+### fil
+Pangangasiwa
+Mga lupon ng mga iskolar
+Ang lupon ng mga iskolar ang nagpapasya sa tanong na hindi dapat lutasin nang mag-isa ng iisang tagasuri. Ang may-ari ang bumubuo ng lupon at nagtatakda ng korum nito; ang mga kawani ay nagbubukas ng kaso tungkol sa bersyon ng kurso na hindi pa nailalathala; bumoboto ang mga kasapi; itinatala ng tagapangulo, ng pangkat ng pamamahala o ng may-ari ang pasya.
+Mga lupon: {count}
+Ipinatawag: {count}
+Mga kasong naghihintay: {count}
+Naghihintay ang paglalathala sa pasya ng lupon.
+Hindi pa naghihintay ang paglalathala sa pasya ng lupon.
+Mababasa mo ang pahinang ito, makapagbubukas ka ng kaso at makapagtatala ng pasya. Ang may-ari lamang ang bumubuo ng lupon, nagbibigay ng puwesto sa mga kasapi nito, nagpapatawag at bumubuwag dito.
+Inaaprubahan lamang ang kaso kapag naabot ng lupon ang korum nito at mas marami ang botong sang-ayon kaysa botong tutol. Hangga’t hindi naghihintay ang paglalathala sa lupon, wala sa mga ito ang pumipigil sa paglalathala: magagamit ang lupon bago pa ito kailanganin. Kung maghihintay ang paglalathala o hindi ay itinatakda sa pahina ng mga kontrol, na may nakasulat na dahilan.
+Mga kontrol
+Hindi mabasa ang mga lupon sa ngayon. Walang nabago. Subukan muli maya-maya.
+Wala pang nabubuong lupon.
+Bumuo ng lupon
+Sakop ng isang lupon ang isang paksa, o ang lahat ng paksa kung walang pinili. Ang korum ay ang bilang ng mga kasaping dapat bumoto bago maitala ang pasya. Ikaw ang magtatakda nito; walang bilang na iminumungkahi.
+Pangalan ng lupon
+Ano ang pinagpapasyahan nito, sa isang pangungusap (opsyonal)
+Paksa
+Lahat ng paksa
+Korum: ilang kasapi ang dapat bumoto
+Buuin ang lupon
+Ginagawa…
+Nabuo na ang lupon at hindi pa ipinapatawag. Bigyan ng puwesto ang mga kasapi nito, saka ito ipatawag.
+Ipinatawag
+Hindi ipinatawag
+Binuwag
+Korum: {count}
+Mga kasaping may puwesto: {count}
+Tagapangulo
+Kasapi
+Nagbitiw
+Inalis
+Alisin sa lupon
+Paano sasabihin ng talaan ang pag-alis niya
+Dahilan, itinatago kasama ng talaan
+Kanselahin
+Wala nang puwesto ang kasaping iyon.
+Bigyan ng puwesto ang isang kasapi
+Pumili ng tagasuri…
+Bigyan ng puwesto bilang
+Bigyan ng puwesto
+Naibigay na ang puwesto. Ipatawag ang lupon kapag sapat na ang mga kasaping may puwesto.
+Walang mabibigyan ng puwesto sa ngayon: wala nang natitirang tagasuring nasuri na at naitalaga sa lupon na wala pang puwesto.
+Tanging tagasuring nasuri na, at itinalaga ng may-ari sa lupon, ang mabibigyan ng puwesto. Ang may-ari ang nagtatalaga sa pahina ng mga tungkulin; sinusuri ng pangkat ng pamamahala ang tagasuri sa talaan ng mga tagasuri.
+Mga tungkulin at pagtatalaga
+Talaan ng mga tagasuri
+Ipatawag ang lupon
+Ipinatawag na ang lupon. Maaaring magbukas ng kaso at bumoto.
+Itigil muna ang pulong ng lupon
+Hindi na nagpupulong ang lupon. Walang mabobotohan o mapagpapasyahan hangga’t hindi ito muling ipinapatawag.
+Buwagin ang lupon
+Ang binuwag na lupon ay hindi na maipapatawag muli, at walang mabibigyan ng puwesto rito. Nananatili sa talaan ang mga kaso nito.
+Binuwag na ang lupon. Nananatili sa talaan ang mga kaso nito.
+Mga kaso
+Wala pang nabubuksang kaso para sa lupong ito.
+Bersyon {number}
+Draft
+Isinumite para suriin
+Inaprubahan, hindi pa nailalathala
+Nailathala
+Iniretiro
+Hindi inaprubahan
+Naghihintay ng pasya
+Inaprubahan
+Tinanggihan
+Binawi
+May korum na. Mga botong naibigay: {cast}. Kailangan: {quorum}
+Hinihintay ang korum. Mga botong naibigay: {cast}. Kailangan: {quorum}
+Ang mga boto sa ngayon. Sang-ayon: {approve}. Tutol: {reject}. Nag-abstain: {abstain}
+Itala ang pasya
+Ang pasya ng lupon
+Ano ang napagpasyahan, sa isang pangungusap
+Naitala na ang pasya.
+Magbukas ng kaso tungkol sa isang bersyon
+Pumili ng bersyon ng isang kurso…
+Buksan ang kaso
+Bukas na ang kaso. Makaboboto na rito ang mga kasaping may puwesto.
+Walang bersyong hindi pa nailalathala ang naghihintay ng kaso.
+Ang may-ari lamang ang bumubuo ng lupon, nagbibigay ng puwesto sa kasapi o nag-aalis sa kanya, at nagpapatawag sa lupon, nagtitigil ng pulong nito o bumubuwag dito. Maaaring magbukas ng kaso at magtala ng pasya ang pangkat ng pamamahala. Walang nabago.
+Naka-sign out ka. Mag-sign in at subukan muli.
+Bigyan ang lupon ng pangalang hindi bababa sa {min} character.
+Ang korum ay buong bilang ng mga kasapi, mula {min} hanggang {max}.
+Wala na iyon: ang lupon, ang tao, ang bersyon o ang kaso. Walang nabago.
+Binuwag na ang lupong ito. Walang nabago.
+May puwesto na ang taong iyon sa lupong ito.
+Isulat ang dahilan, sa hindi bababa sa {min} character. Itinatago ito kasama ng talaan.
+Wala nang puwesto ang taong iyon sa lupong ito.
+Kapag inalis ang kasaping ito, maiiwan ang ipinatawag na lupon na mas kaunti ang kasapi kaysa korum nito, at wala itong mapagpapasyahan. Itigil muna ang pulong ng lupon, saka alisin ang kasapi.
+Mas kaunti ang mga kasaping may puwesto kaysa korum. Magbigay ng puwesto sa hindi bababa sa bilang ng korum, saka ipatawag ang lupon.
+May mga kaso pang naghihintay ang lupong ito. Magtala ng pasya sa bawat isa bago ito buwagin.
+Hindi ipinatawag ang lupong ito. Nabubuksan, nabobotohan at napagpapasyahan lamang ang kaso habang ipinatawag ang lupon, at ang may-ari lamang ang nagpapatawag dito.
+Nailathala na o iniretiro na ang bersyong iyon. Nagpapasya ang lupon bago ang paglalathala, hindi pagkatapos.
+May kaso nang naghihintay sa isang lupon ang bersyong iyon.
+Napagpasyahan na ang kasong iyon.
+Isulat kung ano ang napagpasyahan ng lupon, sa hindi bababa sa {min} character. Ang pasyang walang makababasa ay hindi talaan.
+Hindi pa naaabot ng lupon ang korum nito. Hindi maitatala ang pasya hangga’t hindi sapat ang mga kasaping bumoto.
+Salungat ang pasyang iyon sa mga boto. Basahin ang bilang sa kaso bago magpasya.
+Hindi iyon nagawa. Walang nabago.
+Hindi namin nakumpirma na nagawa iyon. Buksan muli ang pahinang ito para makita.
+### uz
+Boshqaruv
+Ilmiy kengashlar
+Olimlar kengashi bitta taqrizchi yolgʻiz oʻzi hal qilmasligi kerak boʻlgan savol boʻyicha qaror chiqaradi. Platforma egasi kengash tuzadi va uning kvorumini belgilaydi; xodimlar kursning nashr qilinmagan versiyasi boʻyicha ish ochadi; aʼzolar ovoz beradi; qarorni rais, boshqaruv jamoasi yoki platforma egasi qayd etadi.
+Kengashlar: {count}
+Chaqirilgan: {count}
+Kutayotgan ishlar: {count}
+Nashr kengash qarorini kutadi.
+Nashr hozircha kengash qarorini kutmaydi.
+Siz bu sahifani oʻqishingiz, ish ochishingiz va qarorni qayd etishingiz mumkin. Kengashni faqat platforma egasi tuzadi, aʼzolariga oʻrin beradi, uni chaqiradi va tarqatadi.
+Ish faqat kengash kvorumga yetganda va yoqlab berilgan ovozlar qarshi ovozlardan koʻp boʻlganda maʼqullanadi. Nashr kengashni kutmas ekan, bularning hech biri nashrni toʻxtatib turmaydi: kengashdan u majburiy boʻlishidan oldin ham foydalanish mumkin. Nashr kutadimi yoki yoʻqmi, nazorat sozlamalari sahifasida yozma sabab bilan belgilanadi.
+Nazorat sozlamalari
+Kengashlarni hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Birozdan soʻng qayta urinib koʻring.
+Hech qanday kengash tuzilmagan.
+Kengash tuzish
+Kengash bitta fanni qamraydi, hech biri tanlanmasa, barcha fanlarni. Kvorum qaror qayd etilishidan oldin ovoz berishi shart boʻlgan aʼzolar sonidir. Uni siz belgilaysiz; hech qanday son taklif qilinmaydi.
+Kengash nomi
+U nimani hal qiladi, bir gapda (ixtiyoriy)
+Fan
+Barcha fanlar
+Kvorum: nechta aʼzo ovoz berishi shart
+Kengashni tuzish
+Bajarilmoqda…
+Kengash tuzildi va hali chaqirilmagan. Aʼzolariga oʻrin bering, soʻng uni chaqiring.
+Chaqirilgan
+Chaqirilmagan
+Tarqatilgan
+Kvorum: {count}
+Oʻrni bor aʼzolar: {count}
+Rais
+Aʼzo
+Isteʼfo bergan
+Chiqarilgan
+Kengashdan chiqarish
+Qaydda uning ketishi qanday yoziladi
+Sabab, qayd bilan birga saqlanadi
+Bekor qilish
+Bu aʼzoning endi oʻrni yoʻq.
+Aʼzoga oʻrin berish
+Taqrizchini tanlang…
+Oʻrin qaysi sifatda beriladi
+Oʻrin berish
+Oʻrin berildi. Yetarlicha aʼzo oʻrin olgach, kengashni chaqiring.
+Hozir hech kimga oʻrin berib boʻlmaydi: tekshirilgan va kengashga tayinlangan, lekin oʻrni yoʻq taqrizchi qolmagan.
+Oʻrin faqat tekshirilgan va platforma egasi kengashga tayinlagan taqrizchiga berilishi mumkin. Tayinlashni platforma egasi rollar sahifasida qiladi; boshqaruv jamoasi taqrizchini taqrizchilar roʻyxatida tekshiradi.
+Rollar va tayinlovlar
+Taqrizchilar roʻyxati
+Kengashni chaqirish
+Kengash chaqirildi. Ish ochish va ovoz berish mumkin.
+Kengash majlisini toʻxtatish
+Kengash endi majlisda emas. U qayta chaqirilmaguncha hech narsa boʻyicha ovoz berib ham, qaror chiqarib ham boʻlmaydi.
+Kengashni tarqatish
+Tarqatilgan kengashni qayta chaqirib boʻlmaydi va unda hech kimga oʻrin berilmaydi. Uning ishlari qaydda qoladi.
+Kengash tarqatildi. Uning ishlari qaydda qoladi.
+Ishlar
+Bu kengash uchun hech qanday ish ochilmagan.
+{number}-versiya
+Qoralama
+Taqrizga yuborilgan
+Maʼqullangan, nashr qilinmagan
+Nashr etilgan
+Toʻxtatilgan
+Rad etildi
+Qaror kutilmoqda
+Maʼqullandi
+Rad etildi
+Qaytarib olindi
+Kvorum bor. Berilgan ovozlar: {cast}. Kerak: {quorum}
+Kvorum kutilmoqda. Berilgan ovozlar: {cast}. Kerak: {quorum}
+Hozirgacha berilgan ovozlar. Yoqlab: {approve}. Qarshi: {reject}. Betaraf: {abstain}
+Qarorni qayd etish
+Kengash qarori
+Nima qaror qilindi, bir gapda
+Qaror qayd etildi.
+Versiya boʻyicha ish ochish
+Kurs versiyasini tanlang…
+Ishni ochish
+Ish ochildi. Oʻrni bor aʼzolar endi ovoz bera oladi.
+Ish kutayotgan nashr qilinmagan versiya yoʻq.
+Kengashni faqat platforma egasi tuzadi, aʼzoga oʻrin beradi yoki uni chiqaradi, kengashni chaqiradi, majlisini toʻxtatadi yoki tarqatadi. Boshqaruv jamoasi ish ochishi va qarorni qayd etishi mumkin. Hech narsa oʻzgarmadi.
+Siz hisobdan chiqqansiz. Kiring va qayta urinib koʻring.
+Kengashga kamida {min} belgidan iborat nom bering.
+Kvorum aʼzolarning butun soni, {min} dan {max} gacha.
+U endi mavjud emas: kengash, shaxs, versiya yoki ish. Hech narsa oʻzgarmadi.
+Bu kengash tarqatilgan. Hech narsa oʻzgarmadi.
+Bu shaxsning ushbu kengashda allaqachon oʻrni bor.
+Sababni yozing, kamida {min} belgi. U qayd bilan birga saqlanadi.
+Bu shaxsning ushbu kengashda endi oʻrni yoʻq.
+Bu aʼzoni chiqarish chaqirilgan kengashni kvorumidan kam aʼzo bilan qoldiradi va u hech narsani hal qila olmaydi. Avval kengash majlisini toʻxtating, soʻng aʼzoni chiqaring.
+Oʻrni bor aʼzolar kvorumdan kam. Kamida kvorumga teng oʻrin bering, soʻng kengashni chaqiring.
+Bu kengashning hali kutayotgan ishlari bor. Tarqatishdan oldin har biri boʻyicha qarorni qayd eting.
+Bu kengash chaqirilmagan. Ish faqat kengash chaqirilgan paytda ochiladi, ovozga qoʻyiladi va hal qilinadi, uni esa faqat platforma egasi chaqiradi.
+Bu versiya allaqachon nashr etilgan yoki muomaladan chiqarilgan. Kengash nashrdan keyin emas, oldin qaror chiqaradi.
+Bu versiyaning kengashni kutayotgan ishi allaqachon bor.
+Bu ish allaqachon hal qilingan.
+Kengash nimani qaror qilganini yozing, kamida {min} belgi. Hech kim oʻqiy olmaydigan qaror qayd emas.
+Kengash kvorumga yetmadi. Yetarlicha aʼzo ovoz bermaguncha qarorni qayd etib boʻlmaydi.
+Bu qaror ovozlarga zid. Qaror chiqarishdan oldin ishdagi hisobni oʻqing.
+Buni bajarib boʻlmadi. Hech narsa oʻzgarmadi.
+Bu bajarilganini tasdiqlay olmadik. Koʻrish uchun bu sahifani qayta oching.
+### kk
+Әкімшілік
+Ғылыми кеңестер
+Ғалымдар кеңесі бір рецензент жалғыз өзі шешпеуі тиіс мәселе бойынша шешім шығарады. Платформа иесі кеңес құрады және оның кворумын белгілейді; қызметкерлер курстың жарияланбаған нұсқасы бойынша іс ашады; мүшелер дауыс береді; шешімді төраға, басқару тобы немесе платформа иесі тіркейді.
+Кеңестер: {count}
+Шақырылған: {count}
+Күтіп тұрған істер: {count}
+Жариялау кеңестің шешімін күтеді.
+Жариялау әзірге кеңестің шешімін күтпейді.
+Сіз бұл бетті оқи аласыз, іс аша аласыз және шешімді тіркей аласыз. Кеңесті тек платформа иесі құрады, мүшелеріне орын береді, оны шақырады және таратады.
+Іс кеңес кворумға жеткенде және қолдап берілген дауыстар қарсы дауыстардан көп болғанда ғана мақұлданады. Жариялау кеңесті күтпейінше, мұның ешқайсысы жариялауды кідіртпейді: кеңесті ол міндетті болмай тұрып та пайдалануға болады. Жариялаудың күтетін-күтпейтіні бақылау баптаулары бетінде жазбаша себеппен белгіленеді.
+Бақылау баптаулары
+Кеңестерді қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Сәлден соң қайталап көріңіз.
+Ешқандай кеңес құрылмаған.
+Кеңес құру
+Кеңес бір пәнді қамтиды, ешқайсысы таңдалмаса, барлық пәнді. Кворум — шешім тіркелмес бұрын дауыс беруі тиіс мүшелер саны. Оны сіз белгілейсіз; ешқандай сан ұсынылмайды.
+Кеңестің атауы
+Ол нені шешеді, бір сөйлеммен (міндетті емес)
+Пән
+Барлық пән
+Кворум: неше мүше дауыс беруі тиіс
+Кеңесті құру
+Орындалып жатыр…
+Кеңес құрылды, әлі шақырылған жоқ. Мүшелеріне орын беріңіз, содан кейін оны шақырыңыз.
+Шақырылған
+Шақырылмаған
+Таратылған
+Кворум: {count}
+Орны бар мүшелер: {count}
+Төраға
+Мүше
+Өз еркімен кетті
+Шығарылды
+Кеңестен шығару
+Жазбада оның кетуі қалай көрсетіледі
+Себеп, жазбамен бірге сақталады
+Болдырмау
+Ол мүшенің енді орны жоқ.
+Мүшеге орын беру
+Рецензентті таңдаңыз…
+Орын қандай рөлде беріледі
+Орын беру
+Орын берілді. Жеткілікті мүше орын алған соң кеңесті шақырыңыз.
+Қазір ешкімге орын беру мүмкін емес: тексерілген және кеңеске тағайындалған, бірақ орны жоқ рецензент қалмады.
+Орынды тек тексерілген және платформа иесі кеңеске тағайындаған рецензентке беруге болады. Тағайындауды платформа иесі рөлдер бетінде жасайды; басқару тобы рецензентті рецензенттер тізілімінде тексереді.
+Рөлдер мен тағайындаулар
+Рецензенттер тізілімі
+Кеңесті шақыру
+Кеңес шақырылды. Іс ашуға және дауыс беруге болады.
+Кеңес отырысын тоқтату
+Кеңес енді отырыста емес. Ол қайта шақырылғанша ештеңе бойынша дауыс беруге де, шешім шығаруға да болмайды.
+Кеңесті тарату
+Таратылған кеңесті қайта шақыруға болмайды және онда ешкімге орын берілмейді. Оның істері жазбада қалады.
+Кеңес таратылды. Оның істері жазбада қалады.
+Істер
+Бұл кеңес үшін ешқандай іс ашылмаған.
+{number}-нұсқа
+Жоба
+Рецензияға жіберілген
+Мақұлданған, жарияланбаған
+Жарияланған
+Тоқтатылған
+Қабылданбады
+Шешім күтілуде
+Мақұлданды
+Қабылданбады
+Кері қайтарылды
+Кворум бар. Берілген дауыс: {cast}. Қажет: {quorum}
+Кворум күтілуде. Берілген дауыс: {cast}. Қажет: {quorum}
+Әзірге берілген дауыстар. Қолдау: {approve}. Қарсы: {reject}. Қалыс: {abstain}
+Шешімді тіркеу
+Кеңестің шешімі
+Не шешілді, бір сөйлеммен
+Шешім тіркелді.
+Нұсқа бойынша іс ашу
+Курстың нұсқасын таңдаңыз…
+Істі ашу
+Іс ашылды. Орны бар мүшелер енді дауыс бере алады.
+Іс күтіп тұрған жарияланбаған нұсқа жоқ.
+Кеңесті тек платформа иесі құрады, мүшеге орын береді немесе оны шығарады, кеңесті шақырады, отырысын тоқтатады немесе таратады. Басқару тобы іс аша алады және шешімді тіркей алады. Ештеңе өзгерген жоқ.
+Сіз тіркелгіден шыққансыз. Кіріп, қайталап көріңіз.
+Кеңеске кемінде {min} таңбадан тұратын атау беріңіз.
+Кворум — мүшелердің бүтін саны, {min} мен {max} аралығында.
+Ол енді жоқ: кеңес, адам, нұсқа немесе іс. Ештеңе өзгерген жоқ.
+Бұл кеңес таратылған. Ештеңе өзгерген жоқ.
+Ол адамның бұл кеңесте орны бар.
+Себебін жазыңыз, кемінде {min} таңба. Ол жазбамен бірге сақталады.
+Ол адамның бұл кеңесте енді орны жоқ.
+Бұл мүшені шығару шақырылған кеңесті кворумынан аз мүшемен қалдырады, сонда ол ештеңе шеше алмайды. Алдымен кеңес отырысын тоқтатыңыз, содан кейін мүшені шығарыңыз.
+Орны бар мүшелер кворумнан аз. Кемінде кворумға тең орын беріңіз, содан кейін кеңесті шақырыңыз.
+Бұл кеңестің әлі күтіп тұрған істері бар. Таратпас бұрын әрқайсысы бойынша шешімді тіркеңіз.
+Бұл кеңес шақырылмаған. Іс тек кеңес шақырылған кезде ашылады, дауысқа салынады және шешіледі, ал оны тек платформа иесі шақырады.
+Ол нұсқа жарияланып қойған немесе қолданыстан шығарылған. Кеңес жариялаудан кейін емес, бұрын шешеді.
+Ол нұсқаның кеңесті күтіп тұрған ісі бар.
+Ол іс бойынша шешім шығып қойған.
+Кеңестің не шешкенін жазыңыз, кемінде {min} таңба. Ешкім оқи алмайтын шешім жазба емес.
+Кеңес кворумға жеткен жоқ. Жеткілікті мүше дауыс бергенше шешімді тіркеуге болмайды.
+Ол шешім дауыстарға қайшы келеді. Шешім шығармас бұрын істегі санақты оқыңыз.
+Мұны орындау мүмкін болмады. Ештеңе өзгерген жоқ.
+Мұның орындалғанын растай алмадық. Көру үшін осы бетті қайта ашыңыз.
+### az
+İdarəetmə
+Elmi şuralar
+Alimlər şurası bir rəyçinin təkbaşına həll etməməli olduğu məsələ üzrə qərar verir. Platformanın sahibi şura yaradır və onun yetərsayını müəyyən edir; əməkdaşlar kursun dərc olunmamış versiyası üzrə iş açır; üzvlər səs verir; qərarı sədr, idarəetmə komandası və ya platformanın sahibi qeydə alır.
+Şuralar: {count}
+Çağırılıb: {count}
+Gözləyən işlər: {count}
+Dərc şuranın qərarını gözləyir.
+Dərc hələ şuranın qərarını gözləmir.
+Siz bu səhifəni oxuya, iş aça və qərarı qeydə ala bilərsiniz. Şuranı yalnız platformanın sahibi yaradır, üzvlərinə yer verir, onu çağırır və buraxır.
+İş yalnız şura yetərsaya çatdıqda və lehinə səslər əleyhinə səslərdən çox olduqda təsdiqlənir. Dərc şuranı gözləmədikcə, bunların heç biri dərci ləngitmir: şuradan o, məcburi olmamışdan əvvəl də istifadə etmək olar. Dərcin gözləyib-gözləməməsi nəzarət ayarları səhifəsində yazılı səbəblə müəyyən edilir.
+Nəzarət ayarları
+Şuraları hazırda oxumaq mümkün olmadı. Heç nə dəyişmədi. Bir azdan yenidən cəhd edin.
+Heç bir şura yaradılmayıb.
+Şura yaratmaq
+Şura bir fənni əhatə edir, heç biri seçilməzsə, bütün fənləri. Yetərsay qərar qeydə alınmazdan əvvəl səs verməli olan üzvlərin sayıdır. Onu siz müəyyən edirsiniz; heç bir rəqəm təklif olunmur.
+Şuranın adı
+Nəyə qərar verir, bir cümlə ilə (istəyə bağlı)
+Fənn
+Bütün fənlər
+Yetərsay: neçə üzv səs verməlidir
+Şuranı yarat
+İcra olunur…
+Şura yaradıldı və hələ çağırılmayıb. Üzvlərinə yer verin, sonra onu çağırın.
+Çağırılıb
+Çağırılmayıb
+Buraxılıb
+Yetərsay: {count}
+Yeri olan üzvlər: {count}
+Sədr
+Üzv
+İstefa verib
+Çıxarılıb
+Şuradan çıxar
+Qeyddə onun getməsi necə göstərilsin
+Səbəb, qeydlə birlikdə saxlanılır
+Ləğv et
+Həmin üzvün artıq yeri yoxdur.
+Üzvə yer vermək
+Rəyçi seçin…
+Yer hansı sifətlə verilir
+Yer ver
+Yer verildi. Kifayət qədər üzv yer aldıqda şuranı çağırın.
+Hazırda heç kimə yer vermək mümkün deyil: yoxlanılmış və şuraya təyin edilmiş, lakin yeri olmayan rəyçi qalmayıb.
+Yer yalnız yoxlanılmış və platformanın sahibinin şuraya təyin etdiyi rəyçiyə verilə bilər. Təyinatı platformanın sahibi rollar səhifəsində edir; idarəetmə komandası rəyçini rəyçilər reyestrində yoxlayır.
+Rollar və təyinatlar
+Rəyçilər reyestri
+Şuranı çağır
+Şura çağırılıb. İş açmaq və səs vermək olar.
+Şuranın iclasını dayandır
+Şura artıq iclasda deyil. O, yenidən çağırılana qədər heç nəyə səs vermək və ya qərar vermək olmaz.
+Şuranı burax
+Buraxılmış şuranı yenidən çağırmaq olmaz və orada heç kimə yer verilə bilməz. Onun işləri qeyddə qalır.
+Şura buraxıldı. Onun işləri qeyddə qalır.
+İşlər
+Bu şura üçün heç bir iş açılmayıb.
+Versiya {number}
+Qaralama
+Rəyə göndərilib
+Təsdiqlənib, dərc olunmayıb
+Dərc olunub
+Dayandırılıb
+Rədd edildi
+Qərar gözlənilir
+Təsdiqləndi
+Rədd edildi
+Geri götürüldü
+Yetərsay var. Verilən səslər: {cast}. Lazımdır: {quorum}
+Yetərsay gözlənilir. Verilən səslər: {cast}. Lazımdır: {quorum}
+İndiyədək verilən səslər. Lehinə: {approve}. Əleyhinə: {reject}. Bitərəf: {abstain}
+Qərarı qeydə al
+Şuranın qərarı
+Nəyə qərar verildi, bir cümlə ilə
+Qərar qeydə alındı.
+Versiya üzrə iş açmaq
+Kursun versiyasını seçin…
+İşi aç
+İş açıldı. Yeri olan üzvlər indi səs verə bilər.
+İş gözləyən dərc olunmamış versiya yoxdur.
+Şuranı yalnız platformanın sahibi yaradır, üzvə yer verir və ya onu çıxarır, şuranı çağırır, iclasını dayandırır və ya buraxır. İdarəetmə komandası iş aça və qərarı qeydə ala bilər. Heç nə dəyişmədi.
+Siz hesabdan çıxmısınız. Daxil olun və yenidən cəhd edin.
+Şuraya ən azı {min} simvoldan ibarət ad verin.
+Yetərsay üzvlərin tam sayıdır, {min} ilə {max} arasında.
+O artıq yoxdur: şura, şəxs, versiya və ya iş. Heç nə dəyişmədi.
+Bu şura buraxılıb. Heç nə dəyişmədi.
+Həmin şəxsin bu şurada artıq yeri var.
+Səbəbi yazın, ən azı {min} simvol. O, qeydlə birlikdə saxlanılır.
+Həmin şəxsin bu şurada artıq yeri yoxdur.
+Bu üzvü çıxarmaq çağırılmış şuranı yetərsayından az üzvlə qoyar və o, heç nəyə qərar verə bilməz. Əvvəlcə şuranın iclasını dayandırın, sonra üzvü çıxarın.
+Yeri olan üzvlər yetərsaydan azdır. Ən azı yetərsay qədər yer verin, sonra şuranı çağırın.
+Bu şuranın hələ gözləyən işləri var. Buraxmazdan əvvəl hər biri üzrə qərarı qeydə alın.
+Bu şura çağırılmayıb. İş yalnız şura çağırıldığı müddətdə açılır, səsə qoyulur və həll edilir, onu isə yalnız platformanın sahibi çağırır.
+Həmin versiya artıq dərc olunub və ya istifadədən çıxarılıb. Şura dərcdən sonra deyil, əvvəl qərar verir.
+Həmin versiyanın şuranı gözləyən işi artıq var.
+Həmin iş üzrə artıq qərar verilib.
+Şuranın nəyə qərar verdiyini yazın, ən azı {min} simvol. Heç kimin oxuya bilmədiyi qərar qeyd deyil.
+Şura yetərsaya çatmayıb. Kifayət qədər üzv səs verməyincə qərarı qeydə almaq olmaz.
+Həmin qərar səslərlə ziddiyyət təşkil edir. Qərar verməzdən əvvəl işdəki hesabı oxuyun.
+Bunu etmək mümkün olmadı. Heç nə dəyişmədi.
+Bunun edildiyini təsdiqləyə bilmədik. Görmək üçün bu səhifəni yenidən açın.
+### tg
+Маъмурият
+Шӯроҳои илмӣ
+Шӯрои олимон оид ба саволе қарор мебарорад, ки як бознигар набояд танҳо онро ҳал кунад. Соҳиби платформа шӯро таъсис медиҳад ва кворуми онро муайян мекунад; кормандон оид ба нусхаи нашрнашудаи курс парванда мекушоянд; аъзо овоз медиҳанд; қарорро раис, гурӯҳи идоракунӣ ё соҳиби платформа сабт мекунад.
+Шӯроҳо: {count}
+Даъватшуда: {count}
+Парвандаҳои мунтазир: {count}
+Нашр мунтазири қарори шӯро мемонад.
+Нашр ҳоло мунтазири қарори шӯро намемонад.
+Шумо метавонед ин саҳифаро хонед, парванда кушоед ва қарорро сабт кунед. Шӯроро танҳо соҳиби платформа таъсис медиҳад, ба аъзои он курсӣ медиҳад, онро даъват ва пароканда мекунад.
+Парванда танҳо вақте тасдиқ мешавад, ки шӯро ба кворум расида бошад ва овозҳои тарафдор аз овозҳои зид бештар бошанд. То даме ки нашр мунтазири шӯро намемонад, ҳеҷ яке аз инҳо нашрро боз намедорад: шӯроро пеш аз ҳатмӣ шуданаш низ истифода бурдан мумкин аст. Мунтазир мондан ё намондани нашр дар саҳифаи танзимоти назорат бо сабаби хаттӣ муайян карда мешавад.
+Танзимоти назорат
+Шӯроҳоро ҳоло хондан имкон нашуд. Ҳеҷ чиз тағйир наёфт. Каме баъдтар дубора кӯшиш кунед.
+Ягон шӯро таъсис дода нашудааст.
+Таъсиси шӯро
+Шӯро як фанро фаро мегирад, ё агар ягонтааш интихоб нашавад, ҳамаи фанҳоро. Кворум шумораи аъзоест, ки бояд пеш аз сабти қарор овоз диҳанд. Онро шумо муайян мекунед; ягон рақам пешниҳод намешавад.
+Номи шӯро
+Он чиро ҳал мекунад, дар як ҷумла (ихтиёрӣ)
+Фан
+Ҳамаи фанҳо
+Кворум: чанд узв бояд овоз диҳад
+Шӯроро таъсис диҳед
+Кор карда истодааст…
+Шӯро таъсис ёфт ва ҳанӯз даъват нашудааст. Ба аъзои он курсӣ диҳед, сипас онро даъват кунед.
+Даъват шудааст
+Даъват нашудааст
+Пароканда шудааст
+Кворум: {count}
+Аъзои курсидор: {count}
+Раис
+Узв
+Истеъфо дод
+Хориҷ карда шуд
+Аз шӯро хориҷ кардан
+Дар сабт рафтани ӯ чӣ гуна навишта шавад
+Сабаб, ки бо сабт нигоҳ дошта мешавад
+Бекор кардан
+Он узв дигар курсӣ надорад.
+Ба узв курсӣ додан
+Бознигарро интихоб кунед…
+Курсӣ ба сифати
+Курсӣ диҳед
+Курсӣ дода шуд. Вақте ки аъзои кофӣ курсӣ гирифтанд, шӯроро даъват кунед.
+Ҳоло ба ҳеҷ кас курсӣ додан мумкин нест: бознигаре, ки санҷида ва ба шӯро таъин шуда бошаду курсӣ надошта бошад, намондааст.
+Курсиро танҳо ба бознигаре додан мумкин аст, ки санҷида шудааст ва соҳиби платформа ӯро ба шӯро таъин кардааст. Таъинотро соҳиби платформа дар саҳифаи нақшҳо мекунад; гурӯҳи идоракунӣ бознигарро дар феҳристи бознигарон месанҷад.
+Нақшҳо ва таъинотҳо
+Феҳристи бознигарон
+Шӯроро даъват кунед
+Шӯро даъват шудааст. Парванда кушодан ва овоз додан мумкин аст.
+Ҷаласаи шӯроро қатъ кунед
+Шӯро дигар дар ҷаласа нест. То дубора даъват нашуданаш оид ба ҳеҷ чиз овоз додан ё қарор баровардан мумкин нест.
+Шӯроро пароканда кунед
+Шӯрои парокандашударо дубора даъват кардан мумкин нест ва дар он ба ҳеҷ кас курсӣ дода намешавад. Парвандаҳои он дар сабт мемонанд.
+Шӯро пароканда шуд. Парвандаҳои он дар сабт мемонанд.
+Парвандаҳо
+Барои ин шӯро ягон парванда кушода нашудааст.
+Нусхаи {number}
+Сиёҳнавис
+Барои бознигарӣ пешниҳод шудааст
+Тасдиқшуда, нашрнашуда
+Нашршуда
+Қатъшуда
+Рад шуд
+Мунтазири қарор
+Тасдиқ шуд
+Рад шуд
+Бозпас гирифта шуд
+Кворум ҳаст. Овозҳои додашуда: {cast}. Лозим: {quorum}
+Мунтазири кворум. Овозҳои додашуда: {cast}. Лозим: {quorum}
+Овозҳо то ҳол. Тарафдор: {approve}. Зид: {reject}. Бетараф: {abstain}
+Қарорро сабт кунед
+Қарори шӯро
+Чӣ қарор шуд, дар як ҷумла
+Қарор сабт шуд.
+Оид ба нусха парванда кушодан
+Нусхаи курсро интихоб кунед…
+Парвандаро кушоед
+Парванда кушода шуд. Аъзои курсидор акнун метавонанд овоз диҳанд.
+Ягон нусхаи нашрнашуда мунтазири парванда нест.
+Шӯроро танҳо соҳиби платформа таъсис медиҳад, ба узв курсӣ медиҳад ё ӯро хориҷ мекунад, шӯроро даъват мекунад, ҷаласаашро қатъ мекунад ё онро пароканда мекунад. Гурӯҳи идоракунӣ метавонад парванда кушояд ва қарорро сабт кунад. Ҳеҷ чиз тағйир наёфт.
+Шумо аз ҳисоб баромадаед. Ворид шавед ва дубора кӯшиш кунед.
+Ба шӯро номе диҳед, ки ҳадди ақал {min} аломат дошта бошад.
+Кворум шумораи бутуни аъзост, аз {min} то {max}.
+Он дигар вуҷуд надорад: шӯро, шахс, нусха ё парванда. Ҳеҷ чиз тағйир наёфт.
+Ин шӯро пароканда шудааст. Ҳеҷ чиз тағйир наёфт.
+Он шахс аллакай дар ин шӯро курсӣ дорад.
+Сабабро нависед, ҳадди ақал {min} аломат. Он бо сабт нигоҳ дошта мешавад.
+Он шахс дигар дар ин шӯро курсӣ надорад.
+Хориҷ кардани ин узв шӯрои даъватшударо бо аъзои камтар аз кворумаш мегузорад ва он ҳеҷ чизро ҳал карда наметавонад. Аввал ҷаласаи шӯроро қатъ кунед, сипас узвро хориҷ кунед.
+Аъзои курсидор аз кворум камтаранд. Ҳадди ақал ба андозаи кворум курсӣ диҳед, сипас шӯроро даъват кунед.
+Ин шӯро ҳанӯз парвандаҳои мунтазир дорад. Пеш аз пароканда кардан оид ба ҳар яки онҳо қарорро сабт кунед.
+Ин шӯро даъват нашудааст. Парванда танҳо ҳангоми даъват будани шӯро кушода, ба овоз гузошта ва ҳал карда мешавад, ва онро танҳо соҳиби платформа даъват мекунад.
+Он нусха аллакай нашр шудааст ё аз истифода бароварда шудааст. Шӯро пеш аз нашр қарор мебарорад, на баъд аз он.
+Он нусха аллакай парвандае дорад, ки мунтазири шӯро аст.
+Оид ба он парванда аллакай қарор қабул шудааст.
+Нависед, ки шӯро чӣ қарор кард, ҳадди ақал {min} аломат. Қароре, ки ҳеҷ кас хонда наметавонад, сабт нест.
+Шӯро ба кворум нарасидааст. То аъзои кофӣ овоз надиҳанд, қарорро сабт кардан мумкин нест.
+Он қарор ба овозҳо мухолиф аст. Пеш аз қарор баровардан ҳисобро дар парванда хонед.
+Ин корро иҷро кардан имкон нашуд. Ҳеҷ чиз тағйир наёфт.
+Мо тасдиқ карда натавонистем, ки ин кор иҷро шудааст. Барои дидан ин саҳифаро дубора кушоед.
+### ky
+Башкаруу
+Илимий кеңештер
+Аалымдар кеңеши бир рецензент жалгыз өзү чечпеши керек болгон суроо боюнча чечим чыгарат. Платформанын ээси кеңеш түзөт жана анын кворумун белгилейт; кызматкерлер курстун жарыялана элек версиясы боюнча иш ачат; мүчөлөр добуш берет; чечимди төрага, башкаруу тобу же платформанын ээси каттайт.
+Кеңештер: {count}
+Чакырылган: {count}
+Күтүп турган иштер: {count}
+Жарыялоо кеңештин чечимин күтөт.
+Жарыялоо азырынча кеңештин чечимин күтпөйт.
+Сиз бул бетти окуй аласыз, иш ача аласыз жана чечимди каттай аласыз. Кеңешти платформанын ээси гана түзөт, мүчөлөрүнө орун берет, аны чакырат жана таратат.
+Иш кеңеш кворумга жеткенде жана макул добуштар каршы добуштардан көп болгондо гана жактырылат. Жарыялоо кеңешти күтпөгөн учурда мунун эч бири жарыялоону кармабайт: кеңешти ал милдеттүү боло электе да колдонсо болот. Жарыялоонун күтөр-күтпөсү көзөмөл жөндөөлөрү барагында жазуу жүзүндөгү себеп менен белгиленет.
+Көзөмөл жөндөөлөрү
+Кеңештерди азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Бир аздан кийин кайра аракет кылыңыз.
+Эч кандай кеңеш түзүлгөн эмес.
+Кеңеш түзүү
+Кеңеш бир предметти камтыйт, эч бири тандалбаса, бардык предметтерди. Кворум — чечим катталганга чейин добуш бериши керек болгон мүчөлөрдүн саны. Аны сиз белгилейсиз; эч кандай сан сунушталбайт.
+Кеңештин аталышы
+Ал эмнени чечет, бир сүйлөм менен (милдеттүү эмес)
+Предмет
+Бардык предметтер
+Кворум: канча мүчө добуш бериши керек
+Кеңешти түзүү
+Иштеп жатат…
+Кеңеш түзүлдү, азырынча чакырыла элек. Мүчөлөрүнө орун бериңиз, андан кийин аны чакырыңыз.
+Чакырылган
+Чакырылган эмес
+Таратылган
+Кворум: {count}
+Орду бар мүчөлөр: {count}
+Төрага
+Мүчө
+Өз каалоосу менен кетти
+Чыгарылды
+Кеңештен чыгаруу
+Жазууда анын кетиши кантип көрсөтүлөт
+Себеп, жазуу менен бирге сакталат
+Жокко чыгаруу
+Ал мүчөнүн эми орду жок.
+Мүчөгө орун берүү
+Рецензентти тандаңыз…
+Орун кайсы ролдо берилет
+Орун берүү
+Орун берилди. Жетиштүү мүчө орун алганда кеңешти чакырыңыз.
+Азыр эч кимге орун берүү мүмкүн эмес: текшерилген жана кеңешке дайындалган, бирок орду жок рецензент калган жок.
+Орунду текшерилген жана платформанын ээси кеңешке дайындаган рецензентке гана берүүгө болот. Дайындоону платформанын ээси ролдор барагында жасайт; башкаруу тобу рецензентти рецензенттер реестринде текшерет.
+Ролдор жана дайындоолор
+Рецензенттер реестри
+Кеңешти чакыруу
+Кеңеш чакырылды. Иш ачууга жана добуш берүүгө болот.
+Кеңештин жыйынын токтотуу
+Кеңеш эми жыйында эмес. Ал кайра чакырылмайынча эч нерсе боюнча добуш берүүгө да, чечим чыгарууга да болбойт.
+Кеңешти таратуу
+Таратылган кеңешти кайра чакырууга болбойт жана анда эч кимге орун берилбейт. Анын иштери жазууда калат.
+Кеңеш таратылды. Анын иштери жазууда калат.
+Иштер
+Бул кеңеш үчүн эч кандай иш ачылган эмес.
+{number}-версия
+Каралама
+Рецензияга жөнөтүлгөн
+Жактырылган, жарыялана элек
+Жарыяланган
+Токтотулган
+Четке кагылды
+Чечим күтүлүүдө
+Жактырылды
+Четке кагылды
+Кайра алынды
+Кворум бар. Берилген добуштар: {cast}. Керек: {quorum}
+Кворум күтүлүүдө. Берилген добуштар: {cast}. Керек: {quorum}
+Азырынча берилген добуштар. Макул: {approve}. Каршы: {reject}. Калыс: {abstain}
+Чечимди каттоо
+Кеңештин чечими
+Эмне чечилди, бир сүйлөм менен
+Чечим катталды.
+Версия боюнча иш ачуу
+Курстун версиясын тандаңыз…
+Ишти ачуу
+Иш ачылды. Орду бар мүчөлөр эми добуш бере алат.
+Иш күтүп турган жарыялана элек версия жок.
+Кеңешти платформанын ээси гана түзөт, мүчөгө орун берет же аны чыгарат, кеңешти чакырат, жыйынын токтотот же таратат. Башкаруу тобу иш ача алат жана чечимди каттай алат. Эч нерсе өзгөргөн жок.
+Сиз аккаунттан чыккансыз. Кирип, кайра аракет кылыңыз.
+Кеңешке кеминде {min} белгиден турган аталыш бериңиз.
+Кворум — мүчөлөрдүн бүтүн саны, {min} менен {max} аралыгында.
+Ал эми жок: кеңеш, адам, версия же иш. Эч нерсе өзгөргөн жок.
+Бул кеңеш таратылган. Эч нерсе өзгөргөн жок.
+Ал адамдын бул кеңеште орду бар.
+Себебин жазыңыз, кеминде {min} белги. Ал жазуу менен бирге сакталат.
+Ал адамдын бул кеңеште эми орду жок.
+Бул мүчөнү чыгаруу чакырылган кеңешти кворумунан аз мүчө менен калтырат, ошондо ал эч нерсе чече албайт. Адегенде кеңештин жыйынын токтотуңуз, андан кийин мүчөнү чыгарыңыз.
+Орду бар мүчөлөр кворумдан аз. Кеминде кворумга барабар орун бериңиз, андан кийин кеңешти чакырыңыз.
+Бул кеңештин дагы күтүп турган иштери бар. Таратуудан мурун ар бири боюнча чечимди каттаңыз.
+Бул кеңеш чакырылган эмес. Иш кеңеш чакырылып турганда гана ачылат, добушка коюлат жана чечилет, ал эми аны платформанын ээси гана чакырат.
+Ал версия жарыяланып калган же колдонуудан чыгарылган. Кеңеш жарыялоодон кийин эмес, мурун чечет.
+Ал версиянын кеңешти күтүп турган иши бар.
+Ал иш боюнча чечим чыгып калган.
+Кеңеш эмнени чечкенин жазыңыз, кеминде {min} белги. Эч ким окуй албаган чечим жазуу эмес.
+Кеңеш кворумга жеткен жок. Жетиштүү мүчө добуш бермейинче чечимди каттоого болбойт.
+Ал чечим добуштарга карама-каршы келет. Чечим чыгаруудан мурун иштеги эсепти окуңуз.
+Муну аткаруу мүмкүн болгон жок. Эч нерсе өзгөргөн жок.
+Мунун аткарылганын ырастай алган жокпуз. Көрүү үчүн бул бетти кайра ачыңыз.
+### tk
+Dolandyryş
+Ylmy geňeşler
+Alymlar geňeşi bir synçynyň ýeke özi çözmeli däl soragy boýunça karar çykarýar. Platformanyň eýesi geňeş döredýär we onuň kworumyny kesgitleýär; işgärler kursuň çap edilmedik wersiýasy boýunça iş açýar; agzalar ses berýär; karary başlyk, dolandyryş topary ýa-da platformanyň eýesi ýazga geçirýär.
+Geňeşler: {count}
+Çagyrylan: {count}
+Garaşýan işler: {count}
+Çap etmek geňeşiň kararyna garaşýar.
+Çap etmek entek geňeşiň kararyna garaşmaýar.
+Siz bu sahypany okap, iş açyp we karary ýazga geçirip bilersiňiz. Geňeşi diňe platformanyň eýesi döredýär, agzalaryna orun berýär, ony çagyrýar we dargadýar.
+Iş diňe geňeş kworuma ýetende we goldaýan sesler garşy seslerden köp bolanda tassyklanýar. Çap etmek geňeşe garaşmaýan wagty bularyň hiç biri çap etmegi saklamaýar: geňeşi ol hökmany bolmanka-da ulanyp bolýar. Çap etmegiň garaşýandygy ýa-da garaşmaýandygy gözegçilik sazlamalary sahypasynda ýazmaça sebäp bilen kesgitlenýär.
+Gözegçilik sazlamalary
+Geňeşleri häzir okap bolmady. Hiç zat üýtgemedi. Biraz wagtdan gaýtadan synanyşyň.
+Hiç hili geňeş döredilmedi.
+Geňeş döretmek
+Geňeş bir dersi öz içine alýar, hiç biri saýlanmasa, ähli dersleri. Kworum karar ýazga geçirilmezden öň ses bermeli agzalaryň sanydyr. Ony siz kesgitleýärsiňiz; hiç hili san teklip edilmeýär.
+Geňeşiň ady
+Ol nämäni çözýär, bir sözlemde (hökmany däl)
+Ders
+Ähli dersler
+Kworum: näçe agza ses bermeli
+Geňeşi döret
+Işlenýär…
+Geňeş döredildi we entek çagyrylmady. Agzalaryna orun beriň, soňra ony çagyryň.
+Çagyryldy
+Çagyrylmady
+Dargadyldy
+Kworum: {count}
+Orny bar agzalar: {count}
+Başlyk
+Agza
+Wezipesinden çekildi
+Çykaryldy
+Geňeşden çykar
+Ýazgyda onuň gidişi nähili görkezilsin
+Sebäp, ýazgy bilen bile saklanýar
+Ýatyrmak
+Ol agzanyň indi orny ýok.
+Agza orun bermek
+Synçyny saýlaň…
+Orun haýsy hökmünde berilýär
+Orun ber
+Orun berildi. Ýeterlik agza orun alandan soň geňeşi çagyryň.
+Häzir hiç kime orun berip bolmaýar: barlanan we geňeşe bellenen, emma orny ýok synçy galmady.
+Orun diňe barlanan we platformanyň eýesi tarapyndan geňeşe bellenen synça berlip bilner. Bellemegi platformanyň eýesi rollar sahypasynda edýär; dolandyryş topary synçyny synçylaryň sanawynda barlaýar.
+Rollar we bellemeler
+Synçylaryň sanawy
+Geňeşi çagyr
+Geňeş çagyryldy. Iş açyp we ses berip bolýar.
+Geňeşiň mejlisini bes et
+Geňeş indi mejlisde däl. Ol gaýtadan çagyrylýança hiç zat boýunça ses berip ýa-da karar çykaryp bolmaýar.
+Geňeşi dargat
+Dargadylan geňeşi gaýtadan çagyryp bolmaýar we onda hiç kime orun berilmeýär. Onuň işleri ýazgyda galýar.
+Geňeş dargadyldy. Onuň işleri ýazgyda galýar.
+Işler
+Bu geňeş üçin hiç hili iş açylmady.
+Wersiýa {number}
+Garalama
+Syna iberilen
+Tassyklanan, çap edilmedik
+Çap edilen
+Bes edilen
+Makullanmady
+Karara garaşylýar
+Tassyklandy
+Ret edildi
+Yzyna alyndy
+Kworum bar. Berlen sesler: {cast}. Gerek: {quorum}
+Kworuma garaşylýar. Berlen sesler: {cast}. Gerek: {quorum}
+Häzire çenli berlen sesler. Goldaýan: {approve}. Garşy: {reject}. Saklanýan: {abstain}
+Karary ýazga geçir
+Geňeşiň karary
+Näme karar edildi, bir sözlemde
+Karar ýazga geçirildi.
+Wersiýa boýunça iş açmak
+Kursuň wersiýasyny saýlaň…
+Işi aç
+Iş açyldy. Orny bar agzalar indi ses berip bilýär.
+Işe garaşýan çap edilmedik wersiýa ýok.
+Geňeşi diňe platformanyň eýesi döredýär, agza orun berýär ýa-da ony çykarýar, geňeşi çagyrýar, mejlisini bes edýär ýa-da dargadýar. Dolandyryş topary iş açyp we karary ýazga geçirip bilýär. Hiç zat üýtgemedi.
+Siz hasapdan çykdyňyz. Giriň we gaýtadan synanyşyň.
+Geňeşe azyndan {min} nyşandan ybarat at beriň.
+Kworum agzalaryň bitin sanydyr, {min} bilen {max} aralygynda.
+Ol indi ýok: geňeş, adam, wersiýa ýa-da iş. Hiç zat üýtgemedi.
+Bu geňeş dargadyldy. Hiç zat üýtgemedi.
+Ol adamyň bu geňeşde eýýäm orny bar.
+Sebäbini ýazyň, azyndan {min} nyşan. Ol ýazgy bilen bile saklanýar.
+Ol adamyň bu geňeşde indi orny ýok.
+Bu agzany çykarmak çagyrylan geňeşi kworumyndan az agza bilen goýar we ol hiç zady çözüp bilmez. Ilki geňeşiň mejlisini bes ediň, soňra agzany çykaryň.
+Orny bar agzalar kworumdan az. Azyndan kworuma deň orun beriň, soňra geňeşi çagyryň.
+Bu geňeşiň entek garaşýan işleri bar. Dargatmazdan öň her biri boýunça karary ýazga geçiriň.
+Bu geňeş çagyrylmady. Iş diňe geňeş çagyrylan wagty açylýar, sese goýulýar we çözülýär, ony bolsa diňe platformanyň eýesi çagyrýar.
+Ol wersiýa eýýäm çap edildi ýa-da ulanyşdan aýryldy. Geňeş çap etmekden soň däl, öň karar çykarýar.
+Ol wersiýanyň geňeşe garaşýan işi eýýäm bar.
+Ol iş boýunça eýýäm karar çykaryldy.
+Geňeşiň näme karar edendigini ýazyň, azyndan {min} nyşan. Hiç kimiň okap bilmeýän karary ýazgy däldir.
+Geňeş kworuma ýetmedi. Ýeterlik agza ses berýänçä karary ýazga geçirip bolmaýar.
+Ol karar seslere garşy gelýär. Karar çykarmazdan öň işdäki sanawy okaň.
+Muny edip bolmady. Hiç zat üýtgemedi.
+Munuň edilendigini tassyklap bilmedik. Görmek üçin bu sahypany gaýtadan açyň.
+### ta
+நிர்வாகம்
+அறிஞர் குழுக்கள்
+ஒரு மதிப்பாய்வாளர் தனியாகத் தீர்க்கக் கூடாத கேள்வியை அறிஞர் குழு முடிவு செய்கிறது. உரிமையாளர் குழுவை உருவாக்கி அதன் குறைந்தபட்ச வருகையை நிர்ணயிக்கிறார்; பணியாளர்கள் ஒரு பாடநெறியின் வெளியிடப்படாத பதிப்பின் மீது வழக்கைத் திறக்கிறார்கள்; உறுப்பினர்கள் வாக்களிக்கிறார்கள்; தலைவர், ஆளுகைக் குழு அல்லது உரிமையாளர் முடிவைப் பதிவு செய்கிறார்.
+குழுக்கள்: {count}
+கூட்டப்பட்டவை: {count}
+காத்திருக்கும் வழக்குகள்: {count}
+வெளியீடு ஒரு குழுவின் முடிவுக்காகக் காத்திருக்கிறது.
+வெளியீடு இன்னும் குழுவின் முடிவுக்காகக் காத்திருக்கவில்லை.
+நீங்கள் இந்தப் பக்கத்தைப் படிக்கலாம், வழக்கைத் திறக்கலாம், முடிவைப் பதிவு செய்யலாம். உரிமையாளர் மட்டுமே குழுவை உருவாக்குகிறார், அதன் உறுப்பினர்களுக்கு இருக்கை வழங்குகிறார், அதைக் கூட்டுகிறார், கலைக்கிறார்.
+குழு குறைந்தபட்ச வருகையை எட்டி, ஆதரவு வாக்குகள் எதிர்ப்பு வாக்குகளை விட அதிகமாக இருந்தால் மட்டுமே வழக்கு அங்கீகரிக்கப்படும். வெளியீடு குழுவுக்காகக் காத்திருக்காத வரை, இவற்றில் எதுவும் எந்த வெளியீட்டையும் தாமதப்படுத்தாது: குழு கட்டாயமாவதற்கு முன்பே அதைப் பயன்படுத்தலாம். வெளியீடு காத்திருக்குமா இல்லையா என்பது கட்டுப்பாட்டு அமைப்புகள் பக்கத்தில் எழுத்துப்பூர்வக் காரணத்துடன் அமைக்கப்படுகிறது.
+கட்டுப்பாட்டு அமைப்புகள்
+குழுக்களை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.
+எந்தக் குழுவும் உருவாக்கப்படவில்லை.
+குழுவை உருவாக்கு
+ஒரு குழு ஒரு பாடப் பிரிவை உள்ளடக்கும்; எதுவும் தேர்ந்தெடுக்கப்படாவிட்டால் எல்லாப் பாடப் பிரிவுகளையும் உள்ளடக்கும். குறைந்தபட்ச வருகை என்பது முடிவு பதிவு செய்யப்படுவதற்கு முன் வாக்களிக்க வேண்டிய உறுப்பினர்களின் எண்ணிக்கை. அதை நிர்ணயிப்பது நீங்களே; எந்த எண்ணும் பரிந்துரைக்கப்படாது.
+குழுவின் பெயர்
+அது எதை முடிவு செய்கிறது, ஒரு வாக்கியத்தில் (விருப்பத்தேர்வு)
+பாடப் பிரிவு
+எல்லாப் பாடப் பிரிவுகளும்
+குறைந்தபட்ச வருகை: எத்தனை உறுப்பினர்கள் வாக்களிக்க வேண்டும்
+குழுவை உருவாக்கு
+செயல்படுகிறது…
+குழு உருவாக்கப்பட்டது, இன்னும் கூட்டப்படவில்லை. அதன் உறுப்பினர்களுக்கு இருக்கை வழங்கி, பின்னர் அதைக் கூட்டவும்.
+கூட்டப்பட்டது
+கூட்டப்படவில்லை
+கலைக்கப்பட்டது
+குறைந்தபட்ச வருகை: {count}
+இருக்கை உள்ள உறுப்பினர்கள்: {count}
+தலைவர்
+உறுப்பினர்
+விலகினார்
+நீக்கப்பட்டார்
+குழுவிலிருந்து நீக்கு
+அவர் வெளியேறியதைப் பதிவு எவ்வாறு குறிப்பிடும்
+காரணம், பதிவுடன் வைக்கப்படும்
+ரத்து செய்
+அந்த உறுப்பினருக்கு இனி இருக்கை இல்லை.
+உறுப்பினருக்கு இருக்கை வழங்கு
+மதிப்பாய்வாளரைத் தேர்ந்தெடுக்கவும்…
+இருக்கை வழங்கப்படும் பொறுப்பு
+இருக்கை வழங்கு
+இருக்கை வழங்கப்பட்டது. போதுமான உறுப்பினர்களுக்கு இருக்கை கிடைத்ததும் குழுவைக் கூட்டவும்.
+இப்போது யாருக்கும் இருக்கை வழங்க முடியாது: சரிபார்க்கப்பட்டு, குழுவில் நியமிக்கப்பட்டு, இருக்கை இல்லாத மதிப்பாய்வாளர் எவரும் மீதமில்லை.
+சரிபார்க்கப்பட்ட, உரிமையாளர் குழுவில் நியமித்த மதிப்பாய்வாளருக்கு மட்டுமே இருக்கை வழங்க முடியும். நியமனத்தை உரிமையாளர் பொறுப்புகள் பக்கத்தில் செய்கிறார்; ஆளுகைக் குழு மதிப்பாய்வாளரை மதிப்பாய்வாளர் பதிவேட்டில் சரிபார்க்கிறது.
+பொறுப்புகளும் நியமனங்களும்
+மதிப்பாய்வாளர் பதிவேடு
+குழுவைக் கூட்டு
+குழு கூட்டப்பட்டது. வழக்குகளைத் திறக்கலாம், வாக்களிக்கலாம்.
+குழுவின் அமர்வை ஒத்திவை
+குழு இனி அமர்வில் இல்லை. அது மீண்டும் கூட்டப்படும் வரை எதற்கும் வாக்களிக்கவோ முடிவு செய்யவோ முடியாது.
+குழுவைக் கலை
+கலைக்கப்பட்ட குழுவை மீண்டும் கூட்ட முடியாது; அதில் யாருக்கும் இருக்கை வழங்க முடியாது. அதன் வழக்குகள் பதிவில் இருக்கும்.
+குழு கலைக்கப்பட்டது. அதன் வழக்குகள் பதிவில் இருக்கும்.
+வழக்குகள்
+இந்தக் குழுவுக்கு எந்த வழக்கும் திறக்கப்படவில்லை.
+பதிப்பு {number}
+வரைவு
+மதிப்பாய்வுக்குச் சமர்ப்பிக்கப்பட்டது
+அங்கீகரிக்கப்பட்டது, வெளியிடப்படவில்லை
+வெளியிடப்பட்டது
+நிறுத்தப்பட்டது
+நிராகரிக்கப்பட்டது
+முடிவுக்காகக் காத்திருக்கிறது
+அங்கீகரிக்கப்பட்டது
+நிராகரிக்கப்பட்டது
+திரும்பப் பெறப்பட்டது
+குறைந்தபட்ச வருகை நிறைவடைந்தது. அளிக்கப்பட்ட வாக்குகள்: {cast}. தேவை: {quorum}
+குறைந்தபட்ச வருகைக்காகக் காத்திருக்கிறது. அளிக்கப்பட்ட வாக்குகள்: {cast}. தேவை: {quorum}
+இதுவரையான வாக்குகள். ஆதரவு: {approve}. எதிர்ப்பு: {reject}. விலகல்: {abstain}
+முடிவைப் பதிவு செய்
+குழுவின் முடிவு
+என்ன முடிவு செய்யப்பட்டது, ஒரு வாக்கியத்தில்
+முடிவு பதிவு செய்யப்பட்டது.
+ஒரு பதிப்பின் மீது வழக்கைத் திற
+பாடநெறியின் பதிப்பைத் தேர்ந்தெடுக்கவும்…
+வழக்கைத் திற
+வழக்கு திறக்கப்பட்டது. இருக்கை உள்ள உறுப்பினர்கள் இப்போது வாக்களிக்கலாம்.
+வெளியிடப்படாத எந்தப் பதிப்பும் வழக்குக்காகக் காத்திருக்கவில்லை.
+உரிமையாளர் மட்டுமே குழுவை உருவாக்குகிறார், உறுப்பினருக்கு இருக்கை வழங்குகிறார் அல்லது நீக்குகிறார், குழுவைக் கூட்டுகிறார், அதன் அமர்வை ஒத்திவைக்கிறார் அல்லது கலைக்கிறார். ஆளுகைக் குழு வழக்கைத் திறக்கலாம், முடிவைப் பதிவு செய்யலாம். எதுவும் மாற்றப்படவில்லை.
+நீங்கள் வெளியேறியுள்ளீர்கள். உள்நுழைந்து மீண்டும் முயலுங்கள்.
+குழுவுக்குக் குறைந்தது {min} எழுத்துகள் கொண்ட பெயரைக் கொடுக்கவும்.
+குறைந்தபட்ச வருகை என்பது உறுப்பினர்களின் முழு எண், {min} முதல் {max} வரை.
+அது இனி இல்லை: குழு, நபர், பதிப்பு அல்லது வழக்கு. எதுவும் மாற்றப்படவில்லை.
+இந்தக் குழு கலைக்கப்பட்டுவிட்டது. எதுவும் மாற்றப்படவில்லை.
+அந்த நபருக்கு இந்தக் குழுவில் ஏற்கனவே இருக்கை உள்ளது.
+காரணத்தை எழுதவும், குறைந்தது {min} எழுத்துகளில். அது பதிவுடன் வைக்கப்படும்.
+அந்த நபருக்கு இந்தக் குழுவில் இனி இருக்கை இல்லை.
+இந்த உறுப்பினரை நீக்கினால், கூட்டப்பட்ட குழுவில் குறைந்தபட்ச வருகையை விடக் குறைவான உறுப்பினர்களே இருப்பார்கள்; அது எதையும் முடிவு செய்ய முடியாது. முதலில் குழுவின் அமர்வை ஒத்திவைத்து, பின்னர் உறுப்பினரை நீக்கவும்.
+இருக்கை உள்ள உறுப்பினர்கள் குறைந்தபட்ச வருகையை விடக் குறைவு. குறைந்தபட்ச வருகை அளவுக்காவது இருக்கைகளை வழங்கி, பின்னர் குழுவைக் கூட்டவும்.
+இந்தக் குழுவில் இன்னும் காத்திருக்கும் வழக்குகள் உள்ளன. கலைப்பதற்கு முன் ஒவ்வொன்றிலும் முடிவைப் பதிவு செய்யவும்.
+இந்தக் குழு கூட்டப்படவில்லை. குழு கூட்டப்பட்டிருக்கும்போது மட்டுமே வழக்கு திறக்கப்படும், வாக்களிக்கப்படும், முடிவு செய்யப்படும்; அதைக் கூட்டுவது உரிமையாளர் மட்டுமே.
+அந்தப் பதிப்பு ஏற்கனவே வெளியிடப்பட்டுவிட்டது அல்லது பயன்பாட்டிலிருந்து நீக்கப்பட்டுவிட்டது. குழு வெளியீட்டுக்கு முன் முடிவு செய்கிறது, பின்னர் அல்ல.
+அந்தப் பதிப்புக்கு ஏற்கனவே ஒரு குழுவுக்காகக் காத்திருக்கும் வழக்கு உள்ளது.
+அந்த வழக்கு ஏற்கனவே முடிவு செய்யப்பட்டுவிட்டது.
+குழு என்ன முடிவு செய்தது என்பதை எழுதவும், குறைந்தது {min} எழுத்துகளில். யாராலும் படிக்க முடியாத முடிவு பதிவு ஆகாது.
+குழு குறைந்தபட்ச வருகையை எட்டவில்லை. போதுமான உறுப்பினர்கள் வாக்களிக்கும் வரை முடிவைப் பதிவு செய்ய முடியாது.
+அந்த முடிவு வாக்குகளுக்கு முரணானது. முடிவு செய்வதற்கு முன் வழக்கில் உள்ள எண்ணிக்கையைப் படிக்கவும்.
+அதைச் செய்ய முடியவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது செய்யப்பட்டது என்பதை எங்களால் உறுதிப்படுத்த முடியவில்லை. பார்க்க இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+### ne
+प्रशासन
+विद्वत् बोर्डहरू
+एक जना समीक्षकले एक्लै टुङ्ग्याउन नहुने प्रश्नको निर्णय विद्वान्‌हरूको बोर्डले गर्छ। मालिकले बोर्ड बनाउँछन् र त्यसको गणपूरक सङ्ख्या तोक्छन्; कर्मचारीले कुनै कोर्सको अप्रकाशित संस्करणमा मुद्दा खोल्छन्; सदस्यहरूले मत दिन्छन्; अध्यक्ष, सुशासन टोली वा मालिकले निर्णय दर्ता गर्छन्।
+बोर्डहरू: {count}
+बैठक बोलाइएका: {count}
+पर्खिरहेका मुद्दा: {count}
+प्रकाशनले बोर्डको निर्णय पर्खन्छ।
+प्रकाशनले अहिलेसम्म बोर्डको निर्णय पर्खँदैन।
+तपाईं यो पृष्ठ पढ्न, मुद्दा खोल्न र निर्णय दर्ता गर्न सक्नुहुन्छ। बोर्ड मालिकले मात्र बनाउँछन्, त्यसका सदस्यलाई सिट दिन्छन्, बैठक बोलाउँछन् र विघटन गर्छन्।
+बोर्डको गणपूरक सङ्ख्या पुगेको र पक्षका मत विपक्षका मतभन्दा बढी भएको बेला मात्र मुद्दा स्वीकृत हुन्छ। प्रकाशनले बोर्ड नपर्खेसम्म यीमध्ये कुनैले पनि प्रकाशन रोक्दैन: बोर्ड अनिवार्य हुनुअघि नै प्रयोग गर्न सकिन्छ। प्रकाशनले पर्खने कि नपर्खने भन्ने कुरा नियन्त्रण सेटिङहरूको पृष्ठमा लिखित कारणसहित तोकिन्छ।
+नियन्त्रण सेटिङहरू
+बोर्डहरू अहिले पढ्न सकिएन। केही पनि परिवर्तन भएन। केही बेरमा फेरि प्रयास गर्नुहोस्।
+कुनै बोर्ड बनाइएको छैन।
+बोर्ड बनाउनुहोस्
+बोर्डले एउटा विषय हेर्छ, वा कुनै विषय नछानिए सबै विषय। गणपूरक सङ्ख्या भनेको निर्णय दर्ता हुनुअघि मत दिनैपर्ने सदस्यको सङ्ख्या हो। यो तपाईंले तोक्नुहुन्छ; कुनै सङ्ख्या सुझाइँदैन।
+बोर्डको नाम
+यसले केको निर्णय गर्छ, एक वाक्यमा (ऐच्छिक)
+विषय
+सबै विषय
+गणपूरक सङ्ख्या: कति सदस्यले मत दिनुपर्छ
+बोर्ड बनाउनुहोस्
+काम भइरहेको छ…
+बोर्ड बनेको छ र बैठक अझै बोलाइएको छैन। सदस्यहरूलाई सिट दिनुहोस्, अनि बैठक बोलाउनुहोस्।
+बैठक बोलाइएको
+बैठक नबोलाइएको
+विघटन गरिएको
+गणपूरक सङ्ख्या: {count}
+सिट भएका सदस्य: {count}
+अध्यक्ष
+सदस्य
+राजीनामा दिए
+हटाइए
+बोर्डबाट हटाउनुहोस्
+अभिलेखमा उहाँको बहिर्गमन कसरी लेखिने
+कारण, अभिलेखसँगै राखिन्छ
+रद्द गर्नुहोस्
+त्यो सदस्यसँग अब सिट छैन।
+सदस्यलाई सिट दिनुहोस्
+समीक्षक छान्नुहोस्…
+सिट यो हैसियतमा दिनुहोस्
+सिट दिनुहोस्
+सिट दिइयो। पर्याप्त सदस्यले सिट पाएपछि बैठक बोलाउनुहोस्।
+अहिले कसैलाई सिट दिन सकिँदैन: जाँच भइसकेको, बोर्डमा नियुक्त भएको तर सिट नभएको कुनै समीक्षक बाँकी छैन।
+जाँच भइसकेको र मालिकले बोर्डमा नियुक्त गरेको समीक्षकलाई मात्र सिट दिन सकिन्छ। नियुक्ति मालिकले भूमिकाहरूको पृष्ठमा गर्छन्; सुशासन टोलीले समीक्षकलाई समीक्षकहरूको दर्तामा जाँच्छ।
+भूमिका र नियुक्तिहरू
+समीक्षकहरूको दर्ता
+बैठक बोलाउनुहोस्
+बोर्डको बैठक बोलाइएको छ। मुद्दा खोल्न र मत दिन सकिन्छ।
+बैठक स्थगित गर्नुहोस्
+बोर्ड अब बैठकमा छैन। फेरि बैठक नबोलाएसम्म कुनै कुरामा मत दिन वा निर्णय गर्न सकिँदैन।
+बोर्ड विघटन गर्नुहोस्
+विघटन गरिएको बोर्डको बैठक फेरि बोलाउन सकिँदैन, र त्यसमा कसैलाई सिट दिन सकिँदैन। त्यसका मुद्दा अभिलेखमा रहन्छन्।
+बोर्ड विघटन भयो। त्यसका मुद्दा अभिलेखमा रहन्छन्।
+मुद्दाहरू
+यो बोर्डका लागि कुनै मुद्दा खोलिएको छैन।
+संस्करण {number}
+मस्यौदा
+समीक्षाका लागि पेस गरिएको
+स्वीकृत, अप्रकाशित
+प्रकाशित
+हटाइएको
+अस्वीकृत भयो
+निर्णय पर्खिँदै
+स्वीकृत भयो
+अस्वीकृत भयो
+फिर्ता लिइयो
+गणपूरक सङ्ख्या पुग्यो। खसेका मत: {cast}। चाहिने: {quorum}
+गणपूरक सङ्ख्या पर्खिँदै। खसेका मत: {cast}। चाहिने: {quorum}
+अहिलेसम्मका मत। पक्षमा: {approve}। विपक्षमा: {reject}। तटस्थ: {abstain}
+निर्णय दर्ता गर्नुहोस्
+बोर्डको निर्णय
+के निर्णय भयो, एक वाक्यमा
+निर्णय दर्ता भयो।
+कुनै संस्करणमा मुद्दा खोल्नुहोस्
+कोर्सको संस्करण छान्नुहोस्…
+मुद्दा खोल्नुहोस्
+मुद्दा खुल्यो। सिट भएका सदस्यले अब यसमा मत दिन सक्छन्।
+कुनै अप्रकाशित संस्करणले मुद्दा पर्खिरहेको छैन।
+बोर्ड मालिकले मात्र बनाउँछन्, सदस्यलाई सिट दिन्छन् वा हटाउँछन्, र बैठक बोलाउँछन्, स्थगित गर्छन् वा बोर्ड विघटन गर्छन्। सुशासन टोलीले मुद्दा खोल्न र निर्णय दर्ता गर्न सक्छ। केही पनि परिवर्तन भएन।
+तपाईं साइन आउट हुनुहुन्छ। साइन इन गरेर फेरि प्रयास गर्नुहोस्।
+बोर्डलाई कम्तीमा {min} अक्षरको नाम दिनुहोस्।
+गणपूरक सङ्ख्या सदस्यहरूको पूर्ण सङ्ख्या हो, {min} देखि {max} सम्म।
+त्यो अब छैन: बोर्ड, व्यक्ति, संस्करण वा मुद्दा। केही पनि परिवर्तन भएन।
+यो बोर्ड विघटन भइसकेको छ। केही पनि परिवर्तन भएन।
+त्यो व्यक्तिसँग यो बोर्डमा पहिले नै सिट छ।
+कारण लेख्नुहोस्, कम्तीमा {min} अक्षरमा। यो अभिलेखसँगै राखिन्छ।
+त्यो व्यक्तिसँग यो बोर्डमा अब सिट छैन।
+यो सदस्यलाई हटाउँदा बैठक बोलाइएको बोर्डमा गणपूरक सङ्ख्याभन्दा कम सदस्य रहन्छन् र त्यसले केही निर्णय गर्न सक्दैन। पहिले बैठक स्थगित गर्नुहोस्, अनि सदस्यलाई हटाउनुहोस्।
+सिट भएका सदस्य गणपूरक सङ्ख्याभन्दा कम छन्। कम्तीमा गणपूरक सङ्ख्या बराबर सिट दिनुहोस्, अनि बैठक बोलाउनुहोस्।
+यो बोर्डका मुद्दा अझै पर्खिरहेका छन्। विघटन गर्नुअघि प्रत्येकमा निर्णय दर्ता गर्नुहोस्।
+यो बोर्डको बैठक बोलाइएको छैन। मुद्दा बैठक बोलाइएको बेला मात्र खुल्छ, त्यसमा मत दिइन्छ र निर्णय हुन्छ, र बैठक मालिकले मात्र बोलाउँछन्।
+त्यो संस्करण पहिले नै प्रकाशित भइसकेको वा हटाइसकिएको छ। बोर्डले प्रकाशनअघि निर्णय गर्छ, पछि होइन।
+त्यो संस्करणको एउटा मुद्दाले पहिले नै बोर्ड पर्खिरहेको छ।
+त्यो मुद्दाको निर्णय भइसकेको छ।
+बोर्डले के निर्णय गर्‍यो लेख्नुहोस्, कम्तीमा {min} अक्षरमा। कसैले पढ्न नसक्ने निर्णय अभिलेख होइन।
+बोर्डको गणपूरक सङ्ख्या पुगेको छैन। पर्याप्त सदस्यले मत नदिएसम्म निर्णय दर्ता गर्न सकिँदैन।
+त्यो निर्णय मतसँग बाझिन्छ। निर्णय गर्नुअघि मुद्दामा रहेको गणना पढ्नुहोस्।
+त्यो गर्न सकिएन। केही पनि परिवर्तन भएन।
+त्यो भयो भनी हामीले पुष्टि गर्न सकेनौँ। हेर्न यो पृष्ठ फेरि खोल्नुहोस्।

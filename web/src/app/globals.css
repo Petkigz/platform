@@ -1,0 +1,3789 @@
+/*
+ * AyahSpring design tokens.
+ *
+ * White and green. White for surfaces, green for identity. The green is deep
+ * and desaturated rather than bright: on a white field a saturated green
+ * vibrates, and this product needs to be readable for long reading sessions.
+ *
+ * Everything downstream references these variables. Changing the brand means
+ * changing this block and nothing else.
+ */
+
+:root {
+  /* Surfaces — white, with one tinted step for the page behind cards. */
+  --bg:          #f4f8f5;
+  --surface:     #ffffff;
+  --surface-2:   #f9fcfa;
+  --border:      #dfe8e2;
+  --border-soft: #ecf2ee;
+
+  /* Brand green. */
+  --green-900:   #063d22;
+  --green-800:   #0a5230;
+  --green-700:   #0b6b3a;
+  --green-600:   #0d7d45;
+  --green-500:   #159a55;
+  --green-100:   #e4f2ea;
+  --green-50:    #f1f8f4;
+
+  /* Text. */
+  --text:        #0f231a;
+  --text-soft:   #3f574b;
+  /* Was #6b7f75, which measured 3.98:1 on the page background — under the 4.5
+     that AA asks of normal text, and this is the colour of every secondary
+     sentence in the product. `check:repo` #9 now measures the tokens instead of
+     trusting the eye, which is what found it. */
+  --muted:       #5c6f65;
+  --line: var(--border);
+  --brand: var(--green-700);
+
+  /* Feedback. */
+  --danger:      #b23c3c;
+  --danger-hover: #8f2f2f;
+  --danger-bg:   #fdf3f3;
+  --warn-bg:     #fdf8ec;
+  --warn-border: #e8d9b0;
+
+  /* Type roles. Keep the default device-first and local: no font service or
+     blocking request. The shared display face distinguishes key page heads,
+     the public front door and the certificate; Arabic and code have dedicated stacks. */
+  --font-device: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+                 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: var(--font-device);
+  --font: var(--font-ui);
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype',
+                  'Book Antiqua', 'Times New Roman', serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New',
+                 'Traditional Arabic', 'Geeza Pro', 'Segoe UI', 'Arial', serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* The letters a reader may ask for instead (see "The letters", below). */
+  --font-letters: 'OpenDyslexic', var(--font-device);
+
+  /* Type scale and leading. Page-specific display sizing may use clamp(), but
+     body copy and headings share this scale so one change stays coherent. */
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.05rem;
+  --text-h1: 1.85rem;
+  --text-h2: 1.15rem;
+  --text-h3: 1rem;
+  --text-display: clamp(2.1rem, 4.6vw, 3.15rem);
+  --leading-body: 1.55;
+  --leading-heading: 1.2;
+  --leading-display: 1.08;
+
+  /* Elevation — subtle, because a white surface on white needs a hairline. */
+  --shadow-sm: 0 1px 2px rgba(6, 61, 34, 0.06);
+  --shadow-md: 0 2px 8px rgba(6, 61, 34, 0.08), 0 1px 2px rgba(6, 61, 34, 0.04);
+
+  --radius:    12px;
+  --radius-sm: 8px;
+  --button-text: #ffffff;
+  --danger-button-text: #ffffff;
+  --danger-border: #f0dcdc;
+  --warn-mark: #b58a2a;
+  --band-start: #0a5230;
+  --band-end: #063d22;
+  --band-text: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.84);
+  --band-eyebrow: #e4f2ea;
+  --motif-bg: #0a5230;
+  --motif-star: #b8d9ba;
+  --motif-inner: #0a5230;
+  --motif-centre: #d4e8c5;
+  --motif-ring: rgba(216, 239, 221, 0.24);
+  color-scheme: light;
+}
+
+/* Dark mode keeps the same green identity, but gives text, controls and surfaces
+   a contrast-safe palette. With no explicit theme attribute, system mode follows
+   the device before the first paint. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg:          #0e1712;
+    --surface:     #16211a;
+    --surface-2:   #1d2a21;
+    --border:      #35493b;
+    --border-soft: #293a30;
+    --green-900:   #d5eddb;
+    --green-800:   #b8dfc3;
+    --green-700:   #7bd99d;
+    --green-600:   #5fc884;
+    --green-500:   #69df96;
+    --green-100:   #294332;
+    --green-50:    #1b2d22;
+    --text:        #f0f4f1;
+    --text-soft:   #d0dbd2;
+    --muted:       #b0c1b5;
+    --danger:      #ff9a9a;
+    --danger-hover: #ffc1c1;
+    --danger-bg:   #341e22;
+    --warn-bg:     #332c1b;
+    --warn-border: #6a572c;
+    --button-text: #07150b;
+    --danger-button-text: #280b0b;
+    --danger-border: #684047;
+    --warn-mark: #d6b55f;
+    --band-start: #0f3924;
+    --band-end: #091f16;
+    --band-text: #f3faf5;
+    --band-muted: rgba(243, 250, 245, 0.82);
+    --band-eyebrow: #9fd8b2;
+    --motif-bg: #0f3924;
+    --motif-star: #4d8f65;
+    --motif-inner: #0f3924;
+    --motif-centre: #b6dfc0;
+    --motif-ring: rgba(190, 229, 201, 0.28);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.22);
+    color-scheme: dark;
+  }
+}
+html[data-theme='dark'] {
+  --bg:          #0e1712;
+  --surface:     #16211a;
+  --surface-2:   #1d2a21;
+  --border:      #35493b;
+  --border-soft: #293a30;
+  --green-900:   #d5eddb;
+  --green-800:   #b8dfc3;
+  --green-700:   #7bd99d;
+  --green-600:   #5fc884;
+  --green-500:   #69df96;
+  --green-100:   #294332;
+  --green-50:    #1b2d22;
+  --text:        #f0f4f1;
+  --text-soft:   #d0dbd2;
+  --muted:       #b0c1b5;
+  --danger:      #ff9a9a;
+  --danger-hover: #ffc1c1;
+  --danger-bg:   #341e22;
+  --warn-bg:     #332c1b;
+  --warn-border: #6a572c;
+  --button-text: #07150b;
+  --danger-button-text: #280b0b;
+  --danger-border: #684047;
+  --warn-mark: #d6b55f;
+  --band-start: #0f3924;
+  --band-end: #091f16;
+  --band-text: #f3faf5;
+  --band-muted: rgba(243, 250, 245, 0.82);
+  --band-eyebrow: #9fd8b2;
+  --motif-bg: #0f3924;
+  --motif-star: #4d8f65;
+  --motif-inner: #0f3924;
+  --motif-centre: #b6dfc0;
+  --motif-ring: rgba(190, 229, 201, 0.28);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--green-700); text-decoration: none; }
+a:hover { color: var(--green-600); text-decoration: underline; }
+
+.container { width: 100%; max-width: 80rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.narrow    { max-width: 26rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-900);
+  letter-spacing: -0.015em;
+}
+.brand:hover { color: var(--green-700); text-decoration: none; }
+
+/* An eight-point star — the simplest unit of Islamic geometric pattern, and
+   abstract enough to carry no imagery. */
+/* The star used to be a `clip-path` on an empty span, which meant the shape had
+   no file behind it and could not become a favicon or a share card. It is an
+   SVG now (`_shared/brand-mark.tsx`, points in `lib/brand.ts`); the class only
+   sizes it and gives it the brand green through `currentColor`. */
+.mark {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  display: block;
+  color: var(--green-700);
+}
+
+.nav { display: flex; gap: 1.1rem; font-size: 0.92rem; margin-inline-end: auto; }
+.nav a { color: var(--text-soft); font-weight: 500; }
+.nav a:hover { color: var(--green-700); text-decoration: none; }
+
+/* Where you are. The underline is for the eye; `aria-current="page"` is the
+   part that tells a screen reader, and neither existed before. It is drawn
+   under the link rather than colouring it alone, because green text beside
+   green text is not a difference everybody can see. */
+.nav a[aria-current='page'] {
+  color: var(--green-800);
+  font-weight: 650;
+  box-shadow: inset 0 -2px 0 var(--green-600);
+}
+
+.masthead-actions { margin-inline-start: auto; display: flex; gap: 0.5rem; align-items: center; }
+.masthead-actions .btn { width: auto; margin: 0; padding: 0.42rem 0.9rem; font-size: 0.9rem; }
+
+/* A phone.
+   The masthead is one flex row on a desktop — the mark, eight links and two
+   buttons — and there was no rule below the desktop breakpoint at all. At 390
+   pixels the links squeezed, wrapped inside themselves and pushed the document
+   wider than the screen, so the whole site could be dragged sideways.
+
+   Below 54rem it is two rows: who you are, then a shelf of destinations that
+   scrolls sideways instead of squeezing. The shelf keeps every link one tap
+   away and needs no menu to open, which means no script, no focus trap and no
+   flash of a closed header while the page hydrates.
+
+   The header also stops being sticky here. Two rows of chrome pinned to the
+   top of a phone would cost about a tenth of the screen on every scroll, and
+   the thing a phone reader needs most is the page. */
+@media (max-width: 53.99rem) {
+  .masthead { position: static; }
+
+  .masthead-inner {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    padding: 0.7rem 0 0.25rem;
+  }
+
+  .brand { order: 1; }
+  .masthead-actions { order: 2; margin-inline-start: auto; }
+
+  /* A tap target is 44 pixels, not 33. */
+  .masthead-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline-end: 0;
+    gap: 1.15rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Bleed to the screen edges so the row of links runs off the side rather
+       than stopping short of it — a cut-off link is how a phone says "there is
+       more this way". The padding puts the first link back on the gutter. */
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.45rem;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 0.5rem 0; }
+}
+
+/* A row of controls wraps rather than pushing the page wider. */
+@media (max-width: 40rem) {
+  .row { flex-wrap: wrap; }
+
+  /* Tabs scroll instead of shrinking every label to two letters. */
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a, .tabs button { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* --------------------------------------------------------------------------
+   Type
+   -------------------------------------------------------------------------- */
+
+h1 { font-size: var(--text-h1); line-height: var(--leading-heading); margin: 0 0 0.5rem; letter-spacing: -0.02em; color: var(--green-900); }
+h2 { font-size: var(--text-h2); line-height: var(--leading-heading); margin: 2rem 0 0.75rem; letter-spacing: -0.01em; color: var(--green-900); }
+h3 { font-size: var(--text-h3); line-height: var(--leading-heading); margin: 1.25rem 0 0.4rem; color: var(--green-900); }
+p  { margin: 0 0 1rem; }
+
+.lede { font-size: var(--text-lg); color: var(--text-soft); max-width: 34rem; }
+.muted  { color: var(--muted); }
+.danger { color: var(--danger); }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--green-600);
+  margin: 0 0 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Layout primitives
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  /* A word longer than the card is broken rather than pushed out of it. It
+     takes a long word and a narrow phone: a Tamil heading at 320px did it. */
+  overflow-wrap: break-word;
+}
+
+/* One column that may be narrower than its longest word. Without a template
+   the single column is `auto`, which is never narrower than its contents, so
+   a long word widened the card and the whole page scrolled sideways. */
+.grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 46rem) {
+  .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Vertical rhythm only. These were `padding: 2.5rem 0`, and the `0` was not
+   nothing: on the ninety-odd pages written as `container section` it replaced
+   the container's side padding, so on a phone every heading and card touched
+   the edge of the screen, and on the pages allowed to use a wide window they
+   did at any size. A section says how much air is above and below it; how far
+   content sits from the side of the screen is the container's to say. */
+.section { padding-block: 2.5rem; }
+/* A section inside a page that already has its own top padding. */
+.section-sm { padding-block: 1.5rem; }
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  background:
+    linear-gradient(180deg, var(--green-50) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 3.5rem 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* A faint geometric lattice behind the hero. Pure CSS: two rotated square
+   grids. Cheap, crisp at any DPI, and it scales with the viewport. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg,  var(--green-100) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, var(--green-100) 0 1px, transparent 1px 22px);
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.hero > .container { position: relative; }
+
+.hero-actions { display: flex; gap: 0.6rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.hero-actions .btn { width: auto; margin: 0; padding: 0.65rem 1.3rem; }
+
+/* --------------------------------------------------------------------------
+   Front door
+   --------------------------------------------------------------------------
+   The one page a stranger sees first, so it is allowed a display face. The
+   serif is the certificate's serif: the same voice on the way in and on the
+   way out. Nothing is downloaded — these are fonts every device already has,
+   so the page cannot flash, cannot block on a font request, and renders the
+   same offline as the certificate sheet. */
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.hero-grid { display: grid; gap: 2.25rem; align-items: center; }
+@media (min-width: 54rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 3.25rem;
+  }
+}
+
+.lede.wide { max-width: 31rem; font-size: 1.08rem; }
+
+/* One quiet sentence under the buttons: what it costs to look, and who a
+   course is actually for. It is the promise the rest of the product keeps,
+   so it belongs on the front door rather than only in the terms. */
+.hero-note {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  max-width: 33rem;
+  margin: 1.4rem 0 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+.hero-note::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.5rem;
+  background: var(--green-600);
+  transform: rotate(45deg);
+}
+
+/* The panel exists so the hero has weight on a wide screen without an image:
+   a white card on the tinted field, lifted by a hairline and a warm shadow. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem rgba(6, 61, 34, 0.28),
+              0 1px 2px rgba(6, 61, 34, 0.05);
+  padding: 1.6rem 1.5rem;
+  position: relative;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(90deg, var(--green-700), var(--green-500));
+}
+.panel h2 {
+  margin: 0.35rem 0 1rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.assurances { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.05rem; }
+.assurances li {
+  position: relative;
+  padding-inline-start: 1.3rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.assurances li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.42rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--green-600);
+  transform: rotate(45deg);
+}
+.assurances strong { display: block; color: var(--green-900); font-size: 0.95rem; }
+
+/* Numbered, because the three of them are a sequence rather than a feature
+   list: who is learning, then the learning, then the proof of it. */
+.steps { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 46rem) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; } }
+.step { border-top: 2px solid var(--green-100); padding-top: 0.9rem; }
+.step .n {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-600);
+}
+.step h3 { margin: 0.4rem 0 0.3rem; font-size: 1.02rem; }
+.step p { margin: 0; font-size: 0.92rem; color: var(--text-soft); }
+
+/* A deep band for the one invitation on the page. Deep green rather than the
+   page tint, because it is the only place the platform speaks as itself. */
+.band {
+  background: linear-gradient(155deg, var(--band-start) 0%, var(--band-end) 100%);
+  color: var(--band-text);
+  padding: 3rem 0;
+  margin-top: 3rem;
+}
+.band .eyebrow { color: var(--band-eyebrow); }
+.band h2 { color: var(--band-text); font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 0.75rem; letter-spacing: -0.015em; }
+.band p { color: var(--band-muted); margin: 0 0 0.75rem; max-width: 38rem; }
+.band p:last-of-type { margin-bottom: 0; }
+.band-inner { display: grid; gap: 1.75rem; align-items: center; }
+@media (min-width: 54rem) { .band-inner { grid-template-columns: minmax(0, 1.5fr) auto; gap: 2.5rem; } }
+.band-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.band .btn {
+  width: auto;
+  margin: 0;
+  padding: 0.6rem 1.15rem;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--green-800);
+}
+.band .btn:hover { background: var(--surface-2); border-color: var(--border); color: var(--green-900); }
+.band .btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: var(--band-text); }
+.band .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); color: var(--band-text); }
+
+.closing { padding: 3rem 0 2.5rem; text-align: center; }
+.closing h2 { margin: 0 0 0.6rem; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.closing p { margin: 0 auto 1.4rem; max-width: 34rem; color: var(--text-soft); }
+.closing .actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.closing .btn { width: auto; margin: 0; padding: 0.6rem 1.2rem; }
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.65rem 1rem;
+  background: var(--green-700);
+  color: var(--button-text);
+  border: 1px solid var(--green-700);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.btn:hover { background: var(--green-600); border-color: var(--green-600); color: var(--button-text); text-decoration: none; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--green-800);
+  border-color: var(--border);
+}
+.btn.secondary:hover { background: var(--green-50); border-color: var(--green-100); color: var(--green-800); }
+
+.btn.ghost { background: transparent; border-color: transparent; color: var(--green-700); }
+.btn.ghost:hover { background: var(--green-50); color: var(--green-700); }
+
+/* A button that cannot be taken back. `.danger` alone only colours text, and
+   `.btn` is declared after it, so `btn danger` used to draw an ordinary green
+   button: closing an account looked the same as saving a profile. White on
+   --danger is 5.8:1 (`check:repo` measures it). */
+.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-button-text); }
+.btn.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); color: var(--danger-button-text); }
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+.stack { display: grid; gap: 0.25rem; }
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin: 0.9rem 0 0.3rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+/* An input has an intrinsic width of about twenty characters. Inside a flex
+   row that is a floor it cannot go below, so a label and two fields on a phone
+   added up to more than the screen and the page scrolled sideways. `min-width:
+   0` lets the flex algorithm shrink it; the width still comes from the row. */
+input, select, textarea { min-width: 0; }
+input::placeholder { color: var(--muted); }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--green-500);
+  outline-offset: 1px;
+  border-color: var(--green-500);
+}
+
+/* Password visibility is an explicit action, not an unlabeled eye icon. Keep
+   the button next to its field, with a phone-sized target and room for longer
+   translated labels to wrap rather than widen the page. */
+.password-field { display: flex; align-items: stretch; gap: 0.5rem; min-width: 0; }
+.password-field > input { flex: 1 1 0; width: 0; min-width: 0; }
+.password-visibility {
+  flex: 0 1 auto;
+  max-width: 48%;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--green-800);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.password-visibility:hover { background: var(--green-50); border-color: var(--green-100); }
+.password-visibility:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.row { display: flex; gap: 0.5rem; }
+.row > :first-child { flex: 0 0 6.5rem; }
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+.search input { flex: 1; }
+.search select { width: auto; }
+.search .btn { width: auto; margin: 0; }
+/* A labelled field. The label already carries the type; the inner span was an
+   inline element, so the caption and the input ran together on one line. */
+.field { display: block; }
+.field > span {
+  display: block;
+  margin: 0 0 0.3rem;
+}
+
+/* A choice that looks like a choice. Used for payment providers and for
+   promotion scope, where the control was a bare label and a radio dot — no
+   border, no hover, nothing that said "pick one of these". */
+.radio {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.radio:hover { border-color: var(--green-100); background: var(--green-50); }
+.radio:has(input:checked) { border-color: var(--green-600); background: var(--green-50); }
+.radio input { width: auto; flex: none; margin-top: 0.18rem; }
+/* The words beside the dot may be narrower than their longest word
+   (2026-11-27). A flex item refuses to by default, and with the dyslexia
+   font at the largest text on a 320px phone one word was wider than the
+   column, which pushed the choice out of its card. */
+.radio > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* --------------------------------------------------------------------------
+   Tabs (the sign-in mode switch)
+   -------------------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem;
+}
+.tabs a, .tabs button {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem 0.5rem;
+  margin: 0;
+  width: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.tabs a:hover, .tabs button:hover { background: var(--green-50); color: var(--green-700); text-decoration: none; }
+.tabs a[aria-current='page'], .tabs button[aria-current='page'] {
+  background: var(--surface);
+  color: var(--green-800);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Content blocks
+   -------------------------------------------------------------------------- */
+
+.notice {
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--green-600);
+  background: var(--green-50);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.notice.warn { border-inline-start-color: var(--warn-mark); background: var(--warn-bg); border-color: var(--warn-border); }
+.notice.error { border-inline-start-color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+/* Named so a caller can say "this is information" rather than relying on the
+   base notice being green. `.notice` already is; this states it. */
+.notice.info { border-inline-start-color: var(--green-600); background: var(--green-50); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: 999px;
+  color: var(--green-800);
+  white-space: nowrap;
+}
+.badge.neutral { background: var(--surface-2); border-color: var(--border); color: var(--muted); }
+/* A badge that states an outcome rather than a category. Solid, because a
+   finished lesson should read as finished at a glance and an outline is what
+   every other badge already looks like. */
+.badge.ok {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--button-text);
+}
+
+/* "Saved." — a confirmation with no colour looked like ordinary paragraph
+   text, which is how a person saves twice. */
+.success { color: var(--green-700); font-weight: 600; }
+
+/* A button that is a sentence: "report this lesson". Distinct from `.btn`
+   because it must not look like the page's primary action. */
+.linklike {
+  display: inline;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--green-700);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.linklike:hover { color: var(--green-600); }
+
+/* --------------------------------------------------------------------------
+   Arabic
+   --------------------------------------------------------------------------
+   Four rules for the text itself, and the third is the one that gets broken.
+
+   1. The font stack names the free Naskh faces first — Noto Naskh Arabic,
+      Amiri, Scheherazade New are all SIL Open Font License and are what a
+      Linux, Android and Apple device respectively are most likely to have —
+      then falls back to whatever the system ships. No webfont is downloaded:
+      an Arabic face is 400 KB, most devices already have one, and a page that
+      blocks on a download to render its own title is worse than a page that
+      renders it in the system's face.
+
+   2. Line height is double. Arabic is written with vowel marks above and below
+      the line; at 1.55 they are clipped, and a clipped harakah changes the
+      word.
+
+   3. NO LETTER-SPACING, EVER. Arabic is cursive: a word is one joined shape,
+      and tracking inserts gaps between letters that are meant to touch. The
+      `!important` is deliberate, and it is the only one in this file that is
+      not a print rule or a reduced-motion rule — both of which exist precisely
+      to override a person's own styling. A heading style that sets tracking
+      for legibility in Latin will silently destroy Arabic, and the next person
+      to add one will not remember this note.
+
+   4. Slightly larger. Arabic glyphs sit lower and read smaller at the same
+      size, so it is set a step up to match the Latin text beside it. */
+.arabic {
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+  line-height: 2;
+  font-size: 1.15em;
+}
+
+/* An element declared Arabic loses the tracking that headings add — an `<h1>`
+   carries -0.02em, which closes Arabic letters into each other. The font is not
+   forced on the whole element, because a mixed title holds Latin text too and
+   only the runs marked `.arabic` should be set in a Naskh face. */
+[lang='ar'] { letter-spacing: 0 !important; line-height: 1.9; }
+
+/* A block that is mostly Arabic sets its own direction from the content (see
+   lib/arabic.ts), and its alignment follows the start of the writing system
+   rather than the left of the screen. `start` rather than `right`, so an
+   English gloss inside an Arabic paragraph still begins where English does. */
+[dir='rtl'] { text-align: start; }
+
+/* Mirrored: how this file now handles a right-to-left page.
+
+   Two mechanisms, and only two, so a reader can tell which one a rule uses:
+
+   1. **Logical properties in the shell.** Everything that hung a side on the
+      edge of the screen — the nav's auto margin, the notice's accent bar, the
+      bullet in an assurances list, a receipt's target column — now says
+      `margin-inline-start`, `border-inline-start`, `inset-inline-start` or
+      `text-align: start/end`. In a left-to-right page those compute to exactly
+      the physical side they replaced, so nothing moved; in a right-to-left page
+      the same rule mirrors on its own.
+
+   2. **`dir` on the content block.** A course title, a lesson heading or a
+      learner's name carries `dir` from `lib/arabic.ts`, and `text-align: start`
+      below makes an Arabic block sit against the edge it is read from.
+
+   What is *not* here is a list of `[dir='rtl']` overrides for the shell. There
+   used to be one, from the unit that first handled Arabic names, and its premise
+   — "the interface is English, so only a content block can be RTL" — stopped
+   being true when the interface itself gained thirteen languages. The shell is
+   mirrored by construction now, and the three overrides it replaced pointed at
+   classes (`.sidebar`, `.aside`) that no longer exist in any page. */
+
+/* Left alignment set anywhere would otherwise follow the element into an RTL
+   block and pin its text to the wrong edge. One rule, stated once.
+   The certificate is exempt by construction: it carries `dir="ltr"` in its own
+   markup, because its words are English and untranslated and a reader's
+   language must not turn them around. (The receipt was the other one until
+   2026-11-23, when it was written in the reader's language and let go.) */
+[dir='rtl'] { text-align: start; }
+
+/* Screen-reader-only. A `.sr-only` that does not hide anything is worse than
+   no class at all, because the text becomes visible. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The first stop on every page. Off the top of the page until the keyboard
+   reaches it, then over the masthead, where a reader who is looking can see
+   what they are about to press. It is moved rather than clipped so that a
+   screen reader finds it either way. */
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--green-700);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--green-700);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; }
+
+.course {
+  border-top: 1px solid var(--border-soft);
+  padding: 1rem 0;
+}
+.course:first-of-type { border-top: 0; padding-top: 0; }
+.course .title { font-weight: 600; color: var(--green-900); }
+.course .title:hover { color: var(--green-700); text-decoration: none; }
+.course .meta { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+.course .badges { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.45rem; }
+
+.chip {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-soft);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--green-100); background: var(--green-50); color: var(--green-800); text-decoration: none; }
+.chip[aria-current='true'] {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--button-text);
+}
+.chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+
+/* The language picker: every language visible, grouped by region.
+   It used to be one <select>, which on a phone opened on the twenty-one
+   African entries and hid the other three continents below the fold — a page
+   about languages where the languages are off-screen. A block per region, with
+   the languages as buttons, means nothing is reachable only by scrolling a
+   native dropdown, and the form still works with JavaScript switched off. */
+.locale-blocks { display: grid; gap: 1.15rem; }
+.locale-block { display: grid; gap: 0.15rem; }
+.locale-block-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.locale-choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.locale-choice {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.locale-choice:hover { border-color: var(--green-100); background: var(--green-50); color: var(--green-800); }
+.locale-choice[aria-current='true'] { background: var(--green-700); border-color: var(--green-700); color: var(--button-text); }
+.locale-choice-name { font-weight: 600; }
+.locale-choice-en { font-size: 0.8rem; opacity: 0.85; }
+/* A language's button is never wider than the card (2026-11-27). With the
+   dyslexia font, whose letters are about half as wide again, "Kinyarwanda"
+   beside its English name was wider than a 320px phone, and a grid lets one
+   wide item widen its whole column: the page scrolled sideways. The column
+   may now be narrower than its widest button, the two names go one under
+   the other when they do not fit side by side, and a name longer than the
+   card is broken. */
+.locale-blocks, .locale-block { grid-template-columns: minmax(0, 1fr); }
+.locale-choice { max-width: 100%; flex-wrap: wrap; text-align: start; }
+.locale-choice > span { min-width: 0; overflow-wrap: anywhere; }
+
+.lesson-list { list-style: none; margin: 0; padding: 0; }
+.lesson-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+}
+.lesson-list li:last-child { border-bottom: 0; }
+.lesson-list .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; flex: none; width: 1.6rem; }
+
+.empty { color: var(--muted); font-style: italic; padding: 1rem 0; }
+
+/* A bordered group with no fill: a plan version, a settings block. Distinct
+   from `.card`, which is a raised surface. */
+.outline { border: 1px solid var(--border); border-radius: var(--radius); }
+
+.stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0 0; }
+.stats div { min-width: 5rem; }
+.stats .n { font-size: 1.6rem; font-weight: 700; color: var(--green-800); line-height: 1.1; }
+.stats .l { font-size: 0.82rem; color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.75rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer a { color: var(--text-soft); }
+
+/* --------------------------------------------------------------------------
+   Focus visibility — a keyboard user must never lose the caret on white.
+   -------------------------------------------------------------------------- */
+
+:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Shelf card — a course as it appears in the catalogue
+   --------------------------------------------------------------------------
+   The two questions a buyer asks before opening anything are answered here:
+   how much is in it, and what it costs. The price sits on the title's own line
+   because it is the thing the eye goes looking for; the content line sits under
+   the description because it is the thing that decides whether the price is
+   fair. */
+
+.card-head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.card-head .course { flex: 1; min-width: 0; }
+
+.card-price {
+  flex: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--green-800);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: 999px;
+  padding: 0.14rem 0.6rem;
+}
+/* Something this buyer cannot have is not a price, so it is not styled like
+   one: a pill that looks like a charge for a course nobody can buy here is the
+   kind of detail that turns into a support case. */
+.card-price.unavailable { color: var(--muted); background: var(--surface-2); border-color: var(--border); }
+.card-price.included  { color: var(--green-800); background: transparent; border-style: dashed; }
+
+.card-content {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   The app page, and the width it knows it has
+   --------------------------------------------------------------------------
+   `.container` is the public site: a 60rem column with a gutter, used by the
+   catalogue and the marketing pages. `.page` is the signed-in application, and
+   it was **never defined** — twenty-eight screens were laid out by whatever
+   happened to be around them, and fifteen of those added `.narrow` and got a
+   26rem column instead. The lesson page was one of them: a video, a discussion
+   thread and a list of sources, all in 416 pixels.
+
+   Two widths, one variable, decided by what a screen holds:
+
+     .page          46rem   anything read, scanned or filled in one column
+     .page.wide     68rem   a queue whose row carries several fields at once
+     .page.narrow   34rem   a screen that asks for one thing and nothing else
+
+   The gutter is on the page rather than on a wrapper so a full-bleed child
+   (a player, a table) can escape it deliberately with a negative margin. */
+
+.page {
+  max-width: var(--page-width, 46rem);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+.page.narrow { --page-width: 34rem; }
+.page.wide   { --page-width: 68rem; }
+
+/* The title block. Without it the eyebrow, heading and lede sat flush against
+   the first card on twenty-seven screens. */
+.page-head { margin: 0 0 1.5rem; }
+.page-head h1 { margin-bottom: 0.4rem; }
+.page-head .eyebrow { margin-bottom: 0.4rem; }
+.page-head > :last-child { margin-bottom: 0; }
+
+/* Breadcrumbs. Twenty-five screens rendered `Dashboard › Course › Section` as
+   ordinary inline links with no separation from the heading below. */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.crumbs a { color: var(--text-soft); }
+.crumbs a:hover { color: var(--green-700); }
+/* The separator is an aria-hidden span; the last crumb is where you already
+   are, so it is quieter than the links that lead back. */
+.crumbs span[aria-hidden] { color: var(--border); }
+
+/* --------------------------------------------------------------------------
+   Shelf paging
+   --------------------------------------------------------------------------
+   The count is quiet and the pager is quiet. A disabled "Previous" is a span
+   rather than a link that goes nowhere, so the keyboard does not stop on it. */
+
+.shelf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+
+.shelf-count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* A table is the one thing that cannot reflow: it has columns. On a narrow
+   screen it scrolls inside its own box, so the page does not. */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.pager .btn {
+  width: auto;
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.88rem;
+}
+
+.pager .btn.disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: var(--muted);
+}
+
+.pager-at {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   The study calendar
+   --------------------------------------------------------------------------
+   Twelve weeks of days, oldest to newest, as GitHub draws them but with the
+   platform's own colours: a filled square is a day a lesson was finished. The
+   grid is `display: flex` rather than CSS grid on purpose — the number of
+   columns is decided by the data, and a fixed template would leave a ragged
+   last column on a fortnight-old account. */
+.study-calendar { display: flex; flex-direction: column; gap: 0.25rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.study-calendar-months { display: flex; gap: 3px; align-items: end; padding-inline-start: 1rem; }
+.study-calendar-gutter { width: 0; }
+.study-calendar-month {
+  flex: 0 0 12px;
+  width: 12px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: visible;
+}
+.study-calendar-body { display: flex; gap: 3px; }
+.study-calendar-weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 1rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: end;
+  line-height: 12px;
+}
+.study-calendar-week { display: flex; flex-direction: column; gap: 3px; }
+.study-day {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--border);
+  display: block;
+}
+.study-day.on { background: var(--green-600); }
+
+/* A badge card says what it is worth at a glance: earned ones carry the green
+   edge, unearned ones stay quiet so the earned ones read as the wall. */
+.badge-card { padding: 1rem; border-inline-start: 3px solid var(--border); }
+.badge-card.earned { border-inline-start-color: var(--green-600); }
+
+/* --------------------------------------------------------------------------
+   Catalogue: lessons inside courses
+   --------------------------------------------------------------------------
+   A second list under the shelf. It is deliberately plainer than a course card
+   — a lesson is not a thing to buy, it is a place inside something already on
+   the shelf — and the snippet is where the match is, which is the only reason
+   the row exists. */
+.lesson-hits { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+.lesson-hits li {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.hit-title { font-weight: 650; }
+.hit-why { margin: 0.25rem 0 0; font-size: 0.95rem; }
+.hit-why mark {
+  background: var(--green-50);
+  color: var(--green-800);
+  border-radius: 3px;
+  padding: 0 0.15rem;
+}
+.hit-where { margin: 0.3rem 0 0; font-size: 0.85rem; }
+
+/* --------------------------------------------------------------------------
+   Admin: the subject vocabulary
+   --------------------------------------------------------------------------
+   One row per subject, indented by depth. The list is the vocabulary of the
+   whole catalogue, so it is allowed to be long: a grid of cards would make
+   "which subject sits under which" unreadable at 37 entries. */
+.subject-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+.subject-form .btn { justify-self: start; }
+.subject-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.subject-row {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.subject-row:first-child { border-top: 1px solid var(--border); }
+.subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.65rem;
+}
+.subject-name { font-weight: 650; }
+.subject-code {
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.05rem 0.4rem;
+}
+/* The actions sit at the end of the row on a wide screen and wrap beneath it on
+   a phone, where a row of buttons beside a long name would crush the name. */
+.subject-actions {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.subject-uses { margin: 0.25rem 0 0; font-size: 0.9rem; }
+.subject-retired .subject-name { color: var(--muted); text-decoration: line-through; }
+.subject-rename { display: grid; gap: 0.6rem; flex: 1 1 100%; }
+.subject-rename .btn { justify-self: start; }
+
+@media (max-width: 40rem) {
+  .subject-actions { margin-inline-start: 0; flex-basis: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   Admin: what is missing
+   --------------------------------------------------------------------------
+   The checklist above the queues, on a platform that is still being set up.
+   It is an ordered list because the order is a dependency, and the numbers are
+   the only decoration: a first owner needs to know what to do first, not what
+   the screen could look like. */
+.setup-panel { margin-bottom: 1.5rem; border-inline-start: 3px solid var(--green-600); }
+.setup-steps { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.setup-steps li { display: flex; gap: 0.75rem; align-items: flex-start; }
+.setup-n {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--green-50);
+  color: var(--green-800);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* One column that may be narrower than its longest word: a grid's own column
+   is as wide as that word unless told otherwise, and a Tamil word in the
+   largest text is wider than a phone (2026-11-28). */
+.setup-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; min-width: 0; overflow-wrap: anywhere; }
+.setup-body > a { font-weight: 650; }
+.setup-body > span { font-size: 0.92rem; }
+
+/* --------------------------------------------------------------------------
+   Carry on
+   --------------------------------------------------------------------------
+   The first thing on a course page for a learner who has been here before:
+   the lesson, where it sits, and one button. It sits above the progress bar
+   because it is the only thing on the page that is an action. */
+.carry-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-inline-start: 3px solid var(--green-600);
+}
+.carry-on-body { min-width: 0; }
+.carry-on .eyebrow { margin-bottom: 0.3rem; }
+.carry-on-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--green-900);
+}
+.carry-on-title a { color: inherit; }
+.carry-on-meta { margin: 0.15rem 0 0; font-size: 0.88rem; }
+.carry-on .carry-on-action { width: auto; margin: 0; flex: none; }
+
+@media (max-width: 40rem) {
+  .carry-on .carry-on-action { width: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   Lesson navigation
+   --------------------------------------------------------------------------
+   Two buttons and a counter. The buttons carry lesson titles, which can be
+   long, so the label truncates rather than wrapping the row onto three lines;
+   the title is also in the link's accessible name in full. */
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.lesson-nav-side { display: flex; min-width: 0; }
+.lesson-nav-right { justify-content: flex-end; }
+.lesson-nav .btn {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  gap: 0.45rem;
+  align-items: center;
+}
+.lesson-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.lesson-nav-dir { flex: none; }
+/* The arrows are typed pointing left for "back" and right for "on". Laid out
+   right to left, back is on the right: turn them round, and only there — an
+   English page inside a right-to-left frame is left-to-right and keeps them. */
+.lesson-nav-dir:dir(rtl) { transform: scaleX(-1); }
+.lesson-nav-at {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* On a phone the counter goes between the two buttons on its own line rather
+   than squeezing a title to two letters. */
+@media (max-width: 40rem) {
+  .lesson-nav { justify-content: stretch; }
+  .lesson-nav-side { flex: 1 1 100%; }
+  .lesson-nav-right { justify-content: flex-end; }
+  .lesson-nav .btn { width: 100%; justify-content: center; }
+  .lesson-nav-at { order: 2; width: 100%; text-align: center; }
+}
+
+/* --------------------------------------------------------------------------
+   Progress
+   -------------------------------------------------------------------------- */
+
+.progress {
+  height: 6px;
+  background: var(--green-50);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--green-600);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+/* The lesson list on the course view: one row per lesson, with its state. */
+.lessons { list-style: none; margin: 0; padding: 0; }
+.lessons li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.lessons li:last-child { border-bottom: 0; }
+/* A name and a sentence about it, one under the other. A `.lessons` row is a
+   flex row, which set the sentence beside its name in a second column. */
+.lessons.stacked li { display: block; }
+.lessons .n {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  flex: none;
+  width: 1.6rem;
+}
+.lessons .t { flex: 1; font-size: 0.95rem; }
+.lessons .t.done { color: var(--muted); }
+
+.tick {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: transparent;
+}
+.tick.done {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--button-text);
+}
+
+.btn.tiny {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.outline-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.outline-h h3 { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Assessment
+   -------------------------------------------------------------------------- */
+
+.choices { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.choice:hover { border-color: var(--green-100); background: var(--green-50); }
+.choice.on { border-color: var(--green-600); background: var(--green-50); }
+.choice input { width: auto; margin-top: 0.2rem; flex: none; }
+
+textarea { resize: vertical; min-height: 4rem; }
+
+/* --------------------------------------------------------------------------
+   Admin: the flag switch
+   -------------------------------------------------------------------------- */
+
+.switch {
+  flex: none;
+  width: 2.6rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.switch > span {
+  position: absolute;
+  top: 2px;
+  /* Logical, so the knob starts at the same visual edge a reader expects. The
+     travel below is still a transform, which has no logical form: a translateX
+     of +1.15rem moves right whatever the writing direction says. */
+  inset-inline-start: 2px;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--muted);
+  transition: transform 140ms ease, background 140ms ease;
+}
+.switch.on { background: var(--green-100); border-color: var(--green-600); }
+.switch.on > span { transform: translateX(1.15rem); background: var(--green-700); }
+/* The one place a transform has to be mirrored by hand. */
+[dir='rtl'] .switch.on > span { transform: translateX(-1.15rem); }
+.switch:disabled { opacity: 0.6; cursor: progress; }
+
+.lessons code {
+  font-family: var(--font-code);
+  color: var(--green-900);
+}
+
+/* --------------------------------------------------------------------------
+   Certificate verification
+   -------------------------------------------------------------------------- */
+
+.facts {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+.facts > div {
+  display: grid;
+  /* minmax(0, …): a plain 1fr column is never narrower than its longest word,
+     so a course title with no place to break widened the whole page. */
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.facts dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Holder-facing certificate document
+   -------------------------------------------------------------------------- */
+
+.certificate-page { max-width: 1120px; }
+.certificate-sheet {
+  --surface: #ffffff;
+  --border: #dfe8e2;
+  --text: #0f231a;
+  --text-soft: #3f574b;
+  --muted: #5c6f65;
+  --green-900: #063d22;
+  --green-800: #0a5230;
+  --green-700: #0b6b3a;
+  --green-600: #0d7d45;
+  color-scheme: light;
+  page: certificate;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 1000px;
+  min-height: 620px;
+  margin: 1.5rem auto;
+  padding: clamp(2rem, 6vw, 5rem);
+  border: 1px solid var(--green-600);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(23, 116, 75, 0.07), transparent 52%),
+    linear-gradient(140deg, #fff 0%, #fbfefc 54%, #f1f8f3 100%);
+  box-shadow: 0 1.5rem 4rem rgba(24, 66, 45, 0.12);
+  text-align: center;
+}
+.certificate-sheet::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1rem;
+  border: 1px solid rgba(23, 116, 75, 0.3);
+  border-radius: 0.65rem;
+  content: '';
+  pointer-events: none;
+}
+.certificate-inner { display: flex; min-height: 520px; flex-direction: column; align-items: center; justify-content: center; }
+.certificate-brand { display: flex; align-items: center; gap: 0.55rem; color: var(--green-800); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.04em; }
+/* The certificate and the receipt drew their own mark: a rotated rounded
+   square outline, related to the star in the masthead by colour and nothing
+   else. One brand is one shape, so this is the star at a smaller size. */
+.certificate-mark { width: 1rem; height: 1rem; flex: none; color: var(--green-700); vertical-align: -0.12em; }
+.certificate-kicker { margin: 2.25rem 0 0.25rem; color: var(--green-700); font-size: 0.8rem; font-weight: 750; letter-spacing: 0.2em; text-transform: uppercase; }
+.certificate-sheet h1 { margin: 0; color: var(--green-900); font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 500; }
+.certificate-intro { margin: 1.75rem 0 0.25rem; color: var(--muted); }
+.certificate-learner { margin: 0; color: var(--green-900); font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); }
+.certificate-copy { color: var(--muted); }
+.certificate-sheet h2 { margin: 0.5rem 0; color: var(--green-800); font-size: clamp(1.25rem, 3vw, 2rem); }
+.certificate-footer { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: 2rem; margin-top: auto; padding-top: 2rem; text-align: start; }
+.certificate-footer > div { display: grid; gap: 0.25rem; }
+.certificate-footer strong { color: var(--green-900); }
+.certificate-rule { width: 11rem; border-top: 1px solid var(--green-600); }
+.certificate-meta { color: var(--muted); font-size: 0.8rem; }
+.certificate-number-block { text-align: end; }
+.certificate-number-block a { font-size: 0.85rem; }
+/* The certificate is the one place where a reader's language must not turn
+   the page around: its words are English and untranslated, the sheet declares
+   `dir="ltr"`, and a rule scoped to `[dir='rtl']` would still reach inside it
+   because the *document* is right to left. So nothing here is
+   direction-conditional. The edges below are logical only because the build
+   refuses physical ones, and under `ltr` the two compute the same pixel. */
+.certificate-sheet.is-revoked { filter: grayscale(0.8); }
+.certificate-sheet.is-revoked::after { position: absolute; top: 44%; inset-inline-start: 20%; color: #a12828; border: 0.35rem solid currentColor; padding: 0.3rem 1rem; font-size: clamp(2rem, 8vw, 6rem); font-weight: 900; letter-spacing: 0.15em; opacity: 0.72; transform: rotate(-18deg); content: 'REVOKED'; }
+
+@media (max-width: 600px) {
+  .certificate-sheet { min-height: 560px; padding: 2.25rem 1.5rem; }
+  .certificate-inner { min-height: 470px; }
+  .certificate-footer { gap: 0.75rem; font-size: 0.85rem; }
+  .certificate-rule { width: 7rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Receipt
+   -------------------------------------------------------------------------- */
+.receipt-sheet {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.25rem 2.5rem;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, rgba(23, 116, 75, 0.18));
+  border-radius: 0.9rem;
+  box-shadow: 0 18px 45px rgba(12, 62, 42, 0.08);
+}
+.receipt-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.receipt-bar .eyebrow { margin: 0; }
+.receipt-bar .btn { width: auto; margin: 0; }
+.receipt-page > .notice { margin-bottom: 1rem; }
+.receipt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+.receipt-brand { margin: 0; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand, #17744b); display: flex; align-items: center; gap: 0.5rem; }
+.receipt-sheet h1 { margin: 0.35rem 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.receipt-state { margin: 0.5rem 0 0; }
+.receipt-number { text-align: end; display: grid; gap: 0.15rem; }
+.receipt-number strong { font-size: 1.1rem; }
+.receipt-meta { font-size: 0.8rem; color: var(--muted); }
+.receipt-people { margin: 1.75rem 0 0; }
+.receipt-people p { margin: 0.2rem 0; overflow-wrap: anywhere; }
+/* What was bought: a name and what it came to, on one line where they fit.
+   The amount is never broken and never pushed off the side. */
+.receipt-lines { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 1px solid var(--line, rgba(23, 116, 75, 0.18)); }
+.receipt-lines li { padding: 0.7rem 0; border-bottom: 1px solid var(--line, rgba(23, 116, 75, 0.1)); }
+.receipt-lines p { margin: 0.2rem 0 0; }
+.receipt-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; }
+.receipt-line span { overflow-wrap: anywhere; min-width: 0; }
+.receipt-line strong { white-space: nowrap; }
+.receipt-none { margin: 1.75rem 0 0; }
+.receipt-total { margin: 1.5rem 0 0; text-align: end; }
+.receipt-total p { margin: 0.25rem 0; }
+/* What changed the total, with the note somebody wrote beside it, which may be one long word. */
+.receipt-adjustment { overflow-wrap: anywhere; }
+.receipt-due { font-size: 1.2rem; }
+/* An amount and the order's number stay in one piece. On a narrow phone the
+   total in Arabic broke between the currency and the figure, and a number
+   breaks at its hyphen. A payment reference is not in this list: it can be
+   longer than the screen is wide, and has to be allowed to break. */
+.receipt-total bdi[dir="ltr"], .receipt-number bdi[dir="ltr"], .receipt-lines bdi[dir="ltr"], .receipt-refunds bdi[dir="ltr"] { white-space: nowrap; }
+.receipt-payment { margin-top: 2rem; border-top: 1px solid var(--line, rgba(23, 116, 75, 0.18)); padding-top: 1.25rem; }
+.receipt-payment h2 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--muted); }
+.receipt-payment p { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.receipt-refunds { margin: 0.75rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); }
+.receipt-refunds li { margin-top: 0.35rem; }
+.receipt-foot { margin-top: 2.25rem; border-top: 1px solid var(--line, rgba(23, 116, 75, 0.18)); padding-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+.receipt-foot p { margin: 0.2rem 0; }
+.receipt-links { margin-top: 1.5rem; }
+
+/* The plans on sale and the page one is paid for on. A card is a stack of
+   labelled lines, like an order: the price first, then who it covers, then
+   what it opens. */
+.plan-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  margin-top: 1.25rem;
+}
+/* The implicit grid column used to take the minimum width of long translated
+   lines even when the card itself already fit. Keep it shrinkable: every
+   label can wrap inside the column instead of widening the whole page. */
+.plan-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; align-content: start; }
+.plan-card h2 { margin: 0; overflow-wrap: anywhere; }
+.plan-card > p { margin: 0; overflow-wrap: anywhere; }
+.plan-lines { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; overflow-wrap: anywhere; }
+.plan-lines:empty { display: none; }
+.plan-prices { font-size: 1.05rem; }
+.plan-action { margin-top: 0.4rem; }
+
+/* The plans an account has (`app/subscriptions/`): the same card, with what
+   is true of the plan now under its name, and its two forms at the foot. */
+.sub-now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.sub-now p, .sub-now h3 { margin: 0; overflow-wrap: anywhere; }
+.sub-standing { font-weight: 600; }
+/* A child's ages stay on one line: "8–" at the end of a line reads as nothing. */
+.sub-band { white-space: nowrap; }
+.sub-plus { margin: 0; overflow-wrap: anywhere; }
+.sub-refund { margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+.sub-from { font-size: 0.95rem; }
+.sub-card h3 { margin: 0; }
+/* Native select options contribute their full unwrapped label as the minimum
+   width of an implicit grid track. Explicit shrinkable columns keep those
+   controls inside a narrow, translated card. */
+.sub-forms { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 0.4rem; border-top: 1px solid var(--line, rgba(23, 116, 75, 0.18)); padding-top: 0.9rem; }
+.sub-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; justify-items: start; }
+.sub-form > select, .sub-form > textarea, .sub-form > .notice { justify-self: stretch; }
+.sub-form p { margin: 0; overflow-wrap: anywhere; }
+.sub-cancel { width: 100%; min-width: 0; }
+.sub-cancel > summary { cursor: pointer; color: var(--green-700); padding: 0.35rem 0; min-height: 2.75rem; display: flex; align-items: center; gap: 0.4rem; overflow-wrap: anywhere; }
+.sub-cancel > summary::before { content: '+'; font-weight: 700; }
+.sub-cancel[open] > summary::before { content: '\2212'; }
+.sub-cancel > summary::-webkit-details-marker { display: none; }
+.sub-cancel > .sub-form { margin-top: 0.5rem; }
+.sub-ways { margin-top: 1.5rem; }
+
+/* The policy register and one document (`app/policies/`). A column for
+   reading: the text is the owner's, so it keeps its own direction, and a
+   long word or an address in it wraps instead of widening the page. */
+.policy-page > .notice { margin-bottom: 1.25rem; }
+.policy-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.policy-card h2 { margin: 0 0 0.3rem; font-size: 1.2rem; overflow-wrap: anywhere; }
+.policy-card > p { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.policy-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; font-size: 0.95rem; color: var(--text-soft); overflow-wrap: anywhere; }
+.policy-page > .policy-facts { margin-bottom: 0.9rem; }
+.policy-change, .policy-as-written { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.policy-body { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.policy-body h2 { margin: 2rem 0 0; font-size: 1.25rem; }
+.policy-body p { margin: 0.75rem 0 0; white-space: pre-line; }
+.policy-agree { margin-top: 2rem; display: grid; gap: 0.6rem; }
+.policy-agree h2, .policy-agree p { margin: 0; overflow-wrap: anywhere; }
+.policy-accept { display: grid; gap: 0.6rem; justify-items: start; }
+.policy-accept > .notice { justify-self: stretch; }
+.policy-agreed { font-weight: 600; }
+
+/* A policy change is announced in a modal after sign-in. Native <dialog>
+   keeps focus inside and puts a real backdrop over the page without moving it. */
+.policy-notice {
+  position: fixed;
+  inset: 0;
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(80vh, calc(100dvh - 2rem));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green-600);
+  border-radius: var(--radius);
+  box-shadow: 0 1.5rem 4rem rgba(4, 20, 11, 0.3);
+}
+.policy-notice::backdrop { background: rgba(4, 18, 10, 0.62); }
+.policy-notice-inner { display: grid; gap: 1.25rem; padding: clamp(1.1rem, 4vw, 1.75rem); }
+.policy-notice h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.3; overflow-wrap: anywhere; }
+.policy-notice-ways { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.policy-notice-ways .btn { width: auto; min-width: 8rem; margin: 0; padding: 0.55rem 0.8rem; }
+@media (max-width: 34rem) {
+  .policy-notice-ways { display: grid; grid-template-columns: 1fr; }
+  .policy-notice-ways .btn { width: 100%; }
+}
+.told-changed-facts { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.policy-kept, .policy-concern { margin-top: 1.5rem; }
+.policy-ways { margin-top: 1rem; }
+
+/* The institution page (`app/institution/`). The cards stack with a gap, a
+   refusal sits under the button that was refused at the full width, and the
+   two dates and their button wrap rather than push a phone sideways. */
+.inst-page > .notice, .inst-page > .inst-card { margin-bottom: 1.25rem; }
+.inst-card > h2 { margin: 0 0 0.5rem; font-size: 1.2rem; overflow-wrap: anywhere; }
+.inst-card > h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; }
+.inst-card > p { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+.inst-logo { max-height: 56px; max-width: 100%; margin-bottom: 0.5rem; }
+.inst-facts, .inst-totals { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.3rem; overflow-wrap: anywhere; }
+.inst-facts { color: var(--text-soft); }
+.inst-facts:empty { display: none; }
+.inst-totals { margin: 1rem 0 0; }
+.inst-dates { display: grid; gap: 0.35rem; max-width: 24rem; margin: 0 0 1rem; }
+.inst-dates label { font-weight: 600; }
+.inst-dates input { margin-bottom: 0.4rem; }
+.inst-ask, .inst-file { display: grid; gap: 0.6rem; justify-items: start; }
+.inst-ask > .notice { justify-self: stretch; }
+.inst-file { margin-top: 1rem; }
+.inst-file > p { margin: 0; }
+.inst-code { margin-top: 1.25rem; }
+.inst-admin { margin-bottom: 1.25rem; }
+/* The administrator's cards were wider than a phone: a grid column grows to
+   its widest item, and an address in a sentence and a status badge had no
+   place to break. */
+.inst-admin .stack { grid-template-columns: minmax(0, 1fr); }
+.inst-admin .outline-h { flex-wrap: wrap; }
+.inst-admin code, .inst-admin .badge, .inst-admin strong { overflow-wrap: anywhere; white-space: normal; }
+/* What an administrator fills in: one field under another, the button at the
+   start of the line, what was said about it at the full width, and a record
+   or a key that scrolls inside its own box. */
+.inst-admin .card > h2 { margin-top: 0; }
+.inst-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 32rem; margin: 0 0 0.75rem; justify-items: start; }
+.inst-fields > input, .inst-fields > select, .inst-fields > .notice { justify-self: stretch; }
+.inst-fields > label { font-weight: 600; margin-top: 0.4rem; }
+.inst-fields > p { margin: 0; }
+.inst-fields > .btn { margin-top: 0.4rem; }
+.inst-rows { margin-top: 0.75rem; gap: 0.75rem; }
+/* A claim and a key are a box inside a card: closer to their edge, and the
+   name at the top of the box rather than a heading's distance below it. */
+.inst-rows > .card { margin: 0; padding: 1rem; box-shadow: none; }
+.inst-rows .outline-h { margin-top: 0; }
+.inst-rows > .card > :last-child { margin-bottom: 0; }
+.inst-rows .inst-fields { margin-bottom: 0; }
+/* A record and a key are copied whole, so they are shown whole: broken across
+   lines where the box ends, never cut off at its edge behind a scroll bar a
+   phone does not draw. Breaking adds nothing to what is copied. */
+.inst-pre { max-width: 100%; margin: 0.35rem 0 0; padding: 0.5rem 0.65rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* A course keeps a readable column and the table scrolls inside its own box;
+   a title with no place to break wraps rather than making that box a mile wide. */
+.inst-page .scroll-x th, .inst-page .scroll-x td { padding: 0.3rem 0.6rem; vertical-align: top; }
+/* Not a cell that takes its direction from what was typed in it: `start` there is the side its own
+   letters start on, which on a right-to-left page is not the page's (see "On a right-to-left page"). */
+.inst-page .scroll-x th:not([dir='auto' i]), .inst-page .scroll-x td:not([dir='auto' i]) { text-align: start; }
+.inst-page .scroll-x :dir(ltr) > th[dir='auto' i] { text-align: start; }
+.inst-page th[scope='row'] { font-weight: 400; min-width: 10rem; overflow-wrap: anywhere; }
+/* The page a school's code is used on. One column: the code, who it is for,
+   what was answered, the button. The code itself is Latin letters whatever
+   the page's direction, so its field is left to right. */
+.claim-form, .claim-done { display: grid; gap: 0.5rem; justify-items: start; }
+.claim-form > label { font-weight: 600; }
+.claim-form > input, .claim-form > select { width: 100%; max-width: 24rem; }
+.claim-form > .notice, .claim-done > .notice { justify-self: stretch; margin: 0.25rem 0; overflow-wrap: anywhere; }
+.claim-code { font-family: var(--font-code); letter-spacing: 0.08em; }
+.claim-help { margin: 0 0 0.75rem; font-size: 0.9rem; }
+.claim-done > p { margin: 0; }
+.claim-note { margin: 0 0 0.75rem; }
+.claim-links { margin-top: 1.5rem; }
+/* The page the courses an institution bought are listed on, and the desk an
+   administrator makes and withdraws codes at. A code, an invoice's reference
+   and a course's title have no place to break of their own; every count is a
+   line of its own; a code is a box inside its order's card with what became
+   of it beside its last four characters. */
+.seats-admin h2, .seats-admin h3, .seats-admin p, .seats-admin li, .seats-admin label { overflow-wrap: anywhere; }
+.seats-admin input { max-width: 100%; }
+.seat-what { max-width: 48rem; margin: 0 0 1rem; }
+.seat-counts, .seat-facts, .seat-codes { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.seat-facts { color: var(--muted); gap: 0.15rem; margin-bottom: 0.75rem; }
+.seat-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.seat-desk > .notice, .seat-desk > .empty { margin: 0; }
+.seat-order { margin: 0; }
+.seat-order > .outline-h { margin-top: 0; }
+.seat-order h2 { margin: 0; font-size: 1.2rem; }
+.seat-order h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; }
+.seat-order .inst-fields { max-width: 36rem; }
+.seat-small { font-size: 0.85rem; }
+.seat-count { width: 7rem; }
+.seat-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+/* A button is as wide as its words here, not as its box: one under every
+   code, each as wide as the list, read as a column of the same thing. */
+.seat-buttons > .btn, .seat-code > .btn { width: auto; max-width: 100%; margin-top: 0; }
+.seat-new { margin: 1rem 0 0; }
+.seat-new:focus { outline: 2px solid var(--green-600); outline-offset: 2px; }
+.seat-new > h3 { margin: 0 0 0.5rem; }
+.seat-new > p { margin: 0.5rem 0 0; }
+.seat-new > p:empty { display: none; }
+.seat-sheet { font-size: 1rem; line-height: 1.8; letter-spacing: 0.05em; }
+.seat-codes { gap: 0.6rem; margin-bottom: 0; }
+.seat-code { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; }
+.seat-code > p { margin: 0.25rem 0 0; }
+.seat-code > .btn, .seat-code > .inst-fields, .seat-code > .notice { margin: 0.6rem 0 0; }
+/* One under every code: said a little smaller than the button that makes codes. */
+.seat-open { font-size: 0.95rem; }
+.seat-code-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.seat-code-head > code { font-size: 1rem; letter-spacing: 0.05em; }
+.seat-note > p { margin: 0 0 0.35rem; }
+.seat-buy { max-width: 48rem; }
+.seat-buy > p:last-child { margin-bottom: 0; }
+/* New codes, on paper. "Print this page" is pressed to get the codes onto a
+   sheet somebody will cut up or read from, so the sheet holds which course
+   they are for, the codes and what to know about them: not the site's header
+   and footer, the other orders, the codes made before, or any button. */
+@media print {
+  body:has(.seat-new) { background: #fff; }
+  body:has(.seat-new) .masthead,
+  body:has(.seat-new) footer,
+  body:has(.seat-new) .no-print,
+  body:has(.seat-new) .crumbs,
+  .seats-admin:has(.seat-new) > :not(.seat-desk),
+  .seat-desk:has(.seat-new) > :not(.seat-new):not(:has(.seat-new)),
+  .seat-order:has(.seat-new) > :not(.outline-h):not(.seat-facts):not(.seat-new),
+  .seat-new > .seat-buttons,
+  .seat-new > [role="status"] { display: none !important; }
+  body:has(.seat-new) main { margin: 0; padding: 0; }
+  .seat-order:has(.seat-new) { border: 0; box-shadow: none; padding: 0; }
+  .seat-new { border: 0; background: none; padding: 0; margin: 0; }
+  .seat-sheet { font-size: 14pt; line-height: 2; border: 1px solid #000; background: none; white-space: pre; break-inside: auto; }
+}
+
+/* The page that asks to teach. One column; what a person typed keeps its
+   line breaks and wraps wherever it must, because a web address and a
+   paragraph with no spaces are both things somebody will paste. */
+.tapply-page > .notice, .tapply-page > .tapply-card { margin-bottom: 1.25rem; }
+.tapply-page .notice > p { margin: 0 0 0.5rem; }
+.tapply-page .notice > :last-child { margin-bottom: 0; }
+.tapply-rule { color: var(--text-soft); margin: 0; overflow-wrap: anywhere; }
+.tapply-card > h2 { margin: 0 0 0.5rem; font-size: 1.2rem; overflow-wrap: anywhere; }
+.tapply-card > p { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+/* Where the application stands is a short sentence, not a one-word label:
+   in Tamil it is longer than a 320-pixel screen, so it wraps. */
+.tapply-card .badge { white-space: normal; overflow-wrap: anywhere; }
+.tapply-sent { margin: 0 0 1rem; display: grid; gap: 0.2rem; }
+.tapply-sent dt { font-weight: 600; margin-top: 0.6rem; }
+.tapply-sent dd { margin: 0; overflow-wrap: anywhere; }
+.tapply-written { white-space: pre-wrap; overflow-wrap: anywhere; }
+blockquote.tapply-written { margin: 0; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--border); }
+.tapply-note-head { font-weight: 600; }
+.tapply-facts { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.3rem; color: var(--text-soft); overflow-wrap: anywhere; }
+.tapply-form { display: grid; gap: 0.4rem; grid-template-columns: minmax(0, 1fr); }
+.tapply-form label { font-weight: 600; margin-top: 0.5rem; }
+.tapply-form .tapply-hint { margin: 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.tapply-form [aria-invalid='true'] { border-color: var(--danger); }
+.tapply-form .tapply-wrong { margin: 0; color: var(--danger); font-weight: 600; overflow-wrap: anywhere; }
+.tapply-form > .notice { margin-top: 0.5rem; }
+.tapply-form > .btn { margin-top: 0.75rem; }
+.tapply-ask { display: grid; gap: 0.6rem; justify-items: start; }
+.tapply-ask > .notice { justify-self: stretch; }
+.tapply-ways { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tapply-ways .btn { width: auto; }
+
+/* The notification centre (`app/notifications/`). Stacked lines, not a table:
+   a message is a kind, the stored text, and when. */
+.told-page > .notice { margin-bottom: 1.5rem; }
+.told-section { margin-bottom: 2rem; }
+.told-section h2, .told-prefs h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.told-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin-bottom: 0.6rem; }
+.told-head h2 { margin: 0; }
+.told-list { list-style: none; margin: 0; padding: 0 1rem; }
+.told-list li { padding: 0.85rem 0; border-bottom: 1px solid var(--border); min-width: 0; }
+.told-list li:last-child { border-bottom: 0; }
+.told-list p { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
+.told-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+.told-name { font-weight: 600; }
+/* What the database wrote, set apart from what the page says about it. */
+.told-stored { margin-top: 0.35rem; padding-inline-start: 0.7rem; border-inline-start: 3px solid var(--border); font-size: 0.93rem; }
+.told-stored p, .told-text p { margin: 0.1rem 0 0; overflow-wrap: anywhere; }
+.told-text { margin-top: 0.25rem; }
+/* A kept message said from what it is made of: one fact to a line. */
+.told-said { margin-top: 0.25rem; }
+.told-said p { margin: 0.1rem 0 0; overflow-wrap: anywhere; }
+.told-foot { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.told-english { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.told-mark { margin-top: 1rem; }
+.told-mark .btn { width: auto; }
+.told-mark p { margin: 0.5rem 0 0; }
+.told-anchor { margin-top: 2rem; scroll-margin-top: 1rem; }
+.told-prefs h2 { margin-top: 0; }
+.told-prefs > p { margin: 0 0 0.5rem; }
+.told-switches { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.told-switch { display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; }
+.told-switch input { flex: 0 0 auto; width: auto; margin-top: 0.3rem; }
+.told-switch > span { min-width: 0; overflow-wrap: anywhere; }
+.told-what, .told-note { display: block; font-size: 0.9rem; }
+.told-note { font-size: 0.82rem; font-style: italic; }
+.told-prefs .notice { margin-top: 0.85rem; }
+.told-links { margin-top: 1.5rem; }
+
+@media (max-width: 600px) {
+  .receipt-sheet { padding: 1.5rem 1.15rem; }
+  .receipt-number { text-align: start; }
+  .receipt-total { text-align: start; }
+}
+
+@page receipt { size: A4 portrait; margin: 14mm; }
+@media print {
+  body:has(.receipt-page) { background: #fff; }
+  body:has(.receipt-page) .masthead,
+  /* The site's footer, not the sheet's own. `footer` alone also hid the last
+     lines of the receipt, so the sentence saying what the document is and is
+     not was on the screen and never on the paper. */
+  body:has(.receipt-page) footer:not(.receipt-foot),
+  body:has(.receipt-page) .no-print { display: none !important; }
+  body:has(.receipt-page) main { margin: 0; padding: 0; }
+  .receipt-page { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .receipt-sheet { page: receipt; max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+}
+
+/* The copy of your data, on paper. The page exists to be printed, and used to
+   print the site's header, its footer and its own buttons, and to cut a wide
+   table off at the edge of the sheet (`.scroll-x` scrolls on a screen and
+   clips on paper). */
+@media print {
+  body:has(.export-print-page) { background: #fff; }
+  body:has(.export-print-page) .masthead,
+  body:has(.export-print-page) footer,
+  body:has(.export-print-page) .no-print { display: none !important; }
+  body:has(.export-print-page) main { margin: 0; padding: 0; }
+  .export-print-page { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .export-print-page .card { border: 0; box-shadow: none; padding: 0; break-inside: auto; }
+  .export-print-page .scroll-x { overflow: visible; }
+  .export-print-page table { table-layout: fixed; font-size: 8pt; }
+  .export-print-page th, .export-print-page td { overflow-wrap: anywhere; }
+  .export-print-page tr { break-inside: avoid; }
+  .export-print-page h2 { break-after: avoid; }
+}
+
+@page certificate { size: A4 landscape; margin: 12mm; }
+@media print {
+  body:has(.certificate-page) { background: #fff; }
+  body:has(.certificate-page) .masthead,
+  body:has(.certificate-page) footer,
+  body:has(.certificate-page) .no-print { display: none !important; }
+  body:has(.certificate-page) main { margin: 0; padding: 0; }
+  .certificate-page { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .certificate-sheet { width: 100%; height: 185mm; min-height: 0; max-width: none; margin: 0; padding: 10mm; border-radius: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .certificate-sheet::before { inset: 5mm; }
+  .certificate-inner { min-height: 100%; }
+  .certificate-sheet h1 { font-size: 34pt; }
+  .certificate-learner { font-size: 28pt; }
+  .certificate-sheet h2 { font-size: 20pt; }
+  /* A revocation must survive the print: the sheet is what somebody takes to an
+     employer, and a certificate that prints without the reason it was revoked
+     is the one document this page exists to prevent. */
+  .print-revocation { display: block !important; color: #a12828; }
+}
+
+/* --------------------------------------------------------------------------
+   Reading preferences — set on <html> by the boot script in the layout
+   --------------------------------------------------------------------------
+   Three settings a person owns, applied to the document element so every page
+   inherits them: a text size, stronger outlines, and motion that can be turned
+   off even when the device does not ask. The selectors are attributes rather
+   than classes because the markup never changes — this is the same page at a
+   different size, not a different page.
+
+   Nothing here removes an element or reorders one. A layout that only works at
+   one size is not a layout; the single-column rules at the largest size are the
+   honest admission that some tables need more room than a phone has.
+   -------------------------------------------------------------------------- */
+
+/* The reading page: what is on now, as three short pairs, and the choices
+   of each setting one under the other. */
+.reading-now { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
+.reading-choices { margin: 0; display: grid; gap: 0.5rem; min-width: 0; }
+.reading-choices legend { font-weight: 700; padding-inline: 0.35rem; }
+
+html[data-text='large'] { font-size: 112.5%; }
+html[data-text='larger'] { font-size: 125%; }
+
+/* The letters (2026-11-27). OpenDyslexic, the author's own files, under the
+   SIL Open Font License: see public/fonts/opendyslexic. A browser asks for a
+   file only when a letter is drawn in it, so a reader who did not choose this
+   downloads nothing. The font has Latin, Greek and Cyrillic letters and no
+   others; `unicode-range` says so, which keeps Arabic, Bengali, Devanagari,
+   Tamil, Thai and Chinese in the device's own fonts instead of whatever a
+   missing glyph falls back to.
+
+   Where it applies it replaces `--font`, so everything that inherits the platform's face
+   changes with it, and the display serif of headings is given up too: a
+   reader who asked for these letters asked for them in the headings. Two
+   things keep their own face on purpose: `.arabic`, whose Naskh stack is the
+   point of that class, and anything in monospace, where the shape of a
+   character is the information. The headings of the certificate sheet keep
+   their serif as well: it is a document somebody prints. */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/opendyslexic/OpenDyslexic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0259, U+02B0-036F, U+0370-03FF, U+0400-052F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/opendyslexic/OpenDyslexic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0259, U+02B0-036F, U+0370-03FF, U+0400-052F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF;
+}
+/* Where it applies: only where the language is written in letters the font
+   has. Seen in a browser on 2026-11-27: a font is asked for one character
+   at a time, and the space between words, the digits and the full stop are
+   characters it has. On an Arabic page every Arabic word would have kept
+   its own letters and been set three times as far from the next one. So
+   the page's own language decides, and so does the language a passage is
+   marked with:
+
+   - a page in a language of another script is left exactly as it was, and
+     inside it a passage marked as English, Turkish, Kazakh and the like (a
+     course's own text carries its language) is set in the font;
+   - a page in a Latin or Cyrillic language is set in the font, and inside
+     it a passage marked as Arabic, Urdu, Bengali and the like keeps the
+     device's letters and its own spacing.
+
+   What this cannot see is a passage nobody marked. An Arabic sentence with
+   no `lang` on an English page keeps its letters and gets the wide spaces;
+   an English word on an Arabic page is not changed. The list is the same
+   one as LETTERS_NOT_FOR in lib/a11y.ts, and a test holds the two together
+   and checks it against every language in the register. */
+html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) {
+  --font: var(--font-letters);
+  /* The letters are wide and tall; a little more room between lines. */
+  line-height: 1.7;
+  /* They stand about half as far apart again as the device's (an "n" takes
+     0.8em), so everything written in them needs more room, and a phone has
+     none to give. At 320px a heading with the platform's name in it was
+     wider than the screen. With these letters a word longer than its line
+     is broken wherever it must be. */
+  overflow-wrap: anywhere;
+}
+html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) body { line-height: 1.7; }
+/* A card sets its own rule for long words, so it is told again. */
+html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) .card { overflow-wrap: anywhere; }
+html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, .display, blockquote, .quote):not(.arabic):not(.certificate-sheet *) {
+  font-family: var(--font);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+/* On a narrow screen the page's main heading is no larger than fits ten
+   such letters. */
+@media (max-width: 480px) {
+  html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) :is(h1, .display):not(.arabic):not(.certificate-sheet *) { font-size: 1.4rem; }
+  html[data-letters='dyslexic']:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) h2:not(.arabic):not(.certificate-sheet *) { font-size: 1.15rem; }
+}
+/* A passage marked as a language of another script, inside such a page. */
+html[data-letters='dyslexic'] [lang]:is(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)):not(.arabic) { font-family: var(--font-device); }
+/* A passage marked as a Latin or Cyrillic language, inside a page that is
+   not. Its headings keep their own face: only the passage is known to be
+   in letters the font has, not what a heading inside it says. */
+html[data-letters='dyslexic']:is(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)) [lang]:not(:lang(ar), :lang(ur), :lang(fa), :lang(ps), :lang(dv), :lang(sd), :lang(ug), :lang(ckb), :lang(he), :lang(yi), :lang(am), :lang(ti), :lang(bn), :lang(hi), :lang(ne), :lang(mr), :lang(ta), :lang(si), :lang(th), :lang(my), :lang(zh), :lang(ja), :lang(ko)):not(.arabic) {
+  font-family: var(--font-letters);
+  overflow-wrap: anywhere;
+}
+
+/* The button that reads a lesson's words in the device's own voice
+   (2026-11-27), under the words it reads. */
+.read-aloud { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+
+/* At the largest step, a two-column card row becomes one column: the alternative
+   is a column so narrow that a word breaks mid-syllable. */
+html[data-text='larger'] .row,
+html[data-text='larger'] .stats { flex-wrap: wrap; }
+html[data-text='larger'] .stats > div { min-width: 100%; }
+
+/* Stronger outlines: darker secondary text, darker borders, no pale grey. */
+html[data-contrast='high'] {
+  --muted:       #33473c;
+  --border:      #9db3a6;
+  --border-soft: #b9cabf;
+  --surface-2:   #ffffff;
+  --bg:          #ffffff;
+}
+html[data-contrast='high'] .card,
+html[data-contrast='high'] .notice,
+html[data-contrast='high'] table th,
+html[data-contrast='high'] table td { border-color: var(--border); }
+html[data-contrast='high'] :focus-visible { outline-width: 3px; outline-color: var(--green-800); }
+/* The links in the top bar draw their own outline, with a selector that
+   outranks the line above; without this they were the one place the outline
+   stayed thin. */
+html[data-contrast='high'] .masthead-inner .nav:focus-visible { outline-width: 3px; outline-color: var(--green-800); }
+
+/* Motion: the device's own setting is honoured above; this is the person's
+   override for a device that does not ask. */
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   Writing direction
+   --------------------------------------------------------------------------
+   `<html dir>` comes from the reader's language (`directionOf(code)` in
+   `lib/i18n`), so Arabic, Urdu and Persian open right to left and everything
+   else opens left to right. Almost all of the layout follows on its own,
+   because it is written with logical properties — `border-inline-start`,
+   `margin-inline`, `padding-inline` — and flex/grid place items from the inline
+   start whatever that start is.
+
+   Three things cannot follow on their own, and they are the three below.
+
+   1. A GLYPH THAT POINTS.  A breadcrumb chevron and a "back" arrow encode a
+      direction in their shape rather than in their box, so a logical property
+      does nothing for them. `.dir-flip` mirrors the glyph itself; the markup
+      keeps one character and both directions read correctly, which is why there
+      is no per-locale icon list to keep in step.
+
+   2. A TRANSFORM.  `translateX` moves toward increasing x, not toward the
+      inline end. There is no logical form of it, so the toggle's travel is
+      restated for RTL above rather than being made to work in general.
+
+   3. A NUMBER.  A phone number, a code, an amount typed into a field is
+      Latin-ordered even when the sentence around it is Arabic: `+256 700 …`
+      in a right-to-left paragraph can put the plus at the wrong end, which is
+      a wrong phone number. Those fields are pinned to `ltr` and aligned to the
+      inline end, so the caret still starts where a reader looks first.
+
+   Keep every rule here scoped on the *document*. `[dir='rtl']` asks what the
+   page is set in, so it also reaches a block that has declared `dir="ltr"` for
+   itself — which is exactly what a printed certificate does. `:dir(rtl)` asks
+   what the element resolved to and would be the better tool, but it is newer
+   than the browsers this has to run in, and two print documents are a shorter
+   list to remember than a support matrix. So: no direction-conditional styling
+   inside the certificate or the receipt, and nothing here that touches them.
+   -------------------------------------------------------------------------- */
+
+[dir='rtl'] .dir-flip,
+[dir='rtl'] .crumbs span[aria-hidden] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* On a right-to-left page everything is laid out from the right (the owner's
+   decision, 2026-11-29: everything on an Arabic page is oriented the Arabic
+   way). Until then three kinds of thing stood on the left of an Arabic page:
+
+     - what somebody typed (a title, a name, a sentence, and the box it is
+       typed in), which carries `dir="auto"` so that its letters run their own
+       way, and which took its side from its letters as well: an English title
+       stood at the left of its card;
+     - `<bdi>`, which takes its direction the same way, when it is a box of
+       its own in a row and a long English name wraps inside it;
+     - an address, a code or a number that is forced left to right
+       (`dir="ltr"` and no `lang`), such as a course's address on `/teach`.
+
+   Each keeps the order of its letters and takes the side of what it is in.
+   `match-parent` is that: the alignment the element would have had with no
+   direction of its own. `:dir(rtl) >` is "standing in something that runs
+   right to left", so nothing changes on a left-to-right page or inside an
+   English block on an Arabic one.
+
+   Left as they were, and why:
+     - a block that declares a language as well (`lang="en" dir="ltr"`): a
+       page or a notice shown in English because it is not translated, read
+       as English from the left, like the certificate;
+     - `<pre>`: a sheet of lines, which share one edge;
+     - on a left-to-right page, an Arabic title or name: still on the right.
+
+   The build rewrites `:dir(rtl)` for older browsers as a list of the
+   languages that are written right to left (`:lang(ar)`, `:lang(fa)`, …), so
+   on the built site it is the page's `lang` that decides. Here that says the
+   same thing, as long as every right-to-left language the site offers is in
+   that list (`arabic-direction.test.ts` holds the list); the built sheet was
+   drawn in Chromium on 2026-11-29 and gave the same sides as this one.
+
+   Chromium knows `match-parent` only by its older name (seen 2026-11-29 in
+   Chromium 158, where the plain name did nothing), so the older name is given
+   to whatever does not know the plain one, in a block a tool that tidies the
+   sheet cannot fold away. */
+:dir(rtl) > [dir='auto' i],
+:dir(rtl) > bdi,
+:dir(rtl) > [dir='ltr' i]:not([lang], pre) { text-align: match-parent; }
+@supports not (text-align: match-parent) {
+  :dir(rtl) > [dir='auto' i],
+  :dir(rtl) > bdi,
+  :dir(rtl) > [dir='ltr' i]:not([lang], pre) { text-align: -webkit-match-parent; }
+}
+
+/* Digits, dialling codes and amounts keep their own order. `text-align: end`
+   inside an `ltr` element is the right edge, which is where an RTL reader
+   starts. */
+[dir='rtl'] input[type='tel'],
+[dir='rtl'] input[type='email'],
+[dir='rtl'] input[type='number'],
+[dir='rtl'] input[inputmode='numeric' i],
+[dir='rtl'] input[inputmode='decimal' i],
+[dir='rtl'] input[inputmode='tel' i] {
+  direction: ltr;
+  text-align: end;
+}
+
+/* A course slug, an order number, a pair of currency codes: read left to right
+   even in an Arabic sentence, and never allowed to reorder the punctuation
+   around them.
+
+   The markup uses `<bdi>` for this, which needs no rule here — it isolates a run
+   and takes its direction from its own first strong character. `.ltr` is the
+   fallback for a block that is meant to be Latin throughout but cannot be
+   wrapped, and `code` is included because every identifier the admin screens
+   print — a feature key, a provider reference, a claim token — is inside one. */
+[dir='rtl'] .ltr,
+[dir='rtl'] code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Front-door art direction: a calm editorial canvas and a geometric motif,
+   made from CSS rather than images, remote fonts or illustrative people. */
+.home-hero {
+  background: var(--green-50);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+.home-hero::before {
+  background-image: radial-gradient(#b7d1bf 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(120deg, transparent 20%, #000 100%);
+  opacity: .45;
+}
+.home-hero .container, .home-study .container, .home-how .container,
+.home-band .container, .home-closing .container {
+  max-width: none;
+}
+.home-hero .hero-grid { gap: clamp(2rem, 5vw, 5rem); }
+.home-hero .display {
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  line-height: 1.04;
+  max-width: 13ch;
+  letter-spacing: -.035em;
+}
+.home-hero .lede { line-height: 1.7; }
+.home-hero .hero-actions { margin-top: 2rem; gap: .75rem; }
+.home-hero .hero-actions .btn { padding: .85rem 1.4rem; }
+.home-panel {
+  overflow: hidden;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+}
+.home-panel::before { display: none; }
+.home-motif {
+  height: 10.5rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: .8rem;
+  margin-bottom: 1.65rem;
+  background: var(--motif-bg);
+}
+.home-motif::before, .home-motif::after, .home-motif-ring,
+.home-motif-star, .home-motif-centre {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Centre decorative pieces independently of writing direction. */
+[dir='rtl'] .home-motif::before, [dir='rtl'] .home-motif::after,
+[dir='rtl'] .home-motif-ring, [dir='rtl'] .home-motif-star,
+[dir='rtl'] .home-motif-centre { transform: translate(50%, -50%); }
+.home-motif::before, .home-motif::after {
+  content: '';
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgba(216, 239, 221, .24);
+  border-radius: 50%;
+}
+.home-motif::after { width: 11rem; height: 11rem; }
+.home-motif-ring {
+  width: 8.8rem;
+  height: 8.8rem;
+  border: 1px solid rgba(216, 239, 221, .5);
+  border-radius: 50%;
+}
+.home-motif-star {
+  width: 7rem;
+  height: 7rem;
+  background: var(--motif-star);
+  clip-path: polygon(50% 0, 61% 26%, 85% 15%, 74% 39%, 100% 50%, 74% 61%, 85% 85%, 61% 74%, 50% 100%, 39% 74%, 15% 85%, 26% 61%, 0 50%, 26% 39%, 15% 15%, 39% 26%);
+}
+.home-motif-star-inner { width: 5.4rem; height: 5.4rem; background: var(--motif-inner); }
+.home-motif-centre { width: 1.5rem; height: 1.5rem; background: var(--motif-centre); border-radius: 50%; }
+.home-panel .assurances li { padding-block: .2rem .8rem; border-bottom: 1px solid var(--border-soft); }
+.home-panel .assurances li:last-child { border-bottom: 0; padding-bottom: 0; }
+.home-study { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--surface); }
+.home-study h2, .home-how h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  color: var(--green-900);
+}
+.home-study .grid { gap: 1rem; }
+.home-door {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border-radius: 1rem;
+  background: var(--green-50);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.home-door:nth-child(2) { background: var(--surface-2); border-color: var(--border); }
+.home-door h3 { font-size: 1.3rem; color: var(--green-900); }
+.home-door a { font-weight: 700; }
+.home-door-symbol {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-size: 1.45rem;
+  margin-bottom: 1.5rem;
+}
+.home-how { background: var(--green-50); padding-block: clamp(3.5rem, 6vw, 5rem); }
+.home-how .step { border-color: var(--green-100); padding-top: 1.25rem; }
+.home-how .step h3 { font-size: 1.15rem; }
+@media (max-width: 53.99rem) {
+  .home-hero .display { max-width: 15ch; }
+  .home-panel { padding: 1.3rem; }
+  .home-motif { height: 8rem; }
+}
+
+/* A two-tier masthead keeps every destination available without squeezing
+   translated labels into the brand and account controls. */
+.masthead { position: static; }
+.masthead-inner {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .15rem 1rem;
+  padding-block: .75rem 0;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+.masthead-inner .brand { min-width: 0; }
+.masthead-inner .masthead-actions { margin: 0; }
+.masthead-inner .nav {
+  grid-column: 1 / -1;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 .15rem;
+  gap: 1.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.masthead-inner .nav a { flex: 0 0 auto; padding: .7rem 0; }
+.masthead-inner .nav:focus-visible { outline: 2px solid var(--green-700); outline-offset: -2px; }
+@media (max-width: 53.99rem) {
+  .masthead-inner { padding: .65rem 1.25rem 0; }
+  .masthead-inner .nav { gap: 1.15rem; }
+}
+
+/* Shelves share a consistent visual hierarchy; all course facts, filters,
+   feature flags and unavailable states remain exactly as provided by the app. */
+.discovery-page { max-width: none; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.discovery-page > h1 {
+  font-family: var(--font-display);
+  color: var(--green-900);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.discovery-page > .lede { max-width: 42rem; line-height: 1.7; margin-block: 1rem 1.75rem; }
+.discovery-page .search {
+  background: var(--green-50);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-block: 2rem 1.25rem;
+}
+.discovery-page .search input, .discovery-page .search select { min-height: 3rem; }
+.discovery-page .search .btn { min-height: 3rem; }
+.discovery-page .chips { gap: .55rem; margin-block: 1.25rem 2rem; }
+.discovery-page .chip { padding: .5rem .85rem; }
+.discovery-page .grid { gap: 1.1rem; }
+.discovery-page .empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  font-style: normal;
+}
+.course-shelf-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-block-start: .3rem solid var(--green-100);
+  border-radius: 1rem;
+  box-shadow: none;
+}
+.course-shelf-card .title { font-size: 1.18rem; line-height: 1.3; }
+.course-shelf-card .card-head { gap: 1rem; }
+.course-shelf-card .badges { gap: .4rem; }
+@media (max-width: 40rem) {
+  .discovery-page .search { flex-wrap: wrap; }
+  .discovery-page .search input { flex: 1 0 100%; }
+  .discovery-page .search select { flex: 1 1 auto; }
+  .discovery-page .search .btn { flex: 0 0 auto; }
+}
+@media (max-width: 25rem) {
+  .masthead-inner .masthead-actions { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+
+/* Wide screens: let navigation and discovery use the viewport, but keep the
+   hero's reading panel and course cards from becoming excessively wide. */
+@media (min-width: 80rem) {
+  .home-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(24rem, 40rem); }
+  .discovery-page .grid.cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 120rem) {
+  .discovery-page .grid.cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Learner workspace: a calm greeting and clearly separated shortcuts, with
+   course facts and learner names still drawn from the existing scoped data. */
+.learner-dashboard { max-width: none; padding-block: clamp(2rem, 4vw, 4rem); }
+.learner-welcome {
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--green-50);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.learner-welcome h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.learner-identity { margin-block: .6rem 1.25rem; overflow-wrap: anywhere; }
+.learner-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.learner-shortcuts a, .learner-shortcuts .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .5rem .8rem;
+  margin: 0;
+  width: auto;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--surface);
+  color: var(--green-800);
+  font: inherit;
+  font-weight: 600;
+}
+.learner-shortcuts a:hover, .learner-shortcuts .btn:hover {
+  border-color: var(--green-700);
+  background: var(--green-50);
+  color: var(--green-900);
+  text-decoration: none;
+}
+.learner-shortcuts form { margin: 0; }
+.learner-courses-heading { margin-block: 2.5rem 1rem; font-size: 1.35rem; }
+.learner-course-grid { gap: 1rem; }
+.learner-course, .learner-empty {
+  border: 1px solid var(--border);
+  border-block-start: .3rem solid var(--green-100);
+  border-radius: 1rem;
+  padding: 1.4rem;
+  box-shadow: none;
+  min-width: 0;
+}
+.learner-course .title { font-size: 1.18rem; overflow-wrap: anywhere; }
+.learner-course .btn { width: auto; }
+@media (min-width: 80rem) {
+  .learner-course-grid.cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 120rem) {
+  .learner-course-grid.cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Lessons can use a maximised screen for media and activities; prose remains
+   comfortably readable instead of stretching across the whole viewport. */
+.lesson-page {
+  width: 100%;
+  max-width: none;
+  padding-block: clamp(2rem, 4vw, 4rem) 4rem;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+.lesson-page .page-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.lesson-page > .card { border-radius: 1rem; padding: clamp(1.2rem, 2.2vw, 2rem); }
+.lesson-page > .card > p { max-width: 72ch; overflow-wrap: anywhere; }
+.lesson-page .crumbs { font-size: .9rem; }
+.lesson-page .crumbs span, .lesson-page .crumbs a { overflow-wrap: anywhere; }
+/* In a course outline the first column of a row is a number; here it is a
+   word — "Video", "Worksheet", and longer in other languages — and it was being
+   printed in the number's 1.6rem and running into the material beside it. It
+   takes the width of its word. On a phone it goes on a line of its own so the
+   player below has the whole card. */
+.lesson-page .lessons .n { width: auto; min-width: 1.6rem; }
+.lesson-page .lessons .t { flex: 1; min-width: 0; }
+.lesson-page .lessons li { align-items: flex-start; }
+@media (max-width: 40rem) {
+  .lesson-page .lessons li { flex-wrap: wrap; }
+  .lesson-page .lessons .t { flex: 1 1 100%; }
+}
+/* Two rows on this page used `.row`, which is a form row: it pins its first
+   child to 6.5rem for a label. Here the first child was a badge, drawn as a
+   pill three times the width of its word, and the mark-complete control,
+   squeezed until its label broke over two lines. */
+.lesson-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.lesson-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.lesson-actions .btn { width: auto; margin-top: 0; }
+/* The learner's note and bookmark. `.row` is a form row whose first child is
+   a label 6.5rem wide. Here the first child was the heading in one row and
+   the save button in the other: each was squeezed onto two lines, and the
+   bookmark button beside the heading filled the rest of the card. */
+.study-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.study-head h2 { margin: 0; }
+.study-head .btn { width: auto; margin-top: 0; }
+.study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.75rem; }
+.study-actions .btn { width: auto; margin-top: 0; }
+.study-actions .study-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+/* Practice questions: once there is room, "Check" is as wide as its word
+   rather than as wide as the card. */
+@media (min-width: 640px) {
+  .practice-check .btn { width: auto; min-width: 8rem; }
+}
+/* Every input is given the full width of its line, which for a tick box means
+   a box alone in the middle of a row above its own label. */
+.lesson-page input[type="checkbox"] { width: auto; margin: 0; }
+
+/* The ways out of a page with nothing else on it: a wrong address, a page
+   that broke. A button is as wide as its line, which is right for a thumb
+   and wrong on a desk, where three of them were three bars across the whole
+   page. On a phone they stay stacked; from 640px they sit side by side, each
+   as wide as its words. */
+.page-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+/* A button and a link do not inherit the same line height, so side by side
+   one was a pixel taller than the other. */
+.page-actions .btn { margin-top: 0; line-height: 1.4; }
+@media (min-width: 640px) {
+  .page-actions { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .page-actions .btn { width: auto; padding-inline: 1.3rem; }
+}
+
+/* Enrolled course: wide enough for lesson lists on larger displays, while
+   long teacher-written titles and the progress control can wrap on a phone. */
+.course-workspace { max-width: none; padding-block: clamp(2rem, 4vw, 4rem); }
+.course-workspace-head {
+  background: var(--green-50);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+.course-workspace-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.course-workspace-head p:last-child { margin-block: .75rem 0; }
+.course-workspace .outline-h h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.course-workspace .card { border-radius: 1rem; padding: clamp(1.2rem, 2vw, 1.8rem); }
+.course-workspace .lessons .t { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .course-workspace .lessons li { flex-wrap: wrap; }
+  /* Wrapping needs something to wrap around. With a basis of nothing the title
+     gave way first: an assignment with a status badge and a "View submission"
+     button was left a column one letter wide on a phone. Seven rem is the least
+     a title is given before the badge or the button takes the next line. */
+  .course-workspace .lessons .t { flex: 1 1 7rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Companion tools: prayer times, the Hijri date and the private counter.
+
+   The same head panel and card proportions as the lesson and the enrolled
+   course, so these read as part of the learner's space rather than a form
+   bolted on beside it. Nothing here is decoration that carries meaning: a row
+   that needs a date or an offset says so in words (see `prayer-timetable.ts`).
+   -------------------------------------------------------------------------- */
+.companion-page { max-width: none; padding-block: clamp(2rem, 4vw, 4rem); }
+.companion-head {
+  background: var(--green-50);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+.companion-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.companion-page > .card { border-radius: 1rem; padding: clamp(1.2rem, 2.2vw, 2rem); }
+.companion-page > .card > h2:first-child,
+.prayer-tool .prayer-intro h2 { margin-top: 0; font-size: 1.3rem; }
+.companion-page > .card p { overflow-wrap: anywhere; }
+.companion-tool > p { max-width: 72ch; }
+.companion-back { margin: 1.25rem 0 0; }
+/* The shared button is a full-width block, which is right in a narrow form and
+   wrong across a wide card. Here a button is as wide as its sentence, never
+   wider than its container, and tall enough for a thumb. */
+.companion-page .card .btn {
+  width: auto;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0;
+  padding-inline: 1.25rem;
+  white-space: normal;
+}
+
+.prayer-intro { max-width: 72ch; }
+.prayer-privacy {
+  border-inline-start: 3px solid var(--green-600);
+  padding-inline-start: 0.9rem;
+  color: var(--text-soft);
+  margin-bottom: 0;
+}
+.prayer-fields { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 62rem) {
+  .prayer-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'where how' 'actions how';
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .prayer-where { grid-area: where; }
+  .prayer-how { grid-area: how; }
+  .prayer-actions { grid-area: actions; }
+}
+.prayer-group {
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.prayer-group > :first-child { margin-top: 0; }
+.prayer-group > :last-child { margin-bottom: 0; }
+.prayer-group input, .prayer-group select { min-height: 2.75rem; }
+.prayer-coords {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin-top: 0.25rem;
+}
+.prayer-hint {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin: 0.5rem 0 0;
+  max-width: 72ch;
+}
+.prayer-example { margin: 0.9rem 0 0; }
+.prayer-example p { margin: 0 0 0.75rem; }
+.prayer-group > .notice { margin: 0.9rem 0 0; }
+.prayer-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.prayer-confirm input {
+  width: 1.25rem; height: 1.25rem; min-height: 0;
+  flex: 0 0 1.25rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  accent-color: var(--green-700);
+}
+.prayer-confirm span { min-width: 0; overflow-wrap: anywhere; }
+.prayer-actions { display: grid; gap: 1rem; justify-items: start; min-width: 0; }
+.prayer-actions .notice { justify-self: stretch; max-width: 72ch; margin: 0; }
+.prayer-result { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.prayer-result h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+/* A phone gets the timetable as rows — name on one side, time on the other —
+   because six tiles two abreast break "12:36 PM" in the middle. From a tablet
+   up there is room for tiles, and on a desk all six sit on one line. */
+.prayer-timetable { display: grid; gap: 0.5rem; margin: 0; }
+.prayer-timetable > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius);
+}
+.prayer-timetable dt { font-weight: 600; color: var(--green-800); min-width: 0; overflow-wrap: anywhere; }
+.prayer-timetable dd { margin: 0; text-align: end; min-width: 0; }
+.prayer-time {
+  display: block;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-900);
+  font-variant-numeric: tabular-nums;
+}
+.prayer-qualifier { display: block; font-size: 0.8rem; color: var(--text-soft); margin-top: 0.15rem; }
+@media (min-width: 40rem) {
+  .prayer-timetable { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .prayer-timetable > div { display: block; padding: 1rem 1.1rem; }
+  .prayer-timetable dt { font-size: 0.85rem; letter-spacing: 0.02em; }
+  .prayer-timetable dd { margin-top: 0.25rem; text-align: start; }
+}
+@media (min-width: 72rem) {
+  .prayer-timetable { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.prayer-summary { margin: 1rem 0 0; font-size: 0.9rem; color: var(--text-soft); }
+
+.hijri-date { margin: 1.25rem 0; }
+.hijri-date strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--green-900);
+}
+.hijri-date span { display: block; margin-top: 0.4rem; color: var(--text-soft); }
+
+.counter-count {
+  display: block;
+  margin: 1rem 0;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--green-900);
+  font-variant-numeric: tabular-nums;
+}
+.counter-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* The one button pressed a hundred times is the large one. */
+.companion-page .counter-tap { min-height: 3.5rem; padding-inline: 2.25rem; font-size: 1.1rem; }
+.companion-head .lede { margin: 0.9rem 0 0; max-width: 60ch; }
+.companion-head .muted { margin: 0.4rem 0 0; max-width: 60ch; }
+
+/* --------------------------------------------------------------------------
+   My orders
+   -------------------------------------------------------------------------- */
+
+/* One order: its name and state on a line, what it came to under that, then
+   what can be done about it. Logical properties throughout, so the page
+   reads the same way round in a right-to-left language. */
+.order-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.order-head strong { overflow-wrap: anywhere; }
+[data-order] > .meta, [data-order] > .order-line { margin: 0.25rem 0 0; }
+.order-line { font-size: 0.9rem; }
+/* What changed the total, under the parts it changed: set in, so a discount
+   and the code that gave it do not read as two discounts. */
+[data-order] > .order-adjustment { margin-inline-start: 1rem; font-size: 0.85rem; }
+/* What somebody wrote beside a line may be one long word. */
+.order-note { overflow-wrap: anywhere; }
+/* The sentence under the list sat against the card's edge. */
+.order-foot { margin-top: 1rem; }
+.order-rule { display: block; }
+.order-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.order-actions:empty { display: none; }
+.order-actions .btn { width: auto; margin-top: 0; }
+.order-part { margin-top: 0.75rem; }
+.order-part > p { margin: 0 0 0.35rem; }
+.order-form { display: grid; gap: 0.5rem; justify-items: start; max-width: 34rem; }
+.order-form > .btn { width: auto; margin-top: 0; }
+.order-form textarea, .order-form .notice { justify-self: stretch; }
+.order-form label { font-weight: 600; font-size: 0.9rem; }
+.order-form p { margin: 0; }
+.order-code { width: auto; max-width: 12rem; }
+
+/* --------------------------------------------------------------------------
+   What you have paid
+   -------------------------------------------------------------------------- */
+
+/* One billing account, then one card for each currency it was charged in.
+   Logical properties throughout, as on my orders. */
+.statement-account { margin-top: 2rem; }
+.statement-account:first-child { margin-top: 0; }
+.statement-head h2 { margin: 0; overflow-wrap: anywhere; }
+.statement-head p { margin: 0.15rem 0 0; font-size: 0.85rem; }
+.statement-card { margin-top: 1rem; }
+/* Three sums side by side where there is room, one under another on a phone:
+   a figure is never broken across two lines. */
+.statement-sums { margin-top: 0; gap: 1rem 2rem; }
+.statement-sums .n { white-space: nowrap; }
+.statement-card > .lessons, .statement-card > .empty { margin-top: 1.25rem; }
+.statement-row > p { margin: 0.25rem 0 0; }
+/* When, and which order: two things on a line where they fit and one under
+   the other where they do not. A dot between them was left hanging at the
+   end of a line on a phone, and an order's number broke at its hyphen. */
+.statement-when { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.statement-when a { white-space: nowrap; }
+.statement-waiting { margin-top: 1.5rem; }
+.statement-waiting h3 { margin: 0; font-size: 1rem; }
+.statement-waiting > p { margin: 0.25rem 0 0.5rem; font-size: 0.85rem; }
+.statement-foot { margin-top: 0.75rem; font-size: 0.85rem; }
+.statement-note { margin-top: 2rem; }
+.statement-links { margin-top: 1.5rem; }
+
+/* The discussion boards. One column. What somebody wrote keeps its line
+   breaks and wraps wherever it must: a username in any script, a pasted
+   address and a paragraph with no spaces all have to fit a phone. */
+.board-page > .notice, .board-page > .board-card, .board-page > .board-post { margin-bottom: 1.25rem; }
+.board-lede { color: var(--text-soft); margin: 0; overflow-wrap: anywhere; }
+.board-card > h2 { margin: 0 0 0.5rem; font-size: 1.2rem; overflow-wrap: anywhere; }
+.board-card > p { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+.board-card > :last-child { margin-bottom: 0; }
+.board-go { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.board-rules { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.4rem; overflow-wrap: anywhere; }
+.board-list { margin-top: 1.5rem; }
+.board-threads { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+.board-threads > li { padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); min-width: 0; }
+.board-thread-title { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.board-by { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; color: var(--text-soft); font-size: 0.92rem; overflow-wrap: anywhere; min-width: 0; }
+.board-by .badge { white-space: normal; overflow-wrap: anywhere; }
+.board-post { min-width: 0; }
+.board-post-title { margin: 0; font-size: 1.4rem; overflow-wrap: anywhere; }
+.board-written { margin: 0.75rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.board-replies-head { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; }
+.board-replies { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.75rem; }
+.board-form { display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.board-form .field { inline-size: 100%; }
+.board-form input, .board-form textarea { inline-size: 100%; max-inline-size: 100%; }
+.board-form .notice { inline-size: 100%; }
+.board-actions { margin-top: 0.6rem; display: grid; gap: 0.5rem; justify-items: start; }
+.board-actions .notice, .board-actions .board-form { inline-size: 100%; }
+
+/* Translate, under something somebody wrote. The button is quiet: it sits
+   under every post and must not look like the thing to do. The translation
+   is set off by a line at its start edge and keeps the writer's line breaks. */
+.translate { margin-top: 0.5rem; display: grid; gap: 0.35rem; justify-items: start; min-width: 0; }
+.translate-press { background: none; border: 0; padding: 0.35rem 0; min-block-size: 2.25rem; color: var(--text-soft); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+.translate-press:hover, .translate-press:focus-visible { color: var(--text); }
+.translate-press[disabled] { cursor: default; text-decoration: none; }
+.translate-result { inline-size: 100%; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--border); min-width: 0; }
+.translate-note { margin: 0; color: var(--text-soft); font-size: 0.85rem; overflow-wrap: anywhere; }
+.translate-text { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Asking for help (2026-11-27): /support and one request. The facts under a
+   subject (its number, its topic, its day) are separate pieces with a gap
+   between them, not a sentence with dots in it, so they wrap and mirror by
+   themselves. What somebody wrote keeps its line breaks and may break
+   anywhere: a long address or an order number must not widen a phone. */
+.support-facts { display: flex; flex-wrap: wrap; gap: 0.15rem 0.75rem; min-width: 0; overflow-wrap: anywhere; }
+.support-said { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+p.support-said { margin: 0.2rem 0 0; }
+.support-article { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.support-small { font-size: 0.85rem; }
+p.support-small { margin: 0; }
+.support-last { margin-bottom: 0; }
+.support-badges { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; min-width: 0; }
+/* One card under another on these two pages, with air between them. */
+.support-page > .card + .card, .support-page > .card + .support-staff { margin-top: 1rem; }
+.support-fields { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.support-fields > div { inline-size: 100%; min-width: 0; }
+.support-fields input, .support-fields textarea, .support-fields select { inline-size: 100%; max-inline-size: 100%; }
+.support-fields > .notice { inline-size: 100%; }
+.support-fields h3 { margin: 0; }
+.support-apart { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; gap: 0.5rem; }
+.support-fields + .notice, .support-apart + .notice { margin-top: 0.75rem; }
+.support-thread { align-items: flex-start; }
+.support-thread > li { display: grid; gap: 0.25rem; inline-size: 100%; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.support-internal { white-space: normal; overflow-wrap: anywhere; }
+/* What staff alone see under a request stays in English and left to right. */
+.support-staff { display: grid; gap: 1rem; margin-top: 1rem; min-width: 0; text-align: start; }
+.support-staff > .eyebrow { margin: 0; }
+/* A request in the list: its subject and facts, then its state. On a narrow
+   phone with large text the state goes under the subject rather than past
+   the edge, and a long state may break. */
+.support-list > li { flex-wrap: wrap; }
+.support-list .t { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.support-list .badge { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+.support-badges .badge { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+/* A lesson an answer points to: the line quoted from it is its own block, so
+   that it sets its own direction, and a long word in it breaks. */
+.ask-lessons .t { min-width: 0; overflow-wrap: anywhere; }
+.ask-lessons .ask-line { display: block; }
+/* A panel member's page (2026-11-27): the measure the page had inline, a
+   list with no bullets, and facts that wrap as whole pieces with a dot
+   between them whichever way the page reads. */
+.panel-page > .lede, .panel-page > .notice, .panel-page > p, .panel-page > section { max-width: 46rem; }
+.panel-page > section { margin-top: 2rem; }
+.panel-list { list-style: none; padding: 0; margin: 0; }
+.panel-list > li { min-width: 0; overflow-wrap: anywhere; }
+.panel-list h3 { margin: 0 0 0.25rem; }
+.panel-list p { margin: 0.4rem 0 0; }
+.panel-facts { display: flex; flex-wrap: wrap; column-gap: 0.4rem; font-size: 0.9rem; }
+.panel-facts > * + *::before { content: '·'; margin-inline-end: 0.4rem; }
+.panel-vote { display: grid; gap: 0.5rem; margin-top: 0.6rem; min-width: 0; }
+.panel-vote fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; min-width: 0; }
+.panel-vote legend { font-weight: 600; padding: 0; }
+.panel-vote fieldset label { display: flex; gap: 0.35rem; align-items: baseline; min-width: 0; margin: 0; }
+/* Every input is given the row's whole width above; a radio button given it
+   left its word a sliver, and the word broke between letters. */
+.panel-vote input[type='radio'] { width: auto; padding: 0; flex: none; }
+.panel-vote > label { margin: 0; }
+.panel-vote textarea { width: 100%; font-family: inherit; }
+.panel-list.stack { gap: 0.75rem; }
+
+/* The staff page for scholarly panels (`/admin/panels`, 2026-11-29). One
+   card for each panel; in it the members, what can be done to the panel, and
+   its cases. Every form is a single column, so that a label, its field and
+   what the control said read in one line down the page whichever way the
+   page reads, and at 320 pixels as at any width. A name, a title and a
+   sentence somebody typed may break anywhere rather than widen the page. */
+.pcon-page > .lede, .pcon-page > .notice, .pcon-page > .pcon-foot { max-width: 48rem; }
+.pcon-page .notice > p { margin: 0 0 0.35rem; }
+.pcon-page .notice > p:last-child { margin-bottom: 0; }
+.pcon-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 52rem; margin-top: 1.5rem; }
+.pcon-desk > * { margin: 0; min-width: 0; }
+.pcon-open, .pcon-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; overflow-wrap: anywhere; }
+.pcon-open > *, .pcon-panel > * { margin: 0; min-width: 0; }
+.pcon-open h2, .pcon-panel h2 { font-size: 1.2rem; }
+.pcon-panel h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.pcon-panel h4 { font-size: 1rem; margin: 0; }
+.pcon-rows { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.pcon-rows > li { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.75rem; }
+.pcon-rows > li > p { margin: 0.25rem 0 0; }
+.pcon-rows > li > p:first-child { margin-top: 0; }
+.pcon-small { font-size: 0.875rem; }
+.pcon-cases { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.pcon-cases > p { margin: 0.5rem 0 0; }
+.pcon-cases > .pcon-rows { margin: 0; }
+.pcon-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 34rem; margin: 0; justify-items: start; }
+.pcon-fields > input, .pcon-fields > select, .pcon-fields > textarea, .pcon-fields > .notice, .pcon-fields > fieldset { justify-self: stretch; }
+.pcon-fields > label, .pcon-choice > legend { font-weight: 600; margin: 0.4rem 0 0; }
+.pcon-fields > label:first-child { margin-top: 0; }
+.pcon-fields > .notice { margin: 0.4rem 0 0; }
+.pcon-fields textarea { width: 100%; font-family: inherit; }
+/* A button is as wide as its words here, not as its card. */
+.pcon-fields > .btn, .pcon-buttons > .btn, .pcon-act > .btn { width: auto; max-width: 100%; margin-top: 0.4rem; }
+.pcon-fields > input.pcon-number { justify-self: start; width: 7rem; max-width: 100%; }
+.pcon-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pcon-act:empty { display: none; }
+.pcon-act > .notice, [data-pcon] > .notice { margin: 0.5rem 0 0; }
+[data-pcon] > .notice:focus { outline: 2px solid var(--green-600); outline-offset: 2px; }
+[data-pcon]:empty { display: none; }
+.pcon-rows > li > .pcon-act > .pcon-fields, .pcon-rows > li > .pcon-act > .btn { margin-top: 0.5rem; }
+.pcon-choice { border: 0; padding: 0; margin: 0; display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; min-width: 0; }
+.pcon-choice > legend { padding: 0; }
+.pcon-choice > label { display: flex; gap: 0.35rem; align-items: baseline; min-width: 0; margin: 0; font-weight: 400; }
+/* Every input is given its row's whole width above; a radio button is not. */
+.pcon-choice input[type='radio'] { width: auto; padding: 0; flex: none; }
+.pcon-foot { margin-top: 2rem; }
+
+/* The reviewer register (`/admin/reviewers`, 2026-11-29) is laid out as the
+   panel page is: one card for each person, single-column forms, a control's
+   answer under the control. These three are its own: the groups to show, the
+   rules said once above the cards instead of in every card, and a list of
+   facts that sits in the card's own grid. */
+.rreg-groups { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.rreg-rules { max-width: 48rem; margin: 1rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
+.rreg-page .pcon-panel > .facts { margin: 0; }
+/* The heading's first word in Tamil is wider than a 320px page at the largest
+   text with the dyslexia font. It breaks rather than widen the page. */
+.rreg-page > h1 { overflow-wrap: anywhere; }
+
+/* The staff queue of learner reviews (`/admin/course-reviews`, 2026-11-29).
+   What a learner wrote keeps its line breaks and may break anywhere rather
+   than widen the page; the bar beside it is at the start of the line
+   whichever way the line reads. */
+.crq-page > h1 { overflow-wrap: anywhere; }
+.crq-words { margin: 0; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
+.crq-decide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; min-width: 0; }
+.crq-decide > * { margin: 0; min-width: 0; }
+.crq-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* The staff desk for institutions (`/admin/institutions`, 2026-11-29), laid
+   out as the panel page is. The record to look for at a domain is one long
+   run of Latin letters: it reads left to right wherever it is, and scrolls
+   inside its own box rather than widen the page. A form that changes an
+   administrator is closed until it is wanted, one in each institution. */
+.idir-page > h1 { overflow-wrap: anywhere; }
+.idir-claims, .idir-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-width: 0; }
+.idir-claims > *, .idir-order > * { margin: 0; min-width: 0; }
+.idir-order { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.idir-record { margin: 0; padding: 0.5rem 0.6rem; max-width: 100%; overflow-x: auto; justify-self: stretch; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.875rem; }
+.idir-change { margin-top: 0.5rem; }
+.idir-change > summary { cursor: pointer; font-weight: 600; }
+.idir-change > .pcon-fields { margin-top: 0.5rem; }
+.idir-page .pcon-fields > p { margin: 0; }
+
+/* Giving a course to a reviewer (`/admin/reviews`, 2026-11-29), laid out as
+   the panel page is. The two panels inside a version are English and keep
+   their own direction; the box that holds them may scroll sideways rather
+   than widen a narrow page. */
+.rasg-page > h1 { overflow-wrap: anywhere; }
+.rasg-head { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+.rasg-list { margin: 0; padding-inline-start: 1.25rem; }
+.rasg-needs > summary { cursor: pointer; font-weight: 600; }
+.rasg-needs > summary > .panel-facts { display: inline-flex; font-size: inherit; }
+.rasg-needs > div { margin-top: 0.75rem; max-width: 100%; overflow-x: auto; }
+
+/* --------------------------------------------------------------------------
+   The review queue and a reviewer's place on the register (`/review`),
+   2026-11-27. These were inline styles while the page was English only.
+   Everything is written with logical properties, so the same rules serve a
+   page read from the right.
+   -------------------------------------------------------------------------- */
+
+.review-page .review-register { margin-block-start: 1.5rem; }
+.review-page .review-queue { margin-block-start: 1.5rem; }
+.review-page .review-queue .card h3 { margin-block-start: 0.6rem; overflow-wrap: anywhere; }
+.review-page .review-queue .card .btn { margin-block-start: 0.9rem; }
+.review-page .review-foot { margin-block-start: 2rem; }
+.review-page .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* A heading and its badge. In a long language the badge goes under the
+   heading instead of squeezing it to one word a line. */
+/* `.stack` is a grid whose one column is as wide as its widest word, so a
+   badge that may not wrap ("Waiting to be checked", at the largest text)
+   pushed the whole register off a 320px screen. The column is given a
+   minimum of nothing, and a badge here may take a second line. */
+.register.stack, .register-form.stack { grid-template-columns: minmax(0, 1fr); }
+.register.stack { gap: 1rem; }
+.register-form.stack { gap: 0.5rem; }
+.register-head { margin-block-start: 0; flex-wrap: wrap; }
+.register-head h3 { min-width: 0; overflow-wrap: anywhere; }
+.register-head .badge, .review-page .badges .badge { flex: 0 1 auto; white-space: normal; }
+.register .card > .meta, [data-register='apply'] > .meta { margin-block: 0.75rem; }
+[data-register='apply'] textarea, .register-form textarea { width: 100%; font-family: inherit; }
+.register-send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+[data-register='apply'] .register-send { margin-block-start: 0.75rem; }
+.register-send .register-notice { flex: 1 1 14rem; min-width: 0; }
+.register-notice { margin: 0; }
+
+/* A row of the register: what it is, each part on its own line, and its
+   state at the end. `.lessons li` is a flex row; the facts take the room and
+   the state keeps its own width, so a long title cannot crush the badge. */
+.register-list li { align-items: flex-start; }
+.register-facts { flex: 1; min-width: 0; display: grid; gap: 0.15rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.register-facts > :first-child { color: var(--muted); font-size: 0.82rem; }
+.register-list .badge { flex: none; max-width: 45%; white-space: normal; text-align: center; }
+.register-summary { cursor: pointer; color: var(--green-700); }
+.register-form { margin-block-start: 0.75rem; }
+.register-pair { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.register-pair select { min-width: 0; }
+
+/* --------------------------------------------------------------------------
+   One assignment (`/review/[assignmentId]`), 2026-11-28. These were inline
+   styles while the page was English only; logical properties throughout.
+   -------------------------------------------------------------------------- */
+
+.assignment-page h1 { overflow-wrap: anywhere; }
+.assignment-page .badges { margin-block: 0.5rem 1rem; }
+.assignment-page .assignment-gap { margin-block: 1rem; }
+.assignment-gist { margin-block-start: 1.75rem; }
+.assignment-gist h2 { margin-block-start: 0; }
+.assignment-gist p { margin-block: 0 0.5rem; }
+.assignment-gist .assignment-next { margin-block-end: 0.75rem; overflow-wrap: anywhere; }
+.assignment-small { font-size: 0.9rem; }
+.assignment-gist .assignment-small { margin-block-end: 0; }
+.assignment-page .assignment-head { margin-block-start: 1.75rem; }
+.assignment-section { margin-block-end: 1rem; }
+.assignment-section h3 { margin-block-start: 0; overflow-wrap: anywhere; }
+.assignment-section > .empty { margin-block-end: 0; }
+/* A lesson's row holds its title, up to two badges, a transcript and its
+   players: it wraps, the title keeps the first line to itself when it is
+   long, and a badge may take a second line instead of pushing the row off a
+   narrow screen. */
+.assignment-section .lessons li { flex-wrap: wrap; }
+.assignment-section .lessons .t { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.assignment-section .lessons .badge { flex: 0 1 auto; white-space: normal; }
+.assignment-wide { flex-basis: 100%; min-width: 0; }
+.assignment-transcript { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assignment-media { display: grid; gap: 0.75rem; margin-block-start: 0.5rem; flex-basis: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.assignment-section + .assignment-small, .assignment-page > .assignment-small { margin-block-start: 1rem; }
+.assignment-checks { margin-block-start: 1rem; }
+/* The two panels shared with the author's and the staff's pages. They were
+   laid out for a wide screen: at 320px with the largest text a setting's name
+   (`governance.min_approvals`) and a row of two menus were wider than their
+   card. Here they wrap. */
+.assignment-page [data-assign-panels] .card { overflow-wrap: anywhere; }
+.assignment-page [data-assign-panels] .card .outline-h { flex-wrap: wrap; gap: 0.5rem; }
+.assignment-page [data-assign-panels] .card .row { flex-wrap: wrap; }
+.assignment-page [data-assign-panels] .card .row > .btn { flex: 0 1 auto; max-width: 100%; white-space: normal; }
+.assignment-page [data-assign-panels] .card .row > .meta { flex: 1 1 12rem; min-width: 0; }
+.assignment-page [data-assign-panels] .card select,
+.assignment-page [data-assign-panels] .card textarea { min-width: 0; max-width: 100%; }
+.assignment-page [data-assign-panels] .stack { grid-template-columns: minmax(0, 1fr); }
+.assignment-actions .notice { margin-block-end: 1rem; }
+.assignment-actions .card h3 { margin-block-start: 0; }
+.assignment-actions .card > .meta { margin-block: 0.75rem 0; }
+.assignment-actions .card > h3 + .meta { margin-block-start: 0; margin-block-end: 0.75rem; }
+.assignment-actions textarea { width: 100%; font-family: inherit; }
+.assignment-buttons { flex-wrap: wrap; margin-block-start: 0.75rem; }
+.assignment-actions [data-assign-decided] ul { margin-block: 0.5rem 0; }
+.assignment-actions [data-assign-decided] li { overflow-wrap: anywhere; }
+.assignment-stand { margin-block-start: 1.5rem; }
+.assignment-open { cursor: pointer; color: var(--green-700); }
+.assignment-declare.stack { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-block-start: 0.75rem; }
+.assignment-declare > .meta { margin-block-start: 0; }
+.assignment-declare textarea { width: 100%; font-family: inherit; }
+.assignment-declare select { min-width: 0; }
+
+/* The staff console (`/admin`). Its top is in the reader's language; the
+   sentence beside each link and the owner's switchboard are still English
+   and are marked so. A screen's name, a queue's name and a flag's key wrap
+   instead of widening the page at 320 pixels. */
+/* The heading is one word in several languages, and in Tamil with the
+   largest text that word is wider than a phone; it breaks rather than
+   pushing the page sideways. */
+.staff-page > h1, .staff-page h2, .staff-page h3 { overflow-wrap: anywhere; }
+.staff-page [data-staff-link] { overflow-wrap: anywhere; }
+.staff-page [data-staff-queue] { overflow-wrap: anywhere; }
+/* A row of the flag register is a key, the kind of gate and a switch. On a
+   phone the three did not fit side by side: a key has no place to break, the
+   gate's words do not wrap, and the row was 482 pixels wide on a screen of
+   320 (found by the drawn check on 2026-11-28). So the key may break
+   anywhere, and when there is no room the gate and the switch go under it. */
+.staff-page .lessons li { flex-wrap: wrap; }
+.staff-page .lessons .t { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+/* With the largest text in the dyslexia font, "On, uses outside setup" alone
+   is wider than the card; there it takes two lines. A heading and the words
+   beside it ("Teacher revenue share", "30% to teachers") part the same way. */
+.staff-page .badge { max-width: 100%; white-space: normal; }
+.staff-page .outline-h { flex-wrap: wrap; }
+/* The switchboard is in the reader's language since 2026-11-28, and a
+   language may have one word longer than a phone is wide: in Tamil, with the
+   largest text in the dyslexia font, one word of the note about deploys was
+   wider than the notice and pushed the page sideways (found by the drawn
+   check). A sentence of the switchboard may break inside a word when it has
+   to; so may the label of one of its four counts, and a refusal. */
+.staff-page [data-staff-switchboard] .notice,
+.staff-page [data-staff-switchboard] .lede,
+.staff-page [data-staff-switchboard] .muted,
+.staff-page [data-staff-switchboard] .stats .l,
+.staff-page [data-staff-switchboard] label,
+.staff-page [data-staff-switchboard] [role="alert"],
+.staff-page [data-staff-switchboard] [data-switch-retention] { overflow-wrap: anywhere; }
+
+/* A teacher's money (`/teach/earnings` and `/teach/payouts`, 2026-11-30),
+   laid out as the staff desks are: one card for each currency, then rows.
+   Every fact is a line of its own that ends in its figure, so nothing has
+   to sit beside anything at 320 pixels, and an amount keeps to one line
+   where it can. A destination or a reason somebody typed may break anywhere
+   rather than widen the page. */
+.tmon-page .tmon-code { font-size: 1rem; letter-spacing: 0.04em; margin: 0; }
+.tmon-page .tmon-figure { font-size: 1.2rem; font-weight: 700; }
+.tmon-page .tmon-facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.tmon-page .tmon-head { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.tmon-page .tmon-rows { max-width: 52rem; margin: 0; overflow-wrap: anywhere; }
+.tmon-page .tmon-rows > li > .tmon-facts { margin-top: 0.35rem; }
+.tmon-page .tmon-rows > li > .pcon-act { margin-top: 0.5rem; }
+.tmon-page .tmon-note { max-width: 48rem; margin-top: 0.75rem; }
+.tmon-page .tmon-form { max-width: 34rem; margin-top: 1.5rem; }
+.tmon-page .tmon-form .tmon-head { margin-top: 0; }
+.tmon-page .tmon-form > .notice + .notice, .tmon-page .tmon-form > .notice + p { margin-top: 0.5rem; }
+.tmon-page .pcon-fields > label.tmon-agree { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; min-width: 0; }
+.tmon-page .tmon-agree > input { width: auto; padding: 0; flex: none; }
+.tmon-page .tmon-agree > span { min-width: 0; }
+.tmon-page .badge { max-width: 100%; white-space: normal; }
+/* What was done at finance's desk is said with whose request it was, and a
+   name is somebody's own words: one with no place to break is broken rather
+   than left to make the page wider than the screen. */
+.tmon-page > .notice { overflow-wrap: anywhere; }
+.tmon-page > .notice > p { margin: 0 0 0.35rem; }
+.tmon-page > .notice > p:last-child { margin-bottom: 0; }
+
+/* A teacher's course page (`/teach/[courseId]`), its frame and its five
+   small forms in the reader's language since 2026-11-30. Each form is one
+   column: a heading, what it is for, the choices, the button, and what came
+   of the last press, read down the page whichever way the page reads. A
+   choice is a box and its words on one line that may wrap under itself; a
+   box is never as wide as a field. A title, a subject's name and what a
+   reviewer wrote may break anywhere rather than widen the page. */
+.tcrs-page > .notice, .tcrs-page > .empty { max-width: 48rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tcrs-page > h1 { overflow-wrap: anywhere; }
+.tcrs-page .tcrs-facts { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.tcrs-page li > .tcrs-facts { margin: 0.35rem 0 0.5rem; }
+.tcrs-rehearse { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; margin-bottom: 1rem; }
+.tcrs-rehearse > .btn { width: auto; max-width: 100%; margin-top: 0; }
+.tcrs-rehearse > span { flex: 1 1 16rem; min-width: 0; font-size: 0.9rem; }
+.tcrs-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tcrs-card > * { margin: 0; min-width: 0; }
+.tcrs-card.tcrs-narrow { max-width: 40rem; }
+.tcrs-card .btn, .tcrs-appeal .btn { width: auto; max-width: 100%; margin-top: 0; }
+.tcrs-card label { margin: 0; }
+.tcrs-card input[type="checkbox"], .tcrs-card input[type="radio"] { width: auto; padding: 0; margin: 0; flex: none; }
+.tcrs-choices { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tcrs-choice { display: flex; gap: 0.4rem; align-items: baseline; flex: 1 1 13rem; max-width: 18rem; min-width: 0; font-weight: 400; }
+.tcrs-choice > span { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; min-width: 0; }
+.tcrs-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.tcrs-set > legend { padding: 0; margin: 0 0 0.25rem; }
+.tcrs-set > p { margin: 0; }
+.tcrs-boxes { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.tcrs-box { display: flex; gap: 0.35rem; align-items: baseline; min-width: 0; font-size: 0.9rem; font-weight: 400; }
+.tcrs-box > span { min-width: 0; }
+.tcrs-card .badge { max-width: 100%; white-space: normal; }
+.tcrs-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.tcrs-field > p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.tcrs-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* The import, the quiz drafts and the assessments are not yet laid out for a
+   phone. Until they are, what is too wide scrolls inside this box and does
+   not widen the page, which in a page read from right to left would put it
+   where nobody can scroll to. The curriculum was in this box until
+   2026-11-30 and is laid out below. */
+.tcrs-page [data-tcrs-english] { overflow-x: auto; max-width: 100%; }
+.tcrs-section { margin-top: 1.5rem; }
+.tcrs-section > h2 { margin-top: 0; }
+.tcrs-checks { margin-top: 1rem; }
+.tcrs-rejections { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tcrs-rejections > li > p { margin: 0; }
+.tcrs-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* The curriculum on a teacher's course page, in the reader's language since
+   2026-11-30. A lesson was one row that did not wrap: its title, two arrows,
+   a tick box, two badges, a link and a box for its transcript, 729 pixels of
+   it on a 320-pixel phone. Now a name takes the line it needs and what
+   follows it wraps under it; every field of a form is on its own line under
+   its own label; and a title somebody typed without a space breaks where it
+   must (`scripts/teach-curriculum-route-smoke.mjs` draws it at 320 pixels in
+   Arabic and in English with such titles, and fails if the page is wider
+   than the phone). */
+.tcur { overflow-wrap: anywhere; }
+.tcur > .notice, .tcur > .empty, .tcur > .tcur-note { max-width: 48rem; margin-bottom: 1rem; }
+.tcur-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.tcur-head > p { margin: 0; min-width: 0; }
+.tcur-version { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; }
+.tcur .tcur-note { margin-top: 0; font-size: 0.85rem; }
+.tcur .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+.tcur .badge { max-width: 100%; white-space: normal; }
+.tcur-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tcur-library-error { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-library-error > span { min-width: 0; }
+.tcur-section { margin-bottom: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.tcur-section > * { margin: 0; min-width: 0; }
+.tcur-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-row > .tcur-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tcur-no { color: var(--muted); }
+.tcur-arrows { display: inline-flex; gap: 0.25rem; flex: none; }
+.tcur-arrows > .btn { min-width: 2.75rem; min-height: 2.75rem; padding: 0.25rem; display: inline-flex; align-items: center; justify-content: center; }
+.tcur-arrows svg { flex: none; }
+.tcur-inline-edit { flex: 1 1 100%; width: min(100%, 40rem); margin-top: 0.15rem; }
+.tcur-remove-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; min-width: 0; }
+.tcur-remove-confirm > span:first-child { flex: 1 1 100%; min-width: 0; }
+.tcur-facts { font-size: 0.85rem; margin-top: 0.35rem; }
+.tcur-tick { display: inline-flex; gap: 0.35rem; align-items: baseline; margin: 0; font-weight: 400; min-width: 0; }
+.tcur-tick > input { width: auto; padding: 0; margin: 0; flex: none; }
+.tcur-warn { border-color: var(--warn-mark); }
+.tcur-see { min-width: 0; text-underline-offset: 0.15em; }
+.tcur-lessons { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.tcur-lessons > li { border-top: 1px solid var(--border); padding-top: 0.75rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tcur-lessons > li > * { margin: 0; min-width: 0; }
+.tcur-contents, .tcur-sources { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-size: 0.9rem; }
+.tcur-sources > li { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; min-width: 0; }
+.tcur-sources > li > .tcur-name { flex: 1 1 10rem; min-width: 0; }
+.tcur-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; max-width: 40rem; margin-top: 0.5rem; }
+.tcur-form > * { margin: 0; min-width: 0; max-width: 100%; }
+.tcur-form > label { font-size: 0.85rem; }
+.tcur-form > p { font-size: 0.85rem; }
+.tcur-form > .tcur-acts { margin-top: 0.35rem; }
+.tcur-add { border-top: 1px dashed var(--border); padding-top: 0.75rem; }
+.tcur > .tcur-add { border-top: 0; padding-top: 0; margin-top: 1rem; }
+.tcur-fold > summary { cursor: pointer; color: var(--green-700); font-size: 0.9rem; }
+.tcur-fold > :not(summary) { margin-top: 0.5rem; }
+.tcur-written { white-space: pre-wrap; }
+.tcur-open { justify-self: start; }
+
+/* A teacher's dated classes for one course (/teach/[courseId]/cohorts):
+   nothing in it is wider than the window, with a name that has no place to
+   break and with the two date fields a browser draws at its own width. */
+.tcls-page > h1, .tcls-page > .lede, .tcls-page > .eyebrow { overflow-wrap: anywhere; }
+.tcls-page > .notice { max-width: 48rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tcls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tcls > * { margin: 0; min-width: 0; }
+.tcls-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tcls-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tcls-card label { margin: 0; font-size: 0.85rem; }
+.tcls-card p.muted { font-size: 0.85rem; }
+.tcls .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+/* A finger finds a button whatever font its words are drawn in: the site's
+   button is as high as its line of text, which in Arabic letters, in a
+   browser that has a font for them, was 42 pixels. */
+.tcls .btn { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tcls .badge { max-width: 100%; white-space: normal; flex: none; }
+.tcls input, .tcls select, .tcls textarea { max-width: 100%; min-width: 0; }
+/* A finger finds a field: the site draws one a pixel short of 44. */
+.tcls input, .tcls select { min-height: 2.75rem; }
+.tcls input[type="datetime-local"] { width: 100%; max-width: 16rem; }
+.tcls input.tcls-number { width: 100%; max-width: 9rem; }
+.tcls-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tcls-row > .tcls-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tcls-about { white-space: pre-wrap; }
+.tcls-facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.9rem; color: var(--muted); }
+.tcls-facts > li { min-width: 0; }
+.tcls-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tcls-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tcls-ask > p { margin: 0; }
+.tcls-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+.tcls-set > * { margin: 0; min-width: 0; }
+.tcls-form > .tcls-acts { margin-top: 0.35rem; }
+.tcls-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* The page of one class (/teach/[courseId]/cohorts/[cohortId]): who is in it
+   and how far each has got. Nothing in it is wider than the window, with a
+   learner's name or a class's name that has no place to break. */
+.tros-page > h1, .tros-page > .lede, .tros-page > .eyebrow { overflow-wrap: anywhere; }
+.tros-page > .notice, .tros-page > .empty, .tros-page > .tros-copy { max-width: 48rem; overflow-wrap: anywhere; }
+.tros-page > .notice { margin: 1rem 0; }
+.tros-page > .tros-copy { font-size: 0.9rem; }
+.tros-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; align-items: center; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+.tros-facts > li { min-width: 0; }
+.tros-page .badge { max-width: 100%; white-space: normal; flex: none; }
+.tros-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.75rem 1.5rem; max-width: 48rem; margin: 1.5rem 0 0; overflow-wrap: anywhere; }
+.tros-stats > div { display: flex; flex-direction: column-reverse; min-width: 0; }
+.tros-stats dt { font-size: 0.82rem; color: var(--muted); }
+.tros-stats dd { margin: 0; font-size: 1.6rem; font-weight: 700; color: var(--green-800); line-height: 1.2; }
+.tros-sheet { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; max-width: 48rem; margin: 1.25rem 0 0; overflow-wrap: anywhere; }
+.tros-sheet > p { margin: 0; min-width: 0; flex: 1 1 14rem; font-size: 0.9rem; }
+/* A finger finds the one thing to press here whatever font its words are drawn in. */
+.tros-sheet > .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tros-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tros-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tros-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tros-card p.muted { font-size: 0.85rem; }
+.tros-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tros-row > .tros-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tros-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* A teacher's live classes for one course (/teach/[courseId]/live): the room
+   schedule, the people a cancellation would reach, and a teacher-only
+   recording. The list and every form stay one column on a phone; names,
+   addresses and translated button text may break rather than widening it. */
+.tliv-page > h1, .tliv-page > .lede, .tliv-page > .eyebrow { overflow-wrap: anywhere; }
+.tliv-page > .notice, .tliv-page > .empty { max-width: 50rem; overflow-wrap: anywhere; }
+.tliv-page > .notice { margin-block: 0 1rem; }
+.tliv-receipt { border-inline-start-width: 4px; }
+.tliv-page .notice > p { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+.tliv-page .notice > :last-child { margin-block-end: 0; }
+.tliv-page > .tliv-section { margin-block: 1rem 0; max-width: 56rem; min-width: 0; }
+.tliv-section > h2:first-child { margin-block: 0 0.75rem; overflow-wrap: anywhere; }
+.tliv-page > .tliv-section > :last-child { margin-block-end: 0; }
+.tliv-form, .tliv-grid, .tliv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; max-width: 100%; }
+.tliv-form { max-width: 48rem; }
+.tliv-grid > *, .tliv-stack > * { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.tliv-grid > label, .tliv-stack > label { font-size: 0.88rem; font-weight: 600; }
+.tliv-grid input, .tliv-grid textarea, .tliv-stack input, .tliv-stack textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.tliv-grid input, .tliv-stack input { min-height: 2.75rem; }
+.tliv-grid textarea, .tliv-stack textarea { resize: vertical; }
+.tliv-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; }
+.tliv-fields > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; min-width: 0; }
+.tliv-fields label { font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+.tliv-number { max-width: 10rem !important; }
+.tliv-zone { direction: ltr; text-align: start; }
+.tliv-hint, .tliv-note { margin: 0; max-width: 72ch; overflow-wrap: anywhere; }
+.tliv-form > .notice { margin: 0; }
+.tliv-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; }
+.tliv-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.7rem 1rem;
+  min-width: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border-soft);
+  overflow-wrap: anywhere;
+}
+.tliv-item:first-child { border-top: 0; padding-top: 0; }
+.tliv-item-main { flex: 1 1 18rem; min-width: 0; max-width: 100%; }
+.tliv-item-main > * { min-width: 0; max-width: 100%; }
+.tliv-heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.65rem; min-width: 0; }
+.tliv-item-main h3 { flex: 1 1 10rem; min-width: 0; margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.tliv-status { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tliv-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.45rem; margin: 0.3rem 0 0; min-width: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
+.tliv-facts > * { min-width: 0; overflow-wrap: anywhere; }
+.tliv-written { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.45rem 0 0; }
+.tliv-cancelled { overflow-wrap: anywhere; }
+.tliv-actions { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-width: 0; max-width: 100%; }
+.tliv-page .btn, .tliv-inline-form .btn {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tliv-page .btn.tiny { min-height: 2.75rem; }
+.tliv-actions > a.btn, .tliv-actions > button.btn { flex: 0 1 auto; }
+
+/* --------------------------------------------------------------------------
+   Theme control, shared authentication frame and public institution entry
+   -------------------------------------------------------------------------- */
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: auto;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.theme-control:hover { border-color: var(--green-100); background: var(--green-50); color: var(--green-900); }
+.theme-control svg { display: block; flex: none; }
+.theme-control-state { max-width: 7rem; overflow-wrap: anywhere; }
+.google-auth-btn { display: flex; align-items: center; justify-content: center; gap: 0.65rem; }
+.google-auth-btn .google-mark { display: block; flex: none; }
+
+.auth-scene {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+  background: radial-gradient(ellipse at 50% 0%, var(--green-50), var(--bg) 72%);
+}
+.auth-shell {
+  max-width: 74rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(21rem, 0.92fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+.auth-story {
+  min-width: 0;
+  min-height: 34rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.4rem;
+  color: #fff;
+  background:
+    linear-gradient(145deg, rgba(5, 34, 20, 0.78), rgba(4, 24, 17, 0.76)),
+    url('/images/ayahspring-islamic-architecture.jpg') center / cover;
+  box-shadow: var(--shadow-md);
+}
+.auth-story-top { display: grid; gap: 1.5rem; }
+.auth-brand { display: inline-flex; align-items: center; gap: 0.7rem; width: fit-content; color: #fff; font-size: 1.1rem; font-weight: 750; letter-spacing: -0.015em; }
+.auth-brand:hover { color: #fff; text-decoration: none; }
+.auth-brand-mark { display: block; width: 2.2rem; height: 2.2rem; flex: none; color: #bce7c8; }
+.auth-story-tagline { max-width: 32ch; margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.35; }
+.auth-ayah { margin: 0; padding: clamp(1rem, 2.2vw, 1.6rem); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 1rem; background: rgba(5, 22, 14, 0.76); backdrop-filter: blur(6px); }
+.auth-ayah-label { color: #bde8ca; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.auth-ayah-arabic { margin: 0.9rem 0; color: #fff; font-family: var(--font-arabic); font-size: clamp(1.45rem, 2.1vw, 1.9rem); line-height: 1.9; text-align: center; }
+.auth-ayah-translation { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; line-height: 1.65; }
+.auth-ayah-source { display: inline-block; margin-top: 0.85rem; color: #c9eed2; font-size: 0.8rem; line-height: 1.5; }
+.auth-ayah-source:hover { color: #fff; }
+.auth-form-column { min-width: 0; }
+.auth-form-column > .narrow { width: 100%; max-width: 29rem; padding: 1rem 1.25rem; }
+
+.institution-prospect { max-width: none; }
+.institution-prospect-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr);
+  align-items: stretch;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  background: linear-gradient(135deg, var(--green-50), var(--surface) 74%);
+}
+.institution-prospect-copy { min-width: 0; align-self: center; }
+.institution-prospect-hero h1 { max-width: 15ch; font-family: var(--font-display); font-size: clamp(2.35rem, 4.5vw, 4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; }
+.institution-prospect-hero .lede { max-width: 42rem; margin-block: 1.15rem 1.5rem; line-height: 1.7; }
+.institution-prospect-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.institution-prospect-actions .btn { display: inline-flex; align-items: center; justify-content: center; width: auto; max-width: 100%; min-height: 2.8rem; margin: 0; white-space: normal; }
+.institution-prospect-aside {
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  color: #fff;
+  background:
+    linear-gradient(160deg, rgba(5, 36, 21, 0.24), rgba(4, 25, 17, 0.88)),
+    url('/images/ayahspring-islamic-architecture.jpg') center / cover;
+}
+.institution-prospect-aside p { max-width: 18ch; margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.25; }
+.institution-prospect-aside .muted { color: rgba(255, 255, 255, 0.86); font-size: 0.86rem; }
+.institution-prospect-mark { align-self: flex-start; margin-bottom: auto; color: #c9e8cf; font-size: 3.8rem; line-height: 1; }
+.institution-prospect-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+.institution-prospect-card { min-width: 0; padding: clamp(1.15rem, 2.4vw, 1.75rem); box-shadow: none; }
+.institution-prospect-number { color: var(--green-600); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.15em; }
+.institution-prospect-card h2 { margin: 0.65rem 0 0.55rem; }
+.institution-prospect-card p { margin: 0; color: var(--text-soft); }
+.institution-prospect-next { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+.institution-prospect-next h2 { max-width: 24ch; margin: 0; }
+.institution-prospect-next p { max-width: 72ch; }
+.institution-prospect-next p:last-child { margin-bottom: 0; }
+
+@media (min-width: 48rem) {
+  .institution-prospect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 53.99rem) {
+  .auth-shell { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .auth-form-column { order: 1; }
+  .auth-story { order: 2; min-height: auto; gap: 1.2rem; }
+  .auth-story-top { gap: 0.9rem; }
+  .auth-story-tagline { font-size: 1.2rem; }
+  .auth-ayah-arabic { font-size: 1.4rem; }
+  .institution-prospect-hero { grid-template-columns: minmax(0, 1fr); }
+  .institution-prospect-aside { min-height: 16rem; }
+  .institution-prospect-next { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}
+@media (max-width: 34rem) {
+  .institution-prospect-actions { align-items: stretch; flex-direction: column; }
+  .institution-prospect-actions .btn { width: 100%; }
+}
+
+/* High contrast remains coherent when the chosen palette is dark. */
+html[data-contrast='high'][data-theme='dark'] {
+  --bg: #000000;
+  --surface: #090d0a;
+  --surface-2: #111a14;
+  --border: #a8b9ac;
+  --border-soft: #73897a;
+  --text: #ffffff;
+  --text-soft: #f1f5f2;
+  --muted: #e0e9e2;
+  --green-900: #ffffff;
+  --green-800: #dbffe3;
+  --green-700: #8ceaae;
+  --green-600: #78d79a;
+  --green-100: #345841;
+  --green-50: #15251b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-contrast='high'] {
+    --bg: #000000;
+    --surface: #090d0a;
+    --surface-2: #111a14;
+    --border: #a8b9ac;
+    --border-soft: #73897a;
+    --text: #ffffff;
+    --text-soft: #f1f5f2;
+    --muted: #e0e9e2;
+    --green-900: #ffffff;
+    --green-800: #dbffe3;
+    --green-700: #8ceaae;
+    --green-600: #78d79a;
+    --green-100: #345841;
+    --green-50: #15251b;
+  }
+}
+
+.tliv-actions > a.btn { min-width: 0; }
+.tliv-inline-form {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.tliv-stack { gap: 0.55rem; }
+.tliv-stack > h3 { font-size: 1rem; }
+.tliv-stack > .notice { margin: 0; }
+.tliv-stack > .muted { font-size: 0.85rem; }
+.tliv-check { display: flex; align-items: flex-start; gap: 0.55rem; min-width: 0; font-weight: 400 !important; }
+.tliv-check > input[type="checkbox"] { width: auto; min-height: auto; flex: none; margin-block-start: 0.2rem; }
+.tliv-recording-control { display: grid; gap: 0.55rem; min-width: 0; max-width: 100%; }
+.tliv-result { min-width: 0; max-width: 100%; padding-inline-start: 0.65rem; border-inline-start: 3px solid var(--green-600); overflow-wrap: anywhere; }
+.tliv-result > p { margin: 0.15rem 0; }
+.tliv-recording-badge { display: inline-flex; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tliv-foot { margin-block: 1.5rem 0; overflow-wrap: anywhere; }
+.tliv-page :is(input, textarea, button, a) { min-width: 0; }
+.tliv-page input[type="date"], .tliv-page input[type="time"] { width: 100%; max-width: 100%; }
+.tliv-item:has([data-tliv-form]) > .tliv-actions { flex-basis: 100%; }
+@media (min-width: 42rem) {
+  .tliv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tliv-item:not(:has([data-tliv-form])) { flex-wrap: nowrap; justify-content: space-between; }
+  .tliv-item:not(:has([data-tliv-form])) > .tliv-actions { flex: 0 1 auto; justify-content: flex-end; }
+  .tliv-item:has([data-tliv-form]) > .tliv-item-main { flex: 1 1 100%; }
+}
+
+/* A teacher's assignments for one course (/teach/[courseId]/assignments):
+   nothing in it is wider than the window, with a title, a file's name or a
+   learner's writing that has no place to break. */
+.tasg-page > h1, .tasg-page > .lede, .tasg-page > .eyebrow { overflow-wrap: anywhere; }
+.tasg-page > .notice { max-width: 48rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.tasg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.tasg > * { margin: 0; min-width: 0; }
+.tasg-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tasg-card > * { margin: 0; min-width: 0; max-width: 100%; }
+.tasg-card label { margin: 0; font-size: 0.85rem; }
+.tasg-card p.muted { font-size: 0.85rem; margin: 0; }
+.tasg-card h4, .tasg-card h5 { margin: 0; font-size: 0.95rem; }
+.tasg .btn { width: auto; max-width: 100%; margin-top: 0; white-space: normal; }
+/* A finger finds a button whatever font its words are drawn in. */
+.tasg .btn { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tasg .badge { max-width: 100%; white-space: normal; flex: none; }
+.tasg input, .tasg select, .tasg textarea { max-width: 100%; min-width: 0; }
+.tasg input, .tasg select { min-height: 2.75rem; }
+.tasg input[type="datetime-local"] { width: 100%; max-width: 16rem; }
+.tasg input.tasg-number { width: 100%; max-width: 9rem; }
+/* A tick and its words are one thing to press, as high as a finger. */
+.tasg label.tasg-tick { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 0.95rem; cursor: pointer; }
+.tasg label.tasg-tick > input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margin: 0; }
+.tasg label.tasg-tick > span { min-width: 0; }
+.tasg-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; justify-content: space-between; min-width: 0; }
+.tasg-row > .tasg-name { flex: 1 1 10rem; min-width: 0; margin: 0; }
+.tasg-text { white-space: pre-wrap; margin: 0; }
+.tasg-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.9rem; color: var(--muted); }
+.tasg-facts > li { min-width: 0; }
+.tasg-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.tasg-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tasg-ask > p { margin: 0; }
+.tasg-set, .tasg-works, .tasg-work, .tasg-earlier, .tasg-files { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.tasg-set > *, .tasg-works > *, .tasg-work > *, .tasg-earlier > *, .tasg-files > * { margin: 0; min-width: 0; }
+.tasg-set, .tasg-works { border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+.tasg-work { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.6rem 0.75rem; }
+.tasg-work > .tasg-set { border-top: 0; padding-top: 0; }
+.tasg-earlier-one { border-inline-start: 3px solid var(--border); padding-inline-start: 0.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.tasg-earlier-one > * { margin: 0; min-width: 0; }
+.tasg-earlier-one ul:not(.tasg-facts) { margin: 0; padding-inline-start: 1.1rem; }
+.tasg-earlier-one a, .tasg-files a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 0; max-width: 100%; }
+.tasg-earlier-one a > *, .tasg-files a > * { min-width: 0; }
+.tasg-files > ul { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.tasg-files > ul > li { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: center; min-width: 0; font-size: 0.9rem; }
+.tasg-files > ul > li > * { min-width: 0; }
+.tasg-form > .tasg-acts { margin-top: 0.35rem; }
+.tasg-foot { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+/* The teacher's dashboard (`/teach`), in the reader's language since
+   2026-11-28. A badge is one line everywhere else; here it may wrap, because
+   the Turkish for "Retired" is two words that are wider than a card on a
+   320-pixel phone at the largest text, and pushed the page sideways
+   (`scripts/teach-route-smoke.mjs` draws every language at that width and
+   fails without this). Everything a teacher types is inside a card, and a
+   card already breaks a word longer than itself. The links to the other
+   teaching screens are one to a line: they used to share a line, parted by
+   dots, which no longer reads once a sentence is a line long. */
+.teach-page .badge { max-width: 100%; white-space: normal; }
+.teach-page .teach-actions { margin-block-start: 1.5rem; }
+.teach-page .teach-links { margin-block-start: 1.5rem; }
+.teach-page .teach-links > p { margin-block: 0 0.6rem; }

@@ -1,0 +1,21 @@
+{
+  "name": "ayahspring-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AyahSpring — Islamic e-learning platform.",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.11",
+    "esbuild": "0.25.12",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "26.1.0",
+    "pg": "^8.16.3"
+  },
+  "workspaces": [
+    "web",
+    "packages/learning-core"
+  ],
+  "overrides": {
+    "terser": "5.51.3"
+  }
+}

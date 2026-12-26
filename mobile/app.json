@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "AyahSpring",
+    "slug": "ayahspring",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ayahspring",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/app-icon.png",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#f4f8f5"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

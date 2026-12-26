@@ -1,0 +1,833 @@
+name: Responsive browser smoke
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: responsive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser driver
+        run: npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright-core@1.58.2
+      - name: Check wide and narrow viewports in English and Arabic
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          node scripts/responsive-smoke.mjs
+      - name: Check audio resume in competing tabs with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/media-resume-browser-smoke.mjs > "$RUNNER_TEMP/media-resume-browser.log" 2>&1; then
+            cat "$RUNNER_TEMP/media-resume-browser.log"
+          else
+            cat "$RUNNER_TEMP/media-resume-browser.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Media resume browser test::${s}`)' "$RUNNER_TEMP/media-resume-browser.log"
+            exit 1
+          fi
+      - name: Check populated catalogue layouts and search with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          node scripts/catalogue-route-smoke.mjs
+      - name: Check learner dashboard layouts with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/learner-dashboard-route-smoke.mjs > "$RUNNER_TEMP/learner-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/learner-responsive.log"
+          else
+            cat "$RUNNER_TEMP/learner-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Learner responsive test::${s}`)' "$RUNNER_TEMP/learner-responsive.log"
+            exit 1
+          fi
+      - name: Check the account page and its profile form with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/account-route-smoke.mjs > "$RUNNER_TEMP/account-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/account-responsive.log"
+          else
+            cat "$RUNNER_TEMP/account-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Account responsive test::${s}`)' "$RUNNER_TEMP/account-responsive.log"
+            exit 1
+          fi
+      - name: Check the family pages and their three forms with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/family-route-smoke.mjs > "$RUNNER_TEMP/family-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/family-responsive.log"
+          else
+            cat "$RUNNER_TEMP/family-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Family responsive test::${s}`)' "$RUNNER_TEMP/family-responsive.log"
+            exit 1
+          fi
+
+      - name: Check the buy page and its form with synthetic data and a synthetic provider
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/buy-route-smoke.mjs > "$RUNNER_TEMP/buy-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/buy-responsive.log"
+          else
+            cat "$RUNNER_TEMP/buy-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Buy responsive test::${s}`)' "$RUNNER_TEMP/buy-responsive.log"
+            exit 1
+          fi
+      - name: Check the closing-account page and its form with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/close-route-smoke.mjs > "$RUNNER_TEMP/close-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/close-responsive.log"
+          else
+            cat "$RUNNER_TEMP/close-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Closing-account responsive test::${s}`)' "$RUNNER_TEMP/close-responsive.log"
+            exit 1
+          fi
+      - name: Check the help page, one request and their forms with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/support-route-smoke.mjs > "$RUNNER_TEMP/support-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/support-responsive.log"
+          else
+            cat "$RUNNER_TEMP/support-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Support responsive test::${s}`)' "$RUNNER_TEMP/support-responsive.log"
+            exit 1
+          fi
+      - name: Check the ask page, its box and a teacher's public page with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/ask-teacher-route-smoke.mjs > "$RUNNER_TEMP/ask-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/ask-responsive.log"
+          else
+            cat "$RUNNER_TEMP/ask-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Ask and teacher responsive test::${s}`)' "$RUNNER_TEMP/ask-responsive.log"
+            exit 1
+          fi
+      - name: Check a board member's page and its vote with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/panel-route-smoke.mjs > "$RUNNER_TEMP/panel-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/panel-responsive.log"
+          else
+            cat "$RUNNER_TEMP/panel-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Panel responsive test::${s}`)' "$RUNNER_TEMP/panel-responsive.log"
+            exit 1
+          fi
+      - name: Check the staff console with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-route-smoke.mjs > "$RUNNER_TEMP/admin-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Staff console responsive test::${s}`)' "$RUNNER_TEMP/admin-responsive.log"
+            exit 1
+          fi
+      - name: Check the finance dispute form at responsive widths with a synthetic lost case
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+          EDGE_SWEEP_STAFF: '1'
+          EDGE_SWEEP_WIDTHS: '320,375,768,1024,1440'
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          node scripts/edge-sweep.mjs /admin/disputes
+      - name: Check the review queue and a reviewer's register with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/review-route-smoke.mjs > "$RUNNER_TEMP/review-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/review-responsive.log"
+          else
+            cat "$RUNNER_TEMP/review-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Review register responsive test::${s}`)' "$RUNNER_TEMP/review-responsive.log"
+            exit 1
+          fi
+      - name: Check one review assignment, its decision and standing aside with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/review-assignment-smoke.mjs > "$RUNNER_TEMP/assignment-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/assignment-responsive.log"
+          else
+            cat "$RUNNER_TEMP/assignment-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Review assignment responsive test::${s}`)' "$RUNNER_TEMP/assignment-responsive.log"
+            exit 1
+          fi
+      - name: Check the export pages, their buttons and the print stylesheet with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/export-route-smoke.mjs > "$RUNNER_TEMP/export-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/export-responsive.log"
+          else
+            cat "$RUNNER_TEMP/export-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Export responsive test::${s}`)' "$RUNNER_TEMP/export-responsive.log"
+            exit 1
+          fi
+      - name: Check the reading settings, the skip link and a browser that keeps no cookie
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/reading-route-smoke.mjs > "$RUNNER_TEMP/reading-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/reading-responsive.log"
+          else
+            cat "$RUNNER_TEMP/reading-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Reading settings responsive test::${s}`)' "$RUNNER_TEMP/reading-responsive.log"
+            exit 1
+          fi
+      - name: Check putting a copy back, a wrong file, the check before the write and a write nobody answered
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/restore-route-smoke.mjs > "$RUNNER_TEMP/restore-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/restore-responsive.log"
+          else
+            cat "$RUNNER_TEMP/restore-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Restore responsive test::${s}`)' "$RUNNER_TEMP/restore-responsive.log"
+            exit 1
+          fi
+      - name: Check the phone number card, mistakes named before a request, digits of another script and a change nobody answered
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/phone-route-smoke.mjs > "$RUNNER_TEMP/phone-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/phone-responsive.log"
+          else
+            cat "$RUNNER_TEMP/phone-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Phone card responsive test::${s}`)' "$RUNNER_TEMP/phone-responsive.log"
+            exit 1
+          fi
+      - name: Check the merge screen, a name typed letter for letter, refusals in the reader's language and a merge nobody answered
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/merge-route-smoke.mjs > "$RUNNER_TEMP/merge-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/merge-responsive.log"
+          else
+            cat "$RUNNER_TEMP/merge-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Merge screen responsive test::${s}`)' "$RUNNER_TEMP/merge-responsive.log"
+            exit 1
+          fi
+      - name: Check the sharing screens, refusals in the reader's language and an invitation nobody answered
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/sharing-route-smoke.mjs > "$RUNNER_TEMP/sharing-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/sharing-responsive.log"
+          else
+            cat "$RUNNER_TEMP/sharing-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Sharing screens responsive test::${s}`)' "$RUNNER_TEMP/sharing-responsive.log"
+            exit 1
+          fi
+      - name: Check the invitation screens, the link a friend is sent and a clipboard that says no
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/referral-route-smoke.mjs > "$RUNNER_TEMP/referral-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/referral-responsive.log"
+          else
+            cat "$RUNNER_TEMP/referral-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Invitation screens responsive test::${s}`)' "$RUNNER_TEMP/referral-responsive.log"
+            exit 1
+          fi
+      - name: Check the sponsored seats screen, amounts and what staff wrote in its own direction
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/sponsorship-route-smoke.mjs > "$RUNNER_TEMP/sponsorship-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/sponsorship-responsive.log"
+          else
+            cat "$RUNNER_TEMP/sponsorship-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Sponsored seats responsive test::${s}`)' "$RUNNER_TEMP/sponsorship-responsive.log"
+            exit 1
+          fi
+  # The second half of the checks above, in a job of its own since 2026-11-27.
+  # As one job they took 23 minutes 27 seconds of the 25 allowed; one more
+  # check and an ordinary slow runner used the rest, and the job was stopped
+  # with its last two checks not run. Nothing depends on the order across the
+  # two halves: each check starts its own server and its own synthetic data.
+  responsive-payments-and-lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser driver
+        run: npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright-core@1.58.2
+      - name: Check the sponsors' pool and the asking page in five languages, and what each form says
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/sponsor-pool-route-smoke.mjs > "$RUNNER_TEMP/sponsor-pool-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/sponsor-pool-responsive.log"
+          else
+            cat "$RUNNER_TEMP/sponsor-pool-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Sponsors pool responsive test::${s}`)' "$RUNNER_TEMP/sponsor-pool-responsive.log"
+            exit 1
+          fi
+      - name: Check my orders in five languages with every form open, and what each form says
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/orders-route-smoke.mjs > "$RUNNER_TEMP/orders-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/orders-responsive.log"
+          else
+            cat "$RUNNER_TEMP/orders-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=My orders responsive test::${s}`)' "$RUNNER_TEMP/orders-responsive.log"
+            exit 1
+          fi
+      - name: Check the statement of what was paid in five languages on a phone, and that unread is said
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/billing-route-smoke.mjs > "$RUNNER_TEMP/billing-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/billing-responsive.log"
+          else
+            cat "$RUNNER_TEMP/billing-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Statement responsive test::${s}`)' "$RUNNER_TEMP/billing-responsive.log"
+            exit 1
+          fi
+      - name: Check the receipt in five languages on a phone, that it prints without the site around it, and that unread is said
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/receipt-route-smoke.mjs > "$RUNNER_TEMP/receipt-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/receipt-responsive.log"
+          else
+            cat "$RUNNER_TEMP/receipt-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Receipt responsive test::${s}`)' "$RUNNER_TEMP/receipt-responsive.log"
+            exit 1
+          fi
+      - name: Check notifications in five languages on a phone, that a switch moves only when the database says so, and that unread is said
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/notifications-route-smoke.mjs > "$RUNNER_TEMP/notifications-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/notifications-responsive.log"
+          else
+            cat "$RUNNER_TEMP/notifications-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Notifications responsive test::${s}`)' "$RUNNER_TEMP/notifications-responsive.log"
+            exit 1
+          fi
+      - name: Check the plans list in three languages at three widths, and that the form that pays for a plan offers one press
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/plans-route-smoke.mjs > "$RUNNER_TEMP/plans-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/plans-responsive.log"
+          else
+            cat "$RUNNER_TEMP/plans-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Plans responsive test::${s}`)' "$RUNNER_TEMP/plans-responsive.log"
+            exit 1
+          fi
+      - name: Check the page an account's plans are kept on in three languages at three widths, and that its two forms each send one request
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/subscriptions-route-smoke.mjs > "$RUNNER_TEMP/subscriptions-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/subscriptions-responsive.log"
+          else
+            cat "$RUNNER_TEMP/subscriptions-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Subscriptions responsive test::${s}`)' "$RUNNER_TEMP/subscriptions-responsive.log"
+            exit 1
+          fi
+      - name: Check the policy register and one policy in three languages at three widths, and that the agreement button sends one request with the version shown
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/policies-route-smoke.mjs > "$RUNNER_TEMP/policies-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/policies-responsive.log"
+          else
+            cat "$RUNNER_TEMP/policies-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Policies responsive test::${s}`)' "$RUNNER_TEMP/policies-responsive.log"
+            exit 1
+          fi
+      - name: Check the institution page in three languages, and that joining and leaving are refused in the reader's own
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/institution-route-smoke.mjs > "$RUNNER_TEMP/institution-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/institution-responsive.log"
+          else
+            cat "$RUNNER_TEMP/institution-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Institution responsive test::${s}`)' "$RUNNER_TEMP/institution-responsive.log"
+            exit 1
+          fi
+      - name: Check the page for a school's code in three languages, and that a code is refused in the reader's own
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/seats-route-smoke.mjs > "$RUNNER_TEMP/seats-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/seats-responsive.log"
+          else
+            cat "$RUNNER_TEMP/seats-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=School codes responsive test::${s}`)' "$RUNNER_TEMP/seats-responsive.log"
+            exit 1
+          fi
+      - name: Check the staff page for scholarly panels in four languages, and that every control says a refusal in the reader's own
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-panels-route-smoke.mjs > "$RUNNER_TEMP/admin-panels-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-panels-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-panels-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Scholarly panels staff page responsive test::${s}`)' "$RUNNER_TEMP/admin-panels-responsive.log"
+            exit 1
+          fi
+      - name: Check the staff page for the reviewer register in four languages, and that every control says a refusal in the reader's own
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-reviewers-route-smoke.mjs > "$RUNNER_TEMP/admin-reviewers-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-reviewers-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-reviewers-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Reviewer register staff page responsive test::${s}`)' "$RUNNER_TEMP/admin-reviewers-responsive.log"
+            exit 1
+          fi
+      - name: Check the page that asks to teach in three languages, and that a mistake is said under its own box
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-apply-route-smoke.mjs > "$RUNNER_TEMP/teach-apply-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-apply-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-apply-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teaching application responsive test::${s}`)' "$RUNNER_TEMP/teach-apply-responsive.log"
+            exit 1
+          fi
+      - name: Check the teacher's dashboard and the new-course form with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-route-smoke.mjs > "$RUNNER_TEMP/teach-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher dashboard responsive test::${s}`)' "$RUNNER_TEMP/teach-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's earnings and the form that asks to be paid with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-money-route-smoke.mjs > "$RUNNER_TEMP/teach-money-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-money-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-money-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher money responsive test::${s}`)' "$RUNNER_TEMP/teach-money-responsive.log"
+            exit 1
+          fi
+      - name: Check finance's payout desk, its three forms and the refund hold with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/admin-payouts-route-smoke.mjs > "$RUNNER_TEMP/admin-payouts-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/admin-payouts-responsive.log"
+          else
+            cat "$RUNNER_TEMP/admin-payouts-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Payout desk responsive test::${s}`)' "$RUNNER_TEMP/admin-payouts-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's course page and its five small forms with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-course-route-smoke.mjs > "$RUNNER_TEMP/teach-course-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-course-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-course-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher course page responsive test::${s}`)' "$RUNNER_TEMP/teach-course-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's curriculum builder on a phone with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-curriculum-route-smoke.mjs > "$RUNNER_TEMP/teach-curriculum-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-curriculum-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-curriculum-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher curriculum builder responsive test::${s}`)' "$RUNNER_TEMP/teach-curriculum-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's dated classes on a phone with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-classes-route-smoke.mjs > "$RUNNER_TEMP/teach-classes-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-classes-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-classes-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher dated classes responsive test::${s}`)' "$RUNNER_TEMP/teach-classes-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's page of one class on a phone with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-roster-route-smoke.mjs > "$RUNNER_TEMP/teach-roster-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-roster-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-roster-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher page of one class responsive test::${s}`)' "$RUNNER_TEMP/teach-roster-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's assignments on a phone with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-assignments-route-smoke.mjs > "$RUNNER_TEMP/teach-assignments-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-assignments-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-assignments-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher assignments responsive test::${s}`)' "$RUNNER_TEMP/teach-assignments-responsive.log"
+            exit 1
+          fi
+      - name: Check a teacher's live classes, cancellation and private recordings on a phone
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/teach-live-route-smoke.mjs > "$RUNNER_TEMP/teach-live-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/teach-live-responsive.log"
+          else
+            cat "$RUNNER_TEMP/teach-live-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Teacher live responsive test::${s}`)' "$RUNNER_TEMP/teach-live-responsive.log"
+            exit 1
+          fi
+      - name: Check the two discussion boards in three languages, and that a post is written, taken back and reported
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/boards-route-smoke.mjs > "$RUNNER_TEMP/boards-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/boards-responsive.log"
+          else
+            cat "$RUNNER_TEMP/boards-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Discussion boards responsive test::${s}`)' "$RUNNER_TEMP/boards-responsive.log"
+            exit 1
+          fi
+      - name: Check the Translate button and the staff page for teachers in three languages, and that a translation is shown under the original
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/translate-route-smoke.mjs > "$RUNNER_TEMP/translate-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/translate-responsive.log"
+          else
+            cat "$RUNNER_TEMP/translate-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Translate button and staff teachers page::${s}`)' "$RUNNER_TEMP/translate-responsive.log"
+            exit 1
+          fi
+      - name: Check the page that pays a pledge, in four languages, and that its form offers one press
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/pawapay-route-smoke.mjs > "$RUNNER_TEMP/pledge-pay-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/pledge-pay-responsive.log"
+          else
+            cat "$RUNNER_TEMP/pledge-pay-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Pledge payment responsive test::${s}`)' "$RUNNER_TEMP/pledge-pay-responsive.log"
+            exit 1
+          fi
+      - name: Check lesson and video layout with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/lesson-route-smoke.mjs > "$RUNNER_TEMP/lesson-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/lesson-responsive.log"
+          else
+            cat "$RUNNER_TEMP/lesson-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Lesson responsive test::${s}`)' "$RUNNER_TEMP/lesson-responsive.log"
+            exit 1
+          fi
+      - name: Check enrolled course layout with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/course-workspace-route-smoke.mjs > "$RUNNER_TEMP/course-responsive.log" 2>&1; then
+            cat "$RUNNER_TEMP/course-responsive.log"
+          else
+            cat "$RUNNER_TEMP/course-responsive.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Course responsive test::${s}`)' "$RUNNER_TEMP/course-responsive.log"
+            exit 1
+          fi
+  # The companion tools in their own job: a real browser's zone, location
+  # prompt, storage and clock, in four languages. Kept apart from the job above
+  # so neither spends the other's ten minutes, and so the screenshots are kept
+  # whether or not an assertion failed.
+  companion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser driver
+        run: npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright-core@1.58.2
+      - name: Install fonts for Arabic, Tamil, Burmese and Thaana so measured widths are real glyphs
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-core
+          fc-list | grep -ci -E 'myanmar|arabic|tamil|thaana'
+      - name: Prayer times, Hijri date and counter in Chromium with synthetic data
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+          RESPONSIVE_SCREENSHOTS: ${{ runner.temp }}/companion-screenshots
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/companion-browser-smoke.mjs > "$RUNNER_TEMP/companion-browser.log" 2>&1; then
+            cat "$RUNNER_TEMP/companion-browser.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").split("\n").filter(l=>/^(Manual entry|Device location|After-midnight|Layout|Hijri [a-z]+:|Held for review|Withheld)/.test(l)).map(l=>l.slice(0,400)).join("\n").replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::notice title=Companion browser test::${s}`)' "$RUNNER_TEMP/companion-browser.log"
+          else
+            cat "$RUNNER_TEMP/companion-browser.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Companion browser test::${s}`)' "$RUNNER_TEMP/companion-browser.log"
+            exit 1
+          fi
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: companion-screenshots
+          path: ${{ runner.temp }}/companion-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+  # Every static route at a phone's width and a desk's: no sideways scroll and
+  # nothing touching the edge of the screen. Its own job because it compiles
+  # every page in `next dev`, which is slow and unrelated to the checks above.
+  edges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser driver
+        run: npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright-core@1.58.2
+      - name: Sweep every static route for sideways scroll and edge-touching content
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/edge-sweep.mjs > "$RUNNER_TEMP/edge-sweep.log" 2>&1; then
+            cat "$RUNNER_TEMP/edge-sweep.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").pop().replaceAll("%","%25");console.log(`::notice title=Edge sweep::${s}`)' "$RUNNER_TEMP/edge-sweep.log"
+          else
+            cat "$RUNNER_TEMP/edge-sweep.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Edge sweep::${s}`)' "$RUNNER_TEMP/edge-sweep.log"
+            exit 1
+          fi
+      - name: Compare numbers and dates written by the server and by the browser in fifty-one languages
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          node scripts/number-date-browser-check.mjs
+  # Six pages that had been built and never drawn: the progress record, the
+  # certificate shelf, the handover at eighteen, guardian consent, certificate
+  # verification and the connections page. Chrome first, as everything above;
+  # then Firefox and WebKit, which nothing above uses. The two are separate
+  # steps so that a browser that will not install is told apart from a page
+  # that will not draw.
+  drawn:
+    # Not ubuntu-latest: that is Ubuntu 26.04 now, and this Playwright (1.58.2)
+    # answers "does not support firefox on ubuntu26.04-x64" there.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install isolated browser driver
+        run: npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright-core@1.58.2
+      - name: Draw six pages empty and with something to show, in Chrome
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+        run: |
+          set -euo pipefail
+          export RESPONSIVE_CHROME="$(command -v google-chrome || command -v chromium)"
+          if node scripts/drawn-pages-smoke.mjs > "$RUNNER_TEMP/drawn-chrome.log" 2>&1; then
+            tail -n 1 "$RUNNER_TEMP/drawn-chrome.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").pop().replaceAll("%","%25");console.log(`::notice title=Drawn pages in Chrome::${s}`)' "$RUNNER_TEMP/drawn-chrome.log"
+          else
+            cat "$RUNNER_TEMP/drawn-chrome.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Drawn pages in Chrome::${s}`)' "$RUNNER_TEMP/drawn-chrome.log"
+            exit 1
+          fi
+      - name: Install Firefox and WebKit as Playwright builds them
+        run: |
+          set -euo pipefail
+          cli="$RUNNER_TEMP/responsive/node_modules/playwright-core/cli.js"
+          # The browsers, then the system libraries they need. Two commands and
+          # one log, so a failure says which of the two it was.
+          if { node "$cli" install firefox webkit && sudo env "PATH=$PATH" node "$cli" install-deps firefox webkit; } > "$RUNNER_TEMP/browsers.log" 2>&1; then
+            tail -n 3 "$RUNNER_TEMP/browsers.log"
+          else
+            cat "$RUNNER_TEMP/browsers.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-3000).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Installing Firefox and WebKit::${s}`)' "$RUNNER_TEMP/browsers.log"
+            exit 1
+          fi
+      - name: Draw the same six pages in Firefox
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+          RESPONSIVE_BROWSER: firefox
+        run: |
+          set -euo pipefail
+          if node scripts/drawn-pages-smoke.mjs > "$RUNNER_TEMP/drawn-firefox.log" 2>&1; then
+            tail -n 1 "$RUNNER_TEMP/drawn-firefox.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").pop().replaceAll("%","%25");console.log(`::notice title=Drawn pages in Firefox::${s}`)' "$RUNNER_TEMP/drawn-firefox.log"
+          else
+            cat "$RUNNER_TEMP/drawn-firefox.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Drawn pages in Firefox::${s}`)' "$RUNNER_TEMP/drawn-firefox.log"
+            exit 1
+          fi
+      - name: Draw the same six pages in WebKit
+        if: ${{ !cancelled() }}
+        env:
+          RESPONSIVE_PLAYWRIGHT: ${{ runner.temp }}/responsive/node_modules/playwright-core/index.mjs
+          RESPONSIVE_BROWSER: webkit
+        run: |
+          set -euo pipefail
+          if node scripts/drawn-pages-smoke.mjs > "$RUNNER_TEMP/drawn-webkit.log" 2>&1; then
+            tail -n 1 "$RUNNER_TEMP/drawn-webkit.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").pop().replaceAll("%","%25");console.log(`::notice title=Drawn pages in WebKit::${s}`)' "$RUNNER_TEMP/drawn-webkit.log"
+          else
+            cat "$RUNNER_TEMP/drawn-webkit.log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Drawn pages in WebKit::${s}`)' "$RUNNER_TEMP/drawn-webkit.log"
+            exit 1
+          fi

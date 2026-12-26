@@ -1,0 +1,53 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The desk an institution's administrators make and withdraw codes at, on
+ * `/institution/seats`: what a code is and what the school is shown, the
+ * counts of an order, making codes and the one time they are shown, the list
+ * of codes with what became of each, withdrawing one, how a school buys, and
+ * a sentence for each of the ten names `/api/institution` answers the two
+ * writes with.
+ *
+ * Written on 2026-11-28, in the same twenty-seven languages as the rest of
+ * the institution pages (`inst.`, `iadm.`). **Written by the people who
+ * built the site and read by no speaker.** Several of these sentences say
+ * what a school can rely on and what it cannot undo: that a code is shown
+ * once and cannot be read back or made again, that a withdrawn code is not
+ * replaced, that withdrawing a code that was used takes the course from the
+ * learner and keeps their work, that the school never sees who used a code,
+ * and that nothing on the page takes or returns money. A wrong one
+ * misdescribes a rule. Nothing here enforces one: the database decides,
+ * whatever the sentence says.
+ *
+ * Nothing is called a "seat". A school buys a number of codes, and every
+ * count is a count of codes, written as a name, a colon and `{count}` so
+ * that no language needs a plural form. `{count}`, `{number}`, `{min}` and
+ * `{max}` arrive in the reader's digits; `{day}` is written by `formatDay`
+ * and `{when}` by `formatDateTime`, in UTC. The page drops the invoice's
+ * reference into `{reference}`, reading whichever way it was typed, and the
+ * last four characters of a code into `{tail}` and the address to write to
+ * into `{address}`, both marked as reading left to right.
+ *
+ * "Code", "school", "institution", "learner", "course", "withdraw" and
+ * "staff" are said as `inst.` says them in each language, "fingerprint" as
+ * `iadm.kBody` says it, and "order" and "invoice" as `receipt.record` does
+ * where it has them. "Used", "Withdrawn" and "Made" are written again here
+ * rather than copied from another status, because in several languages they
+ * agree with "code". French puts a no-break space before `:`, `;` and `?`.
+ * Uzbek writes oʻ and gʻ with U+02BB and the tutuq with U+02BC. Thai has no
+ * full stops.
+ *
+ * Five sentences are copies, letter for letter, of what older parts say:
+ * "Version {number}" (`panel.version`), "Cancel" (`action.cancel`), and
+ * three ways of not being done (`iadm.eSignedOut`, `iadm.eNotAdmin`,
+ * `iadm.eRefused`). They are copied rather than borrowed so that this part
+ * is whole on its own.
+ *
+ * Not here: a course's title, an invoice's reference, the note staff wrote
+ * beside an order and the reason an administrator typed are what somebody
+ * typed, in whatever language they typed it.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/seat.txt`.
+ */

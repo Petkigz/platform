@@ -1,0 +1,2943 @@
+### ar
+الإدارة
+المؤسسات
+مدرسة شرعية أو مدرسة أو مسجد أو منظمة لها صفحة خاصة بها. يحدّد مسؤولوها مظهرها ويطالبون بنطاقها ويقرؤون أعداد أهلها. ولا يستطيعون فعل شيء ممّا يفعله دور من أدوار فريق العمل.
+ما ليست عليه المؤسسة
+ليست وسيلة لرؤية المتعلّمين: ما تقرؤه المؤسسة أعداد، بلا اسم وبلا رقم متعلّم. وليست صفحة دفع: تدفع المدرسة خارج هذا الموقع، وما اشترته يُدوَّن في هذه الصفحة.
+تثبت المؤسسة أنها تتحكّم في نطاق، وبعدها يجوز لحساب عنوانه على ذلك النطاق أن يطلب الانضمام. تسجيل الدخول بحساب المدرسة نفسها غير موصول، ولا تعرضه أي صفحة.
+تعذّرت قراءة قائمة المؤسسات. لم يتغيّر شيء. افتح هذه الصفحة من جديد.
+فتح مؤسسة وتغيير مسؤوليها وتسجيل طلب من عمل المالك. أمّا التحقق من نطاق فهو من عملك أيضًا.
+فتح مؤسسة
+يستطيع المسؤول الأول أن يحدّد مظهر المؤسسة ويطالب بنطاقها وينشئ مفاتيح لأنظمتها. ولا يستطيع أي مسؤول في مؤسسة أن ينشر دورة أو يعيّن معلّمًا أو يرى اسم متعلّم.
+الاسم المختصر
+حروف لاتينية صغيرة وأرقام وشرطات، من {min} إلى {max}. به تُميَّز المؤسسة في القوائم، ولا تستطيع هذه الصفحة تغييره بعد ذلك.
+الاسم
+النوع
+مدرسة شرعية
+مدرسة
+مسجد
+منظمة
+عنوان البريد الإلكتروني للمسؤول الأول
+يجب أن يكون الحساب موجودًا من قبل. سيجد المؤسسة أمامه حين يفتح هذا الموقع في المرة القادمة.
+لماذا تُفتح؟
+يُحفظ في سجلّ ما قرّره فريق العمل.
+افتحها
+فُتحت. يستطيع مسؤولها إعدادها الآن.
+نطاقات بانتظار التحقق
+يقول مسؤول إن المؤسسة تتحكّم في نطاق، وقد أُعطي سجلًّا لينشره هناك. ابحث عن السجل بنفسك، ثم اكتب ما وجدته. لا ينضم أحد عن طريق نطاق حتى يتحقق منه أحد هنا.
+لا نطاق ينتظر.
+المطالِب به: {institution}
+تاريخ المطالبة: {date}
+سجل TXT الذي تبحث عنه في النطاق:
+ماذا وجدت؟
+يُحفظ مع المطالبة، ويُعرض على مسؤولي المؤسسة.
+إنه موجود. اسمح لهم بالانضمام.
+ليس موجودًا. ارفض المطالبة.
+سُجّل أنه تم التحقق. يجوز الآن للحسابات على ذلك النطاق أن تطلب الانضمام.
+رُفضت المطالبة، وما كتبته محفوظ معها.
+كل المؤسسات
+لم تُفتح أي مؤسسة بعد.
+الأعضاء: {count}
+المسؤولون: {count}
+نطاقات تم التحقق منها: {count}
+نطاقات تنتظر: {count}
+موقوفة
+مؤرشفة
+تغيير مسؤول
+يجب أن يكون الحساب عضوًا في هذه المؤسسة من قبل.
+عنوان البريد الإلكتروني للعضو
+لماذا؟
+اجعله مسؤولًا
+اجعله عضوًا فقط
+صار ذلك الحساب مسؤولًا في هذه المؤسسة.
+صار ذلك الحساب عضوًا فقط.
+ما اشترته المدارس
+لا يُؤخذ أي دفع في هذا الموقع. تدفع المدرسة بتحويل مصرفي أو مقابل فاتورة، ويدوّن المالك الطلب هنا مع مرجع الفاتورة. ثم ينشئ مسؤولو المدرسة رمزًا لكل متعلّم. لا شيء في هذه الصفحة يخصم مالًا من أحد، ولا شيء فيها يستطيع ردّ مال.
+تسجيل الطلبات موقوف: {flag} مطفأ، وسيُرفض أي طلب. يشغّله المالك من لوحة فريق العمل.
+تعذّرت قراءة ما اشتُري، فلا يمكن تسجيل طلب من هذه الصفحة الآن. افتح هذه الصفحة من جديد.
+افتح مؤسسة أولًا. الطلب يخصّ مؤسسة واحدة.
+لا دورة مفعّلة، فلا شيء يُشترى بعد.
+تعذّرت قراءة الدورات، فلا يمكن تسجيل طلب الآن. افتح هذه الصفحة من جديد.
+تسجيل طلب
+المؤسسة
+الدورة
+ما يُشترى هو أحدث نسخة منشورة. الدورة التي لم يُنشر منها شيء تُرفض.
+كم متعلّمًا؟
+من {min} إلى {max} في الطلب الواحد.
+مرجع الفاتورة أو التحويل
+يُعرض على مسؤولي المدرسة.
+السعر للمتعلّم الواحد (اختياري)
+العملة، بثلاثة أحرف
+اتركهما فارغين لمنحة أو تجربة. الصفر يعني أنه اتُّفق على سعر قدره لا شيء.
+ملاحظة للمدرسة (اختيارية)
+لماذا؟
+يُحفظ في سجلّ ما قرّره فريق العمل، ولا يُعرض على المدرسة.
+سجّل الطلب
+سُجّل. الرموز التي تستطيع المدرسة إنشاءها الآن: {count}
+الطلبات حتى الآن
+لم يُشترَ شيء بعد.
+الطلبات: {count}
+الرموز المشتراة: {count}
+الرموز المستخدمة حاليًا: {count}
+جارٍ العمل…
+مسؤولو المؤسسة يديرون صفحتهم من هنا: {address}
+لقد سُجّل خروجك. سجّل الدخول وحاول مرة أخرى.
+لا يجوز لحسابك فعل ذلك. لم يتغيّر شيء.
+لا يوجد حساب بهذا العنوان. لم يتغيّر شيء.
+تعذّر العثور على تلك المؤسسة. لم يتغيّر شيء.
+تعذّر العثور على تلك المطالبة. لم يتغيّر شيء.
+تسجيل الطلبات موقوف الآن. لم يُسجَّل شيء.
+سبق أن قرّر أحدهم في تلك المطالبة. لم يتغيّر شيء. افتح هذه الصفحة من جديد.
+ذلك الحساب ليس عضوًا في هذه المؤسسة. لم يتغيّر شيء.
+هذا هو المسؤول الوحيد في المؤسسة. اجعل شخصًا آخر مسؤولًا أولًا.
+لمؤسسة أخرى ذلك الاسم المختصر. لم يُفتح شيء.
+ليس لتلك الدورة نسخة منشورة، فلا شيء يُشترى. لم يُسجَّل شيء.
+سُجّل طلب لهذه المؤسسة منذ أن قُرئت هذه الصفحة. لم يُسجَّل شيء الآن. انظر في القائمة أدناه، وسجّل هذا إن كان طلبًا آخر.
+اكتب الاسم المختصر بحروف لاتينية صغيرة وأرقام وشرطات، من {min} إلى {max}.
+اكتب الاسم، من {min} إلى {max} حرفًا.
+اختر نوع المؤسسة.
+اكتب عنوان بريد إلكتروني.
+اكتب السبب، بما لا يزيد على {max} حرفًا.
+اكتب ما وجدته، بما لا يزيد على {max} حرفًا.
+اكتب عددًا صحيحًا من {min} إلى {max}.
+اكتب مرجع الفاتورة أو التحويل، من {min} إلى {max} حرفًا.
+اكتب السعر بالأرقام، بنقطة قبل الجزء الأصغر، هكذا: {example}. العملة التي لا جزء أصغر لها تأخذ عددًا صحيحًا.
+اكتب العملة بأحرفها الثلاثة، هكذا: {example}. السعر يحتاج إلى عملة، والعملة تحتاج إلى سعر.
+اكتب الملاحظة بما لا يزيد على {max} حرفًا.
+تعذّر تنفيذ ذلك. لم يتغيّر شيء.
+لم نتمكّن من التأكّد من تنفيذ ذلك. افتح هذه الصفحة من جديد لترى.
+لا نعلم هل سُجّل الطلب. انظر في القائمة أدناه قبل أن تسجّله مرة أخرى: إن كان فيها فقد سُجّل.
+### ur
+انتظامیہ
+ادارے
+ایک مدرسہ، اسکول، مسجد یا تنظیم جس کا اپنا صفحہ ہو۔ اس کے منتظمین طے کرتے ہیں کہ وہ کیسا دکھے، اس کے ڈومین کا دعویٰ کرتے ہیں اور اپنے لوگوں کی گنتی پڑھتے ہیں۔ وہ ایسا کچھ نہیں کر سکتے جو عملے کا کوئی کردار کرتا ہے۔
+ادارہ کیا نہیں ہے
+یہ سیکھنے والوں کو دیکھنے کا ذریعہ نہیں: ادارہ صرف گنتی پڑھتا ہے، بغیر نام کے اور بغیر کسی سیکھنے والے کے نمبر کے۔ یہ ادائیگی کا صفحہ نہیں: اسکول اس سائٹ سے باہر ادا کرتا ہے، اور جو اس نے خریدا وہ اس صفحے پر لکھا جاتا ہے۔
+ادارہ ثابت کرتا ہے کہ ایک ڈومین اس کے قابو میں ہے، پھر جس اکاؤنٹ کا پتہ اس ڈومین پر ہو وہ شامل ہونے کی درخواست کر سکتا ہے۔ اسکول کے اپنے اکاؤنٹ سے سائن اِن جڑا ہوا نہیں ہے، اور کوئی صفحہ اس کی پیشکش نہیں کرتا۔
+اداروں کی فہرست پڑھی نہیں جا سکی۔ کچھ نہیں بدلا۔ یہ صفحہ دوبارہ کھولیں۔
+ادارہ کھولنا، اس کے منتظمین بدلنا اور آرڈر درج کرنا مالک کا کام ہے۔ ڈومین جانچنا آپ کا کام بھی ہے۔
+ادارہ کھولیں
+پہلا منتظم طے کر سکتا ہے کہ ادارہ کیسا دکھے، اس کے ڈومین کا دعویٰ کر سکتا ہے اور اس کے اپنے نظاموں کے لیے کلیدیں بنا سکتا ہے۔ کسی ادارے کا کوئی منتظم کورس شائع نہیں کر سکتا، استاد مقرر نہیں کر سکتا اور کسی سیکھنے والے کا نام نہیں دیکھ سکتا۔
+مختصر نام
+چھوٹے لاطینی حروف، ہندسے اور ہائفن، {min} سے {max} تک۔ فہرستوں میں ادارہ اسی سے پہچانا جاتا ہے، اور یہ صفحہ بعد میں اسے بدل نہیں سکتا۔
+نام
+قسم
+مدرسہ
+اسکول
+مسجد
+تنظیم
+پہلے منتظم کا ای میل پتہ
+اکاؤنٹ پہلے سے موجود ہونا چاہیے۔ اگلی بار جب وہ یہ سائٹ کھولیں گے تو ادارہ ان کے لیے موجود ہوگا۔
+اسے کیوں کھولا جا رہا ہے؟
+عملے کے فیصلوں کے ریکارڈ میں رکھا جاتا ہے۔
+کھولیں
+کھول دیا گیا۔ اس کا منتظم اب اسے ترتیب دے سکتا ہے۔
+جانچ کے منتظر ڈومین
+ایک منتظم کہتا ہے کہ ڈومین ادارے کے قابو میں ہے، اور اسے وہاں شائع کرنے کے لیے ایک ریکارڈ دیا گیا ہے۔ ریکارڈ خود تلاش کریں، پھر لکھیں کہ آپ کو کیا ملا۔ جب تک یہاں کوئی اسے جانچ نہ لے، کوئی ڈومین کے ذریعے شامل نہیں ہوتا۔
+کوئی ڈومین منتظر نہیں۔
+دعویٰ کرنے والا: {institution}
+دعویٰ کیا گیا: {date}
+ڈومین پر تلاش کرنے کا TXT ریکارڈ:
+آپ کو کیا ملا؟
+دعوے کے ساتھ رکھا جاتا ہے، اور ادارے کے منتظمین کو دکھایا جاتا ہے۔
+وہ موجود ہے۔ انہیں شامل ہونے دیں۔
+وہ موجود نہیں۔ دعویٰ رد کریں۔
+جانچا ہوا درج کر لیا گیا۔ اس ڈومین کے اکاؤنٹ اب شامل ہونے کی درخواست کر سکتے ہیں۔
+دعویٰ رد کر دیا گیا، اور آپ کا لکھا اس کے ساتھ رکھا گیا ہے۔
+تمام ادارے
+ابھی تک کوئی ادارہ نہیں کھولا گیا۔
+ارکان: {count}
+منتظمین: {count}
+جانچے گئے ڈومین: {count}
+منتظر ڈومین: {count}
+معطل
+محفوظ شدہ
+منتظم بدلیں
+اکاؤنٹ پہلے سے اس ادارے کا رکن ہونا چاہیے۔
+رکن کا ای میل پتہ
+کیوں؟
+انہیں منتظم بنائیں
+انہیں صرف رکن بنائیں
+وہ اکاؤنٹ اب اس ادارے کا منتظم ہے۔
+وہ اکاؤنٹ اب صرف رکن ہے۔
+اسکولوں نے کیا خریدا
+اس سائٹ پر کوئی ادائیگی نہیں لی جاتی۔ اسکول بینک ٹرانسفر سے یا انوائس کے عوض ادا کرتا ہے، اور مالک آرڈر کو انوائس کے حوالے کے ساتھ یہاں لکھتا ہے۔ پھر اسکول کے منتظمین ہر سیکھنے والے کے لیے ایک کوڈ بناتے ہیں۔ اس صفحے کی کوئی چیز کسی سے رقم نہیں لیتی، اور اس کی کوئی چیز رقم واپس نہیں کر سکتی۔
+آرڈر درج کرنا بند ہے: {flag} بند ہے، اور آرڈر رد ہو جائے گا۔ مالک اسے عملے کے کنسول سے چالو کرتا ہے۔
+جو خریدا گیا وہ پڑھا نہیں جا سکا، اس لیے ابھی اس صفحے سے کوئی آرڈر درج نہیں ہو سکتا۔ یہ صفحہ دوبارہ کھولیں۔
+پہلے ایک ادارہ کھولیں۔ آرڈر کسی ایک ادارے کا ہوتا ہے۔
+کوئی کورس فعال نہیں، اس لیے ابھی خریدنے کو کچھ نہیں۔
+کورس پڑھے نہیں جا سکے، اس لیے ابھی کوئی آرڈر درج نہیں ہو سکتا۔ یہ صفحہ دوبارہ کھولیں۔
+آرڈر درج کریں
+ادارہ
+کورس
+سب سے نیا شائع شدہ ورژن خریدا جاتا ہے۔ جس کورس کا کچھ شائع نہیں ہوا وہ رد ہو جاتا ہے۔
+کتنے سیکھنے والے؟
+ایک آرڈر میں {min} سے {max} تک۔
+انوائس یا ٹرانسفر کا حوالہ
+اسکول کے منتظمین کو دکھایا جاتا ہے۔
+ایک سیکھنے والے کی قیمت (اختیاری)
+کرنسی، تین حروف میں
+وظیفے یا آزمائش کے لیے دونوں خالی چھوڑیں۔ صفر کا مطلب ہوگا کہ صفر قیمت طے پائی۔
+اسکول کے لیے نوٹ (اختیاری)
+کیوں؟
+عملے کے فیصلوں کے ریکارڈ میں رکھا جاتا ہے، اور اسکول کو نہیں دکھایا جاتا۔
+آرڈر درج کریں
+درج ہو گیا۔ اسکول اب اتنے کوڈ بنا سکتا ہے: {count}
+اب تک کے آرڈر
+ابھی تک کچھ نہیں خریدا گیا۔
+آرڈر: {count}
+خریدے گئے کوڈ: {count}
+زیرِ استعمال کوڈ: {count}
+کام جاری ہے…
+ادارے کے منتظمین اپنا صفحہ یہاں سنبھالتے ہیں: {address}
+آپ سائن آؤٹ ہیں۔ سائن ان کریں اور دوبارہ کوشش کریں۔
+آپ کا اکاؤنٹ یہ نہیں کر سکتا۔ کچھ نہیں بدلا۔
+اس ای میل پتے کا کوئی اکاؤنٹ نہیں۔ کچھ تبدیل نہیں ہوا۔
+وہ ادارہ نہیں ملا۔ کچھ نہیں بدلا۔
+وہ دعویٰ نہیں ملا۔ کچھ نہیں بدلا۔
+آرڈر درج کرنا ابھی بند ہے۔ کچھ درج نہیں ہوا۔
+کوئی اس دعوے کا فیصلہ پہلے ہی کر چکا ہے۔ کچھ نہیں بدلا۔ یہ صفحہ دوبارہ کھولیں۔
+وہ اکاؤنٹ اس ادارے کا رکن نہیں۔ کچھ نہیں بدلا۔
+یہ ادارے کا واحد منتظم ہے۔ پہلے کسی اور کو منتظم بنائیں۔
+یہ مختصر نام پہلے ہی کسی اور ادارے کا ہے۔ کچھ نہیں کھولا گیا۔
+اس کورس کا کوئی شائع شدہ ورژن نہیں، اس لیے خریدنے کو کچھ نہیں۔ کچھ درج نہیں ہوا۔
+یہ صفحہ پڑھے جانے کے بعد اس ادارے کے لیے ایک آرڈر درج ہوا ہے۔ ابھی کچھ درج نہیں ہوا۔ نیچے فہرست دیکھیں، اور اگر یہ کوئی اور آرڈر ہے تو اسے درج کریں۔
+مختصر نام چھوٹے لاطینی حروف، ہندسوں اور ہائفن میں لکھیں، {min} سے {max} تک۔
+نام لکھیں، {min} سے {max} حروف۔
+چنیں کہ یہ کس قسم کا ادارہ ہے۔
+ای میل پتہ لکھیں۔
+وجہ لکھیں، زیادہ سے زیادہ {max} حروف میں۔
+جو ملا وہ لکھیں، زیادہ سے زیادہ {max} حروف میں۔
+{min} سے {max} تک کا کوئی پورا عدد لکھیں۔
+انوائس یا ٹرانسفر کا حوالہ لکھیں، {min} سے {max} حروف۔
+قیمت ہندسوں میں لکھیں، چھوٹے حصے سے پہلے نقطہ لگا کر، اس طرح: {example}۔ جس کرنسی کا کوئی چھوٹا حصہ نہیں، اس میں پورا عدد لکھیں۔
+کرنسی اس کے تین حروف میں لکھیں، اس طرح: {example}۔ قیمت کو کرنسی چاہیے، اور کرنسی کو قیمت۔
+نوٹ زیادہ سے زیادہ {max} حروف میں لکھیں۔
+یہ نہیں ہو سکا۔ کچھ نہیں بدلا۔
+ہم تصدیق نہیں کر سکے کہ یہ ہو گیا۔ دیکھنے کے لیے یہ صفحہ دوبارہ کھولیں۔
+ہمیں معلوم نہیں کہ آرڈر درج ہوا یا نہیں۔ دوبارہ درج کرنے سے پہلے نیچے فہرست دیکھیں: اگر وہ وہاں ہے تو درج ہو چکا ہے۔
+### fa
+مدیریت
+مؤسسه‌ها
+یک مدرسهٔ دینی، مدرسه، مسجد یا سازمان که صفحه‌ای از آنِ خود دارد. مدیران آن ظاهرش را تعیین می‌کنند، دامنه‌اش را ادعا می‌کنند و شمار افراد خودش را می‌خوانند. آن‌ها هیچ کاری را که یک نقش کارکنان می‌کند نمی‌توانند بکنند.
+مؤسسه چه چیزی نیست
+راهی برای دیدن یادگیرندگان نیست: آنچه مؤسسه می‌خواند شمار است، بدون نام و بدون شمارهٔ یادگیرنده. صفحهٔ پرداخت هم نیست: مدرسه بیرون از این سایت می‌پردازد، و آنچه خریده است در این صفحه نوشته می‌شود.
+مؤسسه ثابت می‌کند که دامنه‌ای را در اختیار دارد، و سپس حسابی که نشانی‌اش در آن دامنه است می‌تواند درخواست پیوستن کند. ورود با حساب خودِ مدرسه وصل نیست، و هیچ صفحه‌ای آن را پیشنهاد نمی‌کند.
+فهرست مؤسسه‌ها خوانده نشد. چیزی تغییر نکرد. این صفحه را دوباره باز کنید.
+باز کردن مؤسسه، تغییر مدیران آن و ثبت سفارش کار مالک است. بررسی دامنه کار شما هم هست.
+باز کردن مؤسسه
+مدیر نخست می‌تواند ظاهر مؤسسه را تعیین کند، دامنه‌اش را ادعا کند و برای سامانه‌های خودش کلید بسازد. هیچ مدیر مؤسسه‌ای نمی‌تواند دوره‌ای منتشر کند، معلمی منصوب کند یا نام یادگیرنده‌ای را ببیند.
+نام کوتاه
+حروف کوچک لاتین، رقم و خط تیره، از {min} تا {max} تا. مؤسسه در فهرست‌ها با آن شناخته می‌شود، و این صفحه بعداً نمی‌تواند آن را تغییر دهد.
+نام
+نوع
+مدرسهٔ دینی
+مدرسه
+مسجد
+سازمان
+نشانی ایمیل مدیر نخست
+حساب باید از قبل وجود داشته باشد. دفعهٔ بعد که این سایت را باز کند، مؤسسه برایش آماده است.
+چرا باز می‌شود؟
+در سابقهٔ تصمیم‌های کارکنان نگه داشته می‌شود.
+باز کنید
+باز شد. مدیرش اکنون می‌تواند آن را راه‌اندازی کند.
+دامنه‌های در انتظار بررسی
+مدیری می‌گوید مؤسسه دامنه‌ای را در اختیار دارد و رکوردی به او داده شده تا آنجا بگذارد. خودتان رکورد را جست‌وجو کنید، سپس بنویسید چه یافتید. تا کسی اینجا دامنه را بررسی نکند، هیچ‌کس از راه آن نمی‌پیوندد.
+هیچ دامنه‌ای در انتظار نیست.
+ادعاکننده: {institution}
+زمان ادعا: {date}
+رکورد TXT که باید در دامنه دنبالش بگردید:
+چه یافتید؟
+همراه ادعا نگه داشته می‌شود و به مدیران مؤسسه نشان داده می‌شود.
+آنجا هست. بگذارید بپیوندند.
+آنجا نیست. ادعا را رد کنید.
+بررسی‌شده ثبت شد. حساب‌های آن دامنه اکنون می‌توانند درخواست پیوستن کنند.
+ادعا رد شد، و آنچه نوشتید همراه آن نگه داشته می‌شود.
+همهٔ مؤسسه‌ها
+هنوز هیچ مؤسسه‌ای باز نشده است.
+اعضا: {count}
+مدیران: {count}
+دامنه‌های بررسی‌شده: {count}
+دامنه‌های در انتظار: {count}
+تعلیق‌شده
+بایگانی‌شده
+تغییر مدیر
+حساب باید از قبل عضو این مؤسسه باشد.
+نشانی ایمیل عضو
+چرا؟
+او را مدیر کنید
+او را فقط عضو کنید
+آن حساب اکنون مدیر این مؤسسه است.
+آن حساب اکنون فقط عضو است.
+آنچه مدرسه‌ها خریده‌اند
+در این سایت هیچ پرداختی گرفته نمی‌شود. مدرسه با حوالهٔ بانکی یا در برابر صورت‌حساب می‌پردازد، و مالک سفارش را با شمارهٔ صورت‌حساب اینجا می‌نویسد. سپس مدیران مدرسه برای هر یادگیرنده یک کد می‌سازند. هیچ‌چیز در این صفحه از کسی پول نمی‌گیرد، و هیچ‌چیز در آن نمی‌تواند پولی را برگرداند.
+ثبت سفارش خاموش است: {flag} خاموش است و هر سفارشی رد می‌شود. مالک آن را از پیشخوان کارکنان روشن می‌کند.
+آنچه خریده شده خوانده نشد، پس اکنون از این صفحه نمی‌توان سفارشی ثبت کرد. این صفحه را دوباره باز کنید.
+نخست یک مؤسسه باز کنید. هر سفارش از آنِ یک مؤسسه است.
+هیچ دوره‌ای فعال نیست، پس هنوز چیزی برای خرید نیست.
+دوره‌ها خوانده نشدند، پس اکنون نمی‌توان سفارشی ثبت کرد. این صفحه را دوباره باز کنید.
+ثبت سفارش
+مؤسسه
+دوره
+تازه‌ترین نسخهٔ منتشرشده خریده می‌شود. دوره‌ای که چیزی از آن منتشر نشده رد می‌شود.
+چند یادگیرنده؟
+از {min} تا {max} در یک سفارش.
+شمارهٔ صورت‌حساب یا حواله
+به مدیران مدرسه نشان داده می‌شود.
+قیمت برای یک یادگیرنده (اختیاری)
+واحد پول، با سه حرف
+برای بورسیه یا آزمایش هر دو را خالی بگذارید. صفر یعنی بر سر قیمتِ هیچ توافق شده است.
+یادداشت برای مدرسه (اختیاری)
+چرا؟
+در سابقهٔ تصمیم‌های کارکنان نگه داشته می‌شود و به مدرسه نشان داده نمی‌شود.
+سفارش را ثبت کنید
+ثبت شد. کدهایی که مدرسه اکنون می‌تواند بسازد: {count}
+سفارش‌ها تا امروز
+هنوز چیزی خریده نشده است.
+سفارش‌ها: {count}
+کدهای خریداری‌شده: {count}
+کدهای در حال استفاده: {count}
+در حال انجام…
+مدیران مؤسسه صفحهٔ خودشان را اینجا اداره می‌کنند: {address}
+شما از حساب بیرون آمده‌اید. وارد شوید و دوباره تلاش کنید.
+حساب شما اجازهٔ این کار را ندارد. چیزی تغییر نکرد.
+هیچ حسابی با این نشانی ایمیل نیست. چیزی تغییر نکرد.
+آن مؤسسه پیدا نشد. چیزی تغییر نکرد.
+آن ادعا پیدا نشد. چیزی تغییر نکرد.
+ثبت سفارش در حال حاضر خاموش است. چیزی ثبت نشد.
+کسی پیش‌تر دربارهٔ آن ادعا تصمیم گرفته است. چیزی تغییر نکرد. این صفحه را دوباره باز کنید.
+آن حساب عضو این مؤسسه نیست. چیزی تغییر نکرد.
+او یگانه مدیر مؤسسه است. نخست کس دیگری را مدیر کنید.
+مؤسسهٔ دیگری آن نام کوتاه را دارد. چیزی باز نشد.
+آن دوره نسخهٔ منتشرشده ندارد، پس چیزی برای خرید نیست. چیزی ثبت نشد.
+از وقتی این صفحه خوانده شد، سفارشی برای این مؤسسه ثبت شده است. اکنون چیزی ثبت نشد. فهرست پایین را ببینید، و اگر این سفارش دیگری است آن را ثبت کنید.
+نام کوتاه را با حروف کوچک لاتین، رقم و خط تیره بنویسید، از {min} تا {max} تا.
+نام را بنویسید، از {min} تا {max} نویسه.
+نوع مؤسسه را انتخاب کنید.
+یک نشانی ایمیل بنویسید.
+دلیل را بنویسید، در حداکثر {max} نویسه.
+آنچه یافتید را بنویسید، در حداکثر {max} نویسه.
+یک عدد صحیح از {min} تا {max} بنویسید.
+شمارهٔ صورت‌حساب یا حواله را بنویسید، از {min} تا {max} نویسه.
+قیمت را با رقم بنویسید، با یک نقطه پیش از بخش کوچک‌تر، این‌طور: {example}. واحد پولی که بخش کوچک‌تر ندارد عدد صحیح می‌گیرد.
+واحد پول را با سه حرفش بنویسید، این‌طور: {example}. قیمت واحد پول می‌خواهد، و واحد پول قیمت.
+یادداشت را در حداکثر {max} نویسه بنویسید.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+نمی‌دانیم سفارش ثبت شد یا نه. پیش از آنکه دوباره ثبتش کنید فهرست پایین را ببینید: اگر آنجاست، ثبت شده است.
+### fa-af
+اداره
+مؤسسه‌ها
+یک مدرسه، مکتب، مسجد یا سازمان که صفحه‌ای از آنِ خود دارد. مدیران آن ظاهرش را تعیین می‌کنند، دومینش را ادعا می‌کنند و شمار افراد خودش را می‌خوانند. آن‌ها هیچ کاری را که یک نقش کارمندان می‌کند نمی‌توانند بکنند.
+مؤسسه چه چیزی نیست
+راهی برای دیدن شاگردان نیست: آنچه مؤسسه می‌خواند شمار است، بدون نام و بدون شمارهٔ شاگرد. صفحهٔ پرداخت هم نیست: مکتب بیرون از این سایت می‌پردازد، و آنچه خریده است در این صفحه نوشته می‌شود.
+مؤسسه ثابت می‌کند که دومینی را در اختیار دارد، و سپس حسابی که آدرس‌اش در آن دومین است می‌تواند درخواست پیوستن کند. ورود با حساب خودِ مکتب وصل نیست، و هیچ صفحه‌ای آن را پیشنهاد نمی‌کند.
+لست مؤسسه‌ها خوانده نشد. چیزی تغییر نکرد. این صفحه را دوباره باز کنید.
+باز کردن مؤسسه، تغییر مدیران آن و ثبت فرمایش کار مالک است. بررسی دومین کار شما هم هست.
+باز کردن مؤسسه
+مدیر اول می‌تواند ظاهر مؤسسه را تعیین کند، دومینش را ادعا کند و برای سیستم‌های خودش کلید بسازد. هیچ مدیر مؤسسه‌ای نمی‌تواند کورسی نشر کند، معلمی مقرر کند یا نام شاگردی را ببیند.
+نام کوتاه
+حروف کوچک لاتین، رقم و خط تیره، از {min} تا {max} تا. مؤسسه در لست‌ها با آن شناخته می‌شود، و این صفحه بعداً نمی‌تواند آن را تغییر دهد.
+نام
+نوع
+مدرسه
+مکتب
+مسجد
+سازمان
+آدرس ایمیل مدیر اول
+حساب باید از قبل وجود داشته باشد. بار دیگر که این سایت را باز کند، مؤسسه برایش آماده است.
+چرا باز می‌شود؟
+در سابقهٔ تصمیم‌های کارمندان نگه داشته می‌شود.
+باز کنید
+باز شد. مدیرش حالا می‌تواند آن را راه‌اندازی کند.
+دومین‌های در انتظار بررسی
+مدیری می‌گوید مؤسسه دومینی را در اختیار دارد و ریکاردی به او داده شده تا آنجا بگذارد. خودتان ریکارد را جست‌وجو کنید، سپس بنویسید چه یافتید. تا کسی اینجا دومین را بررسی نکند، هیچ‌کس از راه آن نمی‌پیوندد.
+هیچ دومینی در انتظار نیست.
+ادعاکننده: {institution}
+زمان ادعا: {date}
+ریکارد TXT که باید در دومین دنبالش بگردید:
+چه یافتید؟
+همراه ادعا نگه داشته می‌شود و به مدیران مؤسسه نشان داده می‌شود.
+آنجا هست. بگذارید بپیوندند.
+آنجا نیست. ادعا را رد کنید.
+بررسی‌شده ثبت شد. حساب‌های آن دومین حالا می‌توانند درخواست پیوستن کنند.
+ادعا رد شد، و آنچه نوشتید همراه آن نگه داشته می‌شود.
+همهٔ مؤسسه‌ها
+هنوز هیچ مؤسسه‌ای باز نشده است.
+اعضا: {count}
+مدیران: {count}
+دومین‌های بررسی‌شده: {count}
+دومین‌های در انتظار: {count}
+تعلیق‌شده
+آرشیف‌شده
+تغییر مدیر
+حساب باید از قبل عضو این مؤسسه باشد.
+آدرس ایمیل عضو
+چرا؟
+او را مدیر کنید
+او را تنها عضو کنید
+آن حساب حالا مدیر این مؤسسه است.
+آن حساب حالا تنها عضو است.
+آنچه مکتب‌ها خریده‌اند
+در این سایت هیچ پرداختی گرفته نمی‌شود. مکتب با حوالهٔ بانکی یا در برابر بل می‌پردازد، و مالک فرمایش را با شمارهٔ بل اینجا می‌نویسد. سپس مدیران مکتب برای هر شاگرد یک کود می‌سازند. هیچ‌چیز در این صفحه از کسی پول نمی‌گیرد، و هیچ‌چیز در آن نمی‌تواند پولی را برگرداند.
+ثبت فرمایش خاموش است: {flag} خاموش است و هر فرمایشی رد می‌شود. مالک آن را از کنسول کارمندان روشن می‌کند.
+آنچه خریده شده خوانده نشد، پس حالا از این صفحه نمی‌توان فرمایشی ثبت کرد. این صفحه را دوباره باز کنید.
+اول یک مؤسسه باز کنید. هر فرمایش از آنِ یک مؤسسه است.
+هیچ کورسی فعال نیست، پس هنوز چیزی برای خرید نیست.
+کورس‌ها خوانده نشدند، پس حالا نمی‌توان فرمایشی ثبت کرد. این صفحه را دوباره باز کنید.
+ثبت فرمایش
+مؤسسه
+کورس
+جدیدترین نسخهٔ نشرشده خریده می‌شود. کورسی که چیزی از آن نشر نشده رد می‌شود.
+چند شاگرد؟
+از {min} تا {max} در یک فرمایش.
+شمارهٔ بل یا حواله
+به مدیران مکتب نشان داده می‌شود.
+قیمت برای یک شاگرد (اختیاری)
+واحد پول، با سه حرف
+برای بورس یا آزمایش هر دو را خالی بگذارید. صفر یعنی بر سر قیمتِ هیچ توافق شده است.
+یادداشت برای مکتب (اختیاری)
+چرا؟
+در سابقهٔ تصمیم‌های کارمندان نگه داشته می‌شود و به مکتب نشان داده نمی‌شود.
+فرمایش را ثبت کنید
+ثبت شد. کودهایی که مکتب حالا می‌تواند بسازد: {count}
+فرمایش‌ها تا امروز
+هنوز چیزی خریده نشده است.
+فرمایش‌ها: {count}
+کودهای خریده‌شده: {count}
+کودهای در حال استفاده: {count}
+در حال اجرا…
+مدیران مؤسسه صفحهٔ خودشان را اینجا اداره می‌کنند: {address}
+شما از حساب بیرون شده‌اید. داخل شوید و دوباره کوشش کنید.
+حساب شما اجازهٔ این کار را ندارد. چیزی تغییر نکرد.
+هیچ حسابی با این نشانی ایمیل نیست. چیزی تغییر نکرد.
+آن مؤسسه پیدا نشد. چیزی تغییر نکرد.
+آن ادعا پیدا نشد. چیزی تغییر نکرد.
+ثبت فرمایش فعلاً خاموش است. چیزی ثبت نشد.
+کسی قبلاً دربارهٔ آن ادعا تصمیم گرفته است. چیزی تغییر نکرد. این صفحه را دوباره باز کنید.
+آن حساب عضو این مؤسسه نیست. چیزی تغییر نکرد.
+او یگانه مدیر مؤسسه است. اول کس دیگری را مدیر کنید.
+مؤسسهٔ دیگری آن نام کوتاه را دارد. چیزی باز نشد.
+آن کورس نسخهٔ نشرشده ندارد، پس چیزی برای خرید نیست. چیزی ثبت نشد.
+از وقتی این صفحه خوانده شد، فرمایشی برای این مؤسسه ثبت شده است. حالا چیزی ثبت نشد. لست پایین را ببینید، و اگر این فرمایش دیگری است آن را ثبت کنید.
+نام کوتاه را با حروف کوچک لاتین، رقم و خط تیره بنویسید، از {min} تا {max} تا.
+نام را بنویسید، از {min} تا {max} حرف.
+نوع مؤسسه را انتخاب کنید.
+یک آدرس ایمیل بنویسید.
+دلیل را بنویسید، در حداکثر {max} حرف.
+آنچه یافتید را بنویسید، در حداکثر {max} حرف.
+یک عدد تام از {min} تا {max} بنویسید.
+شمارهٔ بل یا حواله را بنویسید، از {min} تا {max} حرف.
+قیمت را با رقم بنویسید، با یک نقطه پیش از بخش کوچک‌تر، این‌طور: {example}. واحد پولی که بخش کوچک‌تر ندارد عدد صحیح می‌گیرد.
+واحد پول را با سه حرفش بنویسید، این‌طور: {example}. قیمت واحد پول می‌خواهد، و واحد پول قیمت.
+یادداشت را در حداکثر {max} حرف بنویسید.
+انجام این کار ممکن نشد. چیزی تغییر نکرد.
+نتوانستیم تأیید کنیم که این کار انجام شده است. برای دیدن، این صفحه را دوباره باز کنید.
+نمی‌دانیم فرمایش ثبت شد یا نه. پیش از آنکه دوباره ثبتش کنید لست پایین را ببینید: اگر آنجاست، ثبت شده است.
+### tr
+Yönetim
+Kurumlar
+Kendi sayfası olan bir medrese, okul, cami veya kuruluş. Yöneticileri nasıl görüneceğini belirler, alan adını talep eder ve kendi insanlarının sayılarını okur. Bir görevli rolünün yaptığı hiçbir şeyi yapamazlar.
+Kurum ne değildir
+Öğrencileri görmenin bir yolu değildir: kurumun okuduğu şey sayılardır; ad da öğrenci numarası da yoktur. Bir ödeme sayfası değildir: okul bu sitenin dışında öder ve satın aldığı şey bu sayfaya yazılır.
+Kurum bir alan adını denetiminde tuttuğunu kanıtlar; ardından adresi o alan adında olan bir hesap katılmayı isteyebilir. Okulun kendi hesabıyla oturum açma bağlı değildir ve hiçbir sayfa bunu sunmaz.
+Kurum listesi okunamadı. Hiçbir şey değişmedi. Bu sayfayı yeniden açın.
+Kurum açmak, yöneticilerini değiştirmek ve sipariş kaydetmek platformun sahibinin işidir. Alan adı denetlemek sizin de işinizdir.
+Kurum aç
+İlk yönetici kurumun nasıl görüneceğini belirleyebilir, alan adını talep edebilir ve kendi sistemleri için anahtar oluşturabilir. Hiçbir kurum yöneticisi kurs yayımlayamaz, öğretmen atayamaz veya bir öğrencinin adını göremez.
+Kısa ad
+Küçük Latin harfleri, rakamlar ve kısa çizgiler; {min} ile {max} arası. Kurum listelerde bununla ayırt edilir ve bu sayfa onu sonradan değiştiremez.
+Ad
+Tür
+Medrese
+Okul
+Cami
+Kuruluş
+İlk yöneticinin e-posta adresi
+Hesap önceden var olmalıdır. Bu siteyi bir sonraki açışında kurum onun için hazırdır.
+Neden açılıyor?
+Görevlilerin verdiği kararların kaydında saklanır.
+Aç
+Açıldı. Yöneticisi artık kurumu ayarlayabilir.
+Denetlenmeyi bekleyen alan adları
+Bir yönetici, kurumun bir alan adını denetiminde tuttuğunu söylüyor ve orada yayımlaması için kendisine bir kayıt verildi. Kaydı kendiniz arayın, sonra ne bulduğunuzu yazın. Buradan biri denetleyene kadar kimse bir alan adı üzerinden katılamaz.
+Bekleyen alan adı yok.
+Talep eden: {institution}
+Talep edildi: {date}
+Alan adında aranacak TXT kaydı:
+Ne buldunuz?
+Talebin üzerinde saklanır ve kurumun yöneticilerine gösterilir.
+Orada. Katılmalarına izin ver.
+Orada değil. Talebi reddet.
+Denetlendi olarak kaydedildi. O alan adındaki hesaplar artık katılmayı isteyebilir.
+Talep reddedildi ve yazdıklarınız talebin üzerinde saklanıyor.
+Bütün kurumlar
+Henüz hiçbir kurum açılmadı.
+Üyeler: {count}
+Yöneticiler: {count}
+Denetlenen alan adları: {count}
+Bekleyen alan adları: {count}
+Askıya alındı
+Arşivlendi
+Yönetici değiştir
+Hesap zaten bu kurumun üyesi olmalıdır.
+Üyenin e-posta adresi
+Neden?
+Yönetici yap
+Yalnızca üye yap
+O hesap artık bu kurumun yöneticisi.
+O hesap artık yalnızca üye.
+Okulların satın aldıkları
+Bu sitede ödeme alınmaz. Okul banka havalesiyle veya fatura karşılığında öder; platformun sahibi siparişi faturanın referansıyla buraya yazar. Sonra okulun yöneticileri her öğrenci için bir kod oluşturur. Bu sayfadaki hiçbir şey kimseden para çekmez, hiçbir şey de para iade edemez.
+Sipariş kaydı kapalı: {flag} kapalı ve bir sipariş reddedilir. Platformun sahibi onu görevli konsolundan açar.
+Satın alınanlar okunamadı; bu yüzden şu anda bu sayfadan sipariş kaydedilemez. Bu sayfayı yeniden açın.
+Önce bir kurum açın. Bir sipariş bir kuruma aittir.
+Etkin kurs yok; bu yüzden henüz satın alınacak bir şey yok.
+Kurslar okunamadı; bu yüzden şu anda sipariş kaydedilemez. Bu sayfayı yeniden açın.
+Sipariş kaydet
+Kurum
+Kurs
+Satın alınan, yayımlanmış en yeni sürümdür. Hiçbir sürümü yayımlanmamış bir kurs reddedilir.
+Kaç öğrenci?
+Bir siparişte {min} ile {max} arası.
+Fatura veya havale referansı
+Okulun yöneticilerine gösterilir.
+Bir öğrenci için fiyat (isteğe bağlı)
+Para birimi, üç harfle
+Burs veya deneme için ikisini de boş bırakın. Sıfır, sıfır fiyatta anlaşıldığını söyler.
+Okul için not (isteğe bağlı)
+Neden?
+Görevlilerin verdiği kararların kaydında saklanır ve okula gösterilmez.
+Siparişi kaydet
+Kaydedildi. Okulun şimdi oluşturabileceği kodlar: {count}
+Şimdiye kadarki siparişler
+Henüz hiçbir şey satın alınmadı.
+Siparişler: {count}
+Satın alınan kodlar: {count}
+Kullanımdaki kodlar: {count}
+Çalışıyor…
+Bir kurumun yöneticileri kendi sayfalarını buradan yönetir: {address}
+Oturumunuz kapalı. Oturum açıp yeniden deneyin.
+Hesabınız bunu yapamaz. Hiçbir şey değişmedi.
+Bu e-posta adresiyle bir hesap yok. Hiçbir şey değişmedi.
+O kurum bulunamadı. Hiçbir şey değişmedi.
+O talep bulunamadı. Hiçbir şey değişmedi.
+Sipariş kaydı şu anda kapalı. Hiçbir şey kaydedilmedi.
+O talep hakkında biri zaten karar verdi. Hiçbir şey değişmedi. Bu sayfayı yeniden açın.
+O hesap bu kurumun üyesi değil. Hiçbir şey değişmedi.
+Bu, kurumun tek yöneticisi. Önce başka birini yönetici yapın.
+O kısa ad başka bir kurumda zaten var. Hiçbir şey açılmadı.
+O kursun yayımlanmış bir sürümü yok; bu yüzden satın alınacak bir şey yok. Hiçbir şey kaydedilmedi.
+Bu sayfa okunduktan sonra bu kurum için bir sipariş kaydedildi. Şimdi hiçbir şey kaydedilmedi. Aşağıdaki listeye bakın; bu başka bir siparişse onu kaydedin.
+Kısa adı küçük Latin harfleri, rakamlar ve kısa çizgilerle yazın; {min} ile {max} arası.
+Adı yazın; {min} ile {max} karakter arası.
+Kurumun türünü seçin.
+Bir e-posta adresi yazın.
+Nedenini en çok {max} karakterle yazın.
+Ne bulduğunuzu en çok {max} karakterle yazın.
+{min} ile {max} arasında bir tam sayı yazın.
+Fatura veya havale referansını yazın; {min} ile {max} karakter arası.
+Fiyatı rakamla, küçük birimden önce nokta koyarak yazın; örneğin: {example}. Küçük birimi olmayan bir para birimi tam sayı alır.
+Para birimini üç harfiyle yazın; örneğin: {example}. Fiyat para birimi ister, para birimi de fiyat ister.
+Notu en çok {max} karakterle yazın.
+Bu yapılamadı. Hiçbir şey değişmedi.
+Bunun yapıldığını doğrulayamadık. Görmek için bu sayfayı yeniden açın.
+Siparişin kaydedilip kaydedilmediğini bilmiyoruz. Yeniden kaydetmeden önce aşağıdaki listeye bakın: oradaysa kaydedilmiştir.
+### id
+Administrasi
+Lembaga
+Madrasah, sekolah, masjid, atau organisasi yang punya halaman sendiri. Para pengelolanya mengatur tampilannya, mengklaim domainnya, dan membaca jumlah orang-orangnya sendiri. Mereka tidak dapat melakukan apa pun yang dilakukan peran staf.
+Yang bukan merupakan lembaga
+Lembaga bukan cara untuk melihat peserta didik: yang dibaca lembaga adalah jumlah, tanpa nama dan tanpa nomor peserta didik. Lembaga bukan kasir: sekolah membayar di luar situs ini, dan apa yang dibelinya dicatat di halaman ini.
+Lembaga membuktikan bahwa ia menguasai sebuah domain, lalu akun yang alamatnya berada di domain itu boleh meminta bergabung. Masuk dengan akun milik sekolah sendiri belum tersambung, dan tidak ada halaman yang menawarkannya.
+Daftar lembaga tidak dapat dibaca. Tidak ada yang berubah. Buka halaman ini lagi.
+Membuka lembaga, mengganti pengelolanya, dan mencatat pesanan adalah pekerjaan pemilik. Memeriksa domain juga pekerjaan Anda.
+Buka lembaga
+Pengelola pertama dapat mengatur tampilan lembaga, mengklaim domainnya, dan membuat kunci untuk sistemnya sendiri. Tidak ada pengelola lembaga yang dapat menerbitkan kursus, mengangkat pengajar, atau melihat nama peserta didik.
+Nama pendek
+Huruf Latin kecil, angka, dan tanda hubung, {min} sampai {max} karakter. Dengan itulah lembaga dibedakan dalam daftar, dan halaman ini tidak dapat mengubahnya sesudahnya.
+Nama
+Jenis
+Madrasah
+Sekolah
+Masjid
+Organisasi
+Alamat email pengelola pertama
+Akun itu harus sudah ada. Lembaga ini tersedia baginya saat ia membuka situs ini berikutnya.
+Mengapa dibuka?
+Disimpan dalam catatan keputusan staf.
+Buka
+Sudah dibuka. Pengelolanya dapat menyiapkannya sekarang.
+Domain yang menunggu diperiksa
+Seorang pengelola menyatakan bahwa lembaga menguasai sebuah domain dan telah diberi catatan untuk dipasang di sana. Cari sendiri catatan itu, lalu tulis apa yang Anda temukan. Tidak ada yang bergabung lewat domain sebelum seseorang di sini memeriksanya.
+Tidak ada domain yang menunggu.
+Diklaim oleh: {institution}
+Diklaim: {date}
+Catatan TXT yang dicari di domain itu:
+Apa yang Anda temukan?
+Disimpan pada klaim itu, dan diperlihatkan kepada para pengelola lembaga.
+Ada. Izinkan mereka bergabung.
+Tidak ada. Tolak klaim itu.
+Dicatat sebagai sudah diperiksa. Akun di domain itu sekarang boleh meminta bergabung.
+Klaim itu ditolak, dan apa yang Anda tulis disimpan padanya.
+Semua lembaga
+Belum ada lembaga yang dibuka.
+Anggota: {count}
+Pengelola: {count}
+Domain yang sudah diperiksa: {count}
+Domain yang menunggu: {count}
+Ditangguhkan
+Diarsipkan
+Ganti pengelola
+Akun itu harus sudah menjadi anggota lembaga ini.
+Alamat email anggota
+Mengapa?
+Jadikan pengelola
+Jadikan anggota saja
+Akun itu sekarang pengelola lembaga ini.
+Akun itu sekarang anggota saja.
+Apa yang sudah dibeli sekolah
+Tidak ada pembayaran yang diambil di situs ini. Sekolah membayar dengan transfer bank atau berdasarkan faktur, dan pemilik mencatat pesanan di sini beserta referensi fakturnya. Lalu para pengelola sekolah membuat satu kode untuk setiap peserta didik. Tidak ada apa pun di halaman ini yang menagih siapa pun, dan tidak ada apa pun di sini yang dapat mengembalikan uang.
+Pencatatan pesanan sedang dimatikan: {flag} mati, dan pesanan akan ditolak. Pemilik menyalakannya dari konsol staf.
+Apa yang sudah dibeli tidak dapat dibaca, jadi sekarang tidak ada pesanan yang dapat dicatat dari halaman ini. Buka halaman ini lagi.
+Buka lembaga dahulu. Sebuah pesanan adalah milik satu lembaga.
+Tidak ada kursus yang aktif, jadi belum ada yang dapat dibeli.
+Kursus tidak dapat dibaca, jadi sekarang tidak ada pesanan yang dapat dicatat. Buka halaman ini lagi.
+Catat pesanan
+Lembaga
+Kursus
+Yang dibeli adalah versi terbitan terbaru. Kursus yang belum punya terbitan ditolak.
+Berapa peserta didik?
+Dari {min} sampai {max} dalam satu pesanan.
+Referensi faktur atau transfer
+Diperlihatkan kepada para pengelola sekolah.
+Harga untuk satu peserta didik (opsional)
+Mata uang, dengan tiga huruf
+Kosongkan keduanya untuk beasiswa atau uji coba. Angka nol berarti harga nol telah disepakati.
+Catatan untuk sekolah (opsional)
+Mengapa?
+Disimpan dalam catatan keputusan staf, dan tidak diperlihatkan kepada sekolah.
+Catat pesanan ini
+Sudah dicatat. Kode yang dapat dibuat sekolah sekarang: {count}
+Pesanan sejauh ini
+Belum ada yang dibeli.
+Pesanan: {count}
+Kode yang dibeli: {count}
+Kode yang sedang dipakai: {count}
+Sedang diproses…
+Para pengelola lembaga mengurus halaman mereka sendiri di sini: {address}
+Anda sudah keluar dari akun. Masuk lalu coba lagi.
+Akun Anda tidak boleh melakukan itu. Tidak ada yang berubah.
+Tidak ada akun dengan alamat surel itu. Tidak ada yang diubah.
+Lembaga itu tidak ditemukan. Tidak ada yang berubah.
+Klaim itu tidak ditemukan. Tidak ada yang berubah.
+Pencatatan pesanan sedang dimatikan saat ini. Tidak ada yang dicatat.
+Seseorang sudah memutuskan klaim itu. Tidak ada yang berubah. Buka halaman ini lagi.
+Akun itu bukan anggota lembaga ini. Tidak ada yang berubah.
+Itu satu-satunya pengelola lembaga ini. Jadikan orang lain pengelola dahulu.
+Lembaga lain sudah memakai nama pendek itu. Tidak ada yang dibuka.
+Kursus itu belum punya versi terbitan, jadi tidak ada yang dapat dibeli. Tidak ada yang dicatat.
+Sebuah pesanan sudah dicatat untuk lembaga ini sejak halaman ini dibaca. Sekarang tidak ada yang dicatat. Lihat daftar di bawah, dan catat yang ini jika memang pesanan lain.
+Tulis nama pendek dengan huruf Latin kecil, angka, dan tanda hubung, {min} sampai {max} karakter.
+Tulis namanya, {min} sampai {max} karakter.
+Pilih jenis lembaganya.
+Tulis alamat email.
+Tulis alasannya, paling banyak {max} karakter.
+Tulis apa yang Anda temukan, paling banyak {max} karakter.
+Ketik bilangan bulat dari {min} sampai {max}.
+Tulis referensi faktur atau transfer, {min} sampai {max} karakter.
+Tulis harga dengan angka, dengan titik sebelum bagian yang lebih kecil, seperti ini: {example}. Mata uang tanpa bagian yang lebih kecil ditulis sebagai bilangan bulat.
+Tulis mata uang dengan tiga hurufnya, seperti ini: {example}. Harga memerlukan mata uang, dan mata uang memerlukan harga.
+Tulis catatan itu paling banyak {max} karakter.
+Hal itu tidak dapat dilakukan. Tidak ada yang berubah.
+Kami tidak dapat memastikan bahwa hal itu telah dilakukan. Buka halaman ini lagi untuk melihatnya.
+Kami tidak tahu apakah pesanan itu tercatat. Lihat daftar di bawah sebelum mencatatnya lagi: jika ada di sana, pesanan itu sudah tercatat.
+### ms
+Pentadbiran
+Institusi
+Madrasah, sekolah, masjid atau organisasi yang mempunyai halaman sendiri. Pentadbirnya menetapkan rupanya, menuntut domainnya dan membaca bilangan orang-orangnya sendiri. Mereka tidak boleh melakukan apa-apa yang dilakukan oleh peranan kakitangan.
+Apa yang bukan institusi
+Institusi bukan cara untuk melihat pelajar: yang dibaca oleh institusi ialah bilangan, tanpa nama dan tanpa nombor pelajar. Institusi bukan kaunter bayaran: sekolah membayar di luar laman ini, dan apa yang dibelinya ditulis di halaman ini.
+Institusi membuktikan bahawa ia mengawal sesuatu domain, kemudian akaun yang alamatnya berada di domain itu boleh meminta untuk menyertai. Log masuk dengan akaun sekolah itu sendiri belum disambungkan, dan tiada halaman yang menawarkannya.
+Senarai institusi tidak dapat dibaca. Tiada apa-apa yang berubah. Buka halaman ini semula.
+Membuka institusi, menukar pentadbirnya dan merekodkan pesanan ialah kerja pemilik. Menyemak domain ialah kerja anda juga.
+Buka institusi
+Pentadbir pertama boleh menetapkan rupa institusi, menuntut domainnya dan membuat kunci untuk sistemnya sendiri. Tiada pentadbir institusi yang boleh menerbitkan kursus, melantik guru atau melihat nama pelajar.
+Nama pendek
+Huruf Latin kecil, angka dan sempang, {min} hingga {max} aksara. Dengan itulah institusi dibezakan dalam senarai, dan halaman ini tidak boleh mengubahnya selepas itu.
+Nama
+Jenis
+Madrasah
+Sekolah
+Masjid
+Organisasi
+Alamat e-mel pentadbir pertama
+Akaun itu mesti sudah wujud. Institusi ini tersedia untuknya apabila dia membuka laman ini pada kali berikutnya.
+Mengapa ia dibuka?
+Disimpan dalam rekod keputusan kakitangan.
+Buka
+Telah dibuka. Pentadbirnya boleh menyediakannya sekarang.
+Domain yang menunggu untuk disemak
+Seorang pentadbir menyatakan bahawa institusi mengawal sesuatu domain dan telah diberi rekod untuk diterbitkan di sana. Cari rekod itu sendiri, kemudian tulis apa yang anda temui. Tiada sesiapa menyertai melalui domain sehingga seseorang di sini menyemaknya.
+Tiada domain yang menunggu.
+Dituntut oleh: {institution}
+Dituntut: {date}
+Rekod TXT yang perlu dicari di domain itu:
+Apa yang anda temui?
+Disimpan pada tuntutan itu, dan ditunjukkan kepada pentadbir institusi.
+Ia ada. Benarkan mereka menyertai.
+Ia tiada. Tolak tuntutan itu.
+Direkodkan sebagai telah disemak. Akaun di domain itu kini boleh meminta untuk menyertai.
+Tuntutan itu ditolak, dan apa yang anda tulis disimpan padanya.
+Semua institusi
+Belum ada institusi yang dibuka.
+Ahli: {count}
+Pentadbir: {count}
+Domain yang telah disemak: {count}
+Domain yang menunggu: {count}
+Digantung
+Diarkibkan
+Tukar pentadbir
+Akaun itu mesti sudah menjadi ahli institusi ini.
+Alamat e-mel ahli
+Mengapa?
+Jadikan pentadbir
+Jadikan ahli sahaja
+Akaun itu kini pentadbir institusi ini.
+Akaun itu kini ahli sahaja.
+Apa yang telah dibeli oleh sekolah
+Tiada bayaran diambil di laman ini. Sekolah membayar melalui pindahan bank atau berdasarkan invois, dan pemilik menulis pesanan di sini bersama rujukan invois itu. Kemudian pentadbir sekolah membuat satu kod untuk setiap pelajar. Tiada apa-apa di halaman ini yang mengenakan bayaran kepada sesiapa, dan tiada apa-apa di sini yang boleh memulangkan wang.
+Merekodkan pesanan dimatikan: {flag} dimatikan, dan pesanan akan ditolak. Pemilik menghidupkannya dari konsol kakitangan.
+Apa yang telah dibeli tidak dapat dibaca, jadi tiada pesanan boleh direkodkan dari halaman ini sekarang. Buka halaman ini semula.
+Buka institusi dahulu. Sesuatu pesanan adalah milik satu institusi.
+Tiada kursus yang aktif, jadi belum ada apa-apa untuk dibeli.
+Kursus tidak dapat dibaca, jadi tiada pesanan boleh direkodkan sekarang. Buka halaman ini semula.
+Rekodkan pesanan
+Institusi
+Kursus
+Yang dibeli ialah versi terbitan yang terbaharu. Kursus yang belum ada terbitan ditolak.
+Berapa orang pelajar?
+Dari {min} hingga {max} dalam satu pesanan.
+Rujukan invois atau pindahan
+Ditunjukkan kepada pentadbir sekolah.
+Harga untuk seorang pelajar (pilihan)
+Mata wang, dengan tiga huruf
+Biarkan kedua-duanya kosong untuk biasiswa atau percubaan. Sifar bermaksud harga sifar telah dipersetujui.
+Nota untuk sekolah (pilihan)
+Mengapa?
+Disimpan dalam rekod keputusan kakitangan, dan tidak ditunjukkan kepada sekolah.
+Rekodkan pesanan ini
+Telah direkodkan. Kod yang boleh dibuat oleh sekolah sekarang: {count}
+Pesanan setakat ini
+Belum ada apa-apa yang dibeli.
+Pesanan: {count}
+Kod yang dibeli: {count}
+Kod yang sedang digunakan: {count}
+Sedang diproses…
+Pentadbir institusi mengurus halaman mereka sendiri di sini: {address}
+Anda telah log keluar. Log masuk dan cuba lagi.
+Akaun anda tidak boleh melakukan itu. Tiada apa-apa yang berubah.
+Tiada akaun dengan alamat e-mel itu. Tiada apa-apa yang diubah.
+Institusi itu tidak ditemui. Tiada apa-apa yang berubah.
+Tuntutan itu tidak ditemui. Tiada apa-apa yang berubah.
+Merekodkan pesanan dimatikan buat masa ini. Tiada apa-apa yang direkodkan.
+Seseorang telah pun memutuskan tuntutan itu. Tiada apa-apa yang berubah. Buka halaman ini semula.
+Akaun itu bukan ahli institusi ini. Tiada apa-apa yang berubah.
+Itu satu-satunya pentadbir institusi ini. Jadikan orang lain pentadbir dahulu.
+Institusi lain sudah mempunyai nama pendek itu. Tiada apa-apa yang dibuka.
+Kursus itu tiada versi terbitan, jadi tiada apa-apa untuk dibeli. Tiada apa-apa yang direkodkan.
+Satu pesanan telah direkodkan untuk institusi ini sejak halaman ini dibaca. Tiada apa-apa yang direkodkan sekarang. Lihat senarai di bawah, dan rekodkan yang ini jika ia pesanan lain.
+Tulis nama pendek dengan huruf Latin kecil, angka dan sempang, {min} hingga {max} aksara.
+Tulis nama itu, {min} hingga {max} aksara.
+Pilih jenis institusi itu.
+Tulis alamat e-mel.
+Tulis sebabnya, tidak lebih daripada {max} aksara.
+Tulis apa yang anda temui, tidak lebih daripada {max} aksara.
+Taip nombor bulat dari {min} hingga {max}.
+Tulis rujukan invois atau pindahan, {min} hingga {max} aksara.
+Tulis harga dengan angka, dengan titik sebelum bahagian yang lebih kecil, seperti ini: {example}. Mata wang tanpa bahagian yang lebih kecil mengambil nombor bulat.
+Tulis mata wang dengan tiga hurufnya, seperti ini: {example}. Harga memerlukan mata wang, dan mata wang memerlukan harga.
+Tulis nota itu tidak lebih daripada {max} aksara.
+Perkara itu tidak dapat dilakukan. Tiada apa-apa yang berubah.
+Kami tidak dapat mengesahkan bahawa perkara itu telah dilakukan. Buka halaman ini semula untuk melihatnya.
+Kami tidak tahu sama ada pesanan itu direkodkan. Lihat senarai di bawah sebelum merekodkannya semula: jika ia ada di sana, ia telah direkodkan.
+### bn
+প্রশাসন
+প্রতিষ্ঠান
+নিজস্ব পৃষ্ঠা আছে এমন একটি মাদ্রাসা, স্কুল, মসজিদ বা সংগঠন। এর প্রশাসকেরা ঠিক করেন এটি দেখতে কেমন হবে, এর ডোমেইন দাবি করেন এবং নিজেদের লোকদের সংখ্যা পড়েন। কর্মীদের কোনো ভূমিকা যা করে, তাঁরা তার কিছুই করতে পারেন না।
+প্রতিষ্ঠান যা নয়
+এটি শিক্ষার্থীদের দেখার উপায় নয়: প্রতিষ্ঠান যা পড়ে তা সংখ্যা, কোনো নাম নেই, কোনো শিক্ষার্থীর নম্বরও নেই। এটি টাকা দেওয়ার পৃষ্ঠা নয়: স্কুল এই সাইটের বাইরে টাকা দেয়, আর সে যা কিনেছে তা এই পৃষ্ঠায় লিখে রাখা হয়।
+প্রতিষ্ঠান প্রমাণ করে যে একটি ডোমেইন তার নিয়ন্ত্রণে আছে, তারপর যে অ্যাকাউন্টের ঠিকানা সেই ডোমেইনে, সেটি যোগ দিতে চাইতে পারে। স্কুলের নিজের অ্যাকাউন্ট দিয়ে সাইন ইন সংযুক্ত নয়, আর কোনো পৃষ্ঠা তা দেয় না।
+প্রতিষ্ঠানের তালিকা পড়া যায়নি। কিছুই বদলায়নি। এই পৃষ্ঠাটি আবার খুলুন।
+প্রতিষ্ঠান খোলা, তার প্রশাসক বদলানো এবং অর্ডার লিখে রাখা মালিকের কাজ। ডোমেইন যাচাই করা আপনারও কাজ।
+একটি প্রতিষ্ঠান খুলুন
+প্রথম প্রশাসক ঠিক করতে পারেন প্রতিষ্ঠানটি দেখতে কেমন হবে, এর ডোমেইন দাবি করতে পারেন এবং এর নিজের সিস্টেমের জন্য চাবি তৈরি করতে পারেন। কোনো প্রতিষ্ঠানের কোনো প্রশাসক কোর্স প্রকাশ করতে, শিক্ষক নিয়োগ করতে বা কোনো শিক্ষার্থীর নাম দেখতে পারেন না।
+সংক্ষিপ্ত নাম
+ছোট হাতের লাতিন অক্ষর, অঙ্ক ও হাইফেন, {min} থেকে {max}টি। তালিকায় প্রতিষ্ঠানটিকে এটি দিয়েই আলাদা করা হয়, আর এই পৃষ্ঠা পরে এটি বদলাতে পারে না।
+নাম
+ধরন
+মাদ্রাসা
+স্কুল
+মসজিদ
+সংগঠন
+প্রথম প্রশাসকের ইমেইল ঠিকানা
+অ্যাকাউন্টটি আগে থেকেই থাকতে হবে। তিনি পরের বার এই সাইট খুললে প্রতিষ্ঠানটি তাঁর জন্য থাকবে।
+এটি কেন খোলা হচ্ছে?
+কর্মীরা যা সিদ্ধান্ত নিয়েছেন তার নথিতে রাখা হয়।
+খুলুন
+খোলা হয়েছে। এর প্রশাসক এখন এটি সাজিয়ে নিতে পারেন।
+যাচাইয়ের অপেক্ষায় থাকা ডোমেইন
+একজন প্রশাসক বলছেন যে একটি ডোমেইন প্রতিষ্ঠানের নিয়ন্ত্রণে আছে, আর সেখানে প্রকাশ করার জন্য তাঁকে একটি রেকর্ড দেওয়া হয়েছে। রেকর্ডটি নিজে খুঁজে দেখুন, তারপর যা পেলেন তা লিখুন। এখানে কেউ যাচাই না করা পর্যন্ত কেউ ডোমেইনের মাধ্যমে যোগ দেয় না।
+কোনো ডোমেইন অপেক্ষায় নেই।
+দাবি করেছে: {institution}
+দাবি করা হয়েছে: {date}
+ডোমেইনে যে TXT রেকর্ডটি খুঁজতে হবে:
+আপনি কী পেলেন?
+দাবির সঙ্গে রাখা হয়, আর প্রতিষ্ঠানের প্রশাসকদের দেখানো হয়।
+এটি সেখানে আছে। তাদের যোগ দিতে দিন।
+এটি সেখানে নেই। দাবিটি প্রত্যাখ্যান করুন।
+যাচাই করা হয়েছে বলে লিখে রাখা হলো। সেই ডোমেইনের অ্যাকাউন্ট এখন যোগ দিতে চাইতে পারে।
+দাবিটি প্রত্যাখ্যান করা হয়েছে, আর আপনি যা লিখেছেন তা এর সঙ্গে রাখা হয়েছে।
+সব প্রতিষ্ঠান
+এখনো কোনো প্রতিষ্ঠান খোলা হয়নি।
+সদস্য: {count}
+প্রশাসক: {count}
+যাচাই করা ডোমেইন: {count}
+অপেক্ষায় থাকা ডোমেইন: {count}
+স্থগিত
+সংরক্ষণাগারে রাখা
+প্রশাসক বদলান
+অ্যাকাউন্টটিকে আগে থেকেই এই প্রতিষ্ঠানের সদস্য হতে হবে।
+সদস্যের ইমেইল ঠিকানা
+কেন?
+তাঁকে প্রশাসক করুন
+তাঁকে শুধু সদস্য করুন
+সেই অ্যাকাউন্ট এখন এই প্রতিষ্ঠানের প্রশাসক।
+সেই অ্যাকাউন্ট এখন শুধু সদস্য।
+স্কুলগুলো যা কিনেছে
+এই সাইটে কোনো পেমেন্ট নেওয়া হয় না। স্কুল ব্যাংক ট্রান্সফারে বা চালানের বিপরীতে টাকা দেয়, আর মালিক চালানের রেফারেন্সসহ অর্ডারটি এখানে লিখে রাখেন। তারপর স্কুলের প্রশাসকেরা প্রতিটি শিক্ষার্থীর জন্য একটি কোড তৈরি করেন। এই পৃষ্ঠার কিছুই কারও কাছ থেকে টাকা কাটে না, আর এখানকার কিছুই টাকা ফেরত দিতে পারে না।
+অর্ডার লিখে রাখা বন্ধ আছে: {flag} বন্ধ, আর অর্ডার প্রত্যাখ্যাত হবে। মালিক কর্মীদের কনসোল থেকে এটি চালু করেন।
+যা কেনা হয়েছে তা পড়া যায়নি, তাই এখন এই পৃষ্ঠা থেকে কোনো অর্ডার লিখে রাখা যাবে না। এই পৃষ্ঠাটি আবার খুলুন।
+আগে একটি প্রতিষ্ঠান খুলুন। একটি অর্ডার একটি প্রতিষ্ঠানের হয়।
+কোনো কোর্স সক্রিয় নেই, তাই এখনো কেনার কিছু নেই।
+কোর্সগুলো পড়া যায়নি, তাই এখন কোনো অর্ডার লিখে রাখা যাবে না। এই পৃষ্ঠাটি আবার খুলুন।
+একটি অর্ডার লিখে রাখুন
+প্রতিষ্ঠান
+কোর্স
+সবচেয়ে নতুন প্রকাশিত সংস্করণটিই কেনা হয়। যে কোর্সের কিছুই প্রকাশিত হয়নি তা প্রত্যাখ্যাত হয়।
+কতজন শিক্ষার্থী?
+এক অর্ডারে {min} থেকে {max}।
+চালান বা ট্রান্সফারের রেফারেন্স
+স্কুলের প্রশাসকদের দেখানো হয়।
+একজন শিক্ষার্থীর জন্য দাম (ঐচ্ছিক)
+মুদ্রা, তিন অক্ষরে
+বৃত্তি বা পরীক্ষামূলক ব্যবহারের জন্য দুটোই ফাঁকা রাখুন। শূন্য লিখলে বোঝাবে শূন্য দামে সম্মতি হয়েছে।
+স্কুলের জন্য নোট (ঐচ্ছিক)
+কেন?
+কর্মীরা যা সিদ্ধান্ত নিয়েছেন তার নথিতে রাখা হয়, আর স্কুলকে দেখানো হয় না।
+অর্ডারটি লিখে রাখুন
+লিখে রাখা হয়েছে। স্কুল এখন যত কোড তৈরি করতে পারে: {count}
+এ পর্যন্ত অর্ডার
+এখনো কিছু কেনা হয়নি।
+অর্ডার: {count}
+কেনা কোড: {count}
+ব্যবহারে থাকা কোড: {count}
+কাজ চলছে…
+প্রতিষ্ঠানের প্রশাসকেরা নিজেদের পৃষ্ঠা এখানে পরিচালনা করেন: {address}
+আপনি সাইন আউট অবস্থায় আছেন। সাইন ইন করে আবার চেষ্টা করুন।
+আপনার অ্যাকাউন্ট এটি করতে পারে না। কিছুই বদলায়নি।
+ওই ইমেইল ঠিকানার কোনো অ্যাকাউন্ট নেই। কিছুই বদলানো হয়নি।
+সেই প্রতিষ্ঠান পাওয়া যায়নি। কিছুই বদলায়নি।
+সেই দাবি পাওয়া যায়নি। কিছুই বদলায়নি।
+অর্ডার লিখে রাখা এখন বন্ধ আছে। কিছুই লিখে রাখা হয়নি।
+কেউ আগেই সেই দাবির সিদ্ধান্ত নিয়েছেন। কিছুই বদলায়নি। এই পৃষ্ঠাটি আবার খুলুন।
+সেই অ্যাকাউন্ট এই প্রতিষ্ঠানের সদস্য নয়। কিছুই বদলায়নি।
+তিনি প্রতিষ্ঠানের একমাত্র প্রশাসক। আগে অন্য কাউকে প্রশাসক করুন।
+অন্য একটি প্রতিষ্ঠানের আগে থেকেই সেই সংক্ষিপ্ত নাম আছে। কিছুই খোলা হয়নি।
+সেই কোর্সের কোনো প্রকাশিত সংস্করণ নেই, তাই কেনার কিছু নেই। কিছুই লিখে রাখা হয়নি।
+এই পৃষ্ঠা পড়ার পর এই প্রতিষ্ঠানের জন্য একটি অর্ডার লিখে রাখা হয়েছে। এখন কিছুই লিখে রাখা হয়নি। নিচের তালিকা দেখুন, আর এটি অন্য অর্ডার হলে লিখে রাখুন।
+সংক্ষিপ্ত নামটি ছোট হাতের লাতিন অক্ষর, অঙ্ক ও হাইফেনে লিখুন, {min} থেকে {max}টি।
+নামটি লিখুন, {min} থেকে {max} অক্ষর।
+এটি কোন ধরনের প্রতিষ্ঠান তা বেছে নিন।
+একটি ইমেইল ঠিকানা লিখুন।
+কারণ লিখুন, {max} অক্ষরের বেশি নয়।
+আপনি যা পেয়েছেন তা লিখুন, {max} অক্ষরের বেশি নয়।
+{min} থেকে {max} পর্যন্ত একটি পূর্ণ সংখ্যা লিখুন।
+চালান বা ট্রান্সফারের রেফারেন্স লিখুন, {min} থেকে {max} অক্ষর।
+দাম অঙ্কে লিখুন, ছোট অংশের আগে একটি বিন্দু দিয়ে, এভাবে: {example}। যে মুদ্রার ছোট অংশ নেই তাতে পূর্ণসংখ্যা লিখুন।
+মুদ্রাটি তার তিন অক্ষরে লিখুন, এভাবে: {example}। দামের জন্য মুদ্রা লাগে, আর মুদ্রার জন্য দাম।
+নোটটি {max} অক্ষরের বেশি না করে লিখুন।
+এটি করা যায়নি। কিছুই বদলায়নি।
+এটি করা হয়েছে কি না আমরা নিশ্চিত করতে পারিনি। দেখতে এই পাতা আবার খুলুন।
+অর্ডারটি লিখে রাখা হয়েছে কি না আমরা জানি না। আবার লিখে রাখার আগে নিচের তালিকা দেখুন: সেখানে থাকলে তা লিখে রাখা হয়েছে।
+### hi
+प्रशासन
+संस्थाएँ
+कोई मदरसा, स्कूल, मस्जिद या संगठन जिसका अपना पृष्ठ हो। इसके प्रशासक तय करते हैं कि यह कैसा दिखे, इसके डोमेन का दावा करते हैं और अपने लोगों की गिनती पढ़ते हैं। वे ऐसा कुछ नहीं कर सकते जो स्टाफ़ की कोई भूमिका करती है।
+संस्था क्या नहीं है
+यह शिक्षार्थियों को देखने का ज़रिया नहीं है: संस्था जो पढ़ती है वह गिनती है, बिना नाम के और बिना किसी शिक्षार्थी के नंबर के। यह भुगतान का पृष्ठ नहीं है: स्कूल इस साइट के बाहर भुगतान करता है, और उसने जो ख़रीदा वह इस पृष्ठ पर लिखा जाता है।
+संस्था साबित करती है कि एक डोमेन उसके नियंत्रण में है, फिर जिस खाते का पता उस डोमेन पर हो वह जुड़ने का अनुरोध कर सकता है। स्कूल के अपने खाते से साइन इन जुड़ा हुआ नहीं है, और कोई पृष्ठ इसकी पेशकश नहीं करता।
+संस्थाओं की सूची पढ़ी नहीं जा सकी। कुछ नहीं बदला। यह पृष्ठ फिर से खोलें।
+संस्था खोलना, उसके प्रशासक बदलना और ऑर्डर दर्ज करना मालिक का काम है। डोमेन जाँचना आपका काम भी है।
+संस्था खोलें
+पहला प्रशासक तय कर सकता है कि संस्था कैसी दिखे, उसके डोमेन का दावा कर सकता है और उसकी अपनी प्रणालियों के लिए कुंजियाँ बना सकता है। किसी संस्था का कोई प्रशासक कोर्स प्रकाशित नहीं कर सकता, शिक्षक नियुक्त नहीं कर सकता और किसी शिक्षार्थी का नाम नहीं देख सकता।
+छोटा नाम
+छोटे लैटिन अक्षर, अंक और हाइफ़न, {min} से {max} तक। सूचियों में संस्था इसी से पहचानी जाती है, और यह पृष्ठ बाद में इसे बदल नहीं सकता।
+नाम
+प्रकार
+मदरसा
+स्कूल
+मस्जिद
+संगठन
+पहले प्रशासक का ईमेल पता
+खाता पहले से मौजूद होना चाहिए। अगली बार जब वे यह साइट खोलेंगे तो संस्था उनके लिए मौजूद होगी।
+इसे क्यों खोला जा रहा है?
+स्टाफ़ के फ़ैसलों के रिकॉर्ड में रखा जाता है।
+खोलें
+खोल दी गई। इसका प्रशासक अब इसे तैयार कर सकता है।
+जाँच की प्रतीक्षा में डोमेन
+एक प्रशासक कहता है कि डोमेन संस्था के नियंत्रण में है, और उसे वहाँ प्रकाशित करने के लिए एक रिकॉर्ड दिया गया है। रिकॉर्ड ख़ुद खोजें, फिर लिखें कि आपको क्या मिला। जब तक यहाँ कोई इसे जाँच न ले, कोई डोमेन के ज़रिये नहीं जुड़ता।
+कोई डोमेन प्रतीक्षा में नहीं है।
+दावा करने वाली संस्था: {institution}
+दावा किया गया: {date}
+डोमेन पर खोजने के लिए TXT रिकॉर्ड:
+आपको क्या मिला?
+दावे के साथ रखा जाता है, और संस्था के प्रशासकों को दिखाया जाता है।
+वह वहाँ है। उन्हें जुड़ने दें।
+वह वहाँ नहीं है। दावा अस्वीकार करें।
+जाँचा हुआ दर्ज कर लिया गया। उस डोमेन के खाते अब जुड़ने का अनुरोध कर सकते हैं।
+दावा अस्वीकार कर दिया गया, और आपका लिखा उसके साथ रखा गया है।
+सभी संस्थाएँ
+अभी तक कोई संस्था नहीं खोली गई।
+सदस्य: {count}
+प्रशासक: {count}
+जाँचे गए डोमेन: {count}
+प्रतीक्षा में डोमेन: {count}
+निलंबित
+संग्रहीत
+प्रशासक बदलें
+खाता पहले से इस संस्था का सदस्य होना चाहिए।
+सदस्य का ईमेल पता
+क्यों?
+उन्हें प्रशासक बनाएँ
+उन्हें केवल सदस्य बनाएँ
+वह खाता अब इस संस्था का प्रशासक है।
+वह खाता अब केवल सदस्य है।
+स्कूलों ने क्या ख़रीदा
+इस साइट पर कोई भुगतान नहीं लिया जाता। स्कूल बैंक ट्रांसफ़र से या चालान के बदले भुगतान करता है, और मालिक ऑर्डर को चालान के संदर्भ के साथ यहाँ लिखता है। फिर स्कूल के प्रशासक हर शिक्षार्थी के लिए एक कोड बनाते हैं। इस पृष्ठ की कोई चीज़ किसी से पैसा नहीं लेती, और इसकी कोई चीज़ पैसा लौटा नहीं सकती।
+ऑर्डर दर्ज करना बंद है: {flag} बंद है, और ऑर्डर अस्वीकार हो जाएगा। मालिक इसे स्टाफ़ कंसोल से चालू करता है।
+जो ख़रीदा गया वह पढ़ा नहीं जा सका, इसलिए अभी इस पृष्ठ से कोई ऑर्डर दर्ज नहीं हो सकता। यह पृष्ठ फिर से खोलें।
+पहले एक संस्था खोलें। ऑर्डर किसी एक संस्था का होता है।
+कोई कोर्स सक्रिय नहीं है, इसलिए अभी ख़रीदने को कुछ नहीं है।
+कोर्स पढ़े नहीं जा सके, इसलिए अभी कोई ऑर्डर दर्ज नहीं हो सकता। यह पृष्ठ फिर से खोलें।
+ऑर्डर दर्ज करें
+संस्था
+कोर्स
+सबसे नया प्रकाशित संस्करण ख़रीदा जाता है। जिस कोर्स का कुछ प्रकाशित नहीं हुआ वह अस्वीकार हो जाता है।
+कितने शिक्षार्थी?
+एक ऑर्डर में {min} से {max} तक।
+चालान या ट्रांसफ़र का संदर्भ
+स्कूल के प्रशासकों को दिखाया जाता है।
+एक शिक्षार्थी के लिए कीमत (वैकल्पिक)
+मुद्रा, तीन अक्षरों में
+छात्रवृत्ति या परीक्षण के लिए दोनों ख़ाली छोड़ें। शून्य का मतलब होगा कि शून्य कीमत तय हुई।
+स्कूल के लिए नोट (वैकल्पिक)
+क्यों?
+स्टाफ़ के फ़ैसलों के रिकॉर्ड में रखा जाता है, और स्कूल को नहीं दिखाया जाता।
+यह ऑर्डर दर्ज करें
+दर्ज हो गया। स्कूल अब इतने कोड बना सकता है: {count}
+अब तक के ऑर्डर
+अभी तक कुछ नहीं ख़रीदा गया।
+ऑर्डर: {count}
+ख़रीदे गए कोड: {count}
+इस्तेमाल में कोड: {count}
+काम चल रहा है…
+संस्था के प्रशासक अपना पृष्ठ यहाँ सँभालते हैं: {address}
+आप साइन आउट हैं। साइन इन करके फिर कोशिश करें।
+आपका खाता यह नहीं कर सकता। कुछ नहीं बदला।
+इस ईमेल पते का कोई खाता नहीं है। कुछ नहीं बदला।
+वह संस्था नहीं मिली। कुछ नहीं बदला।
+वह दावा नहीं मिला। कुछ नहीं बदला।
+ऑर्डर दर्ज करना अभी बंद है। कुछ दर्ज नहीं हुआ।
+कोई उस दावे का फ़ैसला पहले ही कर चुका है। कुछ नहीं बदला। यह पृष्ठ फिर से खोलें।
+वह खाता इस संस्था का सदस्य नहीं है। कुछ नहीं बदला।
+यह संस्था का अकेला प्रशासक है। पहले किसी और को प्रशासक बनाएँ।
+वह छोटा नाम पहले से किसी और संस्था का है। कुछ नहीं खोला गया।
+उस कोर्स का कोई प्रकाशित संस्करण नहीं है, इसलिए ख़रीदने को कुछ नहीं है। कुछ दर्ज नहीं हुआ।
+यह पृष्ठ पढ़े जाने के बाद इस संस्था के लिए एक ऑर्डर दर्ज हुआ है। अभी कुछ दर्ज नहीं हुआ। नीचे सूची देखें, और अगर यह कोई और ऑर्डर है तो इसे दर्ज करें।
+छोटा नाम छोटे लैटिन अक्षरों, अंकों और हाइफ़न में लिखें, {min} से {max} तक।
+नाम लिखें, {min} से {max} अक्षर।
+चुनें कि यह किस प्रकार की संस्था है।
+एक ईमेल पता लिखें।
+कारण लिखें, अधिक से अधिक {max} अक्षरों में।
+जो मिला वह लिखें, अधिक से अधिक {max} अक्षरों में।
+{min} से {max} तक की कोई पूर्ण संख्या लिखें।
+चालान या ट्रांसफ़र का संदर्भ लिखें, {min} से {max} अक्षर।
+कीमत अंकों में लिखें, छोटे हिस्से से पहले बिंदु लगाकर, इस तरह: {example}। जिस मुद्रा का कोई छोटा हिस्सा नहीं, उसमें पूर्ण संख्या लिखें।
+मुद्रा उसके तीन अक्षरों में लिखें, इस तरह: {example}। कीमत को मुद्रा चाहिए, और मुद्रा को कीमत।
+नोट अधिक से अधिक {max} अक्षरों में लिखें।
+यह नहीं हो सका। कुछ नहीं बदला।
+हम पुष्टि नहीं कर सके कि यह हो गया। देखने के लिए यह पृष्ठ फिर खोलें।
+हमें नहीं पता कि ऑर्डर दर्ज हुआ या नहीं। दोबारा दर्ज करने से पहले नीचे सूची देखें: अगर वह वहाँ है तो दर्ज हो चुका है।
+### fr
+Administration
+Établissements
+Une madrasa, une école, une mosquée ou une organisation qui a sa propre page. Ses administrateurs règlent son apparence, revendiquent son domaine et lisent les chiffres de ses propres membres. Ils ne peuvent rien faire de ce que fait un rôle du personnel.
+Ce qu’un établissement n’est pas
+Ce n’est pas un moyen de voir les apprenants : ce qu’un établissement lit, ce sont des chiffres, sans nom ni numéro d’apprenant. Ce n’est pas une caisse : une école paie en dehors de ce site, et ce qu’elle a acheté est noté sur cette page.
+Un établissement prouve qu’il contrôle un domaine, et un compte dont l’adresse est à ce domaine peut alors demander à le rejoindre. La connexion avec le compte propre à une école n’est pas raccordée, et aucune page ne la propose.
+La liste des établissements n’a pas pu être lue. Rien n’a été modifié. Ouvrez de nouveau cette page.
+Ouvrir un établissement, changer ses administrateurs et enregistrer une commande relèvent du propriétaire. Vérifier un domaine vous revient aussi.
+Ouvrir un établissement
+Le premier administrateur peut régler l’apparence de l’établissement, revendiquer son domaine et créer des clés pour ses propres systèmes. Aucun administrateur d’un établissement ne peut publier un cours, nommer un enseignant ni voir le nom d’un apprenant.
+Nom court
+Des minuscules latines, des chiffres et des traits d’union, de {min} à {max}. C’est par lui qu’on distingue l’établissement dans les listes, et cette page ne peut plus le changer ensuite.
+Nom
+Type
+Madrasa
+École
+Mosquée
+Organisation
+Adresse e-mail du premier administrateur
+Le compte doit déjà exister. L’établissement sera là pour cette personne la prochaine fois qu’elle ouvrira ce site.
+Pourquoi l’ouvre-t-on ?
+Conservé dans le registre de ce que le personnel a décidé.
+L’ouvrir
+Ouvert. Son administrateur peut le configurer maintenant.
+Domaines en attente de vérification
+Un administrateur déclare que l’établissement contrôle un domaine, et un enregistrement à y publier lui a été remis. Cherchez vous-même l’enregistrement, puis écrivez ce que vous avez trouvé. Personne ne rejoint par un domaine tant que quelqu’un ici ne l’a pas vérifié.
+Aucun domaine n’est en attente.
+Revendiqué par : {institution}
+Revendiqué le : {date}
+L’enregistrement TXT à chercher au domaine :
+Qu’avez-vous trouvé ?
+Conservé avec la revendication, et montré aux administrateurs de l’établissement.
+Il y est. Les laisser rejoindre.
+Il n’y est pas. Refuser la revendication.
+Enregistré comme vérifié. Les comptes de ce domaine peuvent maintenant demander à rejoindre l’établissement.
+La revendication a été refusée, et ce que vous avez écrit est conservé avec elle.
+Tous les établissements
+Aucun établissement n’a encore été ouvert.
+Membres : {count}
+Administrateurs : {count}
+Domaines vérifiés : {count}
+Domaines en attente : {count}
+Suspendu
+Archivé
+Changer un administrateur
+Le compte doit déjà être membre de cet établissement.
+Adresse e-mail du membre
+Pourquoi ?
+En faire un administrateur
+En faire un simple membre
+Ce compte est maintenant administrateur de cet établissement.
+Ce compte est maintenant simple membre.
+Ce que les écoles ont acheté
+Aucun paiement n’est encaissé sur ce site. L’école paie par virement bancaire ou sur facture, et le propriétaire note ici la commande avec la référence de la facture. Ensuite, les administrateurs de l’école créent un code pour chaque apprenant. Rien sur cette page ne débite qui que ce soit, et rien ici ne peut rendre de l’argent.
+L’enregistrement des commandes est désactivé : {flag} est désactivé, et une commande serait refusée. Le propriétaire l’active depuis la console du personnel.
+Ce qui a été acheté n’a pas pu être lu ; aucune commande ne peut donc être enregistrée depuis cette page pour l’instant. Ouvrez de nouveau cette page.
+Ouvrez d’abord un établissement. Une commande appartient à un établissement.
+Aucun cours n’est actif ; il n’y a donc encore rien à acheter.
+Les cours n’ont pas pu être lus ; aucune commande ne peut donc être enregistrée pour l’instant. Ouvrez de nouveau cette page.
+Enregistrer une commande
+Établissement
+Cours
+C’est la version publiée la plus récente qui est achetée. Un cours dont rien n’est publié est refusé.
+Combien d’apprenants ?
+De {min} à {max} par commande.
+Référence de la facture ou du virement
+Montrée aux administrateurs de l’école.
+Prix pour un apprenant (facultatif)
+Devise, en trois lettres
+Laissez les deux vides pour une bourse ou un essai. Un zéro dirait qu’un prix nul a été convenu.
+Note pour l’école (facultative)
+Pourquoi ?
+Conservé dans le registre de ce que le personnel a décidé, et non montré à l’école.
+Enregistrer la commande
+Enregistrée. Codes que l’école peut créer maintenant : {count}
+Commandes à ce jour
+Rien n’a encore été acheté.
+Commandes : {count}
+Codes achetés : {count}
+Codes en cours d’utilisation : {count}
+En cours…
+Les administrateurs d’un établissement gèrent leur propre page ici : {address}
+Vous êtes déconnecté. Connectez-vous et réessayez.
+Votre compte ne peut pas faire cela. Rien n’a été modifié.
+Aucun compte n’a cette adresse e-mail. Rien n’a été modifié.
+Cet établissement est introuvable. Rien n’a été modifié.
+Cette revendication est introuvable. Rien n’a été modifié.
+L’enregistrement des commandes est désactivé pour le moment. Rien n’a été enregistré.
+Quelqu’un a déjà statué sur cette revendication. Rien n’a été modifié. Ouvrez de nouveau cette page.
+Ce compte n’est pas membre de cet établissement. Rien n’a été modifié.
+C’est le seul administrateur de l’établissement. Faites d’abord de quelqu’un d’autre un administrateur.
+Un autre établissement porte déjà ce nom court. Rien n’a été ouvert.
+Ce cours n’a aucune version publiée ; il n’y a donc rien à acheter. Rien n’a été enregistré.
+Une commande a été enregistrée pour cet établissement depuis que cette page a été lue. Rien n’a été enregistré maintenant. Regardez la liste ci-dessous, et enregistrez celle-ci s’il s’agit d’une autre commande.
+Écrivez le nom court en minuscules latines, chiffres et traits d’union, de {min} à {max}.
+Écrivez le nom, de {min} à {max} caractères.
+Choisissez le type d’établissement.
+Écrivez une adresse e-mail.
+Écrivez pourquoi, en {max} caractères au plus.
+Écrivez ce que vous avez trouvé, en {max} caractères au plus.
+Saisissez un nombre entier de {min} à {max}.
+Écrivez la référence de la facture ou du virement, de {min} à {max} caractères.
+Écrivez le prix en chiffres, avec un point avant la plus petite partie, comme ceci : {example}. Une devise sans plus petite partie prend un nombre entier.
+Écrivez la devise avec ses trois lettres, comme ceci : {example}. Un prix exige une devise, et une devise exige un prix.
+Écrivez la note en {max} caractères au plus.
+Cela n’a pas pu être fait. Rien n’a été modifié.
+Nous n’avons pas pu confirmer que cela a été fait. Rouvrez cette page pour le voir.
+Nous ne savons pas si la commande a été enregistrée. Regardez la liste ci-dessous avant de l’enregistrer de nouveau : si elle y est, elle a été enregistrée.
+### es
+Administración
+Instituciones
+Una madrasa, una escuela, una mezquita o una organización con página propia. Sus administradores ajustan su aspecto, reclaman su dominio y leen las cifras de su propia gente. No pueden hacer nada de lo que hace un rol del personal.
+Lo que una institución no es
+No es una forma de ver a los alumnos: lo que una institución lee son cifras, sin nombre y sin número de alumno. No es una caja: la escuela paga fuera de este sitio, y lo que compró se anota en esta página.
+Una institución demuestra que controla un dominio, y entonces una cuenta cuya dirección está en ese dominio puede pedir unirse. Iniciar sesión con la cuenta propia de una escuela no está conectado, y ninguna página lo ofrece.
+No se pudo leer la lista de instituciones. No se cambió nada. Abra esta página de nuevo.
+Abrir una institución, cambiar sus administradores y registrar un pedido es trabajo del propietario. Comprobar un dominio también es trabajo suyo.
+Abrir una institución
+El primer administrador puede ajustar el aspecto de la institución, reclamar su dominio y crear claves para sus propios sistemas. Ningún administrador de una institución puede publicar un curso, nombrar a un docente ni ver el nombre de un alumno.
+Nombre corto
+Letras latinas minúsculas, cifras y guiones, de {min} a {max}. Con él se distingue la institución en las listas, y esta página no puede cambiarlo después.
+Nombre
+Tipo
+Madrasa
+Escuela
+Mezquita
+Organización
+Dirección de correo electrónico del primer administrador
+La cuenta ya debe existir. La institución estará ahí para esa persona la próxima vez que abra este sitio.
+¿Por qué se abre?
+Se guarda en el registro de lo que decidió el personal.
+Abrirla
+Abierta. Su administrador ya puede configurarla.
+Dominios a la espera de comprobación
+Un administrador dice que la institución controla un dominio, y se le ha dado un registro para publicarlo allí. Busque usted el registro y luego escriba lo que encontró. Nadie se une por un dominio hasta que alguien aquí lo haya comprobado.
+Ningún dominio está esperando.
+Reclamado por: {institution}
+Reclamado: {date}
+El registro TXT que hay que buscar en el dominio:
+¿Qué encontró?
+Se guarda con la reclamación y se muestra a los administradores de la institución.
+Está ahí. Permitir que se unan.
+No está ahí. Rechazar la reclamación.
+Registrado como comprobado. Las cuentas de ese dominio ya pueden pedir unirse.
+La reclamación fue rechazada, y lo que usted escribió se guarda con ella.
+Todas las instituciones
+Todavía no se ha abierto ninguna institución.
+Miembros: {count}
+Administradores: {count}
+Dominios comprobados: {count}
+Dominios en espera: {count}
+Suspendida
+Archivada
+Cambiar un administrador
+La cuenta ya debe ser miembro de esta institución.
+Dirección de correo electrónico del miembro
+¿Por qué?
+Hacerla administradora
+Dejarla solo como miembro
+Esa cuenta ahora es administradora de esta institución.
+Esa cuenta ahora es solo miembro.
+Lo que han comprado las escuelas
+En este sitio no se cobra ningún pago. La escuela paga por transferencia bancaria o contra factura, y el propietario anota aquí el pedido con la referencia de la factura. Después, los administradores de la escuela crean un código para cada alumno. Nada de esta página le cobra a nadie, y nada de aquí puede devolver dinero.
+El registro de pedidos está desactivado: {flag} está desactivado, y un pedido sería rechazado. El propietario lo activa desde la consola del personal.
+No se pudo leer lo que se ha comprado, así que ahora no se puede registrar ningún pedido desde esta página. Abra esta página de nuevo.
+Abra primero una institución. Un pedido pertenece a una.
+Ningún curso está activo, así que todavía no hay nada que comprar.
+No se pudieron leer los cursos, así que ahora no se puede registrar ningún pedido. Abra esta página de nuevo.
+Registrar un pedido
+Institución
+Curso
+Lo que se compra es la versión publicada más reciente. Un curso sin nada publicado se rechaza.
+¿Cuántos alumnos?
+De {min} a {max} en un pedido.
+Referencia de la factura o de la transferencia
+Se muestra a los administradores de la escuela.
+Precio por alumno (opcional)
+Moneda, con tres letras
+Deje ambos vacíos para una beca o una prueba. Un cero diría que se acordó un precio de nada.
+Nota para la escuela (opcional)
+¿Por qué?
+Se guarda en el registro de lo que decidió el personal, y no se muestra a la escuela.
+Registrar el pedido
+Registrado. Códigos que la escuela puede crear ahora: {count}
+Pedidos hasta ahora
+Todavía no se ha comprado nada.
+Pedidos: {count}
+Códigos comprados: {count}
+Códigos en uso: {count}
+Procesando…
+Los administradores de una institución gestionan su propia página aquí: {address}
+Su sesión está cerrada. Inicie sesión e inténtelo de nuevo.
+Su cuenta no puede hacer eso. No se cambió nada.
+Ninguna cuenta tiene esa dirección de correo. No se cambió nada.
+No se encontró esa institución. No se cambió nada.
+No se encontró esa reclamación. No se cambió nada.
+El registro de pedidos está desactivado por ahora. No se registró nada.
+Alguien ya decidió esa reclamación. No se cambió nada. Abra esta página de nuevo.
+Esa cuenta no es miembro de esta institución. No se cambió nada.
+Es el único administrador de la institución. Haga primero administradora a otra persona.
+Otra institución ya tiene ese nombre corto. No se abrió nada.
+Ese curso no tiene ninguna versión publicada, así que no hay nada que comprar. No se registró nada.
+Se ha registrado un pedido para esta institución desde que se leyó esta página. Ahora no se registró nada. Mire la lista de abajo, y registre este si es otro pedido.
+Escriba el nombre corto con letras latinas minúsculas, cifras y guiones, de {min} a {max}.
+Escriba el nombre, de {min} a {max} caracteres.
+Elija qué tipo de institución es.
+Escriba una dirección de correo electrónico.
+Escriba por qué, en no más de {max} caracteres.
+Escriba lo que encontró, en no más de {max} caracteres.
+Escriba un número entero de {min} a {max}.
+Escriba la referencia de la factura o de la transferencia, de {min} a {max} caracteres.
+Escriba el precio en cifras, con un punto antes de la parte menor, así: {example}. Una moneda sin parte menor lleva un número entero.
+Escriba la moneda con sus tres letras, así: {example}. Un precio necesita una moneda, y una moneda necesita un precio.
+Escriba la nota en no más de {max} caracteres.
+Eso no se pudo hacer. No se cambió nada.
+No pudimos confirmar que eso se hizo. Abra esta página de nuevo para verlo.
+No sabemos si el pedido se registró. Mire la lista de abajo antes de registrarlo otra vez: si está ahí, se registró.
+### pt
+Administração
+Instituições
+Uma madraça, uma escola, uma mesquita ou uma organização com página própria. Os seus administradores definem o seu aspeto, reivindicam o seu domínio e leem os números da sua própria gente. Não podem fazer nada do que faz um papel do pessoal.
+O que uma instituição não é
+Não é uma forma de ver alunos: o que uma instituição lê são números, sem nome e sem número de aluno. Não é uma caixa: a escola paga fora deste site, e o que comprou fica escrito nesta página.
+Uma instituição prova que controla um domínio, e uma conta cujo endereço está nesse domínio pode então pedir para aderir. Iniciar sessão com a conta da própria escola não está ligado, e nenhuma página o oferece.
+Não foi possível ler a lista de instituições. Nada foi alterado. Abra esta página de novo.
+Abrir uma instituição, mudar os seus administradores e registar uma encomenda é trabalho do proprietário. Verificar um domínio também é trabalho seu.
+Abrir uma instituição
+O primeiro administrador pode definir o aspeto da instituição, reivindicar o seu domínio e criar chaves para os seus próprios sistemas. Nenhum administrador de uma instituição pode publicar um curso, nomear um professor ou ver o nome de um aluno.
+Nome curto
+Letras latinas minúsculas, algarismos e hífenes, de {min} a {max}. É por ele que a instituição se distingue nas listas, e esta página não o pode mudar depois.
+Nome
+Tipo
+Madraça
+Escola
+Mesquita
+Organização
+Endereço de e-mail do primeiro administrador
+A conta já tem de existir. A instituição estará lá para essa pessoa da próxima vez que abrir este site.
+Porque é que está a ser aberta?
+Guardado no registo do que o pessoal decidiu.
+Abrir
+Aberta. O seu administrador já a pode configurar.
+Domínios à espera de verificação
+Um administrador diz que a instituição controla um domínio, e foi-lhe dado um registo para publicar lá. Procure o registo por si, depois escreva o que encontrou. Ninguém adere por um domínio até alguém aqui o ter verificado.
+Nenhum domínio está à espera.
+Reivindicado por: {institution}
+Reivindicado: {date}
+O registo TXT a procurar no domínio:
+O que encontrou?
+Guardado com a reivindicação, e mostrado aos administradores da instituição.
+Está lá. Deixar que adiram.
+Não está lá. Recusar a reivindicação.
+Registado como verificado. As contas desse domínio já podem pedir para aderir.
+A reivindicação foi recusada, e o que escreveu fica guardado com ela.
+Todas as instituições
+Ainda não foi aberta nenhuma instituição.
+Membros: {count}
+Administradores: {count}
+Domínios verificados: {count}
+Domínios à espera: {count}
+Suspensa
+Arquivada
+Mudar um administrador
+A conta já tem de ser membro desta instituição.
+Endereço de e-mail do membro
+Porquê?
+Torná-la administradora
+Torná-la apenas membro
+Essa conta é agora administradora desta instituição.
+Essa conta é agora apenas membro.
+O que as escolas compraram
+Neste site não é cobrado nenhum pagamento. A escola paga por transferência bancária ou contra fatura, e o proprietário escreve aqui a encomenda com a referência da fatura. Depois, os administradores da escola criam um código para cada aluno. Nada nesta página cobra a quem quer que seja, e nada aqui pode devolver dinheiro.
+O registo de encomendas está desligado: {flag} está desligado, e uma encomenda seria recusada. O proprietário liga-o a partir da consola do pessoal.
+Não foi possível ler o que foi comprado, por isso nenhuma encomenda pode ser registada a partir desta página agora. Abra esta página de novo.
+Abra primeiro uma instituição. Uma encomenda pertence a uma.
+Nenhum curso está ativo, por isso ainda não há nada para comprar.
+Não foi possível ler os cursos, por isso nenhuma encomenda pode ser registada agora. Abra esta página de novo.
+Registar uma encomenda
+Instituição
+Curso
+O que se compra é a versão publicada mais recente. Um curso sem nada publicado é recusado.
+Quantos alunos?
+De {min} a {max} numa encomenda.
+Referência da fatura ou da transferência
+Mostrada aos administradores da escola.
+Preço por aluno (opcional)
+Moeda, em três letras
+Deixe ambos vazios para uma bolsa ou uma experiência. Um zero diria que foi acordado um preço de nada.
+Nota para a escola (opcional)
+Porquê?
+Guardado no registo do que o pessoal decidiu, e não mostrado à escola.
+Registar a encomenda
+Registada. Códigos que a escola pode criar agora: {count}
+Encomendas até agora
+Ainda nada foi comprado.
+Encomendas: {count}
+Códigos comprados: {count}
+Códigos em uso: {count}
+A processar…
+Os administradores de uma instituição gerem a sua própria página aqui: {address}
+A sua sessão está terminada. Inicie sessão e tente de novo.
+A sua conta não pode fazer isso. Nada foi alterado.
+Nenhuma conta tem esse endereço de e-mail. Nada foi alterado.
+Não foi possível encontrar essa instituição. Nada foi alterado.
+Não foi possível encontrar essa reivindicação. Nada foi alterado.
+O registo de encomendas está desligado de momento. Nada foi registado.
+Alguém já decidiu essa reivindicação. Nada foi alterado. Abra esta página de novo.
+Essa conta não é membro desta instituição. Nada foi alterado.
+É o único administrador da instituição. Torne primeiro outra pessoa administradora.
+Outra instituição já tem esse nome curto. Nada foi aberto.
+Esse curso não tem nenhuma versão publicada, por isso não há nada para comprar. Nada foi registado.
+Foi registada uma encomenda para esta instituição desde que esta página foi lida. Nada foi registado agora. Veja a lista abaixo, e registe esta se for outra encomenda.
+Escreva o nome curto em letras latinas minúsculas, algarismos e hífenes, de {min} a {max}.
+Escreva o nome, de {min} a {max} caracteres.
+Escolha o tipo de instituição.
+Escreva um endereço de e-mail.
+Escreva porquê, em não mais de {max} caracteres.
+Escreva o que encontrou, em não mais de {max} caracteres.
+Escreva um número inteiro de {min} a {max}.
+Escreva a referência da fatura ou da transferência, de {min} a {max} caracteres.
+Escreva o preço em algarismos, com um ponto antes da parte menor, assim: {example}. Uma moeda sem parte menor leva um número inteiro.
+Escreva a moeda com as suas três letras, assim: {example}. Um preço precisa de uma moeda, e uma moeda precisa de um preço.
+Escreva a nota em não mais de {max} caracteres.
+Não foi possível fazer isso. Nada foi alterado.
+Não conseguimos confirmar que isso foi feito. Abra esta página de novo para ver.
+Não sabemos se a encomenda foi registada. Veja a lista abaixo antes de a registar outra vez: se lá estiver, foi registada.
+### sw
+Usimamizi
+Taasisi
+Madrasa, shule, msikiti au shirika lenye ukurasa wake lenyewe. Wasimamizi wake huweka jinsi inavyoonekana, hudai kikoa chake na husoma idadi za watu wake wenyewe. Hawawezi kufanya chochote ambacho jukumu la wafanyakazi hufanya.
+Kile ambacho taasisi si
+Si njia ya kuwaona wanafunzi: kile taasisi inachosoma ni idadi, bila jina na bila namba ya mwanafunzi. Si mahali pa malipo: shule hulipa nje ya tovuti hii, na ilichonunua huandikwa kwenye ukurasa huu.
+Taasisi huthibitisha kwamba inadhibiti kikoa, kisha akaunti ambayo anwani yake iko kwenye kikoa hicho inaweza kuomba kujiunga. Kuingia kwa akaunti ya shule yenyewe hakujaunganishwa, na hakuna ukurasa unaokutoa.
+Orodha ya taasisi haikuweza kusomwa. Hakuna kilichobadilishwa. Fungua ukurasa huu tena.
+Kufungua taasisi, kubadilisha wasimamizi wake na kuandika agizo ni kazi ya mmiliki. Kukagua kikoa ni kazi yako pia.
+Fungua taasisi
+Msimamizi wa kwanza anaweza kuweka jinsi taasisi inavyoonekana, kudai kikoa chake na kutengeneza funguo za mifumo yake yenyewe. Hakuna msimamizi wa taasisi anayeweza kuchapisha kozi, kumteua mwalimu au kuona jina la mwanafunzi.
+Jina fupi
+Herufi ndogo za Kilatini, tarakimu na vistari, {min} hadi {max}. Ndilo linaloitofautisha taasisi kwenye orodha, na ukurasa huu hauwezi kulibadilisha baadaye.
+Jina
+Aina
+Madrasa
+Shule
+Msikiti
+Shirika
+Anwani ya barua pepe ya msimamizi wa kwanza
+Akaunti lazima iwepo tayari. Taasisi itakuwepo kwa ajili yake atakapofungua tovuti hii tena.
+Kwa nini inafunguliwa?
+Huhifadhiwa kwenye rekodi ya yale wafanyakazi walioamua.
+Ifungue
+Imefunguliwa. Msimamizi wake anaweza kuiandaa sasa.
+Vikoa vinavyosubiri kukaguliwa
+Msimamizi anasema taasisi inadhibiti kikoa, na amepewa rekodi ya kuichapisha hapo. Itafute rekodi hiyo mwenyewe, kisha andika ulichokipata. Hakuna anayejiunga kupitia kikoa hadi mtu hapa awe amekikagua.
+Hakuna kikoa kinachosubiri.
+Kimedaiwa na: {institution}
+Kimedaiwa: {date}
+Rekodi ya TXT ya kutafuta kwenye kikoa:
+Umepata nini?
+Huhifadhiwa pamoja na dai, na huonyeshwa kwa wasimamizi wa taasisi.
+Ipo. Waruhusu wajiunge.
+Haipo. Likatae dai.
+Imeandikwa kuwa kimekaguliwa. Akaunti za kikoa hicho zinaweza kuomba kujiunga sasa.
+Dai limekataliwa, na ulichoandika kimehifadhiwa pamoja nalo.
+Taasisi zote
+Hakuna taasisi iliyofunguliwa bado.
+Wanachama: {count}
+Wasimamizi: {count}
+Vikoa vilivyokaguliwa: {count}
+Vikoa vinavyosubiri: {count}
+Imesimamishwa
+Imewekwa kwenye kumbukumbu
+Badilisha msimamizi
+Akaunti lazima iwe tayari mwanachama wa taasisi hii.
+Anwani ya barua pepe ya mwanachama
+Kwa nini?
+Mfanye msimamizi
+Mfanye mwanachama tu
+Akaunti hiyo sasa ni msimamizi wa taasisi hii.
+Akaunti hiyo sasa ni mwanachama tu.
+Kile shule zilichonunua
+Hakuna malipo yanayochukuliwa kwenye tovuti hii. Shule hulipa kwa uhamisho wa benki au kwa ankara, na mmiliki huliandika agizo hapa pamoja na kumbukumbu ya ankara. Kisha wasimamizi wa shule hutengeneza msimbo mmoja kwa kila mwanafunzi. Hakuna chochote kwenye ukurasa huu kinachomtoza mtu yeyote, na hakuna chochote hapa kinachoweza kurudisha pesa.
+Kuandika agizo kumezimwa: {flag} imezimwa, na agizo lingekataliwa. Mmiliki huiwasha kutoka kwenye dashibodi ya wafanyakazi.
+Kilichonunuliwa hakikuweza kusomwa, kwa hiyo hakuna agizo linaloweza kuandikwa kutoka ukurasa huu sasa. Fungua ukurasa huu tena.
+Fungua taasisi kwanza. Agizo ni la taasisi moja.
+Hakuna kozi iliyo hai, kwa hiyo bado hakuna cha kununua.
+Kozi hazikuweza kusomwa, kwa hiyo hakuna agizo linaloweza kuandikwa sasa. Fungua ukurasa huu tena.
+Andika agizo
+Taasisi
+Kozi
+Kinachonunuliwa ni toleo jipya zaidi lililochapishwa. Kozi isiyo na chochote kilichochapishwa hukataliwa.
+Wanafunzi wangapi?
+Kuanzia {min} hadi {max} katika agizo moja.
+Kumbukumbu ya ankara au ya uhamisho
+Huonyeshwa kwa wasimamizi wa shule.
+Bei ya mwanafunzi mmoja (si lazima)
+Sarafu, kwa herufi tatu
+Acha vyote viwili vitupu kwa ufadhili au jaribio. Sifuri ingesema kwamba bei ya sifuri ilikubaliwa.
+Maelezo kwa shule (si lazima)
+Kwa nini?
+Huhifadhiwa kwenye rekodi ya yale wafanyakazi walioamua, na haionyeshwi kwa shule.
+Liandike agizo
+Limeandikwa. Misimbo ambayo shule inaweza kutengeneza sasa: {count}
+Maagizo hadi sasa
+Hakuna kilichonunuliwa bado.
+Maagizo: {count}
+Misimbo iliyonunuliwa: {count}
+Misimbo inayotumika: {count}
+Inafanya kazi…
+Wasimamizi wa taasisi husimamia ukurasa wao wenyewe hapa: {address}
+Umetoka kwenye akaunti. Ingia kisha ujaribu tena.
+Akaunti yako hairuhusiwi kufanya hivyo. Hakuna kilichobadilishwa.
+Hakuna akaunti yenye anwani hiyo ya barua pepe. Hakuna kilichobadilishwa.
+Taasisi hiyo haikupatikana. Hakuna kilichobadilishwa.
+Dai hilo halikupatikana. Hakuna kilichobadilishwa.
+Kuandika agizo kumezimwa kwa sasa. Hakuna kilichoandikwa.
+Mtu ameshaliamua dai hilo. Hakuna kilichobadilishwa. Fungua ukurasa huu tena.
+Akaunti hiyo si mwanachama wa taasisi hii. Hakuna kilichobadilishwa.
+Huyo ndiye msimamizi pekee wa taasisi. Mfanye mtu mwingine msimamizi kwanza.
+Taasisi nyingine tayari ina jina hilo fupi. Hakuna kilichofunguliwa.
+Kozi hiyo haina toleo lililochapishwa, kwa hiyo hakuna cha kununua. Hakuna kilichoandikwa.
+Agizo limeandikwa kwa taasisi hii tangu ukurasa huu uliposomwa. Hakuna kilichoandikwa sasa. Tazama orodha iliyo hapa chini, na uliandike hili ikiwa ni agizo jingine.
+Andika jina fupi kwa herufi ndogo za Kilatini, tarakimu na vistari, {min} hadi {max}.
+Andika jina, herufi {min} hadi {max}.
+Chagua ni taasisi ya aina gani.
+Andika anwani ya barua pepe.
+Andika kwa nini, kwa herufi zisizozidi {max}.
+Andika ulichokipata, kwa herufi zisizozidi {max}.
+Andika namba kamili kuanzia {min} hadi {max}.
+Andika kumbukumbu ya ankara au ya uhamisho, herufi {min} hadi {max}.
+Andika bei kwa tarakimu, ukiweka nukta kabla ya sehemu ndogo, hivi: {example}. Sarafu isiyo na sehemu ndogo huchukua namba nzima.
+Andika sarafu kwa herufi zake tatu, hivi: {example}. Bei inahitaji sarafu, na sarafu inahitaji bei.
+Andika maelezo kwa herufi zisizozidi {max}.
+Hilo halikuweza kufanyika. Hakuna kilichobadilishwa.
+Hatukuweza kuthibitisha kwamba hilo limefanyika. Fungua ukurasa huu tena ili uone.
+Hatujui kama agizo liliandikwa. Tazama orodha iliyo hapa chini kabla ya kuliandika tena: likiwa hapo, liliandikwa.
+### af
+Administrasie
+Instellings
+’n Madrasa, ’n skool, ’n moskee of ’n organisasie met ’n bladsy van sy eie. Sy administrateurs stel hoe dit lyk, eis sy domein op en lees tellings van sy eie mense. Hulle kan niks doen wat ’n personeelrol doen nie.
+Wat ’n instelling nie is nie
+Dit is nie ’n manier om leerders te sien nie: wat ’n instelling lees, is tellings, sonder ’n naam en sonder ’n leerder se nommer. Dit is nie ’n betaalpunt nie: ’n skool betaal buite hierdie werf, en wat hy gekoop het, word op hierdie bladsy neergeskryf.
+’n Instelling bewys dat hy ’n domein beheer, en ’n rekening waarvan die adres by daardie domein is, mag dan vra om aan te sluit. Aanmelding met ’n skool se eie rekening is nie gekoppel nie, en geen bladsy bied dit aan nie.
+Die lys van instellings kon nie gelees word nie. Niks is verander nie. Maak hierdie bladsy weer oop.
+Om ’n instelling te open, sy administrateurs te verander en ’n bestelling aan te teken, is die eienaar se werk. Om ’n domein na te gaan, is ook joune.
+Open ’n instelling
+Die eerste administrateur kan stel hoe die instelling lyk, sy domein opeis en sleutels vir sy eie stelsels maak. Geen administrateur van ’n instelling kan ’n kursus publiseer, ’n onderwyser aanstel of ’n leerder se naam sien nie.
+Kort naam
+Klein Latynse letters, syfers en koppeltekens, {min} tot {max} daarvan. Dit is hoe die instelling in lyste onderskei word, en hierdie bladsy kan dit nie daarna verander nie.
+Naam
+Soort
+Madrasa
+Skool
+Moskee
+Organisasie
+E-posadres van die eerste administrateur
+Die rekening moet reeds bestaan. Die instelling is daar vir hulle wanneer hulle hierdie werf weer oopmaak.
+Hoekom word dit geopen?
+Word gehou in die rekord van wat die personeel besluit het.
+Open dit
+Geopen. Sy administrateur kan dit nou opstel.
+Domeine wat wag om nagegaan te word
+’n Administrateur sê die instelling beheer ’n domein en het ’n rekord gekry om daar te publiseer. Soek self die rekord op, en skryf dan wat jy gevind het. Niemand sluit deur ’n domein aan voordat iemand hier dit nagegaan het nie.
+Geen domein wag nie.
+Opgeëis deur: {institution}
+Opgeëis: {date}
+Die TXT-rekord om by die domein te soek:
+Wat het jy gevind?
+Word by die eis gehou, en aan die instelling se administrateurs gewys.
+Dit is daar. Laat hulle aansluit.
+Dit is nie daar nie. Weier die eis.
+Aangeteken as nagegaan. Rekeninge by daardie domein mag nou vra om aan te sluit.
+Die eis is geweier, en wat jy geskryf het, word daarby gehou.
+Elke instelling
+Geen instelling is nog geopen nie.
+Lede: {count}
+Administrateurs: {count}
+Domeine nagegaan: {count}
+Domeine wat wag: {count}
+Opgeskort
+Geargiveer
+Verander ’n administrateur
+Die rekening moet reeds ’n lid van hierdie instelling wees.
+Die lid se e-posadres
+Hoekom?
+Maak hulle ’n administrateur
+Maak hulle net ’n lid
+Daardie rekening is nou ’n administrateur van hierdie instelling.
+Daardie rekening is nou net ’n lid.
+Wat skole gekoop het
+Geen betaling word op hierdie werf geneem nie. ’n Skool betaal per bankoorplasing of teen ’n faktuur, en die eienaar skryf die bestelling hier neer met die faktuur se verwysing. Dan maak die skool se administrateurs een kode vir elke leerder. Niks op hierdie bladsy vorder geld van enigiemand nie, en niks hier kan geld teruggee nie.
+Die aanteken van bestellings is afgeskakel: {flag} is af, en ’n bestelling sal geweier word. Die eienaar skakel dit van die personeelkonsole af aan.
+Wat gekoop is, kon nie gelees word nie, dus kan geen bestelling nou van hierdie bladsy af aangeteken word nie. Maak hierdie bladsy weer oop.
+Open eers ’n instelling. ’n Bestelling behoort aan een.
+Geen kursus is aktief nie, dus is daar nog niks om te koop nie.
+Die kursusse kon nie gelees word nie, dus kan geen bestelling nou aangeteken word nie. Maak hierdie bladsy weer oop.
+Teken ’n bestelling aan
+Instelling
+Kursus
+Die nuutste gepubliseerde weergawe is wat gekoop word. ’n Kursus waarvan niks gepubliseer is nie, word geweier.
+Hoeveel leerders?
+Van {min} tot {max} in een bestelling.
+Verwysing van die faktuur of oorplasing
+Word aan die skool se administrateurs gewys.
+Prys vir een leerder (opsioneel)
+Geldeenheid, as drie letters
+Laat albei leeg vir ’n beurs of ’n proeflopie. ’n Nul sou sê dat ’n prys van niks ooreengekom is.
+Nota vir die skool (opsioneel)
+Hoekom?
+Word gehou in die rekord van wat die personeel besluit het, en nie aan die skool gewys nie.
+Teken die bestelling aan
+Aangeteken. Kodes wat die skool nou kan maak: {count}
+Bestellings tot dusver
+Niks is nog gekoop nie.
+Bestellings: {count}
+Kodes gekoop: {count}
+Kodes in gebruik: {count}
+Besig…
+’n Instelling se administrateurs bestuur hul eie bladsy hier: {address}
+Jy is afgemeld. Meld aan en probeer weer.
+Jou rekening mag dit nie doen nie. Niks is verander nie.
+Geen rekening het daardie e-posadres nie. Niks is verander nie.
+Daardie instelling kon nie gevind word nie. Niks is verander nie.
+Daardie eis kon nie gevind word nie. Niks is verander nie.
+Die aanteken van bestellings is op die oomblik afgeskakel. Niks is aangeteken nie.
+Iemand het reeds oor daardie eis besluit. Niks is verander nie. Maak hierdie bladsy weer oop.
+Daardie rekening is nie ’n lid van hierdie instelling nie. Niks is verander nie.
+Dit is die instelling se enigste administrateur. Maak eers iemand anders ’n administrateur.
+’n Ander instelling het reeds daardie kort naam. Niks is geopen nie.
+Daardie kursus het geen gepubliseerde weergawe nie, dus is daar niks om te koop nie. Niks is aangeteken nie.
+’n Bestelling is vir hierdie instelling aangeteken sedert hierdie bladsy gelees is. Niks is nou aangeteken nie. Kyk na die lys hieronder, en teken hierdie een aan as dit ’n ander bestelling is.
+Skryf die kort naam in klein Latynse letters, syfers en koppeltekens, {min} tot {max} daarvan.
+Skryf die naam, {min} tot {max} karakters.
+Kies watter soort instelling dit is.
+Skryf ’n e-posadres.
+Skryf hoekom, in hoogstens {max} karakters.
+Skryf wat jy gevind het, in hoogstens {max} karakters.
+Tik ’n heelgetal van {min} tot {max}.
+Skryf die verwysing van die faktuur of oorplasing, {min} tot {max} karakters.
+Skryf die prys in syfers, met ’n punt voor die kleiner deel, so: {example}. ’n Geldeenheid sonder ’n kleiner deel neem ’n heelgetal.
+Skryf die geldeenheid as sy drie letters, so: {example}. ’n Prys het ’n geldeenheid nodig, en ’n geldeenheid het ’n prys nodig.
+Skryf die nota in hoogstens {max} karakters.
+Dit kon nie gedoen word nie. Niks is verander nie.
+Ons kon nie bevestig dat dit gedoen is nie. Maak hierdie bladsy weer oop om te sien.
+Ons weet nie of die bestelling aangeteken is nie. Kyk na die lys hieronder voordat jy dit weer aanteken: as dit daar is, is dit aangeteken.
+### zh-hans
+管理
+机构
+拥有自己页面的经学院、学校、清真寺或组织。它的管理员设置它的外观、认领它的域名，并查看本机构人员的统计数字。他们不能做任何工作人员角色所做的事。
+机构不是什么
+它不是查看学习者的途径：机构看到的只是数字，没有姓名，也没有学习者编号。它不是收银台：学校在本站之外付款，所购内容记在本页上。
+机构证明自己控制某个域名之后，地址属于该域名的账户就可以申请加入。用学校自己的账户登录尚未接通，也没有任何页面提供这一功能。
+无法读取机构列表。没有任何更改。请重新打开本页。
+开设机构、更换其管理员和登记订单是所有者的工作。核查域名也是你的工作。
+开设机构
+第一位管理员可以设置机构的外观、认领它的域名，并为它自己的系统生成密钥。任何机构的管理员都不能发布课程、任命教师或查看学习者的姓名。
+简称
+小写拉丁字母、数字和连字符，共 {min} 到 {max} 个。列表中靠它区分机构，本页此后无法更改它。
+名称
+类型
+经学院
+学校
+清真寺
+组织
+第一位管理员的电子邮件地址
+该账户必须已经存在。对方下次打开本站时，就能看到这个机构。
+为什么要开设？
+保存在工作人员决定的记录中。
+开设
+已开设。它的管理员现在可以进行设置。
+等待核查的域名
+一位管理员称机构控制着某个域名，并已拿到一条要发布在那里的记录。请你自己查找这条记录，然后写下你查到的结果。在这里有人核查之前，没有人能凭域名加入。
+没有等待核查的域名。
+认领方：{institution}
+认领时间：{date}
+要在该域名查找的 TXT 记录：
+你查到了什么？
+随认领保存，并显示给该机构的管理员。
+记录存在。允许他们加入。
+记录不存在。拒绝这项认领。
+已登记为已核查。该域名下的账户现在可以申请加入。
+这项认领已被拒绝，你写的内容已随它保存。
+所有机构
+还没有开设任何机构。
+成员：{count}
+管理员：{count}
+已核查的域名：{count}
+等待核查的域名：{count}
+已暂停
+已归档
+更换管理员
+该账户必须已经是这个机构的成员。
+成员的电子邮件地址
+为什么？
+设为管理员
+改为普通成员
+该账户现在是这个机构的管理员。
+该账户现在只是成员。
+学校购买的内容
+本站不收取任何款项。学校通过银行转账或凭发票付款，由所有者在这里记下订单并注明发票参考号。然后学校的管理员为每位学习者生成一个代码。本页上没有任何东西会向任何人扣款，也没有任何东西能退款。
+登记订单功能已关闭：{flag} 处于关闭状态，订单会被拒绝。所有者可在工作人员控制台将其打开。
+无法读取已购买的内容，因此现在无法从本页登记订单。请重新打开本页。
+请先开设一个机构。订单属于某一个机构。
+没有处于启用状态的课程，因此还没有可购买的内容。
+无法读取课程，因此现在无法登记订单。请重新打开本页。
+登记订单
+机构
+课程
+购买的是最新发布的版本。尚未发布任何内容的课程会被拒绝。
+多少位学习者？
+一份订单 {min} 到 {max} 位。
+发票或转账参考号
+显示给学校的管理员。
+每位学习者的价格（选填）
+货币，三个字母
+若是助学金或试用，请将两项都留空。填零表示双方约定的价格为零。
+给学校的备注（选填）
+为什么？
+保存在工作人员决定的记录中，不向学校显示。
+登记这份订单
+已登记。学校现在可以生成的代码：{count}
+目前的订单
+还没有购买任何内容。
+订单：{count}
+已购买的代码：{count}
+使用中的代码：{count}
+处理中…
+机构的管理员在这里管理自己的页面：{address}
+你已退出登录。请登录后再试。
+你的账户不能这样做。没有任何更改。
+没有使用该电子邮箱地址的账户。没有任何更改。
+找不到那个机构。没有任何更改。
+找不到那项认领。没有任何更改。
+登记订单功能目前已关闭。没有登记任何内容。
+已有人对那项认领作出决定。没有任何更改。请重新打开本页。
+该账户不是这个机构的成员。没有任何更改。
+那是该机构唯一的管理员。请先把另一个人设为管理员。
+另一个机构已使用那个简称。没有开设任何机构。
+那门课程没有已发布的版本，因此没有可购买的内容。没有登记任何内容。
+自本页读取之后，这个机构已登记了一份订单。这次没有登记任何内容。请查看下方列表；如果这是另一份订单，再登记它。
+请用小写拉丁字母、数字和连字符填写简称，共 {min} 到 {max} 个。
+请填写名称，{min} 到 {max} 个字符。
+请选择机构的类型。
+请填写电子邮件地址。
+请写明原因，不超过 {max} 个字符。
+请写下你查到的结果，不超过 {max} 个字符。
+请输入 {min} 到 {max} 之间的整数。
+请填写发票或转账参考号，{min} 到 {max} 个字符。
+请用数字填写价格，较小单位前用小数点，例如：{example}。没有较小单位的货币请填整数。
+请用三个字母填写货币，例如：{example}。有价格就要有货币，有货币就要有价格。
+备注请不超过 {max} 个字符。
+无法完成这项操作。没有任何更改。
+我们无法确认这项操作已完成。请重新打开此页面查看。
+我们不知道订单是否已登记。再次登记之前请查看下方列表：如果它在列表中，就已登记。
+### zh-hant
+管理
+機構
+擁有自己頁面的經學院、學校、清真寺或組織。它的管理員設定它的外觀、認領它的網域，並查看本機構人員的統計數字。他們不能做任何工作人員角色所做的事。
+機構不是什麼
+它不是查看學習者的途徑：機構看到的只是數字，沒有姓名，也沒有學習者編號。它不是收銀台：學校在本站之外付款，所購內容記在本頁上。
+機構證明自己控制某個網域之後，地址屬於該網域的帳戶就可以申請加入。用學校自己的帳戶登入尚未接通，也沒有任何頁面提供這項功能。
+無法讀取機構清單。沒有任何變更。請重新開啟本頁。
+開設機構、更換其管理員和登記訂單是擁有者的工作。核查網域也是你的工作。
+開設機構
+第一位管理員可以設定機構的外觀、認領它的網域，並為它自己的系統產生金鑰。任何機構的管理員都不能發布課程、任命教師或查看學習者的姓名。
+簡稱
+小寫拉丁字母、數字和連字號，共 {min} 到 {max} 個。清單中靠它區分機構，本頁此後無法變更它。
+名稱
+類型
+經學院
+學校
+清真寺
+組織
+第一位管理員的電子郵件地址
+該帳戶必須已經存在。對方下次開啟本站時，就能看到這個機構。
+為什麼要開設？
+保存在工作人員決定的記錄中。
+開設
+已開設。它的管理員現在可以進行設定。
+等待核查的網域
+一位管理員稱機構控制著某個網域，並已拿到一筆要發布在那裡的記錄。請你自己查找這筆記錄，然後寫下你查到的結果。在這裡有人核查之前，沒有人能憑網域加入。
+沒有等待核查的網域。
+認領方：{institution}
+認領時間：{date}
+要在該網域查找的 TXT 記錄：
+你查到了什麼？
+隨認領保存，並顯示給該機構的管理員。
+記錄存在。允許他們加入。
+記錄不存在。拒絕這項認領。
+已登記為已核查。該網域下的帳戶現在可以申請加入。
+這項認領已被拒絕，你寫的內容已隨它保存。
+所有機構
+還沒有開設任何機構。
+成員：{count}
+管理員：{count}
+已核查的網域：{count}
+等待核查的網域：{count}
+已暫停
+已封存
+更換管理員
+該帳戶必須已經是這個機構的成員。
+成員的電子郵件地址
+為什麼？
+設為管理員
+改為一般成員
+該帳戶現在是這個機構的管理員。
+該帳戶現在只是成員。
+學校購買的內容
+本站不收取任何款項。學校透過銀行轉帳或憑發票付款，由擁有者在這裡記下訂單並註明發票參考號。然後學校的管理員為每位學習者產生一個代碼。本頁上沒有任何東西會向任何人扣款，也沒有任何東西能退款。
+登記訂單功能已關閉：{flag} 處於關閉狀態，訂單會被拒絕。擁有者可在工作人員主控台將其開啟。
+無法讀取已購買的內容，因此現在無法從本頁登記訂單。請重新開啟本頁。
+請先開設一個機構。訂單屬於某一個機構。
+沒有處於啟用狀態的課程，因此還沒有可購買的內容。
+無法讀取課程，因此現在無法登記訂單。請重新開啟本頁。
+登記訂單
+機構
+課程
+購買的是最新發布的版本。尚未發布任何內容的課程會被拒絕。
+多少位學習者？
+一份訂單 {min} 到 {max} 位。
+發票或轉帳參考號
+顯示給學校的管理員。
+每位學習者的價格（選填）
+貨幣，三個字母
+若是助學金或試用，請將兩項都留空。填零表示雙方約定的價格為零。
+給學校的備註（選填）
+為什麼？
+保存在工作人員決定的記錄中，不向學校顯示。
+登記這份訂單
+已登記。學校現在可以產生的代碼：{count}
+目前的訂單
+還沒有購買任何內容。
+訂單：{count}
+已購買的代碼：{count}
+使用中的代碼：{count}
+處理中…
+機構的管理員在這裡管理自己的頁面：{address}
+你已登出。請登入後再試。
+你的帳戶不能這樣做。沒有任何變更。
+沒有使用該電子郵件地址的帳號。沒有任何變更。
+找不到那個機構。沒有任何變更。
+找不到那項認領。沒有任何變更。
+登記訂單功能目前已關閉。沒有登記任何內容。
+已有人對那項認領作出決定。沒有任何變更。請重新開啟本頁。
+該帳戶不是這個機構的成員。沒有任何變更。
+那是該機構唯一的管理員。請先把另一個人設為管理員。
+另一個機構已使用那個簡稱。沒有開設任何機構。
+那門課程沒有已發布的版本，因此沒有可購買的內容。沒有登記任何內容。
+自本頁讀取之後，這個機構已登記了一份訂單。這次沒有登記任何內容。請查看下方清單；如果這是另一份訂單，再登記它。
+請用小寫拉丁字母、數字和連字號填寫簡稱，共 {min} 到 {max} 個。
+請填寫名稱，{min} 到 {max} 個字元。
+請選擇機構的類型。
+請填寫電子郵件地址。
+請寫明原因，不超過 {max} 個字元。
+請寫下你查到的結果，不超過 {max} 個字元。
+請輸入 {min} 到 {max} 之間的整數。
+請填寫發票或轉帳參考號，{min} 到 {max} 個字元。
+請用數字填寫價格，較小單位前用小數點，例如：{example}。沒有較小單位的貨幣請填整數。
+請用三個字母填寫貨幣，例如：{example}。有價格就要有貨幣，有貨幣就要有價格。
+備註請不超過 {max} 個字元。
+無法完成這項操作。沒有任何變更。
+我們無法確認這項操作已完成。請重新開啟此頁面查看。
+我們不知道訂單是否已登記。再次登記之前請查看下方清單：如果它在清單中，就已登記。
+### vi
+Quản trị
+Tổ chức
+Một madrasah, trường học, nhà thờ Hồi giáo hoặc hội đoàn có trang riêng. Các quản trị viên của nó đặt giao diện, nhận tên miền và đọc số liệu về người của chính nó. Họ không làm được bất cứ việc gì mà một vai trò nhân viên làm.
+Tổ chức không phải là gì
+Đây không phải là cách để xem học viên: thứ tổ chức đọc được là các con số, không có tên và không có số của học viên. Đây không phải là quầy thanh toán: trường trả tiền bên ngoài trang web này, và những gì trường đã mua được ghi lại trên trang này.
+Tổ chức chứng minh rằng mình kiểm soát một tên miền, sau đó tài khoản có địa chỉ thuộc tên miền đó có thể xin tham gia. Đăng nhập bằng tài khoản riêng của trường chưa được kết nối, và không trang nào cung cấp việc đó.
+Không đọc được danh sách tổ chức. Không có gì thay đổi. Hãy mở lại trang này.
+Mở tổ chức, đổi quản trị viên của nó và ghi đơn hàng là việc của chủ sở hữu. Kiểm tra tên miền cũng là việc của bạn.
+Mở một tổ chức
+Quản trị viên đầu tiên có thể đặt giao diện của tổ chức, nhận tên miền của nó và tạo khóa cho các hệ thống riêng của nó. Không quản trị viên nào của một tổ chức có thể xuất bản khóa học, bổ nhiệm giáo viên hay xem tên của học viên.
+Tên ngắn
+Chữ Latinh thường, chữ số và dấu gạch nối, từ {min} đến {max} ký tự. Tổ chức được phân biệt trong các danh sách bằng tên này, và sau đó trang này không đổi được nó.
+Tên
+Loại
+Madrasah
+Trường học
+Nhà thờ Hồi giáo
+Hội đoàn
+Địa chỉ email của quản trị viên đầu tiên
+Tài khoản phải có sẵn. Lần tới khi người đó mở trang web này, tổ chức đã ở đó cho họ.
+Vì sao mở tổ chức này?
+Được lưu trong hồ sơ ghi chép những gì nhân viên đã quyết định.
+Mở
+Đã mở. Quản trị viên của nó có thể thiết lập ngay bây giờ.
+Tên miền đang chờ kiểm tra
+Một quản trị viên nói rằng tổ chức kiểm soát một tên miền và đã được trao một bản ghi để công bố ở đó. Hãy tự tra bản ghi, rồi viết ra những gì bạn tìm thấy. Không ai tham gia qua tên miền cho đến khi có người ở đây kiểm tra nó.
+Không có tên miền nào đang chờ.
+Bên nhận: {institution}
+Đã nhận: {date}
+Bản ghi TXT cần tìm ở tên miền:
+Bạn đã tìm thấy gì?
+Được lưu cùng yêu cầu nhận, và được hiển thị cho các quản trị viên của tổ chức.
+Có bản ghi. Cho họ tham gia.
+Không có bản ghi. Từ chối yêu cầu nhận.
+Đã ghi là đã kiểm tra. Các tài khoản thuộc tên miền đó giờ có thể xin tham gia.
+Yêu cầu nhận đã bị từ chối, và những gì bạn viết được lưu cùng nó.
+Mọi tổ chức
+Chưa có tổ chức nào được mở.
+Thành viên: {count}
+Quản trị viên: {count}
+Tên miền đã kiểm tra: {count}
+Tên miền đang chờ: {count}
+Bị tạm ngưng
+Đã lưu trữ
+Đổi quản trị viên
+Tài khoản phải là thành viên sẵn có của tổ chức này.
+Địa chỉ email của thành viên
+Vì sao?
+Cho làm quản trị viên
+Chỉ để làm thành viên
+Tài khoản đó giờ là quản trị viên của tổ chức này.
+Tài khoản đó giờ chỉ là thành viên.
+Những gì các trường đã mua
+Trang này không thu khoản thanh toán nào. Trường trả bằng chuyển khoản ngân hàng hoặc theo hóa đơn, và chủ sở hữu ghi đơn hàng vào đây cùng với số tham chiếu của hóa đơn. Sau đó các quản trị viên của trường tạo một mã cho mỗi học viên. Không có gì trên trang này thu tiền của ai, và không có gì ở đây hoàn tiền được.
+Việc ghi đơn hàng đang tắt: {flag} đang tắt, và đơn hàng sẽ bị từ chối. Chủ sở hữu bật nó từ bảng điều khiển của nhân viên.
+Không đọc được những gì đã mua, nên hiện không thể ghi đơn hàng nào từ trang này. Hãy mở lại trang này.
+Hãy mở một tổ chức trước. Mỗi đơn hàng thuộc về một tổ chức.
+Không có khóa học nào đang hoạt động, nên chưa có gì để mua.
+Không đọc được các khóa học, nên hiện không thể ghi đơn hàng nào. Hãy mở lại trang này.
+Ghi một đơn hàng
+Tổ chức
+Khóa học
+Thứ được mua là phiên bản đã xuất bản mới nhất. Khóa học chưa xuất bản gì sẽ bị từ chối.
+Bao nhiêu học viên?
+Từ {min} đến {max} trong một đơn hàng.
+Số tham chiếu của hóa đơn hoặc chuyển khoản
+Được hiển thị cho các quản trị viên của trường.
+Giá cho một học viên (không bắt buộc)
+Loại tiền, bằng ba chữ cái
+Để trống cả hai nếu là học bổng hoặc dùng thử. Số không sẽ có nghĩa là đã thỏa thuận mức giá bằng không.
+Ghi chú cho trường (không bắt buộc)
+Vì sao?
+Được lưu trong hồ sơ ghi chép những gì nhân viên đã quyết định, và không hiển thị cho trường.
+Ghi đơn hàng này
+Đã ghi. Số mã trường có thể tạo bây giờ: {count}
+Các đơn hàng đến nay
+Chưa có gì được mua.
+Đơn hàng: {count}
+Số mã đã mua: {count}
+Số mã đang được dùng: {count}
+Đang xử lý…
+Các quản trị viên của tổ chức quản lý trang riêng của họ tại đây: {address}
+Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.
+Tài khoản của bạn không được làm việc đó. Không có gì thay đổi.
+Không có tài khoản nào dùng địa chỉ thư điện tử đó. Không có gì thay đổi.
+Không tìm thấy tổ chức đó. Không có gì thay đổi.
+Không tìm thấy yêu cầu nhận đó. Không có gì thay đổi.
+Việc ghi đơn hàng hiện đang tắt. Không có gì được ghi.
+Đã có người quyết định về yêu cầu nhận đó. Không có gì thay đổi. Hãy mở lại trang này.
+Tài khoản đó không phải là thành viên của tổ chức này. Không có gì thay đổi.
+Đó là quản trị viên duy nhất của tổ chức. Hãy cho người khác làm quản trị viên trước.
+Một tổ chức khác đã có tên ngắn đó. Không có gì được mở.
+Khóa học đó không có phiên bản đã xuất bản, nên không có gì để mua. Không có gì được ghi.
+Một đơn hàng đã được ghi cho tổ chức này kể từ khi trang này được đọc. Lần này không có gì được ghi. Hãy xem danh sách bên dưới, và ghi đơn này nếu đó là một đơn hàng khác.
+Hãy viết tên ngắn bằng chữ Latinh thường, chữ số và dấu gạch nối, từ {min} đến {max} ký tự.
+Hãy viết tên, từ {min} đến {max} ký tự.
+Hãy chọn loại tổ chức.
+Hãy viết một địa chỉ email.
+Hãy viết lý do, không quá {max} ký tự.
+Hãy viết những gì bạn tìm thấy, không quá {max} ký tự.
+Hãy nhập một số nguyên từ {min} đến {max}.
+Hãy viết số tham chiếu của hóa đơn hoặc chuyển khoản, từ {min} đến {max} ký tự.
+Hãy viết giá bằng chữ số, với dấu chấm trước phần nhỏ hơn, như sau: {example}. Loại tiền không có phần nhỏ hơn thì viết số nguyên.
+Hãy viết loại tiền bằng ba chữ cái của nó, như sau: {example}. Giá cần có loại tiền, và loại tiền cần có giá.
+Hãy viết ghi chú không quá {max} ký tự.
+Không thể thực hiện việc đó. Không có gì thay đổi.
+Chúng tôi không thể xác nhận việc đó đã được thực hiện. Hãy mở lại trang này để xem.
+Chúng tôi không biết đơn hàng đã được ghi hay chưa. Hãy xem danh sách bên dưới trước khi ghi lại: nếu nó có ở đó thì đã được ghi.
+### th
+การดูแลระบบ
+สถาบัน
+มัดรอซะฮ์ โรงเรียน มัสยิด หรือองค์กรที่มีหน้าของตนเอง ผู้ดูแลของสถาบันกำหนดรูปลักษณ์ อ้างสิทธิ์โดเมน และอ่านจำนวนของคนในสถาบันเอง พวกเขาทำสิ่งที่บทบาทของเจ้าหน้าที่ทำไม่ได้เลย
+สิ่งที่สถาบันไม่ใช่
+สถาบันไม่ใช่ช่องทางดูผู้เรียน: สิ่งที่สถาบันอ่านได้คือจำนวน ไม่มีชื่อและไม่มีหมายเลขของผู้เรียน สถาบันไม่ใช่จุดชำระเงิน: โรงเรียนชำระเงินนอกเว็บไซต์นี้ และสิ่งที่ซื้อจะถูกจดไว้ในหน้านี้
+สถาบันพิสูจน์ว่าตนควบคุมโดเมน จากนั้นบัญชีที่มีที่อยู่ในโดเมนนั้นจึงขอเข้าร่วมได้ การลงชื่อเข้าใช้ด้วยบัญชีของโรงเรียนเองยังไม่ได้เชื่อมต่อ และไม่มีหน้าใดเสนอให้ใช้
+อ่านรายการสถาบันไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง โปรดเปิดหน้านี้อีกครั้ง
+การเปิดสถาบัน การเปลี่ยนผู้ดูแล และการบันทึกคำสั่งซื้อเป็นงานของเจ้าของ การตรวจโดเมนเป็นงานของคุณด้วย
+เปิดสถาบัน
+ผู้ดูแลคนแรกกำหนดรูปลักษณ์ของสถาบัน อ้างสิทธิ์โดเมน และสร้างคีย์สำหรับระบบของสถาบันเองได้ ไม่มีผู้ดูแลของสถาบันใดเผยแพร่หลักสูตร แต่งตั้งผู้สอน หรือเห็นชื่อผู้เรียนได้
+ชื่อย่อ
+อักษรละตินตัวเล็ก ตัวเลข และขีดกลาง จำนวน {min} ถึง {max} ตัว ใช้แยกสถาบันในรายการ และหน้านี้เปลี่ยนในภายหลังไม่ได้
+ชื่อ
+ประเภท
+มัดรอซะฮ์
+โรงเรียน
+มัสยิด
+องค์กร
+ที่อยู่อีเมลของผู้ดูแลคนแรก
+บัญชีต้องมีอยู่แล้ว เมื่อเขาเปิดเว็บไซต์นี้ครั้งถัดไป สถาบันจะอยู่ตรงนั้นให้เขา
+เปิดสถาบันนี้เพราะเหตุใด
+เก็บไว้ในบันทึกสิ่งที่เจ้าหน้าที่ตัดสิน
+เปิด
+เปิดแล้ว ผู้ดูแลของสถาบันตั้งค่าได้เลย
+โดเมนที่รอการตรวจ
+ผู้ดูแลคนหนึ่งแจ้งว่าสถาบันควบคุมโดเมน และได้รับระเบียนเพื่อนำไปเผยแพร่ที่นั่น โปรดค้นหาระเบียนด้วยตนเอง แล้วเขียนสิ่งที่คุณพบ ไม่มีใครเข้าร่วมผ่านโดเมนได้จนกว่าจะมีคนที่นี่ตรวจแล้ว
+ไม่มีโดเมนที่รออยู่
+ผู้อ้างสิทธิ์: {institution}
+อ้างสิทธิ์เมื่อ: {date}
+ระเบียน TXT ที่ต้องค้นหาที่โดเมน:
+คุณพบอะไร
+เก็บไว้กับการอ้างสิทธิ์ และแสดงให้ผู้ดูแลของสถาบันเห็น
+มีระเบียนอยู่ ให้พวกเขาเข้าร่วม
+ไม่มีระเบียน ปฏิเสธการอ้างสิทธิ์
+บันทึกว่าตรวจแล้ว บัญชีในโดเมนนั้นขอเข้าร่วมได้แล้ว
+การอ้างสิทธิ์ถูกปฏิเสธ และสิ่งที่คุณเขียนเก็บไว้กับการอ้างสิทธิ์นั้น
+สถาบันทั้งหมด
+ยังไม่มีการเปิดสถาบันใด
+สมาชิก: {count}
+ผู้ดูแล: {count}
+โดเมนที่ตรวจแล้ว: {count}
+โดเมนที่รออยู่: {count}
+ถูกระงับ
+เก็บถาวรแล้ว
+เปลี่ยนผู้ดูแล
+บัญชีต้องเป็นสมาชิกของสถาบันนี้อยู่แล้ว
+ที่อยู่อีเมลของสมาชิก
+เพราะเหตุใด
+ให้เป็นผู้ดูแล
+ให้เป็นสมาชิกเท่านั้น
+บัญชีนั้นเป็นผู้ดูแลของสถาบันนี้แล้ว
+บัญชีนั้นเป็นสมาชิกเท่านั้นแล้ว
+สิ่งที่โรงเรียนซื้อไว้
+เว็บไซต์นี้ไม่รับชำระเงินใด ๆ โรงเรียนชำระด้วยการโอนเงินผ่านธนาคารหรือตามใบแจ้งหนี้ และเจ้าของจะจดคำสั่งซื้อไว้ที่นี่พร้อมเลขอ้างอิงของใบแจ้งหนี้ จากนั้นผู้ดูแลของโรงเรียนจะสร้างรหัสหนึ่งรหัสต่อผู้เรียนหนึ่งคน ไม่มีสิ่งใดในหน้านี้เรียกเก็บเงินจากผู้ใด และไม่มีสิ่งใดในที่นี้คืนเงินได้
+การบันทึกคำสั่งซื้อปิดอยู่: {flag} ปิดอยู่ และคำสั่งซื้อจะถูกปฏิเสธ เจ้าของเปิดได้จากคอนโซลของเจ้าหน้าที่
+อ่านสิ่งที่ซื้อไว้ไม่ได้ จึงบันทึกคำสั่งซื้อจากหน้านี้ไม่ได้ในขณะนี้ โปรดเปิดหน้านี้อีกครั้ง
+โปรดเปิดสถาบันก่อน คำสั่งซื้อหนึ่งรายการเป็นของสถาบันหนึ่งแห่ง
+ไม่มีหลักสูตรที่ใช้งานอยู่ จึงยังไม่มีอะไรให้ซื้อ
+อ่านหลักสูตรไม่ได้ จึงบันทึกคำสั่งซื้อไม่ได้ในขณะนี้ โปรดเปิดหน้านี้อีกครั้ง
+บันทึกคำสั่งซื้อ
+สถาบัน
+หลักสูตร
+สิ่งที่ซื้อคือฉบับที่เผยแพร่ล่าสุด หลักสูตรที่ยังไม่มีสิ่งใดเผยแพร่จะถูกปฏิเสธ
+ผู้เรียนกี่คน
+ตั้งแต่ {min} ถึง {max} ในคำสั่งซื้อเดียว
+เลขอ้างอิงของใบแจ้งหนี้หรือการโอนเงิน
+แสดงให้ผู้ดูแลของโรงเรียนเห็น
+ราคาต่อผู้เรียนหนึ่งคน (ไม่บังคับ)
+สกุลเงิน เป็นอักษรสามตัว
+เว้นว่างทั้งสองช่องสำหรับทุนการศึกษาหรือการทดลองใช้ เลขศูนย์จะหมายความว่าตกลงราคากันที่ศูนย์
+หมายเหตุถึงโรงเรียน (ไม่บังคับ)
+เพราะเหตุใด
+เก็บไว้ในบันทึกสิ่งที่เจ้าหน้าที่ตัดสิน และไม่แสดงให้โรงเรียนเห็น
+บันทึกคำสั่งซื้อนี้
+บันทึกแล้ว รหัสที่โรงเรียนสร้างได้ในตอนนี้: {count}
+คำสั่งซื้อจนถึงตอนนี้
+ยังไม่มีการซื้อสิ่งใด
+คำสั่งซื้อ: {count}
+รหัสที่ซื้อ: {count}
+รหัสที่ใช้งานอยู่: {count}
+กำลังดำเนินการ…
+ผู้ดูแลของสถาบันจัดการหน้าของตนเองได้ที่นี่: {address}
+คุณออกจากระบบแล้ว โปรดเข้าสู่ระบบแล้วลองอีกครั้ง
+บัญชีของคุณทำสิ่งนั้นไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+ไม่มีบัญชีที่ใช้ที่อยู่อีเมลนั้น ไม่มีสิ่งใดถูกเปลี่ยนแปลง
+ไม่พบสถาบันนั้น ไม่มีสิ่งใดเปลี่ยนแปลง
+ไม่พบการอ้างสิทธิ์นั้น ไม่มีสิ่งใดเปลี่ยนแปลง
+การบันทึกคำสั่งซื้อปิดอยู่ในขณะนี้ ไม่มีสิ่งใดถูกบันทึก
+มีคนตัดสินการอ้างสิทธิ์นั้นไปแล้ว ไม่มีสิ่งใดเปลี่ยนแปลง โปรดเปิดหน้านี้อีกครั้ง
+บัญชีนั้นไม่ได้เป็นสมาชิกของสถาบันนี้ ไม่มีสิ่งใดเปลี่ยนแปลง
+นั่นคือผู้ดูแลเพียงคนเดียวของสถาบัน โปรดให้คนอื่นเป็นผู้ดูแลก่อน
+สถาบันอื่นใช้ชื่อย่อนั้นอยู่แล้ว ไม่มีสิ่งใดถูกเปิด
+หลักสูตรนั้นไม่มีฉบับที่เผยแพร่ จึงไม่มีอะไรให้ซื้อ ไม่มีสิ่งใดถูกบันทึก
+มีการบันทึกคำสั่งซื้อของสถาบันนี้หลังจากที่อ่านหน้านี้ ครั้งนี้ไม่มีสิ่งใดถูกบันทึก โปรดดูรายการด้านล่าง และบันทึกรายการนี้หากเป็นคำสั่งซื้ออีกรายการหนึ่ง
+เขียนชื่อย่อด้วยอักษรละตินตัวเล็ก ตัวเลข และขีดกลาง จำนวน {min} ถึง {max} ตัว
+เขียนชื่อ ยาว {min} ถึง {max} อักขระ
+เลือกประเภทของสถาบัน
+เขียนที่อยู่อีเมล
+เขียนเหตุผล ไม่เกิน {max} อักขระ
+เขียนสิ่งที่คุณพบ ไม่เกิน {max} อักขระ
+โปรดพิมพ์จำนวนเต็มตั้งแต่ {min} ถึง {max}
+เขียนเลขอ้างอิงของใบแจ้งหนี้หรือการโอนเงิน ยาว {min} ถึง {max} อักขระ
+เขียนราคาเป็นตัวเลข โดยมีจุดก่อนหน่วยย่อย เช่น {example} สกุลเงินที่ไม่มีหน่วยย่อยให้เขียนเป็นจำนวนเต็ม
+เขียนสกุลเงินด้วยอักษรสามตัว เช่น {example} ราคาต้องมีสกุลเงิน และสกุลเงินต้องมีราคา
+เขียนหมายเหตุไม่เกิน {max} อักขระ
+ทำสิ่งนั้นไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+เรายืนยันไม่ได้ว่าทำสิ่งนั้นแล้ว โปรดเปิดหน้านี้อีกครั้งเพื่อดู
+เราไม่ทราบว่าคำสั่งซื้อถูกบันทึกแล้วหรือไม่ โปรดดูรายการด้านล่างก่อนบันทึกอีกครั้ง: หากอยู่ในรายการ แสดงว่าบันทึกแล้ว
+### fil
+Pangangasiwa
+Mga institusyon
+Isang madrasah, paaralan, moske o organisasyong may sariling pahina. Ang mga tagapangasiwa nito ang nagtatakda ng itsura nito, umaangkin sa domain nito at bumabasa ng mga bilang ng sarili nitong mga tao. Wala silang magagawa sa anumang ginagawa ng isang tungkulin ng kawani.
+Kung ano ang hindi institusyon
+Hindi ito paraan para makita ang mga mag-aaral: mga bilang ang binabasa ng institusyon, walang pangalan at walang numero ng mag-aaral. Hindi ito bayaran: nagbabayad ang paaralan sa labas ng site na ito, at ang binili nito ay isinusulat sa pahinang ito.
+Pinatutunayan ng institusyon na hawak nito ang isang domain, at saka maaaring humiling na sumali ang account na nasa domain na iyon ang address. Hindi nakakabit ang pag-sign in gamit ang sariling account ng paaralan, at walang pahinang nag-aalok nito.
+Hindi mabasa ang listahan ng mga institusyon. Walang nabago. Buksan muli ang pahinang ito.
+Trabaho ng may-ari ang pagbubukas ng institusyon, pagpapalit ng mga tagapangasiwa nito at pagtatala ng order. Trabaho mo rin ang pagsuri ng domain.
+Magbukas ng institusyon
+Maitatakda ng unang tagapangasiwa ang itsura ng institusyon, maaangkin ang domain nito at makagagawa ng mga susi para sa sarili nitong mga sistema. Walang tagapangasiwa ng institusyon ang makapaglalathala ng kurso, makapagtatalaga ng guro o makakikita ng pangalan ng mag-aaral.
+Maikling pangalan
+Maliliit na titik na Latin, mga numero at gitling, {min} hanggang {max} ang dami. Ito ang pagkakakilanlan ng institusyon sa mga listahan, at hindi na ito mababago ng pahinang ito pagkatapos.
+Pangalan
+Uri
+Madrasah
+Paaralan
+Moske
+Organisasyon
+Email address ng unang tagapangasiwa
+Dapat mayroon nang account. Nariyan na ang institusyon para sa kanila sa susunod na buksan nila ang site na ito.
+Bakit ito binubuksan?
+Itinatago sa talaan ng mga pinagpasyahan ng kawani.
+Buksan ito
+Nabuksan na. Maaari na itong ayusin ng tagapangasiwa nito.
+Mga domain na naghihintay na masuri
+Sinasabi ng isang tagapangasiwa na hawak ng institusyon ang isang domain, at binigyan siya ng record na ilalathala roon. Ikaw mismo ang humanap ng record, pagkatapos ay isulat ang nakita mo. Walang sasali sa pamamagitan ng domain hangga’t walang nakasuri nito rito.
+Walang domain na naghihintay.
+Inangkin ng: {institution}
+Inangkin: {date}
+Ang TXT record na hahanapin sa domain:
+Ano ang nakita mo?
+Itinatago kasama ng pag-angkin, at ipinapakita sa mga tagapangasiwa ng institusyon.
+Nariyan ito. Hayaan silang sumali.
+Wala ito roon. Tanggihan ang pag-angkin.
+Naitala bilang nasuri. Maaari nang humiling na sumali ang mga account sa domain na iyon.
+Tinanggihan ang pag-angkin, at itinago kasama nito ang isinulat mo.
+Lahat ng institusyon
+Wala pang institusyong nabubuksan.
+Mga kasapi: {count}
+Mga tagapangasiwa: {count}
+Mga domain na nasuri: {count}
+Mga domain na naghihintay: {count}
+Suspendido
+Naka-archive
+Magpalit ng tagapangasiwa
+Dapat kasapi na ng institusyong ito ang account.
+Email address ng kasapi
+Bakit?
+Gawin siyang tagapangasiwa
+Gawin siyang kasapi lamang
+Tagapangasiwa na ng institusyong ito ang account na iyon.
+Kasapi na lamang ang account na iyon.
+Ang mga nabili ng mga paaralan
+Walang bayad na kinukuha sa site na ito. Nagbabayad ang paaralan sa pamamagitan ng bank transfer o batay sa invoice, at isinusulat dito ng may-ari ang order kasama ang sanggunian ng invoice. Pagkatapos ay gumagawa ang mga tagapangasiwa ng paaralan ng isang code para sa bawat mag-aaral. Walang anuman sa pahinang ito ang naniningil kaninuman, at walang anuman dito ang makapagbabalik ng pera.
+Nakapatay ang pagtatala ng order: nakapatay ang {flag}, at tatanggihan ang order. Binubuksan ito ng may-ari mula sa console ng kawani.
+Hindi mabasa ang mga nabili, kaya walang order na maitatala mula sa pahinang ito ngayon. Buksan muli ang pahinang ito.
+Magbukas muna ng institusyon. Sa isang institusyon nabibilang ang isang order.
+Walang aktibong kurso, kaya wala pang mabibili.
+Hindi mabasa ang mga kurso, kaya walang order na maitatala ngayon. Buksan muli ang pahinang ito.
+Magtala ng order
+Institusyon
+Kurso
+Ang pinakabagong nailathalang bersyon ang binibili. Tinatanggihan ang kursong walang anumang nailathala.
+Ilang mag-aaral?
+Mula {min} hanggang {max} sa isang order.
+Sanggunian ng invoice o ng transfer
+Ipinapakita sa mga tagapangasiwa ng paaralan.
+Presyo para sa isang mag-aaral (opsiyonal)
+Salapi, sa tatlong titik
+Iwanang blangko ang dalawa para sa iskolarsip o pagsubok. Ang sero ay magsasabing napagkasunduan ang presyong wala.
+Tala para sa paaralan (opsiyonal)
+Bakit?
+Itinatago sa talaan ng mga pinagpasyahan ng kawani, at hindi ipinapakita sa paaralan.
+Itala ang order
+Naitala na. Mga code na magagawa ng paaralan ngayon: {count}
+Mga order hanggang ngayon
+Wala pang nabibili.
+Mga order: {count}
+Mga code na binili: {count}
+Mga code na ginagamit: {count}
+Ginagawa…
+Dito pinamamahalaan ng mga tagapangasiwa ng institusyon ang sarili nilang pahina: {address}
+Naka-sign out ka. Mag-sign in at subukan muli.
+Hindi iyan maaaring gawin ng account mo. Walang nabago.
+Walang account na may ganoong email address. Walang binago.
+Hindi nakita ang institusyong iyan. Walang nabago.
+Hindi nakita ang pag-angking iyan. Walang nabago.
+Nakapatay sa ngayon ang pagtatala ng order. Walang naitala.
+May nakapagpasya na sa pag-angking iyan. Walang nabago. Buksan muli ang pahinang ito.
+Hindi kasapi ng institusyong ito ang account na iyan. Walang nabago.
+Iyan ang nag-iisang tagapangasiwa ng institusyon. Gawin munang tagapangasiwa ang iba.
+May ibang institusyon nang may ganyang maikling pangalan. Walang nabuksan.
+Walang nailathalang bersyon ang kursong iyan, kaya walang mabibili. Walang naitala.
+May naitalang order para sa institusyong ito mula nang mabasa ang pahinang ito. Walang naitala ngayon. Tingnan ang listahan sa ibaba, at itala ito kung ibang order ito.
+Isulat ang maikling pangalan sa maliliit na titik na Latin, mga numero at gitling, {min} hanggang {max} ang dami.
+Isulat ang pangalan, {min} hanggang {max} na karakter.
+Piliin kung anong uri ng institusyon ito.
+Sumulat ng email address.
+Isulat kung bakit, sa hindi hihigit sa {max} na karakter.
+Isulat ang nakita mo, sa hindi hihigit sa {max} na karakter.
+Mag-type ng buong bilang mula {min} hanggang {max}.
+Isulat ang sanggunian ng invoice o ng transfer, {min} hanggang {max} na karakter.
+Isulat ang presyo sa mga numero, na may tuldok bago ang mas maliit na bahagi, gaya nito: {example}. Buong bilang ang isinusulat sa salaping walang mas maliit na bahagi.
+Isulat ang salapi sa tatlong titik nito, gaya nito: {example}. Kailangan ng presyo ang salapi, at kailangan ng salapi ang presyo.
+Isulat ang tala sa hindi hihigit sa {max} na karakter.
+Hindi iyon nagawa. Walang nabago.
+Hindi namin nakumpirma na nagawa iyon. Buksan muli ang pahinang ito para makita.
+Hindi namin alam kung naitala ang order. Tingnan ang listahan sa ibaba bago ito itala muli: kung naroon ito, naitala na ito.
+### uz
+Boshqaruv
+Muassasalar
+Oʻz sahifasiga ega madrasa, maktab, masjid yoki tashkilot. Uning maʼmurlari koʻrinishini belgilaydi, domeniga daʼvo qiladi va oʻz odamlarining sonlarini oʻqiydi. Ular xodim roli qiladigan hech bir ishni qila olmaydi.
+Muassasa nima emas
+U oʻquvchilarni koʻrish yoʻli emas: muassasa oʻqiydigani sonlar, ism ham, oʻquvchi raqami ham yoʻq. U toʻlov joyi emas: maktab bu saytdan tashqarida toʻlaydi, nima sotib olgani esa shu sahifaga yozib qoʻyiladi.
+Muassasa domenni boshqarishini isbotlaydi, shundan soʻng manzili oʻsha domenda boʻlgan hisob qoʻshilishni soʻrashi mumkin. Maktabning oʻz hisobi bilan kirish ulanmagan va hech bir sahifa uni taklif qilmaydi.
+Muassasalar roʻyxatini oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Bu sahifani qayta oching.
+Muassasa ochish, uning maʼmurlarini almashtirish va buyurtmani yozib qoʻyish platforma egasining ishi. Domenni tekshirish sizning ham ishingiz.
+Muassasa ochish
+Birinchi maʼmur muassasaning koʻrinishini belgilashi, domeniga daʼvo qilishi va oʻz tizimlari uchun kalitlar yaratishi mumkin. Hech bir muassasa maʼmuri kursni nashr eta olmaydi, oʻqituvchi tayinlay olmaydi yoki oʻquvchining ismini koʻra olmaydi.
+Qisqa nom
+Kichik lotin harflari, raqamlar va chiziqchalar, {min} tadan {max} tagacha. Roʻyxatlarda muassasa shu bilan ajratiladi va bu sahifa uni keyin oʻzgartira olmaydi.
+Nomi
+Turi
+Madrasa
+Maktab
+Masjid
+Tashkilot
+Birinchi maʼmurning elektron pochta manzili
+Hisob allaqachon mavjud boʻlishi kerak. U bu saytni keyingi safar ochganida muassasa uning uchun tayyor boʻladi.
+Nega ochilyapti?
+Xodimlar qabul qilgan qarorlar qaydida saqlanadi.
+Ochish
+Ochildi. Maʼmuri endi uni sozlashi mumkin.
+Tekshirilishini kutayotgan domenlar
+Maʼmur muassasa domenni boshqarishini aytmoqda va unga oʻsha yerda eʼlon qilish uchun yozuv berilgan. Yozuvni oʻzingiz qidirib koʻring, soʻng nima topganingizni yozing. Shu yerda kimdir tekshirmaguncha hech kim domen orqali qoʻshilmaydi.
+Kutayotgan domen yoʻq.
+Daʼvo qilgan: {institution}
+Daʼvo qilingan: {date}
+Domendan qidiriladigan TXT yozuvi:
+Nima topdingiz?
+Daʼvo bilan birga saqlanadi va muassasa maʼmurlariga koʻrsatiladi.
+U oʻsha yerda. Qoʻshilishlariga ruxsat berish.
+U yoʻq. Daʼvoni rad etish.
+Tekshirilgan deb yozib qoʻyildi. Oʻsha domendagi hisoblar endi qoʻshilishni soʻrashi mumkin.
+Daʼvo rad etildi, yozganingiz esa u bilan birga saqlanadi.
+Barcha muassasalar
+Hali birorta ham muassasa ochilmagan.
+Aʼzolar: {count}
+Maʼmurlar: {count}
+Tekshirilgan domenlar: {count}
+Kutayotgan domenlar: {count}
+Toʻxtatilgan
+Arxivlangan
+Maʼmurni almashtirish
+Hisob allaqachon shu muassasaning aʼzosi boʻlishi kerak.
+Aʼzoning elektron pochta manzili
+Nega?
+Maʼmur qilish
+Faqat aʼzo qilish
+Oʻsha hisob endi shu muassasaning maʼmuri.
+Oʻsha hisob endi faqat aʼzo.
+Maktablar nima sotib olgan
+Bu saytda hech qanday toʻlov olinmaydi. Maktab bank oʻtkazmasi orqali yoki hisob-faktura boʻyicha toʻlaydi, platforma egasi esa buyurtmani hisob-faktura raqami bilan shu yerga yozib qoʻyadi. Soʻng maktab maʼmurlari har bir oʻquvchi uchun bittadan kod yaratadi. Bu sahifadagi hech narsa hech kimdan pul yechmaydi va bu yerdagi hech narsa pulni qaytara olmaydi.
+Buyurtmani yozib qoʻyish oʻchirilgan: {flag} oʻchiq, buyurtma esa rad etiladi. Platforma egasi uni xodimlar konsolidan yoqadi.
+Nima sotib olinganini oʻqib boʻlmadi, shuning uchun hozir bu sahifadan buyurtma yozib boʻlmaydi. Bu sahifani qayta oching.
+Avval muassasa oching. Buyurtma bitta muassasaga tegishli boʻladi.
+Faol kurs yoʻq, shuning uchun hali sotib oladigan narsa yoʻq.
+Kurslarni oʻqib boʻlmadi, shuning uchun hozir buyurtma yozib boʻlmaydi. Bu sahifani qayta oching.
+Buyurtmani yozib qoʻyish
+Muassasa
+Kurs
+Eng yangi nashr etilgan versiya sotib olinadi. Hech narsasi nashr etilmagan kurs rad etiladi.
+Nechta oʻquvchi?
+Bitta buyurtmada {min} dan {max} gacha.
+Hisob-faktura yoki oʻtkazma raqami
+Maktab maʼmurlariga koʻrsatiladi.
+Bitta oʻquvchi uchun narx (ixtiyoriy)
+Valyuta, uch harf bilan
+Stipendiya yoki sinov uchun ikkalasini ham boʻsh qoldiring. Nol yozilsa, nol narxga kelishilgan degani boʻladi.
+Maktab uchun izoh (ixtiyoriy)
+Nega?
+Xodimlar qabul qilgan qarorlar qaydida saqlanadi va maktabga koʻrsatilmaydi.
+Buyurtmani yozib qoʻyish
+Yozib qoʻyildi. Maktab hozir yarata oladigan kodlar: {count}
+Hozirgacha boʻlgan buyurtmalar
+Hali hech narsa sotib olinmagan.
+Buyurtmalar: {count}
+Sotib olingan kodlar: {count}
+Ishlatilayotgan kodlar: {count}
+Bajarilmoqda…
+Muassasa maʼmurlari oʻz sahifasini shu yerda boshqaradi: {address}
+Siz hisobdan chiqqansiz. Kiring va qayta urinib koʻring.
+Hisobingiz buni qila olmaydi. Hech narsa oʻzgarmadi.
+Bunday elektron pochta manzilli hisob yoʻq. Hech narsa oʻzgarmadi.
+U muassasa topilmadi. Hech narsa oʻzgarmadi.
+U daʼvo topilmadi. Hech narsa oʻzgarmadi.
+Buyurtmani yozib qoʻyish hozircha oʻchirilgan. Hech narsa yozilmadi.
+Kimdir u daʼvo boʻyicha allaqachon qaror qilgan. Hech narsa oʻzgarmadi. Bu sahifani qayta oching.
+U hisob shu muassasaning aʼzosi emas. Hech narsa oʻzgarmadi.
+U muassasaning yagona maʼmuri. Avval boshqa birovni maʼmur qiling.
+Boshqa muassasada oʻsha qisqa nom allaqachon bor. Hech narsa ochilmadi.
+U kursning nashr etilgan versiyasi yoʻq, shuning uchun sotib oladigan narsa yoʻq. Hech narsa yozilmadi.
+Bu sahifa oʻqilganidan beri shu muassasa uchun buyurtma yozib qoʻyilgan. Hozir hech narsa yozilmadi. Quyidagi roʻyxatga qarang, bu boshqa buyurtma boʻlsa, uni yozib qoʻying.
+Qisqa nomni kichik lotin harflari, raqamlar va chiziqchalar bilan yozing, {min} tadan {max} tagacha.
+Nomini yozing, {min} dan {max} gacha belgi.
+Muassasaning turini tanlang.
+Elektron pochta manzilini yozing.
+Sababini yozing, koʻpi bilan {max} belgi.
+Nima topganingizni yozing, koʻpi bilan {max} belgi.
+{min} dan {max} gacha boʻlgan butun son yozing.
+Hisob-faktura yoki oʻtkazma raqamini yozing, {min} dan {max} gacha belgi.
+Narxni raqamlar bilan, kichik qismidan oldin nuqta qoʻyib yozing, masalan: {example}. Kichik qismi yoʻq valyutada butun son yoziladi.
+Valyutani uch harfi bilan yozing, masalan: {example}. Narxga valyuta kerak, valyutaga esa narx.
+Izohni koʻpi bilan {max} belgi qilib yozing.
+Buni bajarib boʻlmadi. Hech narsa oʻzgarmadi.
+Bu bajarilganini tasdiqlay olmadik. Koʻrish uchun bu sahifani qayta oching.
+Buyurtma yozib qoʻyilgan-qoʻyilmaganini bilmaymiz. Qayta yozishdan oldin quyidagi roʻyxatga qarang: u oʻsha yerda boʻlsa, yozib qoʻyilgan.
+### kk
+Әкімшілік
+Мекемелер
+Өз беті бар медресе, мектеп, мешіт немесе ұйым. Оның әкімшілері көрінісін белгілейді, доменіне талап қояды және өз адамдарының сандарын оқиды. Олар қызметкер рөлі жасайтын ешбір істі жасай алмайды.
+Мекеме не емес
+Ол оқушыларды көру жолы емес: мекеме оқитыны — сандар, есім де, оқушы нөмірі де жоқ. Ол төлем орны емес: мектеп осы сайттан тыс төлейді, ал не сатып алғаны осы бетке жазылады.
+Мекеме доменді бақылайтынын дәлелдейді, содан кейін мекенжайы сол доменде тұрған тіркелгі қосылуды сұрай алады. Мектептің өз тіркелгісімен кіру қосылмаған, және ешбір бет оны ұсынбайды.
+Мекемелер тізімі оқылмады. Ештеңе өзгерген жоқ. Осы бетті қайта ашыңыз.
+Мекеме ашу, оның әкімшілерін ауыстыру және тапсырысты жазып қою — платформа иесінің ісі. Доменді тексеру сіздің де ісіңіз.
+Мекеме ашу
+Бірінші әкімші мекеменің көрінісін белгілей алады, доменіне талап қоя алады және өз жүйелері үшін кілттер жасай алады. Ешбір мекеме әкімшісі курсты жариялай алмайды, оқытушы тағайындай алмайды немесе оқушының есімін көре алмайды.
+Қысқа атау
+Кіші латын әріптері, цифрлар және сызықшалар, {min}–{max} таңба. Тізімдерде мекеме осы арқылы ажыратылады, және бұл бет оны кейін өзгерте алмайды.
+Атауы
+Түрі
+Медресе
+Мектеп
+Мешіт
+Ұйым
+Бірінші әкімшінің электрондық пошта мекенжайы
+Тіркелгі бұрыннан бар болуы керек. Ол осы сайтты келесі жолы ашқанда мекеме оған дайын тұрады.
+Неге ашылып жатыр?
+Қызметкерлер қабылдаған шешімдер жазбасында сақталады.
+Ашу
+Ашылды. Әкімшісі оны енді баптай алады.
+Тексерілуін күтіп тұрған домендер
+Әкімші мекеме доменді бақылайтынын айтады және оған сол жерде жариялау үшін жазба берілген. Жазбаны өзіңіз іздеп көріңіз, содан кейін не тапқаныңызды жазыңыз. Осы жерде біреу тексермейінше ешкім домен арқылы қосылмайды.
+Күтіп тұрған домен жоқ.
+Талап қойған: {institution}
+Талап қойылған: {date}
+Доменнен іздейтін TXT жазбасы:
+Не таптыңыз?
+Талаппен бірге сақталады және мекеме әкімшілеріне көрсетіледі.
+Ол сонда бар. Қосылуына рұқсат беру.
+Ол жоқ. Талапты қабылдамау.
+Тексерілді деп жазылды. Сол домендегі тіркелгілер енді қосылуды сұрай алады.
+Талап қабылданбады, ал жазғаныңыз онымен бірге сақталады.
+Барлық мекемелер
+Әлі бірде-бір мекеме ашылған жоқ.
+Мүшелер: {count}
+Әкімшілер: {count}
+Тексерілген домендер: {count}
+Күтіп тұрған домендер: {count}
+Тоқтатылған
+Мұрағатталған
+Әкімшіні ауыстыру
+Тіркелгі бұрыннан осы мекеменің мүшесі болуы керек.
+Мүшенің электрондық пошта мекенжайы
+Неге?
+Әкімші ету
+Тек мүше ету
+Ол тіркелгі енді осы мекеменің әкімшісі.
+Ол тіркелгі енді тек мүше.
+Мектептер не сатып алды
+Бұл сайтта ешқандай төлем алынбайды. Мектеп банк аударымымен немесе шот-фактура бойынша төлейді, ал платформа иесі тапсырысты шот-фактураның нөмірімен осы жерге жазып қояды. Содан кейін мектеп әкімшілері әр оқушыға бір кодтан жасайды. Осы беттегі ештеңе ешкімнен ақша алмайды және мұндағы ештеңе ақшаны қайтара алмайды.
+Тапсырысты жазып қою өшірулі: {flag} өшірулі, және тапсырыс қабылданбайды. Платформа иесі оны қызметкерлер консолінен қосады.
+Не сатып алынғаны оқылмады, сондықтан қазір осы беттен тапсырыс жазу мүмкін емес. Осы бетті қайта ашыңыз.
+Алдымен мекеме ашыңыз. Тапсырыс бір мекемеге тиесілі болады.
+Белсенді курс жоқ, сондықтан әзірге сатып алатын ештеңе жоқ.
+Курстар оқылмады, сондықтан қазір тапсырыс жазу мүмкін емес. Осы бетті қайта ашыңыз.
+Тапсырысты жазып қою
+Мекеме
+Курс
+Ең жаңа жарияланған нұсқа сатып алынады. Ештеңесі жарияланбаған курс қабылданбайды.
+Неше оқушы?
+Бір тапсырыста {min}–{max}.
+Шот-фактура немесе аударым нөмірі
+Мектеп әкімшілеріне көрсетіледі.
+Бір оқушы үшін баға (міндетті емес)
+Валюта, үш әріппен
+Шәкіртақы немесе сынақ үшін екеуін де бос қалдырыңыз. Нөл жазылса, нөл бағаға келісілген деген сөз болады.
+Мектепке арналған ескертпе (міндетті емес)
+Неге?
+Қызметкерлер қабылдаған шешімдер жазбасында сақталады және мектепке көрсетілмейді.
+Тапсырысты жазып қою
+Жазылды. Мектеп қазір жасай алатын кодтар: {count}
+Осы уақытқа дейінгі тапсырыстар
+Әлі ештеңе сатып алынған жоқ.
+Тапсырыстар: {count}
+Сатып алынған кодтар: {count}
+Қолданыстағы кодтар: {count}
+Орындалып жатыр…
+Мекеме әкімшілері өз бетін осы жерде басқарады: {address}
+Сіз тіркелгіден шыққансыз. Кіріп, қайталап көріңіз.
+Тіркелгіңіз мұны жасай алмайды. Ештеңе өзгерген жоқ.
+Мұндай электрондық пошта мекенжайы бар тіркелгі жоқ. Ештеңе өзгерген жоқ.
+Ол мекеме табылмады. Ештеңе өзгерген жоқ.
+Ол талап табылмады. Ештеңе өзгерген жоқ.
+Тапсырысты жазып қою қазір өшірулі. Ештеңе жазылған жоқ.
+Біреу ол талап бойынша шешім қабылдап қойған. Ештеңе өзгерген жоқ. Осы бетті қайта ашыңыз.
+Ол тіркелгі осы мекеменің мүшесі емес. Ештеңе өзгерген жоқ.
+Ол — мекеменің жалғыз әкімшісі. Алдымен басқа біреуді әкімші етіңіз.
+Басқа мекемеде ол қысқа атау бұрыннан бар. Ештеңе ашылған жоқ.
+Ол курстың жарияланған нұсқасы жоқ, сондықтан сатып алатын ештеңе жоқ. Ештеңе жазылған жоқ.
+Осы бет оқылғаннан бері осы мекеме үшін тапсырыс жазылды. Қазір ештеңе жазылған жоқ. Төмендегі тізімге қараңыз, бұл басқа тапсырыс болса, оны жазып қойыңыз.
+Қысқа атауды кіші латын әріптерімен, цифрлармен және сызықшалармен жазыңыз, {min}–{max} таңба.
+Атауын жазыңыз, {min}–{max} таңба.
+Мекеменің түрін таңдаңыз.
+Электрондық пошта мекенжайын жазыңыз.
+Себебін жазыңыз, {max} таңбадан асырмай.
+Не тапқаныңызды жазыңыз, {max} таңбадан асырмай.
+{min} мен {max} аралығындағы бүтін сан жазыңыз.
+Шот-фактура немесе аударым нөмірін жазыңыз, {min}–{max} таңба.
+Бағаны цифрмен, кіші бөлігінің алдына нүкте қойып жазыңыз, мысалы: {example}. Кіші бөлігі жоқ валютаға бүтін сан жазылады.
+Валютаны үш әрпімен жазыңыз, мысалы: {example}. Бағаға валюта керек, ал валютаға баға керек.
+Ескертпені {max} таңбадан асырмай жазыңыз.
+Мұны орындау мүмкін болмады. Ештеңе өзгерген жоқ.
+Мұның орындалғанын растай алмадық. Көру үшін осы бетті қайта ашыңыз.
+Тапсырыс жазылған-жазылмағанын білмейміз. Қайта жазбас бұрын төмендегі тізімге қараңыз: ол сонда болса, жазылған.
+### az
+İdarəetmə
+Qurumlar
+Öz səhifəsi olan mədrəsə, məktəb, məscid və ya təşkilat. Onun idarəçiləri görünüşünü təyin edir, domeninə iddia edir və öz adamlarının saylarını oxuyur. Onlar əməkdaş rolunun etdiyi heç bir işi edə bilməz.
+Qurum nə deyil
+O, öyrənənləri görmək yolu deyil: qurumun oxuduğu saylardır, nə ad var, nə də öyrənən nömrəsi. O, ödəniş yeri deyil: məktəb bu saytdan kənarda ödəyir, nə aldığı isə bu səhifədə yazılır.
+Qurum domenə nəzarət etdiyini sübut edir, bundan sonra ünvanı həmin domendə olan hesab qoşulmağı xahiş edə bilər. Məktəbin öz hesabı ilə daxil olmaq qoşulmayıb və heç bir səhifə onu təklif etmir.
+Qurumların siyahısı oxuna bilmədi. Heç nə dəyişmədi. Bu səhifəni yenidən açın.
+Qurum açmaq, onun idarəçilərini dəyişmək və sifarişi qeyd etmək platformanın sahibinin işidir. Domeni yoxlamaq sizin də işinizdir.
+Qurum açmaq
+İlk idarəçi qurumun görünüşünü təyin edə, domeninə iddia edə və öz sistemləri üçün açarlar yarada bilər. Heç bir qurum idarəçisi kurs dərc edə, müəllim təyin edə və ya öyrənənin adını görə bilməz.
+Qısa ad
+Kiçik latın hərfləri, rəqəmlər və defislər, {min}–{max} işarə. Siyahılarda qurum bununla fərqləndirilir və bu səhifə onu sonradan dəyişə bilməz.
+Ad
+Növ
+Mədrəsə
+Məktəb
+Məscid
+Təşkilat
+İlk idarəçinin e-poçt ünvanı
+Hesab artıq mövcud olmalıdır. O, bu saytı növbəti dəfə açanda qurum onun üçün hazır olacaq.
+Niyə açılır?
+Əməkdaşların qəbul etdiyi qərarların qeydində saxlanılır.
+Açmaq
+Açıldı. İdarəçisi onu indi qura bilər.
+Yoxlanılmağı gözləyən domenlər
+İdarəçi qurumun domenə nəzarət etdiyini deyir və ona orada dərc etmək üçün qeyd verilib. Qeydi özünüz axtarın, sonra nə tapdığınızı yazın. Burada kimsə yoxlamayınca heç kim domen vasitəsilə qoşulmur.
+Gözləyən domen yoxdur.
+İddia edən: {institution}
+İddia edilib: {date}
+Domendə axtarılacaq TXT qeydi:
+Nə tapdınız?
+İddia ilə birlikdə saxlanılır və qurumun idarəçilərinə göstərilir.
+O, oradadır. Qoşulmalarına icazə vermək.
+O, orada yoxdur. İddianı rədd etmək.
+Yoxlanılmış kimi qeyd edildi. Həmin domendəki hesablar indi qoşulmağı xahiş edə bilər.
+İddia rədd edildi, yazdığınız isə onunla birlikdə saxlanılır.
+Bütün qurumlar
+Hələ heç bir qurum açılmayıb.
+Üzvlər: {count}
+İdarəçilər: {count}
+Yoxlanılmış domenlər: {count}
+Gözləyən domenlər: {count}
+Dayandırılıb
+Arxivləşdirilib
+İdarəçini dəyişmək
+Hesab artıq bu qurumun üzvü olmalıdır.
+Üzvün e-poçt ünvanı
+Niyə?
+İdarəçi etmək
+Yalnız üzv etmək
+Həmin hesab indi bu qurumun idarəçisidir.
+Həmin hesab indi yalnız üzvdür.
+Məktəblərin aldıqları
+Bu saytda heç bir ödəniş alınmır. Məktəb bank köçürməsi ilə və ya hesab-faktura əsasında ödəyir, platformanın sahibi isə sifarişi hesab-fakturanın nömrəsi ilə burada yazır. Sonra məktəbin idarəçiləri hər öyrənən üçün bir kod yaradır. Bu səhifədəki heç nə heç kimdən pul tutmur və buradakı heç nə pulu geri qaytara bilməz.
+Sifarişin qeyd edilməsi söndürülüb: {flag} sönülüdür və sifariş rədd ediləcək. Platformanın sahibi onu əməkdaş konsolundan yandırır.
+Nə alındığı oxuna bilmədi, ona görə də indi bu səhifədən sifariş qeyd etmək olmur. Bu səhifəni yenidən açın.
+Əvvəlcə qurum açın. Sifariş bir quruma aid olur.
+Aktiv kurs yoxdur, ona görə də hələ alınası bir şey yoxdur.
+Kurslar oxuna bilmədi, ona görə də indi sifariş qeyd etmək olmur. Bu səhifəni yenidən açın.
+Sifarişi qeyd etmək
+Qurum
+Kurs
+Ən yeni dərc edilmiş versiya alınır. Heç nəyi dərc edilməmiş kurs rədd edilir.
+Neçə öyrənən?
+Bir sifarişdə {min}–{max}.
+Hesab-faktura və ya köçürmə nömrəsi
+Məktəbin idarəçilərinə göstərilir.
+Bir öyrənən üçün qiymət (istəyə görə)
+Valyuta, üç hərflə
+Təqaüd və ya sınaq üçün hər ikisini boş saxlayın. Sıfır yazılsa, sıfır qiymətə razılaşıldığı anlamına gələr.
+Məktəb üçün qeyd (istəyə görə)
+Niyə?
+Əməkdaşların qəbul etdiyi qərarların qeydində saxlanılır və məktəbə göstərilmir.
+Sifarişi qeyd etmək
+Qeyd edildi. Məktəbin indi yarada biləcəyi kodlar: {count}
+İndiyədək olan sifarişlər
+Hələ heç nə alınmayıb.
+Sifarişlər: {count}
+Alınmış kodlar: {count}
+İstifadədə olan kodlar: {count}
+İcra olunur…
+Qurumun idarəçiləri öz səhifələrini burada idarə edir: {address}
+Siz hesabdan çıxmısınız. Daxil olun və yenidən cəhd edin.
+Hesabınız bunu edə bilməz. Heç nə dəyişmədi.
+Bu e-poçt ünvanı ilə hesab yoxdur. Heç nə dəyişmədi.
+Həmin qurum tapılmadı. Heç nə dəyişmədi.
+Həmin iddia tapılmadı. Heç nə dəyişmədi.
+Sifarişin qeyd edilməsi hazırda söndürülüb. Heç nə qeyd edilmədi.
+Kimsə həmin iddia barədə artıq qərar verib. Heç nə dəyişmədi. Bu səhifəni yenidən açın.
+Həmin hesab bu qurumun üzvü deyil. Heç nə dəyişmədi.
+O, qurumun yeganə idarəçisidir. Əvvəlcə başqa birini idarəçi edin.
+Başqa bir qurumda həmin qısa ad artıq var. Heç nə açılmadı.
+Həmin kursun dərc edilmiş versiyası yoxdur, ona görə də alınası bir şey yoxdur. Heç nə qeyd edilmədi.
+Bu səhifə oxunandan bəri bu qurum üçün sifariş qeyd edilib. İndi heç nə qeyd edilmədi. Aşağıdakı siyahıya baxın, bu başqa sifarişdirsə, onu qeyd edin.
+Qısa adı kiçik latın hərfləri, rəqəmlər və defislərlə yazın, {min}–{max} işarə.
+Adı yazın, {min}–{max} işarə.
+Qurumun növünü seçin.
+E-poçt ünvanı yazın.
+Səbəbini yazın, ən çoxu {max} işarə.
+Nə tapdığınızı yazın, ən çoxu {max} işarə.
+{min} ilə {max} arasında tam ədəd yazın.
+Hesab-faktura və ya köçürmə nömrəsini yazın, {min}–{max} işarə.
+Qiyməti rəqəmlə, kiçik hissədən əvvəl nöqtə qoyaraq yazın, məsələn: {example}. Kiçik hissəsi olmayan valyutada tam ədəd yazılır.
+Valyutanı üç hərfi ilə yazın, məsələn: {example}. Qiymətə valyuta lazımdır, valyutaya isə qiymət.
+Qeydi ən çoxu {max} işarə ilə yazın.
+Bunu etmək mümkün olmadı. Heç nə dəyişmədi.
+Bunun edildiyini təsdiqləyə bilmədik. Görmək üçün bu səhifəni yenidən açın.
+Sifarişin qeyd edilib-edilmədiyini bilmirik. Yenidən qeyd etməzdən əvvəl aşağıdakı siyahıya baxın: oradadırsa, qeyd edilib.
+### tg
+Маъмурият
+Муассисаҳо
+Мадраса, мактаб, масҷид ё ташкилоте, ки саҳифаи худро дорад. Маъмурони он намуди онро муайян мекунанд, ба домени он даъво мекунанд ва шумораҳои одамони худи онро мехонанд. Онҳо ҳеҷ кореро, ки нақши корманд мекунад, карда наметавонанд.
+Муассиса чӣ нест
+Он роҳи дидани хонандагон нест: он чи муассиса мехонад, шумораҳост, бе ном ва бе рақами хонанда. Он ҷойи пардохт нест: мактаб берун аз ин сомона пардохт мекунад, ва он чи харидааст, дар ин саҳифа навишта мешавад.
+Муассиса исбот мекунад, ки доменро идора мекунад, ва пас аз он ҳисобе, ки суроғааш дар он домен аст, метавонад пайвастанро дархост кунад. Воридшавӣ бо ҳисоби худи мактаб пайваст нашудааст, ва ҳеҷ саҳифа онро пешниҳод намекунад.
+Рӯйхати муассисаҳо хонда нашуд. Ҳеҷ чиз тағйир наёфт. Ин саҳифаро дубора кушоед.
+Кушодани муассиса, иваз кардани маъмурони он ва сабти фармоиш кори соҳиби платформа аст. Тафтиши домен кори шумо низ ҳаст.
+Кушодани муассиса
+Маъмури аввал метавонад намуди муассисаро муайян кунад, ба домени он даъво кунад ва барои системаҳои худи он калидҳо созад. Ҳеҷ маъмури муассиса курсро нашр карда, омӯзгор таъйин карда ё номи хонандаро дида наметавонад.
+Номи кӯтоҳ
+Ҳарфҳои хурди лотинӣ, рақамҳо ва дефисҳо, аз {min} то {max} адад. Дар рӯйхатҳо муассиса бо ҳамин фарқ карда мешавад, ва ин саҳифа онро баъдан тағйир дода наметавонад.
+Ном
+Навъ
+Мадраса
+Мактаб
+Масҷид
+Ташкилот
+Суроғаи почтаи электронии маъмури аввал
+Ҳисоб бояд аллакай вуҷуд дошта бошад. Дафъаи оянда, ки ӯ ин сомонаро мекушояд, муассиса барояш омода хоҳад буд.
+Чаро кушода мешавад?
+Дар сабти он чи кормандон қарор додаанд, нигоҳ дошта мешавад.
+Кушодан
+Кушода шуд. Маъмури он акнун метавонад онро танзим кунад.
+Доменҳое, ки мунтазири тафтишанд
+Маъмур мегӯяд, ки муассиса доменро идора мекунад, ва ба ӯ сабте дода шудааст, то дар он ҷо нашр кунад. Сабтро худатон ҷустуҷӯ кунед, сипас нависед, ки чӣ ёфтед. То касе дар ин ҷо онро тафтиш накунад, ҳеҷ кас тавассути домен намепайвандад.
+Ягон домен мунтазир нест.
+Даъвокунанда: {institution}
+Даъво шудааст: {date}
+Сабти TXT, ки бояд дар домен ҷуст:
+Чӣ ёфтед?
+Ҳамроҳи даъво нигоҳ дошта мешавад ва ба маъмурони муассиса нишон дода мешавад.
+Он ҳаст. Иҷозат додан, ки пайванданд.
+Он нест. Рад кардани даъво.
+Ҳамчун тафтишшуда сабт шуд. Ҳисобҳои он домен акнун метавонанд пайвастанро дархост кунанд.
+Даъво рад шуд, ва он чи навиштед, ҳамроҳи он нигоҳ дошта мешавад.
+Ҳамаи муассисаҳо
+Ҳанӯз ягон муассиса кушода нашудааст.
+Аъзо: {count}
+Маъмурон: {count}
+Доменҳои тафтишшуда: {count}
+Доменҳои мунтазир: {count}
+Боздошташуда
+Бойгонишуда
+Иваз кардани маъмур
+Ҳисоб бояд аллакай узви ин муассиса бошад.
+Суроғаи почтаи электронии узв
+Чаро?
+Маъмур кардан
+Танҳо узв кардан
+Он ҳисоб акнун маъмури ин муассиса аст.
+Он ҳисоб акнун танҳо узв аст.
+Он чи мактабҳо харидаанд
+Дар ин сомона ҳеҷ пардохте гирифта намешавад. Мактаб бо интиқоли бонкӣ ё аз рӯи ҳисобнома-фактура пардохт мекунад, ва соҳиби платформа фармоишро бо рақами ҳисобнома-фактура дар ин ҷо менависад. Сипас маъмурони мактаб барои ҳар хонанда як рамз месозанд. Ҳеҷ чиз дар ин саҳифа аз касе пул намегирад, ва ҳеҷ чиз дар ин ҷо пулро баргардонда наметавонад.
+Сабти фармоиш хомӯш аст: {flag} хомӯш аст, ва фармоиш рад карда мешавад. Соҳиби платформа онро аз консоли кормандон фаъол мекунад.
+Он чи харида шудааст, хонда нашуд, бинобар ин ҳоло аз ин саҳифа фармоишро сабт кардан мумкин нест. Ин саҳифаро дубора кушоед.
+Аввал муассиса кушоед. Фармоиш ба як муассиса тааллуқ дорад.
+Ягон курс фаъол нест, бинобар ин ҳанӯз чизе барои харидан нест.
+Курсҳо хонда нашуданд, бинобар ин ҳоло фармоишро сабт кардан мумкин нест. Ин саҳифаро дубора кушоед.
+Сабт кардани фармоиш
+Муассиса
+Курс
+Навтарин нусхаи нашршуда харида мешавад. Курсе, ки аз он чизе нашр нашудааст, рад карда мешавад.
+Чанд хонанда?
+Дар як фармоиш аз {min} то {max}.
+Рақами ҳисобнома-фактура ё интиқол
+Ба маъмурони мактаб нишон дода мешавад.
+Нарх барои як хонанда (ихтиёрӣ)
+Асъор, бо се ҳарф
+Барои идрорпулӣ ё озмоиш ҳардуро холӣ гузоред. Сифр маънои онро дорад, ки дар бораи нархи сифр мувофиқа шудааст.
+Қайд барои мактаб (ихтиёрӣ)
+Чаро?
+Дар сабти он чи кормандон қарор додаанд, нигоҳ дошта мешавад ва ба мактаб нишон дода намешавад.
+Фармоишро сабт кардан
+Сабт шуд. Рамзҳое, ки мактаб ҳоло сохта метавонад: {count}
+Фармоишҳо то имрӯз
+Ҳанӯз чизе харида нашудааст.
+Фармоишҳо: {count}
+Рамзҳои харидашуда: {count}
+Рамзҳои дар истифода: {count}
+Кор карда истодааст…
+Маъмурони муассиса саҳифаи худро дар ин ҷо идора мекунанд: {address}
+Шумо аз ҳисоб баромадаед. Ворид шавед ва дубора кӯшиш кунед.
+Ҳисоби шумо инро карда наметавонад. Ҳеҷ чиз тағйир наёфт.
+Ҳисобе бо чунин нишонии почтаи электронӣ нест. Ҳеҷ чиз тағйир наёфт.
+Он муассиса ёфт нашуд. Ҳеҷ чиз тағйир наёфт.
+Он даъво ёфт нашуд. Ҳеҷ чиз тағйир наёфт.
+Сабти фармоиш ҳоло хомӯш аст. Ҳеҷ чиз сабт нашуд.
+Касе аллакай дар бораи он даъво қарор додааст. Ҳеҷ чиз тағйир наёфт. Ин саҳифаро дубора кушоед.
+Он ҳисоб узви ин муассиса нест. Ҳеҷ чиз тағйир наёфт.
+Ӯ ягона маъмури муассиса аст. Аввал каси дигарро маъмур кунед.
+Муассисаи дигар аллакай он номи кӯтоҳро дорад. Ҳеҷ чиз кушода нашуд.
+Он курс нусхаи нашршуда надорад, бинобар ин чизе барои харидан нест. Ҳеҷ чиз сабт нашуд.
+Аз вақте ки ин саҳифа хонда шуд, барои ин муассиса фармоиш сабт шудааст. Ҳоло ҳеҷ чиз сабт нашуд. Ба рӯйхати поён нигаред, ва агар ин фармоиши дигар бошад, онро сабт кунед.
+Номи кӯтоҳро бо ҳарфҳои хурди лотинӣ, рақамҳо ва дефисҳо нависед, аз {min} то {max} адад.
+Номро нависед, аз {min} то {max} аломат.
+Навъи муассисаро интихоб кунед.
+Суроғаи почтаи электрониро нависед.
+Сабабро нависед, на бештар аз {max} аломат.
+Он чи ёфтед, нависед, на бештар аз {max} аломат.
+Адади бутунро аз {min} то {max} нависед.
+Рақами ҳисобнома-фактура ё интиқолро нависед, аз {min} то {max} аломат.
+Нархро бо рақам нависед, пеш аз қисми хурдтар нуқта гузошта, чунин: {example}. Дар асъоре, ки қисми хурдтар надорад, адади бутун навишта мешавад.
+Асъорро бо се ҳарфаш нависед, чунин: {example}. Нарх асъор мехоҳад, ва асъор нарх.
+Қайдро на бештар аз {max} аломат нависед.
+Ин корро иҷро кардан имкон нашуд. Ҳеҷ чиз тағйир наёфт.
+Мо тасдиқ карда натавонистем, ки ин кор иҷро шудааст. Барои дидан ин саҳифаро дубора кушоед.
+Мо намедонем, ки фармоиш сабт шуд ё не. Пеш аз дубора сабт кардан ба рӯйхати поён нигаред: агар он дар он ҷо бошад, сабт шудааст.
+### ky
+Башкаруу
+Мекемелер
+Өз барагы бар медресе, мектеп, мечит же уюм. Анын администраторлору көрүнүшүн белгилейт, доменине доо коёт жана өз адамдарынын сандарын окуйт. Алар кызматкер ролу жасаган эч бир ишти жасай алышпайт.
+Мекеме эмне эмес
+Ал окуучуларды көрүүнүн жолу эмес: мекеме окуганы — сандар, аты да, окуучунун номери да жок. Ал төлөм жайы эмес: мектеп бул сайттан тышкары төлөйт, ал эми эмне сатып алганы ушул баракка жазылат.
+Мекеме доменди башкарарын далилдейт, андан кийин дареги ошол доменде турган аккаунт кошулууну сурай алат. Мектептин өз аккаунту менен кирүү туташтырылган эмес, жана эч бир барак аны сунуштабайт.
+Мекемелердин тизмеси окулган жок. Эч нерсе өзгөргөн жок. Бул баракты кайра ачыңыз.
+Мекеме ачуу, анын администраторлорун алмаштыруу жана буйрутманы жазып коюу — платформанын ээсинин иши. Доменди текшерүү сиздин да ишиңиз.
+Мекеме ачуу
+Биринчи администратор мекеменин көрүнүшүн белгилей алат, доменине доо коё алат жана өз системалары үчүн ачкычтарды түзө алат. Эч бир мекеме администратору курсту жарыялай албайт, мугалим дайындай албайт же окуучунун атын көрө албайт.
+Кыска аталыш
+Кичине латын тамгалары, цифралар жана дефистер, {min}–{max} белги. Тизмелерде мекеме ушуну менен айырмаланат, жана бул барак аны кийин өзгөртө албайт.
+Аталышы
+Түрү
+Медресе
+Мектеп
+Мечит
+Уюм
+Биринчи администратордун электрондук почта дареги
+Аккаунт мурунтан бар болушу керек. Ал бул сайтты кийинки жолу ачканда мекеме ага даяр турат.
+Эмне үчүн ачылып жатат?
+Кызматкерлер кабыл алган чечимдердин жазуусунда сакталат.
+Ачуу
+Ачылды. Администратору аны эми жөндөй алат.
+Текшерилишин күтүп турган домендер
+Администратор мекеме доменди башкарарын айтат жана ага ошол жерде жарыялоо үчүн жазуу берилген. Жазууну өзүңүз издеп көрүңүз, андан кийин эмне тапканыңызды жазыңыз. Ушул жерде бирөө текшермейинче эч ким домен аркылуу кошулбайт.
+Күтүп турган домен жок.
+Доо койгон: {institution}
+Доо коюлган: {date}
+Доменден издей турган TXT жазуусу:
+Эмне таптыңыз?
+Доо менен бирге сакталат жана мекеменин администраторлоруна көрсөтүлөт.
+Ал ошол жерде бар. Кошулушуна уруксат берүү.
+Ал жок. Доону четке кагуу.
+Текшерилди деп жазылды. Ошол домендеги аккаунттар эми кошулууну сурай алат.
+Доо четке кагылды, ал эми жазганыңыз аны менен бирге сакталат.
+Бардык мекемелер
+Азырынча бир да мекеме ачыла элек.
+Мүчөлөр: {count}
+Администраторлор: {count}
+Текшерилген домендер: {count}
+Күтүп турган домендер: {count}
+Токтотулган
+Архивделген
+Администраторду алмаштыруу
+Аккаунт мурунтан ушул мекеменин мүчөсү болушу керек.
+Мүчөнүн электрондук почта дареги
+Эмне үчүн?
+Администратор кылуу
+Мүчө гана кылуу
+Ал аккаунт эми ушул мекеменин администратору.
+Ал аккаунт эми мүчө гана.
+Мектептер эмне сатып алды
+Бул сайтта эч кандай төлөм алынбайт. Мектеп банк которуусу менен же эсеп-фактура боюнча төлөйт, ал эми платформанын ээси буйрутманы эсеп-фактуранын номери менен ушул жерге жазып коёт. Андан кийин мектептин администраторлору ар бир окуучуга бирден код түзөт. Бул барактагы эч нерсе эч кимден акча албайт жана бул жердеги эч нерсе акчаны кайтара албайт.
+Буйрутманы жазып коюу өчүрүлгөн: {flag} өчүк, жана буйрутма четке кагылат. Платформанын ээси аны кызматкерлердин консолунан күйгүзөт.
+Эмне сатып алынганы окулган жок, ошондуктан азыр бул барактан буйрутма жазуу мүмкүн эмес. Бул баракты кайра ачыңыз.
+Адегенде мекеме ачыңыз. Буйрутма бир мекемеге таандык болот.
+Активдүү курс жок, ошондуктан азырынча сатып ала турган эч нерсе жок.
+Курстар окулган жок, ошондуктан азыр буйрутма жазуу мүмкүн эмес. Бул баракты кайра ачыңыз.
+Буйрутманы жазып коюу
+Мекеме
+Курс
+Эң жаңы жарыяланган версия сатып алынат. Эч нерсеси жарыяланбаган курс четке кагылат.
+Канча окуучу?
+Бир буйрутмада {min}–{max}.
+Эсеп-фактуранын же которуунун номери
+Мектептин администраторлоруна көрсөтүлөт.
+Бир окуучу үчүн баа (милдеттүү эмес)
+Валюта, үч тамга менен
+Стипендия же сыноо үчүн экөөнү тең бош калтырыңыз. Нөл жазылса, нөл баага макулдашылган дегенди билдирет.
+Мектеп үчүн эскертме (милдеттүү эмес)
+Эмне үчүн?
+Кызматкерлер кабыл алган чечимдердин жазуусунда сакталат жана мектепке көрсөтүлбөйт.
+Буйрутманы жазып коюу
+Жазылды. Мектеп азыр түзө ала турган коддор: {count}
+Ушул убакка чейинки буйрутмалар
+Азырынча эч нерсе сатып алына элек.
+Буйрутмалар: {count}
+Сатып алынган коддор: {count}
+Колдонулуп жаткан коддор: {count}
+Иштеп жатат…
+Мекеменин администраторлору өз барагын ушул жерде башкарат: {address}
+Сиз аккаунттан чыккансыз. Кирип, кайра аракет кылыңыз.
+Аккаунтуңуз муну жасай албайт. Эч нерсе өзгөргөн жок.
+Мындай электрондук почта дареги бар аккаунт жок. Эч нерсе өзгөргөн жок.
+Ал мекеме табылган жок. Эч нерсе өзгөргөн жок.
+Ал доо табылган жок. Эч нерсе өзгөргөн жок.
+Буйрутманы жазып коюу азыр өчүрүлгөн. Эч нерсе жазылган жок.
+Бирөө ал доо боюнча чечим кабыл алып койгон. Эч нерсе өзгөргөн жок. Бул баракты кайра ачыңыз.
+Ал аккаунт ушул мекеменин мүчөсү эмес. Эч нерсе өзгөргөн жок.
+Ал — мекеменин жалгыз администратору. Адегенде башка бирөөнү администратор кылыңыз.
+Башка мекемеде ал кыска аталыш мурунтан бар. Эч нерсе ачылган жок.
+Ал курстун жарыяланган версиясы жок, ошондуктан сатып ала турган эч нерсе жок. Эч нерсе жазылган жок.
+Бул барак окулгандан бери ушул мекеме үчүн буйрутма жазылды. Азыр эч нерсе жазылган жок. Төмөнкү тизмени караңыз, бул башка буйрутма болсо, аны жазып коюңуз.
+Кыска аталышты кичине латын тамгалары, цифралар жана дефистер менен жазыңыз, {min}–{max} белги.
+Аталышын жазыңыз, {min}–{max} белги.
+Мекеменин түрүн тандаңыз.
+Электрондук почта дарегин жазыңыз.
+Себебин жазыңыз, {max} белгиден ашырбай.
+Эмне тапканыңызды жазыңыз, {max} белгиден ашырбай.
+{min} менен {max} ортосундагы бүтүн санды жазыңыз.
+Эсеп-фактуранын же которуунун номерин жазыңыз, {min}–{max} белги.
+Бааны цифра менен, кичине бөлүгүнүн алдына чекит коюп жазыңыз, мисалы: {example}. Кичине бөлүгү жок валютага бүтүн сан жазылат.
+Валютаны үч тамгасы менен жазыңыз, мисалы: {example}. Баага валюта керек, ал эми валютага баа керек.
+Эскертмени {max} белгиден ашырбай жазыңыз.
+Муну аткаруу мүмкүн болгон жок. Эч нерсе өзгөргөн жок.
+Мунун аткарылганын ырастай алган жокпуз. Көрүү үчүн бул бетти кайра ачыңыз.
+Буйрутма жазылган-жазылбаганын билбейбиз. Кайра жазардан мурун төмөнкү тизмени караңыз: ал ошол жерде болсо, жазылган.
+### tk
+Dolandyryş
+Edaralar
+Öz sahypasy bolan medrese, mekdep, metjit ýa-da gurama. Onuň administratorlary görnüşini kesgitleýär, domenine eýelik dawasyny edýär we öz adamlarynyň sanlaryny okaýar. Olar işgär roluň edýän hiç bir işini edip bilmeýär.
+Edara näme däl
+Ol okuwçylary görmegiň ýoly däl: edaranyň okaýany sanlardyr, at hem, okuwçynyň belgisi hem ýok. Ol töleg ýeri däl: mekdep bu saýtdan daşarda töleýär, näme satyn alany bolsa şu sahypa ýazylýar.
+Edara domene gözegçilik edýändigini subut edýär, şondan soň salgysy şol domende bolan hasap goşulmagy sorap biler. Mekdebiň öz hasaby bilen girmek birikdirilmedik we hiç bir sahypa ony hödürlemeýär.
+Edaralaryň sanawyny okap bolmady. Hiç zat üýtgemedi. Bu sahypany täzeden açyň.
+Edara açmak, onuň administratorlaryny çalyşmak we sargydy ýazyp goýmak platformanyň eýesiniň işidir. Domeni barlamak siziň hem işiňizdir.
+Edara açmak
+Ilkinji administrator edaranyň görnüşini kesgitläp, domenine eýelik dawasyny edip we öz ulgamlary üçin açarlary döredip biler. Hiç bir edaranyň administratory kursy çap edip, mugallym belläp ýa-da okuwçynyň adyny görüp bilmez.
+Gysga at
+Kiçi latyn harplary, sanlar we defisler, {min}–{max} belgi. Sanawlarda edara şonuň bilen tapawutlandyrylýar we bu sahypa ony soňra üýtgedip bilmeýär.
+Ady
+Görnüşi
+Medrese
+Mekdep
+Metjit
+Gurama
+Ilkinji administratoryň e-poçta salgysy
+Hasap eýýäm bar bolmaly. Ol bu saýty indiki gezek açanda edara onuň üçin taýýar bolar.
+Näme üçin açylýar?
+Işgärleriň kabul eden kararlarynyň ýazgysynda saklanýar.
+Açmak
+Açyldy. Administratory ony indi sazlap biler.
+Barlanmagyna garaşýan domenler
+Administrator edaranyň domene gözegçilik edýändigini aýdýar we oňa şol ýerde çap etmek üçin ýazgy berlen. Ýazgyny özüňiz gözläp görüň, soňra näme tapandygyňyzy ýazyň. Şu ýerde kimdir biri barlaýança hiç kim domen arkaly goşulmaýar.
+Garaşýan domen ýok.
+Dawa eden: {institution}
+Dawa edilen: {date}
+Domenden gözlemeli TXT ýazgysy:
+Näme tapdyňyz?
+Dawa bilen bile saklanýar we edaranyň administratorlaryna görkezilýär.
+Ol şol ýerde bar. Goşulmaklaryna rugsat bermek.
+Ol ýok. Dawany ret etmek.
+Barlanan diýip ýazyldy. Şol domendäki hasaplar indi goşulmagy sorap biler.
+Dawa ret edildi, ýazanyňyz bolsa onuň bilen bile saklanýar.
+Ähli edaralar
+Entek hiç bir edara açylmady.
+Agzalar: {count}
+Administratorlar: {count}
+Barlanan domenler: {count}
+Garaşýan domenler: {count}
+Togtadylan
+Arhiwlenen
+Administratory çalyşmak
+Hasap eýýäm şu edaranyň agzasy bolmaly.
+Agzanyň e-poçta salgysy
+Näme üçin?
+Administrator etmek
+Diňe agza etmek
+Ol hasap indi şu edaranyň administratory.
+Ol hasap indi diňe agza.
+Mekdepleriň satyn alanlary
+Bu saýtda hiç hili töleg alynmaýar. Mekdep bank geçirimi bilen ýa-da hasap-faktura boýunça töleýär, platformanyň eýesi bolsa sargydy hasap-fakturanyň belgisi bilen şu ýere ýazyp goýýar. Soňra mekdebiň administratorlary her okuwçy üçin bir kod döredýär. Bu sahypadaky hiç zat hiç kimden pul almaýar we bu ýerdäki hiç zat puly yzyna gaýtaryp bilmez.
+Sargydy ýazyp goýmak öçürilen: {flag} öçük, sargyt bolsa ret ediler. Platformanyň eýesi ony işgärleriň konsolyndan açýar.
+Näme satyn alnandygyny okap bolmady, şonuň üçin häzir bu sahypadan sargyt ýazyp bolmaýar. Bu sahypany täzeden açyň.
+Ilki edara açyň. Sargyt bir edara degişli bolýar.
+Işjeň kurs ýok, şonuň üçin entek satyn alara zat ýok.
+Kurslary okap bolmady, şonuň üçin häzir sargyt ýazyp bolmaýar. Bu sahypany täzeden açyň.
+Sargydy ýazyp goýmak
+Edara
+Kurs
+Iň täze çap edilen wersiýa satyn alynýar. Hiç zady çap edilmedik kurs ret edilýär.
+Näçe okuwçy?
+Bir sargytda {min}–{max}.
+Hasap-fakturanyň ýa-da geçirimiň belgisi
+Mekdebiň administratorlaryna görkezilýär.
+Bir okuwçy üçin baha (hökman däl)
+Walýuta, üç harp bilen
+Talyp haky ýa-da synag üçin ikisini hem boş goýuň. Nol ýazylsa, nol baha ylalaşyldy diýmek bolar.
+Mekdep üçin bellik (hökman däl)
+Näme üçin?
+Işgärleriň kabul eden kararlarynyň ýazgysynda saklanýar we mekdebe görkezilmeýär.
+Sargydy ýazyp goýmak
+Ýazyldy. Mekdebiň häzir döredip biljek kodlary: {count}
+Şu wagta çenli sargytlar
+Entek hiç zat satyn alynmady.
+Sargytlar: {count}
+Satyn alnan kodlar: {count}
+Ulanylýan kodlar: {count}
+Işlenýär…
+Edaranyň administratorlary öz sahypasyny şu ýerde dolandyrýar: {address}
+Siz hasapdan çykdyňyz. Giriň we gaýtadan synanyşyň.
+Hasabyňyz muny edip bilmeýär. Hiç zat üýtgemedi.
+Şeýle elektron poçta salgyly hasap ýok. Hiç zat üýtgemedi.
+Ol edara tapylmady. Hiç zat üýtgemedi.
+Ol dawa tapylmady. Hiç zat üýtgemedi.
+Sargydy ýazyp goýmak häzir öçürilen. Hiç zat ýazylmady.
+Kimdir biri ol dawa barada eýýäm karar beripdir. Hiç zat üýtgemedi. Bu sahypany täzeden açyň.
+Ol hasap şu edaranyň agzasy däl. Hiç zat üýtgemedi.
+Ol edaranyň ýeke-täk administratory. Ilki başga birini administrator ediň.
+Başga bir edarada ol gysga at eýýäm bar. Hiç zat açylmady.
+Ol kursuň çap edilen wersiýasy ýok, şonuň üçin satyn alara zat ýok. Hiç zat ýazylmady.
+Bu sahypa okalandan bäri şu edara üçin sargyt ýazyldy. Häzir hiç zat ýazylmady. Aşakdaky sanawa serediň, bu başga sargyt bolsa, ony ýazyp goýuň.
+Gysga ady kiçi latyn harplary, sanlar we defisler bilen ýazyň, {min}–{max} belgi.
+Adyny ýazyň, {min}–{max} belgi.
+Edaranyň görnüşini saýlaň.
+E-poçta salgysyny ýazyň.
+Sebäbini ýazyň, {max} belgiden köp bolmasyn.
+Näme tapandygyňyzy ýazyň, {max} belgiden köp bolmasyn.
+{min} bilen {max} aralygyndaky bitin san ýazyň.
+Hasap-fakturanyň ýa-da geçirimiň belgisini ýazyň, {min}–{max} belgi.
+Bahany san bilen, kiçi böleginiň öňünden nokat goýup ýazyň, meselem: {example}. Kiçi bölegi ýok walýutada bitin san ýazylýar.
+Walýutany üç harpy bilen ýazyň, meselem: {example}. Baha walýuta gerek, walýuta bolsa baha.
+Belligi {max} belgiden köp etmän ýazyň.
+Muny edip bolmady. Hiç zat üýtgemedi.
+Munuň edilendigini tassyklap bilmedik. Görmek üçin bu sahypany gaýtadan açyň.
+Sargydyň ýazylandygyny ýa-da ýazylmandygyny bilmeýäris. Täzeden ýazmazdan öň aşakdaky sanawa serediň: ol şol ýerde bolsa, ýazylypdyr.
+### ta
+நிர்வாகம்
+நிறுவனங்கள்
+தனக்கென ஒரு பக்கம் உள்ள மதரசா, பள்ளி, பள்ளிவாசல் அல்லது அமைப்பு. அதன் நிர்வாகிகள் அதன் தோற்றத்தை அமைக்கிறார்கள், அதன் டொமைனைக் கோருகிறார்கள், தம் சொந்த நபர்களின் எண்ணிக்கைகளைப் படிக்கிறார்கள். பணியாளர் பொறுப்பு செய்யும் எதையும் அவர்களால் செய்ய முடியாது.
+நிறுவனம் எது அல்ல
+இது கற்பவர்களைப் பார்ப்பதற்கான வழி அல்ல: நிறுவனம் படிப்பது எண்ணிக்கைகளே; பெயரும் இல்லை, கற்பவரின் எண்ணும் இல்லை. இது பணம் செலுத்தும் இடம் அல்ல: பள்ளி இந்தத் தளத்திற்கு வெளியே செலுத்துகிறது; அது வாங்கியது இந்தப் பக்கத்தில் எழுதி வைக்கப்படுகிறது.
+ஒரு டொமைன் தன் கட்டுப்பாட்டில் இருப்பதை நிறுவனம் நிரூபிக்கிறது; அதன் பிறகு அந்த டொமைனில் முகவரி உள்ள கணக்கு சேரக் கேட்கலாம். பள்ளியின் சொந்தக் கணக்கின் மூலம் உள்நுழைவது இணைக்கப்படவில்லை; எந்தப் பக்கமும் அதை வழங்கவில்லை.
+நிறுவனங்களின் பட்டியலைப் படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+நிறுவனத்தைத் திறப்பது, அதன் நிர்வாகிகளை மாற்றுவது, ஆர்டரைப் பதிவு செய்வது ஆகியவை உரிமையாளரின் பணி. டொமைனைச் சரிபார்ப்பது உங்கள் பணியும் ஆகும்.
+ஒரு நிறுவனத்தைத் திறக்கவும்
+முதல் நிர்வாகி நிறுவனத்தின் தோற்றத்தை அமைக்கலாம், அதன் டொமைனைக் கோரலாம், அதன் சொந்த அமைப்புகளுக்குத் திறவுகோல்களை உருவாக்கலாம். எந்த நிறுவனத்தின் நிர்வாகியும் பாடநெறியை வெளியிடவோ, ஆசிரியரை நியமிக்கவோ, கற்பவரின் பெயரைப் பார்க்கவோ முடியாது.
+சுருக்கப் பெயர்
+சிறிய லத்தீன் எழுத்துகள், எண்கள், இணைப்புக்கோடுகள்; {min} முதல் {max} வரை. பட்டியல்களில் நிறுவனம் இதன் மூலமே வேறுபடுத்தப்படுகிறது; பின்னர் இந்தப் பக்கத்தால் இதை மாற்ற முடியாது.
+பெயர்
+வகை
+மதரசா
+பள்ளி
+பள்ளிவாசல்
+அமைப்பு
+முதல் நிர்வாகியின் மின்னஞ்சல் முகவரி
+கணக்கு ஏற்கெனவே இருக்க வேண்டும். அவர் அடுத்த முறை இந்தத் தளத்தைத் திறக்கும்போது நிறுவனம் அவருக்காக இருக்கும்.
+இது ஏன் திறக்கப்படுகிறது?
+பணியாளர்கள் முடிவு செய்தவற்றின் பதிவில் வைக்கப்படும்.
+திறக்கவும்
+திறக்கப்பட்டது. அதன் நிர்வாகி இப்போது அதை அமைக்கலாம்.
+சரிபார்க்கக் காத்திருக்கும் டொமைன்கள்
+ஒரு டொமைன் நிறுவனத்தின் கட்டுப்பாட்டில் இருப்பதாக ஒரு நிர்வாகி கூறுகிறார்; அங்கே வெளியிட அவருக்கு ஒரு பதிவு வழங்கப்பட்டுள்ளது. பதிவை நீங்களே தேடிப் பாருங்கள்; பிறகு நீங்கள் கண்டதை எழுதுங்கள். இங்குள்ள ஒருவர் சரிபார்க்கும் வரை யாரும் டொமைன் மூலம் சேர முடியாது.
+எந்த டொமைனும் காத்திருக்கவில்லை.
+கோரியது: {institution}
+கோரப்பட்டது: {date}
+டொமைனில் தேட வேண்டிய TXT பதிவு:
+நீங்கள் என்ன கண்டீர்கள்?
+கோரிக்கையுடன் வைக்கப்படும்; நிறுவனத்தின் நிர்வாகிகளுக்குக் காட்டப்படும்.
+அது அங்கே உள்ளது. அவர்களைச் சேர அனுமதிக்கவும்.
+அது அங்கே இல்லை. கோரிக்கையை நிராகரிக்கவும்.
+சரிபார்க்கப்பட்டதாகப் பதிவு செய்யப்பட்டது. அந்த டொமைனில் உள்ள கணக்குகள் இப்போது சேரக் கேட்கலாம்.
+கோரிக்கை நிராகரிக்கப்பட்டது; நீங்கள் எழுதியது அதனுடன் வைக்கப்பட்டுள்ளது.
+எல்லா நிறுவனங்களும்
+இன்னும் எந்த நிறுவனமும் திறக்கப்படவில்லை.
+உறுப்பினர்கள்: {count}
+நிர்வாகிகள்: {count}
+சரிபார்க்கப்பட்ட டொமைன்கள்: {count}
+காத்திருக்கும் டொமைன்கள்: {count}
+இடைநிறுத்தப்பட்டது
+காப்பகப்படுத்தப்பட்டது
+நிர்வாகியை மாற்றவும்
+கணக்கு ஏற்கெனவே இந்த நிறுவனத்தின் உறுப்பினராக இருக்க வேண்டும்.
+உறுப்பினரின் மின்னஞ்சல் முகவரி
+ஏன்?
+நிர்வாகியாக்கவும்
+உறுப்பினராக மட்டும் ஆக்கவும்
+அந்தக் கணக்கு இப்போது இந்த நிறுவனத்தின் நிர்வாகி.
+அந்தக் கணக்கு இப்போது உறுப்பினர் மட்டுமே.
+பள்ளிகள் வாங்கியவை
+இந்தத் தளத்தில் எந்தக் கட்டணமும் பெறப்படுவதில்லை. பள்ளி வங்கிப் பரிமாற்றம் மூலமோ விலைப்பட்டியலின் பேரிலோ செலுத்துகிறது; உரிமையாளர் அந்த ஆர்டரை விலைப்பட்டியலின் குறிப்பு எண்ணுடன் இங்கே எழுதி வைக்கிறார். பிறகு பள்ளியின் நிர்வாகிகள் ஒவ்வொரு கற்பவருக்கும் ஒரு குறியீட்டை உருவாக்குகிறார்கள். இந்தப் பக்கத்தில் உள்ள எதுவும் யாரிடமும் பணம் வசூலிக்காது; இங்குள்ள எதுவும் பணத்தைத் திருப்பித் தர முடியாது.
+ஆர்டரைப் பதிவு செய்வது நிறுத்தப்பட்டுள்ளது: {flag} நிறுத்தத்தில் உள்ளது; ஆர்டர் நிராகரிக்கப்படும். உரிமையாளர் அதைப் பணியாளர் கன்சோலிலிருந்து இயக்குகிறார்.
+வாங்கப்பட்டவற்றைப் படிக்க முடியவில்லை; எனவே இப்போது இந்தப் பக்கத்திலிருந்து எந்த ஆர்டரையும் பதிவு செய்ய முடியாது. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+முதலில் ஒரு நிறுவனத்தைத் திறக்கவும். ஓர் ஆர்டர் ஒரு நிறுவனத்துக்கு உரியது.
+எந்தப் பாடநெறியும் செயலில் இல்லை; எனவே வாங்க இன்னும் எதுவும் இல்லை.
+பாடநெறிகளைப் படிக்க முடியவில்லை; எனவே இப்போது எந்த ஆர்டரையும் பதிவு செய்ய முடியாது. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+ஓர் ஆர்டரைப் பதிவு செய்யவும்
+நிறுவனம்
+பாடநெறி
+வாங்கப்படுவது மிகப் புதிய வெளியிடப்பட்ட பதிப்பு. எதுவும் வெளியிடப்படாத பாடநெறி நிராகரிக்கப்படும்.
+எத்தனை கற்பவர்கள்?
+ஓர் ஆர்டரில் {min} முதல் {max} வரை.
+விலைப்பட்டியல் அல்லது பரிமாற்றத்தின் குறிப்பு எண்
+பள்ளியின் நிர்வாகிகளுக்குக் காட்டப்படும்.
+ஒரு கற்பவருக்கான விலை (விருப்பம்)
+நாணயம், மூன்று எழுத்துகளில்
+உதவித்தொகை அல்லது சோதனைக்கு இரண்டையும் காலியாக விடுங்கள். பூஜ்ஜியம் என்று எழுதினால் பூஜ்ஜிய விலை ஒப்புக்கொள்ளப்பட்டது என்று பொருள்படும்.
+பள்ளிக்கான குறிப்பு (விருப்பம்)
+ஏன்?
+பணியாளர்கள் முடிவு செய்தவற்றின் பதிவில் வைக்கப்படும்; பள்ளிக்குக் காட்டப்படாது.
+ஆர்டரைப் பதிவு செய்யவும்
+பதிவு செய்யப்பட்டது. பள்ளி இப்போது உருவாக்கக்கூடிய குறியீடுகள்: {count}
+இதுவரையிலான ஆர்டர்கள்
+இன்னும் எதுவும் வாங்கப்படவில்லை.
+ஆர்டர்கள்: {count}
+வாங்கிய குறியீடுகள்: {count}
+பயன்பாட்டில் உள்ள குறியீடுகள்: {count}
+செயல்படுகிறது…
+நிறுவனத்தின் நிர்வாகிகள் தங்கள் சொந்தப் பக்கத்தை இங்கே நிர்வகிக்கிறார்கள்: {address}
+நீங்கள் வெளியேறியுள்ளீர்கள். உள்நுழைந்து மீண்டும் முயலுங்கள்.
+உங்கள் கணக்கால் அதைச் செய்ய முடியாது. எதுவும் மாற்றப்படவில்லை.
+அந்த மின்னஞ்சல் முகவரியில் எந்தக் கணக்கும் இல்லை. எதுவும் மாற்றப்படவில்லை.
+அந்த நிறுவனம் கிடைக்கவில்லை. எதுவும் மாற்றப்படவில்லை.
+அந்தக் கோரிக்கை கிடைக்கவில்லை. எதுவும் மாற்றப்படவில்லை.
+ஆர்டரைப் பதிவு செய்வது இப்போது நிறுத்தப்பட்டுள்ளது. எதுவும் பதிவு செய்யப்படவில்லை.
+அந்தக் கோரிக்கை குறித்து ஒருவர் ஏற்கெனவே முடிவு செய்துவிட்டார். எதுவும் மாற்றப்படவில்லை. இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+அந்தக் கணக்கு இந்த நிறுவனத்தின் உறுப்பினர் அல்ல. எதுவும் மாற்றப்படவில்லை.
+அவர்தான் நிறுவனத்தின் ஒரே நிர்வாகி. முதலில் வேறொருவரை நிர்வாகியாக்குங்கள்.
+வேறொரு நிறுவனத்துக்கு அந்தச் சுருக்கப் பெயர் ஏற்கெனவே உள்ளது. எதுவும் திறக்கப்படவில்லை.
+அந்தப் பாடநெறிக்கு வெளியிடப்பட்ட பதிப்பு இல்லை; எனவே வாங்க எதுவும் இல்லை. எதுவும் பதிவு செய்யப்படவில்லை.
+இந்தப் பக்கம் படிக்கப்பட்ட பிறகு இந்த நிறுவனத்துக்கு ஓர் ஆர்டர் பதிவு செய்யப்பட்டுள்ளது. இப்போது எதுவும் பதிவு செய்யப்படவில்லை. கீழே உள்ள பட்டியலைப் பாருங்கள்; இது வேறு ஆர்டர் என்றால் இதைப் பதிவு செய்யுங்கள்.
+சுருக்கப் பெயரைச் சிறிய லத்தீன் எழுத்துகள், எண்கள், இணைப்புக்கோடுகளில் எழுதுங்கள்; {min} முதல் {max} வரை.
+பெயரை எழுதுங்கள்; {min} முதல் {max} எழுத்துகள்.
+இது எந்த வகை நிறுவனம் என்பதைத் தேர்ந்தெடுங்கள்.
+ஒரு மின்னஞ்சல் முகவரியை எழுதுங்கள்.
+காரணத்தை எழுதுங்கள்; {max} எழுத்துகளுக்கு மிகாமல்.
+நீங்கள் கண்டதை எழுதுங்கள்; {max} எழுத்துகளுக்கு மிகாமல்.
+{min} முதல் {max} வரையிலான முழு எண்ணை உள்ளிடுங்கள்.
+விலைப்பட்டியல் அல்லது பரிமாற்றத்தின் குறிப்பு எண்ணை எழுதுங்கள்; {min} முதல் {max} எழுத்துகள்.
+விலையை எண்களில், சிறிய பகுதிக்கு முன் புள்ளி வைத்து எழுதுங்கள்; இவ்வாறு: {example}. சிறிய பகுதி இல்லாத நாணயத்தில் முழு எண் எழுதப்படும்.
+நாணயத்தை அதன் மூன்று எழுத்துகளில் எழுதுங்கள்; இவ்வாறு: {example}. விலைக்கு நாணயம் தேவை; நாணயத்துக்கு விலை தேவை.
+குறிப்பை {max} எழுத்துகளுக்கு மிகாமல் எழுதுங்கள்.
+அதைச் செய்ய முடியவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது செய்யப்பட்டது என்பதை எங்களால் உறுதிப்படுத்த முடியவில்லை. பார்க்க இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.
+ஆர்டர் பதிவு செய்யப்பட்டதா என்பது எங்களுக்குத் தெரியவில்லை. மீண்டும் பதிவு செய்யும் முன் கீழே உள்ள பட்டியலைப் பாருங்கள்: அது அங்கே இருந்தால், பதிவு செய்யப்பட்டுவிட்டது.
+### ne
+प्रशासन
+संस्थाहरू
+आफ्नै पृष्ठ भएको मदरसा, विद्यालय, मस्जिद वा संगठन। यसका प्रशासकहरूले यो कस्तो देखिने भनेर तय गर्छन्, यसको डोमेनमा दाबी गर्छन् र आफ्नै मानिसहरूको गन्ती पढ्छन्। कर्मचारीको भूमिकाले गर्ने कुनै पनि काम उनीहरूले गर्न सक्दैनन्।
+संस्था के होइन
+यो सिकारुहरूलाई हेर्ने बाटो होइन: संस्थाले पढ्ने भनेको गन्ती हो, नाम पनि छैन र सिकारुको नम्बर पनि छैन। यो भुक्तानी गर्ने ठाउँ होइन: विद्यालयले यो साइटबाहिर तिर्छ, र उसले के किन्यो त्यो यस पृष्ठमा लेखिन्छ।
+संस्थाले एउटा डोमेन आफ्नो नियन्त्रणमा रहेको प्रमाणित गर्छ, त्यसपछि त्यो डोमेनमा ठेगाना भएको खाताले सामेल हुन अनुरोध गर्न सक्छ। विद्यालयको आफ्नै खाताबाट साइन इन जोडिएको छैन, र कुनै पृष्ठले त्यो दिँदैन।
+संस्थाहरूको सूची पढ्न सकिएन। केही पनि परिवर्तन भएन। यो पृष्ठ फेरि खोल्नुहोस्।
+संस्था खोल्ने, यसका प्रशासक फेर्ने र अर्डर दर्ता गर्ने काम मालिकको हो। डोमेन जाँच्ने काम तपाईंको पनि हो।
+संस्था खोल्नुहोस्
+पहिलो प्रशासकले संस्था कस्तो देखिने भनेर तय गर्न, यसको डोमेनमा दाबी गर्न र यसका आफ्नै प्रणालीका लागि कुञ्जीहरू बनाउन सक्छ। कुनै पनि संस्थाको प्रशासकले कोर्स प्रकाशित गर्न, शिक्षक नियुक्त गर्न वा सिकारुको नाम हेर्न सक्दैन।
+छोटो नाम
+साना ल्याटिन अक्षर, अङ्क र हाइफन, {min} देखि {max} वटा। सूचीहरूमा संस्थालाई यसैले छुट्ट्याइन्छ, र यो पृष्ठले पछि यसलाई फेर्न सक्दैन।
+नाम
+प्रकार
+मदरसा
+विद्यालय
+मस्जिद
+संगठन
+पहिलो प्रशासकको इमेल ठेगाना
+खाता पहिल्यै हुनुपर्छ। उनले अर्को पटक यो साइट खोल्दा संस्था उनका लागि तयार हुनेछ।
+यो किन खोलिँदै छ?
+कर्मचारीले गरेका निर्णयको अभिलेखमा राखिन्छ।
+खोल्नुहोस्
+खोलियो। यसको प्रशासकले अब यसलाई तयार पार्न सक्छ।
+जाँचको प्रतीक्षामा रहेका डोमेन
+एक प्रशासकले डोमेन संस्थाको नियन्त्रणमा छ भन्छन्, र त्यहाँ प्रकाशित गर्न उनलाई एउटा रेकर्ड दिइएको छ। रेकर्ड आफैँ खोज्नुहोस्, त्यसपछि के भेट्नुभयो लेख्नुहोस्। यहाँ कसैले नजाँचेसम्म कोही पनि डोमेनमार्फत सामेल हुँदैन।
+कुनै डोमेन प्रतीक्षामा छैन।
+दाबी गर्ने: {institution}
+दाबी गरिएको: {date}
+डोमेनमा खोज्नुपर्ने TXT रेकर्ड:
+तपाईंले के भेट्नुभयो?
+दाबीसँगै राखिन्छ, र संस्थाका प्रशासकहरूलाई देखाइन्छ।
+त्यो त्यहाँ छ। उनीहरूलाई सामेल हुन दिनुहोस्।
+त्यो त्यहाँ छैन। दाबी अस्वीकार गर्नुहोस्।
+जाँचिएको भनेर दर्ता गरियो। त्यो डोमेनका खाताहरूले अब सामेल हुन अनुरोध गर्न सक्छन्।
+दाबी अस्वीकार गरियो, र तपाईंले लेखेको कुरा त्यससँगै राखिएको छ।
+सबै संस्था
+अहिलेसम्म कुनै संस्था खोलिएको छैन।
+सदस्य: {count}
+प्रशासक: {count}
+जाँचिएका डोमेन: {count}
+प्रतीक्षामा रहेका डोमेन: {count}
+निलम्बित
+अभिलेखमा राखिएको
+प्रशासक फेर्नुहोस्
+खाता पहिल्यै यस संस्थाको सदस्य हुनुपर्छ।
+सदस्यको इमेल ठेगाना
+किन?
+प्रशासक बनाउनुहोस्
+सदस्य मात्र बनाउनुहोस्
+त्यो खाता अब यस संस्थाको प्रशासक हो।
+त्यो खाता अब सदस्य मात्र हो।
+विद्यालयहरूले के किनेका छन्
+यो साइटमा कुनै भुक्तानी लिइँदैन। विद्यालयले बैंक ट्रान्सफरबाट वा बीजकअनुसार तिर्छ, र मालिकले अर्डरलाई बीजकको सन्दर्भसहित यहाँ लेख्छन्। त्यसपछि विद्यालयका प्रशासकहरूले प्रत्येक सिकारुका लागि एउटा कोड बनाउँछन्। यो पृष्ठको कुनै पनि कुराले कसैबाट पैसा लिँदैन, र यहाँको कुनै पनि कुराले पैसा फिर्ता गर्न सक्दैन।
+अर्डर दर्ता गर्ने काम बन्द छ: {flag} बन्द छ, र अर्डर अस्वीकार हुनेछ। मालिकले यसलाई कर्मचारी कन्सोलबाट खोल्छन्।
+के किनिएको छ भनेर पढ्न सकिएन, त्यसैले अहिले यो पृष्ठबाट कुनै अर्डर दर्ता गर्न सकिँदैन। यो पृष्ठ फेरि खोल्नुहोस्।
+पहिले एउटा संस्था खोल्नुहोस्। अर्डर एउटा संस्थाको हुन्छ।
+कुनै कोर्स सक्रिय छैन, त्यसैले किन्ने कुरा अहिले केही छैन।
+कोर्सहरू पढ्न सकिएन, त्यसैले अहिले कुनै अर्डर दर्ता गर्न सकिँदैन। यो पृष्ठ फेरि खोल्नुहोस्।
+अर्डर दर्ता गर्नुहोस्
+संस्था
+कोर्स
+सबैभन्दा नयाँ प्रकाशित संस्करण किनिन्छ। केही पनि प्रकाशित नभएको कोर्स अस्वीकार हुन्छ।
+कति जना सिकारु?
+एउटा अर्डरमा {min} देखि {max} सम्म।
+बीजक वा ट्रान्सफरको सन्दर्भ
+विद्यालयका प्रशासकहरूलाई देखाइन्छ।
+एक जना सिकारुको मूल्य (ऐच्छिक)
+मुद्रा, तीन अक्षरमा
+छात्रवृत्ति वा परीक्षणका लागि दुवै खाली छोड्नुहोस्। शून्य लेख्दा शून्य मूल्यमा सहमति भएको भन्ने अर्थ लाग्छ।
+विद्यालयका लागि टिप्पणी (ऐच्छिक)
+किन?
+कर्मचारीले गरेका निर्णयको अभिलेखमा राखिन्छ, र विद्यालयलाई देखाइँदैन।
+यो अर्डर दर्ता गर्नुहोस्
+दर्ता भयो। विद्यालयले अहिले बनाउन सक्ने कोड: {count}
+अहिलेसम्मका अर्डर
+अहिलेसम्म केही किनिएको छैन।
+अर्डर: {count}
+किनिएका कोड: {count}
+प्रयोगमा रहेका कोड: {count}
+काम भइरहेको छ…
+संस्थाका प्रशासकहरूले आफ्नै पृष्ठ यहाँ सञ्चालन गर्छन्: {address}
+तपाईं साइन आउट हुनुहुन्छ। साइन इन गरेर फेरि प्रयास गर्नुहोस्।
+तपाईंको खाताले त्यो गर्न पाउँदैन। केही पनि परिवर्तन भएन।
+त्यो इमेल ठेगानाको कुनै खाता छैन। केही पनि परिवर्तन भएन।
+त्यो संस्था भेटिएन। केही पनि परिवर्तन भएन।
+त्यो दाबी भेटिएन। केही पनि परिवर्तन भएन।
+अर्डर दर्ता गर्ने काम अहिले बन्द छ। केही पनि दर्ता भएन।
+कसैले त्यो दाबीको निर्णय पहिल्यै गरिसकेको छ। केही पनि परिवर्तन भएन। यो पृष्ठ फेरि खोल्नुहोस्।
+त्यो खाता यस संस्थाको सदस्य होइन। केही पनि परिवर्तन भएन।
+त्यो संस्थाको एक मात्र प्रशासक हो। पहिले अरू कसैलाई प्रशासक बनाउनुहोस्।
+अर्को संस्थासँग त्यो छोटो नाम पहिल्यै छ। केही पनि खोलिएन।
+त्यो कोर्सको कुनै प्रकाशित संस्करण छैन, त्यसैले किन्ने कुरा केही छैन। केही पनि दर्ता भएन।
+यो पृष्ठ पढिएपछि यस संस्थाका लागि एउटा अर्डर दर्ता भएको छ। अहिले केही पनि दर्ता भएन। तलको सूची हेर्नुहोस्, र यो अर्कै अर्डर हो भने यसलाई दर्ता गर्नुहोस्।
+छोटो नाम साना ल्याटिन अक्षर, अङ्क र हाइफनमा लेख्नुहोस्, {min} देखि {max} वटा।
+नाम लेख्नुहोस्, {min} देखि {max} अक्षर।
+यो कुन प्रकारको संस्था हो छान्नुहोस्।
+इमेल ठेगाना लेख्नुहोस्।
+कारण लेख्नुहोस्, बढीमा {max} अक्षरमा।
+के भेट्नुभयो लेख्नुहोस्, बढीमा {max} अक्षरमा।
+{min} देखि {max} सम्मको पूर्ण सङ्ख्या लेख्नुहोस्।
+बीजक वा ट्रान्सफरको सन्दर्भ लेख्नुहोस्, {min} देखि {max} अक्षर।
+मूल्य अङ्कमा लेख्नुहोस्, सानो भागअघि थोप्लो राखेर, यसरी: {example}। सानो भाग नभएको मुद्रामा पूर्ण सङ्ख्या लेखिन्छ।
+मुद्रा यसका तीन अक्षरमा लेख्नुहोस्, यसरी: {example}। मूल्यलाई मुद्रा चाहिन्छ, र मुद्रालाई मूल्य।
+टिप्पणी बढीमा {max} अक्षरमा लेख्नुहोस्।
+त्यो गर्न सकिएन। केही पनि परिवर्तन भएन।
+त्यो भयो भनी हामीले पुष्टि गर्न सकेनौँ। हेर्न यो पृष्ठ फेरि खोल्नुहोस्।
+अर्डर दर्ता भयो कि भएन हामीलाई थाहा छैन। फेरि दर्ता गर्नुअघि तलको सूची हेर्नुहोस्: त्यो त्यहाँ छ भने दर्ता भइसकेको छ।

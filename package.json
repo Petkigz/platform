@@ -1,0 +1,56 @@
+{
+  "name": "ayahspring-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AyahSpring — Islamic e-learning platform.",
+  "scripts": {
+    "test:db": "node supabase/tests/run.mjs",
+    "test:hosted-postgrest-smoke": "node --test scripts/hosted-postgrest-smoke.test.mjs",
+    "smoke:hosted-postgrest": "node scripts/hosted-postgrest-smoke.mjs",
+    "check:repo": "node scripts/repo-check.mjs",
+    "i18n:apply": "node --experimental-strip-types scripts/i18n-apply.ts",
+    "preflight": "node --experimental-strip-types scripts/preflight.ts",
+    "dev": "npm run dev --workspace @ayahspring/web",
+    "worker:transcode": "node --experimental-strip-types web/src/worker/transcode-worker.ts",
+    "build": "npm run build --workspace @ayahspring/web",
+    "typecheck": "npm run typecheck --workspace @ayahspring/web && npm run typecheck --workspace @ayahspring/mobile",
+    "typecheck:web": "npm run typecheck --workspace @ayahspring/web",
+    "typecheck:mobile": "npm run typecheck --workspace @ayahspring/mobile",
+    "test:web": "npm run test --workspace @ayahspring/web",
+    "test:mobile": "npm run test --workspace @ayahspring/mobile",
+    "mobile": "npm run start --workspace @ayahspring/mobile",
+    "test": "npm run check:repo && npm run lint && npm run test:db && npm run test:web && npm run test:mobile && npm run test:prayer-component",
+    "lint": "npm run lint --workspace @ayahspring/web",
+    "test:child-locks:postgres": "node supabase/tests/child_login_lock_protocol.postgres.mjs",
+    "test:clamav:integration": "node --experimental-strip-types scripts/clamav-integration.mjs",
+    "test:discussion-locks:postgres": "node supabase/tests/discussion_lock_protocol.postgres.mjs",
+    "test:refund-chargeback-locks:postgres": "node supabase/tests/refund_chargeback_lock_protocol.postgres.mjs",
+    "test:prayer-route": "node scripts/prayer-route-smoke.mjs",
+    "test:password-route": "node scripts/password-route-smoke.mjs",
+    "test:prayer-component": "node scripts/prayer-component-test.mjs",
+    "test:companion-browser": "node scripts/companion-browser-smoke.mjs",
+    "test:edge-sweep": "node scripts/edge-sweep.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.11",
+    "esbuild": "0.25.12",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "26.1.0",
+    "pg": "^8.16.3"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.12"
+    },
+    "react-native-gesture-handler": "3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
+    "terser": "5.51.3"
+  },
+  "workspaces": [
+    "web",
+    "mobile",
+    "packages/learning-core"
+  ]
+}
