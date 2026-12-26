@@ -41,6 +41,13 @@ export type NativeAssessmentAttempt = {
   passed: boolean | null;
 };
 
+export type NativeManualAssessmentFeedback = {
+  prompt: string;
+  feedback: string;
+  score: number | null;
+  points: number | null;
+};
+
 export type StartAttemptResult =
   | { ok: true; attempt: NativeAssessmentAttempt }
   | { ok: false; reason: 'limit' | 'unavailable' };
@@ -231,6 +238,42 @@ export async function fetchSavedAssessmentAnswers(
     }
   }
   return answers;
+}
+
+/**
+ * Teacher comments on manually graded answers, only after the whole attempt is
+ * graded. Automatic-question correctness is deliberately not part of this
+ * projection, so a result screen cannot become an answer key for the next try.
+ */
+export async function fetchManualAssessmentFeedback(
+  client: SupabaseClient,
+  attempt: Pick<NativeAssessmentAttempt, 'id' | 'status'>,
+): Promise<NativeManualAssessmentFeedback[]> {
+  if (attempt.status !== 'graded') return [];
+
+  const { data, error } = await client
+    .from('assessment_responses')
+    .select('score, grading_feedback, assessment_questions ( content, points, grading_method )')
+    .eq('assessment_attempt_id', attempt.id);
+
+  if (error) throw new Error('Assessment feedback unavailable.');
+  const feedback: NativeManualAssessmentFeedback[] = [];
+  for (const row of data ?? []) {
+    if (!isRecord(row) || typeof row.grading_feedback !== 'string' || !row.grading_feedback.trim()) continue;
+    const rawQuestion = Array.isArray(row.assessment_questions)
+      ? row.assessment_questions[0]
+      : row.assessment_questions;
+    if (!isRecord(rawQuestion) || rawQuestion.grading_method !== 'manual') continue;
+    const content = isRecord(rawQuestion.content) ? rawQuestion.content : {};
+    const promptValue = content.prompt ?? content.text ?? content.question;
+    feedback.push({
+      prompt: typeof promptValue === 'string' ? promptValue : '',
+      feedback: row.grading_feedback,
+      score: numberOrNull(row.score),
+      points: numberOrNull(rawQuestion.points),
+    });
+  }
+  return feedback;
 }
 
 /**

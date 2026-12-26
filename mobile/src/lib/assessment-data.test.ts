@@ -5,6 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   choicesForQuestion,
   fetchAssessmentQuestions,
+  fetchManualAssessmentFeedback,
   hasAssessmentAnswer,
   promptForQuestion,
   saveAssessmentAnswer,
@@ -154,6 +155,54 @@ test('empty drafts are not answered, while valid false and multiple-choice respo
   assert.equal(hasAssessmentAnswer(['choice-a']), true);
   assert.equal(sameAssessmentAnswer(['a', 'b'], ['a', 'b']), true);
   assert.equal(sameAssessmentAnswer(['a', 'b'], ['b', 'a']), false);
+});
+
+test('graded results expose manual teacher comments, not automatic-question correctness', async () => {
+  const { client, calls } = fakeClient({
+    tableData: {
+      assessment_responses: [
+        {
+          assessment_attempt_id: 'attempt-1',
+          score: '2',
+          grading_feedback: 'Good reasoning; add one example next time.',
+          assessment_questions: {
+            content: { prompt: 'Explain your answer.' },
+            points: '3',
+            grading_method: 'manual',
+          },
+        },
+        {
+          assessment_attempt_id: 'attempt-1',
+          score: '1',
+          grading_feedback: 'This text is not shown for automatic questions.',
+          assessment_questions: {
+            content: { prompt: 'Which choice?' },
+            points: '1',
+            grading_method: 'automatic',
+          },
+        },
+      ],
+    },
+  });
+
+  const feedback = await fetchManualAssessmentFeedback(client, { id: 'attempt-1', status: 'graded' });
+  const select = calls.find((call) => call.kind === 'select');
+
+  assert.deepEqual(feedback, [{
+    prompt: 'Explain your answer.',
+    feedback: 'Good reasoning; add one example next time.',
+    score: 2,
+    points: 3,
+  }]);
+  assert.equal(select?.columns?.includes('answer_key'), false);
+  assert.equal(select?.columns?.includes('is_correct'), false);
+});
+
+test('ungraded attempts do not trigger a feedback query', async () => {
+  const { client, calls } = fakeClient();
+  const feedback = await fetchManualAssessmentFeedback(client, { id: 'attempt-1', status: 'awaiting_manual_grading' });
+  assert.deepEqual(feedback, []);
+  assert.deepEqual(calls, []);
 });
 
 test('attempt preflight counts the learner across enrolments and ignores abandoned attempts', async () => {

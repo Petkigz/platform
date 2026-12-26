@@ -1,8 +1,9 @@
 # AyahSpring design system and key screen designs
 
-This is the launch design baseline for the web experience and the visual
-reference for the future Expo app. It records the design choices represented by
-the code, rather than claiming that an unfinished mobile app exists.
+This is the launch design baseline for the web experience and a visual
+reference for the shared Expo app. The native implementation is underway: the
+current learner routes reuse the palette and hierarchy, while broader journey
+coverage and device review remain incomplete.
 
 ## Identity
 
@@ -35,10 +36,11 @@ the code, rather than claiming that an unfinished mobile app exists.
   cards; no animation is needed to understand a state. Reduced-motion and
   reader-selected accessibility settings remain authoritative.
 
-The source tokens live in `web/src/app/globals.css`; the mark is contract-tested
-in `web/src/lib/brand.test.ts`. `web/src/lib/design-system.test.ts` pins the
-font roles and the type-scale contract so a redesign cannot silently add a
-remote font or give the certificate a second display face.
+The web source tokens live in `web/src/app/globals.css`; the corresponding
+native palette and radii live in `mobile/src/theme.ts`. The mark is
+contract-tested in `web/src/lib/brand.test.ts`. `web/src/lib/design-system.test.ts`
+pins the web font roles and type-scale contract so a redesign cannot silently
+add a remote font or give the certificate a second display face.
 
 ## Responsive and language rules
 
@@ -57,9 +59,11 @@ explicitly left-to-right. These are layout constraints, not decorative choices.
 
 The web app (Next.js) and native app (Expo/React Native) are separate
 implementations. Android and iOS share the Expo implementation; they are not the
-same codebase as the web app. The screen blueprints below specify one shared
-content hierarchy and the web's responsive states; native implementation remains
-in the separate Android/iOS roadmap rows.
+same codebase as the web app. The screen blueprints below specify the web
+journey's content hierarchy and responsive states. Native learner routes are
+being built against that hierarchy in the separate Android/iOS roadmap tasks;
+the current implementation still needs broader journey coverage and device
+verification.
 
 ## Key screen sequence
 
@@ -89,5 +93,7 @@ step in the learning acceptance journey.
   orders/receipt, static-edge sweep and selected fully drawn routes. A green
   synthetic run does **not** prove hosted Auth/RLS, real provider behavior, or
   native Android/iOS rendering.
-- A physical-device pass and a human accessibility review remain release
-  evidence; the native app tasks are still separate and incomplete.
+- Expo's Android/iOS JavaScript exports and typechecks are useful bundle checks,
+  not substitutes for physical-device rendering. A physical-device pass and a
+  human accessibility review remain release evidence; the native app tasks are
+  still separate and incomplete.

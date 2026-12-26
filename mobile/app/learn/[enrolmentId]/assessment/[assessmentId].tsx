@@ -11,10 +11,12 @@ import {
   fetchAssessmentAttempts,
   fetchAssessmentForVersion,
   fetchAssessmentQuestions,
+  fetchManualAssessmentFeedback,
   fetchSavedAssessmentAnswers,
   startAssessmentAttempt,
   type NativeAssessment,
   type NativeAssessmentAttempt,
+  type NativeManualAssessmentFeedback,
   type NativeQuestion,
 } from '@/lib/assessment-data';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
@@ -30,6 +32,9 @@ type AssessmentView = {
   activeAttempt: NativeAssessmentAttempt | null;
   savedAnswers: Record<string, unknown>;
   savedAnswersConfirmed: boolean;
+  feedbackByAttempt: Record<string, NativeManualAssessmentFeedback[]>;
+  feedbackPendingAttemptIds: string[];
+  feedbackUnreadAttemptIds: string[];
   startLimitReached: boolean;
 };
 
@@ -142,8 +147,31 @@ export default function AssessmentScreen() {
       const savedAnswers = openAttempt
         ? await fetchSavedAssessmentAnswers(client, openAttempt.id)
         : {};
+      const gradedAttempts = attempts.filter((attempt) =>
+        attempt.course_enrolment_id === enrolment.id && attempt.status === 'graded');
+      const feedbackByAttempt: Record<string, NativeManualAssessmentFeedback[]> = {};
+      const feedbackUnreadAttemptIds: string[] = [];
+      await Promise.all(gradedAttempts.map(async (attempt) => {
+        try {
+          feedbackByAttempt[attempt.id] = await fetchManualAssessmentFeedback(client, attempt);
+        } catch {
+          feedbackUnreadAttemptIds.push(attempt.id);
+        }
+      }));
       if (!active) return;
-      setData({ enrolment, assessment, questions, attempts, activeAttempt: openAttempt, savedAnswers, savedAnswersConfirmed: true, startLimitReached });
+      setData({
+        enrolment,
+        assessment,
+        questions,
+        attempts,
+        activeAttempt: openAttempt,
+        savedAnswers,
+        savedAnswersConfirmed: true,
+        feedbackByAttempt,
+        feedbackPendingAttemptIds: [],
+        feedbackUnreadAttemptIds,
+        startLimitReached,
+      });
     })()
       .catch(() => {
         if (active) setError('This assessment could not be loaded. Your saved answers and attempts remain on the server. Try again.');
@@ -220,7 +248,34 @@ export default function AssessmentScreen() {
       attempts: [attempt, ...current.attempts.filter((item) => item.id !== attempt.id)],
       activeAttempt: null,
       savedAnswers: {},
+      feedbackPendingAttemptIds: attempt.status === 'graded'
+        ? current.feedbackPendingAttemptIds.includes(attempt.id)
+          ? current.feedbackPendingAttemptIds
+          : [...current.feedbackPendingAttemptIds, attempt.id]
+        : current.feedbackPendingAttemptIds.filter((id) => id !== attempt.id),
+      feedbackUnreadAttemptIds: current.feedbackUnreadAttemptIds.filter((id) => id !== attempt.id),
     } : current);
+
+    if (client && attempt.status === 'graded') {
+      void fetchManualAssessmentFeedback(client, attempt)
+        .then((feedback) => {
+          setData((current) => current ? {
+            ...current,
+            feedbackByAttempt: { ...current.feedbackByAttempt, [attempt.id]: feedback },
+            feedbackPendingAttemptIds: current.feedbackPendingAttemptIds.filter((id) => id !== attempt.id),
+            feedbackUnreadAttemptIds: current.feedbackUnreadAttemptIds.filter((id) => id !== attempt.id),
+          } : current);
+        })
+        .catch(() => {
+          setData((current) => current ? {
+            ...current,
+            feedbackPendingAttemptIds: current.feedbackPendingAttemptIds.filter((id) => id !== attempt.id),
+            feedbackUnreadAttemptIds: current.feedbackUnreadAttemptIds.includes(attempt.id)
+              ? current.feedbackUnreadAttemptIds
+              : [...current.feedbackUnreadAttemptIds, attempt.id],
+          } : current);
+        });
+    }
   }
 
   const course = data ? one(data.enrolment.courses) : null;
@@ -309,46 +364,52 @@ export default function AssessmentScreen() {
             </>
           ) : null}
 
-          {!data.activeAttempt && data.questions.length > 0 ? (
-            <>
-              {limitReached ? (
-                <Notice title="No attempts remaining" tone="warning">
-                  You have used all permitted attempts for this assessment. You can still review any results already recorded below.
-                </Notice>
-              ) : null}
-              {mayStartAnother ? (
-                <Surface style={styles.startCard}>
-                  <Text style={styles.attemptTitle}>Ready for another attempt?</Text>
-                  <Text style={styles.body}>Starting creates a new attempt. Your earlier answers and results will stay in your record.</Text>
-                  <AppButton title={busy ? 'Starting…' : 'Start another attempt'} onPress={startAnotherAttempt} disabled={busy} />
+          {!data.activeAttempt && data.questions.length > 0 && limitReached ? (
+            <Notice title="No attempts remaining" tone="warning">
+              You have used all permitted attempts for this assessment. You can still review any results already recorded below.
+            </Notice>
+          ) : null}
+          {mayStartAnother ? (
+            <Surface style={styles.startCard}>
+              <Text style={styles.attemptTitle}>Ready for another attempt?</Text>
+              <Text style={styles.body}>Starting creates a new attempt. Your earlier answers and results will stay in your record.</Text>
+              <AppButton title={busy ? 'Starting…' : 'Start another attempt'} onPress={startAnotherAttempt} disabled={busy} />
+            </Surface>
+          ) : null}
+          {!data.activeAttempt && attemptsForThisEnrolment.length === 0 && usedAttempts > 0 ? (
+            <Notice title="Attempts were used on an earlier enrolment">
+              The limit applies to this learner across the assessment. No attempt history from another enrolment is shown here.
+            </Notice>
+          ) : null}
+          {awaitingAttempts.length > 0 ? (
+            <View style={styles.resultsSection}>
+              <Text style={styles.resultsHeading}>Waiting for marking</Text>
+              {awaitingAttempts.map((attempt) => (
+                <Surface key={attempt.id}>
+                  <View style={styles.resultTopline}>
+                    <Text style={styles.attemptTitle}>Attempt {attempt.attempt_number}</Text>
+                    <Text style={styles.resultStatus}>Awaiting teacher marking</Text>
+                  </View>
+                  <Text style={styles.muted}>Your answers have been submitted. The score will appear after marking is complete.</Text>
+                  <AppButton title="Check for marks" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />
                 </Surface>
-              ) : null}
-              {attemptsForThisEnrolment.length === 0 && usedAttempts > 0 ? (
-                <Notice title="Attempts were used on an earlier enrolment">
-                  The limit applies to this learner across the assessment. No attempt history from another enrolment is shown here.
-                </Notice>
-              ) : null}
-              {awaitingAttempts.length > 0 ? (
-                <View style={styles.resultsSection}>
-                  <Text style={styles.resultsHeading}>Waiting for marking</Text>
-                  {awaitingAttempts.map((attempt) => (
-                    <Surface key={attempt.id}>
-                      <View style={styles.resultTopline}>
-                        <Text style={styles.attemptTitle}>Attempt {attempt.attempt_number}</Text>
-                        <Text style={styles.resultStatus}>Awaiting teacher marking</Text>
-                      </View>
-                      <Text style={styles.muted}>Your answers have been submitted. The score will appear after marking is complete.</Text>
-                    </Surface>
-                  ))}
-                </View>
-              ) : null}
-              {gradedAttempts.length > 0 ? (
-                <View style={styles.resultsSection}>
-                  <Text style={styles.resultsHeading}>Marked attempts</Text>
-                  {gradedAttempts.map((attempt) => <AttemptResultCard key={attempt.id} attempt={attempt} />)}
-                </View>
-              ) : null}
-            </>
+              ))}
+            </View>
+          ) : null}
+          {gradedAttempts.length > 0 ? (
+            <View style={styles.resultsSection}>
+              <Text style={styles.resultsHeading}>Marked attempts</Text>
+              {gradedAttempts.map((attempt) => (
+                <AttemptResultCard
+                  key={attempt.id}
+                  attempt={attempt}
+                  feedback={data.feedbackByAttempt[attempt.id] ?? []}
+                  feedbackLoading={data.feedbackPendingAttemptIds.includes(attempt.id)}
+                  feedbackUnavailable={data.feedbackUnreadAttemptIds.includes(attempt.id)}
+                  onRefresh={() => setRefreshKey((key) => key + 1)}
+                />
+              ))}
+            </View>
           ) : null}
 
           {error && data ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
@@ -365,7 +426,19 @@ export default function AssessmentScreen() {
   );
 }
 
-function AttemptResultCard({ attempt }: { attempt: NativeAssessmentAttempt }) {
+function AttemptResultCard({
+  attempt,
+  feedback,
+  feedbackLoading,
+  feedbackUnavailable,
+  onRefresh,
+}: {
+  attempt: NativeAssessmentAttempt;
+  feedback: NativeManualAssessmentFeedback[];
+  feedbackLoading: boolean;
+  feedbackUnavailable: boolean;
+  onRefresh: () => void;
+}) {
   return (
     <Surface>
       <View style={styles.resultTopline}>
@@ -378,6 +451,29 @@ function AttemptResultCard({ attempt }: { attempt: NativeAssessmentAttempt }) {
       {attempt.passed !== null ? (
         <Text style={attempt.passed ? styles.passed : styles.notPassed}>{attempt.passed ? 'Passed' : 'Not passed'}</Text>
       ) : null}
+      {feedbackLoading ? (
+        <Text style={styles.muted} accessibilityLiveRegion="polite">Loading teacher feedback…</Text>
+      ) : feedbackUnavailable ? (
+        <View style={styles.feedbackSection}>
+          <Text style={styles.muted}>Teacher feedback could not be loaded just now.</Text>
+          <AppButton title="Refresh results" tone="secondary" onPress={onRefresh} />
+        </View>
+      ) : feedback.length > 0 ? (
+        <View style={styles.feedbackSection}>
+          <Text style={styles.feedbackHeading}>Teacher feedback</Text>
+          {feedback.map((item, index) => (
+            <View key={`${attempt.id}-${index}`} style={styles.feedbackItem}>
+              {item.prompt ? <Text style={styles.feedbackPrompt}>{item.prompt}</Text> : null}
+              <Text style={styles.feedbackText}>{item.feedback}</Text>
+              {item.score !== null && item.points !== null ? (
+                <Text style={styles.muted}>Score: {item.score} of {item.points}</Text>
+              ) : null}
+            </View>
+          ))}
+        </View>
+      ) : (
+        <Text style={styles.muted}>No teacher comment was added to this attempt.</Text>
+      )}
     </Surface>
   );
 }
@@ -396,6 +492,11 @@ const styles = StyleSheet.create({
   resultsHeading: { color: colors.greenDark, fontSize: 20, lineHeight: 27, fontWeight: '700' },
   resultTopline: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
   resultStatus: { color: colors.muted, fontSize: 12, fontWeight: '700', textAlign: 'right' },
+  feedbackSection: { gap: 8, paddingTop: 3 },
+  feedbackHeading: { color: colors.greenDark, fontSize: 14, fontWeight: '800' },
+  feedbackItem: { gap: 5, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 9 },
+  feedbackPrompt: { color: colors.muted, fontSize: 13, lineHeight: 19, fontWeight: '700', writingDirection: 'auto' },
+  feedbackText: { color: colors.text, fontSize: 14, lineHeight: 21, writingDirection: 'auto' },
   passed: { color: colors.green, fontSize: 14, fontWeight: '800' },
   notPassed: { color: colors.warning, fontSize: 14, fontWeight: '800' },
   error: { color: colors.danger, fontSize: 14, lineHeight: 21 },
