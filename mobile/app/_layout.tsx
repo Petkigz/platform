@@ -24,6 +24,7 @@ export default function RootLayout() {
         <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
         <Stack.Screen name="courses/[slug]" options={{ title: 'Course' }} />
         <Stack.Screen name="learn/[enrolmentId]" options={{ title: 'Course outline' }} />
+        <Stack.Screen name="learn/[enrolmentId]/assessment/[assessmentId]" options={{ title: 'Assessment' }} />
         <Stack.Screen name="learn/[enrolmentId]/lesson/[lessonId]" options={{ title: 'Lesson' }} />
       </Stack>
     </SessionProvider>

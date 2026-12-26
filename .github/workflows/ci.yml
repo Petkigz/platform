@@ -278,6 +278,9 @@ jobs:
       - name: Enrolled-course synthetic HTTP regression
         run: node scripts/course-workspace-route-smoke.mjs
 
+      - name: Native mobile app unit suite
+        run: npm run test:mobile
+
       - name: Web unit suite
         run: npm run test:web
 
@@ -286,6 +289,9 @@ jobs:
 
       - name: Types
         run: npm run typecheck
+
+      - name: Mobile types
+        run: npm run typecheck:mobile
 
       - name: Production build
         run: npm run build

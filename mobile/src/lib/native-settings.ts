@@ -5,10 +5,14 @@ export async function isNativeFeatureEnabled(
   client: SupabaseClient,
   key: string,
 ): Promise<boolean> {
-  const { data, error } = await client.rpc('setting_bool', {
-    p_key: key,
-    p_default: false,
-  });
-  if (error) return false;
-  return data === true;
+  try {
+    const { data, error } = await client.rpc('setting_bool', {
+      p_key: key,
+      p_default: false,
+    });
+    if (error) return false;
+    return data === true;
+  } catch {
+    return false;
+  }
 }

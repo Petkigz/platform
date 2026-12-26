@@ -7,6 +7,7 @@ import { one } from '@ayahspring/learning-core/embed';
 import { SignInPrompt } from '@/components/auth-prompt';
 import { AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
+import { assessmentTypeLabel, fetchAssessmentsForVersion, type NativeAssessment } from '@/lib/assessment-data';
 import { isNativeFeatureEnabled } from '@/lib/native-settings';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
@@ -20,34 +21,45 @@ export default function EnrolmentScreen() {
   const { client, configured, ready, session } = useSession();
   const [enrolment, setEnrolment] = useState<NativeEnrolment | null>(null);
   const [progress, setProgress] = useState<Map<string, ProgressRow>>(new Map());
+  const [assessments, setAssessments] = useState<NativeAssessment[]>([]);
   const [progressOn, setProgressOn] = useState(false);
   const [previewsOn, setPreviewsOn] = useState(false);
+  const [assessmentsOn, setAssessmentsOn] = useState(false);
   const [loading, setLoading] = useState(true);
   const [progressUnread, setProgressUnread] = useState(false);
+  const [assessmentsUnread, setAssessmentsUnread] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useFocusEffect(useCallback(() => {
     if (!client || !session || !enrolmentId) {
       setEnrolment(null);
+      setProgress(new Map());
+      setAssessments([]);
       setLoading(false);
       return;
     }
 
     let active = true;
+    setEnrolment(null);
+    setProgress(new Map());
+    setAssessments([]);
     setLoading(true);
     setError(null);
     setProgressUnread(false);
+    setAssessmentsUnread(false);
     void (async () => {
-      const [row, progressEnabled, previewsEnabled] = await Promise.all([
+      const [row, progressEnabled, previewsEnabled, assessmentsEnabled] = await Promise.all([
         fetchEnrolment(client, enrolmentId),
         isNativeFeatureEnabled(client, 'learning.progress'),
         isNativeFeatureEnabled(client, 'learning.previews'),
+        isNativeFeatureEnabled(client, 'learning.assessments'),
       ]);
       if (!active) return;
       setEnrolment(row);
       setProgressOn(progressEnabled);
       setPreviewsOn(previewsEnabled);
+      setAssessmentsOn(assessmentsEnabled);
 
       if (row && progressEnabled) {
         try {
@@ -58,6 +70,17 @@ export default function EnrolmentScreen() {
         }
       } else if (active) {
         setProgress(new Map());
+      }
+
+      if (row && assessmentsEnabled) {
+        try {
+          const rows = await fetchAssessmentsForVersion(client, row.course_version_id);
+          if (active) setAssessments(rows);
+        } catch {
+          if (active) setAssessmentsUnread(true);
+        }
+      } else if (active) {
+        setAssessments([]);
       }
     })()
       .catch(() => { if (active) setError('This course outline could not be loaded. Please try again.'); })
@@ -142,6 +165,41 @@ export default function EnrolmentScreen() {
               </Surface>
             );
           })}
+
+          {assessmentsUnread ? (
+            <Notice title="Assessments could not be read" tone="warning">
+              The course outline is available, but assessment details are hidden until they can be confirmed.
+            </Notice>
+          ) : null}
+          {assessmentsOn && !assessmentsUnread && assessments.length > 0 ? (
+            <View style={styles.assessmentSection}>
+              <Text style={styles.sectionHeading}>Assessments</Text>
+              {assessments.map((assessment) => (
+                <Pressable
+                  key={assessment.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open ${assessmentTypeLabel(assessment.type)}: ${assessment.title}`}
+                  onPress={() => router.push({
+                    pathname: '/learn/[enrolmentId]/assessment/[assessmentId]',
+                    params: { enrolmentId: enrolment.id, assessmentId: assessment.id },
+                  })}
+                  style={({ pressed }) => [styles.assessmentCard, pressed ? styles.pressed : null]}
+                >
+                  <Text style={styles.assessmentType}>{assessmentTypeLabel(assessment.type)}</Text>
+                  <Text style={styles.assessmentTitle}>{assessment.title}</Text>
+                  {assessment.instructions?.trim() ? (
+                    <Text style={styles.assessmentInstructions} numberOfLines={3}>{assessment.instructions.trim()}</Text>
+                  ) : null}
+                  <View style={styles.assessmentMeta}>
+                    {assessment.pass_threshold !== null ? <Text style={styles.muted}>Pass mark {assessment.pass_threshold}%</Text> : null}
+                    {assessment.attempt_limit !== null ? <Text style={styles.muted}>{assessment.attempt_limit} {assessment.attempt_limit === 1 ? 'attempt' : 'attempts'}</Text> : null}
+                  </View>
+                  <Text style={styles.assessmentLink}>Open assessment ›</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+
           <Text style={styles.returnLink} onPress={() => router.replace('/learn')} accessibilityRole="link">Back to learning</Text>
         </>
       ) : null}
@@ -158,6 +216,14 @@ function stateLabel(state: ProgressState | undefined): string {
 
 const styles = StyleSheet.create({
   sectionTitle: { color: colors.greenDark, fontSize: 17, lineHeight: 24, fontWeight: '700' },
+  sectionHeading: { color: colors.greenDark, fontSize: 21, lineHeight: 28, fontWeight: '700' },
+  assessmentSection: { gap: 11 },
+  assessmentCard: { padding: 16, gap: 8, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, borderRadius: 16, backgroundColor: '#ffffff' },
+  assessmentType: { color: colors.green, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
+  assessmentTitle: { color: colors.text, fontSize: 17, lineHeight: 24, fontWeight: '700', writingDirection: 'auto' },
+  assessmentInstructions: { color: colors.muted, fontSize: 14, lineHeight: 20, writingDirection: 'auto' },
+  assessmentMeta: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  assessmentLink: { color: colors.green, fontWeight: '700', paddingTop: 3 },
   lessonRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 12, minHeight: 50 },
   pressed: { opacity: 0.74 },
   lessonNumber: { minWidth: 22, paddingTop: 1, color: colors.muted, fontVariant: ['tabular-nums'] },
