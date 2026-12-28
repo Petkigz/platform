@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { safeNextPath } from '@ayahspring/learning-core/auth';
 import { signInAddress } from '@ayahspring/learning-core/child-login';
 import { openWebsitePath } from '@/lib/native-links';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { AppScreen, AppButton, BrandHeader, Notice, PageIntro, Surface } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
@@ -19,6 +20,8 @@ export default function SignInScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
+
+  useObserveInteractive(!configured || (ready && !session));
 
   useEffect(() => {
     if (ready && session) router.replace(next as Href);

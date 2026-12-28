@@ -10,6 +10,7 @@ import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { assessmentTypeLabel, fetchAssessmentsForVersion, type NativeAssessment } from '@/lib/assessment-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
 import { openWebsitePath } from '@/lib/native-links';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
@@ -35,17 +36,28 @@ export default function EnrolmentScreen() {
   const [error, setError] = useState<string | null>(null);
   const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [readyForKey, setReadyForKey] = useState<string | null>(null);
+  const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${enrolmentId}:${refreshKey}`;
+
+  useObserveInteractive((!configured || ready) && readyForKey === routeReadyKey);
 
   useFocusEffect(useCallback(() => {
+    if (client && !ready) {
+      setReadyForKey(null);
+      setLoading(true);
+      return;
+    }
     if (!client || !session || !enrolmentId) {
       setEnrolment(null);
       setProgress(new Map());
       setAssessments([]);
       setLoading(false);
+      setReadyForKey(routeReadyKey);
       return;
     }
 
     let active = true;
+    setReadyForKey(null);
     setEnrolment(null);
     setProgress(new Map());
     setAssessments([]);
@@ -92,10 +104,15 @@ export default function EnrolmentScreen() {
       }
     })()
       .catch(() => { if (active) setError('This course outline could not be loaded. Please try again.'); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+          setReadyForKey(routeReadyKey);
+        }
+      });
 
     return () => { active = false; };
-  }, [client, session, enrolmentId, refreshKey]));
+  }, [client, ready, routeReadyKey, session]));
 
   async function openFullCourseOnWebsite() {
     const result = await openWebsitePath(`/learn/${encodeURIComponent(enrolmentId)}`);

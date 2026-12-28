@@ -22,6 +22,7 @@ import {
   type NativeOffering,
 } from '@/lib/enrolment-data';
 import { openWebsitePath } from '@/lib/native-links';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { fetchCourseBySlug, type NativeCourse } from '@/lib/learning-data';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
@@ -42,9 +43,10 @@ export default function CourseDetailScreen() {
   const params = useLocalSearchParams<{ slug: string }>();
   const slug = Array.isArray(params.slug) ? params.slug[0] ?? '' : params.slug;
   const router = useRouter();
-  const { client, configured, session } = useSession();
+  const { client, configured, ready, session } = useSession();
   const [course, setCourse] = useState<NativeCourse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [courseReadyForSlug, setCourseReadyForSlug] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [learners, setLearners] = useState<EnrollableLearner[]>([]);
   const [learnersLoading, setLearnersLoading] = useState(false);
@@ -57,20 +59,29 @@ export default function CourseDetailScreen() {
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [guardianReviewNeeded, setGuardianReviewNeeded] = useState(false);
 
+  useObserveInteractive((!configured || ready) && courseReadyForSlug === slug);
+
   useEffect(() => {
     if (!client || !slug) {
       setLoading(false);
       setCourse(null);
+      setCourseReadyForSlug(slug);
       return;
     }
     let active = true;
     setLoading(true);
+    setCourseReadyForSlug(null);
     setCourse(null);
     setError(null);
     void fetchCourseBySlug(client, slug)
       .then((value) => { if (active) setCourse(value); })
       .catch(() => { if (active) setError('The course could not be loaded. Check your connection and try again.'); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+          setCourseReadyForSlug(slug);
+        }
+      });
     return () => { active = false; };
   }, [client, slug]);
 

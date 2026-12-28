@@ -9,6 +9,7 @@ import {
 } from '@ayahspring/learning-core/catalogue';
 import { AppButton, AppScreen, BrandHeader, Notice, Surface } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { colors, radii } from '@/theme';
 
 const ASSURANCES = [
@@ -48,20 +49,28 @@ export default function HomeScreen() {
   const router = useRouter();
   const { client, configured, ready, session } = useSession();
   const [subjects, setSubjects] = useState<SubjectArea[]>([]);
+  const [subjectsReady, setSubjectsReady] = useState(false);
+
+  useObserveInteractive(ready && subjectsReady);
 
   useEffect(() => {
     if (!client) {
       setSubjects([]);
+      setSubjectsReady(true);
       return;
     }
 
     let active = true;
+    setSubjectsReady(false);
     void fetchSubjectAreas(client)
       .then((rows) => {
         if (active) setSubjects(disciplines(rows));
       })
       .catch(() => {
         if (active) setSubjects([]);
+      })
+      .finally(() => {
+        if (active) setSubjectsReady(true);
       });
 
     return () => {

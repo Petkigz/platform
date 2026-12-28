@@ -21,6 +21,7 @@ import {
 } from '@/lib/assessment-data';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
@@ -51,18 +52,29 @@ export default function AssessmentScreen() {
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [readyForKey, setReadyForKey] = useState<string | null>(null);
+  const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${enrolmentId}:${assessmentId}:${refreshKey}`;
+
+  useObserveInteractive((!configured || ready) && readyForKey === routeReadyKey);
 
   useFocusEffect(useCallback(() => {
+    if (client && !ready) {
+      setReadyForKey(null);
+      setLoading(true);
+      return;
+    }
     if (!client || !session || !enrolmentId || !assessmentId) {
       setData(null);
       setLoading(false);
       setFeatureState('unavailable');
       setNotFound(false);
       setError(null);
+      setReadyForKey(routeReadyKey);
       return;
     }
 
     let active = true;
+    setReadyForKey(null);
     setData(null);
     setLoading(true);
     setFeatureState('unavailable');
@@ -174,10 +186,15 @@ export default function AssessmentScreen() {
       .catch(() => {
         if (active) setError('This assessment could not be loaded. Your saved answers and attempts remain on the server. Try again.');
       })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+          setReadyForKey(routeReadyKey);
+        }
+      });
 
     return () => { active = false; };
-  }, [client, session, enrolmentId, assessmentId, refreshKey]));
+  }, [client, ready, routeReadyKey, session]));
 
   async function startAnotherAttempt() {
     if (!client || !data || busy || data.activeAttempt || data.questions.length === 0) return;

@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface, uiStyles } from '@/components/ui';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
 import {
@@ -23,7 +24,7 @@ const AUDIENCE: Record<string, string> = {
 export default function CatalogueScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ audience?: string | string[]; subject?: string | string[] }>();
-  const { client, configured } = useSession();
+  const { client, configured, ready } = useSession();
   const requestedAudience = Array.isArray(params.audience) ? params.audience[0] : params.audience;
   const requestedSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
   const initialAudience = requestedAudience === 'child' || requestedAudience === 'adult' ? requestedAudience : 'all';
@@ -39,6 +40,10 @@ export default function CatalogueScreen() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [subjectsReady, setSubjectsReady] = useState(false);
+  const [firstPageReady, setFirstPageReady] = useState(false);
+
+  useObserveInteractive((!configured || ready) && subjectsReady && firstPageReady);
 
   useEffect(() => {
     setAudience(requestedAudience === 'child' || requestedAudience === 'adult' ? requestedAudience : 'all');
@@ -48,16 +53,21 @@ export default function CatalogueScreen() {
   useEffect(() => {
     if (!client) {
       setSubjects([]);
+      setSubjectsReady(true);
       return;
     }
 
     let active = true;
+    setSubjectsReady(false);
     void fetchSubjectAreas(client)
       .then((rows) => {
         if (active) setSubjects(disciplines(rows));
       })
       .catch(() => {
         if (active) setSubjects([]);
+      })
+      .finally(() => {
+        if (active) setSubjectsReady(true);
       });
 
     return () => {
@@ -68,6 +78,7 @@ export default function CatalogueScreen() {
   useFocusEffect(useCallback(() => {
     if (!client) {
       setLoading(false);
+      setFirstPageReady(true);
       return;
     }
 
@@ -85,7 +96,10 @@ export default function CatalogueScreen() {
         if (active) setError('Courses could not be loaded just now. Check your connection and try again.');
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+          setFirstPageReady(true);
+        }
       });
 
     return () => { active = false; };

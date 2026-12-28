@@ -2,11 +2,14 @@
   "build": {
     "preview": {
       "distribution": "internal",
+      "uploadSourceMaps": true,
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "uploadDebugSymbols": true
       },
       "ios": {
-        "simulator": false
+        "simulator": false,
+        "uploadDebugSymbols": true
       }
     }
   }

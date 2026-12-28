@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 
 import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { openWebsitePath } from '@/lib/native-links';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
@@ -13,6 +14,8 @@ export default function AccountScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
+
+  useObserveInteractive(!configured || ready);
 
   async function signOut() {
     if (!client || busy) return;

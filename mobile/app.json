@@ -2,6 +2,7 @@
   "expo": {
     "name": "AyahSpring",
     "slug": "ayahspring",
+    "owner": "petkigzs-team",
     "version": "0.1.0",
     "orientation": "portrait",
     "scheme": "ayahspring",
@@ -25,6 +26,11 @@
     },
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c9dcb111-8c02-43f3-8e48-f3443f3b81bd"
+      }
     }
   }
 }

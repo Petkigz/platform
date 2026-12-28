@@ -5,6 +5,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { SignInPrompt } from '@/components/auth-prompt';
 import { AppScreen, BrandHeader, Notice, PageIntro, StateBlock } from '@/components/ui';
 import { fetchMyEnrolments, related, type NativeEnrolmentSummary } from '@/lib/learning-data';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
 
@@ -23,24 +24,40 @@ export default function LearningScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [readyForKey, setReadyForKey] = useState<string | null>(null);
+  const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${refreshKey}`;
+
+  useObserveInteractive((!configured || ready) && readyForKey === routeReadyKey);
 
   useFocusEffect(useCallback(() => {
+    if (client && !ready) {
+      setReadyForKey(null);
+      setLoading(true);
+      return;
+    }
     if (!client || !session) {
       setEnrolments([]);
       setLoading(false);
+      setReadyForKey(routeReadyKey);
       return;
     }
 
     let active = true;
+    setReadyForKey(null);
     setLoading(true);
     setError(null);
     void fetchMyEnrolments(client)
       .then((rows) => { if (active) setEnrolments(rows); })
       .catch(() => { if (active) setError('Your learning could not be loaded just now. Please try again.'); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+          setReadyForKey(routeReadyKey);
+        }
+      });
 
     return () => { active = false; };
-  }, [client, session, refreshKey]));
+  }, [client, ready, routeReadyKey, session]));
 
   return (
     <AppScreen>

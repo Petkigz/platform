@@ -11,6 +11,7 @@ import { AppButton, AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
 import { openWebsitePath } from '@/lib/native-links';
+import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
 
@@ -34,14 +35,25 @@ export default function LessonScreen() {
   const [error, setError] = useState<string | null>(null);
   const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [readyForKey, setReadyForKey] = useState<string | null>(null);
+  const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${enrolmentId}:${lessonId}:${refreshKey}`;
+
+  useObserveInteractive((!configured || ready) && readyForKey === routeReadyKey);
 
   useFocusEffect(useCallback(() => {
+    if (client && !ready) {
+      setReadyForKey(null);
+      setLoading(true);
+      return;
+    }
     if (!client || !session || !enrolmentId || !lessonId) {
       setLoading(false);
+      setReadyForKey(routeReadyKey);
       return;
     }
 
     let active = true;
+    setReadyForKey(null);
     setLoading(true);
     setError(null);
     setProgressUnread(false);
@@ -88,10 +100,15 @@ export default function LessonScreen() {
       }
     })()
       .catch(() => { if (active) setError('This lesson could not be loaded. Check your connection and try again.'); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+          setReadyForKey(routeReadyKey);
+        }
+      });
 
     return () => { active = false; };
-  }, [client, session, enrolmentId, lessonId, refreshKey]));
+  }, [client, ready, routeReadyKey, session]));
 
   async function toggleComplete() {
     if (!client || !session || !enrolment || !lesson || !progressOn || progressUnread || saving || uncertain || !canAccess) return;
