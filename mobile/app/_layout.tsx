@@ -9,6 +9,7 @@ import { SessionProvider } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
 Observe.configure({
+  dispatchInDebug: true,
   integrations: {
     'expo-router': {
       // Route/query values can identify learners or contain a sign-in destination.
