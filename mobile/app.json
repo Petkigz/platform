@@ -12,9 +12,11 @@
       "expo-secure-store"
     ],
     "ios": {
+      "bundleIdentifier": "com.petkigz.ayahspring",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.petkigz.ayahspring",
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icon.png",
         "backgroundColor": "#f4f8f5"
