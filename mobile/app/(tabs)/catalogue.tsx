@@ -1,11 +1,18 @@
-import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface, uiStyles } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
-import { displayVersion, fetchCataloguePage, type CatalogueCourse } from '@ayahspring/learning-core/catalogue';
+import {
+  displayVersion,
+  disciplines,
+  fetchCataloguePage,
+  fetchSubjectAreas,
+  type CatalogueCourse,
+  type SubjectArea,
+} from '@ayahspring/learning-core/catalogue';
 
 const AUDIENCE: Record<string, string> = {
   child: 'Young learners',
@@ -15,16 +22,48 @@ const AUDIENCE: Record<string, string> = {
 
 export default function CatalogueScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ audience?: string | string[]; subject?: string | string[] }>();
   const { client, configured } = useSession();
+  const requestedAudience = Array.isArray(params.audience) ? params.audience[0] : params.audience;
+  const requestedSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
+  const initialAudience = requestedAudience === 'child' || requestedAudience === 'adult' ? requestedAudience : 'all';
   const [courses, setCourses] = useState<CatalogueCourse[]>([]);
+  const [subjects, setSubjects] = useState<SubjectArea[]>([]);
   const [total, setTotal] = useState(0);
   const [nextOffset, setNextOffset] = useState(0);
   const [search, setSearch] = useState('');
   const [activeSearch, setActiveSearch] = useState('');
+  const [audience, setAudience] = useState<'all' | 'child' | 'adult'>(initialAudience);
+  const [subject, setSubject] = useState(requestedSubject ?? '');
   const [refreshKey, setRefreshKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAudience(requestedAudience === 'child' || requestedAudience === 'adult' ? requestedAudience : 'all');
+    setSubject(requestedSubject ?? '');
+  }, [requestedAudience, requestedSubject]);
+
+  useEffect(() => {
+    if (!client) {
+      setSubjects([]);
+      return;
+    }
+
+    let active = true;
+    void fetchSubjectAreas(client)
+      .then((rows) => {
+        if (active) setSubjects(disciplines(rows));
+      })
+      .catch(() => {
+        if (active) setSubjects([]);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [client]);
 
   useFocusEffect(useCallback(() => {
     if (!client) {
@@ -35,7 +74,7 @@ export default function CatalogueScreen() {
     let active = true;
     setLoading(true);
     setError(null);
-    void fetchCataloguePage(client, { q: activeSearch }, { limit: 24, offset: 0 })
+    void fetchCataloguePage(client, { q: activeSearch, audience, subject }, { limit: 24, offset: 0 })
       .then((page) => {
         if (!active) return;
         setCourses(page.courses.filter((course) => displayVersion(course)));
@@ -50,14 +89,14 @@ export default function CatalogueScreen() {
       });
 
     return () => { active = false; };
-  }, [client, activeSearch, refreshKey]));
+  }, [client, activeSearch, audience, subject, refreshKey]));
 
   async function loadMore() {
     if (!client || loadingMore || nextOffset >= total) return;
     setLoadingMore(true);
     setError(null);
     try {
-      const page = await fetchCataloguePage(client, { q: activeSearch }, { limit: 24, offset: nextOffset });
+      const page = await fetchCataloguePage(client, { q: activeSearch, audience, subject }, { limit: 24, offset: nextOffset });
       setCourses((current) => {
         const known = new Set(current.map((course) => course.id));
         return [...current, ...page.courses.filter((course) => !known.has(course.id) && displayVersion(course))];
@@ -101,6 +140,36 @@ export default function CatalogueScreen() {
         <AppButton title="Search" onPress={submitSearch} />
       </View>
 
+      <View style={styles.filters}>
+        <Text style={styles.filterHeading}>Browse by audience</Text>
+        <View style={styles.filterRow}>
+          <FilterChip label="Everyone" selected={audience === 'all'} onPress={() => setAudience('all')} />
+          <FilterChip label="Children" selected={audience === 'child'} onPress={() => setAudience('child')} />
+          <FilterChip label="Adults" selected={audience === 'adult'} onPress={() => setAudience('adult')} />
+        </View>
+      </View>
+
+      {subjects.length > 0 ? (
+        <View style={styles.filters}>
+          <Text style={styles.filterHeading}>Subjects</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
+            <FilterChip label="All subjects" selected={!subject} onPress={() => setSubject('')} />
+            {subjects.map((row) => (
+              <FilterChip
+                key={row.id}
+                label={row.name}
+                selected={subject === row.code}
+                onPress={() => setSubject(subject === row.code ? '' : row.code)}
+              />
+            ))}
+          </ScrollView>
+        </View>
+      ) : null}
+
+      {(audience !== 'all' || subject) ? (
+        <AppButton title="Clear filters" tone="quiet" onPress={() => { setAudience('all'); setSubject(''); }} />
+      ) : null}
+
       {!configured ? (
         <Notice title="Connect the learning service">
           Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to mobile/.env.local, then restart Expo. Only the public anon key belongs in the app.
@@ -119,8 +188,8 @@ export default function CatalogueScreen() {
 
       {!loading && configured && !error && courses.length === 0 ? (
         <StateBlock
-          title={activeSearch ? 'No matching courses' : 'No published courses yet'}
-          detail={activeSearch ? 'Try a shorter or different search.' : 'Published courses will appear here when they are available.'}
+          title={activeSearch ? 'No matching courses' : audience !== 'all' || subject ? 'No courses match these filters' : 'No published courses yet'}
+          detail={activeSearch ? 'Try a shorter or different search.' : audience !== 'all' || subject ? 'Change the audience or subject, or clear the filters to browse everything.' : 'Published courses will appear here when they are available.'}
         />
       ) : null}
 
@@ -151,6 +220,27 @@ export default function CatalogueScreen() {
 
       {configured ? <RefreshControlNote onRefresh={() => setRefreshKey((key) => key + 1)} /> : null}
     </AppScreen>
+  );
+}
+
+function FilterChip({
+  label,
+  selected,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.filterChip, selected ? styles.filterChipSelected : null, pressed ? styles.pressed : null]}
+    >
+      <Text style={[styles.filterChipText, selected ? styles.filterChipTextSelected : null]}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -191,6 +281,14 @@ function RefreshControlNote({ onRefresh }: { onRefresh: () => void }) {
 
 const styles = StyleSheet.create({
   searchRow: { flexDirection: 'row', gap: 9, alignItems: 'stretch' },
+  filters: { gap: 8 },
+  filterHeading: { color: colors.greenDark, fontSize: 13, fontWeight: '800' },
+  filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  filterScroll: { flexDirection: 'row', gap: 8, paddingRight: 8 },
+  filterChip: { minHeight: 38, justifyContent: 'center', paddingHorizontal: 13, borderRadius: radii.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  filterChipSelected: { borderColor: colors.greenDark, backgroundColor: colors.greenDark },
+  filterChipText: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
+  filterChipTextSelected: { color: '#ffffff' },
   searchInput: {
     flex: 1,
     minWidth: 0,

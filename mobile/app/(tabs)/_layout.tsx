@@ -23,6 +23,7 @@ export default function TabLayout() {
         },
       }}
     >
+      <Tabs.Screen name="home" options={{ title: 'Home', tabBarLabel: 'Home' }} />
       <Tabs.Screen name="catalogue" options={{ title: 'Explore', tabBarLabel: 'Explore' }} />
       <Tabs.Screen name="learn" options={{ title: 'Learning', tabBarLabel: 'Learning' }} />
       <Tabs.Screen name="account" options={{ title: 'Account', tabBarLabel: 'Account' }} />

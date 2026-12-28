@@ -20,7 +20,7 @@ import {
   type NativeQuestion,
 } from '@/lib/assessment-data';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
-import { isNativeFeatureEnabled } from '@/lib/native-settings';
+import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
@@ -47,7 +47,7 @@ export default function AssessmentScreen() {
   const [data, setData] = useState<AssessmentView | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [disabled, setDisabled] = useState(false);
+  const [featureState, setFeatureState] = useState<NativeFeatureState>('unavailable');
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -56,7 +56,7 @@ export default function AssessmentScreen() {
     if (!client || !session || !enrolmentId || !assessmentId) {
       setData(null);
       setLoading(false);
-      setDisabled(false);
+      setFeatureState('unavailable');
       setNotFound(false);
       setError(null);
       return;
@@ -65,17 +65,16 @@ export default function AssessmentScreen() {
     let active = true;
     setData(null);
     setLoading(true);
-    setDisabled(false);
+    setFeatureState('unavailable');
     setNotFound(false);
     setError(null);
 
     void (async () => {
       // Read the flag first. A failed or off flag never falls through to the
       // assessment tables or attempt writer.
-      if (!(await isNativeFeatureEnabled(client, 'learning.assessments'))) {
-        if (active) setDisabled(true);
-        return;
-      }
+      const initialFeatureState = await nativeFeatureState(client, 'learning.assessments');
+      if (active) setFeatureState(initialFeatureState);
+      if (initialFeatureState !== 'enabled') return;
 
       const enrolment = await fetchEnrolment(client, enrolmentId);
       const version = enrolment ? one(enrolment.course_versions) : null;
@@ -110,10 +109,9 @@ export default function AssessmentScreen() {
       // Match the web learner flow: opening a populated assessment starts the
       // first attempt. Returning learners must explicitly start each later one.
       if (!openAttempt && questions.length > 0 && used === 0) {
-        if (!(await isNativeFeatureEnabled(client, 'learning.assessments'))) {
-          if (active) setDisabled(true);
-          return;
-        }
+        const latestFeatureState = await nativeFeatureState(client, 'learning.assessments');
+        if (active) setFeatureState(latestFeatureState);
+        if (latestFeatureState !== 'enabled') return;
         const started = await startAssessmentAttempt(client, {
           assessmentId: assessment.id,
           learnerProfileId: enrolment.learner_profile_id,
@@ -185,9 +183,10 @@ export default function AssessmentScreen() {
     if (!client || !data || busy || data.activeAttempt || data.questions.length === 0) return;
     setBusy(true);
     setError(null);
-    if (!(await isNativeFeatureEnabled(client, 'learning.assessments'))) {
+    const latestFeatureState = await nativeFeatureState(client, 'learning.assessments');
+    if (latestFeatureState !== 'enabled') {
       setData(null);
-      setDisabled(true);
+      setFeatureState(latestFeatureState);
       setBusy(false);
       return;
     }
@@ -305,11 +304,18 @@ export default function AssessmentScreen() {
         />
       ) : null}
       {configured && ready && session && loading ? <StateBlock title="Opening assessment" detail="Checking your course and saved answers." busy /> : null}
-      {disabled ? (
+      {featureState === 'disabled' ? (
         <StateBlock
-          title="Assessments are unavailable"
-          detail="This learning feature is currently turned off. Your saved course remains available."
+          title="Assessments are turned off"
+          detail="The learning service has disabled assessments. Your saved course remains available."
           action={<AppButton title="Back to course" tone="secondary" onPress={() => router.replace({ pathname: '/learn/[enrolmentId]', params: { enrolmentId } })} />}
+        />
+      ) : null}
+      {featureState === 'unavailable' && configured && ready && session && !loading && !data ? (
+        <StateBlock
+          title="Assessment availability could not be checked"
+          detail="The app could not confirm whether assessments are enabled. No new attempt has been opened."
+          action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
         />
       ) : null}
       {notFound ? <StateBlock title="Assessment not found" detail="This assessment is not available in the course version assigned to this learner." /> : null}

@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 
 import { safeNextPath } from '@ayahspring/learning-core/auth';
 import { signInAddress } from '@ayahspring/learning-core/child-login';
+import { openWebsitePath } from '@/lib/native-links';
 import { AppScreen, AppButton, BrandHeader, Notice, PageIntro, Surface } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
@@ -17,10 +18,21 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (ready && session) router.replace(next as Href);
   }, [next, ready, router, session]);
+
+  async function openSite(path: string) {
+    setWebsiteMessage(null);
+    const result = await openWebsitePath(path);
+    if (result === 'not_configured') {
+      setWebsiteMessage('Website sign-up and password recovery are not connected in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
+    } else if (result === 'failed') {
+      setWebsiteMessage('The website could not be opened on this device. Try again or open it in your browser.');
+    }
+  }
 
   async function submit() {
     if (!client || busy) return;
@@ -104,14 +116,20 @@ export default function SignInScreen() {
         <Text style={styles.footnote}>A child username is turned into a sign-in address locally; it is not checked until sign-in.</Text>
       </Surface>
 
-      <Notice title="Need a new account or a reset?">
-        Registration, phone-code sign-in, Google sign-in, and password recovery are not in this first native slice. No payment is taken here.
+      <Notice title="Create an account or reset a password">
+        These secure flows continue on the website. A new account will not automatically sign in to this app; return here and sign in after setup.
       </Notice>
+      <Surface style={styles.webActions}>
+        <AppButton title="Create an account" tone="secondary" onPress={() => openSite('/sign-up')} />
+        <AppButton title="Forgot password?" tone="quiet" onPress={() => openSite('/forgot-password')} />
+        {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
+      </Surface>
     </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  webActions: { gap: 9 },
   field: { gap: 7 },
   label: { color: colors.text, fontSize: 14, fontWeight: '700' },
   input: {

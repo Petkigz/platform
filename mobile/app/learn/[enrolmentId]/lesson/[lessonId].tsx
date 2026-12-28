@@ -9,7 +9,8 @@ import { flattenOutline, lessonNeighbours, type OutlineStep } from '@ayahspring/
 import { SignInPrompt } from '@/components/auth-prompt';
 import { AppButton, AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
-import { isNativeFeatureEnabled } from '@/lib/native-settings';
+import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
+import { openWebsitePath } from '@/lib/native-links';
 import { useSession } from '@/providers/session-provider';
 import { colors, radii } from '@/theme';
 
@@ -24,12 +25,14 @@ export default function LessonScreen() {
   const [neighbours, setNeighbours] = useState<{ previous: OutlineStep | null; next: OutlineStep | null; index: number; total: number } | null>(null);
   const [canAccess, setCanAccess] = useState(false);
   const [progressOn, setProgressOn] = useState(false);
+  const [progressFeatureState, setProgressFeatureState] = useState<NativeFeatureState>('unavailable');
   const [progressRow, setProgressRow] = useState<ProgressRow | null>(null);
   const [progressUnread, setProgressUnread] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useFocusEffect(useCallback(() => {
@@ -52,10 +55,10 @@ export default function LessonScreen() {
         return;
       }
 
-      const [lessonRow, access, progressEnabled] = await Promise.all([
+      const [lessonRow, access, progressState] = await Promise.all([
         fetchLesson(client, lessonId),
         canAccessLesson(client, row.learner_profile_id, lessonId),
-        isNativeFeatureEnabled(client, 'learning.progress'),
+        nativeFeatureState(client, 'learning.progress'),
       ]);
       if (!active) return;
       if (!lessonRow || lessonRow.courseVersionId !== row.course_version_id) {
@@ -69,10 +72,11 @@ export default function LessonScreen() {
       setEnrolment(row);
       setLesson(lessonRow);
       setCanAccess(access);
-      setProgressOn(progressEnabled);
+      setProgressFeatureState(progressState);
+      setProgressOn(progressState === 'enabled');
       setNeighbours(lessonNeighbours(outline, lessonRow.id));
 
-      if (progressEnabled) {
+      if (progressState === 'enabled') {
         try {
           const rows = await fetchProgress(client, row.id);
           if (active) setProgressRow(rows.get(lessonRow.id) ?? null);
@@ -134,6 +138,19 @@ export default function LessonScreen() {
     }
   }
 
+  async function openFullLessonOnWebsite() {
+    const result = await openWebsitePath(
+      `/learn/${encodeURIComponent(enrolmentId)}/lesson/${encodeURIComponent(lessonId)}`,
+    );
+    if (result === 'not_configured') {
+      setWebsiteMessage('The website link is not configured in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
+    } else if (result === 'failed') {
+      setWebsiteMessage('The lesson could not be opened in your browser. Try again later.');
+    } else {
+      setWebsiteMessage(null);
+    }
+  }
+
   async function openResource(url: string) {
     try {
       await Linking.openURL(url);
@@ -177,6 +194,16 @@ export default function LessonScreen() {
             </Notice>
           ) : null}
 
+          {progressFeatureState === 'disabled' ? (
+            <Notice title="Progress tracking is switched off">
+              The learning service is not recording lesson completion right now. Your lesson materials remain available where access permits.
+            </Notice>
+          ) : null}
+          {progressFeatureState === 'unavailable' ? (
+            <Notice title="Progress setting could not be checked" tone="warning">
+              Completion controls stay hidden until the app can confirm whether progress tracking is enabled.
+            </Notice>
+          ) : null}
           {progressOn && progressUnread ? (
             <Notice title="Progress could not be read" tone="warning">
               Completion controls are hidden until the saved state can be confirmed.
@@ -223,6 +250,13 @@ export default function LessonScreen() {
             })}
           </View>
 
+          <Surface>
+            <Text style={styles.fullLessonHeading}>Need the full lesson player?</Text>
+            <Text style={styles.muted}>Protected media playback, discussion, and additional study tools continue on the website. Your browser may ask you to sign in again.</Text>
+            <AppButton title="Open this lesson on the website" tone="secondary" onPress={openFullLessonOnWebsite} />
+            {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
+          </Surface>
+
           {error && lesson ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
 
           <View style={styles.navigation}>
@@ -268,6 +302,7 @@ const styles = StyleSheet.create({
   courseName: { color: colors.muted, fontSize: 13, fontWeight: '700', writingDirection: 'auto' },
   location: { color: colors.green, fontSize: 12, fontWeight: '700' },
   progressHeading: { color: colors.greenDark, fontSize: 16, fontWeight: '700' },
+  fullLessonHeading: { color: colors.greenDark, fontSize: 17, lineHeight: 23, fontWeight: '800' },
   sectionHeading: { color: colors.greenDark, fontSize: 21, fontWeight: '700' },
   resources: { gap: 11 },
   resourceName: { color: colors.text, fontSize: 16, lineHeight: 23, fontWeight: '700', writingDirection: 'auto' },

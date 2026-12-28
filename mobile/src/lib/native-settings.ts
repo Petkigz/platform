@@ -1,18 +1,28 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-/** Read one public runtime switch; a failed read is never treated as enabled. */
-export async function isNativeFeatureEnabled(
+export type NativeFeatureState = 'enabled' | 'disabled' | 'unavailable';
+
+/** Read one public runtime switch without conflating a failed read with false. */
+export async function nativeFeatureState(
   client: SupabaseClient,
   key: string,
-): Promise<boolean> {
+): Promise<NativeFeatureState> {
   try {
     const { data, error } = await client.rpc('setting_bool', {
       p_key: key,
       p_default: false,
     });
-    if (error) return false;
-    return data === true;
+    if (error || typeof data !== 'boolean') return 'unavailable';
+    return data ? 'enabled' : 'disabled';
   } catch {
-    return false;
+    return 'unavailable';
   }
+}
+
+/** Compatibility helper for callers that only need the fail-closed boolean. */
+export async function isNativeFeatureEnabled(
+  client: SupabaseClient,
+  key: string,
+): Promise<boolean> {
+  return (await nativeFeatureState(client, key)) === 'enabled';
 }

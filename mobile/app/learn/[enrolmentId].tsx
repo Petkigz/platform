@@ -5,10 +5,11 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { fetchProgress, type ProgressRow } from '@ayahspring/learning-core/progress';
 import { one } from '@ayahspring/learning-core/embed';
 import { SignInPrompt } from '@/components/auth-prompt';
-import { AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
+import { AppButton, AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { assessmentTypeLabel, fetchAssessmentsForVersion, type NativeAssessment } from '@/lib/assessment-data';
-import { isNativeFeatureEnabled } from '@/lib/native-settings';
+import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
+import { openWebsitePath } from '@/lib/native-links';
 import { useSession } from '@/providers/session-provider';
 import { colors } from '@/theme';
 
@@ -25,10 +26,14 @@ export default function EnrolmentScreen() {
   const [progressOn, setProgressOn] = useState(false);
   const [previewsOn, setPreviewsOn] = useState(false);
   const [assessmentsOn, setAssessmentsOn] = useState(false);
+  const [progressFeatureState, setProgressFeatureState] = useState<NativeFeatureState>('unavailable');
+  const [previewsFeatureState, setPreviewsFeatureState] = useState<NativeFeatureState>('unavailable');
+  const [assessmentsFeatureState, setAssessmentsFeatureState] = useState<NativeFeatureState>('unavailable');
   const [loading, setLoading] = useState(true);
   const [progressUnread, setProgressUnread] = useState(false);
   const [assessmentsUnread, setAssessmentsUnread] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useFocusEffect(useCallback(() => {
@@ -49,19 +54,22 @@ export default function EnrolmentScreen() {
     setProgressUnread(false);
     setAssessmentsUnread(false);
     void (async () => {
-      const [row, progressEnabled, previewsEnabled, assessmentsEnabled] = await Promise.all([
+      const [row, progressState, previewsState, assessmentsState] = await Promise.all([
         fetchEnrolment(client, enrolmentId),
-        isNativeFeatureEnabled(client, 'learning.progress'),
-        isNativeFeatureEnabled(client, 'learning.previews'),
-        isNativeFeatureEnabled(client, 'learning.assessments'),
+        nativeFeatureState(client, 'learning.progress'),
+        nativeFeatureState(client, 'learning.previews'),
+        nativeFeatureState(client, 'learning.assessments'),
       ]);
       if (!active) return;
       setEnrolment(row);
-      setProgressOn(progressEnabled);
-      setPreviewsOn(previewsEnabled);
-      setAssessmentsOn(assessmentsEnabled);
+      setProgressFeatureState(progressState);
+      setPreviewsFeatureState(previewsState);
+      setAssessmentsFeatureState(assessmentsState);
+      setProgressOn(progressState === 'enabled');
+      setPreviewsOn(previewsState === 'enabled');
+      setAssessmentsOn(assessmentsState === 'enabled');
 
-      if (row && progressEnabled) {
+      if (row && progressState === 'enabled') {
         try {
           const rows = await fetchProgress(client, row.id);
           if (active) setProgress(rows);
@@ -72,7 +80,7 @@ export default function EnrolmentScreen() {
         setProgress(new Map());
       }
 
-      if (row && assessmentsEnabled) {
+      if (row && assessmentsState === 'enabled') {
         try {
           const rows = await fetchAssessmentsForVersion(client, row.course_version_id);
           if (active) setAssessments(rows);
@@ -89,10 +97,38 @@ export default function EnrolmentScreen() {
     return () => { active = false; };
   }, [client, session, enrolmentId, refreshKey]));
 
+  async function openFullCourseOnWebsite() {
+    const result = await openWebsitePath(`/learn/${encodeURIComponent(enrolmentId)}`);
+    if (result === 'not_configured') {
+      setWebsiteMessage('The website link is not configured in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
+    } else if (result === 'failed') {
+      setWebsiteMessage('The website course page could not be opened on this device. Try again later.');
+    } else {
+      setWebsiteMessage(null);
+    }
+  }
+
   const course = enrolment ? one(enrolment.courses) : null;
   const version = enrolment ? one(enrolment.course_versions) : null;
   const learner = enrolment ? one(enrolment.learner_profiles) : null;
   const sections = [...(version?.course_sections ?? [])].sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+  const featureMessages = [
+    progressFeatureState === 'disabled'
+      ? 'Progress tracking is switched off by the learning service.'
+      : progressFeatureState === 'unavailable'
+        ? 'The app could not confirm whether progress tracking is enabled.'
+        : null,
+    previewsFeatureState === 'disabled'
+      ? 'Free lesson previews are switched off by the learning service.'
+      : previewsFeatureState === 'unavailable'
+        ? 'The app could not confirm whether free lesson previews are enabled.'
+        : null,
+    assessmentsFeatureState === 'disabled'
+      ? 'Assessments are switched off by the learning service.'
+      : assessmentsFeatureState === 'unavailable'
+        ? 'The app could not confirm whether assessments are enabled.'
+        : null,
+  ].filter((message): message is string => message !== null);
 
   return (
     <AppScreen topSafeArea={false}>
@@ -125,6 +161,11 @@ export default function EnrolmentScreen() {
             title={course.title}
             detail={`Course version ${version.version_number} · ${version.language.toUpperCase()}`}
           />
+          {featureMessages.length > 0 ? (
+            <Notice title="Some learning tools are unavailable">
+              {featureMessages.join(' ')} The course outline remains available where your access permits.
+            </Notice>
+          ) : null}
           {progressUnread ? (
             <Notice title="Progress could not be read" tone="warning">
               The outline is available, but completion states are hidden until they can be confirmed.
@@ -201,6 +242,12 @@ export default function EnrolmentScreen() {
           ) : null}
 
           <Text style={styles.returnLink} onPress={() => router.replace('/learn')} accessibilityRole="link">Back to learning</Text>
+          <Surface>
+            <Text style={styles.sectionHeading}>Continue on the website</Text>
+            <Text style={styles.muted}>The full lesson player and additional study tools are available there. Your browser may ask you to sign in again.</Text>
+            <AppButton title="Open this course on the website" tone="secondary" onPress={openFullCourseOnWebsite} />
+            {websiteMessage ? <Text accessibilityRole="alert" style={styles.websiteError}>{websiteMessage}</Text> : null}
+          </Surface>
         </>
       ) : null}
     </AppScreen>
@@ -232,7 +279,8 @@ const styles = StyleSheet.create({
   preview: { color: colors.green, fontSize: 12, fontWeight: '700' },
   lessonState: { color: colors.muted, fontSize: 11, fontWeight: '700', textAlign: 'right' },
   done: { color: colors.green, fontSize: 11, fontWeight: '700', textAlign: 'right' },
-  muted: { color: colors.muted, fontSize: 14 },
+  muted: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   retry: { color: colors.green, fontWeight: '700', fontSize: 15, paddingVertical: 8 },
   returnLink: { color: colors.green, fontWeight: '700', paddingVertical: 10 },
+  websiteError: { color: colors.danger, fontSize: 13, lineHeight: 19 },
 });
