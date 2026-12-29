@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { canAccessLesson, fetchLesson, nativeMediaKind, type Lesson } from '@ayahspring/learning-core/lessons';
@@ -194,7 +195,7 @@ export default function LessonScreen() {
         />
       ) : null}
       {configured && ready && session && loading ? <StateBlock title="Opening lesson" detail="Checking your course access." busy /> : null}
-      {error && !lesson ? <StateBlock title="Lesson unavailable" detail={error} action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />} /> : null}
+      {error && !lesson ? <StateBlock title="Lesson unavailable" detail={error} action={<AppButton title="Try again" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />} /> : null}
       {configured && ready && session && !loading && !error && (!enrolment || !lesson) ? (
         <StateBlock title="Lesson not found" detail="This lesson does not belong to the course version available to this account." />
       ) : null}
@@ -232,12 +233,13 @@ export default function LessonScreen() {
               <Text style={styles.progressHeading}>{done ? 'Lesson completed' : progressRow?.status === 'in_progress' ? 'Lesson in progress' : 'Ready when you are'}</Text>
               <AppButton
                 title={saving ? 'Saving progress…' : done ? 'Undo completion' : 'Mark complete'}
+                icon={saving ? 'hourglass-outline' : done ? 'checkmark-done-outline' : 'checkmark-circle-outline'}
                 onPress={toggleComplete}
                 disabled={saving || uncertain}
                 tone={done ? 'secondary' : 'primary'}
               />
               {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-              {uncertain ? <AppButton title="Refresh lesson state" tone="quiet" onPress={() => setRefreshKey((key) => key + 1)} /> : null}
+              {uncertain ? <AppButton title="Refresh lesson state" icon="refresh-outline" tone="quiet" onPress={() => setRefreshKey((key) => key + 1)} /> : null}
             </Surface>
           ) : null}
 
@@ -254,6 +256,7 @@ export default function LessonScreen() {
                   {url ? (
                     <AppButton
                       title={mediaKind ? `Open ${mediaKind} link` : 'Open resource'}
+                      icon="open-outline"
                       tone="secondary"
                       onPress={() => openResource(url)}
                     />
@@ -270,7 +273,7 @@ export default function LessonScreen() {
           <Surface>
             <Text style={styles.fullLessonHeading}>Need the full lesson player?</Text>
             <Text style={styles.muted}>Protected media playback, discussion, and additional study tools continue on the website. Your browser may ask you to sign in again.</Text>
-            <AppButton title="Open this lesson on the website" tone="secondary" onPress={openFullLessonOnWebsite} />
+            <AppButton title="Open this lesson on the website" icon="open-outline" tone="secondary" onPress={openFullLessonOnWebsite} />
             {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
           </Surface>
 
@@ -283,7 +286,10 @@ export default function LessonScreen() {
                 onPress={() => router.replace({ pathname: '/learn/[enrolmentId]/lesson/[lessonId]', params: { enrolmentId, lessonId: neighbours.previous!.id } })}
                 style={styles.navButton}
               >
-                <Text style={styles.navLabel}>Previous</Text>
+                <View style={styles.navLabelRow}>
+                  <Ionicons name="arrow-back-outline" size={14} color={colors.green} accessibilityElementsHidden />
+                  <Text style={styles.navLabel}>Previous</Text>
+                </View>
                 <Text style={styles.navTitle} numberOfLines={2}>{neighbours.previous.title}</Text>
               </Pressable>
             ) : <View style={styles.navSpacer} />}
@@ -293,7 +299,10 @@ export default function LessonScreen() {
                 onPress={() => router.replace({ pathname: '/learn/[enrolmentId]/lesson/[lessonId]', params: { enrolmentId, lessonId: neighbours.next!.id } })}
                 style={[styles.navButton, styles.navNext]}
               >
-                <Text style={styles.navLabel}>Next</Text>
+                <View style={[styles.navLabelRow, styles.navNextLabel]}>
+                  <Text style={styles.navLabel}>Next</Text>
+                  <Ionicons name="arrow-forward-outline" size={14} color={colors.green} accessibilityElementsHidden />
+                </View>
                 <Text style={styles.navTitle} numberOfLines={2}>{neighbours.next.title}</Text>
               </Pressable>
             ) : <View style={styles.navSpacer} />}
@@ -330,6 +339,8 @@ const styles = StyleSheet.create({
   navButton: { flex: 1, minHeight: 64, padding: 12, borderRadius: radii.control, borderColor: colors.border, borderWidth: 1, backgroundColor: '#ffffff', gap: 4 },
   navNext: { alignItems: 'flex-end' },
   navSpacer: { flex: 1 },
+  navLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  navNextLabel: { justifyContent: 'flex-end' },
   navLabel: { color: colors.muted, fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
   navTitle: { color: colors.green, fontSize: 14, lineHeight: 19, fontWeight: '700', writingDirection: 'auto' },
   returnLink: { color: colors.green, paddingVertical: 10, fontWeight: '700' },

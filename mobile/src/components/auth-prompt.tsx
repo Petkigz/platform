@@ -8,6 +8,7 @@ export function SignInPrompt({ next }: { next: string }) {
     <Surface>
       <AppButton
         title="Sign in to continue"
+        icon="log-in-outline"
         onPress={() => router.push({ pathname: '/sign-in', params: { next } })}
       />
     </Surface>

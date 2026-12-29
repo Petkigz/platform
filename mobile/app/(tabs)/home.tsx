@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import {
@@ -48,6 +48,8 @@ const STEPS = [
 export default function HomeScreen() {
   const router = useRouter();
   const { client, configured, ready, session } = useSession();
+  const { width } = useWindowDimensions();
+  const isTablet = width >= 720;
   const [subjects, setSubjects] = useState<SubjectArea[]>([]);
   const [subjectsReady, setSubjectsReady] = useState(false);
 
@@ -105,9 +107,10 @@ export default function HomeScreen() {
           Qur’an, Arabic, Fiqh, Hadith and more — taught by qualified teachers to children and adults, wherever you are.
         </Text>
         <View style={styles.heroActions}>
-          <AppButton title="Browse the catalogue" onPress={() => openCatalogue()} />
+          <AppButton title="Browse the catalogue" icon="compass-outline" onPress={() => openCatalogue()} />
           <AppButton
             title={session ? 'Continue learning' : 'Sign in'}
+            icon={session ? 'book-outline' : 'log-in-outline'}
             tone="secondary"
             onPress={() => router.push(session ? '/learn' : { pathname: '/sign-in', params: { next: '/learn' } })}
             disabled={configured && !ready}
@@ -176,13 +179,14 @@ export default function HomeScreen() {
           </Text>
         )}
 
-        <View style={styles.audienceCards}>
+        <View style={[styles.audienceCards, isTablet ? styles.audienceCardsTablet : null]}>
           <AudienceCard
             symbol="✳"
             title="For young learners"
             body="Courses for children, supported by a parent or guardian."
             action="Explore children’s courses"
             tone="green"
+            isTablet={isTablet}
             onPress={() => openCatalogue('child')}
           />
           <AudienceCard
@@ -191,6 +195,7 @@ export default function HomeScreen() {
             body="Study for yourself, at a level and pace that work for you."
             action="Explore adult courses"
             tone="sand"
+            isTablet={isTablet}
             onPress={() => openCatalogue('adult')}
           />
         </View>
@@ -199,9 +204,9 @@ export default function HomeScreen() {
       <View style={styles.howSection}>
         <Text style={styles.eyebrow}>A CLEAR WAY FORWARD</Text>
         <Text style={styles.sectionTitle}>How it works</Text>
-        <View style={styles.steps}>
+        <View style={[styles.steps, isTablet ? styles.stepsTablet : null]}>
           {STEPS.map((step) => (
-            <Surface key={step.number} style={styles.stepCard}>
+            <Surface key={step.number} style={[styles.stepCard, isTablet ? styles.stepCardTablet : null]}>
               <Text style={styles.stepNumber}>{step.number}</Text>
               <Text style={styles.stepTitle}>{step.title}</Text>
               <Text style={styles.body}>{step.body}</Text>
@@ -216,7 +221,7 @@ export default function HomeScreen() {
         <Text style={styles.closingBody}>
           Explore published courses, see what each one covers, and choose where to begin.
         </Text>
-        <AppButton title="Explore courses" onPress={() => openCatalogue()} />
+        <AppButton title="Explore courses" icon="arrow-forward-outline" onPress={() => openCatalogue()} />
       </View>
     </AppScreen>
   );
@@ -228,6 +233,7 @@ function AudienceCard({
   body,
   action,
   tone,
+  isTablet,
   onPress,
 }: {
   symbol: string;
@@ -235,6 +241,7 @@ function AudienceCard({
   body: string;
   action: string;
   tone: 'green' | 'sand';
+  isTablet: boolean;
   onPress: () => void;
 }) {
   return (
@@ -244,6 +251,7 @@ function AudienceCard({
       onPress={onPress}
       style={({ pressed }) => [
         styles.audienceCard,
+        isTablet ? styles.audienceCardTablet : null,
         tone === 'sand' ? styles.audienceCardSand : null,
         pressed ? styles.pressed : null,
       ]}
@@ -261,31 +269,36 @@ function AudienceCard({
 const styles = StyleSheet.create({
   screenContent: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 36, gap: 22 },
   hero: {
-    minHeight: 360,
+    minHeight: 380,
     overflow: 'hidden',
     position: 'relative',
     justifyContent: 'flex-end',
-    gap: 12,
-    padding: 22,
-    borderRadius: 26,
-    backgroundColor: '#e6f1e9',
+    gap: 13,
+    padding: 24,
+    borderRadius: 28,
+    backgroundColor: colors.softGreen,
     borderWidth: 1,
-    borderColor: '#d3e5d9',
+    borderColor: colors.greenSoft,
+    shadowColor: colors.greenDark,
+    shadowOpacity: 0.1,
+    shadowRadius: 22,
+    shadowOffset: { width: 0, height: 9 },
+    elevation: 4,
   },
   motif: { position: 'absolute', top: -55, right: -35, width: 230, height: 230, alignItems: 'center', justifyContent: 'center' },
   motifOuter: { position: 'absolute', width: 220, height: 220, borderRadius: 110, borderWidth: 1, borderColor: 'rgba(18,75,48,0.12)' },
   motifMiddle: { position: 'absolute', width: 160, height: 160, borderRadius: 80, borderWidth: 1, borderColor: 'rgba(18,75,48,0.18)' },
   motifStar: { width: 112, height: 112, borderRadius: 30, backgroundColor: 'rgba(11,107,58,0.13)', transform: [{ rotate: '45deg' }] },
-  motifCentre: { position: 'absolute', width: 22, height: 22, borderRadius: 11, backgroundColor: '#d09d49' },
+  motifCentre: { position: 'absolute', width: 22, height: 22, borderRadius: 11, backgroundColor: '#d4e8c5' },
   eyebrow: { color: colors.green, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
-  heroTitle: { maxWidth: 430, color: colors.greenDark, fontSize: 35, lineHeight: 41, fontWeight: '800', letterSpacing: -0.9 },
+  heroTitle: { maxWidth: 460, color: colors.greenDark, fontFamily: 'serif', fontSize: 38, lineHeight: 44, fontWeight: '600', letterSpacing: -0.6 },
   heroBody: { color: colors.text, fontSize: 15, lineHeight: 23 },
   heroActions: { gap: 9, marginTop: 5 },
   heroNote: { color: colors.muted, fontSize: 12, lineHeight: 18 },
-  assuranceCard: { padding: 20, borderRadius: 22, shadowColor: '#124b30', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 2 },
+  assuranceCard: { padding: 21, borderRadius: 22, shadowColor: colors.greenDark, shadowOpacity: 0.075, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   assuranceList: { gap: 14, marginTop: 4 },
   assuranceRow: { flexDirection: 'row', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 13 },
-  assuranceNumber: { color: '#b78a45', fontSize: 12, fontWeight: '800', paddingTop: 2 },
+  assuranceNumber: { color: colors.gold, fontSize: 12, fontWeight: '800', paddingTop: 2 },
   assuranceCopy: { flex: 1, gap: 4 },
   assuranceTitle: { color: colors.greenDark, fontSize: 15, lineHeight: 21, fontWeight: '800' },
   body: { color: colors.text, fontSize: 14, lineHeight: 21 },
@@ -300,7 +313,9 @@ const styles = StyleSheet.create({
   subjectChip: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: radii.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   subjectChipText: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
   audienceCards: { gap: 11 },
-  audienceCard: { gap: 9, padding: 17, borderRadius: 20, borderWidth: 1, borderColor: '#d3e5d9', backgroundColor: '#eaf4ed' },
+  audienceCardsTablet: { flexDirection: 'row' },
+  audienceCard: { flex: 1, gap: 10, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: '#d3e5d9', backgroundColor: '#eaf4ed' },
+  audienceCardTablet: { minHeight: 230 },
   audienceCardSand: { borderColor: '#e8dcc8', backgroundColor: '#faf6ef' },
   audienceSymbolWrap: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: '#d6e9dc' },
   audienceSymbolSand: { backgroundColor: '#f0e5d2' },
@@ -310,7 +325,9 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.78 },
   howSection: { gap: 11, padding: 18, borderRadius: 22, backgroundColor: '#eaf4ed' },
   steps: { gap: 9, marginTop: 2 },
-  stepCard: { padding: 15, borderRadius: 16, borderColor: '#d8e8dc', gap: 5 },
+  stepsTablet: { flexDirection: 'row', alignItems: 'stretch' },
+  stepCard: { padding: 15, borderRadius: 16, borderColor: '#d8e8dc', gap: 6 },
+  stepCardTablet: { flex: 1 },
   stepNumber: { color: '#a47c3d', fontSize: 12, fontWeight: '900', letterSpacing: 0.8 },
   stepTitle: { color: colors.greenDark, fontSize: 16, lineHeight: 22, fontWeight: '800' },
   closing: { gap: 9, padding: 22, borderRadius: 24, backgroundColor: colors.greenDark },

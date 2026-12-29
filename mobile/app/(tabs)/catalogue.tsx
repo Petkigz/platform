@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface, uiStyles } from '@/components/ui';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
@@ -151,7 +152,7 @@ export default function CatalogueScreen() {
           placeholderTextColor={colors.muted}
           autoCapitalize="none"
         />
-        <AppButton title="Search" onPress={submitSearch} />
+        <AppButton title="Search" icon="search-outline" onPress={submitSearch} />
       </View>
 
       <View style={styles.filters}>
@@ -181,7 +182,7 @@ export default function CatalogueScreen() {
       ) : null}
 
       {(audience !== 'all' || subject) ? (
-        <AppButton title="Clear filters" tone="quiet" onPress={() => { setAudience('all'); setSubject(''); }} />
+        <AppButton title="Clear filters" icon="close-circle-outline" tone="quiet" onPress={() => { setAudience('all'); setSubject(''); }} />
       ) : null}
 
       {!configured ? (
@@ -194,7 +195,7 @@ export default function CatalogueScreen() {
         <StateBlock
           title="The catalogue is unavailable"
           detail={error}
-          action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
+          action={<AppButton title="Try again" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
         />
       ) : null}
 
@@ -222,6 +223,7 @@ export default function CatalogueScreen() {
           {nextOffset < total ? (
             <AppButton
               title={loadingMore ? 'Loading…' : 'Load more courses'}
+              icon={loadingMore ? 'hourglass-outline' : 'add-circle-outline'}
               onPress={loadMore}
               disabled={loadingMore}
               tone="secondary"
@@ -253,6 +255,7 @@ function FilterChip({
       onPress={onPress}
       style={({ pressed }) => [styles.filterChip, selected ? styles.filterChipSelected : null, pressed ? styles.pressed : null]}
     >
+      {selected ? <Ionicons name="checkmark" size={14} color="#ffffff" accessibilityElementsHidden /> : null}
       <Text style={[styles.filterChipText, selected ? styles.filterChipTextSelected : null]}>{label}</Text>
     </Pressable>
   );
@@ -268,17 +271,27 @@ function CourseCard({ course, onPress }: { course: CatalogueCourse; onPress: () 
       onPress={onPress}
       style={({ pressed }) => [styles.courseCard, pressed ? styles.pressed : null]}
     >
-      <View style={styles.cardTopline}>
-        <Text style={styles.audience}>{AUDIENCE[course.audience] ?? course.audience}</Text>
-        <Text style={styles.language}>{version.language.toUpperCase()}</Text>
+      <View style={styles.cardHeading}>
+        <View style={styles.courseIconBadge}>
+          <Ionicons name="book-outline" size={22} color={colors.green} accessibilityElementsHidden />
+        </View>
+        <View style={styles.cardHeadingCopy}>
+          <View style={styles.cardTopline}>
+            <Text style={styles.audience}>{AUDIENCE[course.audience] ?? course.audience}</Text>
+            <Text style={styles.language}>{version.language.toUpperCase()}</Text>
+          </View>
+          <Text style={styles.courseTitle} numberOfLines={2}>
+            {course.title}
+          </Text>
+        </View>
       </View>
-      <Text style={styles.courseTitle} numberOfLines={2}>
-        {course.title}
-      </Text>
       {course.description?.trim() ? (
         <Text style={styles.description} numberOfLines={3}>{course.description.trim()}</Text>
       ) : null}
-      <Text style={styles.openLabel}>View course <Text accessibilityElementsHidden>›</Text></Text>
+      <View style={styles.openRow}>
+        <Text style={styles.openLabel}>View course</Text>
+        <Ionicons name="arrow-forward" size={16} color={colors.green} accessibilityElementsHidden />
+      </View>
     </Pressable>
   );
 }
@@ -288,7 +301,7 @@ function RefreshControlNote({ onRefresh }: { onRefresh: () => void }) {
   return (
     <Surface style={styles.refreshCard}>
       <Text style={styles.refreshText}>Update the catalogue list.</Text>
-      <AppButton title="Refresh" onPress={onRefresh} tone="quiet" />
+      <AppButton title="Refresh" icon="refresh-outline" onPress={onRefresh} tone="quiet" />
     </Surface>
   );
 }
@@ -299,7 +312,7 @@ const styles = StyleSheet.create({
   filterHeading: { color: colors.greenDark, fontSize: 13, fontWeight: '800' },
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   filterScroll: { flexDirection: 'row', gap: 8, paddingRight: 8 },
-  filterChip: { minHeight: 38, justifyContent: 'center', paddingHorizontal: 13, borderRadius: radii.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  filterChip: { minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 13, borderRadius: radii.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   filterChipSelected: { borderColor: colors.greenDark, backgroundColor: colors.greenDark },
   filterChipText: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
   filterChipTextSelected: { color: '#ffffff' },
@@ -318,20 +331,29 @@ const styles = StyleSheet.create({
   list: { gap: 12 },
   resultCount: { color: colors.muted, fontSize: 13, fontWeight: '600' },
   courseCard: {
-    padding: 17,
-    gap: 9,
+    padding: 18,
+    gap: 12,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
     borderRadius: radii.card,
     backgroundColor: colors.surface,
+    shadowColor: colors.greenDark,
+    shadowOpacity: 0.065,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 2,
   },
-  pressed: { opacity: 0.78 },
+  pressed: { opacity: 0.82, transform: [{ scale: 0.995 }] },
+  cardHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  courseIconBadge: { width: 46, height: 46, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.softGreen, borderWidth: 1, borderColor: colors.greenSoft },
+  cardHeadingCopy: { flex: 1, minWidth: 0, gap: 6 },
   cardTopline: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   audience: { color: colors.green, fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 },
   language: { color: colors.muted, fontSize: 12, fontWeight: '700' },
   courseTitle: { color: colors.greenDark, fontSize: 20, lineHeight: 27, fontWeight: '700', writingDirection: 'auto' },
   description: { color: colors.text, fontSize: 14, lineHeight: 21, writingDirection: 'auto' },
-  openLabel: { color: colors.green, fontWeight: '700', marginTop: 3 },
+  openRow: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 2 },
+  openLabel: { color: colors.green, fontWeight: '800', fontSize: 13 },
   inlineError: { color: colors.danger, lineHeight: 21 },
   refreshCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 },
   refreshText: { ...uiStyles.muted, fontSize: 12 },

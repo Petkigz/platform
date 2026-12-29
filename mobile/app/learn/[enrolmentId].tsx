@@ -262,7 +262,7 @@ export default function EnrolmentScreen() {
           <Surface>
             <Text style={styles.sectionHeading}>Continue on the website</Text>
             <Text style={styles.muted}>The full lesson player and additional study tools are available there. Your browser may ask you to sign in again.</Text>
-            <AppButton title="Open this course on the website" tone="secondary" onPress={openFullCourseOnWebsite} />
+            <AppButton title="Open this course on the website" icon="open-outline" tone="secondary" onPress={openFullCourseOnWebsite} />
             {websiteMessage ? <Text accessibilityRole="alert" style={styles.websiteError}>{websiteMessage}</Text> : null}
           </Surface>
         </>

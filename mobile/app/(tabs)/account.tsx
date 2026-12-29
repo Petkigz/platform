@@ -54,7 +54,7 @@ export default function AccountScreen() {
           <Text style={styles.eyebrow}>SIGNED IN</Text>
           <Text style={styles.identity}>{session.user.email ?? 'Account holder'}</Text>
           <Text style={styles.body}>Your native session is stored securely on this device. The website may ask you to sign in separately.</Text>
-          <AppButton title={busy ? 'Signing out…' : 'Sign out'} onPress={signOut} disabled={busy} tone="secondary" />
+          <AppButton title={busy ? 'Signing out…' : 'Sign out'} icon="log-out-outline" onPress={signOut} disabled={busy} tone="secondary" />
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
         </Surface>
       ) : null}
@@ -64,7 +64,7 @@ export default function AccountScreen() {
           <Text style={styles.eyebrow}>YOUR LEARNING ACCOUNT</Text>
           <Text style={styles.cardTitle}>Not signed in</Text>
           <Text style={styles.body}>Use your email or your child’s username and password to continue.</Text>
-          <AppButton title="Sign in" onPress={() => router.push({ pathname: '/sign-in', params: { next: '/account' } })} />
+          <AppButton title="Sign in" icon="log-in-outline" onPress={() => router.push({ pathname: '/sign-in', params: { next: '/account' } })} />
         </Surface>
       ) : null}
 
@@ -74,10 +74,10 @@ export default function AccountScreen() {
         <Text style={styles.eyebrow}>MORE ACCOUNT TOOLS</Text>
         <Text style={styles.cardTitle}>Continue on the website</Text>
         <Text style={styles.body}>Family management, account security, language and accessibility preferences, and certificates are available there. The website does not receive your native sign-in token.</Text>
-        <AppButton title="Account settings" tone="secondary" onPress={() => openSite('/account')} />
-        <AppButton title="Family and child learners" tone="secondary" onPress={() => openSite('/family')} />
-        <AppButton title="Certificates" tone="secondary" onPress={() => openSite('/certificates')} />
-        <AppButton title="Language and accessibility" tone="quiet" onPress={() => openSite('/account/accessibility')} />
+        <AppButton title="Account settings" icon="settings-outline" tone="secondary" onPress={() => openSite('/account')} />
+        <AppButton title="Family and child learners" icon="people-outline" tone="secondary" onPress={() => openSite('/family')} />
+        <AppButton title="Certificates" icon="ribbon-outline" tone="secondary" onPress={() => openSite('/certificates')} />
+        <AppButton title="Language and accessibility" icon="accessibility-outline" tone="quiet" onPress={() => openSite('/account/accessibility')} />
       </Surface>
     </AppScreen>
   );

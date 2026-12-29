@@ -325,14 +325,14 @@ export default function AssessmentScreen() {
         <StateBlock
           title="Assessments are turned off"
           detail="The learning service has disabled assessments. Your saved course remains available."
-          action={<AppButton title="Back to course" tone="secondary" onPress={() => router.replace({ pathname: '/learn/[enrolmentId]', params: { enrolmentId } })} />}
+          action={<AppButton title="Back to course" icon="arrow-back-outline" tone="secondary" onPress={() => router.replace({ pathname: '/learn/[enrolmentId]', params: { enrolmentId } })} />}
         />
       ) : null}
       {featureState === 'unavailable' && configured && ready && session && !loading && !data ? (
         <StateBlock
           title="Assessment availability could not be checked"
           detail="The app could not confirm whether assessments are enabled. No new attempt has been opened."
-          action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
+          action={<AppButton title="Try again" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
         />
       ) : null}
       {notFound ? <StateBlock title="Assessment not found" detail="This assessment is not available in the course version assigned to this learner." /> : null}
@@ -340,7 +340,7 @@ export default function AssessmentScreen() {
         <StateBlock
           title="Assessment unavailable"
           detail={error}
-          action={<AppButton title="Try again" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
+          action={<AppButton title="Try again" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
         />
       ) : null}
 
@@ -381,7 +381,7 @@ export default function AssessmentScreen() {
                 <StateBlock
                   title="Saved answers need to be checked"
                   detail="Your open attempt is safe, but its answer sheet could not be confirmed. Refresh before continuing."
-                  action={<AppButton title="Refresh assessment" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
+                  action={<AppButton title="Refresh assessment" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />}
                 />
               )}
             </>
@@ -396,7 +396,7 @@ export default function AssessmentScreen() {
             <Surface style={styles.startCard}>
               <Text style={styles.attemptTitle}>Ready for another attempt?</Text>
               <Text style={styles.body}>Starting creates a new attempt. Your earlier answers and results will stay in your record.</Text>
-              <AppButton title={busy ? 'Starting…' : 'Start another attempt'} onPress={startAnotherAttempt} disabled={busy} />
+              <AppButton title={busy ? 'Starting…' : 'Start another attempt'} icon={busy ? 'hourglass-outline' : 'refresh-outline'} onPress={startAnotherAttempt} disabled={busy} />
             </Surface>
           ) : null}
           {!data.activeAttempt && attemptsForThisEnrolment.length === 0 && usedAttempts > 0 ? (
@@ -414,7 +414,7 @@ export default function AssessmentScreen() {
                     <Text style={styles.resultStatus}>Awaiting teacher marking</Text>
                   </View>
                   <Text style={styles.muted}>Your answers have been submitted. The score will appear after marking is complete.</Text>
-                  <AppButton title="Check for marks" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />
+                  <AppButton title="Check for marks" icon="refresh-outline" tone="secondary" onPress={() => setRefreshKey((key) => key + 1)} />
                 </Surface>
               ))}
             </View>
@@ -479,7 +479,7 @@ function AttemptResultCard({
       ) : feedbackUnavailable ? (
         <View style={styles.feedbackSection}>
           <Text style={styles.muted}>Teacher feedback could not be loaded just now.</Text>
-          <AppButton title="Refresh results" tone="secondary" onPress={onRefresh} />
+          <AppButton title="Refresh results" icon="refresh-outline" tone="secondary" onPress={onRefresh} />
         </View>
       ) : feedback.length > 0 ? (
         <View style={styles.feedbackSection}>

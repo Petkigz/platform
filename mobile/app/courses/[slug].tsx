@@ -266,7 +266,7 @@ export default function CourseDetailScreen() {
       ) : null}
 
       {loading ? <StateBlock title="Loading course" detail="Course details are on their way." busy /> : null}
-      {error ? <StateBlock title="Course unavailable" detail={error} action={<AppButton title="Try again" tone="secondary" onPress={() => router.replace({ pathname: '/courses/[slug]', params: { slug } })} />} /> : null}
+      {error ? <StateBlock title="Course unavailable" detail={error} action={<AppButton title="Try again" icon="refresh-outline" tone="secondary" onPress={() => router.replace({ pathname: '/courses/[slug]', params: { slug } })} />} /> : null}
       {configured && !loading && !error && !course ? (
         <StateBlock title="Course not found" detail="This course is not currently available in the catalogue." />
       ) : null}
@@ -353,17 +353,19 @@ export default function CourseDetailScreen() {
             {!session && !offeringLoading ? (
               <AppButton
                 title={offering?.kind === 'paid' ? 'Sign in to continue' : 'Sign in to enrol'}
+                icon="log-in-outline"
                 onPress={() => router.push({ pathname: '/sign-in', params: { next: `/courses/${course.slug}` } })}
               />
             ) : null}
 
             {session && existingEnrolmentId ? (
-              <AppButton title="Continue learning" onPress={goToEnrolment} />
+              <AppButton title="Continue learning" icon="book-outline" onPress={goToEnrolment} />
             ) : null}
 
             {session && !existingEnrolmentId && offering?.kind === 'free' ? (
               <AppButton
                 title={enrolling ? 'Enrolling…' : 'Enrol for free'}
+                icon={enrolling ? 'hourglass-outline' : 'add-circle-outline'}
                 onPress={startFreeEnrolment}
                 disabled={enrolling || learnersLoading || offeringLoading || Boolean(learnerError)}
               />
@@ -374,7 +376,7 @@ export default function CourseDetailScreen() {
                 <Notice title="Paid course">
                   Payments open through the website. The mobile app will not take or save payment details, and your browser may ask you to sign in again.
                 </Notice>
-                <AppButton title="Continue to website checkout" onPress={openWebsiteCheckout} />
+                <AppButton title="Continue to website checkout" icon="card-outline" onPress={openWebsiteCheckout} />
               </>
             ) : null}
 
@@ -383,7 +385,7 @@ export default function CourseDetailScreen() {
                 <Notice title="Course access is included">
                   Your account has access, but a course enrolment is not linked yet. Check your learning page or contact support.
                 </Notice>
-                <AppButton title="Open learning on the website" tone="secondary" onPress={openWebsiteLearning} />
+                <AppButton title="Open learning on the website" icon="open-outline" tone="secondary" onPress={openWebsiteLearning} />
               </>
             ) : null}
 
@@ -401,7 +403,7 @@ export default function CourseDetailScreen() {
 
             {actionMessage ? <Text accessibilityRole="alert" style={styles.error}>{actionMessage}</Text> : null}
             {guardianReviewNeeded ? (
-              <AppButton title="Review family consent on the website" tone="secondary" onPress={openGuardianConsent} />
+              <AppButton title="Review family consent on the website" icon="shield-checkmark-outline" tone="secondary" onPress={openGuardianConsent} />
             ) : null}
             {session && !learnersLoading && hasSelfLearner && !selectedLearner ? (
               <Text style={styles.bodyMuted}>Choose a learner before enrolling.</Text>

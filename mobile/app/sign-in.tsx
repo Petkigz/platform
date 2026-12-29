@@ -113,6 +113,7 @@ export default function SignInScreen() {
         {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
         <AppButton
           title={busy ? 'Signing in…' : 'Sign in'}
+          icon={busy ? 'hourglass-outline' : 'log-in-outline'}
           onPress={submit}
           disabled={!configured || !ready || busy || !identifier.trim() || !password}
         />
@@ -123,8 +124,8 @@ export default function SignInScreen() {
         These secure flows continue on the website. A new account will not automatically sign in to this app; return here and sign in after setup.
       </Notice>
       <Surface style={styles.webActions}>
-        <AppButton title="Create an account" tone="secondary" onPress={() => openSite('/sign-up')} />
-        <AppButton title="Forgot password?" tone="quiet" onPress={() => openSite('/forgot-password')} />
+        <AppButton title="Create an account" icon="person-add-outline" tone="secondary" onPress={() => openSite('/sign-up')} />
+        <AppButton title="Forgot password?" icon="key-outline" tone="quiet" onPress={() => openSite('/forgot-password')} />
         {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
       </Surface>
     </AppScreen>

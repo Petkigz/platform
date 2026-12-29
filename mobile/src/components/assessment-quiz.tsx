@@ -247,6 +247,7 @@ export function AssessmentQuiz({
         {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
         <AppButton
           title={busy ? 'Submitting…' : 'Submit assessment'}
+          icon={busy ? 'hourglass-outline' : 'checkmark-circle-outline'}
           onPress={submit}
           disabled={busy || answeredCount !== questions.length}
         />

@@ -3,6 +3,9 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SITE_URL": "https://platform-petkigz.vercel.app"
+      },
       "android": {
         "buildType": "apk"
       },
@@ -13,6 +16,9 @@
     "preview": {
       "distribution": "internal",
       "uploadSourceMaps": true,
+      "env": {
+        "EXPO_PUBLIC_SITE_URL": "https://platform-petkigz.vercel.app"
+      },
       "android": {
         "buildType": "apk",
         "uploadDebugSymbols": true
