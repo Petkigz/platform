@@ -7,7 +7,7 @@ import { AppScreen, BrandHeader, Notice, PageIntro, StateBlock } from '@/compone
 import { fetchMyEnrolments, related, type NativeEnrolmentSummary } from '@/lib/learning-data';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 const STATUS: Record<string, string> = {
   active: 'In progress',
@@ -18,6 +18,8 @@ const STATUS: Record<string, string> = {
 };
 
 export default function LearningScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { client, configured, ready, session } = useSession();
   const [enrolments, setEnrolments] = useState<NativeEnrolmentSummary[]>([]);
@@ -138,7 +140,8 @@ export default function LearningScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   list: { gap: 12 },
   courseCard: {
     padding: 17,
@@ -146,7 +149,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
     borderRadius: radii.card,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   pressed: { opacity: 0.78 },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
@@ -157,4 +160,5 @@ const styles = StyleSheet.create({
   version: { color: colors.muted, fontSize: 13 },
   link: { color: colors.green, fontSize: 14, fontWeight: '700', marginTop: 3 },
   retry: { color: colors.green, fontWeight: '700', fontSize: 15, paddingVertical: 8 },
-});
+  });
+}

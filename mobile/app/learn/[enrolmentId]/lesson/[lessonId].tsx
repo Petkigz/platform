@@ -14,9 +14,11 @@ import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settin
 import { openWebsitePath } from '@/lib/native-links';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 export default function LessonScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ enrolmentId: string; lessonId: string }>();
   const enrolmentId = Array.isArray(params.enrolmentId) ? params.enrolmentId[0] ?? '' : params.enrolmentId;
   const lessonId = Array.isArray(params.lessonId) ? params.lessonId[0] ?? '' : params.lessonId;
@@ -324,7 +326,8 @@ function safeHttpsUrl(value: string | null): string | null {
   }
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   courseName: { color: colors.muted, fontSize: 13, fontWeight: '700', writingDirection: 'auto' },
   location: { color: colors.green, fontSize: 12, fontWeight: '700' },
   progressHeading: { color: colors.greenDark, fontSize: 16, fontWeight: '700' },
@@ -336,7 +339,7 @@ const styles = StyleSheet.create({
   muted: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
   navigation: { flexDirection: 'row', justifyContent: 'space-between', gap: 10 },
-  navButton: { flex: 1, minHeight: 64, padding: 12, borderRadius: radii.control, borderColor: colors.border, borderWidth: 1, backgroundColor: '#ffffff', gap: 4 },
+  navButton: { flex: 1, minHeight: 64, padding: 12, borderRadius: radii.control, borderColor: colors.border, borderWidth: 1, backgroundColor: colors.surface, gap: 4 },
   navNext: { alignItems: 'flex-end' },
   navSpacer: { flex: 1 },
   navLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
@@ -344,4 +347,5 @@ const styles = StyleSheet.create({
   navLabel: { color: colors.muted, fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
   navTitle: { color: colors.green, fontSize: 14, lineHeight: 19, fontWeight: '700', writingDirection: 'auto' },
   returnLink: { color: colors.green, paddingVertical: 10, fontWeight: '700' },
-});
+  });
+}

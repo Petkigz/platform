@@ -260,9 +260,9 @@ export async function fetchManualAssessmentFeedback(
   const feedback: NativeManualAssessmentFeedback[] = [];
   for (const row of data ?? []) {
     if (!isRecord(row) || typeof row.grading_feedback !== 'string' || !row.grading_feedback.trim()) continue;
-    const rawQuestion = Array.isArray(row.assessment_questions)
-      ? row.assessment_questions[0]
-      : row.assessment_questions;
+    // This foreign-key relationship is one question per response; PostgREST
+    // returns the joined row as one object, not a collection.
+    const rawQuestion = row.assessment_questions;
     if (!isRecord(rawQuestion) || rawQuestion.grading_method !== 'manual') continue;
     const content = isRecord(rawQuestion.content) ? rawQuestion.content : {};
     const promptValue = content.prompt ?? content.text ?? content.question;

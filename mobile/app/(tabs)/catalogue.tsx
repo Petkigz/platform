@@ -3,10 +3,10 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
-import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface, uiStyles } from '@/components/ui';
+import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 import {
   displayVersion,
   disciplines,
@@ -23,6 +23,8 @@ const AUDIENCE: Record<string, string> = {
 };
 
 export default function CatalogueScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const params = useLocalSearchParams<{ audience?: string | string[]; subject?: string | string[] }>();
   const { client, configured, ready } = useSession();
@@ -248,6 +250,8 @@ function FilterChip({
   selected: boolean;
   onPress: () => void;
 }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -255,13 +259,15 @@ function FilterChip({
       onPress={onPress}
       style={({ pressed }) => [styles.filterChip, selected ? styles.filterChipSelected : null, pressed ? styles.pressed : null]}
     >
-      {selected ? <Ionicons name="checkmark" size={14} color="#ffffff" accessibilityElementsHidden /> : null}
+      {selected ? <Ionicons name="checkmark" size={14} color={colors.buttonText} accessibilityElementsHidden /> : null}
       <Text style={[styles.filterChipText, selected ? styles.filterChipTextSelected : null]}>{label}</Text>
     </Pressable>
   );
 }
 
 function CourseCard({ course, onPress }: { course: CatalogueCourse; onPress: () => void }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const version = displayVersion(course);
   if (!version) return null;
   return (
@@ -297,6 +303,8 @@ function CourseCard({ course, onPress }: { course: CatalogueCourse; onPress: () 
 }
 
 function RefreshControlNote({ onRefresh }: { onRefresh: () => void }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   // Keep an explicit refresh control available to screen-reader and switch users.
   return (
     <Surface style={styles.refreshCard}>
@@ -306,16 +314,17 @@ function RefreshControlNote({ onRefresh }: { onRefresh: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   searchRow: { flexDirection: 'row', gap: 9, alignItems: 'stretch' },
   filters: { gap: 8 },
   filterHeading: { color: colors.greenDark, fontSize: 13, fontWeight: '800' },
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   filterScroll: { flexDirection: 'row', gap: 8, paddingRight: 8 },
   filterChip: { minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 13, borderRadius: radii.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  filterChipSelected: { borderColor: colors.greenDark, backgroundColor: colors.greenDark },
+  filterChipSelected: { borderColor: colors.green, backgroundColor: colors.green },
   filterChipText: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
-  filterChipTextSelected: { color: '#ffffff' },
+  filterChipTextSelected: { color: colors.buttonText },
   searchInput: {
     flex: 1,
     minWidth: 0,
@@ -356,5 +365,6 @@ const styles = StyleSheet.create({
   openLabel: { color: colors.green, fontWeight: '800', fontSize: 13 },
   inlineError: { color: colors.danger, lineHeight: 21 },
   refreshCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 },
-  refreshText: { ...uiStyles.muted, fontSize: 12 },
-});
+  refreshText: { color: colors.muted, fontSize: 12, lineHeight: 18 },
+  });
+}

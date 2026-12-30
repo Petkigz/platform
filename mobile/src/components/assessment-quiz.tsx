@@ -14,7 +14,7 @@ import {
   type NativeAssessmentAttempt,
   type NativeQuestion,
 } from '@/lib/assessment-data';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 export function AssessmentQuiz({
   client,
@@ -29,6 +29,8 @@ export function AssessmentQuiz({
   initialAnswers: Record<string, unknown>;
   onSubmitted: (attempt: NativeAssessmentAttempt) => void;
 }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const [answers, setAnswers] = useState<Record<string, unknown>>(initialAnswers);
   const [savedAnswers, setSavedAnswers] = useState<Record<string, unknown>>(initialAnswers);
   const [savingQuestions, setSavingQuestions] = useState<Set<string>>(new Set());
@@ -256,7 +258,8 @@ export function AssessmentQuiz({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   quiz: { gap: 13 },
   questionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   questionNumber: { color: colors.green, fontSize: 12, fontWeight: '800', letterSpacing: 0.7, textTransform: 'uppercase' },
@@ -303,4 +306,5 @@ const styles = StyleSheet.create({
   submitBlock: { gap: 10, paddingTop: 4 },
   answerCount: { color: colors.muted, fontSize: 13, fontWeight: '700' },
   error: { color: colors.danger, fontSize: 14, lineHeight: 21 },
-});
+  });
+}

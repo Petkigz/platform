@@ -12,11 +12,13 @@ import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settin
 import { openWebsitePath } from '@/lib/native-links';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
-import { colors } from '@/theme';
+import { type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 type ProgressState = 'completed' | 'in_progress' | 'skipped' | 'not_started';
 
 export default function EnrolmentScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ enrolmentId: string }>();
   const enrolmentId = Array.isArray(params.enrolmentId) ? params.enrolmentId[0] ?? '' : params.enrolmentId;
   const router = useRouter();
@@ -278,11 +280,12 @@ function stateLabel(state: ProgressState | undefined): string {
   return 'Not started';
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   sectionTitle: { color: colors.greenDark, fontSize: 17, lineHeight: 24, fontWeight: '700' },
   sectionHeading: { color: colors.greenDark, fontSize: 21, lineHeight: 28, fontWeight: '700' },
   assessmentSection: { gap: 11 },
-  assessmentCard: { padding: 16, gap: 8, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, borderRadius: 16, backgroundColor: '#ffffff' },
+  assessmentCard: { padding: 16, gap: 8, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, borderRadius: 16, backgroundColor: colors.surface },
   assessmentType: { color: colors.green, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   assessmentTitle: { color: colors.text, fontSize: 17, lineHeight: 24, fontWeight: '700', writingDirection: 'auto' },
   assessmentInstructions: { color: colors.muted, fontSize: 14, lineHeight: 20, writingDirection: 'auto' },
@@ -300,4 +303,5 @@ const styles = StyleSheet.create({
   retry: { color: colors.green, fontWeight: '700', fontSize: 15, paddingVertical: 8 },
   returnLink: { color: colors.green, fontWeight: '700', paddingVertical: 10 },
   websiteError: { color: colors.danger, fontSize: 13, lineHeight: 19 },
-});
+  });
+}

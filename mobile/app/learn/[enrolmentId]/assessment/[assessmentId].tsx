@@ -23,7 +23,7 @@ import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
-import { colors } from '@/theme';
+import { type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 type AssessmentView = {
   enrolment: NativeEnrolment;
@@ -40,6 +40,8 @@ type AssessmentView = {
 };
 
 export default function AssessmentScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ enrolmentId: string; assessmentId: string }>();
   const enrolmentId = Array.isArray(params.enrolmentId) ? params.enrolmentId[0] ?? '' : params.enrolmentId;
   const assessmentId = Array.isArray(params.assessmentId) ? params.assessmentId[0] ?? '' : params.assessmentId;
@@ -462,6 +464,8 @@ function AttemptResultCard({
   feedbackUnavailable: boolean;
   onRefresh: () => void;
 }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <Surface>
       <View style={styles.resultTopline}>
@@ -501,10 +505,11 @@ function AttemptResultCard({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   courseName: { color: colors.muted, fontSize: 13, fontWeight: '700', writingDirection: 'auto' },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  badge: { overflow: 'hidden', color: '#ffffff', backgroundColor: colors.green, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, fontSize: 12, fontWeight: '800' },
+  badge: { overflow: 'hidden', color: colors.buttonText, backgroundColor: colors.green, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, fontSize: 12, fontWeight: '800' },
   badgeNeutral: { overflow: 'hidden', color: colors.greenDark, backgroundColor: colors.softGreen, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, fontSize: 12, fontWeight: '700' },
   attemptCard: { gap: 7 },
   startCard: { gap: 9 },
@@ -525,4 +530,5 @@ const styles = StyleSheet.create({
   error: { color: colors.danger, fontSize: 14, lineHeight: 21 },
   backButton: { minHeight: 48, justifyContent: 'center', alignItems: 'center' },
   backText: { color: colors.green, fontWeight: '700', paddingVertical: 10 },
-});
+  });
+}

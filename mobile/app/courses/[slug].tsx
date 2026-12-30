@@ -25,7 +25,7 @@ import { openWebsitePath } from '@/lib/native-links';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { fetchCourseBySlug, type NativeCourse } from '@/lib/learning-data';
 import { useSession } from '@/providers/session-provider';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 const AUDIENCE: Record<string, string> = {
   child: 'Young learners',
@@ -40,6 +40,8 @@ const DIFFICULTY: Record<string, string> = {
 };
 
 export default function CourseDetailScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ slug: string }>();
   const slug = Array.isArray(params.slug) ? params.slug[0] ?? '' : params.slug;
   const router = useRouter();
@@ -439,6 +441,8 @@ export default function CourseDetailScreen() {
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.stat}>
       <Text style={styles.statValue}>{value}</Text>
@@ -465,15 +469,16 @@ function priceLabel(offering: NativeOffering | null, loading: boolean): string {
   return 'CHECK LATER';
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
-  badge: { overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: radii.pill, color: colors.greenDark, backgroundColor: '#e4efe8', fontSize: 12, fontWeight: '800' },
-  badgeNeutral: { overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: radii.pill, color: colors.muted, backgroundColor: '#ffffff', borderWidth: 1, borderColor: colors.border, fontSize: 12, fontWeight: '700' },
+  badge: { overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: radii.pill, color: colors.greenDark, backgroundColor: colors.greenSoft, fontSize: 12, fontWeight: '800' },
+  badgeNeutral: { overflow: 'hidden', paddingHorizontal: 11, paddingVertical: 7, borderRadius: radii.pill, color: colors.muted, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, fontSize: 12, fontWeight: '700' },
   stats: { flexDirection: 'row', gap: 9 },
-  stat: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 13, borderWidth: 1, borderColor: colors.border, borderRadius: 15, backgroundColor: '#ffffff' },
+  stat: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 13, borderWidth: 1, borderColor: colors.border, borderRadius: 15, backgroundColor: colors.surface },
   statValue: { color: colors.greenDark, fontSize: 19, fontWeight: '900' },
   statLabel: { color: colors.muted, fontSize: 11, fontWeight: '700', textAlign: 'center' },
-  actionCard: { padding: 18, borderRadius: 22, gap: 13, shadowColor: '#124b30', shadowOpacity: 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 7 }, elevation: 2 },
+  actionCard: { padding: 18, borderRadius: 22, gap: 13, shadowColor: colors.greenDark, shadowOpacity: 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 7 }, elevation: 2 },
   actionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   actionCopy: { flex: 1, gap: 4 },
   eyebrow: { color: colors.green, fontSize: 11, fontWeight: '800', letterSpacing: 1.1 },
@@ -482,12 +487,12 @@ const styles = StyleSheet.create({
   learnerPicker: { gap: 8 },
   pickerLabel: { color: colors.text, fontSize: 13, fontWeight: '800' },
   learnerChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  learnerChoice: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.border, borderRadius: radii.pill, backgroundColor: '#ffffff' },
-  learnerChoiceSelected: { borderColor: colors.greenDark, backgroundColor: colors.greenDark },
+  learnerChoice: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.border, borderRadius: radii.pill, backgroundColor: colors.surface },
+  learnerChoiceSelected: { borderColor: colors.green, backgroundColor: colors.green },
   learnerName: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
-  learnerNameSelected: { color: '#ffffff' },
+  learnerNameSelected: { color: colors.buttonText },
   learnerAge: { color: colors.muted, fontSize: 11 },
-  learnerAgeSelected: { color: '#dcebe1' },
+  learnerAgeSelected: { color: colors.buttonText },
   error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
   outlineSection: { gap: 12 },
   sectionHeading: { color: colors.greenDark, fontSize: 22, lineHeight: 28, fontWeight: '800' },
@@ -499,4 +504,5 @@ const styles = StyleSheet.create({
   body: { color: colors.text, fontSize: 14, lineHeight: 21 },
   bodyMuted: { color: colors.muted, fontSize: 13, lineHeight: 20 },
   pressed: { opacity: 0.78 },
-});
+  });
+}

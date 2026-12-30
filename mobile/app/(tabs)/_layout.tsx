@@ -2,9 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors } from '@/theme';
+import { useSystemTheme } from '@/theme';
 
 export default function TabLayout() {
+  const { colors, fontScale } = useSystemTheme();
   const insets = useSafeAreaInsets();
   const bottomInset = Math.max(insets.bottom, 8);
 
@@ -14,10 +15,10 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', marginBottom: 2 },
+        tabBarLabelStyle: { fontSize: Math.round(11 * fontScale), fontWeight: '700', marginBottom: 2 },
         tabBarItemStyle: { paddingTop: 3 },
         tabBarStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: colors.surface,
           borderTopColor: colors.border,
           height: 62 + bottomInset,
           paddingTop: 6,

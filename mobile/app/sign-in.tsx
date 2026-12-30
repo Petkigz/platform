@@ -4,13 +4,15 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 
 import { safeNextPath } from '@ayahspring/learning-core/auth';
 import { signInAddress } from '@ayahspring/learning-core/child-login';
-import { openWebsitePath } from '@/lib/native-links';
+import { isE164Phone } from '@/lib/native-auth';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { AppScreen, AppButton, BrandHeader, Notice, PageIntro, Surface } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 export default function SignInScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const params = useLocalSearchParams<{ next?: string | string[] }>();
   const { client, configured, ready, session } = useSession();
@@ -19,7 +21,6 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
 
   useObserveInteractive(!configured || (ready && !session));
 
@@ -27,24 +28,18 @@ export default function SignInScreen() {
     if (ready && session) router.replace(next as Href);
   }, [next, ready, router, session]);
 
-  async function openSite(path: string) {
-    setWebsiteMessage(null);
-    const result = await openWebsitePath(path);
-    if (result === 'not_configured') {
-      setWebsiteMessage('Website sign-up and password recovery are not connected in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setWebsiteMessage('The website could not be opened on this device. Try again or open it in your browser.');
-    }
-  }
-
   async function submit() {
     if (!client || busy) return;
     Keyboard.dismiss();
     setBusy(true);
     setError(null);
     try {
+      const entered = identifier.trim();
+      const signInInput = isE164Phone(entered)
+        ? { phone: entered }
+        : { email: signInAddress(entered) };
       const { error: signInError } = await client.auth.signInWithPassword({
-        email: signInAddress(identifier),
+        ...signInInput,
         password,
       });
       if (signInError) {
@@ -66,7 +61,7 @@ export default function SignInScreen() {
       <PageIntro
         eyebrow="Sign in"
         title="Continue learning"
-        detail="Use your email or a child username with the password set by your guardian."
+        detail="Use your email, a child username, or an international phone number with your password."
       />
 
       {!configured ? (
@@ -89,7 +84,7 @@ export default function SignInScreen() {
             value={identifier}
             onChangeText={setIdentifier}
             style={styles.input}
-            placeholder="name@example.com or username"
+            placeholder="name@example.com, username, or +256…"
             placeholderTextColor={colors.muted}
           />
         </View>
@@ -120,19 +115,19 @@ export default function SignInScreen() {
         <Text style={styles.footnote}>A child username is turned into a sign-in address locally; it is not checked until sign-in.</Text>
       </Surface>
 
-      <Notice title="Create an account or reset a password">
-        These secure flows continue on the website. A new account will not automatically sign in to this app; return here and sign in after setup.
+      <Notice title="Need an account or a new password?">
+        Sign-up, password recovery, and policy agreement are handled in AyahSpring. Email confirmation links can return you to this app.
       </Notice>
       <Surface style={styles.webActions}>
-        <AppButton title="Create an account" icon="person-add-outline" tone="secondary" onPress={() => openSite('/sign-up')} />
-        <AppButton title="Forgot password?" icon="key-outline" tone="quiet" onPress={() => openSite('/forgot-password')} />
-        {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
+        <AppButton title="Create an account" icon="person-add-outline" tone="secondary" onPress={() => router.push('/sign-up')} />
+        <AppButton title="Forgot password?" icon="key-outline" tone="quiet" onPress={() => router.push('/forgot-password')} />
       </Surface>
     </AppScreen>
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   webActions: { gap: 9 },
   field: { gap: 7 },
   label: { color: colors.text, fontSize: 14, fontWeight: '700' },
@@ -143,9 +138,10 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.control,
     color: colors.text,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     fontSize: 16,
   },
   error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
   footnote: { color: colors.muted, fontSize: 12, lineHeight: 18 },
-});
+  });
+}

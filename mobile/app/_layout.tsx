@@ -5,21 +5,31 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { AUTH_CALLBACK_SENSITIVE_PARAMS } from '@/lib/native-auth';
 import { SessionProvider } from '@/providers/session-provider';
-import { colors } from '@/theme';
+import { ThemeProvider, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 Observe.configure({
-  dispatchInDebug: true,
   integrations: {
     'expo-router': {
       // Route/query values can identify learners or contain a sign-in destination.
       // Keep them out of Observe while retaining route-pattern navigation metrics.
-      filteredParams: ['slug', 'enrolmentId', 'assessmentId', 'lessonId', 'next'],
+      filteredParams: [
+        'slug',
+        'enrolmentId',
+        'assessmentId',
+        'lessonId',
+        'number',
+        'next',
+        ...AUTH_CALLBACK_SENSITIVE_PARAMS,
+      ],
     },
   },
 });
 
 function ObserveErrorFallback({ resetError }: Pick<AppMetricsErrorBoundaryFallbackProps, 'resetError'>) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.errorFallback}>
       <Text style={styles.errorTitle}>AyahSpring couldn’t open</Text>
@@ -37,21 +47,41 @@ function ObserveErrorFallback({ resetError }: Pick<AppMetricsErrorBoundaryFallba
 
 export default function RootLayout() {
   return (
+    <ThemeProvider>
+      <RootNavigator />
+    </ThemeProvider>
+  );
+}
+
+function RootNavigator() {
+  const { colors, mode, reduceMotion, fontScale } = useSystemTheme();
+  return (
     <ObserveRoot errorBoundaryFallback={({ resetError }) => <ObserveErrorFallback resetError={resetError} />}>
       <SessionProvider>
-        <StatusBar style="dark" />
+        <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: colors.canvas },
             headerTintColor: colors.greenDark,
-            headerTitleStyle: { color: colors.greenDark, fontWeight: '700' },
+            headerTitleStyle: { color: colors.greenDark, fontWeight: '700', fontSize: Math.round(17 * fontScale) },
             headerShadowVisible: false,
             contentStyle: { backgroundColor: colors.canvas },
+            animation: reduceMotion ? 'none' : 'default',
           }}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
+          <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
+          <Stack.Screen name="forgot-password" options={{ title: 'Reset password' }} />
+          <Stack.Screen name="reset-password" options={{ title: 'Choose a new password' }} />
+          <Stack.Screen name="auth/confirm" options={{ title: 'Confirm account' }} />
+          <Stack.Screen name="certificates/index" options={{ title: 'Certificates' }} />
+          <Stack.Screen name="family" options={{ title: 'Family' }} />
+          <Stack.Screen name="verify/index" options={{ title: 'Verify a certificate' }} />
+          <Stack.Screen name="verify/[number]" options={{ title: 'Certificate status' }} />
+          <Stack.Screen name="policies/index" options={{ title: 'Policies' }} />
+          <Stack.Screen name="policies/[slug]" options={{ title: 'Policy document' }} />
           <Stack.Screen name="courses/[slug]" options={{ title: 'Course' }} />
           <Stack.Screen name="learn/[enrolmentId]" options={{ title: 'Course outline' }} />
           <Stack.Screen name="learn/[enrolmentId]/assessment/[assessmentId]" options={{ title: 'Assessment' }} />
@@ -62,7 +92,8 @@ export default function RootLayout() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   errorFallback: {
     flex: 1,
     justifyContent: 'center',
@@ -82,5 +113,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.green,
   },
   retryPressed: { opacity: 0.8 },
-  retryLabel: { color: '#ffffff', fontWeight: '800', fontSize: 15 },
-});
+  retryLabel: { color: colors.buttonText, fontWeight: '800', fontSize: 15 },
+  });
+}

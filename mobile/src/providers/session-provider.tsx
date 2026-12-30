@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import type { Session } from '@supabase/supabase-js';
 
+import { recordPendingSignupAgreement } from '@/lib/record-policy-agreement';
 import { createNativeSupabaseClient, type NativeSupabase } from '@/lib/supabase';
 
 type SessionContextValue = {
@@ -16,6 +17,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
   const client = useMemo(() => createNativeSupabaseClient(), []);
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(client === null);
+  const agreementSyncing = useRef(new Set<string>());
 
   useEffect(() => {
     if (!client) {
@@ -24,10 +26,21 @@ export function SessionProvider({ children }: PropsWithChildren) {
     }
 
     let mounted = true;
+    function syncAgreement(userId: string) {
+      if (!client || agreementSyncing.current.has(userId)) return;
+      agreementSyncing.current.add(userId);
+      // Defer the RPC until after Supabase finishes notifying auth listeners.
+      void Promise.resolve()
+        .then(() => recordPendingSignupAgreement(client, userId))
+        .catch(() => 'unconfirmed' as const)
+        .finally(() => agreementSyncing.current.delete(userId));
+    }
+
     const { data: { subscription } } = client.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return;
       setSession(nextSession);
       setReady(true);
+      if (nextSession) syncAgreement(nextSession.user.id);
     });
 
     return () => {

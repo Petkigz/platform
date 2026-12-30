@@ -10,7 +10,7 @@ import {
 import { AppButton, AppScreen, BrandHeader, Notice, Surface } from '@/components/ui';
 import { useSession } from '@/providers/session-provider';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
-import { colors, radii } from '@/theme';
+import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
 const ASSURANCES = [
   {
@@ -46,6 +46,8 @@ const STEPS = [
 ] as const;
 
 export default function HomeScreen() {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { client, configured, ready, session } = useSession();
   const { width } = useWindowDimensions();
@@ -244,6 +246,8 @@ function AudienceCard({
   isTablet: boolean;
   onPress: () => void;
 }) {
+  const { colors } = useSystemTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -266,7 +270,8 @@ function AudienceCard({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   screenContent: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 36, gap: 22 },
   hero: {
     minHeight: 380,
@@ -286,10 +291,10 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   motif: { position: 'absolute', top: -55, right: -35, width: 230, height: 230, alignItems: 'center', justifyContent: 'center' },
-  motifOuter: { position: 'absolute', width: 220, height: 220, borderRadius: 110, borderWidth: 1, borderColor: 'rgba(18,75,48,0.12)' },
-  motifMiddle: { position: 'absolute', width: 160, height: 160, borderRadius: 80, borderWidth: 1, borderColor: 'rgba(18,75,48,0.18)' },
-  motifStar: { width: 112, height: 112, borderRadius: 30, backgroundColor: 'rgba(11,107,58,0.13)', transform: [{ rotate: '45deg' }] },
-  motifCentre: { position: 'absolute', width: 22, height: 22, borderRadius: 11, backgroundColor: '#d4e8c5' },
+  motifOuter: { position: 'absolute', width: 220, height: 220, borderRadius: 110, borderWidth: 1, borderColor: colors.borderSoft },
+  motifMiddle: { position: 'absolute', width: 160, height: 160, borderRadius: 80, borderWidth: 1, borderColor: colors.border },
+  motifStar: { width: 112, height: 112, borderRadius: 30, backgroundColor: colors.greenSoft, transform: [{ rotate: '45deg' }] },
+  motifCentre: { position: 'absolute', width: 22, height: 22, borderRadius: 11, backgroundColor: colors.greenDeep },
   eyebrow: { color: colors.green, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
   heroTitle: { maxWidth: 460, color: colors.greenDark, fontFamily: 'serif', fontSize: 38, lineHeight: 44, fontWeight: '600', letterSpacing: -0.6 },
   heroBody: { color: colors.text, fontSize: 15, lineHeight: 23 },
@@ -314,24 +319,25 @@ const styles = StyleSheet.create({
   subjectChipText: { color: colors.greenDark, fontSize: 13, fontWeight: '700' },
   audienceCards: { gap: 11 },
   audienceCardsTablet: { flexDirection: 'row' },
-  audienceCard: { flex: 1, gap: 10, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: '#d3e5d9', backgroundColor: '#eaf4ed' },
+  audienceCard: { flex: 1, gap: 10, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: colors.borderSoft, backgroundColor: colors.surfaceAlt },
   audienceCardTablet: { minHeight: 230 },
-  audienceCardSand: { borderColor: '#e8dcc8', backgroundColor: '#faf6ef' },
-  audienceSymbolWrap: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: '#d6e9dc' },
-  audienceSymbolSand: { backgroundColor: '#f0e5d2' },
+  audienceCardSand: { borderColor: colors.border, backgroundColor: colors.surface },
+  audienceSymbolWrap: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.greenSoft },
+  audienceSymbolSand: { backgroundColor: colors.warningBackground },
   audienceSymbol: { color: colors.greenDark, fontSize: 21, fontWeight: '800' },
   audienceTitle: { color: colors.greenDark, fontSize: 18, fontWeight: '800' },
   audienceAction: { marginTop: 2, color: colors.green, fontSize: 13, fontWeight: '800' },
   pressed: { opacity: 0.78 },
-  howSection: { gap: 11, padding: 18, borderRadius: 22, backgroundColor: '#eaf4ed' },
+  howSection: { gap: 11, padding: 18, borderRadius: 22, backgroundColor: colors.surfaceAlt },
   steps: { gap: 9, marginTop: 2 },
   stepsTablet: { flexDirection: 'row', alignItems: 'stretch' },
-  stepCard: { padding: 15, borderRadius: 16, borderColor: '#d8e8dc', gap: 6 },
+  stepCard: { padding: 15, borderRadius: 16, borderColor: colors.borderSoft, gap: 6 },
   stepCardTablet: { flex: 1 },
-  stepNumber: { color: '#a47c3d', fontSize: 12, fontWeight: '900', letterSpacing: 0.8 },
+  stepNumber: { color: colors.gold, fontSize: 12, fontWeight: '900', letterSpacing: 0.8 },
   stepTitle: { color: colors.greenDark, fontSize: 16, lineHeight: 22, fontWeight: '800' },
-  closing: { gap: 9, padding: 22, borderRadius: 24, backgroundColor: colors.greenDark },
-  closingEyebrow: { color: '#c6decf', fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
-  closingTitle: { color: '#ffffff', fontSize: 26, lineHeight: 31, fontWeight: '800' },
-  closingBody: { color: '#e3eee7', fontSize: 14, lineHeight: 22 },
-});
+  closing: { gap: 9, padding: 22, borderRadius: 24, backgroundColor: colors.green },
+  closingEyebrow: { color: colors.buttonText, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
+  closingTitle: { color: colors.buttonText, fontSize: 26, lineHeight: 31, fontWeight: '800' },
+  closingBody: { color: colors.buttonText, fontSize: 14, lineHeight: 22 },
+  });
+}
