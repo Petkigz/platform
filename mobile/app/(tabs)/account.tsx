@@ -4,8 +4,8 @@ import { useRouter, type Href } from 'expo-router';
 
 import { AppButton, AppScreen, BrandHeader, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { DEFAULT_NATIVE_PREFERENCES, type NativeAccessibilityPreferences } from '@/lib/native-preferences';
-import { openWebsitePath } from '@/lib/native-links';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
+import { inAppPlatformHref } from '@/lib/platform-route';
 import { useSession } from '@/providers/session-provider';
 import { type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
@@ -18,7 +18,6 @@ export default function AccountScreen() {
   const { client, configured, ready, session } = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [preferenceBusy, setPreferenceBusy] = useState(false);
   const [preferenceMessage, setPreferenceMessage] = useState<string | null>(null);
   const [preferenceWarning, setPreferenceWarning] = useState(false);
@@ -34,14 +33,8 @@ export default function AccountScreen() {
     setBusy(false);
   }
 
-  async function openSite(path: string) {
-    setWebsiteMessage(null);
-    const result = await openWebsitePath(path);
-    if (result === 'not_configured') {
-      setWebsiteMessage('Website links are not connected in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setWebsiteMessage('The website could not be opened on this device. Try again or open it in your browser.');
-    }
+  function openSite(path: string) {
+    router.push(inAppPlatformHref(path));
   }
 
   async function updatePreference<K extends keyof NativeAccessibilityPreferences>(key: K, value: NativeAccessibilityPreferences[K]) {
@@ -86,7 +79,7 @@ export default function AccountScreen() {
         <Surface style={styles.card}>
           <Text style={styles.eyebrow}>SIGNED IN</Text>
           <Text style={styles.identity}>{session.user.email ?? session.user.phone ?? 'Account holder'}</Text>
-          <Text style={styles.body}>Your native session is stored securely on this device. The website may ask you to sign in separately.</Text>
+          <Text style={styles.body}>Your session is stored securely on this device and shared with AyahSpring’s in-app full platform screen.</Text>
           <AppButton title={busy ? 'Signing out…' : 'Sign out'} icon="log-out-outline" onPress={signOut} disabled={busy} tone="secondary" />
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
         </Surface>
@@ -153,15 +146,15 @@ export default function AccountScreen() {
         ) : null}
       </Surface>
 
-      {websiteMessage ? <Notice title="Website link unavailable" tone="warning">{websiteMessage}</Notice> : null}
-
       <Surface style={styles.card}>
         <Text style={styles.eyebrow}>MORE ACCOUNT TOOLS</Text>
-        <Text style={styles.cardTitle}>More account tools</Text>
-        <Text style={styles.body}>Account security and language preferences are still on the website. Your native sign-in token is never sent there.</Text>
-        <AppButton title="Certificates" icon="ribbon-outline" tone="secondary" onPress={() => router.push('/certificates')} />
+        <Text style={styles.cardTitle}>Your account and platform</Text>
+        <Text style={styles.body}>Account security, language, orders, subscriptions, teaching, support, and the rest of the platform open in-app and use this sign-in.</Text>
         <AppButton title="Account settings" icon="settings-outline" tone="secondary" onPress={() => openSite('/account')} />
+        <AppButton title="Language preferences" icon="language-outline" tone="secondary" onPress={() => openSite('/language')} />
+        <AppButton title="Certificates" icon="ribbon-outline" tone="secondary" onPress={() => router.push('/certificates')} />
         <AppButton title="Family and child learners" icon="people-outline" tone="secondary" onPress={() => router.push('/family' as Href)} />
+        <AppButton title="All AyahSpring features" icon="apps-outline" onPress={() => openSite('/')} />
       </Surface>
     </AppScreen>
   );

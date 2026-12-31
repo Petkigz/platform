@@ -11,7 +11,7 @@ import { SignInPrompt } from '@/components/auth-prompt';
 import { AppButton, AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/components/ui';
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
-import { openWebsitePath } from '@/lib/native-links';
+import { inAppPlatformHref } from '@/lib/platform-route';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { radii, type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
@@ -36,7 +36,6 @@ export default function LessonScreen() {
   const [saving, setSaving] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [readyForKey, setReadyForKey] = useState<string | null>(null);
   const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${enrolmentId}:${lessonId}:${refreshKey}`;
@@ -158,17 +157,8 @@ export default function LessonScreen() {
     }
   }
 
-  async function openFullLessonOnWebsite() {
-    const result = await openWebsitePath(
-      `/learn/${encodeURIComponent(enrolmentId)}/lesson/${encodeURIComponent(lessonId)}`,
-    );
-    if (result === 'not_configured') {
-      setWebsiteMessage('The website link is not configured in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setWebsiteMessage('The lesson could not be opened in your browser. Try again later.');
-    } else {
-      setWebsiteMessage(null);
-    }
+  function openFullLessonOnWebsite() {
+    router.push(inAppPlatformHref(`/learn/${encodeURIComponent(enrolmentId)}/lesson/${encodeURIComponent(lessonId)}`));
   }
 
   async function openResource(url: string) {
@@ -273,10 +263,9 @@ export default function LessonScreen() {
           </View>
 
           <Surface>
-            <Text style={styles.fullLessonHeading}>Need the full lesson player?</Text>
-            <Text style={styles.muted}>Protected media playback, discussion, and additional study tools continue on the website. Your browser may ask you to sign in again.</Text>
-            <AppButton title="Open this lesson on the website" icon="open-outline" tone="secondary" onPress={openFullLessonOnWebsite} />
-            {websiteMessage ? <Text accessibilityRole="alert" style={styles.error}>{websiteMessage}</Text> : null}
+            <Text style={styles.fullLessonHeading}>All lesson tools</Text>
+            <Text style={styles.muted}>Open the complete lesson experience, including protected playback, discussion, and available study tools, inside the app.</Text>
+            <AppButton title="Open full lesson" icon="open-outline" tone="secondary" onPress={openFullLessonOnWebsite} />
           </Surface>
 
           {error && lesson ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}

@@ -1,0 +1,241 @@
+'use client';
+
+import { useEffect } from 'react';
+import type { Session } from '@supabase/supabase-js';
+
+import { isSupabaseConfigured } from '@/lib/env';
+import { createClient } from '@/lib/supabase/client';
+import {
+  isNativeBridgeId,
+  isNativeBridgeCredentials,
+  sameNativeSession,
+  type NativeBridgeCredentials,
+  type NativeBridgeMessagePayload,
+} from '@/lib/native-session-bridge';
+import { refreshSessionOnce } from './session-once';
+
+type NativeWebViewBridge = { postMessage(message: string): void };
+
+declare global {
+  interface Window {
+    ReactNativeWebView?: NativeWebViewBridge;
+    __AYAHSPRING_NATIVE_SESSION__?: unknown;
+    __AYAHSPRING_NATIVE_BRIDGE_ID__?: unknown;
+    __AYAHSPRING_NATIVE_SIGN_OUT__?: boolean;
+  }
+}
+
+function currentNativeBridgeId(): string | null {
+  const value = window.__AYAHSPRING_NATIVE_BRIDGE_ID__;
+  return isNativeBridgeId(value) ? value : null;
+}
+
+function hasPendingNativeSignOut(): boolean {
+  return window.__AYAHSPRING_NATIVE_SIGN_OUT__ === true;
+}
+
+/**
+ * Bridges the authenticated native session into the same-origin web application
+ * loaded by the native WebView. Session material is passed through the WebView
+ * bridge, never in a URL or analytics event, and the WebView accepts it only on
+ * the configured first-party HTTPS origin. The browser client writes its normal
+ * Supabase SSR cookies so existing server pages and API routes keep applying
+ * their existing session checks and RLS.
+ *
+ * Each WebView document is assigned an ephemeral bridge id by native code.
+ * Messages without that id are ignored by the app, which prevents cross-origin
+ * frames or pages from spoofing auth events through ReactNativeWebView.
+ *
+ * On regular browsers there is no ReactNativeWebView object, so this component
+ * does nothing. In the native shell, SecureStore owns token refresh and this
+ * bridge mirrors browser sign-in, refreshed sessions, and sign-out back to it.
+ */
+export function NativeSessionBridge() {
+  useEffect(() => {
+    const bridge = window.ReactNativeWebView;
+    if (!bridge) return;
+
+    if (!isSupabaseConfigured()) {
+      let active = true;
+      const reportMissingConfig = () => {
+        const bridgeId = currentNativeBridgeId();
+        if (!active || !bridge || !bridgeId || window.ReactNativeWebView !== bridge) return;
+        try {
+          bridge.postMessage(JSON.stringify({ type: 'bridge-error', bridge_id: bridgeId }));
+          bridge.postMessage(JSON.stringify({ type: 'bridge-ready', bridge_id: bridgeId, signed_in: false }));
+        } catch {
+          // A closed native bridge is a normal teardown, not an auth failure.
+        }
+      };
+      window.addEventListener('ayahspring:native-bridge-init', reportMissingConfig);
+      reportMissingConfig();
+      return () => {
+        active = false;
+        window.removeEventListener('ayahspring:native-bridge-init', reportMissingConfig);
+      };
+    }
+
+    const supabase = createClient();
+    let active = true;
+    let applyingNativeSession = false;
+    let applyingNativeSignOut = false;
+    let lastPostedSession: NativeBridgeCredentials | null = null;
+    let lastSeenBridgeId = currentNativeBridgeId();
+
+    function post(message: NativeBridgeMessagePayload): boolean {
+      const bridgeId = currentNativeBridgeId();
+      if (!active || !bridge || !bridgeId || window.ReactNativeWebView !== bridge) return false;
+      try {
+        bridge.postMessage(JSON.stringify({ ...message, bridge_id: bridgeId }));
+        return true;
+      } catch {
+        // A closed native bridge is a normal teardown, not an auth failure.
+        return false;
+      }
+    }
+
+    function postSession(session: Session | null) {
+      if (!session) return;
+      const credentials = { access_token: session.access_token, refresh_token: session.refresh_token };
+      if (!isNativeBridgeCredentials(credentials) || sameNativeSession(credentials, lastPostedSession)) return;
+      if (post({ type: 'auth-session', ...credentials })) lastPostedSession = credentials;
+    }
+
+    async function consumeNativeSession() {
+      if (!active || applyingNativeSession || applyingNativeSignOut || hasPendingNativeSignOut()) return;
+      const raw = window.__AYAHSPRING_NATIVE_SESSION__;
+      if (!isNativeBridgeCredentials(raw)) return;
+
+      applyingNativeSession = true;
+      try {
+        const { data: { session: current } } = await supabase.auth.getSession();
+        if (!sameNativeSession(raw, current
+          ? { access_token: current.access_token, refresh_token: current.refresh_token }
+          : null)) {
+          const { error } = await supabase.auth.setSession(raw);
+          if (error) {
+            post({ type: 'bridge-error' });
+            return;
+          }
+        }
+        const serverSession = await refreshSessionOnce();
+        if (!serverSession.signedIn) {
+          post({ type: 'bridge-error' });
+          return;
+        }
+        post({ type: 'bridge-ready', signed_in: true });
+      } catch {
+        post({ type: 'bridge-error' });
+      } finally {
+        if (window.__AYAHSPRING_NATIVE_SESSION__ === raw) {
+          delete window.__AYAHSPRING_NATIVE_SESSION__;
+        }
+        applyingNativeSession = false;
+        if (hasPendingNativeSignOut()) {
+          void consumeNativeSignOut();
+        } else if (isNativeBridgeCredentials(window.__AYAHSPRING_NATIVE_SESSION__)) {
+          void consumeNativeSession();
+        }
+      }
+    }
+
+    async function consumeNativeSignOut() {
+      if (!active || applyingNativeSession || applyingNativeSignOut || !hasPendingNativeSignOut()) return;
+      applyingNativeSignOut = true;
+      delete window.__AYAHSPRING_NATIVE_SIGN_OUT__;
+      delete window.__AYAHSPRING_NATIVE_SESSION__;
+      try {
+        const { error } = await supabase.auth.signOut();
+        if (error) post({ type: 'bridge-error' });
+        else await refreshSessionOnce();
+      } catch {
+        post({ type: 'bridge-error' });
+      } finally {
+        applyingNativeSignOut = false;
+        if (hasPendingNativeSignOut()) {
+          void consumeNativeSignOut();
+        }
+      }
+    }
+
+    async function reportCurrentAuthState() {
+      const bridgeId = currentNativeBridgeId();
+      if (!active || !bridgeId || applyingNativeSignOut) return;
+      if (hasPendingNativeSignOut()) {
+        void consumeNativeSignOut();
+        return;
+      }
+      if (isNativeBridgeCredentials(window.__AYAHSPRING_NATIVE_SESSION__)) {
+        void consumeNativeSession();
+        return;
+      }
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!active || currentNativeBridgeId() !== bridgeId) return;
+        if (session) {
+          postSession(session);
+          post({ type: 'bridge-ready', signed_in: true });
+        } else {
+          post({ type: 'bridge-ready', signed_in: false });
+        }
+      } catch {
+        post({ type: 'bridge-error' });
+      }
+    }
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        lastPostedSession = null;
+        post({ type: 'auth-signed-out' });
+        post({ type: 'bridge-ready', signed_in: false });
+        return;
+      }
+      if (session && ['INITIAL_SESSION', 'SIGNED_IN', 'TOKEN_REFRESHED', 'USER_UPDATED'].includes(event)) {
+        postSession(session);
+        if (!applyingNativeSession) post({ type: 'bridge-ready', signed_in: true });
+      } else if (event === 'INITIAL_SESSION') {
+        post({ type: 'bridge-ready', signed_in: false });
+      }
+    });
+
+    const onNativeSession = () => { void consumeNativeSession(); };
+    const onNativeSignOut = () => { void consumeNativeSignOut(); };
+    const onNativeBridgeInit = () => {
+      const bridgeId = currentNativeBridgeId();
+      if (!bridgeId || bridgeId === lastSeenBridgeId) return;
+      lastSeenBridgeId = bridgeId;
+      lastPostedSession = null;
+      void reportCurrentAuthState();
+    };
+    const onSignOutSubmit = (event: Event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      try {
+        const action = new URL(form.action, window.location.href);
+        if (action.origin === window.location.origin && action.pathname === '/sign-out') {
+          post({ type: 'auth-signed-out' });
+        }
+      } catch {
+        // Ignore malformed form actions; they are not an auth bridge request.
+      }
+    };
+    window.addEventListener('ayahspring:native-session', onNativeSession);
+    window.addEventListener('ayahspring:native-sign-out', onNativeSignOut);
+    window.addEventListener('ayahspring:native-bridge-init', onNativeBridgeInit);
+    document.addEventListener('submit', onSignOutSubmit, true);
+    void consumeNativeSession();
+    void consumeNativeSignOut();
+    void reportCurrentAuthState();
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+      window.removeEventListener('ayahspring:native-session', onNativeSession);
+      window.removeEventListener('ayahspring:native-sign-out', onNativeSignOut);
+      window.removeEventListener('ayahspring:native-bridge-init', onNativeBridgeInit);
+      document.removeEventListener('submit', onSignOutSubmit, true);
+    };
+  }, []);
+
+  return null;
+}

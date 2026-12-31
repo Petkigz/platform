@@ -21,7 +21,7 @@ import {
   type EnrollableLearner,
   type NativeOffering,
 } from '@/lib/enrolment-data';
-import { openWebsitePath } from '@/lib/native-links';
+import { inAppPlatformHref } from '@/lib/platform-route';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { fetchCourseBySlug, type NativeCourse } from '@/lib/learning-data';
 import { useSession } from '@/providers/session-provider';
@@ -223,32 +223,17 @@ export default function CourseDetailScreen() {
     }
   }
 
-  async function openWebsiteCheckout() {
+  function openWebsiteCheckout() {
     if (!course) return;
-    const result = await openWebsitePath(`/courses/${encodeURIComponent(course.slug)}/buy`);
-    if (result === 'not_configured') {
-      setActionMessage('Website checkout is not connected in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setActionMessage('The website checkout could not be opened on this device.');
-    }
+    router.push(inAppPlatformHref(`/courses/${encodeURIComponent(course.slug)}/buy`));
   }
 
-  async function openGuardianConsent() {
-    const result = await openWebsitePath('/family/guardians');
-    if (result === 'not_configured') {
-      setActionMessage('Family consent review is on the website. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setActionMessage('Family consent review could not be opened on this device.');
-    }
+  function openGuardianConsent() {
+    router.push(inAppPlatformHref('/family/guardians'));
   }
 
-  async function openWebsiteLearning() {
-    const result = await openWebsitePath('/learn');
-    if (result === 'not_configured') {
-      setActionMessage('Your learning page is on the website. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setActionMessage('Your learning page could not be opened on this device.');
-    }
+  function openWebsiteLearning() {
+    router.push(inAppPlatformHref('/learn'));
   }
 
   function goToEnrolment() {
@@ -376,9 +361,9 @@ export default function CourseDetailScreen() {
             {offering?.kind === 'paid' ? (
               <>
                 <Notice title="Paid course">
-                  Payments open through the website. The mobile app will not take or save payment details, and your browser may ask you to sign in again.
+                  Secure checkout opens inside the app and uses your AyahSpring sign-in. The app does not store payment details.
                 </Notice>
-                <AppButton title="Continue to website checkout" icon="card-outline" onPress={openWebsiteCheckout} />
+                <AppButton title="Continue to secure checkout" icon="card-outline" onPress={openWebsiteCheckout} />
               </>
             ) : null}
 
@@ -387,7 +372,7 @@ export default function CourseDetailScreen() {
                 <Notice title="Course access is included">
                   Your account has access, but a course enrolment is not linked yet. Check your learning page or contact support.
                 </Notice>
-                <AppButton title="Open learning on the website" icon="open-outline" tone="secondary" onPress={openWebsiteLearning} />
+                <AppButton title="Open learning" icon="book-outline" tone="secondary" onPress={openWebsiteLearning} />
               </>
             ) : null}
 
@@ -405,7 +390,7 @@ export default function CourseDetailScreen() {
 
             {actionMessage ? <Text accessibilityRole="alert" style={styles.error}>{actionMessage}</Text> : null}
             {guardianReviewNeeded ? (
-              <AppButton title="Review family consent on the website" icon="shield-checkmark-outline" tone="secondary" onPress={openGuardianConsent} />
+              <AppButton title="Review family consent" icon="shield-checkmark-outline" tone="secondary" onPress={openGuardianConsent} />
             ) : null}
             {session && !learnersLoading && hasSelfLearner && !selectedLearner ? (
               <Text style={styles.bodyMuted}>Choose a learner before enrolling.</Text>

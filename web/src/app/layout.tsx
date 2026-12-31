@@ -18,6 +18,7 @@ import { MastheadActions } from './_shared/masthead-actions';
 import { StaffNavLink } from './_shared/staff-nav-link';
 import { PolicyNotice } from './_shared/policy-notice';
 import { SignupAgreement } from './_shared/signup-agreement';
+import { NativeSessionBridge } from './_shared/native-session-bridge';
 import { NavLink } from './_shared/nav-link';
 import './globals.css';
 
@@ -132,6 +133,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // It covers this element's attributes only, not anything inside it.
     <html lang={code} dir={directionOf(code)} {...themeAttributes(theme)} suppressHydrationWarning>
       <body>
+        <NativeSessionBridge />
         {/*
           Reading preferences are applied before the first paint. The script is
           tiny, inline and reads one cookie; a person who needs larger text must

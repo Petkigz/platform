@@ -9,7 +9,7 @@ import { AppButton, AppScreen, Notice, PageIntro, StateBlock, Surface } from '@/
 import { fetchEnrolment, type NativeEnrolment } from '@/lib/learning-data';
 import { assessmentTypeLabel, fetchAssessmentsForVersion, type NativeAssessment } from '@/lib/assessment-data';
 import { nativeFeatureState, type NativeFeatureState } from '@/lib/native-settings';
-import { openWebsitePath } from '@/lib/native-links';
+import { inAppPlatformHref } from '@/lib/platform-route';
 import { useObserveInteractive } from '@/lib/use-observe-interactive';
 import { useSession } from '@/providers/session-provider';
 import { type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
@@ -36,7 +36,6 @@ export default function EnrolmentScreen() {
   const [progressUnread, setProgressUnread] = useState(false);
   const [assessmentsUnread, setAssessmentsUnread] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [websiteMessage, setWebsiteMessage] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [readyForKey, setReadyForKey] = useState<string | null>(null);
   const routeReadyKey = `${session?.user.id ?? 'signed-out'}:${enrolmentId}:${refreshKey}`;
@@ -116,15 +115,8 @@ export default function EnrolmentScreen() {
     return () => { active = false; };
   }, [client, ready, routeReadyKey, session]));
 
-  async function openFullCourseOnWebsite() {
-    const result = await openWebsitePath(`/learn/${encodeURIComponent(enrolmentId)}`);
-    if (result === 'not_configured') {
-      setWebsiteMessage('The website link is not configured in this build. Set EXPO_PUBLIC_SITE_URL in the EAS preview environment and rebuild.');
-    } else if (result === 'failed') {
-      setWebsiteMessage('The website course page could not be opened on this device. Try again later.');
-    } else {
-      setWebsiteMessage(null);
-    }
+  function openFullCourseOnWebsite() {
+    router.push(inAppPlatformHref(`/learn/${encodeURIComponent(enrolmentId)}`));
   }
 
   const course = enrolment ? one(enrolment.courses) : null;
@@ -262,10 +254,9 @@ export default function EnrolmentScreen() {
 
           <Text style={styles.returnLink} onPress={() => router.replace('/learn')} accessibilityRole="link">Back to learning</Text>
           <Surface>
-            <Text style={styles.sectionHeading}>Continue on the website</Text>
-            <Text style={styles.muted}>The full lesson player and additional study tools are available there. Your browser may ask you to sign in again.</Text>
-            <AppButton title="Open this course on the website" icon="open-outline" tone="secondary" onPress={openFullCourseOnWebsite} />
-            {websiteMessage ? <Text accessibilityRole="alert" style={styles.websiteError}>{websiteMessage}</Text> : null}
+            <Text style={styles.sectionHeading}>Full course tools</Text>
+            <Text style={styles.muted}>Open the complete course experience, including every available lesson tool, inside the app.</Text>
+            <AppButton title="Open full course" icon="open-outline" tone="secondary" onPress={openFullCourseOnWebsite} />
           </Surface>
         </>
       ) : null}
@@ -302,6 +293,5 @@ function createStyles(colors: ThemeColors) {
   muted: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   retry: { color: colors.green, fontWeight: '700', fontSize: 15, paddingVertical: 8 },
   returnLink: { color: colors.green, fontWeight: '700', paddingVertical: 10 },
-  websiteError: { color: colors.danger, fontSize: 13, lineHeight: 19 },
   });
 }
