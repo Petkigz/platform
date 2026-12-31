@@ -6,6 +6,7 @@ import { test } from 'node:test';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const easConfig = JSON.parse(readFileSync(join(here, '../../eas.json'), 'utf8')) as {
+  cli: { appVersionSource: string };
   build: Record<string, {
     environment: string;
     env: Record<string, string>;
@@ -19,7 +20,9 @@ function exampleValue(name: string): string {
   return line?.slice(name.length + 1) ?? '';
 }
 
-test('local and EAS Android builds have the public Supabase config needed for sign-in', () => {
+test('EAS tracks app versions remotely and Android builds have the public Supabase config', () => {
+  assert.equal(easConfig.cli.appVersionSource, 'remote');
+
   const url = exampleValue('EXPO_PUBLIC_SUPABASE_URL');
   const key = exampleValue('EXPO_PUBLIC_SUPABASE_ANON_KEY');
   const siteUrl = exampleValue('EXPO_PUBLIC_SITE_URL');
