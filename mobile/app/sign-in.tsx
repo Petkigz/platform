@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Linking, StyleSheet, Text, TextInput, View } from 'react-native';
+import * as ExpoLinking from 'expo-linking';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 
 import { safeNextPath } from '@ayahspring/learning-core/auth';
@@ -21,12 +22,50 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
 
   useObserveInteractive(!configured || (ready && !session));
 
   useEffect(() => {
     if (ready && session) router.replace(next as Href);
   }, [next, ready, router, session]);
+
+  useEffect(() => {
+    if (!client) return;
+    let active = true;
+    void Promise.resolve(client.rpc('setting_bool', { p_key: 'auth.google_sign_in', p_default: false }))
+      .then(({ data, error: flagError }) => {
+        if (active) setGoogleEnabled(!flagError && data === true);
+      })
+      .catch(() => { if (active) setGoogleEnabled(false); });
+    return () => { active = false; };
+  }, [client]);
+
+  async function signInWithGoogle() {
+    if (!client || busy || !ready || !googleEnabled) return;
+    Keyboard.dismiss();
+    setBusy(true);
+    setError(null);
+    try {
+      const { data, error: oauthError } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: ExpoLinking.createURL('/auth/confirm?flow=google-signin&next=/learn'),
+          queryParams: { prompt: 'select_account' },
+          skipBrowserRedirect: true,
+        },
+      });
+      if (oauthError || !data.url) {
+        setError('Google sign-in could not be started. Try again or use email and password.');
+        return;
+      }
+      await Linking.openURL(data.url);
+    } catch {
+      setError('Google sign-in could not be opened on this device. Try again or use email and password.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit() {
     if (!client || busy) return;
@@ -71,6 +110,18 @@ export default function SignInScreen() {
       ) : null}
 
       <Surface>
+        {googleEnabled ? (
+          <>
+            <AppButton
+              title={busy ? 'Opening Google…' : 'Continue with Google'}
+              icon={busy ? 'hourglass-outline' : 'logo-google'}
+              tone="secondary"
+              onPress={signInWithGoogle}
+              disabled={!configured || !ready || busy}
+            />
+            <Text style={styles.divider}>Or sign in with email or password</Text>
+          </>
+        ) : null}
         <View style={styles.field}>
           <Text style={styles.label}>Email or child username</Text>
           <TextInput
@@ -129,6 +180,7 @@ export default function SignInScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
   webActions: { gap: 9 },
+  divider: { color: colors.muted, fontSize: 13, lineHeight: 18, textAlign: 'center' },
   field: { gap: 7 },
   label: { color: colors.text, fontSize: 14, fontWeight: '700' },
   input: {

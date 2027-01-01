@@ -25,6 +25,7 @@ The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/li
 ## One native sign-in
 
 - Protected in-app feature routes check the native Supabase session first. If signed out, the app opens its native sign-in screen and returns to the requested feature afterward.
+- When `auth.google_sign_in` is enabled, the native sign-in screen offers Google OAuth through the same secure app callback as native sign-up.
 - The native app session is authoritative. A stale web-only session cannot silently sign the app back in; the app clears it instead.
 - Before showing a protected web feature, the WebView waits for the bridge to confirm the same native session. A failed or timed-out handshake blocks the page; it never falls through to a second website login.
 - Native session credentials travel only in a one-shot JavaScript message to the configured first-party HTTPS origin, with an ephemeral per-document bridge id. Credentials are not put in URLs or logs.
