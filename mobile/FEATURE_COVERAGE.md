@@ -29,6 +29,6 @@ The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/li
 - The web app applies the native session through its Supabase browser client so existing SSR cookies, page guards, API routes, and database policies remain in force. The website's server authorization and RLS remain authoritative.
 - Native SecureStore owns refresh-token rotation in a WebView. The browser client's auto-refresh timer is disabled there to avoid two clients racing the same one-time refresh token; normal browsers retain automatic refresh.
 
-The EAS development and preview profiles must point at a Vercel deployment that contains the web bridge. The current PR preview is `https://platform-ten-rose.vercel.app`; the production host must not be used for preview builds until the bridge is deployed there. When the preview deployment changes, update the EAS site URL to that deployment before building another test APK.
+The EAS development and preview profiles must point at a Vercel deployment that contains the web bridge. The current PR preview is `https://platform-git-arena-4f30fd1d-platform-petkigz.vercel.app`; the production host must not be used for preview builds until the bridge is deployed there. When the preview deployment changes, update the EAS site URL to that deployment before building another test APK.
 
 Automated route-map, bridge, typecheck, lint, and Android export checks cover the wiring. A preview APK install and live Supabase sign-in roundtrip still require Codespaces/EAS and a device.

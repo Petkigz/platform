@@ -14,7 +14,7 @@ const easConfig = JSON.parse(readFileSync(join(here, '../../eas.json'), 'utf8'))
   }>;
 };
 const envExample = readFileSync(join(here, '../../.env.example'), 'utf8');
-const bridgedPreviewSiteUrl = 'https://platform-ten-rose.vercel.app';
+const bridgedPreviewSiteUrl = 'https://platform-git-arena-4f30fd1d-platform-petkigz.vercel.app';
 
 function exampleValue(name: string): string {
   const line = envExample.split('\n').find((item) => item.startsWith(`${name}=`));
