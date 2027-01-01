@@ -14,13 +14,14 @@ const easConfig = JSON.parse(readFileSync(join(here, '../../eas.json'), 'utf8'))
   }>;
 };
 const envExample = readFileSync(join(here, '../../.env.example'), 'utf8');
+const bridgedPreviewSiteUrl = 'https://platform-ten-rose.vercel.app';
 
 function exampleValue(name: string): string {
   const line = envExample.split('\n').find((item) => item.startsWith(`${name}=`));
   return line?.slice(name.length + 1) ?? '';
 }
 
-test('EAS tracks app versions remotely and Android builds have the public Supabase config', () => {
+test('EAS builds use the deployed native-bridge preview and public Supabase config', () => {
   assert.equal(easConfig.cli.appVersionSource, 'remote');
 
   const url = exampleValue('EXPO_PUBLIC_SUPABASE_URL');
@@ -30,6 +31,7 @@ test('EAS tracks app versions remotely and Android builds have the public Supaba
   assert.match(url, /^https:\/\/[a-z0-9]+\.supabase\.co$/u);
   assert.match(key, /^sb_publishable_[A-Za-z0-9_-]+$/u);
   assert.match(siteUrl, /^https:\/\//u);
+  assert.equal(siteUrl, bridgedPreviewSiteUrl);
 
   for (const name of ['development', 'preview']) {
     const profile = easConfig.build[name];

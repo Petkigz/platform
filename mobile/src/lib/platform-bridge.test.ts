@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  canImportWebSessionIntoNative,
   canNavigateToPlatformPath,
   createNativeBridgeId,
   firstPartyNavigationInjection,
@@ -37,6 +38,13 @@ test('the WebView bridge trusts only the configured HTTPS origin', () => {
   assert.equal(isTrustedPlatformUrl('http://platform-petkigz.vercel.app/learn', site), false);
   assert.equal(isTrustedPlatformUrl('javascript:alert(1)', site), false);
   assert.equal(trustedPlatformOrigin('https://user:password@platform-petkigz.vercel.app'), null);
+});
+
+test('the native session is authoritative when accepting web authentication events', () => {
+  assert.equal(canImportWebSessionIntoNative(false, false), false);
+  assert.equal(canImportWebSessionIntoNative(false, true), false);
+  assert.equal(canImportWebSessionIntoNative(true, false), false);
+  assert.equal(canImportWebSessionIntoNative(true, true), true);
 });
 
 test('route handoffs wait for native auth restoration and the web bridge', () => {

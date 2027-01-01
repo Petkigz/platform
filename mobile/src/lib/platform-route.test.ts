@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-import { inAppPlatformHref } from './platform-route.ts';
+import { inAppPlatformHref, platformPathRequiresNativeSession } from './platform-route.ts';
 import { safePlatformPath } from './platform-bridge.ts';
 
 const webAppRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../web/src/app');
@@ -28,7 +28,7 @@ function websitePath(file: string): string {
   return withoutPage ? `/${withoutPage}` : '/';
 }
 
-test('every website page route maps to the authenticated in-app platform tab', () => {
+test('every website page route maps to a dedicated authenticated in-app feature screen', () => {
   const pages = pageFiles(webAppRoot);
   const mapped = pages.map((file) => ({ file, path: websitePath(file) }));
   const adminPages = mapped.filter(({ path }) => path === '/admin' || path.startsWith('/admin/'));
@@ -43,8 +43,25 @@ test('every website page route maps to the authenticated in-app platform tab', (
     assert.ok(path.startsWith('/'), `${file} should resolve to a same-site path`);
     assert.equal(safePlatformPath(path), path, `${path} should pass the WebView route guard`);
     assert.deepEqual(inAppPlatformHref(path), {
-      pathname: '/platform',
+      pathname: '/platform-web',
       params: { path },
-    }, `${path} should open through the in-app platform tab`);
+    }, `${path} should open through the in-app platform feature screen`);
   }
+});
+
+test('protected platform routes require the native sign-in before opening', () => {
+  assert.equal(platformPathRequiresNativeSession('/about'), false);
+  assert.equal(platformPathRequiresNativeSession('/catalogue'), false);
+  assert.equal(platformPathRequiresNativeSession('/courses/arabic-basics'), false);
+  assert.equal(platformPathRequiresNativeSession('/referral/code'), false);
+  assert.equal(platformPathRequiresNativeSession('/companion/prayer-times'), true);
+  assert.equal(platformPathRequiresNativeSession('/sponsor'), true);
+  assert.equal(platformPathRequiresNativeSession('/institutions'), true);
+  assert.equal(platformPathRequiresNativeSession('/courses/arabic-basics/buy'), true);
+  assert.equal(platformPathRequiresNativeSession('/courses/arabic-basics/preview/lesson-1'), true);
+  assert.equal(platformPathRequiresNativeSession('/sponsor/apply'), true);
+  assert.equal(platformPathRequiresNativeSession('/share/invite/token'), true);
+  assert.equal(platformPathRequiresNativeSession('/account/password'), true);
+  assert.equal(platformPathRequiresNativeSession('/subscriptions'), true);
+  assert.equal(platformPathRequiresNativeSession('/admin'), true);
 });

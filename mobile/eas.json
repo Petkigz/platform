@@ -10,7 +10,7 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://glhxtsgrhhvtbsnlxgxu.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_nsuytBzRtNNSxMzsJbinvg_ITfrcFUS",
-        "EXPO_PUBLIC_SITE_URL": "https://platform-petkigz.vercel.app"
+        "EXPO_PUBLIC_SITE_URL": "https://platform-ten-rose.vercel.app"
       },
       "android": {
         "buildType": "apk"
@@ -26,7 +26,7 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://glhxtsgrhhvtbsnlxgxu.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_nsuytBzRtNNSxMzsJbinvg_ITfrcFUS",
-        "EXPO_PUBLIC_SITE_URL": "https://platform-petkigz.vercel.app"
+        "EXPO_PUBLIC_SITE_URL": "https://platform-ten-rose.vercel.app"
       },
       "android": {
         "buildType": "apk",

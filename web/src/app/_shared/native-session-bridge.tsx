@@ -48,7 +48,8 @@ function hasPendingNativeSignOut(): boolean {
  *
  * On regular browsers there is no ReactNativeWebView object, so this component
  * does nothing. In the native shell, SecureStore owns token refresh and this
- * bridge mirrors browser sign-in, refreshed sessions, and sign-out back to it.
+ * bridge mirrors in-WebView refresh and sign-out while a native session is
+ * active. The app remains authoritative; web-only state is not an app sign-in.
  */
 export function NativeSessionBridge() {
   useEffect(() => {

@@ -20,6 +20,10 @@ export function isNativeBridgeId(value: unknown): value is string {
   return typeof value === 'string' && /^as-[a-z0-9]+-[0-9a-f]{24}$/u.test(value);
 }
 
+export function canImportWebSessionIntoNative(nativeSessionReady: boolean, nativeSessionPresent: boolean): boolean {
+  return nativeSessionReady && nativeSessionPresent;
+}
+
 export function canNavigateToPlatformPath(state: {
   nativeSessionReady: boolean;
   nativeSessionPresent: boolean;

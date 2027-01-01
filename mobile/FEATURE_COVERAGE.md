@@ -1,32 +1,34 @@
 # Mobile feature coverage
 
-The mobile app keeps native screens where the app already has native workflows and exposes the full AyahSpring site in the **More** tab as an authenticated, same-origin WebView. Website features therefore stay inside the app; the website's own route, permission checks, and RLS-backed APIs remain authoritative. Admin pages are not filtered out: staff use the same WebView and the website's existing staff navigation/authorization.
+The **More** tab is a native feature directory, not a website home page. Core learning, family, certificates, account, and accessibility flows stay on native screens. More complex services open a dedicated authenticated WebView screen inside the app; they do not launch the phone's browser.
 
 ## Route-to-mobile map
 
 | Platform area | Mobile access | Coverage |
 | --- | --- | --- |
-| Home, course catalogue, learner enrolments, course outline, lesson outline, certificates, verification, policies, family overview, and device accessibility preferences | Existing native tabs/screens | Native screens remain the primary flow. |
-| Account security/settings, language, billing, orders, subscriptions, checkout, guardian consent, protected playback, discussion, lesson tools, teaching, live sessions, institutions, support, companion tools, and other website features | **More → All features**; native buttons deep-link to the relevant website path in the same WebView | Website route and server behavior are reused with native Supabase session handoff. |
-| Admin | **More → All features**, when the signed-in web account is authorized | Kept available; native code does not invent or broaden admin permissions. |
-| External HTTPS pages reached by a platform flow | Remain in the in-app WebView; credentials are injected only on the configured first-party origin | First-party session bridge is origin-restricted. `mailto:` and `tel:` links use the device handler. |
+| Home, course catalogue, learner enrolments, course and lesson outlines, certificates, verification, policies, family overview, and device accessibility preferences | Existing native tabs and screens | Native screens remain the primary flow. |
+| Orders, subscriptions, account security, language, checkout, guardian consent, protected playback, discussions, teaching, live sessions, institutions, support, companion tools, and other complex website features | **More → a named feature**; native buttons deep-link to the relevant dedicated in-app feature screen | Website routes and server behavior are reused without leaving the app. Protected routes require the native session first. |
+| Admin | **More → Staff workspace**, when the signed-in web account is authorized | Kept available; native code does not invent or broaden admin permissions. |
+| External HTTPS destinations reached inside a feature | Remain in the in-app WebView without opening the phone's browser | Session credentials are never sent to an external origin. `mailto:` and `tel:` use the device handler. |
 
-Native shortcuts for the most common handoffs:
+Native access includes:
 
-- Account → `/account` and `/language`.
-- Course purchase → `/courses/:slug/buy`.
-- Family consent review → `/family/guardians`.
-- Learning and lesson detail → `/learn/:enrolmentId` and `/learn/:enrolmentId/lesson/:lessonId`.
-- More tab → `/` and the site's full navigation.
+- **More** is a native directory of app and platform features.
+- Account settings and language, order history, subscriptions, teaching, support, discussions, companion tools, institutions, and staff workspace open as named in-app features.
+- Course checkout, guardian consent, and full lesson tools are reachable from their native course or lesson screens.
+- Admin pages remain available through the staff entry point, with the website's existing server-side authorization authoritative.
 
-The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/lib/platform-route.test.ts`. At the time of this change it contains 92 non-admin page routes and 48 admin page routes. The test maps every discovered page (including dynamic routes and auth route groups) to the in-app platform screen and fails if that inventory changes without review.
+The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/lib/platform-route.test.ts`. It currently contains 92 non-admin page routes and 48 admin page routes. Every discovered route maps to the dedicated in-app feature screen, not to the More tab itself.
 
-## Session and navigation safeguards
+## One native sign-in
 
-- The WebView starts at `EXPO_PUBLIC_SITE_URL`; app-originated paths must be relative and pass the route guard.
-- Each trusted document gets a short-lived bridge id; native accepts postMessage auth events only from that document id and the configured HTTPS origin.
-- Native session credentials travel only in a one-shot JavaScript bridge message to the configured HTTPS origin; they are not put in URLs or logs.
-- The web app applies the credentials through its Supabase browser client so existing SSR cookies, page guards, API routes, and database policies remain in force.
-- Web sign-in, token refresh, and sign-out are mirrored back to native SecureStore auth state. In a WebView, the native client owns refresh-token rotation and the browser client's timer is disabled to prevent both clients racing the same one-time refresh token; the browser cookie session is updated when native tokens rotate. Admin or other sensitive capabilities still depend on the existing server-side authorization.
+- Protected in-app feature routes check the native Supabase session first. If signed out, the app opens its native sign-in screen and returns to the requested feature afterward.
+- The native app session is authoritative. A stale web-only session cannot silently sign the app back in; the app clears it instead.
+- Before showing a protected web feature, the WebView waits for the bridge to confirm the same native session. A failed or timed-out handshake blocks the page; it never falls through to a second website login.
+- Native session credentials travel only in a one-shot JavaScript message to the configured first-party HTTPS origin, with an ephemeral per-document bridge id. Credentials are not put in URLs or logs.
+- The web app applies the native session through its Supabase browser client so existing SSR cookies, page guards, API routes, and database policies remain in force. The website's server authorization and RLS remain authoritative.
+- Native SecureStore owns refresh-token rotation in a WebView. The browser client's auto-refresh timer is disabled there to avoid two clients racing the same one-time refresh token; normal browsers retain automatic refresh.
 
-The automated route-map, bridge helper tests, mobile/web typechecks, and Expo Android export are required before considering this coverage wired. APK installation and live Supabase sign-in still need a Codespaces/EAS build and device verification.
+The EAS development and preview profiles must point at a Vercel deployment that contains the web bridge. The current PR preview is `https://platform-ten-rose.vercel.app`; the production host must not be used for preview builds until the bridge is deployed there. When the preview deployment changes, update the EAS site URL to that deployment before building another test APK.
+
+Automated route-map, bridge, typecheck, lint, and Android export checks cover the wiring. A preview APK install and live Supabase sign-in roundtrip still require Codespaces/EAS and a device.

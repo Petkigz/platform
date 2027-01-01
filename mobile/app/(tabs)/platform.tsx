@@ -1,388 +1,206 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import WebView, { type WebViewMessageEvent, type WebViewNavigation, type WebViewProps } from 'react-native-webview';
+import { useRouter, type Href } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Notice } from '@/components/ui';
 import {
-  canNavigateToPlatformPath,
-  createNativeBridgeId,
-  firstPartyNavigationInjection,
-  isNativeSessionPayload,
-  isTrustedPlatformUrl,
-  nativeBridgeInitInjection,
-  nativeSessionInjection,
-  nativeSignOutInjection,
-  parsePlatformSessionMessage,
-  safePlatformPath,
-  trustedPlatformOrigin,
-} from '@/lib/platform-bridge';
-import { publicSiteUrl } from '@/lib/site-links';
+  AppButton,
+  AppScreen,
+  BrandHeader,
+  Notice,
+  PageIntro,
+  Surface,
+  type AppIconName,
+} from '@/components/ui';
+import { inAppPlatformHref } from '@/lib/platform-route';
 import { useSession } from '@/providers/session-provider';
 import { type ThemeColors, useSystemTheme, useThemedStyles } from '@/theme';
 
-export default function PlatformScreen() {
-  const { colors } = useSystemTheme();
+type FeatureLink = {
+  title: string;
+  detail: string;
+  icon: AppIconName;
+  destination: { kind: 'native'; path: string } | { kind: 'web'; path: string };
+};
+
+type FeatureSection = {
+  title: string;
+  detail: string;
+  items: FeatureLink[];
+};
+
+const FEATURE_SECTIONS: FeatureSection[] = [
+  {
+    title: 'In the app',
+    detail: 'These features use native AyahSpring screens.',
+    items: [
+      { title: 'Browse courses', detail: 'Explore the course catalogue.', icon: 'compass-outline', destination: { kind: 'native', path: '/catalogue' } },
+      { title: 'My learning', detail: 'Open enrolments and progress.', icon: 'book-outline', destination: { kind: 'native', path: '/learn' } },
+      { title: 'Family', detail: 'Manage learners and family access.', icon: 'people-outline', destination: { kind: 'native', path: '/family' } },
+      { title: 'Certificates', detail: 'View and verify certificates.', icon: 'ribbon-outline', destination: { kind: 'native', path: '/certificates' } },
+      { title: 'Policies', detail: 'Read platform terms and notices.', icon: 'document-text-outline', destination: { kind: 'native', path: '/policies' } },
+      { title: 'Account & accessibility', detail: 'Sign-in and reading preferences.', icon: 'person-circle-outline', destination: { kind: 'native', path: '/account' } },
+    ],
+  },
+  {
+    title: 'Account & purchases',
+    detail: 'Complex account services stay inside this app and use your native sign-in.',
+    items: [
+      { title: 'Orders & payments', detail: 'Review purchases and receipts.', icon: 'card-outline', destination: { kind: 'web', path: '/orders' } },
+      { title: 'Plans & subscriptions', detail: 'Manage plans and renewals.', icon: 'repeat-outline', destination: { kind: 'web', path: '/subscriptions' } },
+      { title: 'Account security', detail: 'Manage password and account settings.', icon: 'shield-checkmark-outline', destination: { kind: 'web', path: '/account/password' } },
+      { title: 'Language', detail: 'Choose your platform language.', icon: 'language-outline', destination: { kind: 'web', path: '/language' } },
+      { title: 'Guardian consent', detail: 'Review family and learner consent.', icon: 'people-circle-outline', destination: { kind: 'web', path: '/family/guardians' } },
+      { title: 'Notifications', detail: 'Review platform updates.', icon: 'notifications-outline', destination: { kind: 'web', path: '/notifications' } },
+      { title: 'Progress reports', detail: 'Review learning progress.', icon: 'stats-chart-outline', destination: { kind: 'web', path: '/progress' } },
+      { title: 'Saved learning', detail: 'Return to saved platform items.', icon: 'bookmark-outline', destination: { kind: 'web', path: '/saved' } },
+      { title: 'Downloads', detail: 'Open your course downloads.', icon: 'download-outline', destination: { kind: 'web', path: '/downloads' } },
+      { title: 'Referrals', detail: 'Manage your referral activity.', icon: 'gift-outline', destination: { kind: 'web', path: '/account/referrals' } },
+    ],
+  },
+  {
+    title: 'Teaching & community',
+    detail: 'Teaching, support, and community tools open as in-app feature screens.',
+    items: [
+      { title: 'Teach on AyahSpring', detail: 'Courses, cohorts, and teaching tools.', icon: 'school-outline', destination: { kind: 'web', path: '/teach' } },
+      { title: 'Discussions', detail: 'Join course and community discussions.', icon: 'chatbubbles-outline', destination: { kind: 'web', path: '/discuss' } },
+      { title: 'Ask a question', detail: 'Get help with learning.', icon: 'help-buoy-outline', destination: { kind: 'web', path: '/learn/ask' } },
+      { title: 'Support', detail: 'Contact support and follow requests.', icon: 'headset-outline', destination: { kind: 'web', path: '/support' } },
+      { title: 'Prayer times', detail: 'Open the prayer-time companion.', icon: 'time-outline', destination: { kind: 'web', path: '/companion/prayer-times' } },
+      { title: 'Hijri calendar', detail: 'Check the Hijri date and calendar.', icon: 'moon-outline', destination: { kind: 'web', path: '/companion/hijri' } },
+      { title: 'Dhikr counter', detail: 'Use the companion counting tool.', icon: 'repeat-outline', destination: { kind: 'web', path: '/companion/counter' } },
+      { title: 'Hifz tools', detail: 'Open memorisation tools.', icon: 'book-outline', destination: { kind: 'web', path: '/hifz' } },
+      { title: 'Sponsorship', detail: 'Explore learner sponsorship.', icon: 'heart-outline', destination: { kind: 'web', path: '/sponsor' } },
+      { title: 'Institutions', detail: 'Institution and seat-management tools.', icon: 'business-outline', destination: { kind: 'web', path: '/institutions' } },
+      { title: 'Staff workspace', detail: 'Staff access is checked by the platform.', icon: 'settings-outline', destination: { kind: 'web', path: '/admin' } },
+    ],
+  },
+];
+
+export default function PlatformHubScreen() {
   const styles = useThemedStyles(createStyles);
-  const { client, ready, session } = useSession();
-  const params = useLocalSearchParams<{ path?: string | string[] }>();
-  const pathParam = Array.isArray(params.path) ? params.path[0] : params.path;
-  const requestedPath = safePlatformPath(pathParam) ?? '/';
-  const siteUrl = process.env.EXPO_PUBLIC_SITE_URL?.trim() ?? '';
-  const origin = trustedPlatformOrigin(siteUrl);
-  const baseUrl = publicSiteUrl('/');
-  const targetUrl = publicSiteUrl(requestedPath);
-  const webView = useRef<WebView<WebViewProps>>(null);
-  const [bridgeId, setBridgeId] = useState(() => createNativeBridgeId());
-  const currentUrlRef = useRef(baseUrl ?? '');
-  const loadedTrustedDocument = useRef(false);
-  const nativeSessionWasPresent = useRef(false);
-  const nativeSignOutPending = useRef(false);
-  const sessionRef = useRef(session);
-  const readyRef = useRef(ready);
-  const sessionSync = useRef<Promise<void>>(Promise.resolve());
-  const requestedPathRef = useRef(requestedPath);
-  const routedPath = useRef<string | null>(null);
-  const webSessionReady = useRef(false);
-  const webReportedSignedOut = useRef(false);
-  const webReportedSession = useRef<{ access_token: string; refresh_token: string } | null>(null);
-  const webSessionSyncFailed = useRef(false);
-  const [currentUrl, setCurrentUrl] = useState(baseUrl ?? '');
-  const [pageRevision, setPageRevision] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [canGoBack, setCanGoBack] = useState(false);
-  const [bridgeState, setBridgeState] = useState<'connecting' | 'ready' | 'error'>('connecting');
-  const [loadError, setLoadError] = useState(false);
+  const router = useRouter();
+  const { ready, session } = useSession();
+  const accountLabel = session?.user.email ?? session?.user.phone ?? 'Signed in';
 
-  sessionRef.current = session;
-  readyRef.current = ready;
-  requestedPathRef.current = requestedPath;
-
-  const currentHost = useMemo(() => {
-    try {
-      return new URL(currentUrl).host;
-    } catch {
-      return 'AyahSpring';
-    }
-  }, [currentUrl]);
-  const isFirstParty = isTrustedPlatformUrl(currentUrl, siteUrl);
-
-  useEffect(() => {
-    if (!ready || session || nativeSessionWasPresent.current || nativeSignOutPending.current
-      || !loadedTrustedDocument.current || !isTrustedPlatformUrl(currentUrlRef.current, siteUrl)) return;
-    const script = nativeBridgeInitInjection(bridgeId, siteUrl);
-    if (script) webView.current?.injectJavaScript(script);
-  }, [bridgeId, currentUrl, pageRevision, ready, session, siteUrl]);
-
-  useEffect(() => {
-    if (!ready || !loadedTrustedDocument.current || !isTrustedPlatformUrl(currentUrlRef.current, siteUrl)) return;
-
-    if (session) {
-      nativeSessionWasPresent.current = true;
-      nativeSignOutPending.current = false;
-      const script = nativeSessionInjection(session, siteUrl, bridgeId);
-      if (script) webView.current?.injectJavaScript(script);
+  function openFeature(feature: FeatureLink) {
+    if (feature.destination.kind === 'native') {
+      router.push(feature.destination.path as Href);
       return;
     }
-
-    if (nativeSessionWasPresent.current) {
-      nativeSessionWasPresent.current = false;
-      nativeSignOutPending.current = true;
-      const script = nativeSignOutInjection(siteUrl, bridgeId);
-      if (script) webView.current?.injectJavaScript(script);
-    }
-  }, [bridgeId, currentUrl, pageRevision, ready, session, siteUrl]);
-
-  useEffect(() => {
-    if (requestedPath === '/' || !targetUrl || !isFirstParty || !loadedTrustedDocument.current) return;
-    if (!canNavigateToPlatformPath({
-      nativeSessionReady: ready,
-      nativeSessionPresent: Boolean(session),
-      webSessionReady: webSessionReady.current,
-      webReportedSignedOut: webReportedSignedOut.current,
-    }) || routedPath.current === requestedPath) return;
-    const script = firstPartyNavigationInjection(targetUrl, siteUrl);
-    if (!script) return;
-    routedPath.current = requestedPath;
-    webView.current?.injectJavaScript(script);
-  }, [isFirstParty, pageRevision, ready, requestedPath, session, siteUrl, targetUrl]);
-
-  function updateNavigation(navigation: Pick<WebViewNavigation, 'url' | 'canGoBack'>) {
-    currentUrlRef.current = navigation.url;
-    setCurrentUrl(navigation.url);
-    setCanGoBack(navigation.canGoBack);
-  }
-
-  function onLoadStart(navigation: Pick<WebViewNavigation, 'url' | 'canGoBack'>) {
-    setBridgeId(createNativeBridgeId());
-    webSessionReady.current = false;
-    webReportedSignedOut.current = false;
-    webReportedSession.current = null;
-    webSessionSyncFailed.current = false;
-    setBridgeState('connecting');
-    updateNavigation(navigation);
-    loadedTrustedDocument.current = false;
-    setLoading(true);
-    setLoadError(false);
-  }
-
-  function onLoadEnd(navigation: Pick<WebViewNavigation, 'url' | 'canGoBack'>) {
-    updateNavigation(navigation);
-    loadedTrustedDocument.current = isTrustedPlatformUrl(navigation.url, siteUrl);
-    setPageRevision((revision) => revision + 1);
-    setLoading(false);
-  }
-
-  function navigateToRequestedPath() {
-    const path = requestedPathRef.current;
-    const url = publicSiteUrl(path);
-    if (path === '/' || !url || !loadedTrustedDocument.current || routedPath.current === path) return;
-    const script = firstPartyNavigationInjection(url, siteUrl);
-    if (!script) return;
-    routedPath.current = path;
-    webView.current?.injectJavaScript(script);
-  }
-
-  async function handleBridgeMessage(event: WebViewMessageEvent) {
-    if (!isTrustedPlatformUrl(event.nativeEvent.url, siteUrl)
-      || !isTrustedPlatformUrl(currentUrlRef.current, siteUrl)) return;
-    const message = parsePlatformSessionMessage(event.nativeEvent.data, bridgeId);
-    if (!message) return;
-
-    if (message.type === 'auth-session') {
-      if (!client || !isNativeSessionPayload(message)) {
-        webSessionSyncFailed.current = true;
-        setBridgeState('error');
-        return;
-      }
-      webReportedSession.current = {
-        access_token: message.access_token,
-        refresh_token: message.refresh_token,
-      };
-      webSessionSyncFailed.current = false;
-      sessionSync.current = sessionSync.current
-        .catch(() => undefined)
-        .then(async () => {
-          const { data: { session: current } } = await client.auth.getSession();
-          if (current?.access_token === message.access_token && current.refresh_token === message.refresh_token) return;
-          const { error } = await client.auth.setSession({
-            access_token: message.access_token,
-            refresh_token: message.refresh_token,
-          });
-          if (error) throw error;
-        })
-        .catch(() => {
-          webSessionSyncFailed.current = true;
-          setBridgeState('error');
-        });
-      await sessionSync.current;
-      return;
-    }
-
-    if (message.type === 'auth-signed-out') {
-      webReportedSession.current = null;
-      webSessionSyncFailed.current = false;
-      if (!client || !sessionRef.current) return;
-      sessionSync.current = sessionSync.current
-        .catch(() => undefined)
-        .then(async () => {
-          const { error } = await client.auth.signOut();
-          if (error) throw error;
-        })
-        .catch(() => {
-          webSessionSyncFailed.current = true;
-          setBridgeState('error');
-        });
-      await sessionSync.current;
-      return;
-    }
-
-    if (message.type === 'bridge-error') {
-      webSessionReady.current = true;
-      setBridgeState('error');
-      navigateToRequestedPath();
-      return;
-    }
-
-    if (message.type === 'bridge-ready') {
-      if (!message.signed_in) {
-        if (sessionRef.current) return;
-        webReportedSignedOut.current = true;
-        nativeSignOutPending.current = false;
-        if (!readyRef.current) return;
-      } else {
-        webReportedSignedOut.current = false;
-      }
-      try {
-        await sessionSync.current;
-        if (webSessionSyncFailed.current) {
-          setBridgeState('error');
-          return;
-        }
-        if (message.signed_in && client) {
-          const { data: { session: current } } = await client.auth.getSession();
-          const expected = webReportedSession.current;
-          if (!current || (expected && (
-            current.access_token !== expected.access_token
-            || current.refresh_token !== expected.refresh_token
-          ))) {
-            setBridgeState('error');
-            return;
-          }
-        } else if (!message.signed_in && sessionRef.current) {
-          return;
-        }
-        webSessionReady.current = true;
-        setBridgeState('ready');
-        navigateToRequestedPath();
-      } catch {
-        setBridgeState('error');
-      }
-    }
-  }
-
-  async function openCurrentPageInBrowser() {
-    if (!currentUrl.startsWith('https://')) return;
-    try {
-      await Linking.openURL(currentUrl);
-    } catch {
-      setBridgeState('error');
-    }
-  }
-
-  if (!baseUrl || !origin) {
-    return (
-      <SafeAreaView edges={['top', 'left', 'right']} style={[styles.screen, { backgroundColor: colors.canvas }]}>
-        <View style={styles.missingConfig}>
-          <Text style={styles.title}>All AyahSpring features</Text>
-          <Notice title="Website address is not configured">
-            Add EXPO_PUBLIC_SITE_URL to the native build profile, then rebuild to open the full platform inside the app.
-          </Notice>
-        </View>
-      </SafeAreaView>
-    );
+    router.push(inAppPlatformHref(feature.destination.path));
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={[styles.screen, { backgroundColor: colors.canvas }]}>
-      <View style={[styles.toolbar, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        <View style={styles.toolbarText}>
-          <Text style={[styles.title, { color: colors.greenDark }]}>All features</Text>
-          <Text style={[styles.host, { color: isFirstParty ? colors.muted : colors.warning }]} numberOfLines={1}>
-            {currentHost}{isFirstParty ? '' : ' · external site'}
+    <AppScreen>
+      <BrandHeader subtitle="More on AyahSpring" />
+      <PageIntro
+        eyebrow="More"
+        title="Your platform, in one place"
+        detail="Open native learning and account screens, or choose a specific platform feature. Nothing here sends you to the website in your browser."
+      />
+
+      <Surface style={styles.accountCard}>
+        <View style={styles.accountCopy}>
+          <Text style={styles.eyebrow}>YOUR AYAHSPRING SIGN-IN</Text>
+          <Text style={styles.accountTitle}>
+            {!ready ? 'Checking your sign-in…' : session ? accountLabel : 'Sign in once in the app'}
+          </Text>
+          <Text style={styles.body}>
+            {!ready
+              ? 'Your saved session is being restored securely.'
+              : session
+                ? 'Protected features use this native session. You should not be asked to sign in again inside a feature.'
+                : 'Use the native sign-in once. Protected features will use that same session.'}
           </Text>
         </View>
-        <View style={styles.actions}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back in the platform"
-            accessibilityState={{ disabled: !canGoBack }}
-            disabled={!canGoBack}
-            onPress={() => webView.current?.goBack()}
-            style={({ pressed }) => [styles.actionButton, !canGoBack ? styles.disabled : null, pressed && canGoBack ? styles.pressed : null]}
-          >
-            <Ionicons name="arrow-back" color={canGoBack ? colors.greenDark : colors.muted} size={19} />
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Reload platform page"
-            onPress={() => webView.current?.reload()}
-            style={({ pressed }) => [styles.actionButton, pressed ? styles.pressed : null]}
-          >
-            <Ionicons name="refresh" color={colors.greenDark} size={19} />
-          </Pressable>
-          {!isFirstParty ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Open external page in browser"
-              onPress={() => void openCurrentPageInBrowser()}
-              style={({ pressed }) => [styles.actionButton, pressed ? styles.pressed : null]}
-            >
-              <Ionicons name="open-outline" color={colors.greenDark} size={19} />
-            </Pressable>
-          ) : null}
+        {ready && !session ? (
+          <AppButton
+            title="Sign in to AyahSpring"
+            icon="log-in-outline"
+            onPress={() => router.push({ pathname: '/sign-in', params: { next: '/platform' } })}
+          />
+        ) : session ? (
+          <AppButton title="Manage account" icon="person-outline" tone="secondary" onPress={() => router.push('/account')} />
+        ) : null}
+      </Surface>
+
+      {FEATURE_SECTIONS.map((section) => (
+        <View key={section.title} style={styles.section}>
+          <View style={styles.sectionHeading}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            <Text style={styles.sectionDetail}>{section.detail}</Text>
+          </View>
+          <View style={styles.grid}>
+            {section.items.map((feature) => (
+              <FeatureTile key={feature.title} feature={feature} onPress={() => openFeature(feature)} />
+            ))}
+          </View>
         </View>
+      ))}
+
+      <Notice title="One sign-in, not two">
+        Protected web-based tools wait for the app session to be confirmed before opening. If that handshake fails, the app stops rather than asking you to sign in again on a web page.
+      </Notice>
+    </AppScreen>
+  );
+}
+
+function FeatureTile({ feature, onPress }: { feature: FeatureLink; onPress: () => void }) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useSystemTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${feature.title}. ${feature.detail}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.tile, pressed ? styles.tilePressed : null]}
+    >
+      <View style={styles.tileTop}>
+        <View style={styles.tileIcon}>
+          <Ionicons name={feature.icon} color={colors.greenDark} size={21} />
+        </View>
+        <Ionicons name="arrow-forward" color={colors.muted} size={16} />
       </View>
-
-      {bridgeState === 'error' ? (
-        <View style={styles.inlineNotice}>
-          <Notice title="Sign-in could not be shared">
-            The page remains available, but this session could not be synchronized. Return to the Account tab and sign in again if a protected page asks.
-          </Notice>
-        </View>
-      ) : null}
-
-      {loadError ? (
-        <View style={styles.loadError}>
-          <Text style={[styles.title, { color: colors.greenDark }]}>AyahSpring could not load</Text>
-          <Text style={[styles.detail, { color: colors.text }]}>Check your connection and try again.</Text>
-          <Pressable accessibilityRole="button" onPress={() => webView.current?.reload()} style={styles.retry}>
-            <Text style={styles.retryText}>Try again</Text>
-          </Pressable>
-        </View>
-      ) : (
-        <WebView<WebViewProps>
-          ref={webView}
-          source={{ uri: baseUrl }}
-          style={styles.webView}
-          originWhitelist={['https://*', 'about:blank']}
-          javaScriptEnabled
-          domStorageEnabled
-          sharedCookiesEnabled
-          thirdPartyCookiesEnabled={false}
-          cacheEnabled
-          allowsBackForwardNavigationGestures
-          setSupportMultipleWindows={false}
-          startInLoadingState
-          onLoadStart={(event) => onLoadStart(event.nativeEvent)}
-          onLoadEnd={(event) => onLoadEnd(event.nativeEvent)}
-          onNavigationStateChange={updateNavigation}
-          onMessage={(event) => { void handleBridgeMessage(event); }}
-          onError={() => { setLoading(false); setLoadError(true); }}
-          onHttpError={(event) => {
-            if (event.nativeEvent.statusCode >= 500) setLoadError(true);
-          }}
-          renderLoading={() => (
-            <View style={styles.loading}>
-              <ActivityIndicator color={colors.green} />
-              <Text style={[styles.detail, { color: colors.muted }]}>Opening AyahSpring…</Text>
-            </View>
-          )}
-          onShouldStartLoadWithRequest={(request) => {
-            if (request.url.startsWith('https://') || request.url === 'about:blank') return true;
-            if (/^(mailto|tel):/iu.test(request.url)) {
-              void Linking.openURL(request.url).catch(() => setBridgeState('error'));
-            }
-            return false;
-          }}
-        />
-      )}
-      {loading && !loadError ? <View pointerEvents="none" style={[styles.loadingBar, { backgroundColor: colors.green }]} /> : null}
-    </SafeAreaView>
+      <Text style={styles.tileTitle}>{feature.title}</Text>
+      <Text style={styles.tileDetail}>{feature.detail}</Text>
+    </Pressable>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    screen: { flex: 1 },
-    toolbar: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth },
-    toolbarText: { flex: 1, minWidth: 0, gap: 2 },
-    title: { fontSize: 16, lineHeight: 21, fontWeight: '800' },
-    host: { fontSize: 11, lineHeight: 15, fontWeight: '600' },
-    actions: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-    actionButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
-    disabled: { opacity: 0.45 },
-    pressed: { opacity: 0.65 },
-    webView: { flex: 1, backgroundColor: colors.canvas },
-    loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: colors.canvas },
-    loadingBar: { position: 'absolute', left: 0, right: 0, top: 0, height: 2 },
-    inlineNotice: { paddingHorizontal: 10, paddingTop: 8 },
-    missingConfig: { flex: 1, justifyContent: 'center', gap: 16, padding: 22 },
-    loadError: { flex: 1, justifyContent: 'center', alignItems: 'flex-start', gap: 12, padding: 22 },
-    detail: { fontSize: 14, lineHeight: 21 },
-    retry: { minHeight: 42, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 12, backgroundColor: colors.green },
-    retryText: { color: colors.buttonText, fontWeight: '800' },
+    accountCard: { gap: 14 },
+    accountCopy: { gap: 7 },
+    eyebrow: { color: colors.green, fontSize: 11, fontWeight: '800', letterSpacing: 1.1 },
+    accountTitle: { color: colors.greenDark, fontSize: 18, lineHeight: 25, fontWeight: '800' },
+    body: { color: colors.text, fontSize: 14, lineHeight: 21 },
+    section: { gap: 12 },
+    sectionHeading: { gap: 4 },
+    sectionTitle: { color: colors.greenDark, fontSize: 20, lineHeight: 26, fontWeight: '800' },
+    sectionDetail: { color: colors.textSoft, fontSize: 13, lineHeight: 19 },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+    tile: {
+      flexBasis: '47%',
+      flexGrow: 1,
+      minWidth: 145,
+      minHeight: 142,
+      justifyContent: 'space-between',
+      gap: 9,
+      padding: 14,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 18,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      shadowColor: colors.greenDark,
+      shadowOpacity: 0.05,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 3 },
+      elevation: 1,
+    },
+    tilePressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
+    tileTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    tileIcon: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 13, backgroundColor: colors.softGreen },
+    tileTitle: { color: colors.text, fontSize: 15, lineHeight: 20, fontWeight: '800' },
+    tileDetail: { color: colors.textSoft, fontSize: 12, lineHeight: 17 },
   });
 }

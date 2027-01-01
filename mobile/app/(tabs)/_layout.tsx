@@ -74,7 +74,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="platform"
         options={{
-          title: 'All features',
+          title: 'More features',
           tabBarLabel: 'More',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons name={focused ? 'apps' : 'apps-outline'} color={color as string} size={size} />

@@ -154,7 +154,7 @@ export default function AccountScreen() {
         <AppButton title="Language preferences" icon="language-outline" tone="secondary" onPress={() => openSite('/language')} />
         <AppButton title="Certificates" icon="ribbon-outline" tone="secondary" onPress={() => router.push('/certificates')} />
         <AppButton title="Family and child learners" icon="people-outline" tone="secondary" onPress={() => router.push('/family' as Href)} />
-        <AppButton title="All AyahSpring features" icon="apps-outline" onPress={() => openSite('/')} />
+        <AppButton title="More features" icon="apps-outline" onPress={() => router.navigate('/platform' as Href)} />
       </Surface>
     </AppScreen>
   );
