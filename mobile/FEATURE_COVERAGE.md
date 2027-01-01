@@ -1,24 +1,26 @@
 # Mobile feature coverage
 
-The **More** tab is a native feature directory, not a website home page. Core learning, family, certificates, account, and accessibility flows stay on native screens. More complex services open a dedicated authenticated WebView screen inside the app; they do not launch the phone's browser.
+The **More** tab is a native feature directory, not a website home page. Core learning, family, certificates, account, accessibility, the private Dhikr counter, and the Hijri date stay on native screens. Remaining complex services open a dedicated authenticated WebView inside the app; they do not launch the phone's browser.
 
 ## Route-to-mobile map
 
 | Platform area | Mobile access | Coverage |
 | --- | --- | --- |
-| Home, course catalogue, learner enrolments, course and lesson outlines, certificates, verification, policies, family overview, and device accessibility preferences | Existing native tabs and screens | Native screens remain the primary flow. |
-| Orders, subscriptions, account security, language, checkout, guardian consent, protected playback, discussions, teaching, live sessions, institutions, support, companion tools, and other complex website features | **More → a named feature**; native buttons deep-link to the relevant dedicated in-app feature screen | Website routes and server behavior are reused without leaving the app. Protected routes require the native session first. |
+| Home, course catalogue, learner enrolments, course and lesson outlines, certificates, verification, policies, family overview, device accessibility preferences, the private Dhikr counter, and the Hijri date | Existing native tabs and screens | The Dhikr counter reads `companion.dhikr_counter` and keeps its count in screen memory only. The Hijri date reads `companion.hijri_date` and clearly labels the device's Umm al-Qura calculation as not a sighting announcement. |
+| Orders, subscriptions, account security, language, checkout, guardian consent, protected playback, discussions, teaching, live sessions, institutions, support, prayer times, Hifz tools, and other complex website features | **More → a named feature**; native buttons open the dedicated in-app feature screen | Website routes and server behavior are reused without leaving the app. Protected routes require the native session first. |
 | Admin | **More → Staff workspace**, when the signed-in web account is authorized | Kept available; native code does not invent or broaden admin permissions. |
 | External HTTPS destinations reached inside a feature | Remain in the in-app WebView without opening the phone's browser | Session credentials are never sent to an external origin. `mailto:` and `tel:` use the device handler. |
 
 Native access includes:
 
 - **More** is a native directory of app and platform features.
-- Account settings and language, order history, subscriptions, teaching, support, discussions, companion tools, institutions, and staff workspace open as named in-app features.
+- The Dhikr counter is a native, session-only tool gated by the same `companion.dhikr_counter` feature setting as the website.
+- The Hijri date is native, feature-gated by `companion.hijri_date`, and uses the platform runtime's Umm al-Qura calendar. It is not presented as a moon-sighting announcement.
+- Account settings and language, order history, subscriptions, teaching, support, discussions, prayer times, Hifz tools, institutions, and staff workspace open as named in-app WebView features.
 - Course checkout, guardian consent, and full lesson tools are reachable from their native course or lesson screens.
 - Admin pages remain available through the staff entry point, with the website's existing server-side authorization authoritative.
 
-The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/lib/platform-route.test.ts`. It currently contains 92 non-admin page routes and 48 admin page routes. Every discovered route maps to the dedicated in-app feature screen, not to the More tab itself.
+The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/lib/platform-route.test.ts`. It currently contains 92 non-admin page routes and 48 admin page routes. Every discovered route has an in-app destination; `/companion/counter` and `/companion/hijri` resolve to native screens, while the remaining web-backed routes use the authenticated WebView fallback. This inventory is not a claim that every feature is native.
 
 ## One native sign-in
 
@@ -31,4 +33,4 @@ The route inventory is verified from `web/src/app/**/page.tsx` by `mobile/src/li
 
 The EAS development and preview profiles must point at a Vercel deployment that contains the web bridge. The current PR preview is `https://platform-git-arena-4f30fd1d-platform-petkigz.vercel.app`; the production host must not be used for preview builds until the bridge is deployed there. When the preview deployment changes, update the EAS site URL to that deployment before building another test APK.
 
-Automated route-map, bridge, typecheck, lint, and Android export checks cover the wiring. A preview APK install and live Supabase sign-in roundtrip still require Codespaces/EAS and a device.
+Automated route-map, bridge, typecheck, lint, and Android export checks cover the wiring. The app sign-in has been manually confirmed. An APK install built from the latest branch and an end-to-end protected WebView handoff against the current PR preview have not been independently rechecked in this session.

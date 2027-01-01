@@ -1979,13 +1979,17 @@ that first build is expected to fail or to publish an empty page.
    Directory**: type `web`, save. Leave "Include files outside the root
    directory in the Build Step" on. Leave every command override off.
 3. **Settings → Environments → Production → Branch Tracking**: set the
-   branch to `arena/4f30fd1d-platform`, save.
+   production branch to `main`, the release merge target, and save. Keep
+   `arena/4f30fd1d-platform` and other development branches in **Preview**;
+   their Vercel checks and preview URLs are not production releases.
 4. **Settings → Environment Variables**: add only the values needed for the
    chosen environment. For a password-recovery test, include the public Supabase
    pair and `PASSWORD_RECOVERY_PROOF_SECRET`; set the service-role key only for
    workflows that require it. `OFFLINE_VAULT_SECRET` is needed for offline saves.
-5. **Deployments** → the newest deployment of `arena/4f30fd1d-platform` → ⋯ →
-   **Redeploy** (or wait for the next push to the branch).
+5. After the release has merged to `main`, open **Deployments** and verify that
+   the newest **Production** deployment was built from `main` and is Ready.
+   Do not promote or redeploy `arena/4f30fd1d-platform` as Production. Before
+   that merge, its Vercel check is only a Preview and does not verify production.
 
 If the build fails with "no such file: package-lock.json", the root
 directory or the install command is the one that is wrong. Do not override
@@ -1998,19 +2002,19 @@ Build locally first if you want to find a problem before Vercel does:
 npm ci && npm run build
 ```
 
-**Repository-reported Vercel deployment (reported date 2026-11-27; not independently
-verified):** the reported deployment date is before this recheck, but the record
-is not independently confirmed. A read-only Vercel project search for `platform`
-and `ayahspring` returned no projects; listing teams was denied for insufficient
-permissions. Do not use this recorded URL as authority to redeploy, change
-environment variables or infer current production state until the Vercel account
-scope and project are verified. No deployment was made in this session.
-
-The repository report names Vercel project `platform`, Production tracking
-`arena/4f30fd1d-platform`, at `https://platform-ten-rose.vercel.app`. It says the
-home page listed catalogue subjects from the hosted database and `/sign-in`
-showed email/password without a Google button. Signed-in pages and variables
-beyond the public Supabase pair were not checked in that report.
+**Vercel production-branch verification is still outstanding.** An earlier
+repository note reported that project `platform` tracked
+`arena/4f30fd1d-platform` for Production and named
+`https://platform-ten-rose.vercel.app`; that setting conflicts with the release
+target and is retained here only as an unverified historical report. The
+required Production tracking target is `main`; development branches belong in
+Preview. The Vercel connection denied the current read-only project search for
+insufficient access, so this repository change does **not** establish that the
+remote project setting was changed or that a Production deployment from `main`
+was verified. Before relying on the merge as a release, someone with access to
+the Vercel project must confirm/set Production Branch Tracking to `main`, then
+verify a Ready Production deployment whose source is `main`. No Vercel setting
+or deployment was changed in this session.
 
 ### 4.3 Supabase side of sign-in
 

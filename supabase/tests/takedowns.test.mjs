@@ -75,6 +75,7 @@ export async function run(ctx) {
     (await asActor(actor, 'select public.can_read_version($1) as r', [which])).rows[0].r;
 
   let noticeId = '';
+  let noticeReference = '';
   const CLAIM = 'A lesson quotes twelve pages of a published book without permission, '
     + 'and the audio is a reading of it.';
 
@@ -118,6 +119,7 @@ export async function run(ctx) {
     eq(opened.held, true, 'held on receipt');
     eq(/^TD-\d{4}-\d{4}$/.test(opened.reference), true, `the reference (${opened.reference})`);
     noticeId = opened.id;
+    noticeReference = opened.reference;
 
     // The learner cannot read it any more — this is the whole takedown.
     eq(await readable(learner), false, 'a learner reading a held version');
@@ -220,8 +222,9 @@ export async function run(ctx) {
     eq(register.counts.upheld, 1, 'one was upheld');
     eq(register.counts.released, 1, 'and one was released');
     eq(register.counts.held, 0, 'nothing is waiting');
-    assert(register.notices.some((n) => n.reference === 'TD-2026-0001' && n.status === 'rejected'),
-      'the released notice is still on the register');
+    assert(register.notices.some((n) => n.id === noticeId
+      && n.reference === noticeReference && n.status === 'rejected'),
+    'the released notice is still on the register with its reference and outcome');
     // An upheld version is not offered as a candidate for a further notice.
     eq(register.candidates.some((c) => c.versionId === version), true,
       'the released version can be noticed again');

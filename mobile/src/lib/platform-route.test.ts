@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-import { inAppPlatformHref, platformPathRequiresNativeSession } from './platform-route.ts';
+import { inAppPlatformHref, nativePlatformRoute, platformPathRequiresNativeSession } from './platform-route.ts';
 import { safePlatformPath } from './platform-bridge.ts';
 
 const webAppRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../web/src/app');
@@ -42,14 +42,21 @@ test('every website page route maps to a dedicated authenticated in-app feature 
   for (const { file, path } of mapped) {
     assert.ok(path.startsWith('/'), `${file} should resolve to a same-site path`);
     assert.equal(safePlatformPath(path), path, `${path} should pass the WebView route guard`);
-    assert.deepEqual(inAppPlatformHref(path), {
-      pathname: '/platform-web',
-      params: { path },
-    }, `${path} should open through the in-app platform feature screen`);
+    const nativeRoute = nativePlatformRoute(path);
+    assert.deepEqual(
+      inAppPlatformHref(path),
+      nativeRoute ?? { pathname: '/platform-web', params: { path } },
+      `${path} should open through its native feature or dedicated in-app platform screen`,
+    );
   }
 });
 
 test('protected platform routes require the native sign-in before opening', () => {
+  assert.deepEqual(nativePlatformRoute('/companion/counter'), '/companion/counter');
+  assert.deepEqual(nativePlatformRoute('/companion/hijri'), '/companion/hijri');
+  assert.equal(nativePlatformRoute('/companion/prayer-times'), null);
+  assert.equal(platformPathRequiresNativeSession('/companion/counter'), true);
+  assert.equal(platformPathRequiresNativeSession('/companion/hijri'), true);
   assert.equal(platformPathRequiresNativeSession('/about'), false);
   assert.equal(platformPathRequiresNativeSession('/catalogue'), false);
   assert.equal(platformPathRequiresNativeSession('/courses/arabic-basics'), false);

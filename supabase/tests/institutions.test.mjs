@@ -37,6 +37,10 @@ export async function run(ctx) {
   }
 
   const scalar = async (sql, params = []) => (await q(sql, params)).rows[0];
+  const reportWindow = await scalar(
+    `select to_char(current_date - 365, 'YYYY-MM-DD') as from_date,
+            to_char(current_date + 365, 'YYYY-MM-DD') as to_date`,
+  );
   const call = async (actor, fn, params = []) =>
     (await asActor(actor, `select public.${fn} as r`, params)).rows[0].r;
 
@@ -244,7 +248,7 @@ export async function run(ctx) {
               where id = $1`, [enrolment]);
 
     const report = await call(inside.user_id, 'institution_report($1,$2)',
-      ['2025-01-01', '2026-12-31']);
+      [reportWindow.from_date, reportWindow.to_date]);
     eq(report.totals.members, 3, 'members counted');
     assert(report.totals.learners >= 1, 'the member’s own learner profile is not counted');
     assert(report.totals.enrolments >= 1, 'the enrolment is not counted');
@@ -278,7 +282,7 @@ export async function run(ctx) {
       `insert into public.course_enrolments (learner_profile_id, course_id, course_version_id, source)
        values ($1,$2,$3,'free')`, [learner, course, version]);
 
-    const mine = await call(head, 'institution_report($1,$2)', ['2025-01-01', '2026-12-31']);
+    const mine = await call(head, 'institution_report($1,$2)', [reportWindow.from_date, reportWindow.to_date]);
     assert(!mine.courses.some((c) => c.course === 'Fiqh basics'),
       'an outsider’s enrolment appeared in the institution report');
   });
@@ -296,7 +300,7 @@ export async function run(ctx) {
 
     const exportReport = await q(
       'select public.institution_api_report($1,$2,$3,$4) as r',
-      [prefix, hash, '2025-01-01', '2026-12-31']);
+      [prefix, hash, reportWindow.from_date, reportWindow.to_date]);
     eq(exportReport.rows[0].r.totals.members, 3, 'the key reads the same report');
 
     const used = await scalar(
@@ -305,7 +309,7 @@ export async function run(ctx) {
 
     await rejects(
       () => q('select public.institution_api_report($1,$2,$3,$4)',
-        [prefix, 'e'.repeat(64), '2025-01-01', '2026-12-31']),
+        [prefix, 'e'.repeat(64), reportWindow.from_date, reportWindow.to_date]),
       /bad_key/);
 
     const keyId = (await scalar('select id from public.institution_api_keys where prefix = $1',
@@ -317,7 +321,7 @@ export async function run(ctx) {
 
     await rejects(
       () => q('select public.institution_api_report($1,$2,$3,$4)',
-        [prefix, hash, '2025-01-01', '2026-12-31']),
+        [prefix, hash, reportWindow.from_date, reportWindow.to_date]),
       /bad_key/);
   });
 
@@ -328,11 +332,11 @@ export async function run(ctx) {
 
     for (let i = 0; i < 240; i += 1) {
       await q('select public.institution_api_report($1,$2,$3,$4)',
-        [prefix, hash, '2025-01-01', '2026-12-31']);
+        [prefix, hash, reportWindow.from_date, reportWindow.to_date]);
     }
     await rejects(
       () => q('select public.institution_api_report($1,$2,$3,$4)',
-        [prefix, hash, '2025-01-01', '2026-12-31']),
+        [prefix, hash, reportWindow.from_date, reportWindow.to_date]),
       /rate_limited/);
 
     const calls = await scalar(

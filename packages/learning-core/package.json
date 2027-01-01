@@ -20,6 +20,10 @@
       "types": "./src/embed.ts",
       "import": "./src/embed.ts"
     },
+    "./hijri-date": {
+      "types": "./src/hijri-date.ts",
+      "import": "./src/hijri-date.ts"
+    },
     "./lessons": {
       "types": "./src/lessons.ts",
       "import": "./src/lessons.ts"

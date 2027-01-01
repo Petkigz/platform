@@ -72,6 +72,8 @@ function RootNavigator() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="platform-web" options={{ headerShown: false }} />
+          <Stack.Screen name="companion/counter" options={{ title: 'Dhikr counter' }} />
+          <Stack.Screen name="companion/hijri" options={{ title: 'Hijri calendar' }} />
           <Stack.Screen name="sign-in" options={{ title: 'Sign in' }} />
           <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
           <Stack.Screen name="forgot-password" options={{ title: 'Reset password' }} />
