@@ -52,3 +52,12 @@ test('native WebView bridge setup retries if the transport arrives after hydrati
   assert.match(component, /window\.addEventListener\('ayahspring:native-bridge-init', onNativeBridgeInit\)/u);
   assert.doesNotMatch(component, /const bridge = window\.ReactNativeWebView;\s*if \(!bridge\) return/u);
 });
+
+test('native WebView reports its bridge probe separately from session handoff', () => {
+  const component = readFileSync(new URL('../app/_shared/native-session-bridge.tsx', import.meta.url), 'utf8');
+  const route = readFileSync(new URL('../app/api/session/route.ts', import.meta.url), 'utf8');
+  assert.match(component, /x-ayahspring-native-bridge-probe/u);
+  assert.match(component, /sendNativeBridgeProbe\(\)/u);
+  assert.match(route, /request\.headers\.get\('x-ayahspring-native-bridge-probe'\) === '1'/u);
+  assert.match(route, /\[native-session-bridge\] webview_probe_received/u);
+});

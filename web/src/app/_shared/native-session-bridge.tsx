@@ -37,6 +37,15 @@ function hasPendingNativeSignOut(): boolean {
   return window.__AYAHSPRING_NATIVE_SIGN_OUT__ === true;
 }
 
+function sendNativeBridgeProbe() {
+  void fetch('/api/session', {
+    cache: 'no-store',
+    headers: { 'x-ayahspring-native-bridge-probe': '1' },
+  }).catch(() => {
+    // This probe is diagnostic only and must never interrupt session handoff.
+  });
+}
+
 function attachNativeSessionBridge(bridge: NativeWebViewBridge): () => void {
   if (!isSupabaseConfigured()) {
     let active = true;
@@ -264,11 +273,16 @@ export function NativeSessionBridge() {
     let retryAttempts = 0;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
     let detachBridge: (() => void) | null = null;
+    let probeSent = false;
 
     const isNativeBridgeInitPending = () => isNativeBridgeId(window.__AYAHSPRING_NATIVE_BRIDGE_ID__);
     const tryAttach = () => {
       if (!active || detachBridge) return;
       const bridge = window.ReactNativeWebView;
+      if (!probeSent && (bridge || isNativeBridgeInitPending())) {
+        probeSent = true;
+        sendNativeBridgeProbe();
+      }
       if (bridge && typeof bridge.postMessage === 'function') {
         detachBridge = attachNativeSessionBridge(bridge);
         return;
