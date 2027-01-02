@@ -1,0 +1,57 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The staff desk for institutions, `/admin/institutions`: what an
+ * institution is and is not, the form that opens one, the domains waiting to
+ * be checked and the two decisions about each, every institution with its
+ * counts, the form that changes an administrator, what schools have bought
+ * and the form that records an order, and a sentence for each way any of
+ * that is refused.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the other
+ * staff pages (`staff.`, `console.`, `pcon.`, `rreg.`, `crq.`). **Written by
+ * the people who built the site and read by no speaker.** Several of these
+ * sentences say what a member of staff can rely on: that an institution's
+ * administrators read counts and no names, that nobody joins by a domain
+ * until somebody has checked it, that the short name cannot be changed from
+ * this page, that no payment is taken here, that an empty price is not a
+ * price of nothing, and what to do when nobody knows whether an order was
+ * recorded. A wrong one misdescribes a rule, and the last of them could have
+ * a school's order written down twice. Nothing here enforces any of it: the
+ * database and the route decide, whatever the sentence says.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}`, `{min}` and `{max}` arrive in the reader's digits
+ * and `{date}` as the reader's calendar writes a moment, with its zone;
+ * `{institution}` is a name somebody typed. `{flag}` is the name of a
+ * switch, `{address}` a path on this site and `{example}` something to type
+ * (`15.50`, `USD`): all three stay in Latin letters.
+ *
+ * "Institution", "administrator", "member", "domain", "record" and "staff"
+ * are said as `inst.` and `iadm.` say them to the institution's own people;
+ * "order", "code", "invoice" and "school" as `seat.` says them; "the owner"
+ * as `pcon.` says it. A "madrasah" and a "school" are two kinds here, so a
+ * language whose everyday word for a school is its word for a madrasah
+ * (Arabic, Persian) qualifies the first. Dari keeps the plain word for a
+ * madrasah and its own word for a school. French puts a no-break space
+ * before `:`, `;` and `?`. Uzbek writes oʻ and gʻ with U+02BB and the
+ * glottal mark with U+02BC. Thai has no full stops. Dari is the Persian
+ * with the words the older parts use in Afghanistan.
+ *
+ * Eleven sentences are copies, letter for letter, of what older parts say
+ * in every one of the languages: the eyebrow, the title, "Course", the two
+ * counts of codes, "Working…", and five refusals (signed out, no account
+ * has that address, a whole number between two limits, could not be done,
+ * could not be confirmed). They are copied rather than borrowed so that
+ * this part is whole on its own.
+ *
+ * Not here: an institution's name and short name, a domain, the record to
+ * look for, a course's title and anything a member of staff types are
+ * somebody's own words, in whatever language they were typed. Nothing the
+ * database says in its own words is here either: a refusal reaches the
+ * reader as one of the `idir.e…` sentences or not at all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/idir.txt`.
+ */

@@ -1,0 +1,41 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "environment": "development",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://glhxtsgrhhvtbsnlxgxu.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_nsuytBzRtNNSxMzsJbinvg_ITfrcFUS",
+        "EXPO_PUBLIC_SITE_URL": "https://platform-git-arena-4f30fd1d-platform-petkigz.vercel.app"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "uploadSourceMaps": true,
+      "environment": "preview",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://glhxtsgrhhvtbsnlxgxu.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_nsuytBzRtNNSxMzsJbinvg_ITfrcFUS",
+        "EXPO_PUBLIC_SITE_URL": "https://platform-git-arena-4f30fd1d-platform-petkigz.vercel.app"
+      },
+      "android": {
+        "buildType": "apk",
+        "uploadDebugSymbols": true
+      },
+      "ios": {
+        "simulator": false,
+        "uploadDebugSymbols": true
+      }
+    }
+  }
+}

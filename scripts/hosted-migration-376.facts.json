@@ -1,0 +1,22 @@
+{
+  "before": [
+    "function|moderate_course_review(uuid,text,text)|definer=true|settings=search_path=public|returns=void|arguments=p_review_id uuid, p_state text, p_note text DEFAULT NULL::text|body=fd64c739ff49ad617437b34dd97a71c4",
+    "function|moderate_course_review(uuid,text,text,timestamptz)|absent",
+    "function|record_institution_seat_order(uuid,uuid,integer,text,text,bigint,text,uuid,text)|definer=true|settings=search_path=public|returns=jsonb|arguments=p_institution uuid, p_course uuid, p_seats integer, p_invoice_reference text, p_reason text, p_unit_price_minor bigint DEFAULT NULL::bigint, p_currency text DEFAULT NULL::text, p_course_version uuid DEFAULT NULL::uuid, p_note text DEFAULT NULL::text|body=331323b03a48bb7511ceb97c5b4b8883",
+    "function|record_institution_seat_order(uuid,uuid,integer,text,text,bigint,text,uuid,text,integer)|absent",
+    "named|moderate_course_review|p_review_id uuid, p_state text, p_note text",
+    "named|record_institution_seat_order|p_institution uuid, p_course uuid, p_seats integer, p_invoice_reference text, p_reason text, p_unit_price_minor bigint, p_currency text, p_course_version uuid, p_note text",
+    "trigger|course_reviews|course_reviews_set_updated_at|on=O|when=19|runs=set_updated_at",
+    "trigger|institutions|institutions_set_updated_at|on=O|when=19|runs=set_updated_at"
+  ],
+  "after": [
+    "function|moderate_course_review(uuid,text,text)|absent",
+    "function|moderate_course_review(uuid,text,text,timestamptz)|definer=true|settings=search_path=public|returns=void|arguments=p_review_id uuid, p_state text, p_note text DEFAULT NULL::text, p_read timestamp with time zone DEFAULT NULL::timestamp with time zone|body=cd442c5d56ffd57274e85340dfa5e776",
+    "function|record_institution_seat_order(uuid,uuid,integer,text,text,bigint,text,uuid,text)|absent",
+    "function|record_institution_seat_order(uuid,uuid,integer,text,text,bigint,text,uuid,text,integer)|definer=true|settings=search_path=public|returns=jsonb|arguments=p_institution uuid, p_course uuid, p_seats integer, p_invoice_reference text, p_reason text, p_unit_price_minor bigint DEFAULT NULL::bigint, p_currency text DEFAULT NULL::text, p_course_version uuid DEFAULT NULL::uuid, p_note text DEFAULT NULL::text, p_seen integer DEFAULT NULL::integer|body=5c3ee84efdd618941435c165cdc7c785",
+    "named|moderate_course_review|p_review_id uuid, p_state text, p_note text, p_read timestamp with time zone",
+    "named|record_institution_seat_order|p_institution uuid, p_course uuid, p_seats integer, p_invoice_reference text, p_reason text, p_unit_price_minor bigint, p_currency text, p_course_version uuid, p_note text, p_seen integer",
+    "trigger|course_reviews|course_reviews_set_updated_at|on=O|when=19|runs=set_updated_at",
+    "trigger|institutions|institutions_set_updated_at|on=O|when=19|runs=set_updated_at"
+  ]
+}

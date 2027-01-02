@@ -1,0 +1,89 @@
+# One-time, protected and version-preserving apply of the exact local 395–405
+# chain to the sole hosted AyahSpring project under development. There is no
+# separate staging project or branch. This workflow does not deploy the web app,
+# enable feature flags, configure a cron, or contact a payment provider.
+#
+# Trigger only with a commit message beginning:
+#   "test: apply ayahspring migrations 405 from 394"
+# The legacy `test` prefix is not an environment claim. The protected environment
+# must require owner approval. Before any database secret is released, the job
+# also requires explicit target/migration readiness and a current private,
+# account-bearing backup with a verified restore, attested in the environment.
+name: Apply Supabase migrations 395–405 (protected)
+on:
+  push:
+    branches:
+      - arena/4f30fd1d-platform
+permissions:
+  contents: read
+concurrency:
+  group: ayahspring-supabase-migrations-405
+  cancel-in-progress: false
+jobs:
+  apply-405:
+    if: >-
+      github.repository == 'Petkigz/platform' &&
+      github.ref == 'refs/heads/arena/4f30fd1d-platform' &&
+      startsWith(github.event.head_commit.message, 'test: apply ayahspring migrations 405 from 394')
+    runs-on: ubuntu-latest
+    environment: ayahspring-test-migration-apply
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Confirm this is the pushed commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      # These attestations are not secrets. Fail before installing anything or
+      # releasing a database secret if any required owner approval is absent.
+      - name: Check protected readiness attestations
+        env:
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_TARGET_CONFIRMED: ${{ vars.AYAHSPRING_TEST_TARGET_CONFIRMED }}
+          AYAHSPRING_TEST_MIGRATION_405_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_405_READY }}
+          AYAHSPRING_TEST_MIGRATION_405_BACKUP_RESTORE_VERIFIED: ${{ vars.AYAHSPRING_TEST_MIGRATION_405_BACKUP_RESTORE_VERIFIED }}
+        run: |
+          test "$AYAHSPRING_TEST_APPLY_READY" = yes || { echo 'Protected apply readiness is not confirmed.'; exit 1; }
+          test "$AYAHSPRING_TEST_TARGET_CONFIRMED" = yes || { echo 'The hosted target is not confirmed.'; exit 1; }
+          test "$AYAHSPRING_TEST_MIGRATION_405_READY" = yes || { echo 'Migration-405 readiness is not confirmed.'; exit 1; }
+          test "$AYAHSPRING_TEST_MIGRATION_405_BACKUP_RESTORE_VERIFIED" = yes || { echo 'A current private account-bearing backup/restore is not verified.'; exit 1; }
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      # No database secret is available to these tests, dependency installs or
+      # the CLI dry-run. The full database and web suites must pass first.
+      - name: Install reviewed dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Repository, grants and schema checks
+        run: |
+          npm run check:repo
+          node scripts/platform-grants-check.mjs
+          node scripts/postgrest-schema-snapshot.mjs --check
+      - name: Exact 394-to-405 migration guard tests
+        run: node --test scripts/hosted-migration-405.test.mjs
+      - name: Complete migration-backed database suite
+        run: npm run test:db
+      - name: Complete web suite, typecheck and focused lint
+        run: |
+          npm run test:web
+          npm run typecheck:web
+          npm run lint
+      - name: Install pinned Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ayahspring-cli" --no-save --no-audit --no-fund supabase@3.1.0
+          test "$("$RUNNER_TEMP/ayahspring-cli/node_modules/.bin/supabase" --version)" = '3.1.0'
+      # The migration runner verifies exact history and bytes, pinned TLS,
+      # PGlite structural fingerprints, protected feature flags, the new idle
+      # worker row, transactional rollback rehearsal and exact CLI dry-run.
+      # Credentials are exposed only for this final guarded step.
+      - name: Rehearse, apply exactly 395–405, then verify 405 versions
+        run: node scripts/hosted-migration-405.mjs
+        env:
+          SUPABASE_CLI_BIN: ${{ runner.temp }}/ayahspring-cli/node_modules/.bin/supabase
+          AYAHSPRING_TEST_DATABASE_URL: ${{ secrets.AYAHSPRING_TEST_DATABASE_URL }}
+          AYAHSPRING_TEST_DATABASE_PASSWORD: ${{ secrets.AYAHSPRING_TEST_DATABASE_PASSWORD }}
+          AYAHSPRING_TEST_APPLY_READY: ${{ vars.AYAHSPRING_TEST_APPLY_READY }}
+          AYAHSPRING_TEST_TARGET_CONFIRMED: ${{ vars.AYAHSPRING_TEST_TARGET_CONFIRMED }}
+          AYAHSPRING_TEST_MIGRATION_405_READY: ${{ vars.AYAHSPRING_TEST_MIGRATION_405_READY }}
+          AYAHSPRING_TEST_MIGRATION_405_BACKUP_RESTORE_VERIFIED: ${{ vars.AYAHSPRING_TEST_MIGRATION_405_BACKUP_RESTORE_VERIFIED }}

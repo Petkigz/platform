@@ -1,0 +1,1377 @@
+### ar
+يدرس الصف المحدَّد بتاريخ إصدارًا منشورًا واحدًا من هذه الدورة معًا، ابتداءً من يوم تختاره. تعرض هذه الصفحة عدد من في كل صف ولا تعرض من هم.
+تعذّرت قراءة صفوف هذه الدورة الآن. لم يتغيّر شيء. حمّل الصفحة من جديد.
+تعذّرت الآن قراءة عدد من فيه.
+الصفوف المحدَّدة بتاريخ متوقفة في هذا الموقع الآن. لا يمكن إنشاء صف ولا فتحه للانضمام، ولا يستطيع أحد أن ينضم إلى صف. ما زال ممكنًا إغلاق صف أو إلغاؤه، ومن هم في صف ما زالوا يرونه ويستطيعون مغادرته.
+أنشئ صفًّا
+المتعلّم، أو وليّه إن كان طفلًا، هو من يختار الانضمام إلى صف. لا تستطيع أن تضع أحدًا في صف.
+الإصدار المنشور
+يحتاج الصف إلى إصدار منشور، وليس لهذه الدورة إصدار منشور بعد.
+اسم الصف
+كلمات قليلة عنه (اختياري)
+يبدأ
+ينتهي
+إن تُرك فارغًا فلا تاريخ انتهاء للصف.
+المقاعد
+إن تُرك فارغًا فلا حد.
+يُغلق الانضمام
+إن تُرك فارغًا أُغلق الانضمام عند بدء الصف. يمكن نقله لاحقًا ما لم يُغلق الصف أو يُلغَ.
+الأوقات التي تكتبها هنا هي بحسب ساعة هذا الجهاز.
+أنشئ الصف
+لا صفوف بعد.
+في الصف الآن: {count}
+غادروا: {count}
+كيف يسير الصف
+افتحه للانضمام
+أغلقه أمام المنضمّين الجدد
+هل تغلق هذا الصف أمام المنضمّين الجدد؟ يستمر لمن هم فيه، ولا يمكن فتحه للانضمام مرة أخرى.
+ألغِ الصف
+هل تلغي هذا الصف؟ الصف الملغى لا يمكن فتحه من جديد.
+لا، اتركه كما هو
+غيّر المقاعد
+لا يمكن أن تقلّ المقاعد عن عدد من هم في الصف الآن: لا يُخرَج أحد ليصحّ رقم. يُعرض على المتعلّمين عدد المقاعد المشغولة، والصف الذي لم يبقَ فيه مقعد يُعرض ممتلئًا.
+انقل التاريخ
+نقله إلى وقت لاحق يُدخل من جاء متأخرًا. لا يمكن أن يكون بعد نهاية الصف.
+أُنشئ الصف ولم يُفتح بعد. افتحه حين يجوز للناس الانضمام.
+الصف مفتوح للانضمام.
+أُغلق الصف أمام المنضمّين الجدد.
+أُلغي الصف.
+تغيّرت المقاعد.
+نُقل يوم إغلاق الانضمام.
+الصفوف المحدَّدة بتاريخ متوقفة في هذا الموقع الآن، فلا يمكن إنشاء صف ولا فتحه. لم يتغيّر شيء.
+يحتاج الصف إلى دورة نشطة وإلى إصدار منشور منها. لم يتغيّر شيء.
+اكتب اسمًا للصف، بما لا يزيد على {max} حرفًا.
+اجعل الكلمات عنه لا تزيد على {max} حرفًا.
+اختر متى يبدأ الصف، في وقت بعد الآن.
+يجب أن ينتهي الصف بعد أن يبدأ.
+المقاعد عدد صحيح، واحد أو أكثر. اتركه فارغًا إن لم يكن هناك حد.
+في هذا الصف الآن أكثر من ذلك، ولا يمكن أن تقلّ المقاعد عنهم. لم يتغيّر شيء.
+يجب أن يُغلق الانضمام في وقت بعد الآن، وألّا يتأخر عن نهاية الصف.
+لم يعد هذا الصف كما عرضته هذه الصفحة. لم يتغيّر شيء. حمّل الصفحة من جديد.
+كان موعد بدء هذا الصف قبل الآن، فلا يمكن فتحه. أنشئ صفًّا جديدًا.
+### ur
+تاریخ وار کلاس اس کورس کا ایک شائع شدہ نسخہ ساتھ مل کر پڑھتی ہے، اُس دن سے جو آپ چنیں۔ یہ صفحہ بتاتا ہے کہ ہر کلاس میں کتنے لوگ ہیں، یہ نہیں کہ وہ کون ہیں۔
+اس کورس کی کلاسیں ابھی پڑھی نہیں جا سکیں۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس میں کتنے لوگ ہیں، یہ ابھی پڑھا نہیں جا سکا۔
+اس سائٹ پر تاریخ وار کلاسیں ابھی بند ہیں۔ کوئی کلاس نہ بنائی جا سکتی ہے نہ شامل ہونے کے لیے کھولی جا سکتی ہے، اور کوئی کسی کلاس میں شامل نہیں ہو سکتا۔ کلاس اب بھی بند یا منسوخ کی جا سکتی ہے، اور جو لوگ پہلے سے کسی کلاس میں ہیں وہ اسے اب بھی دیکھ اور چھوڑ سکتے ہیں۔
+کلاس بنائیں
+سیکھنے والا، یا بچے کی طرف سے اُس کا سرپرست، خود کلاس میں شامل ہونا چنتا ہے۔ آپ کسی کو کلاس میں نہیں ڈال سکتے۔
+شائع شدہ نسخہ
+کلاس کے لیے ایک شائع شدہ نسخہ چاہیے، اور اس کورس کا ابھی کوئی نہیں۔
+کلاس کا نام
+اس کے بارے میں چند الفاظ (اختیاری)
+آغاز
+اختتام
+خالی چھوڑنے پر کلاس کے اختتام کی کوئی تاریخ نہیں ہوتی۔
+نشستیں
+خالی چھوڑنے پر کوئی حد نہیں ہوتی۔
+شامل ہونا بند ہو گا
+خالی چھوڑنے پر شامل ہونا کلاس شروع ہونے پر بند ہو جاتا ہے۔ اسے بعد میں آگے پیچھے کیا جا سکتا ہے، جب تک کلاس بند یا منسوخ نہ ہو۔
+جو اوقات آپ یہاں لکھتے ہیں وہ اس ڈیوائس کی گھڑی کے مطابق ہیں۔
+یہ کلاس بنائیں
+ابھی کوئی کلاس نہیں۔
+اس وقت کلاس میں: {count}
+چھوڑ چکے ہیں: {count}
+کلاس کیسی چل رہی ہے
+شامل ہونے کے لیے کھولیں
+نئے شامل ہونے والوں کے لیے بند کریں
+کیا یہ کلاس نئے شامل ہونے والوں کے لیے بند کرنی ہے؟ جو لوگ اس میں ہیں اُن کے لیے یہ جاری رہتی ہے، اور اسے شامل ہونے کے لیے دوبارہ نہیں کھولا جا سکتا۔
+کلاس منسوخ کریں
+کیا یہ کلاس منسوخ کرنی ہے؟ منسوخ کی گئی کلاس دوبارہ نہیں کھولی جا سکتی۔
+نہیں، اسے جیسی ہے ویسی رہنے دیں
+نشستیں بدلیں
+نشستیں اُن لوگوں کی تعداد سے کم نہیں ہو سکتیں جو پہلے سے کلاس میں ہیں: کسی عدد کو درست کرنے کے لیے کسی کو نکالا نہیں جاتا۔ سیکھنے والوں کو دکھایا جاتا ہے کہ کتنی نشستیں بھر چکی ہیں، اور جس کلاس میں کوئی نشست نہ بچے وہ بھری ہوئی دکھائی جاتی ہے۔
+تاریخ بدلیں
+اسے آگے بڑھانے سے وہ شخص شامل ہو سکتا ہے جو دیر سے آیا۔ یہ کلاس کے اختتام کے بعد نہیں ہو سکتی۔
+کلاس بن گئی ہے اور ابھی کھلی نہیں۔ جب لوگ شامل ہو سکتے ہوں تب اسے کھولیں۔
+کلاس شامل ہونے کے لیے کھلی ہے۔
+کلاس نئے شامل ہونے والوں کے لیے بند ہے۔
+کلاس منسوخ ہو گئی۔
+نشستیں بدل گئیں۔
+شامل ہونا بند ہونے کا دن بدل گیا۔
+اس سائٹ پر تاریخ وار کلاسیں ابھی بند ہیں، اس لیے کوئی کلاس بنائی یا کھولی نہیں جا سکتی۔ کچھ نہیں بدلا۔
+کلاس کے لیے ایک فعال کورس اور اُس کا ایک شائع شدہ نسخہ چاہیے۔ کچھ نہیں بدلا۔
+کلاس کو ایک نام دیں، زیادہ سے زیادہ {max} حروف میں۔
+اس کے بارے میں الفاظ زیادہ سے زیادہ {max} حروف میں رکھیں۔
+چنیں کہ کلاس کب شروع ہو گی، اب کے بعد کا وقت۔
+کلاس کو اپنے آغاز کے بعد ختم ہونا ہے۔
+نشستیں ایک پورا عدد ہیں، ایک یا اس سے زیادہ۔ کوئی حد نہ ہو تو اسے خالی چھوڑیں۔
+اس کلاس میں پہلے ہی اس سے زیادہ لوگ ہیں، اور نشستیں اُن سے کم نہیں ہو سکتیں۔ کچھ نہیں بدلا۔
+شامل ہونا اب کے بعد بند ہونا چاہیے، اور کلاس کے اختتام سے دیر میں نہیں۔
+یہ کلاس اب ویسی نہیں رہی جیسی اس صفحے نے دکھائی تھی۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+اس کلاس کو اب سے پہلے شروع ہونا تھا، اس لیے اسے کھولا نہیں جا سکتا۔ نئی کلاس بنائیں۔
+### fa
+کلاس تاریخ‌دار یک نسخهٔ منتشرشدهٔ این دوره را با هم می‌خواند، از روزی که شما برمی‌گزینید. این صفحه نشان می‌دهد در هر کلاس چند نفر هستند، نه اینکه چه کسانی‌اند.
+کلاس‌های این دوره اکنون خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+شمار کسانی که در آن هستند اکنون خوانده نشد.
+کلاس‌های تاریخ‌دار هم‌اکنون در این سایت خاموش‌اند. نمی‌توان کلاسی ساخت یا برای پیوستن باز کرد، و کسی نمی‌تواند به کلاسی بپیوندد. همچنان می‌توان کلاسی را بست یا لغو کرد، و کسانی که در کلاسی هستند همچنان آن را می‌بینند و می‌توانند ترکش کنند.
+ساختن کلاس
+یادگیرنده، یا سرپرست کودک به جای او، خودش پیوستن به کلاس را برمی‌گزیند. شما نمی‌توانید کسی را در کلاسی بگذارید.
+نسخهٔ منتشرشده
+کلاس به نسخه‌ای منتشرشده نیاز دارد، و این دوره هنوز هیچ ندارد.
+نام کلاس
+چند کلمه دربارهٔ آن (اختیاری)
+شروع
+پایان
+اگر خالی بماند، کلاس تاریخ پایان ندارد.
+جاها
+اگر خالی بماند، سقفی نیست.
+بسته شدن پیوستن
+اگر خالی بماند، پیوستن با شروع کلاس بسته می‌شود. بعداً می‌توان جابه‌جایش کرد، تا وقتی کلاس بسته یا لغو نشده است.
+زمان‌هایی که اینجا می‌نویسید به ساعت همین دستگاه است.
+کلاس را بساز
+هنوز کلاسی نیست.
+اکنون در کلاس: {count}
+ترک کرده‌اند: {count}
+کلاس چگونه پیش می‌رود
+برای پیوستن باز کن
+به روی اعضای تازه ببند
+این کلاس به روی اعضای تازه بسته شود؟ برای کسانی که در آن هستند ادامه دارد، و دیگر نمی‌توان آن را برای پیوستن باز کرد.
+کلاس را لغو کن
+این کلاس لغو شود؟ کلاس لغوشده را نمی‌توان دوباره باز کرد.
+نه، همان‌طور که هست بماند
+جاها را تغییر بده
+جاها نمی‌تواند از شمار کسانی که هم‌اکنون در کلاس هستند کمتر شود: کسی را بیرون نمی‌کنند تا عددی درست درآید. به یادگیرندگان نشان داده می‌شود چند جا پر شده است، و کلاسی که جایی برایش نمانده پر نشان داده می‌شود.
+تاریخ را جابه‌جا کن
+دیرتر کردنش کسی را که دیر رسیده راه می‌دهد. نمی‌تواند دیرتر از پایان کلاس باشد.
+کلاس ساخته شد و هنوز باز نیست. وقتی افراد می‌توانند بپیوندند بازش کنید.
+کلاس برای پیوستن باز است.
+کلاس به روی اعضای تازه بسته است.
+کلاس لغو شد.
+جاها تغییر کرد.
+روز بسته شدن پیوستن جابه‌جا شد.
+کلاس‌های تاریخ‌دار هم‌اکنون در این سایت خاموش‌اند، پس نمی‌توان کلاسی ساخت یا باز کرد. چیزی تغییر نکرد.
+کلاس به دوره‌ای فعال و نسخه‌ای منتشرشده از آن نیاز دارد. چیزی تغییر نکرد.
+به کلاس نامی بدهید، در حداکثر {max} نویسه.
+کلمه‌های دربارهٔ آن را در حداکثر {max} نویسه نگه دارید.
+برگزینید کلاس کی شروع می‌شود، زمانی پس از اکنون.
+کلاس باید پس از شروعش پایان یابد.
+جاها عددی صحیح است، یک یا بیشتر. اگر سقفی نیست خالی بگذارید.
+هم‌اکنون بیش از این در این کلاس هستند، و جاها نمی‌تواند از آنان کمتر شود. چیزی تغییر نکرد.
+پیوستن باید پس از اکنون بسته شود، و نه دیرتر از پایان کلاس.
+این کلاس دیگر آن‌گونه نیست که این صفحه نشان داد. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+این کلاس باید پیش از اکنون شروع می‌شد، پس نمی‌توان بازش کرد. کلاس تازه‌ای بسازید.
+### fa-af
+صنف تاریخ‌دار یک نسخهٔ نشرشدهٔ این کورس را یکجا می‌خواند، از روزی که شما انتخاب می‌کنید. این صفحه نشان می‌دهد در هر صنف چند نفر هستند، نه اینکه کی‌ها هستند.
+صنف‌های این کورس حالا خوانده نشد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+شمار کسانی که در آن هستند حالا خوانده نشد.
+صنف‌های تاریخ‌دار همین حالا در این سایت خاموش‌اند. نمی‌توان صنفی ساخت یا برای پیوستن باز کرد، و کسی به صنفی پیوسته نمی‌تواند. هنوز می‌توان صنفی را بست یا لغو کرد، و کسانی که در صنفی هستند هنوز آن را می‌بینند و ترکش کرده می‌توانند.
+ساختن صنف
+شاگرد، یا سرپرست طفل به جای او، خودش پیوستن به صنف را انتخاب می‌کند. شما کسی را در صنفی گذاشته نمی‌توانید.
+نسخهٔ نشرشده
+صنف به نسخه‌ای نشرشده نیاز دارد، و این کورس هنوز هیچ ندارد.
+نام صنف
+چند کلمه دربارهٔ آن (اختیاری)
+آغاز
+پایان
+اگر خالی بماند، صنف تاریخ ختم ندارد.
+جای‌ها
+اگر خالی بماند، حدی نیست.
+بسته شدن پیوستن
+اگر خالی بماند، پیوستن با آغاز صنف بسته می‌شود. بعداً می‌توان جابه‌جایش کرد، تا وقتی صنف بسته یا لغو نشده است.
+وقت‌هایی که اینجا می‌نویسید به ساعت همین دستگاه است.
+صنف را بساز
+هنوز صنفی نیست.
+حالا در صنف: {count}
+ترک کرده‌اند: {count}
+صنف چگونه پیش می‌رود
+برای پیوستن باز کن
+به روی شاگردان تازه ببند
+این صنف به روی شاگردان تازه بسته شود؟ برای کسانی که در آن هستند ادامه دارد، و دیگر نمی‌توان آن را برای پیوستن باز کرد.
+صنف را لغو کن
+این صنف لغو شود؟ صنف لغوشده را نمی‌توان دوباره باز کرد.
+نه، همان‌طور که هست بماند
+جای‌ها را تغییر بده
+جای‌ها از شمار کسانی که همین حالا در صنف هستند کمتر شده نمی‌تواند: کسی را بیرون نمی‌کنند تا عددی درست شود. به شاگردان نشان داده می‌شود چند جای پر شده است، و صنفی که جایی برایش نمانده پر نشان داده می‌شود.
+تاریخ را جابه‌جا کن
+دیرتر کردنش کسی را که ناوقت رسیده راه می‌دهد. از پایان صنف دیرتر بوده نمی‌تواند.
+صنف ساخته شد و هنوز باز نیست. وقتی مردم پیوسته می‌توانند بازش کنید.
+صنف برای پیوستن باز است.
+صنف به روی شاگردان تازه بسته است.
+صنف لغو شد.
+جای‌ها تغییر کرد.
+روز بسته شدن پیوستن جابه‌جا شد.
+صنف‌های تاریخ‌دار همین حالا در این سایت خاموش‌اند، پس نمی‌توان صنفی ساخت یا باز کرد. چیزی تغییر نکرد.
+صنف به کورسی فعال و نسخه‌ای نشرشده از آن نیاز دارد. چیزی تغییر نکرد.
+به صنف نامی بدهید، در حداکثر {max} حرف.
+کلمه‌های دربارهٔ آن را در حداکثر {max} حرف نگه دارید.
+انتخاب کنید صنف چه وقت آغاز می‌شود، وقتی پس از حالا.
+صنف باید پس از آغازش پایان یابد.
+جای‌ها یک عدد تام است، یک یا بیشتر. اگر حدی نیست خالی بگذارید.
+همین حالا بیشتر از این در این صنف هستند، و جای‌ها از آنان کمتر شده نمی‌تواند. چیزی تغییر نکرد.
+پیوستن باید پس از حالا بسته شود، و نه دیرتر از پایان صنف.
+این صنف دیگر آن‌طور نیست که این صفحه نشان داد. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+این صنف باید پیش از حالا آغاز می‌شد، پس نمی‌توان بازش کرد. صنف نوی بسازید.
+### tr
+Tarihli bir sınıf, bu kursun yayımlanmış tek bir sürümünü sizin seçtiğiniz günden başlayarak birlikte çalışır. Bu sayfa her sınıfta kaç kişi olduğunu gösterir, kim olduklarını göstermez.
+Bu kursun sınıfları şu anda okunamadı. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+İçinde kaç kişi olduğu şu anda okunamadı.
+Tarihli sınıflar şu anda bu sitede kapalı. Sınıf oluşturulamaz ve katılıma açılamaz, kimse de bir sınıfa katılamaz. Bir sınıf yine de kapatılabilir veya iptal edilebilir; sınıfta olanlar onu görmeyi sürdürür ve sınıftan ayrılabilir.
+Sınıf oluştur
+Bir sınıfa katılmayı öğrenci, çocuk içinse velisi seçer. Kimseyi bir sınıfa siz koyamazsınız.
+Yayımlanmış sürüm
+Bir sınıf için yayımlanmış bir sürüm gerekir ve bu kursun henüz yok.
+Sınıfın adı
+Hakkında birkaç söz (isteğe bağlı)
+Başlangıç
+Bitiş
+Boş bırakılırsa sınıfın bitiş tarihi olmaz.
+Yer sayısı
+Boş bırakılırsa sınır olmaz.
+Katılımın kapanışı
+Boş bırakılırsa katılım, sınıf başladığında kapanır. Sınıf kapatılana veya iptal edilene kadar sonradan değiştirilebilir.
+Buraya yazdığınız saatler bu cihazın saatine göredir.
+Sınıfı oluştur
+Henüz sınıf yok.
+Şu anda sınıfta: {count}
+Ayrılanlar: {count}
+Sınıf nasıl gidiyor
+Katılıma aç
+Yeni katılımcılara kapat
+Bu sınıf yeni katılımcılara kapatılsın mı? İçindekiler için sürer ve bir daha katılıma açılamaz.
+Sınıfı iptal et
+Bu sınıf iptal edilsin mi? İptal edilen sınıf yeniden açılamaz.
+Hayır, olduğu gibi kalsın
+Yer sayısını değiştir
+Yer sayısı, sınıfta şimdiden bulunan kişi sayısının altına inemez: bir sayı tutsun diye kimse çıkarılmaz. Öğrencilere kaç yerin dolduğu gösterilir; yeri kalmayan sınıf dolu olarak gösterilir.
+Tarihi değiştir
+Daha ileri bir tarihe almak, geç kalan birinin girmesini sağlar. Sınıfın bitişinden sonra olamaz.
+Sınıf oluşturuldu ve henüz açık değil. İnsanlar katılabilecek olduğunda açın.
+Sınıf katılıma açık.
+Sınıf yeni katılımcılara kapalı.
+Sınıf iptal edildi.
+Yer sayısı değişti.
+Katılımın kapandığı gün değişti.
+Tarihli sınıflar şu anda bu sitede kapalı, bu yüzden sınıf oluşturulamaz ve açılamaz. Hiçbir şey değişmedi.
+Bir sınıf için etkin bir kurs ve onun yayımlanmış bir sürümü gerekir. Hiçbir şey değişmedi.
+Sınıfa en fazla {max} karakterlik bir ad verin.
+Hakkındaki sözleri en fazla {max} karakterde tutun.
+Sınıfın ne zaman başlayacağını seçin; şimdiden sonra olmalı.
+Sınıf, başladıktan sonra bitmelidir.
+Yer sayısı bir tam sayıdır, bir veya daha fazla. Sınır olmasın istiyorsanız boş bırakın.
+Bu sınıfta şimdiden bundan fazla kişi var ve yer sayısı onların altına inemez. Hiçbir şey değişmedi.
+Katılım şimdiden sonra kapanmalı ve sınıfın bitişinden geç olmamalı.
+Bu sınıf artık bu sayfanın gösterdiği gibi değil. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Bu sınıfın şimdiden önce başlaması gerekiyordu, bu yüzden açılamaz. Yeni bir sınıf oluşturun.
+### id
+Kelas bertanggal mempelajari satu versi kursus ini yang sudah diterbitkan secara bersama-sama, mulai dari hari yang Anda pilih. Halaman ini menampilkan berapa orang yang ada di tiap kelas, bukan siapa mereka.
+Kelas-kelas kursus ini belum dapat dibaca saat ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Berapa orang yang ada di dalamnya belum dapat dibaca saat ini.
+Kelas bertanggal sedang dimatikan di situs ini. Kelas tidak dapat dibuat atau dibuka untuk diikuti, dan tidak ada yang dapat bergabung. Kelas tetap dapat ditutup atau dibatalkan, dan orang yang sudah berada di sebuah kelas tetap dapat melihatnya dan keluar darinya.
+Buat kelas
+Pelajar, atau wali untuk seorang anak, yang memilih bergabung dengan kelas. Anda tidak dapat memasukkan siapa pun ke dalam kelas.
+Versi yang diterbitkan
+Kelas memerlukan versi yang sudah diterbitkan, dan kursus ini belum punya.
+Nama kelas
+Beberapa kata tentang kelas ini (opsional)
+Mulai
+Selesai
+Jika dikosongkan, kelas tidak punya tanggal selesai.
+Tempat
+Jika dikosongkan, tidak ada batas.
+Pendaftaran ditutup
+Jika dikosongkan, pendaftaran ditutup saat kelas dimulai. Tanggal ini dapat digeser nanti, selama kelas belum ditutup atau dibatalkan.
+Waktu yang Anda ketik di sini mengikuti jam perangkat ini.
+Buat kelas ini
+Belum ada kelas.
+Di kelas sekarang: {count}
+Sudah keluar: {count}
+Bagaimana kelas ini berjalan
+Buka untuk diikuti
+Tutup bagi peserta baru
+Tutup kelas ini bagi peserta baru? Kelas tetap berjalan bagi orang yang ada di dalamnya, dan tidak dapat dibuka lagi untuk diikuti.
+Batalkan kelas
+Batalkan kelas ini? Kelas yang dibatalkan tidak dapat dibuka lagi.
+Tidak, biarkan seperti adanya
+Ubah jumlah tempat
+Jumlah tempat tidak dapat lebih kecil daripada jumlah orang yang sudah ada di kelas: tidak ada yang dikeluarkan demi membuat sebuah angka benar. Pelajar diperlihatkan berapa tempat yang terisi, dan kelas yang tidak bersisa tempat ditampilkan sebagai penuh.
+Geser tanggalnya
+Menggesernya ke waktu yang lebih lambat memberi jalan bagi orang yang datang terlambat. Tanggal ini tidak boleh lebih lambat daripada akhir kelas.
+Kelas sudah dibuat dan belum dibuka. Bukalah ketika orang boleh bergabung.
+Kelas dibuka untuk diikuti.
+Kelas ditutup bagi peserta baru.
+Kelas dibatalkan.
+Jumlah tempat diubah.
+Hari penutupan pendaftaran digeser.
+Kelas bertanggal sedang dimatikan di situs ini, jadi kelas tidak dapat dibuat atau dibuka. Tidak ada yang berubah.
+Kelas memerlukan kursus yang aktif dan satu versinya yang sudah diterbitkan. Tidak ada yang berubah.
+Beri kelas ini nama, paling banyak {max} karakter.
+Jaga kata-kata tentang kelas ini paling banyak {max} karakter.
+Pilih kapan kelas dimulai, setelah saat ini.
+Kelas harus selesai setelah dimulai.
+Jumlah tempat adalah bilangan bulat, satu atau lebih. Kosongkan jika tidak ada batas.
+Orang di kelas ini sudah lebih banyak daripada itu, dan jumlah tempat tidak dapat lebih kecil daripada mereka. Tidak ada yang berubah.
+Pendaftaran harus ditutup setelah saat ini, dan tidak lebih lambat daripada akhir kelas.
+Kelas ini sudah tidak seperti yang ditampilkan halaman ini. Tidak ada yang berubah. Muat ulang halaman ini.
+Kelas ini seharusnya sudah dimulai sebelum saat ini, jadi tidak dapat dibuka. Buat kelas baru.
+### ms
+Kelas bertarikh mempelajari satu versi kursus ini yang telah diterbitkan secara bersama-sama, bermula dari hari yang anda pilih. Halaman ini menunjukkan berapa orang yang berada dalam setiap kelas, bukan siapa mereka.
+Kelas-kelas kursus ini tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Bilangan orang di dalamnya tidak dapat dibaca sekarang.
+Kelas bertarikh dimatikan di laman ini buat masa ini. Kelas tidak boleh dibuat atau dibuka untuk disertai, dan tiada sesiapa boleh menyertainya. Kelas masih boleh ditutup atau dibatalkan, dan orang yang sudah berada dalam sesebuah kelas masih boleh melihatnya dan keluar daripadanya.
+Buat kelas
+Pelajar, atau penjaga bagi seorang kanak-kanak, yang memilih untuk menyertai kelas. Anda tidak boleh memasukkan sesiapa ke dalam kelas.
+Versi yang diterbitkan
+Kelas memerlukan versi yang telah diterbitkan, dan kursus ini belum mempunyainya.
+Nama kelas
+Beberapa patah kata tentang kelas ini (pilihan)
+Mula
+Tamat
+Jika dibiarkan kosong, kelas tiada tarikh tamat.
+Tempat
+Jika dibiarkan kosong, tiada had.
+Penyertaan ditutup
+Jika dibiarkan kosong, penyertaan ditutup apabila kelas bermula. Tarikh ini boleh dialihkan kemudian, selagi kelas belum ditutup atau dibatalkan.
+Masa yang anda taip di sini mengikut jam peranti ini.
+Buat kelas ini
+Belum ada kelas.
+Dalam kelas sekarang: {count}
+Sudah keluar: {count}
+Bagaimana kelas ini berjalan
+Buka untuk disertai
+Tutup kepada peserta baharu
+Tutup kelas ini kepada peserta baharu? Kelas diteruskan bagi orang yang berada di dalamnya, dan tidak boleh dibuka lagi untuk disertai.
+Batalkan kelas
+Batalkan kelas ini? Kelas yang dibatalkan tidak boleh dibuka lagi.
+Tidak, biarkan seperti sedia ada
+Ubah bilangan tempat
+Bilangan tempat tidak boleh kurang daripada bilangan orang yang sudah berada dalam kelas: tiada sesiapa dikeluarkan untuk membetulkan sesuatu angka. Pelajar ditunjukkan berapa tempat yang telah diisi, dan kelas yang tiada baki tempat ditunjukkan sebagai penuh.
+Alihkan tarikh
+Mengalihkannya ke masa yang lebih lewat membolehkan orang yang datang lewat masuk. Tarikh ini tidak boleh lebih lewat daripada tamatnya kelas.
+Kelas telah dibuat dan belum dibuka. Bukalah apabila orang boleh menyertainya.
+Kelas dibuka untuk disertai.
+Kelas ditutup kepada peserta baharu.
+Kelas dibatalkan.
+Bilangan tempat diubah.
+Hari penyertaan ditutup telah dialihkan.
+Kelas bertarikh dimatikan di laman ini buat masa ini, jadi kelas tidak boleh dibuat atau dibuka. Tiada apa-apa yang berubah.
+Kelas memerlukan kursus yang aktif dan satu versinya yang telah diterbitkan. Tiada apa-apa yang berubah.
+Beri kelas ini nama, tidak lebih daripada {max} aksara.
+Pastikan kata-kata tentang kelas ini tidak lebih daripada {max} aksara.
+Pilih bila kelas bermula, selepas saat ini.
+Kelas mesti tamat selepas ia bermula.
+Bilangan tempat ialah nombor bulat, satu atau lebih. Biarkan kosong jika tiada had.
+Orang dalam kelas ini sudah lebih ramai daripada itu, dan bilangan tempat tidak boleh kurang daripada mereka. Tiada apa-apa yang berubah.
+Penyertaan mesti ditutup selepas saat ini, dan tidak lebih lewat daripada tamatnya kelas.
+Kelas ini tidak lagi seperti yang ditunjukkan oleh halaman ini. Tiada apa-apa yang berubah. Muatkan halaman ini semula.
+Kelas ini sepatutnya bermula sebelum saat ini, jadi ia tidak boleh dibuka. Buat kelas baharu.
+### bn
+তারিখ-নির্ধারিত ক্লাস এই কোর্সের একটি প্রকাশিত সংস্করণ একসঙ্গে পড়ে, আপনার বেছে নেওয়া দিন থেকে। এই পাতা দেখায় প্রতিটি ক্লাসে কতজন আছে, তারা কারা তা নয়।
+এই কোর্সের ক্লাসগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এতে কতজন আছে তা এখন পড়া যায়নি।
+এই সাইটে তারিখ-নির্ধারিত ক্লাস এখন বন্ধ আছে। কোনো ক্লাস তৈরি করা বা যোগ দেওয়ার জন্য খোলা যায় না, আর কেউ কোনো ক্লাসে যোগ দিতে পারে না। ক্লাস তবু বন্ধ বা বাতিল করা যায়, আর যারা আগে থেকেই কোনো ক্লাসে আছে তারা এখনও সেটি দেখতে ও ছেড়ে দিতে পারে।
+ক্লাস তৈরি করুন
+শিক্ষার্থী, অথবা শিশুর পক্ষে তার অভিভাবক, নিজে ক্লাসে যোগ দেওয়া বেছে নেন। আপনি কাউকে কোনো ক্লাসে ঢোকাতে পারেন না।
+প্রকাশিত সংস্করণ
+ক্লাসের জন্য একটি প্রকাশিত সংস্করণ দরকার, আর এই কোর্সের এখনও একটিও নেই।
+ক্লাসের নাম
+এটি নিয়ে কয়েকটি কথা (ঐচ্ছিক)
+শুরু
+শেষ
+ফাঁকা রাখলে ক্লাসের শেষের তারিখ থাকে না।
+আসন
+ফাঁকা রাখলে কোনো সীমা থাকে না।
+যোগ দেওয়া বন্ধ হবে
+ফাঁকা রাখলে ক্লাস শুরু হলে যোগ দেওয়া বন্ধ হয়। ক্লাস বন্ধ বা বাতিল না হওয়া পর্যন্ত এটি পরে সরানো যায়।
+এখানে আপনি যে সময় লেখেন তা এই ডিভাইসের ঘড়ি অনুযায়ী।
+ক্লাসটি তৈরি করুন
+এখনও কোনো ক্লাস নেই।
+এখন ক্লাসে আছে: {count}
+ছেড়ে গেছে: {count}
+ক্লাসটি কেমন চলছে
+যোগ দেওয়ার জন্য খুলুন
+নতুনদের জন্য বন্ধ করুন
+এই ক্লাস নতুনদের জন্য বন্ধ করবেন? যারা এতে আছে তাদের জন্য এটি চলতে থাকে, আর যোগ দেওয়ার জন্য এটি আবার খোলা যায় না।
+ক্লাস বাতিল করুন
+এই ক্লাস বাতিল করবেন? বাতিল করা ক্লাস আবার খোলা যায় না।
+না, যেমন আছে তেমন থাকুক
+আসন বদলান
+আসন ক্লাসে আগে থেকে থাকা মানুষের সংখ্যার নিচে নামতে পারে না: একটি সংখ্যা ঠিক রাখতে কাউকে বের করা হয় না। শিক্ষার্থীদের দেখানো হয় কতটি আসন ভরেছে, আর যে ক্লাসে আসন বাকি নেই তা পূর্ণ হিসেবে দেখানো হয়।
+তারিখ সরান
+এটি পিছিয়ে দিলে দেরিতে আসা কেউ ঢুকতে পারে। এটি ক্লাসের শেষের পরে হতে পারে না।
+ক্লাসটি তৈরি হয়েছে এবং এখনও খোলা নয়। মানুষ যখন যোগ দিতে পারবে তখন এটি খুলুন।
+ক্লাসটি যোগ দেওয়ার জন্য খোলা।
+ক্লাসটি নতুনদের জন্য বন্ধ।
+ক্লাসটি বাতিল হয়েছে।
+আসন বদলেছে।
+যোগ দেওয়া বন্ধ হওয়ার দিন সরানো হয়েছে।
+এই সাইটে তারিখ-নির্ধারিত ক্লাস এখন বন্ধ আছে, তাই কোনো ক্লাস তৈরি করা বা খোলা যায় না। কিছুই বদলায়নি।
+ক্লাসের জন্য একটি সক্রিয় কোর্স ও তার একটি প্রকাশিত সংস্করণ দরকার। কিছুই বদলায়নি।
+ক্লাসটির একটি নাম দিন, সর্বোচ্চ {max} অক্ষরে।
+এটি নিয়ে কথাগুলো সর্বোচ্চ {max} অক্ষরের মধ্যে রাখুন।
+ক্লাস কখন শুরু হবে তা বেছে নিন, এখনের পরের কোনো সময়।
+ক্লাসকে শুরুর পরে শেষ হতে হবে।
+আসন একটি পূর্ণ সংখ্যা, এক বা তার বেশি। সীমা না চাইলে ফাঁকা রাখুন।
+এই ক্লাসে আগে থেকেই এর চেয়ে বেশি মানুষ আছে, আর আসন তাদের নিচে নামতে পারে না। কিছুই বদলায়নি।
+যোগ দেওয়া এখনের পরে বন্ধ হতে হবে, এবং ক্লাসের শেষের পরে নয়।
+এই ক্লাস আর তেমন নেই যেমন এই পাতা দেখিয়েছিল। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+এই ক্লাসের এখনের আগেই শুরু হওয়ার কথা ছিল, তাই এটি খোলা যায় না। নতুন একটি তৈরি করুন।
+### hi
+तारीख़ वाली कक्षा इस कोर्स का एक प्रकाशित संस्करण साथ मिलकर पढ़ती है, उस दिन से जो आप चुनते हैं। यह पृष्ठ दिखाता है कि हर कक्षा में कितने लोग हैं, यह नहीं कि वे कौन हैं।
+इस कोर्स की कक्षाएँ अभी पढ़ी नहीं जा सकीं। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इसमें कितने लोग हैं, यह अभी पढ़ा नहीं जा सका।
+इस साइट पर तारीख़ वाली कक्षाएँ अभी बंद हैं। कोई कक्षा न बनाई जा सकती है, न शामिल होने के लिए खोली जा सकती है, और कोई किसी कक्षा में शामिल नहीं हो सकता। कक्षा अब भी बंद या रद्द की जा सकती है, और जो लोग पहले से किसी कक्षा में हैं वे उसे अब भी देख और छोड़ सकते हैं।
+कक्षा बनाएँ
+शिक्षार्थी, या बच्चे की ओर से उसका अभिभावक, ख़ुद कक्षा में शामिल होना चुनता है। आप किसी को कक्षा में नहीं डाल सकते।
+प्रकाशित संस्करण
+कक्षा के लिए एक प्रकाशित संस्करण चाहिए, और इस कोर्स का अभी कोई नहीं है।
+कक्षा का नाम
+इसके बारे में कुछ शब्द (वैकल्पिक)
+शुरू
+समाप्त
+ख़ाली छोड़ने पर कक्षा की समाप्ति की कोई तारीख़ नहीं होती।
+स्थान
+ख़ाली छोड़ने पर कोई सीमा नहीं होती।
+शामिल होना बंद होगा
+ख़ाली छोड़ने पर शामिल होना कक्षा शुरू होने पर बंद होता है। जब तक कक्षा बंद या रद्द न हो, इसे बाद में खिसकाया जा सकता है।
+जो समय आप यहाँ लिखते हैं वे इस डिवाइस की घड़ी के अनुसार हैं।
+यह कक्षा बनाएँ
+अभी कोई कक्षा नहीं है।
+अभी कक्षा में: {count}
+छोड़ चुके हैं: {count}
+कक्षा कैसी चल रही है
+शामिल होने के लिए खोलें
+नए लोगों के लिए बंद करें
+क्या यह कक्षा नए लोगों के लिए बंद करनी है? जो लोग इसमें हैं उनके लिए यह चलती रहती है, और इसे शामिल होने के लिए दोबारा नहीं खोला जा सकता।
+कक्षा रद्द करें
+क्या यह कक्षा रद्द करनी है? रद्द की गई कक्षा दोबारा नहीं खोली जा सकती।
+नहीं, इसे जैसी है वैसी रहने दें
+स्थान बदलें
+स्थान उन लोगों की संख्या से कम नहीं हो सकते जो पहले से कक्षा में हैं: किसी संख्या को सही करने के लिए किसी को निकाला नहीं जाता। शिक्षार्थियों को दिखाया जाता है कि कितने स्थान भर चुके हैं, और जिस कक्षा में कोई स्थान नहीं बचा वह भरी हुई दिखाई जाती है।
+तारीख़ खिसकाएँ
+इसे आगे खिसकाने से देर से आया कोई व्यक्ति शामिल हो पाता है। यह कक्षा की समाप्ति के बाद नहीं हो सकती।
+कक्षा बन गई है और अभी खुली नहीं है। जब लोग शामिल हो सकें तब इसे खोलें।
+कक्षा शामिल होने के लिए खुली है।
+कक्षा नए लोगों के लिए बंद है।
+कक्षा रद्द हो गई।
+स्थान बदल गए।
+शामिल होना बंद होने का दिन खिसका दिया गया।
+इस साइट पर तारीख़ वाली कक्षाएँ अभी बंद हैं, इसलिए कोई कक्षा बनाई या खोली नहीं जा सकती। कुछ नहीं बदला।
+कक्षा के लिए एक सक्रिय कोर्स और उसका एक प्रकाशित संस्करण चाहिए। कुछ नहीं बदला।
+कक्षा को एक नाम दें, अधिकतम {max} अक्षरों में।
+इसके बारे में शब्द अधिकतम {max} अक्षरों में रखें।
+चुनें कि कक्षा कब शुरू होगी, अभी के बाद का कोई समय।
+कक्षा को अपने शुरू होने के बाद समाप्त होना है।
+स्थान एक पूर्ण संख्या है, एक या उससे अधिक। कोई सीमा न चाहिए तो इसे ख़ाली छोड़ें।
+इस कक्षा में पहले से इससे ज़्यादा लोग हैं, और स्थान उनसे कम नहीं हो सकते। कुछ नहीं बदला।
+शामिल होना अभी के बाद बंद होना चाहिए, और कक्षा की समाप्ति के बाद नहीं।
+यह कक्षा अब वैसी नहीं है जैसी इस पृष्ठ ने दिखाई थी। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+इस कक्षा को अभी से पहले शुरू होना था, इसलिए इसे खोला नहीं जा सकता। नई कक्षा बनाएँ।
+### fr
+Une classe à dates fixes étudie ensemble une seule version publiée de ce cours, à partir d’un jour que vous choisissez. Cette page indique combien de personnes se trouvent dans chaque classe, et non qui elles sont.
+Les classes de ce cours n’ont pas pu être lues pour l’instant. Rien n’a été modifié. Rechargez la page.
+Le nombre de personnes qui s’y trouvent n’a pas pu être lu pour l’instant.
+Les classes à dates fixes sont désactivées sur ce site en ce moment. Aucune classe ne peut être créée ni ouverte aux inscriptions, et personne ne peut en rejoindre une. Une classe peut toujours être fermée ou annulée, et les personnes qui s’y trouvent déjà peuvent toujours la voir et la quitter.
+Créer une classe
+C’est l’apprenant, ou un tuteur pour un enfant, qui choisit de rejoindre une classe. Vous ne pouvez y placer personne.
+Version publiée
+Une classe a besoin d’une version publiée, et ce cours n’en a pas encore.
+Nom de la classe
+Quelques mots à son sujet (facultatif)
+Début
+Fin
+Laissé vide, la classe n’a pas de date de fin.
+Nombre de places
+Laissé vide, il n’y a pas de limite.
+Clôture des inscriptions
+Laissé vide, les inscriptions ferment au début de la classe. La date peut être déplacée plus tard, tant que la classe n’est ni fermée ni annulée.
+Les heures que vous saisissez ici sont celles de l’horloge de cet appareil.
+Créer la classe
+Aucune classe pour l’instant.
+Dans la classe en ce moment : {count}
+Ont quitté la classe : {count}
+Comment se passe la classe
+Ouvrir aux inscriptions
+Fermer aux nouveaux participants
+Fermer cette classe aux nouveaux participants ? Elle se poursuit pour les personnes qui s’y trouvent, et elle ne pourra plus être ouverte aux inscriptions.
+Annuler la classe
+Annuler cette classe ? Une classe annulée ne peut pas être rouverte.
+Non, la laisser telle quelle
+Modifier les places
+Le nombre de places ne peut pas descendre sous le nombre de personnes déjà dans la classe : personne n’est retiré pour qu’un chiffre soit exact. Les apprenants voient combien de places sont prises, et une classe où il n’en reste plus est affichée comme complète.
+Déplacer la date
+La reculer laisse entrer quelqu’un qui est arrivé trop tard. Elle ne peut pas dépasser la fin de la classe.
+La classe est créée et n’est pas encore ouverte. Ouvrez-la lorsque l’on pourra la rejoindre.
+La classe est ouverte aux inscriptions.
+La classe est fermée aux nouveaux participants.
+La classe est annulée.
+Les places sont modifiées.
+Le jour de clôture des inscriptions est déplacé.
+Les classes à dates fixes sont désactivées sur ce site en ce moment, une classe ne peut donc être ni créée ni ouverte. Rien n’a été modifié.
+Une classe a besoin d’un cours actif et d’une version publiée de celui-ci. Rien n’a été modifié.
+Donnez un nom à la classe, en {max} caractères au plus.
+Limitez les mots à son sujet à {max} caractères au plus.
+Choisissez quand la classe commence, plus tard que maintenant.
+La classe doit se terminer après son début.
+Les places sont un nombre entier, un ou plus. Laissez vide pour ne pas fixer de limite.
+Il y a déjà plus de personnes que cela dans cette classe, et les places ne peuvent pas descendre sous leur nombre. Rien n’a été modifié.
+Les inscriptions doivent fermer plus tard que maintenant, et au plus tard à la fin de la classe.
+Cette classe n’est plus telle que cette page la montrait. Rien n’a été modifié. Rechargez la page.
+Cette classe devait commencer avant maintenant, elle ne peut donc pas être ouverte. Créez-en une nouvelle.
+### es
+Una clase con fecha estudia junta una sola versión publicada de este curso, desde el día que usted elija. Esta página muestra cuántas personas hay en cada clase, no quiénes son.
+Las clases de este curso no se han podido leer ahora. No se cambió nada. Vuelva a cargar la página.
+No se ha podido leer ahora cuántas personas hay en ella.
+Las clases con fecha están desactivadas en este sitio ahora mismo. No se puede crear una clase ni abrirla para unirse, y nadie puede unirse a ninguna. Una clase todavía puede cerrarse o cancelarse, y quienes ya están en una pueden seguir viéndola y salir de ella.
+Crear una clase
+Es el alumno, o un tutor en nombre de un niño, quien elige unirse a una clase. Usted no puede meter a nadie en una.
+Versión publicada
+Una clase necesita una versión publicada, y este curso aún no tiene ninguna.
+Nombre de la clase
+Unas palabras sobre ella (opcional)
+Empieza
+Termina
+Si se deja vacío, la clase no tiene fecha de fin.
+Plazas
+Si se deja vacío, no hay límite.
+Cierre de la inscripción
+Si se deja vacío, la inscripción cierra cuando empieza la clase. Puede moverse más adelante, mientras la clase no esté cerrada ni cancelada.
+Las horas que escribe aquí son las del reloj de este dispositivo.
+Crear la clase
+Todavía no hay clases.
+En la clase ahora: {count}
+Han salido: {count}
+Cómo va la clase
+Abrir para unirse
+Cerrar a nuevos participantes
+¿Cerrar esta clase a nuevos participantes? Sigue para quienes están en ella, y no podrá abrirse de nuevo para unirse.
+Cancelar la clase
+¿Cancelar esta clase? Una clase cancelada no puede volver a abrirse.
+No, dejarla como está
+Cambiar las plazas
+Las plazas no pueden bajar del número de personas que ya están en la clase: no se saca a nadie para que una cifra cuadre. A los alumnos se les muestra cuántas plazas están ocupadas, y una clase sin plazas libres se muestra como completa.
+Mover la fecha
+Moverla a más tarde deja entrar a quien llegó tarde. No puede ser posterior al final de la clase.
+La clase está creada y aún no está abierta. Ábrala cuando la gente pueda unirse.
+La clase está abierta para unirse.
+La clase está cerrada a nuevos participantes.
+La clase está cancelada.
+Las plazas se han cambiado.
+El día en que cierra la inscripción se ha movido.
+Las clases con fecha están desactivadas en este sitio ahora mismo, así que no se puede crear ni abrir una clase. No se cambió nada.
+Una clase necesita un curso activo y una versión publicada de él. No se cambió nada.
+Dé un nombre a la clase, con un máximo de {max} caracteres.
+Mantenga las palabras sobre ella en un máximo de {max} caracteres.
+Elija cuándo empieza la clase, más tarde que ahora.
+La clase tiene que terminar después de empezar.
+Las plazas son un número entero, uno o más. Déjelo vacío si no hay límite.
+Ya hay más personas que eso en esta clase, y las plazas no pueden bajar de ese número. No se cambió nada.
+La inscripción tiene que cerrar más tarde que ahora, y no después del final de la clase.
+Esta clase ya no está como la mostraba esta página. No se cambió nada. Vuelva a cargar la página.
+Esta clase debía empezar antes de ahora, así que no puede abrirse. Cree una nueva.
+### pt
+Uma turma com datas estuda em conjunto uma única versão publicada deste curso, a partir de um dia que escolher. Esta página mostra quantas pessoas estão em cada turma, e não quem são.
+Não foi possível ler as turmas deste curso agora. Nada foi alterado. Volte a carregar a página.
+Não foi possível ler agora quantas pessoas estão nela.
+As turmas com datas estão desligadas neste site neste momento. Não é possível criar uma turma nem abri-la para entradas, e ninguém pode entrar em nenhuma. Uma turma ainda pode ser fechada ou cancelada, e quem já está numa turma continua a vê-la e pode sair dela.
+Criar uma turma
+É o aluno, ou um tutor em nome de uma criança, quem escolhe entrar numa turma. Não pode colocar ninguém numa turma.
+Versão publicada
+Uma turma precisa de uma versão publicada, e este curso ainda não tem nenhuma.
+Nome da turma
+Algumas palavras sobre ela (opcional)
+Começa
+Termina
+Se ficar vazio, a turma não tem data de fim.
+Lugares
+Se ficar vazio, não há limite.
+Fecho das inscrições
+Se ficar vazio, as inscrições fecham quando a turma começa. A data pode ser mudada mais tarde, enquanto a turma não for fechada nem cancelada.
+As horas que escreve aqui são as do relógio deste dispositivo.
+Criar a turma
+Ainda não há turmas.
+Na turma agora: {count}
+Saíram: {count}
+Como está a correr a turma
+Abrir para entradas
+Fechar a novas entradas
+Fechar esta turma a novas entradas? Ela continua para quem está nela, e não pode voltar a ser aberta para entradas.
+Cancelar a turma
+Cancelar esta turma? Uma turma cancelada não pode voltar a ser aberta.
+Não, deixar como está
+Alterar os lugares
+Os lugares não podem descer abaixo do número de pessoas que já estão na turma: ninguém é retirado para que um número fique certo. Os alunos veem quantos lugares estão ocupados, e uma turma sem lugares livres é mostrada como cheia.
+Mudar a data
+Mudá-la para mais tarde deixa entrar quem chegou tarde demais. Não pode ser depois do fim da turma.
+A turma está criada e ainda não está aberta. Abra-a quando as pessoas puderem entrar.
+A turma está aberta para entradas.
+A turma está fechada a novas entradas.
+A turma está cancelada.
+Os lugares foram alterados.
+O dia em que as inscrições fecham foi mudado.
+As turmas com datas estão desligadas neste site neste momento, por isso não é possível criar nem abrir uma turma. Nada foi alterado.
+Uma turma precisa de um curso ativo e de uma versão publicada dele. Nada foi alterado.
+Dê um nome à turma, com {max} caracteres no máximo.
+Mantenha as palavras sobre ela em {max} caracteres no máximo.
+Escolha quando a turma começa, mais tarde do que agora.
+A turma tem de terminar depois de começar.
+Os lugares são um número inteiro, um ou mais. Deixe vazio se não houver limite.
+Já há mais pessoas do que isso nesta turma, e os lugares não podem descer abaixo desse número. Nada foi alterado.
+As inscrições têm de fechar mais tarde do que agora, e não depois do fim da turma.
+Esta turma já não está como esta página a mostrava. Nada foi alterado. Volte a carregar a página.
+Esta turma devia ter começado antes de agora, por isso não pode ser aberta. Crie uma nova.
+### sw
+Darasa lenye tarehe husoma kwa pamoja toleo moja lililochapishwa la kozi hii, kuanzia siku unayoichagua. Ukurasa huu unaonyesha ni watu wangapi walio katika kila darasa, si ni akina nani.
+Madarasa ya kozi hii hayakuweza kusomwa sasa hivi. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Idadi ya watu waliomo haikuweza kusomwa sasa hivi.
+Madarasa yenye tarehe yamezimwa kwenye tovuti hii kwa sasa. Darasa haliwezi kuundwa wala kufunguliwa kwa kujiunga, na hakuna anayeweza kujiunga na darasa. Darasa bado linaweza kufungwa au kughairiwa, na walio tayari darasani bado wanaweza kuliona na kuondoka.
+Unda darasa
+Mwanafunzi, au mlezi kwa niaba ya mtoto, ndiye huchagua kujiunga na darasa. Huwezi kumweka mtu yeyote darasani.
+Toleo lililochapishwa
+Darasa linahitaji toleo lililochapishwa, na kozi hii bado haina.
+Jina la darasa
+Maneno machache kulihusu (si lazima)
+Linaanza
+Linaisha
+Likiachwa tupu, darasa halina tarehe ya mwisho.
+Nafasi
+Likiachwa tupu, hakuna kikomo.
+Kujiunga kunafungwa
+Likiachwa tupu, kujiunga hufungwa darasa linapoanza. Tarehe hii inaweza kusogezwa baadaye, mradi darasa halijafungwa wala kughairiwa.
+Nyakati unazoandika hapa ni kwa saa ya kifaa hiki.
+Unda darasa hili
+Bado hakuna madarasa.
+Darasani sasa: {count}
+Wameondoka: {count}
+Jinsi darasa linavyoendelea
+Fungua kwa kujiunga
+Funga kwa wanaojiunga wapya
+Ufunge darasa hili kwa wanaojiunga wapya? Linaendelea kwa waliomo, na haliwezi kufunguliwa tena kwa kujiunga.
+Ghairi darasa
+Ughairi darasa hili? Darasa lililoghairiwa haliwezi kufunguliwa tena.
+Hapana, liache lilivyo
+Badilisha nafasi
+Nafasi haziwezi kushuka chini ya idadi ya watu walio tayari darasani: hakuna anayetolewa ili namba iwe sahihi. Wanafunzi huonyeshwa ni nafasi ngapi zimechukuliwa, na darasa lisilobaki na nafasi huonyeshwa kuwa limejaa.
+Sogeza tarehe
+Kuisogeza mbele humruhusu aliyechelewa kuingia. Haiwezi kuwa baada ya mwisho wa darasa.
+Darasa limeundwa na bado halijafunguliwa. Lifungue watu watakaporuhusiwa kujiunga.
+Darasa limefunguliwa kwa kujiunga.
+Darasa limefungwa kwa wanaojiunga wapya.
+Darasa limeghairiwa.
+Nafasi zimebadilishwa.
+Siku ya kufungwa kwa kujiunga imesogezwa.
+Madarasa yenye tarehe yamezimwa kwenye tovuti hii kwa sasa, kwa hiyo darasa haliwezi kuundwa wala kufunguliwa. Hakuna kilichobadilishwa.
+Darasa linahitaji kozi iliyo hai na toleo lake lililochapishwa. Hakuna kilichobadilishwa.
+Lipe darasa jina, kwa herufi zisizozidi {max}.
+Maneno kulihusu yasizidi herufi {max}.
+Chagua darasa linaanza lini, baada ya sasa.
+Darasa lazima liishe baada ya kuanza.
+Nafasi ni namba kamili, moja au zaidi. Acha tupu ikiwa hakuna kikomo.
+Tayari kuna watu wengi zaidi ya hao katika darasa hili, na nafasi haziwezi kushuka chini yao. Hakuna kilichobadilishwa.
+Kujiunga lazima kufungwe baada ya sasa, na si baada ya mwisho wa darasa.
+Darasa hili haliko tena kama ukurasa huu ulivyolionyesha. Hakuna kilichobadilishwa. Pakia ukurasa upya.
+Darasa hili lilipaswa kuanza kabla ya sasa, kwa hiyo haliwezi kufunguliwa. Unda jipya.
+### af
+’n Klas met datums bestudeer saam een gepubliseerde weergawe van hierdie kursus, van ’n dag af wat jy kies. Hierdie bladsy wys hoeveel mense in elke klas is, nie wie hulle is nie.
+Die klasse van hierdie kursus kon nie nou gelees word nie. Niks is verander nie. Laai die bladsy weer.
+Hoeveel mense daarin is, kon nie nou gelees word nie.
+Klasse met datums is tans op hierdie werf afgeskakel. ’n Klas kan nie gemaak of vir aansluiting oopgemaak word nie, en niemand kan by een aansluit nie. ’n Klas kan steeds gesluit of gekanselleer word, en mense wat reeds in een is, kan dit steeds sien en verlaat.
+Maak ’n klas
+’n Leerder, of ’n voog namens ’n kind, kies self om by ’n klas aan te sluit. Jy kan niemand in ’n klas plaas nie.
+Gepubliseerde weergawe
+’n Klas het ’n gepubliseerde weergawe nodig, en hierdie kursus het nog nie een nie.
+Naam van die klas
+’n Paar woorde daaroor (opsioneel)
+Begin
+Eindig
+As dit leeg gelaat word, het die klas geen einddatum nie.
+Plekke
+As dit leeg gelaat word, is daar geen limiet nie.
+Aansluiting sluit
+As dit leeg gelaat word, sluit aansluiting wanneer die klas begin. Dit kan later geskuif word, totdat die klas gesluit of gekanselleer is.
+Die tye wat jy hier tik, is volgens die horlosie van hierdie toestel.
+Maak die klas
+Nog geen klasse nie.
+Nou in die klas: {count}
+Het die klas verlaat: {count}
+Hoe dit met die klas gaan
+Maak oop vir aansluiting
+Sluit vir nuwe deelnemers
+Sluit hierdie klas vir nuwe deelnemers? Dit gaan voort vir die mense daarin, en dit kan nie weer vir aansluiting oopgemaak word nie.
+Kanselleer die klas
+Kanselleer hierdie klas? ’n Gekanselleerde klas kan nie weer oopgemaak word nie.
+Nee, los dit soos dit is
+Verander die plekke
+Die plekke kan nie laer wees as die getal mense wat reeds in die klas is nie: niemand word uitgehaal om ’n getal te laat klop nie. Leerders word gewys hoeveel plekke geneem is, en ’n klas sonder oop plekke word as vol gewys.
+Skuif die datum
+Om dit later te maak laat iemand in wat te laat gekom het. Dit kan nie later as die einde van die klas wees nie.
+Die klas is gemaak en is nog nie oop nie. Maak dit oop wanneer mense mag aansluit.
+Die klas is oop vir aansluiting.
+Die klas is gesluit vir nuwe deelnemers.
+Die klas is gekanselleer.
+Die plekke is verander.
+Die dag waarop aansluiting sluit, is geskuif.
+Klasse met datums is tans op hierdie werf afgeskakel, dus kan ’n klas nie gemaak of oopgemaak word nie. Niks is verander nie.
+’n Klas het ’n aktiewe kursus en ’n gepubliseerde weergawe daarvan nodig. Niks is verander nie.
+Gee die klas ’n naam, in hoogstens {max} karakters.
+Hou die woorde daaroor by hoogstens {max} karakters.
+Kies wanneer die klas begin, later as nou.
+Die klas moet eindig nadat dit begin het.
+Plekke is ’n heelgetal, een of meer. Los dit leeg vir geen limiet.
+Daar is reeds meer mense as dit in hierdie klas, en die plekke kan nie onder hulle getal daal nie. Niks is verander nie.
+Aansluiting moet later as nou sluit, en nie later as die einde van die klas nie.
+Hierdie klas is nie meer soos hierdie bladsy dit gewys het nie. Niks is verander nie. Laai die bladsy weer.
+Hierdie klas moes voor nou begin het, dus kan dit nie oopgemaak word nie. Maak ’n nuwe een.
+### zh-hans
+定期班级从你选定的那一天起，一起学习这门课程的一个已发布版本。本页显示每个班级有多少人，不显示他们是谁。
+现在无法读取这门课程的班级。没有任何更改。请重新加载页面。
+现在无法读取班级里有多少人。
+本站目前关闭了定期班级。不能创建班级，也不能开放加入，任何人都不能加入班级。班级仍然可以关闭或取消，已在班级里的人仍然可以看到并退出班级。
+创建班级
+是否加入班级，由学习者自己选择，孩子则由监护人代为选择。你不能把任何人放进班级。
+已发布的版本
+班级需要一个已发布的版本，而这门课程还没有。
+班级名称
+简单介绍几句（可选）
+开始
+结束
+留空表示班级没有结束日期。
+名额
+留空表示没有上限。
+加入截止
+留空表示班级开始时停止加入。在班级关闭或取消之前，可以再调整这个时间。
+你在这里输入的时间以这台设备的时钟为准。
+创建这个班级
+还没有班级。
+目前在班级里：{count}
+已退出：{count}
+班级的学习情况
+开放加入
+停止接收新成员
+要让这个班级停止接收新成员吗？班级对已在其中的人照常进行，但不能再次开放加入。
+取消班级
+要取消这个班级吗？已取消的班级不能重新开放。
+不，保持原样
+修改名额
+名额不能低于班级里已有的人数：不会为了让数字成立而把任何人移出。学习者能看到已占用多少名额，没有剩余名额的班级会显示为已满。
+调整日期
+把它往后调，可以让来晚的人加入。它不能晚于班级结束的时间。
+班级已创建，但尚未开放。可以让人加入时再开放。
+班级已开放加入。
+班级已停止接收新成员。
+班级已取消。
+名额已修改。
+加入截止的日期已调整。
+本站目前关闭了定期班级，所以不能创建或开放班级。没有任何更改。
+班级需要一门有效的课程和它的一个已发布版本。没有任何更改。
+请给班级起个名称，最多 {max} 个字符。
+介绍的文字请控制在 {max} 个字符以内。
+请选择班级的开始时间，要晚于现在。
+班级的结束时间必须晚于开始时间。
+名额是整数，至少为一。没有上限就留空。
+这个班级里已有的人数超过了这个数，名额不能低于现有人数。没有任何更改。
+加入截止的时间必须晚于现在，并且不晚于班级结束。
+这个班级已经不是本页显示的样子了。没有任何更改。请重新加载页面。
+这个班级本应在现在之前开始，所以不能开放。请创建一个新的班级。
+### zh-hant
+定期班級從你選定的那一天起，一起學習這門課程的一個已發布版本。本頁顯示每個班級有多少人，不顯示他們是誰。
+現在無法讀取這門課程的班級。沒有任何變更。請重新載入頁面。
+現在無法讀取班級裡有多少人。
+本站目前關閉了定期班級。不能建立班級，也不能開放加入，任何人都不能加入班級。班級仍然可以關閉或取消，已在班級裡的人仍然可以看到並退出班級。
+建立班級
+是否加入班級，由學習者自己選擇，孩子則由監護人代為選擇。你不能把任何人放進班級。
+已發布的版本
+班級需要一個已發布的版本，而這門課程還沒有。
+班級名稱
+簡單介紹幾句（選填）
+開始
+結束
+留空表示班級沒有結束日期。
+名額
+留空表示沒有上限。
+加入截止
+留空表示班級開始時停止加入。在班級關閉或取消之前，可以再調整這個時間。
+你在這裡輸入的時間以這台裝置的時鐘為準。
+建立這個班級
+還沒有班級。
+目前在班級裡：{count}
+已退出：{count}
+班級的學習情況
+開放加入
+停止接收新成員
+要讓這個班級停止接收新成員嗎？班級對已在其中的人照常進行，但不能再次開放加入。
+取消班級
+要取消這個班級嗎？已取消的班級不能重新開放。
+不，保持原樣
+修改名額
+名額不能低於班級裡已有的人數：不會為了讓數字成立而把任何人移出。學習者能看到已占用多少名額，沒有剩餘名額的班級會顯示為已滿。
+調整日期
+把它往後調，可以讓來晚的人加入。它不能晚於班級結束的時間。
+班級已建立，但尚未開放。可以讓人加入時再開放。
+班級已開放加入。
+班級已停止接收新成員。
+班級已取消。
+名額已修改。
+加入截止的日期已調整。
+本站目前關閉了定期班級，所以不能建立或開放班級。沒有任何變更。
+班級需要一門有效的課程和它的一個已發布版本。沒有任何變更。
+請給班級取個名稱，最多 {max} 個字元。
+介紹的文字請控制在 {max} 個字元以內。
+請選擇班級的開始時間，要晚於現在。
+班級的結束時間必須晚於開始時間。
+名額是整數，至少為一。沒有上限就留空。
+這個班級裡已有的人數超過了這個數，名額不能低於現有人數。沒有任何變更。
+加入截止的時間必須晚於現在，並且不晚於班級結束。
+這個班級已經不是本頁顯示的樣子了。沒有任何變更。請重新載入頁面。
+這個班級本應在現在之前開始，所以不能開放。請建立一個新的班級。
+### vi
+Một lớp có lịch cố định cùng nhau học đúng một phiên bản đã xuất bản của khoá học này, bắt đầu từ ngày bạn chọn. Trang này cho biết mỗi lớp có bao nhiêu người, không cho biết họ là ai.
+Hiện chưa đọc được các lớp của khoá học này. Không có gì bị thay đổi. Hãy tải lại trang.
+Hiện chưa đọc được trong lớp có bao nhiêu người.
+Các lớp có lịch cố định hiện đang tắt trên trang này. Không thể tạo lớp hay mở lớp để tham gia, và không ai có thể tham gia lớp nào. Vẫn có thể đóng hoặc huỷ một lớp, và những người đã ở trong lớp vẫn xem được lớp và rời lớp được.
+Tạo lớp
+Người học, hoặc người giám hộ thay cho trẻ, là người chọn tham gia lớp. Bạn không thể đưa ai vào lớp.
+Phiên bản đã xuất bản
+Một lớp cần một phiên bản đã xuất bản, và khoá học này chưa có phiên bản nào như vậy.
+Tên lớp
+Đôi lời về lớp (không bắt buộc)
+Bắt đầu
+Kết thúc
+Nếu để trống, lớp không có ngày kết thúc.
+Số chỗ
+Nếu để trống, không có giới hạn.
+Đóng nhận người tham gia
+Nếu để trống, lớp đóng nhận người tham gia khi lớp bắt đầu. Có thể dời thời điểm này về sau, chừng nào lớp chưa bị đóng hay bị huỷ.
+Giờ bạn nhập ở đây tính theo đồng hồ của thiết bị này.
+Tạo lớp này
+Chưa có lớp nào.
+Đang ở trong lớp: {count}
+Đã rời lớp: {count}
+Lớp đang học thế nào
+Mở để tham gia
+Đóng với người mới
+Đóng lớp này với người mới? Lớp vẫn tiếp tục với những người đang ở trong lớp, và không thể mở lại để tham gia.
+Huỷ lớp
+Huỷ lớp này? Lớp đã huỷ không thể mở lại.
+Không, cứ để nguyên
+Đổi số chỗ
+Số chỗ không thể thấp hơn số người đã ở trong lớp: không ai bị đưa ra khỏi lớp chỉ để một con số được đúng. Người học được thấy bao nhiêu chỗ đã có người, và lớp không còn chỗ được hiển thị là đã đầy.
+Dời ngày
+Dời muộn hơn sẽ cho người đến trễ được vào. Thời điểm này không thể muộn hơn lúc lớp kết thúc.
+Lớp đã được tạo và chưa mở. Hãy mở lớp khi mọi người được phép tham gia.
+Lớp đã mở để tham gia.
+Lớp đã đóng với người mới.
+Lớp đã bị huỷ.
+Số chỗ đã được đổi.
+Ngày đóng nhận người tham gia đã được dời.
+Các lớp có lịch cố định hiện đang tắt trên trang này, nên không thể tạo hay mở lớp. Không có gì bị thay đổi.
+Một lớp cần một khoá học đang hoạt động và một phiên bản đã xuất bản của khoá học đó. Không có gì bị thay đổi.
+Hãy đặt tên cho lớp, tối đa {max} ký tự.
+Hãy giữ đôi lời về lớp trong tối đa {max} ký tự.
+Hãy chọn lúc lớp bắt đầu, muộn hơn hiện tại.
+Lớp phải kết thúc sau khi bắt đầu.
+Số chỗ là một số nguyên, từ một trở lên. Hãy để trống nếu không giới hạn.
+Trong lớp này đã có nhiều người hơn số đó, và số chỗ không thể thấp hơn số người ấy. Không có gì bị thay đổi.
+Việc nhận người tham gia phải đóng muộn hơn hiện tại, và không muộn hơn lúc lớp kết thúc.
+Lớp này không còn như trang này đã hiển thị. Không có gì bị thay đổi. Hãy tải lại trang.
+Lớp này lẽ ra đã bắt đầu trước lúc này, nên không thể mở. Hãy tạo một lớp mới.
+### th
+ชั้นเรียนตามกำหนดวันเรียนหลักสูตรนี้ฉบับที่เผยแพร่แล้วฉบับเดียวไปด้วยกัน เริ่มจากวันที่คุณเลือก หน้านี้แสดงว่าแต่ละชั้นเรียนมีกี่คน ไม่ได้แสดงว่าเป็นใคร
+ตอนนี้ยังอ่านชั้นเรียนของหลักสูตรนี้ไม่ได้ ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+ตอนนี้ยังอ่านไม่ได้ว่าในชั้นเรียนมีกี่คน
+ชั้นเรียนตามกำหนดวันถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ สร้างชั้นเรียนหรือเปิดให้เข้าร่วมไม่ได้ และไม่มีใครเข้าร่วมชั้นเรียนได้ ยังปิดหรือยกเลิกชั้นเรียนได้ และคนที่อยู่ในชั้นเรียนแล้วยังเห็นและออกจากชั้นเรียนได้
+สร้างชั้นเรียน
+ผู้เรียน หรือผู้ปกครองในนามของเด็ก เป็นผู้เลือกเข้าร่วมชั้นเรียนเอง คุณใส่ใครเข้าชั้นเรียนไม่ได้
+ฉบับที่เผยแพร่แล้ว
+ชั้นเรียนต้องมีฉบับที่เผยแพร่แล้ว และหลักสูตรนี้ยังไม่มี
+ชื่อชั้นเรียน
+คำอธิบายสั้น ๆ (ไม่บังคับ)
+เริ่ม
+สิ้นสุด
+ถ้าเว้นว่างไว้ ชั้นเรียนจะไม่มีวันสิ้นสุด
+จำนวนที่
+ถ้าเว้นว่างไว้ จะไม่จำกัดจำนวน
+ปิดรับเข้าร่วม
+ถ้าเว้นว่างไว้ จะปิดรับเข้าร่วมเมื่อชั้นเรียนเริ่ม เลื่อนได้ในภายหลัง จนกว่าชั้นเรียนจะถูกปิดหรือยกเลิก
+เวลาที่คุณพิมพ์ที่นี่เป็นเวลาตามนาฬิกาของอุปกรณ์นี้
+สร้างชั้นเรียนนี้
+ยังไม่มีชั้นเรียน
+อยู่ในชั้นเรียนตอนนี้: {count}
+ออกไปแล้ว: {count}
+ชั้นเรียนเป็นอย่างไรบ้าง
+เปิดให้เข้าร่วม
+ปิดรับผู้เข้าร่วมใหม่
+ปิดรับผู้เข้าร่วมใหม่ของชั้นเรียนนี้หรือไม่ ชั้นเรียนยังดำเนินต่อสำหรับคนที่อยู่ในนั้น และเปิดให้เข้าร่วมอีกไม่ได้
+ยกเลิกชั้นเรียน
+ยกเลิกชั้นเรียนนี้หรือไม่ ชั้นเรียนที่ยกเลิกแล้วเปิดใหม่ไม่ได้
+ไม่ ปล่อยไว้ตามเดิม
+เปลี่ยนจำนวนที่
+จำนวนที่ต่ำกว่าจำนวนคนที่อยู่ในชั้นเรียนแล้วไม่ได้ ไม่มีใครถูกนำออกเพื่อให้ตัวเลขถูกต้อง ผู้เรียนจะเห็นว่ามีที่ถูกใช้ไปแล้วเท่าไร และชั้นเรียนที่ไม่เหลือที่จะแสดงว่าเต็มแล้ว
+เลื่อนวัน
+การเลื่อนให้ช้าลงทำให้คนที่มาช้าเข้าได้ แต่ช้ากว่าวันสิ้นสุดของชั้นเรียนไม่ได้
+สร้างชั้นเรียนแล้วและยังไม่เปิด โปรดเปิดเมื่อให้คนเข้าร่วมได้
+ชั้นเรียนเปิดให้เข้าร่วมแล้ว
+ชั้นเรียนปิดรับผู้เข้าร่วมใหม่แล้ว
+ชั้นเรียนถูกยกเลิกแล้ว
+เปลี่ยนจำนวนที่แล้ว
+เลื่อนวันปิดรับเข้าร่วมแล้ว
+ชั้นเรียนตามกำหนดวันถูกปิดอยู่บนเว็บไซต์นี้ในขณะนี้ จึงสร้างหรือเปิดชั้นเรียนไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+ชั้นเรียนต้องมีหลักสูตรที่ใช้งานอยู่และฉบับที่เผยแพร่แล้วของหลักสูตรนั้น ไม่มีอะไรถูกเปลี่ยน
+โปรดตั้งชื่อชั้นเรียน ไม่เกิน {max} อักขระ
+โปรดให้คำอธิบายยาวไม่เกิน {max} อักขระ
+โปรดเลือกว่าชั้นเรียนเริ่มเมื่อใด โดยต้องหลังจากตอนนี้
+ชั้นเรียนต้องสิ้นสุดหลังจากที่เริ่ม
+จำนวนที่เป็นจำนวนเต็ม ตั้งแต่หนึ่งขึ้นไป เว้นว่างไว้หากไม่จำกัด
+ในชั้นเรียนนี้มีคนมากกว่านั้นอยู่แล้ว และจำนวนที่ต่ำกว่าจำนวนคนเหล่านั้นไม่ได้ ไม่มีอะไรถูกเปลี่ยน
+การรับเข้าร่วมต้องปิดหลังจากตอนนี้ และไม่ช้ากว่าวันสิ้นสุดของชั้นเรียน
+ชั้นเรียนนี้ไม่ได้เป็นอย่างที่หน้านี้แสดงไว้แล้ว ไม่มีอะไรถูกเปลี่ยน โปรดโหลดหน้านี้ใหม่
+ชั้นเรียนนี้ควรเริ่มไปก่อนหน้านี้แล้ว จึงเปิดไม่ได้ โปรดสร้างชั้นเรียนใหม่
+### fil
+Ang klaseng may petsa ay sama-samang nag-aaral ng iisang nailathalang bersyon ng kursong ito, mula sa araw na pipiliin mo. Ipinapakita ng pahinang ito kung ilang tao ang nasa bawat klase, hindi kung sino sila.
+Hindi mabasa ang mga klase ng kursong ito ngayon. Walang nabago. I-load muli ang pahina.
+Hindi mabasa ngayon kung ilang tao ang nasa loob nito.
+Naka-off ngayon ang mga klaseng may petsa sa site na ito. Hindi makakagawa ng klase o makapagbubukas nito para salihan, at walang makakasali sa alinman. Maaari pa ring isara o kanselahin ang isang klase, at ang mga nasa klase na ay makikita pa rin ito at makakaalis dito.
+Gumawa ng klase
+Ang mag-aaral, o ang tagapag-alaga para sa bata, ang pumipili na sumali sa klase. Hindi mo mailalagay ang sinuman sa isang klase.
+Nailathalang bersyon
+Kailangan ng klase ng nailathalang bersyon, at wala pa nito ang kursong ito.
+Pangalan ng klase
+Ilang salita tungkol dito (opsiyonal)
+Magsisimula
+Matatapos
+Kapag iniwang blangko, walang petsa ng pagtatapos ang klase.
+Mga puwesto
+Kapag iniwang blangko, walang limitasyon.
+Magsasara ang pagsali
+Kapag iniwang blangko, magsasara ang pagsali kapag nagsimula ang klase. Maililipat ito sa ibang pagkakataon, hangga’t hindi pa sarado o kanselado ang klase.
+Ang mga oras na itina-type mo rito ay ayon sa orasan ng device na ito.
+Gawin ang klase
+Wala pang klase.
+Nasa klase ngayon: {count}
+Umalis na: {count}
+Kumusta ang takbo ng klase
+Buksan para salihan
+Isara sa mga bagong kasali
+Isara ang klaseng ito sa mga bagong kasali? Magpapatuloy ito para sa mga nasa loob nito, at hindi na ito mabubuksang muli para salihan.
+Kanselahin ang klase
+Kanselahin ang klaseng ito? Hindi na mabubuksang muli ang klaseng kinansela.
+Hindi, hayaan itong ganito
+Baguhin ang mga puwesto
+Hindi maaaring bumaba ang mga puwesto sa bilang ng mga taong nasa klase na: walang inaalis para lang tumama ang isang bilang. Ipinapakita sa mga mag-aaral kung ilang puwesto ang kuha na, at ang klaseng wala nang natitirang puwesto ay ipinapakitang puno.
+Ilipat ang petsa
+Kapag inilipat ito sa mas huling petsa, makakapasok ang dumating nang huli. Hindi ito maaaring lumampas sa pagtatapos ng klase.
+Nagawa na ang klase at hindi pa ito bukas. Buksan ito kapag maaari nang sumali ang mga tao.
+Bukas ang klase para salihan.
+Sarado ang klase sa mga bagong kasali.
+Kinansela ang klase.
+Nabago ang mga puwesto.
+Nailipat ang araw ng pagsasara ng pagsali.
+Naka-off ngayon ang mga klaseng may petsa sa site na ito, kaya hindi makakagawa o makapagbubukas ng klase. Walang nabago.
+Kailangan ng klase ng kursong aktibo at ng nailathalang bersyon nito. Walang nabago.
+Bigyan ng pangalan ang klase, sa hindi hihigit sa {max} character.
+Panatilihin ang mga salita tungkol dito sa hindi hihigit sa {max} character.
+Piliin kung kailan magsisimula ang klase, mas huli kaysa ngayon.
+Kailangang matapos ang klase pagkatapos nitong magsimula.
+Ang mga puwesto ay buong bilang, isa o higit pa. Iwanang blangko kung walang limitasyon.
+Mas marami na riyan ang mga tao sa klaseng ito, at hindi maaaring bumaba ang mga puwesto sa bilang nila. Walang nabago.
+Kailangang magsara ang pagsali nang mas huli kaysa ngayon, at hindi lalampas sa pagtatapos ng klase.
+Hindi na ganito ang klaseng ito gaya ng ipinakita ng pahinang ito. Walang nabago. I-load muli ang pahina.
+Dapat sanang nagsimula na ang klaseng ito bago ngayon, kaya hindi ito mabubuksan. Gumawa ng bago.
+### uz
+Sanali sinf shu kursning bitta nashr etilgan versiyasini siz tanlagan kundan boshlab birgalikda oʻrganadi. Bu sahifa har bir sinfda necha kishi borligini koʻrsatadi, ular kim ekanini emas.
+Bu kursning sinflarini hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Unda necha kishi borligini hozir oʻqib boʻlmadi.
+Sanali sinflar hozir bu saytda oʻchirilgan. Sinf yaratib ham, qoʻshilish uchun ochib ham boʻlmaydi, hech kim sinfga qoʻshila olmaydi. Sinfni baribir yopish yoki bekor qilish mumkin, sinfda boʻlganlar esa uni hali ham koʻradi va tark eta oladi.
+Sinf yaratish
+Sinfga qoʻshilishni oʻquvchining oʻzi, bola uchun esa uning vasiysi tanlaydi. Siz hech kimni sinfga qoʻsha olmaysiz.
+Nashr etilgan versiya
+Sinf uchun nashr etilgan versiya kerak, bu kursda esa hali yoʻq.
+Sinf nomi
+U haqida bir necha soʻz (ixtiyoriy)
+Boshlanishi
+Tugashi
+Boʻsh qoldirilsa, sinfning tugash sanasi boʻlmaydi.
+Oʻrinlar
+Boʻsh qoldirilsa, chegara boʻlmaydi.
+Qoʻshilish yopilishi
+Boʻsh qoldirilsa, qoʻshilish sinf boshlanganda yopiladi. Sinf yopilmaguncha yoki bekor qilinmaguncha uni keyin surish mumkin.
+Bu yerda yozgan vaqtlaringiz shu qurilma soati boʻyicha.
+Sinfni yaratish
+Hali sinf yoʻq.
+Hozir sinfda: {count}
+Tark etganlar: {count}
+Sinfda ishlar qanday ketmoqda
+Qoʻshilish uchun ochish
+Yangi qatnashchilar uchun yopish
+Bu sinf yangi qatnashchilar uchun yopilsinmi? Undagilar uchun u davom etadi va qoʻshilish uchun qayta ochib boʻlmaydi.
+Sinfni bekor qilish
+Bu sinf bekor qilinsinmi? Bekor qilingan sinfni qayta ochib boʻlmaydi.
+Yoʻq, qanday boʻlsa shunday qolsin
+Oʻrinlarni oʻzgartirish
+Oʻrinlar sinfda allaqachon boʻlgan kishilar sonidan kam boʻla olmaydi: son toʻgʻri chiqsin deb hech kim chiqarilmaydi. Oʻquvchilarga nechta oʻrin band ekani koʻrsatiladi, oʻrin qolmagan sinf esa toʻlgan deb koʻrsatiladi.
+Sanani surish
+Uni keyinroqqa surish kech qolgan kishining kirishiga yoʻl beradi. U sinf tugashidan keyin boʻla olmaydi.
+Sinf yaratildi va hali ochiq emas. Odamlar qoʻshila oladigan boʻlganda uni oching.
+Sinf qoʻshilish uchun ochiq.
+Sinf yangi qatnashchilar uchun yopiq.
+Sinf bekor qilindi.
+Oʻrinlar oʻzgartirildi.
+Qoʻshilish yopiladigan kun surildi.
+Sanali sinflar hozir bu saytda oʻchirilgan, shuning uchun sinf yaratib ham, ochib ham boʻlmaydi. Hech narsa oʻzgarmadi.
+Sinf uchun faol kurs va uning nashr etilgan versiyasi kerak. Hech narsa oʻzgarmadi.
+Sinfga koʻpi bilan {max} ta belgidan iborat nom bering.
+U haqidagi soʻzlarni koʻpi bilan {max} ta belgida saqlang.
+Sinf qachon boshlanishini tanlang, hozirdan keyin boʻlsin.
+Sinf boshlanganidan keyin tugashi kerak.
+Oʻrinlar butun son, bir yoki undan koʻp. Chegara boʻlmasa, boʻsh qoldiring.
+Bu sinfda allaqachon bundan koʻp kishi bor, oʻrinlar esa ularning sonidan kam boʻla olmaydi. Hech narsa oʻzgarmadi.
+Qoʻshilish hozirdan keyin yopilishi va sinf tugashidan kech boʻlmasligi kerak.
+Bu sinf endi bu sahifa koʻrsatgandek emas. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Bu sinf hozirdan oldin boshlanishi kerak edi, shuning uchun uni ochib boʻlmaydi. Yangisini yarating.
+### kk
+Күні белгіленген сынып осы курстың бір жарияланған нұсқасын сіз таңдаған күннен бастап бірге оқиды. Бұл бет әр сыныпта неше адам бар екенін көрсетеді, олардың кім екенін емес.
+Бұл курстың сыныптарын қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Онда неше адам бар екенін қазір оқу мүмкін болмады.
+Күні белгіленген сыныптар қазір бұл сайтта өшірулі. Сыныпты жасауға да, қосылуға ашуға да болмайды, ешкім сыныпқа қосыла алмайды. Сыныпты бәрібір жабуға немесе одан бас тартуға болады, ал сыныптағы адамдар оны әлі де көреді және одан шыға алады.
+Сынып жасау
+Сыныпқа қосылуды оқушының өзі, ал бала үшін оның қамқоршысы таңдайды. Сіз ешкімді сыныпқа қоса алмайсыз.
+Жарияланған нұсқа
+Сыныпқа жарияланған нұсқа керек, ал бұл курста әлі жоқ.
+Сыныптың атауы
+Ол туралы бірнеше сөз (міндетті емес)
+Басталуы
+Аяқталуы
+Бос қалдырылса, сыныптың аяқталу күні болмайды.
+Орындар
+Бос қалдырылса, шек болмайды.
+Қосылудың жабылуы
+Бос қалдырылса, қосылу сынып басталғанда жабылады. Сынып жабылғанша немесе одан бас тартылғанша оны кейін жылжытуға болады.
+Мұнда жазған уақыттарыңыз осы құрылғының сағаты бойынша.
+Сыныпты жасау
+Әлі сынып жоқ.
+Қазір сыныпта: {count}
+Шығып кеткендер: {count}
+Сыныптың жағдайы қалай
+Қосылуға ашу
+Жаңа қатысушыларға жабу
+Бұл сынып жаңа қатысушыларға жабылсын ба? Ішіндегілер үшін ол жалғасады, ал қосылуға қайта ашу мүмкін болмайды.
+Сыныптан бас тарту
+Бұл сыныптан бас тартылсын ба? Бас тартылған сыныпты қайта ашу мүмкін емес.
+Жоқ, сол күйінде қалсын
+Орындарды өзгерту
+Орындар сыныпта қазірдің өзінде бар адамдар санынан төмен бола алмайды: сан дұрыс шығуы үшін ешкім шығарылмайды. Оқушыларға неше орын бос емес екені көрсетіледі, ал орын қалмаған сынып толған деп көрсетіледі.
+Күнді жылжыту
+Оны кейінге жылжыту кешігіп келген адамға кіруге жол береді. Ол сыныптың аяқталуынан кеш бола алмайды.
+Сынып жасалды және әлі ашық емес. Адамдар қосыла алатын кезде оны ашыңыз.
+Сынып қосылуға ашық.
+Сынып жаңа қатысушыларға жабық.
+Сыныптан бас тартылды.
+Орындар өзгертілді.
+Қосылу жабылатын күн жылжытылды.
+Күні белгіленген сыныптар қазір бұл сайтта өшірулі, сондықтан сыныпты жасауға да, ашуға да болмайды. Ештеңе өзгерген жоқ.
+Сыныпқа белсенді курс пен оның жарияланған нұсқасы керек. Ештеңе өзгерген жоқ.
+Сыныпқа ең көбі {max} таңбадан тұратын атау беріңіз.
+Ол туралы сөздерді ең көбі {max} таңбада ұстаңыз.
+Сыныптың қашан басталатынын таңдаңыз, қазірден кейін болсын.
+Сынып басталғаннан кейін аяқталуы керек.
+Орындар бүтін сан, бір немесе одан көп. Шек болмаса, бос қалдырыңыз.
+Бұл сыныпта қазірдің өзінде бұдан көп адам бар, ал орындар олардың санынан төмен бола алмайды. Ештеңе өзгерген жоқ.
+Қосылу қазірден кейін жабылуы керек және сыныптың аяқталуынан кеш болмауы керек.
+Бұл сынып енді осы бет көрсеткендей емес. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Бұл сынып қазірден бұрын басталуы керек еді, сондықтан оны ашу мүмкін емес. Жаңасын жасаңыз.
+### az
+Tarixli sinif bu kursun dərc olunmuş bir versiyasını sizin seçdiyiniz gündən başlayaraq birlikdə öyrənir. Bu səhifə hər sinifdə neçə nəfər olduğunu göstərir, onların kim olduğunu yox.
+Bu kursun siniflərini indi oxumaq mümkün olmadı. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Orada neçə nəfər olduğunu indi oxumaq mümkün olmadı.
+Tarixli siniflər hazırda bu saytda söndürülüb. Sinif yaratmaq da, onu qoşulmaq üçün açmaq da olmur, heç kim sinfə qoşula bilmir. Sinfi yenə də bağlamaq və ya ləğv etmək olar, sinifdə olanlar isə onu hələ də görür və tərk edə bilir.
+Sinif yarat
+Sinfə qoşulmağı öyrənənin özü, uşaq üçün isə onun qəyyumu seçir. Siz heç kimi sinfə sala bilməzsiniz.
+Dərc olunmuş versiya
+Sinif üçün dərc olunmuş versiya lazımdır, bu kursda isə hələ yoxdur.
+Sinfin adı
+Onun haqqında bir neçə söz (məcburi deyil)
+Başlayır
+Bitir
+Boş saxlanılsa, sinfin bitmə tarixi olmur.
+Yerlər
+Boş saxlanılsa, hədd olmur.
+Qoşulmanın bağlanması
+Boş saxlanılsa, qoşulma sinif başlayanda bağlanır. Sinif bağlanana və ya ləğv edilənə qədər onu sonra dəyişmək olar.
+Burada yazdığınız vaxtlar bu cihazın saatı ilədir.
+Sinfi yarat
+Hələ sinif yoxdur.
+İndi sinifdə: {count}
+Tərk edənlər: {count}
+Sinifdə işlər necə gedir
+Qoşulmaq üçün aç
+Yeni iştirakçılara bağla
+Bu sinif yeni iştirakçılara bağlansın? İçindəkilər üçün o davam edir və onu qoşulmaq üçün yenidən açmaq olmur.
+Sinfi ləğv et
+Bu sinif ləğv edilsin? Ləğv edilmiş sinfi yenidən açmaq olmur.
+Xeyr, olduğu kimi qalsın
+Yerləri dəyiş
+Yerlər sinifdə artıq olan adamların sayından aşağı düşə bilməz: bir rəqəm düz çıxsın deyə heç kim çıxarılmır. Öyrənənlərə neçə yerin tutulduğu göstərilir, yeri qalmayan sinif isə dolmuş kimi göstərilir.
+Tarixi dəyiş
+Onu daha gecə keçirmək gecikən adamın daxil olmasına imkan verir. O, sinfin bitməsindən gec ola bilməz.
+Sinif yaradıldı və hələ açıq deyil. İnsanlar qoşula biləndə onu açın.
+Sinif qoşulmaq üçün açıqdır.
+Sinif yeni iştirakçılara bağlıdır.
+Sinif ləğv edildi.
+Yerlər dəyişdirildi.
+Qoşulmanın bağlandığı gün dəyişdirildi.
+Tarixli siniflər hazırda bu saytda söndürülüb, ona görə sinif yaratmaq və ya açmaq olmur. Heç nə dəyişmədi.
+Sinif üçün aktiv kurs və onun dərc olunmuş versiyası lazımdır. Heç nə dəyişmədi.
+Sinfə ən çoxu {max} simvoldan ibarət ad verin.
+Onun haqqındakı sözləri ən çoxu {max} simvolda saxlayın.
+Sinfin nə vaxt başlayacağını seçin, indidən sonra olsun.
+Sinif başladıqdan sonra bitməlidir.
+Yerlər tam ədəddir, bir və ya daha çox. Hədd olmasın deyə boş saxlayın.
+Bu sinifdə artıq bundan çox adam var, yerlər isə onların sayından aşağı düşə bilməz. Heç nə dəyişmədi.
+Qoşulma indidən sonra bağlanmalı və sinfin bitməsindən gec olmamalıdır.
+Bu sinif artıq bu səhifənin göstərdiyi kimi deyil. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Bu sinif indidən əvvəl başlamalı idi, ona görə onu açmaq olmur. Yenisini yaradın.
+### tg
+Синфи санадор як нусхаи нашршудаи ин курсро якҷоя меомӯзад, аз рӯзе ки шумо интихоб мекунед. Ин саҳифа нишон медиҳад, ки дар ҳар синф чанд нафар ҳаст, на ин ки онҳо кистанд.
+Синфҳои ин курсро ҳозир хондан муяссар нашуд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Ҳозир хондан муяссар нашуд, ки дар он чанд нафар ҳаст.
+Синфҳои санадор ҳоло дар ин сомона хомӯшанд. Синфро на сохтан мумкин аст ва на барои ҳамроҳ шудан кушодан, ва ҳеҷ кас ба синф ҳамроҳ шуда наметавонад. Синфро ба ҳар ҳол бастан ё бекор кардан мумкин аст, ва онҳое ки аллакай дар синф ҳастанд, онро ҳанӯз мебинанд ва тарк карда метавонанд.
+Сохтани синф
+Ҳамроҳ шудан ба синфро худи донишомӯз, ё барои кӯдак сарпарасти ӯ, интихоб мекунад. Шумо ҳеҷ касро ба синф гузошта наметавонед.
+Нусхаи нашршуда
+Барои синф нусхаи нашршуда лозим аст, ва ин курс ҳанӯз надорад.
+Номи синф
+Чанд сухан дар бораи он (ихтиёрӣ)
+Оғоз
+Анҷом
+Агар холӣ монад, синф санаи анҷом надорад.
+Ҷойҳо
+Агар холӣ монад, ҳад нест.
+Баста шудани ҳамроҳшавӣ
+Агар холӣ монад, ҳамроҳшавӣ ҳангоми оғози синф баста мешавад. То синф баста ё бекор нашавад, онро баъдтар кӯчондан мумкин аст.
+Вақтҳое ки шумо ин ҷо менависед, аз рӯи соати ҳамин дастгоҳ мебошанд.
+Синфро созед
+Ҳанӯз синфе нест.
+Ҳоло дар синф: {count}
+Тарк кардаанд: {count}
+Корҳои синф чӣ гуна мераванд
+Барои ҳамроҳ шудан кушоед
+Барои иштирокчиёни нав бандед
+Ин синф барои иштирокчиёни нав баста шавад? Барои онҳое ки дар он ҳастанд, идома меёбад, ва онро барои ҳамроҳ шудан дубора кушодан мумкин нест.
+Синфро бекор кунед
+Ин синф бекор карда шавад? Синфи бекоршударо дубора кушодан мумкин нест.
+Не, ҳамон тавр ки ҳаст монад
+Ҷойҳоро тағйир диҳед
+Ҷойҳо аз шумораи одамоне ки аллакай дар синф ҳастанд, кам шуда наметавонанд: барои дуруст шудани як рақам касеро намебароранд. Ба донишомӯзон нишон дода мешавад, ки чанд ҷой банд аст, ва синфе ки ҷой надорад, пур нишон дода мешавад.
+Санаро кӯчонед
+Дертар кардани он ба касе ки дер омадааст, роҳ медиҳад. Он аз анҷоми синф дертар буда наметавонад.
+Синф сохта шуд ва ҳанӯз кушода нест. Вақте ки одамон ҳамроҳ шуда метавонанд, онро кушоед.
+Синф барои ҳамроҳ шудан кушода аст.
+Синф барои иштирокчиёни нав баста аст.
+Синф бекор шуд.
+Ҷойҳо тағйир ёфтанд.
+Рӯзи баста шудани ҳамроҳшавӣ кӯчонда шуд.
+Синфҳои санадор ҳоло дар ин сомона хомӯшанд, бинобар ин синфро сохтан ё кушодан мумкин нест. Чизе тағйир наёфт.
+Барои синф курси фаъол ва нусхаи нашршудаи он лозим аст. Чизе тағйир наёфт.
+Ба синф ном диҳед, на бештар аз {max} аломат.
+Суханҳои дар бораи онро на бештар аз {max} аломат нигоҳ доред.
+Интихоб кунед, ки синф кай оғоз мешавад, дертар аз ҳозир.
+Синф бояд пас аз оғозаш анҷом ёбад.
+Ҷойҳо адади бутун аст, як ё бештар. Агар ҳад набошад, холӣ гузоред.
+Дар ин синф аллакай аз ин бештар одам ҳаст, ва ҷойҳо аз шумораи онҳо кам шуда наметавонанд. Чизе тағйир наёфт.
+Ҳамроҳшавӣ бояд дертар аз ҳозир баста шавад, ва на дертар аз анҷоми синф.
+Ин синф дигар он тавр нест, ки ин саҳифа нишон дода буд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Ин синф бояд пеш аз ҳозир оғоз мешуд, бинобар ин онро кушодан мумкин нест. Синфи нав созед.
+### ky
+Датасы белгиленген класс ушул курстун жарыяланган бир версиясын сиз тандаган күндөн баштап чогуу окуйт. Бул барак ар бир класста канча киши бар экенин көрсөтөт, алардын ким экенин эмес.
+Бул курстун класстарын азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Анда канча киши бар экенин азыр окуу мүмкүн болгон жок.
+Датасы белгиленген класстар азыр бул сайтта өчүрүлгөн. Классты түзүүгө да, кошулууга ачууга да болбойт, эч ким класска кошула албайт. Классты баары бир жабууга же жокко чыгарууга болот, ал эми класстагылар аны дагы эле көрүп, андан чыга алышат.
+Класс түзүү
+Класска кошулууну окуучу өзү, ал эми бала үчүн анын камкорчусу тандайт. Сиз эч кимди класска кошо албайсыз.
+Жарыяланган версия
+Класска жарыяланган версия керек, ал эми бул курста азырынча жок.
+Класстын аталышы
+Ал жөнүндө бир нече сөз (милдеттүү эмес)
+Башталышы
+Аякталышы
+Бош калтырылса, класстын аяктоо датасы болбойт.
+Орундар
+Бош калтырылса, чек болбойт.
+Кошулуунун жабылышы
+Бош калтырылса, кошулуу класс башталганда жабылат. Класс жабылганга же жокко чыгарылганга чейин аны кийин жылдырса болот.
+Бул жерде жазган убакыттарыңыз ушул түзмөктүн сааты боюнча.
+Классты түзүү
+Азырынча класс жок.
+Азыр класста: {count}
+Чыгып кеткендер: {count}
+Класстын иши кандай жүрүп жатат
+Кошулууга ачуу
+Жаңы катышуучуларга жабуу
+Бул класс жаңы катышуучуларга жабылсынбы? Ичиндегилер үчүн ал улана берет жана аны кошулууга кайра ачууга болбойт.
+Классты жокко чыгаруу
+Бул класс жокко чыгарылсынбы? Жокко чыгарылган классты кайра ачууга болбойт.
+Жок, ошол бойдон калсын
+Орундарды өзгөртүү
+Орундар класста мурунтан эле бар адамдардын санынан төмөн боло албайт: сан туура чыксын деп эч ким чыгарылбайт. Окуучуларга канча орун ээленгени көрсөтүлөт, ал эми орун калбаган класс толгон деп көрсөтүлөт.
+Датаны жылдыруу
+Аны кийинкиге жылдыруу кечигип келген кишиге кирүүгө жол берет. Ал класстын аяктоосунан кеч боло албайт.
+Класс түзүлдү жана азырынча ачык эмес. Адамдар кошула ала турган болгондо аны ачыңыз.
+Класс кошулууга ачык.
+Класс жаңы катышуучуларга жабык.
+Класс жокко чыгарылды.
+Орундар өзгөртүлдү.
+Кошулуу жабыла турган күн жылдырылды.
+Датасы белгиленген класстар азыр бул сайтта өчүрүлгөн, ошондуктан классты түзүүгө да, ачууга да болбойт. Эч нерсе өзгөргөн жок.
+Класска активдүү курс жана анын жарыяланган версиясы керек. Эч нерсе өзгөргөн жок.
+Класска эң көп дегенде {max} белгиден турган аталыш бериңиз.
+Ал жөнүндөгү сөздөрдү эң көп дегенде {max} белгиде кармаңыз.
+Класс качан башталарын тандаңыз, азыркыдан кийин болсун.
+Класс башталгандан кийин аякташы керек.
+Орундар бүтүн сан, бир же андан көп. Чек болбосо, бош калтырыңыз.
+Бул класста мурунтан эле мындан көп адам бар, ал эми орундар алардын санынан төмөн боло албайт. Эч нерсе өзгөргөн жок.
+Кошулуу азыркыдан кийин жабылышы керек жана класстын аяктоосунан кеч болбошу керек.
+Бул класс эми ушул барак көрсөткөндөй эмес. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Бул класс азыркыдан мурда башталышы керек эле, ошондуктан аны ачууга болбойт. Жаңысын түзүңүз.
+### tk
+Senesi bellenen synp şu kursuň çap edilen bir wersiýasyny siziň saýlan günüňizden başlap bilelikde öwrenýär. Bu sahypa her synpda näçe adamyň bardygyny görkezýär, olaryň kimdigini däl.
+Bu kursuň synplaryny häzir okap bolmady. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Onda näçe adamyň bardygyny häzir okap bolmady.
+Senesi bellenen synplar häzir bu saýtda öçürilen. Synp döredip hem, ony goşulmak üçin açyp hem bolmaýar, hiç kim synpa goşulyp bilmeýär. Synpy şonda-da ýapmak ýa-da ýatyrmak bolýar, synpda bolanlar bolsa ony henizem görýär we ondan çykyp bilýär.
+Synp döretmek
+Synpa goşulmagy okuwçynyň özi, çaga üçin bolsa onuň howandary saýlaýar. Siz hiç kimi synpa goşup bilmeýärsiňiz.
+Çap edilen wersiýa
+Synp üçin çap edilen wersiýa gerek, bu kursda bolsa entek ýok.
+Synpyň ady
+Ol barada birnäçe söz (hökmany däl)
+Başlanýar
+Gutarýar
+Boş goýulsa, synpyň gutarýan senesi bolmaýar.
+Orunlar
+Boş goýulsa, çäk bolmaýar.
+Goşulmagyň ýapylmagy
+Boş goýulsa, goşulmak synp başlanda ýapylýar. Synp ýapylýança ýa-da ýatyrylýança ony soň süýşürmek bolýar.
+Bu ýerde ýazýan wagtlaryňyz şu enjamyň sagady boýunça.
+Synpy döretmek
+Entek synp ýok.
+Häzir synpda: {count}
+Çykyp gidenler: {count}
+Synpyň işi nähili barýar
+Goşulmak üçin açmak
+Täze gatnaşyjylara ýapmak
+Bu synp täze gatnaşyjylara ýapylsynmy? Içindäkiler üçin ol dowam edýär we ony goşulmak üçin täzeden açyp bolmaýar.
+Synpy ýatyrmak
+Bu synp ýatyrylsynmy? Ýatyrylan synpy täzeden açyp bolmaýar.
+Ýok, bolşy ýaly galsyn
+Orunlary üýtgetmek
+Orunlar synpda eýýäm bar adamlaryň sanyndan pes bolup bilmeýär: san dogry çyksyn diýip hiç kim çykarylmaýar. Okuwçylara näçe ornuň eýelenendigi görkezilýär, orun galmadyk synp bolsa dolan diýip görkezilýär.
+Senäni süýşürmek
+Ony gijräk etmek giç gelen adamyň girmegine ýol berýär. Ol synpyň gutarýan wagtyndan giç bolup bilmeýär.
+Synp döredildi we entek açyk däl. Adamlar goşulyp bilýän wagty ony açyň.
+Synp goşulmak üçin açyk.
+Synp täze gatnaşyjylara ýapyk.
+Synp ýatyryldy.
+Orunlar üýtgedildi.
+Goşulmagyň ýapylýan güni süýşürildi.
+Senesi bellenen synplar häzir bu saýtda öçürilen, şonuň üçin synp döredip hem, açyp hem bolmaýar. Hiç zat üýtgemedi.
+Synp üçin işjeň kurs we onuň çap edilen wersiýasy gerek. Hiç zat üýtgemedi.
+Synpa iň köp {max} nyşandan ybarat at beriň.
+Ol baradaky sözleri iň köp {max} nyşanda saklaň.
+Synpyň haçan başlanýandygyny saýlaň, häzirden soň bolsun.
+Synp başlanyndan soň gutarmaly.
+Orunlar bitin san, bir ýa-da ondan köp. Çäk bolmasa, boş goýuň.
+Bu synpda eýýäm mundan köp adam bar, orunlar bolsa olaryň sanyndan pes bolup bilmeýär. Hiç zat üýtgemedi.
+Goşulmak häzirden soň ýapylmaly we synpyň gutarýan wagtyndan giç bolmaly däl.
+Bu synp indi şu sahypanyň görkezişi ýaly däl. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Bu synp häzirden öň başlanmalydy, şonuň üçin ony açyp bolmaýar. Täzesini dörediň.
+### ta
+தேதியிட்ட வகுப்பு இந்தப் பாடநெறியின் வெளியிடப்பட்ட ஒரு பதிப்பை, நீங்கள் தேர்ந்தெடுக்கும் நாளிலிருந்து, ஒன்றாகப் படிக்கிறது. ஒவ்வொரு வகுப்பிலும் எத்தனை பேர் உள்ளனர் என்பதை இந்தப் பக்கம் காட்டுகிறது, அவர்கள் யார் என்பதை அல்ல.
+இந்தப் பாடநெறியின் வகுப்புகளை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அதில் எத்தனை பேர் உள்ளனர் என்பதை இப்போது படிக்க முடியவில்லை.
+தேதியிட்ட வகுப்புகள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன. வகுப்பை உருவாக்கவோ சேர்வதற்குத் திறக்கவோ முடியாது, யாரும் எந்த வகுப்பிலும் சேர முடியாது. வகுப்பை இன்னும் மூடலாம் அல்லது ரத்து செய்யலாம், ஏற்கனவே வகுப்பில் உள்ளவர்கள் அதை இன்னும் பார்க்கலாம், அதிலிருந்து விலகலாம்.
+வகுப்பை உருவாக்கு
+வகுப்பில் சேர்வதைக் கற்பவரே, அல்லது குழந்தைக்காக அவரது பாதுகாவலரே, தேர்ந்தெடுக்கிறார். நீங்கள் யாரையும் வகுப்பில் சேர்க்க முடியாது.
+வெளியிடப்பட்ட பதிப்பு
+வகுப்புக்கு வெளியிடப்பட்ட பதிப்பு தேவை, இந்தப் பாடநெறிக்கு இன்னும் எதுவும் இல்லை.
+வகுப்பின் பெயர்
+அதைப் பற்றிச் சில சொற்கள் (விருப்பத்தேர்வு)
+தொடக்கம்
+முடிவு
+காலியாக விட்டால், வகுப்புக்கு முடிவுத் தேதி இல்லை.
+இடங்கள்
+காலியாக விட்டால், வரம்பு இல்லை.
+சேர்வது மூடப்படும்
+காலியாக விட்டால், வகுப்பு தொடங்கும்போது சேர்வது மூடப்படும். வகுப்பு மூடப்படும் வரை அல்லது ரத்து செய்யப்படும் வரை இதைப் பின்னர் நகர்த்தலாம்.
+நீங்கள் இங்கே உள்ளிடும் நேரங்கள் இந்தச் சாதனத்தின் கடிகாரப்படி உள்ளன.
+இந்த வகுப்பை உருவாக்கு
+இன்னும் வகுப்புகள் இல்லை.
+இப்போது வகுப்பில்: {count}
+விலகியவர்கள்: {count}
+வகுப்பு எப்படி நடக்கிறது
+சேர்வதற்குத் திற
+புதியவர்களுக்கு மூடு
+இந்த வகுப்பைப் புதியவர்களுக்கு மூடவா? அதில் உள்ளவர்களுக்கு அது தொடரும், சேர்வதற்கு அதை மீண்டும் திறக்க முடியாது.
+வகுப்பை ரத்து செய்
+இந்த வகுப்பை ரத்து செய்யவா? ரத்து செய்யப்பட்ட வகுப்பை மீண்டும் திறக்க முடியாது.
+வேண்டாம், அப்படியே இருக்கட்டும்
+இடங்களை மாற்று
+இடங்கள் வகுப்பில் ஏற்கனவே உள்ளவர்களின் எண்ணிக்கைக்குக் கீழே செல்ல முடியாது: ஓர் எண் சரியாக வர வேண்டும் என்பதற்காக யாரும் வெளியேற்றப்படுவதில்லை. எத்தனை இடங்கள் நிரம்பியுள்ளன என்பது கற்பவர்களுக்குக் காட்டப்படும், இடம் மீதமில்லாத வகுப்பு நிரம்பியதாகக் காட்டப்படும்.
+தேதியை நகர்த்து
+அதைப் பின்னுக்கு நகர்த்தினால் தாமதமாக வந்தவர் சேர முடியும். அது வகுப்பின் முடிவுக்குப் பிறகு இருக்க முடியாது.
+வகுப்பு உருவாக்கப்பட்டது, இன்னும் திறக்கப்படவில்லை. மக்கள் சேரலாம் என்றபோது அதைத் திறங்கள்.
+வகுப்பு சேர்வதற்குத் திறந்துள்ளது.
+வகுப்பு புதியவர்களுக்கு மூடப்பட்டுள்ளது.
+வகுப்பு ரத்து செய்யப்பட்டது.
+இடங்கள் மாற்றப்பட்டன.
+சேர்வது மூடப்படும் நாள் நகர்த்தப்பட்டது.
+தேதியிட்ட வகுப்புகள் இப்போது இந்தத் தளத்தில் அணைக்கப்பட்டுள்ளன, எனவே வகுப்பை உருவாக்கவோ திறக்கவோ முடியாது. எதுவும் மாற்றப்படவில்லை.
+வகுப்புக்குச் செயலில் உள்ள பாடநெறியும் அதன் வெளியிடப்பட்ட பதிப்பும் தேவை. எதுவும் மாற்றப்படவில்லை.
+வகுப்புக்கு ஒரு பெயர் கொடுங்கள், அதிகபட்சம் {max} எழுத்துகளில்.
+அதைப் பற்றிய சொற்களை அதிகபட்சம் {max} எழுத்துகளுக்குள் வையுங்கள்.
+வகுப்பு எப்போது தொடங்கும் என்பதைத் தேர்ந்தெடுங்கள், இப்போதைக்குப் பிறகு.
+வகுப்பு தொடங்கிய பிறகே முடிய வேண்டும்.
+இடங்கள் ஒரு முழு எண், ஒன்று அல்லது அதற்கு மேல். வரம்பு வேண்டாம் என்றால் காலியாக விடுங்கள்.
+இந்த வகுப்பில் ஏற்கனவே அதைவிட அதிகமானோர் உள்ளனர், இடங்கள் அவர்களின் எண்ணிக்கைக்குக் கீழே செல்ல முடியாது. எதுவும் மாற்றப்படவில்லை.
+சேர்வது இப்போதைக்குப் பிறகு மூடப்பட வேண்டும், வகுப்பின் முடிவுக்குப் பிந்தாமல்.
+இந்த வகுப்பு இனி இந்தப் பக்கம் காட்டியபடி இல்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+இந்த வகுப்பு இதற்கு முன்பே தொடங்கியிருக்க வேண்டும், எனவே அதைத் திறக்க முடியாது. புதிய ஒன்றை உருவாக்குங்கள்.
+### ne
+मिति तोकिएको कक्षाले यो कोर्सको एउटा प्रकाशित संस्करण सँगै पढ्छ, तपाईंले रोजेको दिनदेखि। यो पृष्ठले हरेक कक्षामा कति जना छन् भनेर देखाउँछ, उनीहरू को हुन् भनेर होइन।
+यो कोर्सका कक्षाहरू अहिले पढ्न सकिएन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+त्यसमा कति जना छन् भनेर अहिले पढ्न सकिएन।
+मिति तोकिएका कक्षाहरू अहिले यो साइटमा बन्द गरिएका छन्। कक्षा बनाउन वा सामेल हुन खोल्न सकिँदैन, र कोही पनि कक्षामा सामेल हुन सक्दैन। कक्षा अझै बन्द वा रद्द गर्न सकिन्छ, र पहिल्यै कक्षामा भएकाहरूले त्यसलाई अझै देख्न र छोड्न सक्छन्।
+कक्षा बनाउनुहोस्
+कक्षामा सामेल हुने कुरा सिकारु आफैंले, वा बालबालिकाका लागि उनका संरक्षकले रोज्छन्। तपाईंले कसैलाई कक्षामा राख्न सक्नुहुन्न।
+प्रकाशित संस्करण
+कक्षालाई प्रकाशित संस्करण चाहिन्छ, र यो कोर्ससँग अझै छैन।
+कक्षाको नाम
+यसबारे केही शब्द (ऐच्छिक)
+सुरु
+अन्त्य
+खाली छोडिएमा कक्षाको अन्त्य मिति हुँदैन।
+स्थान
+खाली छोडिएमा कुनै सीमा हुँदैन।
+सामेल हुन बन्द हुने समय
+खाली छोडिएमा कक्षा सुरु हुँदा सामेल हुन बन्द हुन्छ। कक्षा बन्द वा रद्द नभएसम्म यसलाई पछि सार्न सकिन्छ।
+तपाईंले यहाँ लेख्ने समय यो उपकरणको घडीअनुसार हुन्।
+यो कक्षा बनाउनुहोस्
+अझै कुनै कक्षा छैन।
+अहिले कक्षामा: {count}
+छोडेका: {count}
+कक्षा कसरी चलिरहेको छ
+सामेल हुन खोल्नुहोस्
+नयाँ सहभागीका लागि बन्द गर्नुहोस्
+यो कक्षा नयाँ सहभागीका लागि बन्द गर्ने? यसमा भएकाहरूका लागि यो चलिरहन्छ, र सामेल हुन यसलाई फेरि खोल्न सकिँदैन।
+कक्षा रद्द गर्नुहोस्
+यो कक्षा रद्द गर्ने? रद्द गरिएको कक्षा फेरि खोल्न सकिँदैन।
+होइन, जस्तो छ त्यस्तै रहोस्
+स्थान फेर्नुहोस्
+स्थान कक्षामा पहिल्यै भएका मानिसको सङ्ख्याभन्दा तल जान सक्दैन: एउटा सङ्ख्या मिलाउन कसैलाई निकालिँदैन। सिकारुहरूलाई कति स्थान भरिएका छन् भनेर देखाइन्छ, र स्थान नबचेको कक्षा भरिएको भनेर देखाइन्छ।
+मिति सार्नुहोस्
+यसलाई पछि सार्दा ढिलो आएको व्यक्ति सामेल हुन पाउँछ। यो कक्षाको अन्त्यभन्दा पछि हुन सक्दैन।
+कक्षा बनेको छ र अझै खुलेको छैन। मानिसहरू सामेल हुन पाउने बेला यसलाई खोल्नुहोस्।
+कक्षा सामेल हुन खुला छ।
+कक्षा नयाँ सहभागीका लागि बन्द छ।
+कक्षा रद्द भयो।
+स्थान फेरियो।
+सामेल हुन बन्द हुने दिन सारियो।
+मिति तोकिएका कक्षाहरू अहिले यो साइटमा बन्द गरिएका छन्, त्यसैले कक्षा बनाउन वा खोल्न सकिँदैन। केही फेरिएन।
+कक्षालाई सक्रिय कोर्स र त्यसको प्रकाशित संस्करण चाहिन्छ। केही फेरिएन।
+कक्षालाई एउटा नाम दिनुहोस्, बढीमा {max} अक्षरमा।
+यसबारेका शब्द बढीमा {max} अक्षरभित्र राख्नुहोस्।
+कक्षा कहिले सुरु हुन्छ रोज्नुहोस्, अहिलेभन्दा पछि।
+कक्षा सुरु भएपछि मात्र अन्त्य हुनुपर्छ।
+स्थान पूर्ण सङ्ख्या हो, एक वा बढी। सीमा नचाहिए खाली छोड्नुहोस्।
+यो कक्षामा पहिल्यै त्योभन्दा बढी मानिस छन्, र स्थान उनीहरूको सङ्ख्याभन्दा तल जान सक्दैन। केही फेरिएन।
+सामेल हुन अहिलेभन्दा पछि बन्द हुनुपर्छ, र कक्षाको अन्त्यभन्दा ढिलो होइन।
+यो कक्षा अब यो पृष्ठले देखाएजस्तो छैन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+यो कक्षा अहिलेभन्दा अघि नै सुरु हुनुपर्थ्यो, त्यसैले यसलाई खोल्न सकिँदैन। नयाँ बनाउनुहोस्।

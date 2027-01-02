@@ -1,0 +1,1485 @@
+### ar
+جدولة حصة مباشرة للمتعلمين المسجلين في هذه الدورة. يجب إعداد مستضيف للغرفة قبل أن يتمكن المتعلمون من الدخول. لا يُسجَّل المتعلمون أبدًا. بعد الحصة، يمكنك إضافة تسجيل لك.
+تعذّرت قراءة الحصص المباشرة لهذه الدورة الآن. لم يتغير شيء. حمّل الصفحة مجددًا.
+تعذّرت قراءة قائمة التسجيل الآن. أُخفيت إجراءات التسجيل. حمّل الصفحة للتحقق.
+تعذّر التحقق من إعداد الغرفة الآن. ما زال من الممكن جدولة حصة؛ قد لا يستطيع المتعلمون الدخول حتى يُتحقق من الإعدادات.
+لا يستطيع المتعلمون الدخول حتى تُشغَّل الحصص المباشرة ويُعدّ مستضيف للغرفة.
+جدولة حصة مباشرة
+التاريخ
+يبدأ في
+المدة بالدقائق
+المنطقة الزمنية للوقت أعلاه
+ما موضوع الحصة؟ اختياري؛ يستطيع المتعلمون قراءته.
+أدخل التاريخ والوقت بحسب ساعة هذه المنطقة. لا يمكن جدولة وقت يُحذف أو يتكرر عند تغيير التوقيت الصيفي.
+تفتح الغرفة قبل البدء بـ15 دقيقة وتغلق بعد النهاية بـ30 دقيقة. لا يدخلها إلا من يحق لهم استخدام الدورة. لا يُسجَّل المتعلمون أبدًا.
+جدول هذه الحصة
+جارٍ الجدولة…
+جُدولت الحصة.
+تعذّر قراءة المنطقة الزمنية المحفوظة أو لم تُعرف. عُبئت UTC؛ تحقق منها قبل الجدولة.
+لا توجد حصص قادمة.
+مجدولة
+جارية الآن
+انتهت هذه الحصة
+حصة ملغاة
+لا يمكن التراجع عن الإلغاء. تحقق أولًا من عدد الأشخاص الذين ستصلهم الرسالة، ثم اكتب السبب الذي سيقرؤه المتعلمون.
+جارٍ التحقق ممن سيُبلَّغ…
+تعذّر قراءة عدد من سيُبلَّغون. لم يتغير شيء. أغلق النموذج وحاول لاحقًا.
+المتعلمون المسجلون: {learners}. عدد الأشخاص المختلفين الذين ستصلهم الرسالة: {people}.
+حد الرسائل هو {cap} شخصًا. ستُرسل الرسالة إلى {willTell} من أصل {people}؛ ولن تُرسل إلى الباقين.
+لماذا أُلغيت الحصة؟ سيرى هذا السبب من كانوا يتوقعونها.
+جارٍ الإلغاء…
+انتهت هذه الحصة أو أُلغيت بالفعل، لذا لا يمكن إلغاؤها الآن.
+الرسائل المرسلة: {notified}؛ الأشخاص المتوقعون: {people}.
+تم بلوغ حد الرسائل {cap} شخصًا. لن تصل الرسائل إلى من زادوا على الحد.
+أضف تسجيلًا
+استبدل التسجيل
+أزل التسجيل
+عنوان التسجيل
+استخدم عنوانًا يبدأ بـ{scheme}. تتحكم المنصة فيمن يتلقى هذا الرابط، لكن موقع التسجيل قد يسمح لأي شخص يملك نسخة من العنوان بمشاهدته.
+أبلغ الصف بأن التسجيل جاهز. تُرسل هذه الرسالة مرة واحدة كحد أقصى لكل حصة.
+أرفق هذا التسجيل
+إزالة الرابط توقف المشاهدة عبر صفحة الحصة. تبقى الحصة، ويُحفظ سجل يثبت وجود تسجيل.
+لماذا يُزال هذا التسجيل؟ يبقى السبب في سجل الحصة.
+أزل التسجيل
+أُزيل التسجيل. تبقى الحصة وسجل وجود التسجيل.
+أُرفق التسجيل.
+استُبدل التسجيل.
+لم تُرسل رسالة. يستطيع الأشخاص المخولون في الدورة العثور على التسجيل في صفحة الحصة.
+أدخل تاريخًا ووقتًا صحيحين في المنطقة الزمنية المختارة.
+اختر مدة من دقيقة إلى {max} دقيقة.
+لم نتعرف إلى هذه المنطقة الزمنية. تحقق من كتابتها أو أدخل اسم منطقة أخرى.
+اكتب سببًا يتراوح بين {min} و{max} حرفًا.
+لا يمكن إرفاق تسجيل بحصة ملغاة.
+لا يمكن إرفاق تسجيل إلا بعد انتهاء الحصة.
+أدخل عنوانًا يبدأ بـ{scheme} ولا يزيد طوله على {max} حرفًا.
+لا يوجد تسجيل على هذه الحصة لإزالته.
+### ur
+اس کورس میں داخل سیکھنے والوں کے لیے براہِ راست کلاس مقرر کریں۔ سیکھنے والوں کے داخل ہونے سے پہلے کمرے کا میزبان ترتیب دینا ضروری ہے۔ سیکھنے والوں کو کبھی ریکارڈ نہیں کیا جاتا۔ کلاس کے بعد آپ اپنی ریکارڈنگ شامل کر سکتے ہیں۔
+اس کورس کی براہِ راست کلاسیں ابھی پڑھی نہیں جا سکیں۔ کچھ نہیں بدلا۔ صفحہ دوبارہ لوڈ کریں۔
+ریکارڈنگ والی کلاسوں کی فہرست ابھی پڑھی نہیں جا سکی۔ ریکارڈنگ کے کام چھپا دیے گئے ہیں۔ جانچنے کے لیے صفحہ دوبارہ لوڈ کریں۔
+کمرے کی ترتیب ابھی جانچی نہیں جا سکی۔ کلاس مقرر کرنا اب بھی ممکن ہے؛ ترتیبات جانچنے تک شاید سیکھنے والے اندر نہ جا سکیں۔
+سیکھنے والے تب تک اندر نہیں جا سکتے جب تک براہِ راست کلاسیں آن نہ ہوں اور کمرے کا میزبان ترتیب نہ دیا جائے۔
+براہِ راست کلاس مقرر کریں
+تاریخ
+شروع ہونے کا وقت
+مدت، منٹ میں
+اوپر کے وقت کا ٹائم زون
+کلاس میں کیا پڑھایا جائے گا؟ اختیاری؛ سیکھنے والے اسے پڑھ سکتے ہیں۔
+تاریخ اور وقت اسی ٹائم زون کی گھڑی کے مطابق لکھیں۔ گرمیوں کے وقت کی تبدیلی پر جو وقت آگے نکل جائے یا دہرایا جائے، وہ مقرر نہیں کیا جا سکتا۔
+کمرہ شروع ہونے سے 15 منٹ پہلے کھلتا اور اختتام کے 30 منٹ بعد بند ہوتا ہے۔ صرف کورس کے مجاز لوگ اندر جا سکتے ہیں۔ سیکھنے والوں کو کبھی ریکارڈ نہیں کیا جاتا۔
+اس کلاس کو مقرر کریں
+مقرر کیا جا رہا ہے…
+کلاس مقرر ہو گئی ہے۔
+آپ کا محفوظ کیا ہوا ٹائم زون پڑھا نہیں جا سکا یا پہچانا نہیں گیا۔ UTC بھرا گیا ہے؛ مقرر کرنے سے پہلے اسے دیکھ لیں۔
+ابھی کوئی آنے والی کلاس نہیں۔
+مقرر ہے
+ابھی جاری ہے
+یہ کلاس ختم ہو گئی ہے
+منسوخ شدہ کلاس
+منسوخی واپس نہیں ہو سکتی۔ پہلے دیکھیں کہ کتنے لوگوں کو پیغام ملے گا، پھر وہ وجہ لکھیں جو سیکھنے والے پڑھیں گے۔
+یہ جانچا جا رہا ہے کہ کس کو بتایا جائے گا…
+یہ نہیں پڑھا جا سکا کہ کس کو بتایا جائے گا۔ کچھ نہیں بدلا۔ یہ فارم بند کریں اور بعد میں دوبارہ کوشش کریں۔
+داخل سیکھنے والے: {learners}۔ پیغام پانے والے الگ الگ لوگ: {people}۔
+پیغام کی حد {cap} لوگ ہیں۔ {people} میں سے {willTell} کو پیغام ملے گا؛ باقیوں کو نہیں ملے گا۔
+کلاس کیوں منسوخ کی جا رہی ہے؟ جو لوگ اس کی توقع کر رہے تھے وہ یہ پڑھیں گے۔
+منسوخ کیا جا رہا ہے…
+یہ کلاس ختم ہو چکی ہے یا پہلے ہی منسوخ ہے، اس لیے اب منسوخ نہیں کی جا سکتی۔
+بھیجے گئے پیغامات: {notified}؛ متوقع لوگ: {people}۔
+{cap} لوگوں کی پیغام حد پوری ہو گئی۔ حد سے زیادہ لوگوں کو پیغام نہیں بھیجا گیا۔
+ریکارڈنگ شامل کریں
+ریکارڈنگ بدلیں
+ریکارڈنگ ہٹائیں
+ریکارڈنگ کا پتہ
+ایسا {scheme} پتہ استعمال کریں۔ پلیٹ فارم طے کرتا ہے کہ یہ ربط کس کو ملے، لیکن ریکارڈنگ کی ویب سائٹ نقل شدہ پتے والے ہر شخص کو اسے دیکھنے دے سکتی ہے۔
+کلاس کو بتائیں کہ ریکارڈنگ تیار ہے۔ یہ اطلاع ہر کلاس کے لیے زیادہ سے زیادہ ایک بار بھیجی جاتی ہے۔
+یہ ریکارڈنگ منسلک کریں
+ربط ہٹانے سے کلاس کے صفحے کے ذریعے اسے دیکھنا بند ہو جاتا ہے۔ کلاس باقی رہتی ہے اور ریکارڈ رہتا ہے کہ ریکارڈنگ موجود تھی۔
+یہ ریکارڈنگ کیوں ہٹائی جا رہی ہے؟ وجہ کلاس کے ریکارڈ میں رہے گی۔
+ریکارڈنگ ہٹائیں
+ریکارڈنگ ہٹا دی گئی۔ کلاس اور اس کا ریکارڈ باقی ہیں۔
+ریکارڈنگ منسلک ہو گئی۔
+ریکارڈنگ بدل دی گئی۔
+کوئی پیغام نہیں بھیجا گیا۔ کورس کے مجاز لوگ کلاس کے صفحے پر ریکارڈنگ تلاش کر سکتے ہیں۔
+منتخب ٹائم زون میں درست تاریخ اور وقت لکھیں۔
+ایک سے {max} منٹ تک کی مدت چنیں۔
+یہ ٹائم زون پہچانا نہیں گیا۔ ہجے دیکھیں یا کسی دوسرے زون کا نام لکھیں۔
+{min} سے {max} حروف کے درمیان وجہ لکھیں۔
+منسوخ شدہ کلاس کے ساتھ ریکارڈنگ منسلک نہیں ہو سکتی۔
+ریکارڈنگ صرف کلاس ختم ہونے کے بعد منسلک ہو سکتی ہے۔
+ایسا پتہ لکھیں جو {scheme} سے شروع ہو اور {max} حروف سے لمبا نہ ہو۔
+اس کلاس پر ہٹانے کے لیے کوئی ریکارڈنگ نہیں ہے۔
+### fa
+برای یادگیرندگان ثبت‌نام‌شده در این دوره یک کلاس زنده زمان‌بندی کنید. پیش از ورود یادگیرندگان، میزبان اتاق باید تنظیم شود. یادگیرندگان هرگز ضبط نمی‌شوند. پس از کلاس می‌توانید ضبطی از خودتان اضافه کنید.
+کلاس‌های زندهٔ این دوره اکنون خوانده نشدند. چیزی تغییر نکرد. صفحه را دوباره بار کنید.
+فهرست کلاس‌هایی که ضبط دارند اکنون خوانده نشد. کارهای مربوط به ضبط پنهان شدند. برای بررسی صفحه را دوباره بار کنید.
+تنظیم اتاق اکنون بررسی نشد. هنوز می‌توان کلاس را زمان‌بندی کرد؛ تا بررسی تنظیمات شاید یادگیرندگان نتوانند وارد شوند.
+یادگیرندگان تا روشن‌شدن کلاس‌های زنده و تنظیم‌شدن میزبان اتاق نمی‌توانند وارد شوند.
+زمان‌بندی کلاس زنده
+تاریخ
+زمان شروع
+مدت، به دقیقه
+منطقهٔ زمانیِ زمان بالا
+قرار است چه چیزی آموزش داده شود؟ اختیاری است؛ یادگیرندگان می‌توانند آن را بخوانند.
+تاریخ و زمان را همان‌طور بنویسید که ساعت این منطقه نشان می‌دهد. زمانی که در تغییر ساعت تابستانی حذف یا تکرار می‌شود زمان‌بندی نمی‌شود.
+اتاق ۱۵ دقیقه پیش از آغاز باز و ۳۰ دقیقه پس از پایان بسته می‌شود. فقط افراد مجاز به دوره می‌توانند وارد شوند. یادگیرندگان هرگز ضبط نمی‌شوند.
+این کلاس را زمان‌بندی کن
+در حال زمان‌بندی…
+کلاس زمان‌بندی شد.
+منطقهٔ زمانی ذخیره‌شده خوانده نشد یا شناخته نشد. UTC پر شده است؛ پیش از زمان‌بندی آن را بررسی کنید.
+کلاس آینده‌ای نیست.
+زمان‌بندی‌شده
+اکنون در حال برگزاری
+این کلاس پایان یافته است
+کلاس لغوشده
+لغوکردن برگشت‌پذیر نیست. اول ببینید چند نفر پیام می‌گیرند، سپس دلیلی بنویسید که یادگیرندگان می‌خوانند.
+در حال بررسی اینکه به چه کسانی گفته می‌شود…
+مشخص نشد به چه کسانی گفته می‌شود. چیزی تغییر نکرد. فرم را ببندید و بعداً دوباره امتحان کنید.
+یادگیرندگان ثبت‌نام‌شده: {learners}. شمار افراد جداگانه‌ای که پیام می‌گیرند: {people}.
+حد پیام {cap} نفر است. از {people} نفر به {willTell} نفر پیام می‌رسد؛ به بقیه نمی‌رسد.
+چرا کلاس لغو می‌شود؟ کسانی که منتظر آن بودند این را می‌خوانند.
+در حال لغو…
+این کلاس تمام شده یا پیش‌تر لغو شده است، پس اکنون نمی‌توان آن را لغو کرد.
+پیام‌های فرستاده‌شده: {notified}؛ افراد مورد انتظار: {people}.
+حد {cap} نفری پیام پر شد. به افراد بیش از حد پیام نرسید.
+افزودن ضبط
+جایگزین‌کردن ضبط
+برداشتن ضبط
+نشانی ضبط
+از نشانی {scheme} استفاده کنید. سکو تعیین می‌کند این پیوند به چه کسانی برسد، اما میزبان ضبط ممکن است به هرکس که نشانی را کپی کرده اجازهٔ تماشا بدهد.
+به کلاس بگویید ضبط آمادهٔ تماشا است. این آگهی برای هر کلاس حداکثر یک بار فرستاده می‌شود.
+این ضبط را پیوند بده
+برداشتن پیوند تماشا از صفحهٔ کلاس را متوقف می‌کند. خود کلاس می‌ماند و سابقهٔ وجود ضبط نگه داشته می‌شود.
+چرا این ضبط برداشته می‌شود؟ دلیل در سابقهٔ کلاس می‌ماند.
+ضبط را بردار
+ضبط برداشته شد. کلاس و سابقهٔ آن می‌مانند.
+ضبط پیوند داده شد.
+ضبط جایگزین شد.
+پیامی فرستاده نشد. افراد مجاز به دوره می‌توانند ضبط را در صفحهٔ کلاس پیدا کنند.
+در منطقهٔ زمانی انتخاب‌شده تاریخ و زمان معتبری بنویسید.
+مدتی از یک تا {max} دقیقه انتخاب کنید.
+این منطقهٔ زمانی شناخته نشد. املایش را بررسی کنید یا نام منطقهٔ دیگری بنویسید.
+دلیلی بین {min} و {max} نویسه بنویسید.
+به کلاس لغوشده نمی‌توان ضبط پیوند داد.
+ضبط را فقط پس از پایان کلاس می‌توان پیوند داد.
+نشانی‌ای بنویسید که با {scheme} آغاز شود و بیشتر از {max} نویسه نباشد.
+ضبطی در آن کلاس نیست که برداشته شود.
+### fa-af
+برای شاگردان ثبت‌نام‌شدهٔ این کورس یک صنف زنده تنظیم کنید. پیش از داخل‌شدن شاگردان، میزبان اتاق باید تنظیم شود. شاگردان هیچ‌گاه ثبت نمی‌شوند. پس از صنف می‌توانید ثبتِ خودتان را اضافه کنید.
+صنف‌های زندهٔ این کورس حالا خوانده نشدند. چیزی تغییر نکرد. صفحه را دوباره باز کنید.
+فهرست صنف‌هایی که ثبت دارند حالا خوانده نشد. کارهای ثبت پنهان شد. برای بررسی صفحه را دوباره باز کنید.
+ترتیب اتاق حالا بررسی نشد. هنوز می‌توان صنف را تنظیم کرد؛ تا بررسی تنظیمات شاید شاگردان داخل شده نتوانند.
+شاگردان تا روشن‌شدن صنف‌های زنده و تنظیم‌شدن میزبان اتاق داخل شده نمی‌توانند.
+تنظیم صنف زنده
+تاریخ
+وقت شروع
+مدت، به دقیقه
+منطقهٔ زمانی برای وقت بالا
+در صنف چه چیزی تدریس می‌شود؟ اختیاری است؛ شاگردان می‌توانند آن را بخوانند.
+تاریخ و وقت را به ساعت همین منطقه بنویسید. وقتی که در تغییر ساعت تابستانی حذف یا تکرار شود، تنظیم شده نمی‌تواند.
+اتاق ۱۵ دقیقه پیش از شروع باز و ۳۰ دقیقه پس از ختم بسته می‌شود. تنها کسانی که به کورس حق دسترسی دارند داخل شده می‌توانند. شاگردان هیچ‌گاه ثبت نمی‌شوند.
+این صنف را تنظیم کن
+در حال تنظیم…
+صنف تنظیم شد.
+منطقهٔ زمانی ذخیره‌شده خوانده نشد یا شناخته نشد. UTC پر شده است؛ پیش از تنظیم آن را بررسی کنید.
+صنف آینده‌ای نیست.
+تنظیم‌شده
+حالا جریان دارد
+این صنف ختم شده است
+صنف لغوشده
+لغوکردن برگشت‌پذیر نیست. اول ببینید چند نفر پیام می‌گیرند، بعد دلیلی بنویسید که شاگردان می‌خوانند.
+در حال بررسی اینکه به کی‌ها گفته می‌شود…
+معلوم نشد به کی‌ها گفته می‌شود. چیزی تغییر نکرد. فورم را ببندید و بعداً دوباره کوشش کنید.
+شاگردان ثبت‌نام‌شده: {learners}. شمار افراد جداگانه‌ای که پیام می‌گیرند: {people}.
+حد پیام {cap} نفر است. از {people} نفر به {willTell} نفر پیام می‌رسد؛ به باقی‌ها نمی‌رسد.
+چرا صنف لغو می‌شود؟ کسانی که منتظر آن بودند این را می‌خوانند.
+در حال لغو…
+این صنف ختم شده یا پیش از این لغو شده است، پس حالا لغو شده نمی‌تواند.
+پیام‌های فرستاده‌شده: {notified}؛ افراد مورد انتظار: {people}.
+حد پیام {cap} نفری پُر شد. به افراد بیش از حد پیام فرستاده نشد.
+افزودن ثبت
+تعویض ثبت
+برداشتن ثبت
+نشانی ثبت
+از نشانی {scheme} استفاده کنید. سکو تعیین می‌کند این پیوند به کی‌ها برسد، ولی میزبان ثبت ممکن است به هر کسی که نشانی را کاپی کرده اجازهٔ دیدن بدهد.
+به صنف بگویید ثبت آماده است. این خبر برای هر صنف حداکثر یک بار فرستاده می‌شود.
+این ثبت را پیوند کن
+برداشتن پیوند، دیدن از صفحهٔ صنف را متوقف می‌کند. خود صنف باقی می‌ماند و سابقهٔ موجودبودن ثبت نگه داشته می‌شود.
+چرا این ثبت برداشته می‌شود؟ دلیل در سابقهٔ صنف می‌ماند.
+ثبت را بردار
+ثبت برداشته شد. صنف و سابقه‌اش باقی می‌مانند.
+ثبت پیوند شد.
+ثبت تعویض شد.
+هیچ پیامی فرستاده نشد. کسانی که به کورس دسترسی دارند می‌توانند ثبت را در صفحهٔ صنف پیدا کنند.
+در منطقهٔ زمانی انتخاب‌شده تاریخ و وقت درست بنویسید.
+مدتی از یک تا {max} دقیقه انتخاب کنید.
+این منطقهٔ زمانی شناخته نشد. املایش را بررسی کنید یا نام منطقهٔ دیگری بنویسید.
+دلیلی بین {min} و {max} نویسه بنویسید.
+به صنف لغوشده ثبت پیوند شده نمی‌تواند.
+ثبت را تنها پس از ختم صنف می‌توان پیوند کرد.
+نشانی‌ای بنویسید که با {scheme} شروع شود و از {max} نویسه بیشتر نباشد.
+در آن صنف ثبتی برای برداشتن نیست.
+### tr
+Bu kursa kayıtlı öğrenciler için canlı bir ders planlayın. Öğrenciler girebilmeden önce oda sunucusu ayarlanmış olmalıdır. Öğrenciler hiçbir zaman kaydedilmez. Dersten sonra kendinizin kaydını ekleyebilirsiniz.
+Bu kursun canlı dersleri şu anda okunamadı. Hiçbir şey değişmedi. Sayfayı yeniden yükleyin.
+Hangi derslerde kayıt olduğu şu anda okunamadı. Kayıt işlemleri gizlendi. Kontrol etmek için sayfayı yeniden yükleyin.
+Oda ayarları şu anda kontrol edilemedi. Ders planlamak hâlâ mümkün; ayarlar kontrol edilene kadar öğrenciler giremeyebilir.
+Canlı dersler açılana ve bir oda sunucusu ayarlanana kadar öğrenciler giremez.
+Canlı ders planla
+Tarih
+Başlangıç saati
+Uzunluk, dakika
+Yukarıdaki saat için saat dilimi
+Derste neler işlenecek? İsteğe bağlıdır; öğrenciler okuyabilir.
+Tarih ve saati bu saat diliminin gösterdiği şekilde girin. Yaz saati değişirken atlanan veya tekrarlanan bir saat planlanamaz.
+Oda başlangıçtan 15 dakika önce açılır ve bitişten 30 dakika sonra kapanır. Yalnızca kursa erişim hakkı olanlar girebilir. Öğrenciler asla kaydedilmez.
+Bu dersi planla
+Planlanıyor…
+Ders planlandı.
+Kaydedilmiş saat diliminiz okunamadı veya tanınmadı. UTC dolduruldu; planlamadan önce kontrol edin.
+Yaklaşan ders yok.
+Planlandı
+Şu anda sürüyor
+Bu ders sona erdi
+İptal edilen ders
+İptal geri alınamaz. Önce kaç kişiye mesaj gönderileceğini kontrol edin, ardından öğrencilerin okuyacağı nedeni yazın.
+Kime haber verileceği kontrol ediliyor…
+Kime haber verileceği okunamadı. Hiçbir şey değişmedi. Formu kapatıp daha sonra yeniden deneyin.
+Kayıtlı öğrenciler: {learners}. Mesaj alacak ayrı kişi sayısı: {people}.
+Mesaj sınırı {cap} kişidir. {people} kişiden {willTell} kişiye mesaj gönderilecek; geri kalanlara gönderilmeyecek.
+Ders neden iptal ediliyor? Dersi bekleyen kişiler bu nedeni görecek.
+İptal ediliyor…
+Bu ders sona erdi ya da zaten iptal edildi; artık iptal edilemez.
+Gönderilen mesajlar: {notified}; beklenen kişiler: {people}.
+{cap} kişilik mesaj sınırına ulaşıldı. Sınırın üzerindekilere mesaj gönderilmedi.
+Kayıt ekle
+Kaydı değiştir
+Kaydı kaldır
+Kayıt adresi
+{scheme} ile başlayan bir adres kullanın. Bu bağlantıyı kimin alacağını platform belirler, ancak kayıt hizmeti kopyalanmış adrese sahip herkese izleme izni verebilir.
+Kaydın hazır olduğunu sınıfa bildirin. Bu bildirim sınıf başına en fazla bir kez gönderilir.
+Bu kaydı ekle
+Bağlantıyı kaldırmak, sınıf sayfasından izlemeyi durdurur. Sınıf kalır ve kayıt bulunduğuna ilişkin kayıt saklanır.
+Bu kayıt neden kaldırılıyor? Gerekçe sınıf kaydında kalır.
+Kaydı kaldır
+Kayıt kaldırıldı. Sınıf ve kaydın var olduğuna ilişkin kayıt kaldı.
+Kayıt eklendi.
+Kayıt değiştirildi.
+Kimseye mesaj gönderilmedi. Kursa erişimi olanlar kaydı sınıf sayfasında bulabilir.
+Seçilen saat diliminde geçerli bir tarih ve saat girin.
+Bir ile {max} dakika arasında bir ders süresi seçin.
+Bu saat dilimi tanınmıyor. Yazımını kontrol edin veya başka bir bölge adı girin.
+{min} ile {max} karakter arasında bir gerekçe yazın.
+İptal edilmiş bir derse kayıt eklenemez.
+Kayıt ancak ders bittikten sonra eklenebilir.
+{scheme} ile başlayan ve {max} karakterden uzun olmayan bir adres girin.
+Bu derste kaldırılacak bir kayıt yok.
+### id
+Jadwalkan kelas langsung untuk peserta didik yang terdaftar di kursus ini. Tuan rumah ruang harus disiapkan sebelum peserta didik dapat masuk. Peserta didik tidak pernah direkam. Setelah kelas, Anda dapat menambahkan rekaman diri Anda.
+Kelas langsung kursus ini belum dapat dibaca sekarang. Tidak ada yang berubah. Muat ulang halaman.
+Daftar kelas yang memiliki rekaman belum dapat dibaca sekarang. Tindakan rekaman disembunyikan. Muat ulang halaman untuk memeriksa.
+Pengaturan ruang belum dapat diperiksa sekarang. Penjadwalan tetap tersedia; peserta didik mungkin belum dapat masuk sampai pengaturan diperiksa.
+Peserta didik belum dapat masuk sampai kelas langsung diaktifkan dan tuan rumah ruang disiapkan.
+Jadwalkan kelas langsung
+Tanggal
+Mulai pukul
+Durasi, menit
+Zona waktu untuk waktu di atas
+Apa yang akan dibahas? Opsional; peserta didik dapat membacanya.
+Masukkan tanggal dan waktu sesuai jam zona ini. Waktu yang hilang atau berulang saat perubahan waktu musim panas tidak dapat dijadwalkan.
+Ruang dibuka 15 menit sebelum mulai dan ditutup 30 menit setelah selesai. Hanya orang yang berhak atas kursus ini yang dapat masuk. Peserta didik tidak pernah direkam.
+Jadwalkan kelas ini
+Menjadwalkan…
+Kelas telah dijadwalkan.
+Zona waktu tersimpan Anda tidak dapat dibaca atau dikenali. UTC diisikan; periksa sebelum menjadwalkan.
+Belum ada kelas mendatang.
+Terjadwal
+Sedang berlangsung
+Kelas ini sudah berakhir
+Kelas dibatalkan
+Pembatalan tidak dapat dibatalkan. Periksa dahulu berapa orang yang akan menerima pesan, lalu tulis alasan yang akan dibaca peserta didik.
+Memeriksa siapa yang akan diberi tahu…
+Jumlah orang yang akan diberi tahu tidak dapat dibaca. Tidak ada yang berubah. Tutup formulir ini dan coba lagi nanti.
+Peserta didik terdaftar: {learners}. Jumlah orang berbeda yang akan menerima pesan: {people}.
+Batas pesan adalah {cap} orang. {willTell} dari {people} orang akan menerima pesan; sisanya tidak.
+Mengapa kelas dibatalkan? Orang yang menantikannya akan melihat alasan ini.
+Membatalkan…
+Kelas ini sudah berakhir atau telah dibatalkan, jadi tidak dapat dibatalkan sekarang.
+Pesan terkirim: {notified}; orang yang diperkirakan: {people}.
+Batas pesan {cap} orang tercapai. Orang di atas batas tidak menerima pesan.
+Tambah rekaman
+Ganti rekaman
+Hapus rekaman
+Alamat rekaman
+Gunakan alamat yang dimulai dengan {scheme}. Platform mengatur siapa yang menerima tautan ini, tetapi penyedia rekaman mungkin mengizinkan siapa pun yang menyalin alamat untuk menontonnya.
+Beri tahu kelas bahwa rekaman sudah siap. Pemberitahuan ini dikirim paling banyak sekali per kelas.
+Pasang rekaman ini
+Menghapus tautan akan menghentikan penayangan melalui halaman kelas. Kelas tetap ada, dan catatan bahwa rekaman pernah ada disimpan.
+Mengapa rekaman ini dihapus? Alasannya tetap ada di catatan kelas.
+Hapus rekaman
+Rekaman dihapus. Kelas dan catatan keberadaannya tetap ada.
+Rekaman ditambahkan.
+Rekaman diganti.
+Tidak ada pesan yang dikirim. Orang yang berhak mengakses kursus dapat menemukan rekaman di halaman kelas.
+Masukkan tanggal dan waktu yang benar di zona waktu yang dipilih.
+Pilih durasi dari satu sampai {max} menit.
+Zona waktu itu tidak dikenali. Periksa ejaannya atau masukkan nama zona lain.
+Tulis alasan sepanjang {min} sampai {max} karakter.
+Rekaman tidak dapat dipasang pada kelas yang dibatalkan.
+Rekaman hanya dapat dipasang setelah kelas berakhir.
+Masukkan alamat yang dimulai dengan {scheme} dan panjangnya tidak lebih dari {max} karakter.
+Tidak ada rekaman pada kelas itu untuk dihapus.
+### ms
+Jadualkan kelas langsung untuk pelajar yang mendaftar dalam kursus ini. Hos bilik mesti disediakan sebelum pelajar boleh masuk. Pelajar tidak pernah dirakam. Selepas kelas, anda boleh menambah rakaman diri anda.
+Kelas langsung kursus ini tidak dapat dibaca sekarang. Tiada apa-apa yang berubah. Muatkan semula halaman.
+Senarai kelas yang mempunyai rakaman tidak dapat dibaca sekarang. Tindakan rakaman disembunyikan. Muatkan semula halaman untuk menyemak.
+Persediaan bilik tidak dapat disemak sekarang. Kelas masih boleh dijadualkan; pelajar mungkin tidak dapat masuk sehingga tetapan disemak.
+Pelajar tidak dapat masuk sehingga kelas langsung dihidupkan dan hos bilik disediakan.
+Jadualkan kelas langsung
+Tarikh
+Mula pada
+Tempoh, dalam minit
+Zon waktu bagi masa di atas
+Apakah yang akan dipelajari? Pilihan; pelajar boleh membacanya.
+Masukkan tarikh dan masa seperti yang ditunjukkan oleh jam zon ini. Masa yang dilangkau atau berulang apabila waktu musim panas berubah tidak boleh dijadualkan.
+Bilik dibuka 15 minit sebelum bermula dan ditutup 30 minit selepas tamat. Hanya orang yang berhak menggunakan kursus ini boleh masuk. Pelajar tidak pernah dirakam.
+Jadualkan kelas ini
+Sedang menjadualkan…
+Kelas telah dijadualkan.
+Zon waktu tersimpan anda tidak dapat dibaca atau dikenali. UTC telah diisi; semak sebelum menjadualkan.
+Tiada kelas akan datang.
+Dijadualkan
+Sedang berlangsung
+Kelas ini telah tamat
+Kelas dibatalkan
+Pembatalan tidak boleh diundur. Semak dahulu berapa orang akan menerima mesej, kemudian tulis sebab yang akan dibaca oleh pelajar.
+Sedang menyemak siapa yang akan diberitahu…
+Bilangan orang yang akan diberitahu tidak dapat dibaca. Tiada apa-apa yang berubah. Tutup borang ini dan cuba lagi kemudian.
+Pelajar berdaftar: {learners}. Bilangan orang berbeza yang akan menerima mesej: {people}.
+Had mesej ialah {cap} orang. {willTell} daripada {people} orang akan menerima mesej; selebihnya tidak.
+Mengapa kelas ini dibatalkan? Orang yang menantikannya akan melihat sebab ini.
+Sedang membatalkan…
+Kelas ini telah tamat atau sudah dibatalkan, jadi tidak boleh dibatalkan sekarang.
+Mesej dihantar: {notified}; orang yang dijangka: {people}.
+Had mesej {cap} orang telah dicapai. Orang yang melebihi had tidak menerima mesej.
+Tambah rakaman
+Gantikan rakaman
+Alih keluar rakaman
+Alamat rakaman
+Gunakan alamat yang bermula dengan {scheme}. Platform mengawal siapa yang menerima pautan ini, tetapi hos rakaman mungkin membenarkan sesiapa yang menyalin alamat menontonnya.
+Beritahu kelas bahawa rakaman sudah sedia. Pemberitahuan ini dihantar paling banyak sekali bagi setiap kelas.
+Lampirkan rakaman ini
+Membuang pautan menghentikan tontonan melalui halaman kelas. Kelas kekal, dan rekod bahawa rakaman pernah wujud disimpan.
+Mengapa rakaman ini dialih keluar? Sebabnya kekal dalam rekod kelas.
+Alih keluar rakaman
+Rakaman dialih keluar. Kelas dan rekod kewujudannya kekal.
+Rakaman dilampirkan.
+Rakaman digantikan.
+Tiada mesej dihantar. Orang yang berhak menggunakan kursus boleh mencari rakaman pada halaman kelas.
+Masukkan tarikh dan masa yang sah dalam zon waktu yang dipilih.
+Pilih tempoh dari satu hingga {max} minit.
+Zon waktu itu tidak dikenali. Semak ejaannya atau masukkan nama zon lain.
+Berikan sebab antara {min} hingga {max} aksara.
+Rakaman tidak boleh dilampirkan pada kelas yang dibatalkan.
+Rakaman hanya boleh dilampirkan selepas kelas tamat.
+Masukkan alamat yang bermula dengan {scheme} dan tidak melebihi {max} aksara.
+Tiada rakaman pada kelas itu untuk dialih keluar.
+### bn
+এই কোর্সে ভর্তি শিক্ষার্থীদের জন্য একটি সরাসরি ক্লাস নির্ধারণ করুন। শিক্ষার্থীরা ঢোকার আগে কক্ষের হোস্ট সেট করতে হবে। শিক্ষার্থীদের কখনো রেকর্ড করা হয় না। ক্লাসের পরে নিজের একটি রেকর্ডিং যোগ করতে পারেন।
+এই কোর্সের সরাসরি ক্লাসগুলো এখন পড়া যায়নি। কিছুই বদলায়নি। পাতাটি আবার লোড করুন।
+কোন ক্লাসে রেকর্ডিং আছে তার তালিকা এখন পড়া যায়নি। রেকর্ডিংয়ের কাজগুলো লুকানো হয়েছে। যাচাই করতে পাতাটি আবার লোড করুন।
+কক্ষের সেটআপ এখন যাচাই করা যায়নি। ক্লাস নির্ধারণ করা যাবে; সেটিংস যাচাই না হওয়া পর্যন্ত শিক্ষার্থীরা ঢুকতে নাও পারে।
+সরাসরি ক্লাস চালু এবং কক্ষের হোস্ট সেট না হওয়া পর্যন্ত শিক্ষার্থীরা ঢুকতে পারবে না।
+সরাসরি ক্লাস নির্ধারণ করুন
+তারিখ
+শুরু হবে
+সময়কাল, মিনিটে
+উপরের সময়ের সময় অঞ্চল
+ক্লাসে কী পড়ানো হবে? ঐচ্ছিক; শিক্ষার্থীরা এটি পড়তে পারবে।
+এই সময় অঞ্চলের ঘড়িতে যেমন দেখা যায়, তারিখ ও সময় তেমন লিখুন। দিবালোক-সাশ্রয়ী সময় বদলালে যে সময় বাদ পড়ে বা পুনরাবৃত্ত হয়, তা নির্ধারণ করা যাবে না।
+শুরু হওয়ার ১৫ মিনিট আগে কক্ষ খোলে এবং শেষ হওয়ার ৩০ মিনিট পরে বন্ধ হয়। শুধু কোর্স ব্যবহারের অধিকার আছে এমন ব্যক্তিরা ঢুকতে পারে। শিক্ষার্থীদের কখনো রেকর্ড করা হয় না।
+এই ক্লাস নির্ধারণ করুন
+নির্ধারণ করা হচ্ছে…
+ক্লাসটি নির্ধারিত হয়েছে।
+আপনার সংরক্ষিত সময় অঞ্চল পড়া যায়নি বা চেনা যায়নি। UTC পূরণ করা হয়েছে; নির্ধারণের আগে দেখে নিন।
+এখনও কোনো আসন্ন ক্লাস নেই।
+নির্ধারিত
+এখন চলছে
+এই ক্লাস শেষ হয়েছে
+বাতিল করা ক্লাস
+বাতিল করার সিদ্ধান্ত ফিরিয়ে নেওয়া যায় না। আগে দেখুন কতজন বার্তা পাবেন, তারপর শিক্ষার্থীরা যে কারণ পড়বে তা লিখুন।
+কাকে জানানো হবে তা যাচাই করা হচ্ছে…
+কাকে জানানো হবে তা পড়া যায়নি। কিছুই বদলায়নি। ফর্মটি বন্ধ করে পরে আবার চেষ্টা করুন।
+ভর্তি শিক্ষার্থী: {learners}। আলাদা কতজন ব্যক্তি বার্তা পাবেন: {people}।
+বার্তার সীমা {cap} জন। {people} জনের মধ্যে {willTell} জন বার্তা পাবেন; বাকিরা পাবেন না।
+ক্লাসটি কেন বাতিল হচ্ছে? যারা এটি আশা করছিলেন তারা এই কারণ দেখবেন।
+বাতিল করা হচ্ছে…
+ক্লাসটি শেষ হয়েছে বা আগেই বাতিল হয়েছে, তাই এখন বাতিল করা যাবে না।
+পাঠানো বার্তা: {notified}; প্রত্যাশিত ব্যক্তি: {people}।
+{cap} জনের বার্তার সীমা পূর্ণ হয়েছে। সীমার বাইরের ব্যক্তিদের বার্তা পাঠানো হয়নি।
+রেকর্ডিং যোগ করুন
+রেকর্ডিং বদলান
+রেকর্ডিং সরান
+রেকর্ডিংয়ের ঠিকানা
+{scheme} দিয়ে শুরু হওয়া ঠিকানা ব্যবহার করুন। এই লিংক কে পাবেন তা প্ল্যাটফর্ম ঠিক করে, কিন্তু রেকর্ডিং হোস্ট কপি করা ঠিকানা আছে এমন যে কাউকে দেখতে দিতে পারে।
+রেকর্ডিং প্রস্তুত হলে ক্লাসকে জানান। প্রতি ক্লাসে এই বিজ্ঞপ্তি সর্বোচ্চ একবার পাঠানো হয়।
+এই রেকর্ডিং যুক্ত করুন
+লিংক সরালে ক্লাসের পাতা দিয়ে দেখা বন্ধ হবে। ক্লাস থাকবে, আর রেকর্ডিং ছিল—এই নথিও রাখা হবে।
+রেকর্ডিংটি কেন সরানো হচ্ছে? কারণটি ক্লাসের নথিতে থাকবে।
+রেকর্ডিং সরান
+রেকর্ডিং সরানো হয়েছে। ক্লাস ও রেকর্ডিং থাকার নথি থাকবে।
+রেকর্ডিং যুক্ত হয়েছে।
+রেকর্ডিং বদলানো হয়েছে।
+কোনো বার্তা পাঠানো হয়নি। কোর্স ব্যবহারের অধিকার আছে এমন ব্যক্তিরা ক্লাসের পাতায় রেকর্ডিং খুঁজে পাবেন।
+নির্বাচিত সময় অঞ্চলে সঠিক তারিখ ও সময় লিখুন।
+এক থেকে {max} মিনিটের মধ্যে ক্লাসের সময় বাছুন।
+সময় অঞ্চলটি চেনা যায়নি। বানান যাচাই করুন বা অন্য অঞ্চলের নাম লিখুন।
+{min} থেকে {max} অক্ষরের মধ্যে কারণ লিখুন।
+বাতিল ক্লাসে রেকর্ডিং যুক্ত করা যাবে না।
+ক্লাস শেষ হওয়ার পরেই রেকর্ডিং যুক্ত করা যাবে।
+{scheme} দিয়ে শুরু এবং {max} অক্ষরের বেশি নয় এমন ঠিকানা লিখুন।
+এই ক্লাসে সরানোর মতো কোনো রেকর্ডিং নেই।
+### hi
+इस कोर्स में नामांकित शिक्षार्थियों के लिए एक लाइव कक्षा तय करें। शिक्षार्थियों के प्रवेश से पहले कमरे का होस्ट सेट होना चाहिए। शिक्षार्थियों को कभी रिकॉर्ड नहीं किया जाता। कक्षा के बाद आप अपनी रिकॉर्डिंग जोड़ सकते हैं।
+इस कोर्स की लाइव कक्षाएँ अभी पढ़ी नहीं जा सकीं। कुछ नहीं बदला। पृष्ठ फिर से लोड करें।
+किन कक्षाओं में रिकॉर्डिंग है, यह सूची अभी पढ़ी नहीं जा सकी। रिकॉर्डिंग के काम छिपा दिए गए हैं। जाँचने के लिए पृष्ठ फिर से लोड करें।
+कमरे की व्यवस्था अभी जाँची नहीं जा सकी। कक्षा तय करना अभी संभव है; सेटिंग जाँचे जाने तक शिक्षार्थी प्रवेश न कर पाएँ।
+लाइव कक्षाएँ चालू होने और कमरे का होस्ट सेट होने तक शिक्षार्थी प्रवेश नहीं कर सकते।
+लाइव कक्षा तय करें
+तारीख
+शुरू होने का समय
+अवधि, मिनट में
+ऊपर दिए समय का समय क्षेत्र
+कक्षा में क्या पढ़ाया जाएगा? वैकल्पिक; शिक्षार्थी इसे पढ़ सकते हैं।
+तारीख और समय इस समय क्षेत्र की घड़ी के अनुसार लिखें। गर्मियों का समय बदलने पर छूटने या दोहराए जाने वाला समय तय नहीं किया जा सकता।
+कमरा शुरू होने से 15 मिनट पहले खुलता और समाप्ति के 30 मिनट बाद बंद होता है। केवल कोर्स का उपयोग करने का अधिकार रखने वाले लोग प्रवेश कर सकते हैं। शिक्षार्थियों को कभी रिकॉर्ड नहीं किया जाता।
+इस कक्षा को तय करें
+तय किया जा रहा है…
+कक्षा तय हो गई है।
+आपका सहेजा हुआ समय क्षेत्र पढ़ा नहीं जा सका या पहचाना नहीं गया। UTC भरा गया है; तय करने से पहले जाँच लें।
+अभी कोई आने वाली कक्षा नहीं है।
+तय है
+अभी चल रही है
+यह कक्षा समाप्त हो गई है
+रद्द की गई कक्षा
+रद्द करने का निर्णय वापस नहीं लिया जा सकता। पहले देखें कि कितने लोगों को संदेश जाएगा, फिर वह कारण लिखें जिसे शिक्षार्थी पढ़ेंगे।
+किसे बताया जाएगा, यह जाँचा जा रहा है…
+किसे बताया जाएगा, यह पढ़ा नहीं जा सका। कुछ नहीं बदला। फ़ॉर्म बंद करें और बाद में फिर कोशिश करें।
+नामांकित शिक्षार्थी: {learners}। संदेश पाने वाले अलग-अलग लोगों की संख्या: {people}।
+संदेश की सीमा {cap} लोग है। {people} में से {willTell} लोगों को संदेश जाएगा; बाकी को नहीं।
+कक्षा क्यों रद्द की जा रही है? जो लोग इसकी प्रतीक्षा कर रहे थे वे यह कारण देखेंगे।
+रद्द किया जा रहा है…
+यह कक्षा समाप्त हो गई है या पहले ही रद्द की जा चुकी है, इसलिए अब इसे रद्द नहीं किया जा सकता।
+भेजे गए संदेश: {notified}; अपेक्षित लोग: {people}।
+{cap} लोगों की संदेश सीमा पूरी हो गई। सीमा से अधिक लोगों को संदेश नहीं भेजा गया।
+रिकॉर्डिंग जोड़ें
+रिकॉर्डिंग बदलें
+रिकॉर्डिंग हटाएँ
+रिकॉर्डिंग का पता
+{scheme} से शुरू होने वाला पता इस्तेमाल करें। यह लिंक किसे मिलेगा, यह मंच तय करता है; लेकिन रिकॉर्डिंग होस्ट कॉपी किए गए पते वाले किसी भी व्यक्ति को देखने दे सकता है।
+कक्षा को बताएँ कि रिकॉर्डिंग तैयार है। यह सूचना हर कक्षा के लिए अधिकतम एक बार भेजी जाती है।
+यह रिकॉर्डिंग जोड़ें
+लिंक हटाने से कक्षा के पृष्ठ के ज़रिए देखना बंद हो जाएगा। कक्षा रहेगी और रिकॉर्डिंग होने का अभिलेख रखा जाएगा।
+यह रिकॉर्डिंग क्यों हटाई जा रही है? कारण कक्षा के अभिलेख में रहेगा।
+रिकॉर्डिंग हटाएँ
+रिकॉर्डिंग हटा दी गई। कक्षा और उसके होने का अभिलेख रहेगा।
+रिकॉर्डिंग जोड़ दी गई।
+रिकॉर्डिंग बदल दी गई।
+कोई संदेश नहीं भेजा गया। कोर्स का उपयोग करने का अधिकार रखने वाले लोग कक्षा के पृष्ठ पर रिकॉर्डिंग पा सकते हैं।
+चुने हुए समय क्षेत्र में सही तारीख और समय लिखें।
+एक से {max} मिनट तक की अवधि चुनें।
+यह समय क्षेत्र पहचाना नहीं गया। वर्तनी जाँचें या किसी दूसरे क्षेत्र का नाम लिखें।
+{min} से {max} अक्षरों के बीच कारण लिखें।
+रद्द की गई कक्षा में रिकॉर्डिंग नहीं जोड़ी जा सकती।
+कक्षा समाप्त होने के बाद ही रिकॉर्डिंग जोड़ी जा सकती है।
+ऐसा पता लिखें जो {scheme} से शुरू हो और {max} अक्षरों से अधिक लंबा न हो।
+इस कक्षा में हटाने के लिए कोई रिकॉर्डिंग नहीं है।
+### fr
+Planifiez un cours en direct pour les apprenants inscrits à ce cours. Un hôte de salle doit être configuré avant qu’ils puissent entrer. Les apprenants ne sont jamais enregistrés. Après le cours, vous pouvez ajouter un enregistrement de vous-même.
+Les cours en direct de ce cours n’ont pas pu être lus pour le moment. Rien n’a changé. Rechargez la page.
+La liste des cours qui ont un enregistrement n’a pas pu être lue. Les actions d’enregistrement sont masquées. Rechargez la page pour vérifier.
+La configuration de la salle n’a pas pu être vérifiée. Le cours peut toujours être planifié ; les apprenants ne pourront peut-être pas entrer tant que les réglages ne sont pas vérifiés.
+Les apprenants ne peuvent pas entrer tant que les cours en direct ne sont pas activés et qu’un hôte de salle n’est pas configuré.
+Planifier un cours en direct
+Date du cours
+Commence à
+Durée, en minutes
+Fuseau horaire de l’heure ci-dessus
+Que va-t-on étudier ? Facultatif ; les apprenants peuvent le lire.
+Saisissez la date et l’heure telles qu’elles s’affichent dans ce fuseau. Une heure supprimée ou répétée lors du changement d’heure saisonnière ne peut pas être planifiée.
+La salle ouvre 15 minutes avant le début et ferme 30 minutes après la fin. Seules les personnes autorisées à suivre le cours peuvent entrer. Les apprenants ne sont jamais enregistrés.
+Planifier ce cours
+Planification…
+Le cours est planifié.
+Votre fuseau horaire enregistré n’a pas pu être lu ou reconnu. UTC a été rempli ; vérifiez-le avant de planifier.
+Aucun cours à venir.
+Planifié
+En cours maintenant
+Ce cours est terminé
+Cours annulé
+L’annulation est irréversible. Vérifiez d’abord combien de personnes recevront un message, puis indiquez le motif que les apprenants liront.
+Vérification des personnes à prévenir…
+Le nombre de personnes à prévenir n’a pas pu être lu. Rien n’a changé. Fermez ce formulaire et réessayez plus tard.
+Apprenants inscrits : {learners}. Personnes distinctes qui recevront un message : {people}.
+La limite est de {cap} personnes. {willTell} personnes sur {people} recevront un message ; les autres n’en recevront pas.
+Pourquoi le cours est-il annulé ? Les personnes qui l’attendaient verront ce motif.
+Annulation…
+Ce cours est terminé ou déjà annulé et ne peut donc plus être annulé.
+Messages envoyés : {notified} ; personnes attendues : {people}.
+La limite de {cap} personnes a été atteinte. Les personnes au-delà de cette limite n’ont pas reçu de message.
+Ajouter un enregistrement
+Remplacer l’enregistrement
+Supprimer l’enregistrement
+Adresse de l’enregistrement
+Utilisez une adresse commençant par {scheme}. La plateforme contrôle qui reçoit ce lien, mais l’hébergeur de l’enregistrement peut autoriser toute personne ayant copié l’adresse à le regarder.
+Prévenez le cours lorsque l’enregistrement est prêt. Cette notification est envoyée au plus une fois par cours.
+Joindre cet enregistrement
+Supprimer le lien empêche de regarder l’enregistrement depuis la page du cours. Le cours reste et la trace de l’existence d’un enregistrement est conservée.
+Pourquoi cet enregistrement est-il supprimé ? Le motif reste dans le dossier du cours.
+Supprimer l’enregistrement
+Enregistrement supprimé. Le cours et la trace de son existence sont conservés.
+Enregistrement ajouté.
+Enregistrement remplacé.
+Aucun message n’a été envoyé. Les personnes autorisées à suivre le cours peuvent trouver l’enregistrement sur sa page.
+Saisissez une date et une heure valides dans le fuseau choisi.
+Choisissez une durée de une à {max} minutes.
+Ce fuseau horaire n’est pas reconnu. Vérifiez son orthographe ou saisissez un autre nom de fuseau.
+Indiquez un motif de {min} à {max} caractères.
+Un enregistrement ne peut pas être ajouté à un cours annulé.
+Un enregistrement ne peut être ajouté qu’après la fin du cours.
+Saisissez une adresse commençant par {scheme} et ne dépassant pas {max} caractères.
+Il n’y a aucun enregistrement à supprimer pour ce cours.
+### es
+Programa una clase en directo para quienes están inscritos en este curso. Debe configurarse una persona anfitriona de la sala antes de que puedan entrar. Nunca se graba a los estudiantes. Después de la clase, puedes añadir una grabación tuya.
+No se pudieron leer las clases en directo de este curso. No se cambió nada. Vuelve a cargar la página.
+No se pudo leer la lista de las clases que tienen una grabación. Se ocultaron las acciones de grabación. Vuelve a cargar la página para comprobarlo.
+No se pudo comprobar la configuración de la sala. Aún puedes programar una clase; quizá el alumnado no pueda entrar hasta que se revisen los ajustes.
+El alumnado no puede entrar hasta que se activen las clases en directo y se configure una persona anfitriona para la sala.
+Programar una clase en directo
+Fecha
+Empieza a las
+Duración, en minutos
+Zona horaria de la hora indicada
+¿Qué se estudiará? Es opcional; el alumnado puede leerlo.
+Escribe la fecha y la hora tal como aparecen en el reloj de esta zona. No se puede programar una hora que desaparece o se repite al cambiar el horario estacional.
+La sala abre 15 minutos antes del inicio y cierra 30 minutos después del final. Solo pueden entrar quienes tengan acceso al curso. Nunca se graba al alumnado.
+Programar esta clase
+Programando…
+La clase está programada.
+No se pudo leer o reconocer la zona horaria guardada. Se rellenó UTC; compruébala antes de programar.
+No hay clases próximas.
+Programada
+En curso ahora
+Esta clase ha terminado
+Clase cancelada
+La cancelación no se puede deshacer. Comprueba primero a cuántas personas se enviará un mensaje y luego escribe el motivo que leerá el alumnado.
+Comprobando a quién se avisará…
+No se pudo leer a quién se avisará. No se cambió nada. Cierra este formulario e inténtalo más tarde.
+Estudiantes inscritos: {learners}. Personas distintas que recibirán un mensaje: {people}.
+El límite es de {cap} personas. Se avisará a {willTell} de {people}; al resto no se le enviará un mensaje.
+¿Por qué se cancela la clase? Quienes la esperaban verán este motivo.
+Cancelando…
+Esta clase ya terminó o se canceló, así que no se puede cancelar ahora.
+Mensajes enviados: {notified}; personas previstas: {people}.
+Se alcanzó el límite de {cap} personas. No se avisó a las personas que superaban el límite.
+Añadir una grabación
+Cambiar la grabación
+Quitar la grabación
+Dirección de la grabación
+Usa una dirección que empiece por {scheme}. La plataforma controla quién recibe este enlace, pero el servicio de grabación podría permitir que lo vea cualquiera que haya copiado la dirección.
+Avisa a la clase cuando la grabación esté lista. Este aviso se envía como máximo una vez por clase.
+Adjuntar esta grabación
+Al quitar el enlace, se deja de ver la grabación desde la página de la clase. La clase permanece y se conserva el registro de que hubo una grabación.
+¿Por qué se quita esta grabación? El motivo queda en el registro de la clase.
+Quitar la grabación
+Se quitó la grabación. La clase y el registro de su existencia permanecen.
+Grabación adjuntada.
+Grabación reemplazada.
+No se envió ningún mensaje. Quienes tienen acceso al curso pueden encontrar la grabación en la página de la clase.
+Escribe una fecha y una hora válidas en la zona horaria elegida.
+Elige una duración de uno a {max} minutos.
+No se reconoce esa zona horaria. Revisa cómo se escribe o introduce otra.
+Escribe un motivo de entre {min} y {max} caracteres.
+No se puede adjuntar una grabación a una clase cancelada.
+Solo se puede adjuntar una grabación cuando la clase haya terminado.
+Escribe una dirección que empiece por {scheme} y no supere {max} caracteres.
+No hay ninguna grabación que quitar de esa clase.
+### pt
+Agende uma aula ao vivo para os alunos inscritos neste curso. É preciso configurar um anfitrião da sala antes que os alunos possam entrar. Os alunos nunca são gravados. Depois da aula, você pode adicionar uma gravação sua.
+Não foi possível ler as aulas ao vivo deste curso agora. Nada mudou. Recarregue a página.
+Não foi possível ler a lista das aulas que têm gravação. As ações de gravação foram ocultadas. Recarregue a página para verificar.
+Não foi possível verificar a configuração da sala. Ainda é possível agendar uma aula; talvez os alunos não consigam entrar até que as configurações sejam verificadas.
+Os alunos não podem entrar até que as aulas ao vivo sejam ativadas e um anfitrião da sala seja configurado.
+Agendar uma aula ao vivo
+Data
+Começa às
+Duração, em minutos
+Fuso horário do horário acima
+O que será estudado? Opcional; os alunos podem ler.
+Insira a data e a hora conforme aparecem no relógio deste fuso. Não é possível agendar uma hora que desaparece ou se repete na mudança do horário de verão.
+A sala abre 15 minutos antes do início e fecha 30 minutos depois do fim. Só pode entrar quem tem direito ao curso. Os alunos nunca são gravados.
+Agendar esta aula
+Agendando…
+A aula foi agendada.
+Não foi possível ler ou reconhecer o fuso horário salvo. UTC foi preenchido; confira antes de agendar.
+Não há aulas próximas.
+Agendada
+Em andamento agora
+Esta aula terminou
+Aula cancelada
+O cancelamento não pode ser desfeito. Primeiro confira quantas pessoas receberão uma mensagem e depois escreva o motivo que os alunos vão ler.
+Verificando quem será avisado…
+Não foi possível ler quem será avisado. Nada mudou. Feche este formulário e tente novamente mais tarde.
+Alunos inscritos: {learners}. Pessoas distintas que receberão uma mensagem: {people}.
+O limite é de {cap} pessoas. {willTell} de {people} pessoas receberão uma mensagem; as demais não.
+Por que a aula está sendo cancelada? Quem a esperava verá esse motivo.
+Cancelando…
+Esta aula terminou ou já foi cancelada, então não pode ser cancelada agora.
+Mensagens enviadas: {notified}; pessoas esperadas: {people}.
+O limite de {cap} pessoas foi atingido. As pessoas além do limite não receberam mensagem.
+Adicionar gravação
+Substituir gravação
+Remover gravação
+Endereço da gravação
+Use um endereço que comece com {scheme}. A plataforma controla quem recebe este link, mas o serviço de gravação pode permitir que qualquer pessoa com uma cópia do endereço assista.
+Avise a turma quando a gravação estiver pronta. Este aviso é enviado no máximo uma vez por aula.
+Anexar esta gravação
+Remover o link impede que a gravação seja vista pela página da aula. A aula continua, e o registro de que houve uma gravação é mantido.
+Por que esta gravação está sendo removida? O motivo permanece no registro da aula.
+Remover a gravação
+Gravação removida. A aula e o registro de sua existência permanecem.
+Gravação anexada.
+Gravação substituída.
+Nenhuma mensagem foi enviada. Quem tem acesso ao curso pode encontrar a gravação na página da aula.
+Insira uma data e hora válidas no fuso horário escolhido.
+Escolha uma duração de um a {max} minutos.
+Esse fuso horário não é reconhecido. Confira a grafia ou informe outro nome de região.
+Escreva um motivo entre {min} e {max} caracteres.
+Não é possível anexar uma gravação a uma aula cancelada.
+A gravação só pode ser anexada depois que a aula terminar.
+Insira um endereço que comece com {scheme} e tenha no máximo {max} caracteres.
+Não há gravação nessa aula para remover.
+### sw
+Panga darasa la moja kwa moja kwa wanafunzi waliojiandikisha katika kozi hii. Mwenyeji wa chumba lazima awekwe kabla wanafunzi hawajaingia. Wanafunzi hawarekodiwi kamwe. Baada ya darasa, unaweza kuongeza rekodi yako mwenyewe.
+Darasa za moja kwa moja za kozi hii hazikuweza kusomwa sasa. Hakuna kilichobadilika. Pakia ukurasa tena.
+Orodha ya madarasa yenye rekodi haikuweza kusomwa sasa. Vitendo vya rekodi vimefichwa. Pakia ukurasa tena ili uhakikishe.
+Mipangilio ya chumba haikuweza kukaguliwa sasa. Bado unaweza kupanga darasa; huenda wanafunzi wasiingie hadi mipangilio ikaguliwe.
+Wanafunzi hawawezi kuingia hadi madarasa ya moja kwa moja yawashwe na mwenyeji wa chumba awekwe.
+Panga darasa la moja kwa moja
+Tarehe
+Linaanza saa
+Muda, kwa dakika
+Saa za eneo la muda ulio juu
+Mtasoma nini? Si lazima; wanafunzi wanaweza kusoma maelezo haya.
+Ingiza tarehe na saa kama zinavyoonekana kwenye saa ya eneo hili. Saa inayorukwa au kurudiwa wakati wa mabadiliko ya majira haiwezi kupangwa.
+Chumba hufunguliwa dakika 15 kabla ya kuanza na hufungwa dakika 30 baada ya mwisho. Ni watu wenye ruhusa ya kozi pekee wanaoweza kuingia. Wanafunzi hawarekodiwi kamwe.
+Panga darasa hili
+Inapangwa…
+Darasa limepangwa.
+Saa ya eneo uliyohifadhi haikuweza kusomwa au kutambuliwa. UTC imejazwa; ikague kabla ya kupanga.
+Hakuna madarasa yajayo.
+Limepangwa
+Linaendelea sasa
+Darasa hili limeisha
+Darasa lililofutwa
+Kufuta hakuwezi kutenduliwa. Kwanza angalia watu wangapi watapokea ujumbe, kisha andika sababu ambayo wanafunzi watasoma.
+Inakagua nani atajulishwa…
+Haikuweza kusomwa nani atajulishwa. Hakuna kilichobadilika. Funga fomu hii na ujaribu tena baadaye.
+Wanafunzi waliojiandikisha: {learners}. Idadi ya watu tofauti watakaopokea ujumbe: {people}.
+Kikomo cha ujumbe ni watu {cap}. Watu {willTell} kati ya {people} watapata ujumbe; wengine hawatapokea.
+Kwa nini darasa linafutwa? Watu waliokuwa wakilitarajia wataona sababu hii.
+Inafuta…
+Darasa hili limeisha au tayari limefutwa, kwa hiyo haliwezi kufutwa sasa.
+Ujumbe uliotumwa: {notified}; watu waliotarajiwa: {people}.
+Kikomo cha watu {cap} kimefikiwa. Watu waliozidi kikomo hawakutumiwa ujumbe.
+Ongeza rekodi
+Badilisha rekodi
+Ondoa rekodi
+Anwani ya rekodi
+Tumia anwani inayoanza na {scheme}. Jukwaa hudhibiti nani anayepokea kiungo hiki, lakini huduma ya rekodi inaweza kumruhusu mtu yeyote aliyenakili anwani kuitazama.
+Ijulishe darasa rekodi ikiwa tayari. Taarifa hii hutumwa mara moja tu kwa kila darasa.
+Ambatisha rekodi hii
+Kuondoa kiungo kunazuia kutazama kupitia ukurasa wa darasa. Darasa hubaki, na kumbukumbu ya kwamba rekodi ilikuwepo huhifadhiwa.
+Kwa nini rekodi hii inaondolewa? Sababu itabaki katika kumbukumbu ya darasa.
+Ondoa rekodi
+Rekodi imeondolewa. Darasa na kumbukumbu ya kuwepo kwake vimebaki.
+Rekodi imeambatishwa.
+Rekodi imebadilishwa.
+Hakuna ujumbe uliotumwa. Watu wenye ruhusa ya kutumia kozi wanaweza kupata rekodi kwenye ukurasa wa darasa.
+Ingiza tarehe na saa sahihi katika saa za eneo lililochaguliwa.
+Chagua muda wa dakika moja hadi {max}.
+Saa za eneo hilo hazitambuliki. Kagua tahajia au ingiza jina la eneo lingine.
+Andika sababu yenye herufi {min} hadi {max}.
+Rekodi haiwezi kuambatishwa kwenye darasa lililofutwa.
+Rekodi inaweza kuambatishwa baada ya darasa kuisha tu.
+Ingiza anwani inayoanza na {scheme} na isiyozidi herufi {max}.
+Hakuna rekodi ya kuondoa kwenye darasa hili.
+### af
+Beplan ’n regstreekse klas vir leerders wat vir hierdie kursus ingeskryf is. ’n Kamerheer moet opgestel wees voordat leerders kan inkom. Leerders word nooit opgeneem nie. Ná die klas kan jy ’n opname van jouself byvoeg.
+Die regstreekse klasse vir hierdie kursus kon nie nou gelees word nie. Niks het verander nie. Laai die bladsy weer.
+Die lys van klasse met ’n opname kon nie nou gelees word nie. Opname-aksies is versteek. Laai die bladsy weer om te kontroleer.
+Die kameropstelling kon nie nou nagegaan word nie. Jy kan steeds ’n klas beplan; leerders kan dalk nie inkom voordat die instellings nagegaan is nie.
+Leerders kan nie inkom voordat regstreekse klasse aangeskakel en ’n kamerheer opgestel is nie.
+Beplan ’n regstreekse klas
+Datum
+Begin om
+Duur, in minute
+Tydsone vir die tyd hier bo
+Wat sal behandel word? Opsioneel; leerders kan dit lees.
+Voer die datum en tyd in soos dit op hierdie tydsone se horlosie verskyn. ’n Tyd wat met die seisoenale klokverandering oorgeslaan of herhaal word, kan nie beplan word nie.
+Die kamer maak 15 minute voor die begin oop en sluit 30 minute ná die einde. Net mense wat toegang tot die kursus het, kan inkom. Leerders word nooit opgeneem nie.
+Beplan hierdie klas
+Beplan tans…
+Die klas is beplan.
+Jou gestoorde tydsone kon nie gelees of herken word nie. UTC is ingevul; kontroleer dit voordat jy beplan.
+Geen komende klasse nie.
+Beplan
+Nou aan die gang
+Hierdie klas is klaar
+Gekanselleerde klas
+Kansellasie kan nie ongedaan gemaak word nie. Kyk eers hoeveel mense ’n boodskap sal ontvang en skryf dan die rede wat leerders sal lees.
+Kontroleer wie ingelig sal word…
+Dit kon nie gelees word wie ingelig sal word nie. Niks het verander nie. Maak hierdie vorm toe en probeer later weer.
+Ingeskrewe leerders: {learners}. Afsonderlike mense wat ’n boodskap ontvang: {people}.
+Die boodskaplimiet is {cap} mense. {willTell} van {people} mense sal ’n boodskap kry; die res nie.
+Waarom word die klas gekanselleer? Mense wat dit verwag het, sal hierdie rede sien.
+Kanselleer tans…
+Hierdie klas is klaar of reeds gekanselleer en kan dus nie nou gekanselleer word nie.
+Boodskappe gestuur: {notified}; mense wat dit verwag het: {people}.
+Die limiet van {cap} mense is bereik. Mense bo die limiet het nie ’n boodskap ontvang nie.
+Voeg ’n opname by
+Vervang die opname
+Verwyder die opname
+Opnameadres
+Gebruik ’n adres wat met {scheme} begin. Die platform beheer wie hierdie skakel ontvang, maar die opnamegasheer kan enigiemand met ’n gekopieerde adres toelaat om daarna te kyk.
+Laat die klas weet wanneer die opname gereed is. Hierdie kennisgewing word hoogstens een keer per klas gestuur.
+Heg hierdie opname aan
+As die skakel verwyder word, kan mense nie meer deur die klasblad daarna kyk nie. Die klas bly bestaan en die rekord dat ’n opname bestaan het, word behou.
+Waarom word hierdie opname verwyder? Die rede bly by die klasrekord.
+Verwyder die opname
+Opname verwyder. Die klas en die rekord dat dit bestaan het, bly.
+Opname aangeheg.
+Opname vervang.
+Geen boodskap is gestuur nie. Mense met toegang tot die kursus kan die opname op die klasblad vind.
+Voer ’n geldige datum en tyd in die gekose tydsone in.
+Kies ’n klasduur van een tot {max} minute.
+Hierdie tydsone word nie herken nie. Kontroleer die spelling of voer ’n ander sone se naam in.
+Gee ’n rede van {min} tot {max} karakters.
+’n Opname kan nie aan ’n gekanselleerde klas geheg word nie.
+’n Opname kan eers geheg word nadat die klas geëindig het.
+Voer ’n adres in wat met {scheme} begin en hoogstens {max} karakters lank is.
+Daar is geen opname op hierdie klas om te verwyder nie.
+### zh-hans
+为本课程已报名的学习者安排一堂直播课。学习者进入前必须先配置房间主持人。学习者绝不会被录制。课后，你可以添加自己的录制内容。
+暂时无法读取本课程的直播课。没有任何更改。请重新加载页面。
+无法读取哪些课程已有录制。录制操作已隐藏。请重新加载页面检查。
+暂时无法检查房间设置。仍可安排课程；设置检查前，学习者可能无法进入。
+启用直播课并配置房间主持人之前，学习者无法进入。
+安排直播课
+日期
+开始时间
+时长，分钟
+上述时间所在的时区
+这堂课将学习什么？可选；学习者可以阅读。
+请按此时区时钟显示的日期和时间填写。夏令时变化时跳过或重复的时间无法安排。
+房间在开始前15分钟开放，在结束后30分钟关闭。只有有权使用本课程的人可以进入。学习者绝不会被录制。
+安排这堂课
+正在安排…
+课程已安排。
+无法读取或识别已保存的时区。已填入UTC；安排前请检查。
+没有即将开始的课程。
+已安排
+正在进行
+这堂课已结束
+已取消的课程
+取消无法撤回。请先查看会有多少人收到消息，再写下学习者会看到的原因。
+正在检查会通知哪些人…
+无法读取会通知哪些人。没有任何更改。请关闭表单，稍后再试。
+已报名的学习者：{learners}。会收到消息的不同人员数：{people}。
+消息上限为{cap}人。{people}人中有{willTell}人会收到消息，其余人不会收到。
+为什么要取消这堂课？原本期待上课的人会看到这个原因。
+正在取消…
+这堂课已结束或已经取消，现在无法再次取消。
+已发送消息：{notified}；原本期待上课的人数：{people}。
+已达到{cap}人的消息上限。超过上限的人不会收到消息。
+添加录制
+替换录制
+移除录制
+录制地址
+请使用以{scheme}开头的地址。平台会控制谁收到此链接，但录制服务可能允许任何复制了地址的人观看。
+录制准备好后通知班级。每堂课最多发送一次此通知。
+附加此录制
+移除此链接后，无法再通过课程页面观看。课程仍会保留，录制曾经存在的记录也会保留。
+为什么要移除这段录制？原因会保留在课程记录中。
+移除录制
+录制已移除。课程和录制曾经存在的记录仍会保留。
+录制已附加。
+录制已替换。
+没有发送消息。有权使用本课程的人可以在课程页面找到录制。
+请在所选时区输入有效的日期和时间。
+选择一到{max}分钟的课程时长。
+无法识别此时区。请检查拼写或输入其他时区名称。
+请输入{min}到{max}个字符的原因。
+已取消的课程不能附加录制。
+课程结束后才能附加录制。
+请输入以{scheme}开头且不超过{max}个字符的地址。
+这堂课没有可移除的录制。
+### zh-hant
+為本課程已報名的學習者安排一堂直播課。學習者進入前必須先設定房間主持人。學習者絕不會被錄製。課後，你可以新增自己的錄製內容。
+暫時無法讀取本課程的直播課。沒有任何變更。請重新載入頁面。
+無法讀取哪些課程已有錄製。錄製操作已隱藏。請重新載入頁面檢查。
+暫時無法檢查房間設定。仍可安排課程；設定檢查前，學習者可能無法進入。
+啟用直播課並設定房間主持人之前，學習者無法進入。
+安排直播課
+日期
+開始時間
+時長，分鐘
+上述時間所在的時區
+這堂課會學什麼？選填；學習者可以閱讀。
+請依照此時區時鐘顯示的日期和時間填寫。夏令時間變更時跳過或重複的時間無法安排。
+房間在開始前15分鐘開放，在結束後30分鐘關閉。只有有權使用本課程的人可以進入。學習者絕不會被錄製。
+安排這堂課
+正在安排…
+課程已安排。
+無法讀取或辨識已儲存的時區。已填入UTC；安排前請檢查。
+沒有即將開始的課程。
+已安排
+正在進行
+這堂課已結束
+已取消的課程
+取消無法撤回。請先查看會有多少人收到訊息，再寫下學習者會看到的原因。
+正在檢查會通知哪些人…
+無法讀取會通知哪些人。沒有任何變更。請關閉表單，稍後再試。
+已報名的學習者：{learners}。會收到訊息的不同人數：{people}。
+訊息上限為{cap}人。{people}人中有{willTell}人會收到訊息，其餘的人不會收到。
+為什麼要取消這堂課？原本期待上課的人會看到這個原因。
+正在取消…
+這堂課已結束或已經取消，現在無法再次取消。
+已傳送訊息：{notified}；原本期待上課的人數：{people}。
+已達到{cap}人的訊息上限。超過上限的人不會收到訊息。
+新增錄製
+替換錄製
+移除錄製
+錄製地址
+請使用以{scheme}開頭的地址。平台會控制誰收到此連結，但錄製服務可能允許任何複製地址的人觀看。
+錄製準備好後通知班級。每堂課最多傳送一次此通知。
+附加此錄製
+移除此連結後，無法再透過課程頁面觀看。課程仍會保留，錄製曾經存在的紀錄也會保留。
+為什麼要移除這段錄製？原因會保留在課程紀錄中。
+移除錄製
+錄製已移除。課程和錄製曾經存在的紀錄仍會保留。
+錄製已附加。
+錄製已替換。
+沒有傳送訊息。有權使用本課程的人可以在課程頁面找到錄製。
+請在所選時區輸入有效的日期和時間。
+選擇一到{max}分鐘的課程時長。
+無法辨識此時區。請檢查拼寫或輸入其他時區名稱。
+請輸入{min}到{max}個字元的原因。
+已取消的課程不能附加錄製。
+課程結束後才能附加錄製。
+請輸入以{scheme}開頭且不超過{max}個字元的地址。
+這堂課沒有可移除的錄製。
+### vi
+Lên lịch một buổi học trực tiếp cho học viên đã đăng ký khóa học này. Phải thiết lập người chủ trì phòng trước khi học viên có thể vào. Học viên không bao giờ bị ghi hình. Sau buổi học, bạn có thể thêm bản ghi của chính mình.
+Hiện không thể đọc các buổi học trực tiếp của khóa học này. Không có gì thay đổi. Tải lại trang.
+Hiện không thể đọc danh sách buổi học có bản ghi. Các thao tác bản ghi đã bị ẩn. Tải lại trang để kiểm tra.
+Hiện không thể kiểm tra thiết lập phòng. Bạn vẫn có thể lên lịch; học viên có thể chưa vào được cho đến khi kiểm tra xong các cài đặt.
+Học viên chưa thể vào cho đến khi bật lớp trực tiếp và thiết lập người chủ trì phòng.
+Lên lịch buổi học trực tiếp
+Ngày
+Bắt đầu lúc
+Thời lượng, tính bằng phút
+Múi giờ của thời điểm ở trên
+Buổi học sẽ có nội dung gì? Không bắt buộc; học viên có thể đọc.
+Nhập ngày giờ theo đồng hồ của múi giờ này. Không thể lên lịch vào giờ bị bỏ qua hoặc lặp lại khi đổi giờ mùa hè.
+Phòng mở trước giờ bắt đầu 15 phút và đóng sau khi kết thúc 30 phút. Chỉ người có quyền truy cập khóa học mới được vào. Học viên không bao giờ bị ghi hình.
+Lên lịch buổi học này
+Đang lên lịch…
+Buổi học đã được lên lịch.
+Không thể đọc hoặc nhận biết múi giờ đã lưu. Đã điền UTC; hãy kiểm tra trước khi lên lịch.
+Chưa có buổi học sắp tới.
+Đã lên lịch
+Đang diễn ra
+Buổi học này đã kết thúc
+Buổi học đã hủy
+Không thể hoàn tác việc hủy. Trước tiên hãy xem có bao nhiêu người sẽ nhận tin nhắn, rồi nhập lý do học viên sẽ đọc.
+Đang kiểm tra sẽ báo cho những ai…
+Không thể đọc danh sách người sẽ được báo. Không có gì thay đổi. Đóng biểu mẫu và thử lại sau.
+Học viên đã đăng ký: {learners}. Số người riêng biệt sẽ nhận tin nhắn: {people}.
+Giới hạn tin nhắn là {cap} người. {willTell} trong số {people} người sẽ nhận tin; những người còn lại sẽ không nhận.
+Vì sao buổi học bị hủy? Những người đang mong chờ sẽ thấy lý do này.
+Đang hủy…
+Buổi học này đã kết thúc hoặc đã bị hủy, nên hiện không thể hủy nữa.
+Tin nhắn đã gửi: {notified}; số người dự kiến: {people}.
+Đã đạt giới hạn {cap} người. Những người vượt quá giới hạn không được nhắn tin.
+Thêm bản ghi
+Thay bản ghi
+Gỡ bản ghi
+Địa chỉ bản ghi
+Dùng địa chỉ bắt đầu bằng {scheme}. Nền tảng kiểm soát ai nhận liên kết này, nhưng dịch vụ lưu bản ghi có thể cho phép bất kỳ ai sao chép địa chỉ xem nội dung.
+Báo cho lớp biết khi bản ghi đã sẵn sàng. Thông báo này được gửi tối đa một lần cho mỗi buổi học.
+Đính kèm bản ghi này
+Gỡ liên kết sẽ ngừng xem qua trang lớp học. Buổi học vẫn còn và hồ sơ cho biết từng có bản ghi vẫn được giữ.
+Vì sao gỡ bản ghi này? Lý do vẫn nằm trong hồ sơ buổi học.
+Gỡ bản ghi
+Đã gỡ bản ghi. Buổi học và hồ sơ về việc từng có bản ghi vẫn còn.
+Đã đính kèm bản ghi.
+Đã thay bản ghi.
+Không gửi tin nhắn nào. Người có quyền truy cập khóa học có thể tìm bản ghi trên trang lớp học.
+Nhập ngày giờ hợp lệ trong múi giờ đã chọn.
+Chọn thời lượng từ một đến {max} phút.
+Không nhận biết được múi giờ này. Hãy kiểm tra cách viết hoặc nhập tên múi giờ khác.
+Nhập lý do dài từ {min} đến {max} ký tự.
+Không thể đính kèm bản ghi vào buổi học đã hủy.
+Chỉ có thể đính kèm bản ghi sau khi buổi học kết thúc.
+Nhập địa chỉ bắt đầu bằng {scheme} và không dài quá {max} ký tự.
+Không có bản ghi nào trong buổi học đó để gỡ.
+### th
+ตั้งเวลาชั้นเรียนสดสำหรับผู้เรียนที่ลงทะเบียนในหลักสูตรนี้ ต้องตั้งค่าโฮสต์ห้องก่อนผู้เรียนจึงจะเข้าได้ ผู้เรียนจะไม่ถูกบันทึกภาพหรือเสียง หลังชั้นเรียน คุณเพิ่มบันทึกของตนเองได้
+ตอนนี้อ่านชั้นเรียนสดของหลักสูตรนี้ไม่ได้ ไม่มีอะไรเปลี่ยนแปลง โหลดหน้าอีกครั้ง
+ตอนนี้อ่านรายการชั้นเรียนที่มีบันทึกไม่ได้ ซ่อนการจัดการบันทึกแล้ว โหลดหน้าอีกครั้งเพื่อตรวจสอบ
+ตอนนี้ตรวจสอบการตั้งค่าห้องไม่ได้ ยังตั้งเวลาชั้นเรียนได้ ผู้เรียนอาจเข้าไม่ได้จนกว่าจะตรวจสอบการตั้งค่า
+ผู้เรียนเข้าไม่ได้จนกว่าจะเปิดชั้นเรียนสดและตั้งค่าโฮสต์ห้อง
+ตั้งเวลาชั้นเรียนสด
+วันที่
+เริ่มเวลา
+ระยะเวลาเป็นนาที
+เขตเวลาของเวลาข้างต้น
+จะเรียนเรื่องอะไร ไม่บังคับ ผู้เรียนอ่านได้
+กรอกวันที่และเวลาตามนาฬิกาของเขตเวลานี้ เวลาที่หายไปหรือเกิดซ้ำเมื่อเปลี่ยนเวลาออมแสงจะตั้งเวลาไม่ได้
+ห้องเปิดก่อนเริ่ม 15 นาทีและปิดหลังจบ 30 นาที เฉพาะผู้ที่มีสิทธิ์ใช้หลักสูตรนี้เท่านั้นที่เข้าได้ ผู้เรียนจะไม่ถูกบันทึกภาพหรือเสียง
+ตั้งเวลาชั้นเรียนนี้
+กำลังตั้งเวลา…
+ตั้งเวลาชั้นเรียนแล้ว
+อ่านหรือรู้จักเขตเวลาที่บันทึกไว้ไม่ได้ กรอก UTC ให้แล้ว โปรดตรวจสอบก่อนตั้งเวลา
+ไม่มีชั้นเรียนที่กำลังจะมาถึง
+ตั้งเวลาแล้ว
+กำลังดำเนินอยู่
+ชั้นเรียนนี้จบแล้ว
+ชั้นเรียนที่ยกเลิก
+ยกเลิกแล้วกลับคืนไม่ได้ โปรดตรวจก่อนว่าจะส่งข้อความถึงกี่คน แล้วเขียนเหตุผลที่ผู้เรียนจะได้อ่าน
+กำลังตรวจสอบว่าจะบอกใครบ้าง…
+อ่านไม่ได้ว่าจะบอกใครบ้าง ไม่มีอะไรเปลี่ยนแปลง ปิดแบบฟอร์มแล้วลองอีกครั้งภายหลัง
+ผู้เรียนที่ลงทะเบียน: {learners} จำนวนคนที่ไม่ซ้ำกันซึ่งจะได้รับข้อความ: {people}
+จำกัดข้อความไว้ {cap} คน จะส่งข้อความถึง {willTell} จาก {people} คน ส่วนที่เหลือจะไม่ได้รับข้อความ
+ทำไมจึงยกเลิกชั้นเรียน ผู้ที่ตั้งตารอจะเห็นเหตุผลนี้
+กำลังยกเลิก…
+ชั้นเรียนนี้จบแล้วหรือถูกยกเลิกไปแล้ว จึงยกเลิกอีกไม่ได้
+ส่งข้อความแล้ว {notified} ราย คนที่คาดไว้ {people} ราย
+ถึงขีดจำกัดข้อความ {cap} คนแล้ว ผู้ที่เกินขีดจำกัดจะไม่ได้รับข้อความ
+เพิ่มบันทึก
+แทนที่บันทึก
+นำบันทึกออก
+ที่อยู่บันทึก
+ใช้ที่อยู่ที่ขึ้นต้นด้วย {scheme} แพลตฟอร์มควบคุมว่าใครจะได้รับลิงก์นี้ แต่ผู้ให้บริการบันทึกอาจอนุญาตให้ทุกคนที่คัดลอกที่อยู่ดูได้
+แจ้งชั้นเรียนเมื่อบันทึกพร้อมแล้ว การแจ้งนี้ส่งได้ไม่เกินหนึ่งครั้งต่อชั้นเรียน
+แนบบันทึกนี้
+เมื่อนำลิงก์ออก ผู้เรียนจะดูผ่านหน้าชั้นเรียนไม่ได้ ชั้นเรียนยังคงอยู่และเก็บประวัติว่ามีบันทึกไว้
+ทำไมนำบันทึกนี้ออก เหตุผลจะอยู่ในประวัติของชั้นเรียน
+นำบันทึกออก
+นำบันทึกออกแล้ว ชั้นเรียนและประวัติว่ามีบันทึกยังคงอยู่
+แนบบันทึกแล้ว
+แทนที่บันทึกแล้ว
+ไม่ได้ส่งข้อความ ผู้ที่มีสิทธิ์ใช้หลักสูตรค้นหาบันทึกได้ที่หน้าชั้นเรียน
+กรอกวันที่และเวลาให้ถูกต้องในเขตเวลาที่เลือก
+เลือกระยะเวลาตั้งแต่หนึ่งถึง {max} นาที
+ไม่รู้จักเขตเวลานี้ ตรวจการสะกดหรือกรอกชื่อเขตเวลาอื่น
+เขียนเหตุผลยาว {min} ถึง {max} ตัวอักษร
+แนบบันทึกกับชั้นเรียนที่ยกเลิกแล้วไม่ได้
+แนบบันทึกได้หลังชั้นเรียนจบเท่านั้น
+กรอกที่อยู่ที่ขึ้นต้นด้วย {scheme} และยาวไม่เกิน {max} ตัวอักษร
+ไม่มีบันทึกในชั้นเรียนนั้นให้นำออก
+### fil
+Mag-iskedyul ng live na klase para sa mga mag-aaral na naka-enrol sa kursong ito. Kailangang i-set up ang host ng silid bago makapasok ang mga mag-aaral. Hindi kailanman nire-record ang mga mag-aaral. Pagkatapos ng klase, maaari kang magdagdag ng sarili mong recording.
+Hindi mabasa ngayon ang mga live na klase ng kursong ito. Walang nabago. I-load muli ang pahina.
+Hindi mabasa ngayon ang listahan ng mga klaseng may recording. Nakatago ang mga pagkilos sa recording. I-load muli ang pahina para tingnan.
+Hindi masuri ngayon ang setup ng silid. Maaari pa ring mag-iskedyul; maaaring hindi makapasok ang mga mag-aaral hangga't hindi nasusuri ang mga setting.
+Hindi makakapasok ang mga mag-aaral hangga't hindi naka-on ang live na klase at naka-set up ang host ng silid.
+Mag-iskedyul ng live na klase
+Petsa
+Magsisimula ng
+Tagal, sa minuto
+Time zone para sa oras sa itaas
+Ano ang tatalakayin? Opsyonal; mababasa ito ng mga mag-aaral.
+Ilagay ang petsa at oras ayon sa orasan ng time zone na ito. Hindi maiiskedyul ang oras na nilaktawan o inulit sa pagbabago ng daylight saving.
+Bubukas ang silid 15 minuto bago magsimula at magsasara 30 minuto pagkatapos ng pagtatapos. Makakapasok lamang ang mga may karapatan sa kurso. Hindi kailanman nire-record ang mga mag-aaral.
+I-iskedyul ang klaseng ito
+Iniiskedyul…
+Naka-iskedyul na ang klase.
+Hindi mabasa o makilala ang naka-save mong time zone. Nilagyan ng UTC; tingnan ito bago mag-iskedyul.
+Wala pang paparating na klase.
+Naka-iskedyul
+Kasalukuyang nagpapatuloy
+Tapos na ang klaseng ito
+Kinanselang klase
+Hindi na maibabalik ang pagkansela. Tingnan muna kung ilang tao ang makakatanggap ng mensahe, saka isulat ang dahilang mababasa ng mga mag-aaral.
+Sinusuri kung sino ang sasabihan…
+Hindi mabasa kung sino ang sasabihan. Walang nabago. Isara ang form at subukan ulit mamaya.
+Mga naka-enrol na mag-aaral: {learners}. Bilang ng magkakaibang taong makakatanggap ng mensahe: {people}.
+Ang limitasyon sa mensahe ay {cap} tao. {willTell} sa {people} tao ang makakatanggap; hindi makakatanggap ang iba.
+Bakit kinakansela ang klase? Makikita ng mga taong umaasa rito ang dahilang ito.
+Kinakansela…
+Tapos na o nakansela na ang klaseng ito kaya hindi na ito makakansela ngayon.
+Mga mensaheng naipadala: {notified}; mga taong inaasahan: {people}.
+Naabot na ang limitasyon na {cap} tao. Hindi nasabihan ang mga taong lampas sa limitasyon.
+Magdagdag ng recording
+Palitan ang recording
+Alisin ang recording
+Address ng recording
+Gumamit ng address na nagsisimula sa {scheme}. Kinokontrol ng platform kung sino ang makakatanggap ng link na ito, pero maaaring payagan ng host ng recording na panoorin ito ng sinumang may kopya ng address.
+Sabihan ang klase kapag handa na ang recording. Isang beses lang maaaring ipadala ang paalalang ito sa bawat klase.
+Ilakip ang recording na ito
+Kapag inalis ang link, hindi na mapapanood sa pahina ng klase. Mananatili ang klase at ang tala na nagkaroon ito ng recording.
+Bakit inaalis ang recording na ito? Mananatili ang dahilan sa tala ng klase.
+Alisin ang recording
+Inalis na ang recording. Mananatili ang klase at ang tala ng pagkakaroon nito.
+Nailakip na ang recording.
+Napaltan na ang recording.
+Walang ipinadalang mensahe. Mahahanap ng mga may access sa kurso ang recording sa pahina ng klase.
+Maglagay ng wastong petsa at oras sa piniling time zone.
+Pumili ng tagal mula isa hanggang {max} minuto.
+Hindi kinikilala ang time zone na iyon. Suriin ang baybay o maglagay ng ibang pangalan ng zone.
+Magbigay ng dahilang may {min} hanggang {max} na character.
+Hindi maaaring maglakip ng recording sa kinanselang klase.
+Maaari lamang maglakip ng recording pagkatapos ng klase.
+Maglagay ng address na nagsisimula sa {scheme} at hindi lalampas sa {max} character.
+Walang recording sa klaseng iyon na aalisin.
+### uz
+Bu kursga yozilgan oʻquvchilar uchun jonli darsni rejalashtiring. Oʻquvchilar kira olishidan oldin xona mezboni sozlangan boʻlishi kerak. Oʻquvchilar hech qachon yozib olinmaydi. Darsdan soʻng oʻzingizning yozuvingizni qoʻshishingiz mumkin.
+Bu kursning jonli darslarini hozir oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Sahifani qayta yuklang.
+Qaysi darslarda yozuv borligi haqidagi roʻyxat hozir oʻqilmadi. Yozuv amallari yashirildi. Tekshirish uchun sahifani qayta yuklang.
+Xona sozlamalarini hozir tekshirib boʻlmadi. Darsni rejalashtirish mumkin; sozlamalar tekshirilmaguncha oʻquvchilar kira olmasligi mumkin.
+Jonli darslar yoqilmaguncha va xona mezboni sozlanmaguncha oʻquvchilar kira olmaydi.
+Jonli darsni rejalashtirish
+Sana
+Boshlanish vaqti
+Davomiyligi, daqiqada
+Yuqoridagi vaqtning vaqt mintaqasi
+Darsda nima oʻrganiladi? Ixtiyoriy; oʻquvchilar oʻqishi mumkin.
+Sana va vaqtni shu vaqt mintaqasi soatida qanday koʻrinsa, shunday kiriting. Yozgi vaqt oʻzgarganda oʻtkazib yuboriladigan yoki takrorlanadigan vaqtni rejalashtirib boʻlmaydi.
+Xona boshlanishidan 15 daqiqa oldin ochiladi va tugashidan 30 daqiqa keyin yopiladi. Faqat kursdan foydalanish huquqi bor odamlar kira oladi. Oʻquvchilar hech qachon yozib olinmaydi.
+Bu darsni rejalashtirish
+Rejalashtirilmoqda…
+Dars rejalashtirildi.
+Saqlangan vaqt mintaqangiz oʻqilmadi yoki tanilmadi. UTC toʻldirildi; rejalashtirishdan oldin tekshiring.
+Hozircha yaqinlashayotgan darslar yoʻq.
+Rejalashtirilgan
+Hozir davom etmoqda
+Bu dars tugadi
+Bekor qilingan dars
+Bekor qilishni qaytarib boʻlmaydi. Avval necha kishiga xabar borishini tekshiring, keyin oʻquvchilar oʻqiydigan sababni yozing.
+Kimlarga xabar berilishi tekshirilmoqda…
+Kimlarga xabar berilishini oʻqib boʻlmadi. Hech narsa oʻzgarmadi. Shaklni yoping va keyinroq yana urinib koʻring.
+Roʻyxatdan oʻtgan oʻquvchilar: {learners}. Xabar oladigan alohida odamlar soni: {people}.
+Xabar chegarasi {cap} kishi. {people} kishidan {willTell} kishiga xabar boradi; qolganlarga bormaydi.
+Dars nima uchun bekor qilinmoqda? Uni kutgan odamlar bu sababni koʻradi.
+Bekor qilinmoqda…
+Bu dars tugagan yoki allaqachon bekor qilingan, shuning uchun endi bekor qilib boʻlmaydi.
+Yuborilgan xabarlar: {notified}; kutilgan odamlar: {people}.
+{cap} kishilik xabar chegarasiga yetildi. Chegaradan ortiq odamlarga xabar yuborilmadi.
+Yozuv qoʻshish
+Yozuvni almashtirish
+Yozuvni olib tashlash
+Yozuv manzili
+{scheme} bilan boshlanadigan manzildan foydalaning. Bu havolani kim olishini platforma nazorat qiladi, ammo yozuv xizmati manzilni nusxalagan har kimga koʻrishga ruxsat berishi mumkin.
+Yozuv tayyor boʻlganda sinfga xabar bering. Bu bildirishnoma har bir dars uchun koʻpi bilan bir marta yuboriladi.
+Bu yozuvni biriktirish
+Havolani olib tashlash dars sahifasi orqali koʻrishni toʻxtatadi. Dars qoladi va yozuv boʻlgani haqidagi qayd saqlanadi.
+Bu yozuv nima uchun olib tashlanmoqda? Sabab dars qaydida qoladi.
+Yozuvni olib tashlash
+Yozuv olib tashlandi. Dars va uning qaydi qoladi.
+Yozuv biriktirildi.
+Yozuv almashtirildi.
+Xabar yuborilmadi. Kursdan foydalanish huquqi bor odamlar yozuvni dars sahifasidan topishi mumkin.
+Tanlangan vaqt mintaqasida toʻgʻri sana va vaqt kiriting.
+Bir daqiqadan {max} daqiqagacha davomiylikni tanlang.
+Bu vaqt mintaqasi tanilmadi. Yozilishini tekshiring yoki boshqa mintaqa nomini kiriting.
+{min} dan {max} tagacha belgidan iborat sabab yozing.
+Bekor qilingan darsga yozuv biriktirib boʻlmaydi.
+Yozuvni faqat dars tugagandan keyin biriktirish mumkin.
+{scheme} bilan boshlanadigan va {max} belgidan oshmaydigan manzil kiriting.
+Bu darsda olib tashlash uchun yozuv yoʻq.
+### kk
+Осы курсқа тіркелген оқушыларға тікелей сабақ жоспарлаңыз. Оқушылар кіре алуы үшін бөлме жүргізушісі алдын ала бапталуы керек. Оқушылар ешқашан жазылмайды. Сабақтан кейін өзіңіздің жазбаңызды қоса аласыз.
+Бұл курстың тікелей сабақтарын қазір оқу мүмкін болмады. Ештеңе өзгерген жоқ. Бетті қайта жүктеңіз.
+Қай сабақтарда жазба бар екені қазір оқылмады. Жазба әрекеттері жасырылды. Тексеру үшін бетті қайта жүктеңіз.
+Бөлме баптауларын қазір тексеру мүмкін болмады. Сабақты жоспарлауға болады; баптаулар тексерілгенше оқушылар кіре алмауы мүмкін.
+Тікелей сабақтар қосылып, бөлме жүргізушісі бапталмайынша оқушылар кіре алмайды.
+Тікелей сабақты жоспарлау
+Күні
+Басталу уақыты
+Ұзақтығы, минутпен
+Жоғарыдағы уақыттың уақыт белдеуі
+Сабақта не оқытылады? Міндетті емес; оқушылар оқи алады.
+Күн мен уақытты осы уақыт белдеуінің сағаты көрсеткендей енгізіңіз. Жазғы уақыт өзгергенде өткізіліп кететін немесе қайталанатын уақытты жоспарлау мүмкін емес.
+Бөлме басталудан 15 минут бұрын ашылып, аяқталғаннан 30 минут кейін жабылады. Тек курсқа кіруге құқығы бар адамдар кіре алады. Оқушылар ешқашан жазылмайды.
+Осы сабақты жоспарлау
+Жоспарлануда…
+Сабақ жоспарланды.
+Сақталған уақыт белдеуі оқылмады немесе танылмады. UTC толтырылды; жоспарламас бұрын тексеріңіз.
+Әзірге алдағы сабақтар жоқ.
+Жоспарланған
+Қазір өтіп жатыр
+Бұл сабақ аяқталды
+Бас тартылған сабақ
+Бас тартуды қайтару мүмкін емес. Алдымен қанша адамға хабарлама жіберілетінін тексеріп, оқушылар оқитын себепті жазыңыз.
+Кімге хабарланатыны тексерілуде…
+Кімге хабарланатынын оқу мүмкін болмады. Ештеңе өзгерген жоқ. Пішінді жауып, кейінірек қайталап көріңіз.
+Тіркелген оқушылар: {learners}. Хабарлама алатын бөлек адамдар саны: {people}.
+Хабарлама шегі — {cap} адам. {people} адамның {willTell} адамы хабарлама алады; қалғандары алмайды.
+Сабақ неге тоқтатылып жатыр? Оны күткен адамдар осы себепті көреді.
+Бас тартылуда…
+Бұл сабақ аяқталған немесе әлдеқашан тоқтатылған, сондықтан оны енді тоқтату мүмкін емес.
+Жіберілген хабарламалар: {notified}; күтілген адамдар: {people}.
+{cap} адамдық хабарлама шегіне жетті. Шектен асқан адамдарға хабарлама жіберілмеді.
+Жазба қосу
+Жазбаны ауыстыру
+Жазбаны алып тастау
+Жазба мекенжайы
+{scheme} таңбасынан басталатын мекенжайды пайдаланыңыз. Бұл сілтемені кім алатынын платформа басқарады, бірақ жазба қызметі мекенжайды көшірген кез келген адамға көруге рұқсат етуі мүмкін.
+Жазба дайын болғанда сыныпқа хабарлаңыз. Бұл хабарландыру әр сабаққа ең көбі бір рет жіберіледі.
+Осы жазбаны тіркеу
+Сілтемені алып тастау сабақ бетінен көруді тоқтатады. Сабақ қалады және жазбаның болғаны туралы жазба сақталады.
+Бұл жазба неге алынып тасталады? Себебі сабақ жазбасында сақталады.
+Жазбаны алып тастау
+Жазба алынды. Сабақ пен оның болғаны туралы жазба қалады.
+Жазба тіркелді.
+Жазба ауыстырылды.
+Хабарлама жіберілмеді. Курсты пайдалануға құқығы бар адамдар жазбаны сабақ бетінен таба алады.
+Таңдалған уақыт белдеуінде дұрыс күн мен уақытты енгізіңіз.
+Бірден {max} минутқа дейінгі ұзақтықты таңдаңыз.
+Бұл уақыт белдеуі танылмады. Жазылуын тексеріңіз немесе басқа белдеу атауын енгізіңіз.
+{min} пен {max} таңбаның арасындағы себепті жазыңыз.
+Бас тартылған сабаққа жазба тіркеуге болмайды.
+Жазбаны сабақ аяқталғаннан кейін ғана тіркеуге болады.
+{scheme} таңбасынан басталатын және {max} таңбадан аспайтын мекенжай енгізіңіз.
+Бұл сабақта алып тастайтын жазба жоқ.
+### az
+Bu kursa yazılmış şagirdlər üçün canlı dərs planlaşdırın. Şagirdlər daxil olmamışdan əvvəl otaq aparıcısı qurulmalıdır. Şagirdlər heç vaxt qeydə alınmır. Dərsdən sonra öz yazınızı əlavə edə bilərsiniz.
+Bu kursun canlı dərslərini indi oxumaq mümkün olmadı. Heç nə dəyişmədi. Səhifəni yenidən yükləyin.
+Hansı dərslərdə yazı olduğu siyahısı indi oxunmadı. Yazı əməliyyatları gizlədildi. Yoxlamaq üçün səhifəni yenidən yükləyin.
+Otaq quraşdırması indi yoxlanıla bilmədi. Dərsi planlaşdırmaq hələ mümkündür; parametrlər yoxlanana qədər şagirdlər daxil ola bilməyə bilər.
+Canlı dərslər aktiv edilməyənə və otaq aparıcısı qurulmayana qədər şagirdlər daxil ola bilməz.
+Canlı dərs planlaşdırın
+Tarix
+Başlama vaxtı
+Müddət, dəqiqə ilə
+Yuxarıdakı vaxtın saat qurşağı
+Dərsdə nə öyrəniləcək? İstəyə bağlıdır; şagirdlər oxuya bilər.
+Tarix və vaxtı bu saat qurşağının saatında göründüyü kimi daxil edin. Yay vaxtı dəyişərkən atlanan və ya təkrarlanan vaxt planlaşdırıla bilməz.
+Otaq başlamazdan 15 dəqiqə əvvəl açılır və bitəndən 30 dəqiqə sonra bağlanır. Yalnız kursa giriş hüququ olanlar daxil ola bilər. Şagirdlər heç vaxt qeydə alınmır.
+Bu dərsi planlaşdırın
+Planlaşdırılır…
+Dərs planlaşdırıldı.
+Saxlanmış saat qurşağınız oxunmadı və ya tanınmadı. UTC dolduruldu; planlaşdırmazdan əvvəl yoxlayın.
+Qarşıdan gələn dərs yoxdur.
+Planlaşdırılıb
+Hazırda davam edir
+Bu dərs başa çatıb
+Ləğv edilmiş dərs
+Ləğvi geri qaytarmaq mümkün deyil. Əvvəlcə neçə nəfərə mesaj gedəcəyini yoxlayın, sonra şagirdlərin oxuyacağı səbəbi yazın.
+Kimə xəbər veriləcəyi yoxlanılır…
+Kimə xəbər veriləcəyi oxunmadı. Heç nə dəyişmədi. Formanı bağlayıb sonra yenidən yoxlayın.
+Yazılmış şagirdlər: {learners}. Mesaj alacaq ayrı-ayrı şəxslərin sayı: {people}.
+Mesaj həddi {cap} nəfərdir. {people} nəfərdən {willTell} nəfərə mesaj göndəriləcək; qalanlara göndərilməyəcək.
+Dərs niyə ləğv edilir? Onu gözləyənlər bu səbəbi görəcək.
+Ləğv edilir…
+Bu dərs bitib və ya artıq ləğv edilib, ona görə indi ləğv edilə bilməz.
+Göndərilən mesajlar: {notified}; gözlənilən şəxslər: {people}.
+{cap} nəfərlik mesaj həddinə çatılıb. Həddi aşanlara mesaj göndərilməyib.
+Yazı əlavə edin
+Yazını dəyişdirin
+Yazını silin
+Yazı ünvanı
+{scheme} ilə başlayan ünvan istifadə edin. Bu keçidi kimin alacağına platforma nəzarət edir, amma yazı xidməti ünvanı köçürən hər kəsə baxmağa icazə verə bilər.
+Yazı hazır olanda sinfə xəbər verin. Bu bildiriş hər dərs üçün ən çox bir dəfə göndərilir.
+Bu yazını əlavə edin
+Keçidin silinməsi dərs səhifəsindən baxmağı dayandırır. Dərs qalır və yazının mövcud olması barədə qeyd saxlanılır.
+Bu yazı niyə silinir? Səbəb dərs qeydində qalır.
+Yazını silin
+Yazı silindi. Dərs və onun mövcudluğu barədə qeyd qalır.
+Yazı əlavə edildi.
+Yazı dəyişdirildi.
+Heç bir mesaj göndərilmədi. Kursdan istifadə hüququ olanlar yazını dərs səhifəsində tapa bilər.
+Seçilmiş saat qurşağında düzgün tarix və vaxt daxil edin.
+Bir dəqiqədən {max} dəqiqəyədək müddət seçin.
+Bu saat qurşağı tanınmır. Yazılışını yoxlayın və ya başqa zona adı daxil edin.
+{min} ilə {max} simvol arasında səbəb yazın.
+Ləğv edilmiş dərsə yazı əlavə etmək olmaz.
+Yazı yalnız dərs bitdikdən sonra əlavə edilə bilər.
+{scheme} ilə başlayan və {max} simvoldan uzun olmayan ünvan daxil edin.
+Bu dərsdə silmək üçün yazı yoxdur.
+### tg
+Барои донишомӯзони дар ин курс сабтиномшуда дарси мустақимро ба нақша гиред. Пеш аз даромадани донишомӯзон мизбони ҳуҷра бояд танзим шавад. Донишомӯзон ҳеҷ гоҳ сабт карда намешаванд. Пас аз дарс метавонед сабти худро илова кунед.
+Дарсҳои мустақими ин курс ҳоло хонда нашуданд. Чизе тағйир наёфт. Саҳифаро аз нав бор кунед.
+Рӯйхати дарсҳое, ки сабт доранд, ҳоло хонда нашуд. Амалҳои сабт пинҳон шуданд. Барои санҷиш саҳифаро аз нав бор кунед.
+Танзимоти ҳуҷра ҳоло санҷида нашуд. Ҳанӯз дарсро ба нақша гирифтан мумкин аст; то санҷидани танзимот донишомӯзон шояд даромада натавонанд.
+Донишомӯзон то фаъол кардани дарсҳои мустақим ва танзим шудани мизбони ҳуҷра даромада наметавонанд.
+Дарси мустақимро ба нақша гиред
+Сана
+Вақти оғоз
+Давомнокӣ, бо дақиқа
+Минтақаи вақти соати боло
+Дарс дар бораи чӣ мешавад? Ихтиёрӣ аст; донишомӯзон онро хонда метавонанд.
+Сана ва вақтро тавре ворид кунед, ки соати ин минтақа нишон медиҳад. Вақте ки дар тағйири вақти тобистона гузаронда ё такрор мешавад, онро ба нақша гирифтан мумкин нест.
+Ҳуҷра 15 дақиқа пеш аз оғоз кушода ва 30 дақиқа пас аз анҷом баста мешавад. Танҳо шахсони дорои ҳаққи истифодаи курс даромада метавонанд. Донишомӯзон ҳеҷ гоҳ сабт карда намешаванд.
+Ин дарсро ба нақша гиред
+Ба нақша гирифта мешавад…
+Дарс ба нақша гирифта шуд.
+Минтақаи вақти захирашуда хонда ё шинохта нашуд. UTC пур карда шуд; пеш аз ба нақша гирифтан онро санҷед.
+Дарси наздик нест.
+Ба нақша гирифта шудааст
+Ҳоло идома дорад
+Ин дарс анҷом ёфт
+Дарси бекоршуда
+Бекоркунӣ баргардонда намешавад. Аввал санҷед, ки ба чанд нафар паём мерасад, сипас сабаберо нависед, ки донишомӯзон мехонанд.
+Санҷида мешавад, ки ба кӣ хабар дода мешавад…
+Хонда нашуд, ки ба кӣ хабар дода мешавад. Чизе тағйир наёфт. Ин шаклро пӯшед ва дертар дубора кӯшиш кунед.
+Донишомӯзони сабтиномшуда: {learners}. Шумораи одамони алоҳидае, ки паём мегиранд: {people}.
+Ҳадди паём {cap} нафар аст. Аз {people} нафар ба {willTell} нафар паём мерасад; ба боқимонда намерасад.
+Чаро дарс бекор мешавад? Онҳое, ки интизори он буданд, ин сабабро мебинанд.
+Бекор мешавад…
+Ин дарс анҷом ёфтааст ё аллакай бекор шудааст, бинобар ин ҳоло онро бекор кардан мумкин нест.
+Паёмҳои фиристодашуда: {notified}; одамони интизор: {people}.
+Ҳадди {cap}-нафарии паём иҷро шуд. Ба одамони аз ҳад зиёд паём фиристода нашуд.
+Илова кардани сабт
+Иваз кардани сабт
+Гирифтани сабт
+Суроғаи сабт
+Суроғаеро истифода баред, ки бо {scheme} оғоз мешавад. Платформа назорат мекунад, ки ин пайванд ба кӣ мерасад, аммо мизбони сабт метавонад ба ҳар касе, ки суроғаро нусха кардааст, иҷозати тамошо диҳад.
+Вақте сабт омода шуд, ба гурӯҳ хабар диҳед. Ин огоҳӣ барои ҳар дарс бештар аз як бор фиристода намешавад.
+Ин сабтро зам кунед
+Гирифтани пайванд тамошоро аз саҳифаи дарс бозмедорад. Дарс мемонад ва сабти мавҷудияти сабт нигоҳ дошта мешавад.
+Чаро ин сабт гирифта мешавад? Сабаб дар қайди дарс мемонад.
+Сабтро гиред
+Сабт гирифта шуд. Дарс ва қайди мавҷудияти он мемонанд.
+Сабт зам карда шуд.
+Сабт иваз карда шуд.
+Паём фиристода нашуд. Одамони дорои ҳаққи истифодаи курс сабтро дар саҳифаи дарс меёбанд.
+Дар минтақаи вақти интихобшуда сана ва вақти дурустро ворид кунед.
+Давомнокии аз як то {max} дақиқаро интихоб кунед.
+Ин минтақаи вақт шинохта нашуд. Имлоро санҷед ё номи минтақаи дигарро ворид кунед.
+Сабаби аз {min} то {max} аломатро нависед.
+Ба дарси бекоршуда сабт зам кардан мумкин нест.
+Сабтро танҳо пас аз анҷоми дарс зам кардан мумкин аст.
+Суроғаеро ворид кунед, ки бо {scheme} оғоз шуда, аз {max} аломат зиёд набошад.
+Дар ин дарс сабте барои гирифтан нест.
+### ky
+Бул курска катталган окуучулар үчүн түз сабакты пландаңыз. Окуучулар кире электе бөлмөнүн ээси жөндөлүшү керек. Окуучулар эч качан жазылбайт. Сабактан кийин өзүңүздүн жазууңузду кошо аласыз.
+Бул курстун түз сабактарын азыр окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Баракты кайра жүктөңүз.
+Жазуусу бар сабактардын тизмеси азыр окулган жок. Жазууга байланыштуу аракеттер жашырылды. Текшерүү үчүн баракты кайра жүктөңүз.
+Бөлмөнүн жөндөөлөрүн азыр текшерүү мүмкүн болгон жок. Сабакты пландаса болот; жөндөөлөр текшерилгенче окуучулар кире албай калышы мүмкүн.
+Түз сабактар күйгүзүлүп, бөлмөнүн ээси жөндөлмөйүнчө окуучулар кире албайт.
+Түз сабакты пландаңыз
+Күнү
+Башталуу убактысы
+Узактыгы, мүнөт менен
+Жогорудагы убакыттын убакыт алкагы
+Сабакта эмне өтүлөт? Милдеттүү эмес; окуучулар окуй алышат.
+Күн менен убакытты ушул убакыт алкагынын сааты көрсөткөндөй киргизиңиз. Жайкы убакыт өзгөргөндө өткөрүлүп кеткен же кайталанган убакытты пландаштырууга болбойт.
+Бөлмө башталышка 15 мүнөт калганда ачылып, аяктагандан 30 мүнөт кийин жабылат. Курска кирүүгө укугу бар адамдар гана кире алат. Окуучулар эч качан жазылбайт.
+Бул сабакты пландаңыз
+Пландаштырылууда…
+Сабак пландаштырылды.
+Сакталган убакыт алкагы окулган жок же таанылган жок. UTC толтурулду; пландаардан мурун текшериңиз.
+Азырынча алдыдагы сабактар жок.
+Пландалды
+Азыр жүрүп жатат
+Бул сабак аяктады
+Жокко чыгарылган сабак
+Жокко чыгарууну кайтарууга болбойт. Алгач канча адамга билдирүү барарын текшерип, анан окуучулар окуй турган себепти жазыңыз.
+Кимге билдирүү жөнөтүлөрү текшерилүүдө…
+Кимге билдирүү жөнөтүлөрүн окуу мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Форманы жаап, кийин кайра аракет кылыңыз.
+Катталган окуучулар: {learners}. Билдирүү ала турган өзүнчө адамдардын саны: {people}.
+Билдирүү чеги {cap} адам. {people} адамдын {willTell} адамы билдирүү алат; калгандары албайт.
+Сабак эмне үчүн жокко чыгарылууда? Аны күткөн адамдар бул себепти көрөт.
+Жокко чыгарылууда…
+Бул сабак аяктаган же мурда эле жокко чыгарылган, ошондуктан азыр жокко чыгарууга болбойт.
+Жөнөтүлгөн билдирүүлөр: {notified}; күтүлгөн адамдар: {people}.
+{cap} адамдык билдирүү чегине жетти. Чектен ашкан адамдарга билдирүү жөнөтүлгөн жок.
+Жазуу кошуу
+Жазууну алмаштыруу
+Жазууну алып салуу
+Жазуунун дареги
+{scheme} менен башталган даректи колдонуңуз. Бул шилтемени ким аларын платформа көзөмөлдөйт, бирок жазуу кызматы көчүрүлгөн дареги бар ар кимге көрүүгө уруксат бериши мүмкүн.
+Жазуу даяр болгондо класска кабарлаңыз. Бул билдирүү ар бир сабакка эң көп бир жолу жөнөтүлөт.
+Бул жазууну тиркөө
+Шилтемени алып салуу сабак барагы аркылуу көрүүнү токтотот. Сабак калат жана жазуу болгондугу тууралуу белги сакталат.
+Бул жазуу эмне үчүн алынууда? Себеби сабактын жазмасында калат.
+Жазууну алып салуу
+Жазуу алынды. Сабак жана анын болгондугу тууралуу белги калды.
+Жазуу тиркелди.
+Жазуу алмаштырылды.
+Билдирүү жөнөтүлгөн жок. Курска кирүүгө укугу бар адамдар жазууну сабак барагынан таба алат.
+Тандалган убакыт алкагында туура күн менен убакытты киргизиңиз.
+Бирден {max} мүнөткө чейинки узактыкты тандаңыз.
+Бул убакыт алкагы таанылган жок. Жазылышын текшериңиз же башка алкактын атын киргизиңиз.
+{min} менен {max} тамганын арасындагы себепти жазыңыз.
+Жокко чыгарылган сабакка жазуу тиркөөгө болбойт.
+Жазууну сабак аяктагандан кийин гана тиркөөгө болот.
+{scheme} менен башталган жана {max} тамгадан ашпаган даректи киргизиңиз.
+Бул сабакта алып салчу жазуу жок.
+### tk
+Bu kursa ýazylan okuwçylar üçin göni sapagy meýilleşdiriň. Okuwçylar girmezden öň otagyň eýesi sazlanmalydyr. Okuwçylar hiç haçan ýazga alynmaýar. Sapakdan soň öz ýazgyňyzy goşup bilersiňiz.
+Bu kursuň göni sapaklaryny häzir okap bolmady. Hiç zat üýtgemedi. Sahypany täzeden ýükläň.
+Ýazgysy bolan sapaklaryň sanawy häzir okalmady. Ýazgy hereketleri gizlendi. Barlaşdyrmak üçin sahypany täzeden ýükläň.
+Otag sazlamalary häzir barlanyp bilinmedi. Sapagy meýilleşdirmek bolýar; sazlamalar barlanýança okuwçylar girip bilmezligi mümkin.
+Göni sapaklar açylýança we otag eýesi sazlanýança okuwçylar girip bilmeýär.
+Göni sapagy meýilleşdiriň
+Sene
+Başlaýan wagty
+Dowamlylygy, minutda
+Ýokardaky wagtyň wagt zolagy
+Sapakda näme öwrediler? Hökmany däl; okuwçylar okap biler.
+Senäni we wagty şu wagt zolagynyň sagadynda nähili görünýän bolsa, şonuň ýaly giriziň. Tomus wagty üýtgände taşlanan ýa-da gaýtalanan wagty meýilleşdirip bolmaýar.
+Otag başlanmazdan 15 minut öň açylýar we tamamlanandan 30 minut soň ýapylýar. Diňe kursa girmäge hukugy bolanlar girip bilýär. Okuwçylar hiç haçan ýazga alynmaýar.
+Bu sapagy meýilleşdiriň
+Meýilleşdirilýär…
+Sapak meýilleşdirildi.
+Ýatda saklanan wagt zolagyňyz okalmady ýa-da tanalmady. UTC dolduryldy; meýilleşdirmezden öň barlaň.
+Ýakyn wagtda sapak ýok.
+Meýilleşdirilen
+Häzir dowam edýär
+Bu sapak tamamlandy
+Ýatyrylan sapak
+Ýatyrmagy yzyna alyp bolmaýar. Ilki näçe adama habar iberiljekdigini barlaň, soň okuwçylaryň okajak sebäbini ýazyň.
+Kime habar beriljekdigi barlanýar…
+Kime habar beriljekdigi okalmady. Hiç zat üýtgemedi. Formany ýapyň we soňrak gaýtadan synanyşyň.
+Ýazylan okuwçylar: {learners}. Habar aljak aýratyn adamlaryň sany: {people}.
+Habar çägi {cap} adam. {people} adamdan {willTell} adama habar iberiler; galanlara iberilmez.
+Sapak näme üçin ýatyrylýar? Oňa garaşan adamlar bu sebäbi görer.
+Ýatyrylýar…
+Bu sapak tamamlandy ýa-da eýýäm ýatyryldy, şonuň üçin indi ýatyryp bolmaýar.
+Iberilen habarlar: {notified}; garaşylan adamlar: {people}.
+{cap} adamlyk habar çägine ýetildi. Çäkden geçenlere habar iberilmedi.
+Ýazgy goş
+Ýazgyny çalyş
+Ýazgyny aýyr
+Ýazgynyň salgysy
+{scheme} bilen başlanýan salgyny ulanyň. Bu baglanyşygy kimiň aljakdygyny platforma dolandyrýar, emma ýazgy hyzmaty salgyny göçüren islendik adama görmäge rugsat berip biler.
+Ýazgy taýýar bolanda synpa habar beriň. Bu bildiriş her sapak üçin iň köp bir gezek iberilýär.
+Bu ýazgyny goş
+Baglanyşygy aýyrmak sapak sahypasyndan görmegi bes etdirýär. Sapak galýar we ýazgynyň bolandygy baradaky ýazgy saklanýar.
+Bu ýazgy näme üçin aýrylýar? Sebäp sapagyň ýazgysynda galýar.
+Ýazgyny aýyr
+Ýazgy aýryldy. Sapak we onuň bolandygy baradaky ýazgy galdy.
+Ýazgy goşuldy.
+Ýazgy çalşyldy.
+Habar iberilmedi. Kursa girmäge hukugy bolan adamlar ýazgyny sapak sahypasynda tapyp biler.
+Saýlanan wagt zolagynda dogry senäni we wagty giriziň.
+Birden {max} minuta çenli dowamlylygy saýlaň.
+Bu wagt zolagy tanalmaýar. Ýazylyşyny barlaň ýa-da başga zolagyň adyny giriziň.
+{min} bilen {max} nyşanyň arasynda sebäp ýazyň.
+Ýatyrylan sapaga ýazgy goşup bolmaýar.
+Ýazgy diňe sapak tamamlanandan soň goşulyp bilner.
+{scheme} bilen başlanýan we {max} nyşandan uzyn bolmadyk salgy giriziň.
+Bu sapakda aýyrmaga ýazgy ýok.
+### ta
+இந்தப் பாடநெறியில் பதிவு செய்த கற்பவர்களுக்கு நேரலை வகுப்பைத் திட்டமிடுங்கள். கற்பவர்கள் உள்ளே செல்லும் முன் அறை நடத்துநரை அமைக்க வேண்டும். கற்பவர்கள் ஒருபோதும் பதிவு செய்யப்படுவதில்லை. வகுப்புக்குப் பிறகு உங்களுடைய பதிவைச் சேர்க்கலாம்.
+இந்தப் பாடநெறியின் நேரலை வகுப்புகளை இப்போது படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+பதிவு உள்ள வகுப்புகளின் பட்டியலை இப்போது படிக்க முடியவில்லை. பதிவு செயல்கள் மறைக்கப்பட்டுள்ளன. சரிபார்க்கப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+அறை அமைப்பை இப்போது சரிபார்க்க முடியவில்லை. வகுப்பைத் திட்டமிடலாம்; அமைப்புகளைச் சரிபார்க்கும் வரை கற்பவர்கள் உள்ளே செல்ல முடியாமல் இருக்கலாம்.
+நேரலை வகுப்புகள் இயக்கப்பட்டு அறை நடத்துநர் அமைக்கப்படும் வரை கற்பவர்கள் உள்ளே செல்ல முடியாது.
+நேரலை வகுப்பைத் திட்டமிடுங்கள்
+தேதி
+தொடங்கும் நேரம்
+நீளம், நிமிடங்களில்
+மேலே உள்ள நேரத்திற்கான நேர மண்டலம்
+வகுப்பில் என்ன கற்பிக்கப்படும்? விருப்பமானது; கற்பவர்கள் இதைப் படிக்கலாம்.
+இந்த நேர மண்டலத்தின் கடிகாரத்தில் தெரியும் தேதியையும் நேரத்தையும் உள்ளிடுங்கள். பகலொளி சேமிப்பு நேரம் மாறும்போது தவிர்க்கப்படும் அல்லது மீண்டும் வரும் நேரத்தைத் திட்டமிட முடியாது.
+தொடங்குவதற்கு 15 நிமிடங்களுக்கு முன் அறை திறக்கும்; முடிந்த 30 நிமிடங்களுக்குப் பிறகு மூடப்படும். பாடநெறியைப் பயன்படுத்த உரிமையுள்ளவர்கள் மட்டுமே உள்ளே செல்லலாம். கற்பவர்கள் ஒருபோதும் பதிவு செய்யப்படுவதில்லை.
+இந்த வகுப்பைத் திட்டமிடு
+திட்டமிடப்படுகிறது…
+வகுப்பு திட்டமிடப்பட்டது.
+சேமித்த நேர மண்டலத்தைப் படிக்கவோ அடையாளம் காணவோ முடியவில்லை. UTC நிரப்பப்பட்டது; திட்டமிடும் முன் சரிபார்க்கவும்.
+வரவிருக்கும் வகுப்புகள் இல்லை.
+திட்டமிடப்பட்டது
+இப்போது நடைபெறுகிறது
+இந்த வகுப்பு முடிந்தது
+ரத்து செய்யப்பட்ட வகுப்பு
+ரத்துசெய்ததை மாற்ற முடியாது. முதலில் எத்தனை பேருக்கு செய்தி அனுப்பப்படும் என்பதைச் சரிபார்த்து, கற்பவர்கள் படிக்கும் காரணத்தை எழுதுங்கள்.
+யாருக்குச் சொல்லப்படும் என்று சரிபார்க்கப்படுகிறது…
+யாருக்குச் சொல்லப்படும் என்பதைப் படிக்க முடியவில்லை. எதுவும் மாற்றப்படவில்லை. படிவத்தை மூடி பின்னர் மீண்டும் முயலுங்கள்.
+பதிவு செய்த கற்பவர்கள்: {learners}. செய்தி பெறும் தனித்தனி நபர்கள்: {people}.
+செய்தி வரம்பு {cap} பேர். {people} பேரில் {willTell} பேருக்கு செய்தி அனுப்பப்படும்; மற்றவர்களுக்கு அனுப்பப்படாது.
+வகுப்பு ஏன் ரத்து செய்யப்படுகிறது? இதை எதிர்பார்த்தவர்கள் இந்தக் காரணத்தைப் பார்ப்பார்கள்.
+ரத்து செய்யப்படுகிறது…
+இந்த வகுப்பு முடிந்துவிட்டது அல்லது ஏற்கெனவே ரத்து செய்யப்பட்டது; இப்போது இதை ரத்து செய்ய முடியாது.
+அனுப்பிய செய்திகள்: {notified}; எதிர்பார்க்கப்பட்டவர்கள்: {people}.
+{cap} பேர் செய்தி வரம்பு எட்டப்பட்டது. வரம்பை மீறியவர்களுக்கு செய்தி அனுப்பப்படவில்லை.
+பதிவைச் சேர்
+பதிவை மாற்று
+பதிவை அகற்று
+பதிவு முகவரி
+{scheme} என்று தொடங்கும் முகவரியைப் பயன்படுத்துங்கள். இந்த இணைப்பை யார் பெறுவார்கள் என்பதைத் தளம் கட்டுப்படுத்தும்; ஆனால் பதிவு வழங்குநர் முகவரியை நகலெடுத்த எவரையும் பார்க்க அனுமதிக்கலாம்.
+பதிவு தயாரானதும் வகுப்புக்குத் தெரிவிக்கவும். இந்த அறிவிப்பு ஒவ்வொரு வகுப்புக்கும் அதிகபட்சம் ஒருமுறை அனுப்பப்படும்.
+இந்தப் பதிவை இணை
+இணைப்பை அகற்றினால் வகுப்புப் பக்கத்தின் வழியாகப் பார்க்க முடியாது. வகுப்பு இருக்கும்; பதிவு இருந்ததற்கான பதிவும் காக்கப்படும்.
+இந்தப் பதிவு ஏன் அகற்றப்படுகிறது? காரணம் வகுப்புப் பதிவில் இருக்கும்.
+பதிவை அகற்று
+பதிவு அகற்றப்பட்டது. வகுப்பும் பதிவு இருந்ததற்கான குறிப்பும் இருக்கும்.
+பதிவு இணைக்கப்பட்டது.
+பதிவு மாற்றப்பட்டது.
+செய்தி எதுவும் அனுப்பப்படவில்லை. பாடநெறியைப் பயன்படுத்த உரிமையுள்ளவர்கள் வகுப்புப் பக்கத்தில் பதிவைக் காணலாம்.
+தேர்ந்தெடுத்த நேர மண்டலத்தில் சரியான தேதியையும் நேரத்தையும் உள்ளிடுங்கள்.
+ஒன்று முதல் {max} நிமிடங்கள் வரையிலான நீளத்தைத் தேர்ந்தெடுங்கள்.
+இந்த நேர மண்டலத்தை அடையாளம் காண முடியவில்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும் அல்லது வேறு மண்டலப் பெயரை உள்ளிடவும்.
+{min} முதல் {max} எழுத்துகளுக்குள் காரணம் எழுதுங்கள்.
+ரத்து செய்யப்பட்ட வகுப்பில் பதிவை இணைக்க முடியாது.
+வகுப்பு முடிந்த பிறகே பதிவை இணைக்கலாம்.
+{scheme} என்று தொடங்கி {max} எழுத்துகளுக்கு மிகாமல் உள்ள முகவரியை உள்ளிடுங்கள்.
+இந்த வகுப்பில் அகற்றுவதற்குப் பதிவு இல்லை.
+### ne
+यो पाठ्यक्रममा भर्ना भएका सिक्नेहरूका लागि प्रत्यक्ष कक्षा तय गर्नुहोस्। सिक्नेहरू भित्र पस्नुअघि कोठाको सञ्चालक मिलाइएको हुनुपर्छ। सिक्नेहरूलाई कहिल्यै रेकर्ड गरिँदैन। कक्षापछि तपाईं आफ्नै रेकर्डिङ थप्न सक्नुहुन्छ।
+यो पाठ्यक्रमका प्रत्यक्ष कक्षाहरू अहिले पढ्न सकिएन। केही फेरिएन। पृष्ठ फेरि लोड गर्नुहोस्।
+रेकर्डिङ भएका कक्षाहरूको सूची अहिले पढ्न सकिएन। रेकर्डिङका काम लुकाइएका छन्। जाँच्न पृष्ठ फेरि लोड गर्नुहोस्।
+कोठाको सेटअप अहिले जाँच्न सकिएन। कक्षा तय गर्न अझै सकिन्छ; सेटिङ जाँचिएसम्म सिक्नेहरू भित्र पस्न नसक्न सक्छन्।
+प्रत्यक्ष कक्षा चालु गरेर कोठाको सञ्चालक नमिलाएसम्म सिक्नेहरू भित्र पस्न सक्दैनन्।
+प्रत्यक्ष कक्षा तय गर्नुहोस्
+मिति
+सुरु हुने समय
+अवधि, मिनेटमा
+माथिको समयको समय क्षेत्र
+कक्षामा के पढाइनेछ? वैकल्पिक; सिक्नेहरूले पढ्न सक्छन्।
+यो समय क्षेत्रको घडीमा देखिएअनुसार मिति र समय लेख्नुहोस्। गर्मीयामको समय फेरिँदा छुट्ने वा दोहोरिने समय तय गर्न सकिँदैन।
+कोठा सुरु हुनुभन्दा १५ मिनेटअघि खुल्छ र सकिएको ३० मिनेटपछि बन्द हुन्छ। पाठ्यक्रम चलाउने अधिकार भएका मानिस मात्र भित्र पस्न सक्छन्। सिक्नेहरूलाई कहिल्यै रेकर्ड गरिँदैन।
+यो कक्षा तय गर्नुहोस्
+तय गरिँदै छ…
+कक्षा तय भयो।
+तपाईंले सुरक्षित गरेको समय क्षेत्र पढ्न वा चिन्न सकिएन। UTC भरिएको छ; तय गर्नुअघि जाँच गर्नुहोस्।
+आउँदै गरेका कक्षा छैनन्।
+तय गरिएको
+अहिले चलिरहेको
+यो कक्षा सकियो
+रद्द गरिएको कक्षा
+रद्द गरेपछि फेरि सच्याउन सकिँदैन। पहिले कति जनालाई सन्देश जानेछ जाँच्नुहोस्, त्यसपछि सिक्नेहरूले पढ्ने कारण लेख्नुहोस्।
+कसलाई खबर गरिनेछ जाँचिँदै छ…
+कसलाई खबर गरिनेछ भन्ने पढ्न सकिएन। केही फेरिएन। यो फाराम बन्द गरेर पछि फेरि प्रयास गर्नुहोस्।
+भर्ना भएका सिक्नेहरू: {learners}। सन्देश पाउने फरक मानिसको सङ्ख्या: {people}।
+सन्देशको सीमा {cap} जना हो। {people} मध्ये {willTell} जनालाई सन्देश जानेछ; बाँकीलाई जानेछैन।
+कक्षा किन रद्द हुँदैछ? यसको प्रतीक्षा गरिरहेकाहरूले यो कारण देख्नेछन्।
+रद्द गरिँदै छ…
+यो कक्षा सकिएको वा पहिल्यै रद्द गरिएको छ, त्यसैले अहिले रद्द गर्न सकिँदैन।
+पठाइएका सन्देश: {notified}; अपेक्षित मानिस: {people}।
+{cap} जनाको सन्देश सीमा पुगेको छ। सीमाभन्दा बढी मानिसलाई सन्देश पठाइएन।
+रेकर्डिङ थप्नुहोस्
+रेकर्डिङ बदल्नुहोस्
+रेकर्डिङ हटाउनुहोस्
+रेकर्डिङको ठेगाना
+{scheme} बाट सुरु हुने ठेगाना प्रयोग गर्नुहोस्। यो लिङ्क कसले पाउँछ भन्ने मञ्चले नियन्त्रण गर्छ, तर रेकर्डिङ सेवा ठेगाना प्रतिलिपि गर्ने जोसुकैलाई हेर्न दिन सक्छ।
+रेकर्डिङ तयार हुँदा कक्षालाई खबर गर्नुहोस्। यो सूचना प्रत्येक कक्षाका लागि बढीमा एकपटक पठाइन्छ।
+यो रेकर्डिङ जोड्नुहोस्
+लिङ्क हटाउँदा कक्षा-पृष्ठबाट हेर्न रोकिन्छ। कक्षा रहन्छ र रेकर्डिङ भएको थियो भन्ने अभिलेख पनि राखिन्छ।
+यो रेकर्डिङ किन हटाइँदैछ? कारण कक्षाको अभिलेखमा रहन्छ।
+रेकर्डिङ हटाउनुहोस्
+रेकर्डिङ हटाइयो। कक्षा र रेकर्डिङ भएको अभिलेख रहन्छ।
+रेकर्डिङ जोडियो।
+रेकर्डिङ फेरियो।
+कुनै सन्देश पठाइएन। पाठ्यक्रम प्रयोग गर्ने अधिकार भएका मानिसले कक्षा-पृष्ठमा रेकर्डिङ पाउन सक्छन्।
+छानिएको समय क्षेत्रमा सही मिति र समय लेख्नुहोस्।
+एकदेखि {max} मिनेटसम्मको अवधि छान्नुहोस्।
+यो समय क्षेत्र चिनिएन। हिज्जे जाँच्नुहोस् वा अर्को क्षेत्रको नाम लेख्नुहोस्।
+{min} देखि {max} अक्षरको कारण लेख्नुहोस्।
+रद्द गरिएको कक्षामा रेकर्डिङ जोड्न सकिँदैन।
+कक्षा सकिएपछि मात्र रेकर्डिङ जोड्न सकिन्छ।
+{scheme} बाट सुरु हुने र {max} अक्षरभन्दा लामो नहुने ठेगाना लेख्नुहोस्।
+त्यो कक्षामा हटाउनका लागि रेकर्डिङ छैन।

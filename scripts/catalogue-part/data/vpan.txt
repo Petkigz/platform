@@ -1,0 +1,2754 @@
+### ar
+ما تحتاج إليه هذه النسخة قبل أن تُنشر
+المفتوحة: {count}
+لا شيء مفتوح
+النشر يحتاج إلى موافقة علمية في كل حال، وذلك هو الإعداد {setting}. أما المتطلب هنا فأشد وأخص: هذه النسخة تدرّس مادة، فلا بد أن تأتي الموافقة ممن يحق له مراجعة تلك المادة، ومن لا يحق له ذلك لا يمكن حتى إسنادها إليه.
+تعذّر الآن إعادة عدّ الموافقات، فقد يكون ما يظهر أدناه متأخرًا قليلًا.
+متطلبات مراجعة ما زالت مفتوحة: {count}.
+منها ما ليس له مراجع يحق له مراجعة مادته: {count}. متطلب كهذا لا يستطيع أحد إغلاقه: فإما أن يُعفى منه كتابةً، وإما أن يُمنح أحدهم حق مراجعة المادة.
+موافقات على هذه النسخة نُحّيت لأن المراجع الذي أعطاها أُوقف: {count}. ما نُحّي لا يُحسب للنشر، ويبقى منحّى ولو أُعيد المراجع: تحتاج النسخة إلى مراجعة جديدة من مراجع آخر.
+لا يُطلب من هذه النسخة شيء سوى الموافقة التي تحتاج إليها كل نسخة.
+كتابة المتطلب هي ما يجعل للمادة أثرًا.
+مادة
+تقنية
+علمية
+الموافقات لم تُعدّ
+الموافقات: {have} من {need}
+لا مراجع يحق له مراجعة هذا
+مراجعون يستطيعون إغلاقه: {count}
+أعفى منه {name}
+أعفى منه طاقم الحوكمة
+ينتظر الموافقات
+مستوفى
+معفى منه
+إعفاء
+الإعفاء يتيح نشر هذه النسخة بلا المراجعة التي طُلبت. يُحفظ السبب مقرونًا باسمك.
+لماذا لا حاجة إلى هذه المراجعة
+سبب الإعفاء
+الإعفاء منه كتابةً
+إلغاء
+جارٍ العمل…
+إعادة عدّ الموافقات
+الموافقة تغلق متطلبها عند تسجيلها. وإعادة العدّ للترتيب المعاكس: متطلب كُتب بعد وصول الموافقات، أو مراجع مُنح حق مراجعة المادة بعد ذلك.
+طلب مراجعة مادة
+المادة التي تحتاج إلى مراجعة
+نوع المراجعة
+الموافقات المطلوبة
+تدوينه
+رفع عدد الموافقات يعيد فتح متطلب كان مستوفى، لأن الحالة تتبع الموافقات والعدد. أما خفضه فلا يعيد فتح شيء.
+دُوِّن. يبقى مفتوحًا حتى يُسجَّل ما يكفي من الموافقات.
+دُوِّن. الموافقات التي يحتاج إليها مسجلة من قبل، فهو مستوفى.
+دُوِّن. كان هذا المتطلب مستوفى أو معفى منه، وقد فُتح من جديد حتى تكتمل الموافقات.
+أُعفي منه، مع سببك واسمك.
+هذا المتطلب معفى منه من قبل. لم يتغير شيء.
+أُعيد العدّ. ما استوفاه هذا العدّ: {met}. ما زال مفتوحًا: {open}.
+سُجِّل.
+سجّل الدخول من جديد أولًا.
+ليس هذا قرارك. لم يتغير شيء.
+هذا المتطلب أُعفي منه، ولا يعيد فتحه إلا طاقم الحوكمة. لم يتغير شيء.
+اختر المادة التي تحتاج إلى مراجعة.
+اطلب عددًا صحيحًا من الموافقات، من {min} إلى {max}.
+هذه المادة لم تعد مستعملة. حمّل الصفحة من جديد واختر غيرها.
+هذه النسخة أو هذا المتطلب لم يعد موجودًا. حمّل الصفحة من جديد.
+اكتب السبب في ما لا يزيد على {max} حرف.
+اكتب الدليل في ما لا يزيد على {max} حرف.
+اكتب ما تغيّر في ما لا يزيد على {max} حرف.
+لم يُسجَّل ذلك. لم يتغيّر شيء.
+لا أحد يستطيع أن يقول هل سُجِّل ذلك. حمّل الصفحة من جديد وانظر قبل أن تفعله مرة ثانية.
+الفحوص على هذه النسخة
+الفحوص الناجحة: {passed} من {all}
+لم يُفحص شيء بعد.
+الوسائط تعمل
+الترجمة النصية موجودة
+الروابط تعمل
+البيانات الوصفية مكتملة
+إجابات الاختبارات مصحَّحة
+يمكن استعمالها بلا بصر أو سمع
+شيء آخر
+نجح
+أخفق
+الفحص الذي أخفق لا يمنع نشر هذه النسخة وليس مراجعة. هو ما يقرؤه المراجع قبل أن يقرر، وهو السجل بأن أحدًا نظر.
+تسجيل فحص
+أي فحص
+هل نجح
+ما الذي نظرت فيه، وما الذي رأيته (اختياري)
+دليل الفحص
+تسجيل الفحص
+كل الفحوص، ومنها ما حلّ محله فحص لاحق: {count}
+ما الذي تغيّر في هذه النسخة
+لا تصنيف بعد.
+قل ما الذي تغيّر وهل يحتاج إلى مراجعة جديدة: هذا أول ما يقرؤه المراجع التالي.
+إملاء وأخطاء طباعية
+استبدال وسائط
+تغيّر البنية
+تغيير يسير في المحتوى
+تغيير في المضمون الشرعي
+تغيّر المصادر
+خطر منخفض
+خطر متوسط
+خطر مرتفع
+خطر حرج
+يحتاج إلى مراجعة جديدة
+لا يحتاج إلى مراجعة جديدة
+تصنيف ما تغيّر
+أي نوع من التغيير
+ما مدى الخطر
+النسخة التي جاءت منها هذه
+ليست منسوخة من نسخة أخرى
+الإصدار {number}
+التغيير في المضمون الشرعي أو تغيّر المصادر لا يكون خطره منخفضًا أبدًا ويحتاج دائمًا إلى مراجعة جديدة، ولذلك ضُبط هذان الحقلان وأُقفلا.
+ما الذي تغيّر، بكلماتك
+لماذا صُنّف هكذا
+تسجيل التصنيف
+### ur
+شائع ہونے سے پہلے اس نسخے کو کیا درکار ہے
+کھلے ہوئے: {count}
+کچھ کھلا نہیں
+اشاعت کے لیے ہر حال میں ایک علمی منظوری درکار ہے، اور وہ ترتیب {setting} ہے۔ یہاں کا تقاضا اس سے سخت اور خاص ہے: یہ نسخہ ایک مضمون پڑھاتا ہے، اس لیے منظوری اسی کی طرف سے آنی چاہیے جسے اس مضمون کے جائزے کا اختیار ہو، اور جسے اختیار نہ ہو اسے یہ نسخہ سونپا بھی نہیں جا سکتا۔
+منظوریاں ابھی دوبارہ نہیں گنی جا سکیں، اس لیے نیچے جو دکھایا گیا ہے وہ ذرا پرانا ہو سکتا ہے۔
+جائزے کے تقاضے جو ابھی کھلے ہیں: {count}۔
+ان میں سے جن کے مضمون کے جائزے کا اختیار کسی کے پاس نہیں: {count}۔ ایسا تقاضا کوئی بند نہیں کر سکتا: یا تو اسے تحریری طور پر معاف کیا جائے، یا کسی کو اس مضمون کا اختیار دیا جائے۔
+اس نسخے کی منظوریاں جو الگ رکھی گئیں کیونکہ انہیں دینے والا جائزہ لینے والا معطل ہوا: {count}۔ جو الگ رکھا گیا وہ اشاعت کے لیے شمار نہیں ہوتا، اور جائزہ لینے والے کی بحالی پر بھی الگ ہی رہتا ہے: نسخے کو کسی دوسرے جائزہ لینے والے سے نیا جائزہ درکار ہے۔
+اس نسخے سے اس منظوری کے سوا کچھ درکار نہیں جو ہر نسخے کو چاہیے۔
+تقاضا لکھ دینے ہی سے مضمون کی اہمیت بنتی ہے۔
+ایک مضمون
+تکنیکی
+علمی
+منظوریاں گنی نہیں گئیں
+منظوریاں: {need} میں سے {have}
+اس کے جائزے کا اختیار کسی کے پاس نہیں
+جائزہ لینے والے جو اسے بند کر سکتے ہیں: {count}
+{name} نے معاف کیا
+گورننس کے عملے نے معاف کیا
+منظوریوں کا انتظار ہے
+پورا ہوا
+معاف کیا گیا
+معاف کریں
+معاف کرنے سے یہ نسخہ اس جائزے کے بغیر شائع ہو سکتا ہے جو مانگا گیا تھا۔ وجہ آپ کے نام کے ساتھ محفوظ کی جاتی ہے۔
+اس جائزے کی ضرورت کیوں نہیں
+معافی کی وجہ
+تحریری طور پر معاف کریں
+منسوخ
+کام جاری ہے…
+منظوریاں دوبارہ گنیں
+منظوری درج ہوتے ہی اپنا تقاضا بند کر دیتی ہے۔ دوبارہ گنتی الٹی ترتیب کے لیے ہے: وہ تقاضا جو منظوریاں آنے کے بعد لکھا گیا، یا وہ جائزہ لینے والا جسے مضمون کا اختیار بعد میں ملا۔
+کسی مضمون کا جائزہ لازم کریں
+وہ مضمون جس کا جائزہ درکار ہے
+جائزے کی قسم
+درکار منظوریاں
+لکھ دیں
+منظوریوں کی تعداد بڑھانے سے وہ تقاضا دوبارہ کھل جاتا ہے جو پورا ہو چکا تھا، کیونکہ حالت منظوریوں اور تعداد کے تابع ہے۔ تعداد گھٹانے سے کچھ دوبارہ نہیں کھلتا۔
+لکھ دیا گیا۔ جب تک کافی منظوریاں درج نہ ہوں یہ کھلا رہے گا۔
+لکھ دیا گیا۔ اسے جو منظوریاں درکار تھیں وہ پہلے سے درج ہیں، اس لیے یہ پورا ہے۔
+لکھ دیا گیا۔ یہ تقاضا پورا یا معاف ہو چکا تھا، اور کافی منظوریاں ہونے تک دوبارہ کھلا ہے۔
+معاف کیا گیا، آپ کی وجہ اور آپ کے نام کے ساتھ۔
+یہ تقاضا پہلے ہی معاف ہو چکا تھا۔ کچھ نہیں بدلا۔
+دوبارہ گنا گیا۔ اس گنتی سے پورے ہوئے: {met}۔ ابھی کھلے ہیں: {open}۔
+درج ہو گیا۔
+پہلے دوبارہ سائن ان کریں۔
+اس کا فیصلہ آپ کے اختیار میں نہیں۔ کچھ نہیں بدلا۔
+یہ تقاضا معاف کیا گیا تھا، اور اسے صرف گورننس کا عملہ دوبارہ کھول سکتا ہے۔ کچھ نہیں بدلا۔
+وہ مضمون چنیں جس کا جائزہ درکار ہے۔
+منظوریوں کی پوری تعداد مانگیں، {min} سے {max} تک۔
+یہ مضمون اب استعمال میں نہیں۔ صفحہ دوبارہ کھولیں اور کوئی اور چنیں۔
+یہ نسخہ یا تقاضا اب موجود نہیں۔ صفحہ دوبارہ کھولیں۔
+وجہ لکھیں، زیادہ سے زیادہ {max} حروف میں۔
+ثبوت زیادہ سے زیادہ {max} حروف میں لکھیں۔
+جو بدلا وہ زیادہ سے زیادہ {max} حروف میں لکھیں۔
+یہ درج نہیں ہوا۔ کچھ نہیں بدلا۔
+کوئی نہیں کہہ سکتا کہ یہ درج ہوا یا نہیں۔ صفحہ دوبارہ کھولیں اور دوسری بار کرنے سے پہلے دیکھ لیں۔
+اس نسخے کی جانچیں
+کامیاب جانچیں: {all} میں سے {passed}
+ابھی کچھ نہیں جانچا گیا۔
+میڈیا چلتا ہے
+کیپشن موجود ہیں
+لنک کھلتے ہیں
+میٹا ڈیٹا مکمل ہے
+کوئز کے جوابات جانچے جاتے ہیں
+بینائی یا سماعت کے بغیر استعمال ہو سکتا ہے
+کچھ اور
+کامیاب
+ناکام
+ناکام جانچ اس نسخے کی اشاعت نہیں روکتی اور نہ ہی جائزہ ہے۔ یہ وہ ہے جو جائزہ لینے والا فیصلے سے پہلے پڑھتا ہے، اور اس بات کا ریکارڈ کہ کسی نے دیکھا۔
+جانچ درج کریں
+کون سی جانچ
+کیا یہ کامیاب رہی
+آپ نے کیا دیکھا، اور کیا پایا (اختیاری)
+جانچ کا ثبوت
+جانچ درج کریں
+تمام جانچیں، ان سمیت جن کی جگہ بعد کی جانچ نے لی: {count}
+اس نسخے میں کیا بدلا
+ابھی کوئی درجہ بندی نہیں۔
+بتائیں کیا بدلا اور کیا اسے نیا جائزہ درکار ہے: اگلا جائزہ لینے والا سب سے پہلے یہی پڑھتا ہے۔
+املا اور ٹائپنگ کی غلطیاں
+میڈیا بدلا گیا
+ڈھانچہ بدلا
+مواد میں معمولی تبدیلی
+دینی مواد میں تبدیلی
+ماخذ بدلے
+کم خطرہ
+درمیانہ خطرہ
+زیادہ خطرہ
+سنگین خطرہ
+نیا جائزہ درکار ہے
+نیا جائزہ درکار نہیں
+جو بدلا اس کی درجہ بندی کریں
+کس قسم کی تبدیلی
+کتنا خطرہ
+وہ نسخہ جس سے یہ بنا
+کسی دوسرے نسخے سے نقل نہیں کیا گیا
+ورژن {number}
+دینی مواد میں تبدیلی یا ماخذ کی تبدیلی کبھی کم خطرے والی نہیں ہوتی اور اسے ہمیشہ نیا جائزہ درکار ہوتا ہے، اس لیے یہ دونوں خانے طے اور مقفل ہیں۔
+کیا بدلا، اپنے الفاظ میں
+اس کی یہ درجہ بندی کیوں ہے
+درجہ بندی درج کریں
+### fa
+آنچه این نسخه پیش از انتشار لازم دارد
+باز: {count}
+چیزی باز نیست
+انتشار در هر حال یک تأیید علمی می‌خواهد، و آن تنظیم {setting} است. الزام اینجا سخت‌گیرانه‌تر و مشخص‌تر است: این نسخه موضوعی را درس می‌دهد، پس تأیید باید از کسی بیاید که مجاز به بازبینی آن موضوع است، و بازبینی که مجاز نیست حتی نمی‌تواند به آن گماشته شود.
+تأییدها اکنون دوباره شمرده نشد، پس آنچه در زیر می‌بینید شاید اندکی قدیمی باشد.
+الزام‌های بازبینی که هنوز باز است: {count}.
+از میان آن‌ها، بدون بازبینی که مجاز به بازبینی موضوع باشد: {count}. چنین الزامی را هیچ‌کس نمی‌تواند ببندد: یا باید به‌صورت کتبی از آن چشم‌پوشی شود، یا به کسی اجازهٔ بازبینی آن موضوع داده شود.
+تأییدهای این نسخه که کنار گذاشته شد چون بازبینی که آن‌ها را داده بود تعلیق شد: {count}. آنچه کنار گذاشته شده برای انتشار شمرده نمی‌شود، و اگر بازبین بازگردانده شود هم کنار می‌ماند: این نسخه بازبینی تازه‌ای از بازبینی دیگر می‌خواهد.
+از این نسخه چیزی جز تأییدی که هر نسخه لازم دارد خواسته نشده است.
+نوشتن الزام است که به موضوع اهمیت می‌دهد.
+یک موضوع
+فنی
+علمی
+تأییدها شمرده نشده
+تأییدها: {have} از {need}
+هیچ بازبینی برای این مجاز نیست
+بازبین‌هایی که می‌توانند آن را ببندند: {count}
+{name} از آن چشم‌پوشی کرد
+کارکنان حاکمیت از آن چشم‌پوشی کردند
+در انتظار تأییدها
+برآورده شد
+چشم‌پوشی شد
+چشم‌پوشی
+با چشم‌پوشی، این نسخه می‌تواند بدون بازبینی‌ای که خواسته شده بود منتشر شود. دلیل همراه با نام شما نگه داشته می‌شود.
+چرا این بازبینی لازم نیست
+دلیل چشم‌پوشی
+چشم‌پوشی کتبی
+لغو
+در حال انجام…
+تأییدها را دوباره بشمارید
+هر تأیید هنگام ثبت، الزام خودش را می‌بندد. شمارش دوباره برای ترتیب وارونه است: الزامی که پس از رسیدن تأییدها نوشته شده، یا بازبینی که بعداً اجازهٔ آن موضوع را گرفته است.
+بازبینی یک موضوع را الزامی کنید
+موضوعی که باید بازبینی شود
+نوع بازبینی
+تأییدهای لازم
+بنویسید
+بالا بردن شمار تأییدها الزامی را که برآورده شده بود دوباره باز می‌کند، چون وضعیت تابع تأییدها و آن شمار است. پایین آوردنش چیزی را دوباره باز نمی‌کند.
+نوشته شد. تا وقتی تأیید کافی ثبت نشود باز می‌ماند.
+نوشته شد. تأییدهایی که لازم داشت از پیش ثبت شده، پس برآورده است.
+نوشته شد. این الزام برآورده یا از آن چشم‌پوشی شده بود، و تا رسیدن تأیید کافی دوباره باز است.
+چشم‌پوشی شد، با دلیل و نام شما.
+از این الزام پیش‌تر چشم‌پوشی شده بود. چیزی تغییر نکرد.
+دوباره شمرده شد. با این شمارش برآورده شد: {met}. هنوز باز: {open}.
+ثبت شد.
+نخست دوباره وارد شوید.
+تصمیم این با شما نیست. چیزی تغییر نکرد.
+از این الزام چشم‌پوشی شده بود، و فقط کارکنان حاکمیت می‌توانند دوباره بازش کنند. چیزی تغییر نکرد.
+موضوعی را که باید بازبینی شود انتخاب کنید.
+شمار درستی از تأییدها بخواهید، از {min} تا {max}.
+این موضوع دیگر به کار نمی‌رود. صفحه را دوباره بار کنید و موضوع دیگری برگزینید.
+این نسخه یا الزام دیگر وجود ندارد. صفحه را دوباره بار کنید.
+دلیل را بنویسید، حداکثر در {max} نویسه.
+شاهد را حداکثر در {max} نویسه بنویسید.
+آنچه تغییر کرده را حداکثر در {max} نویسه بنویسید.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس نمی‌تواند بگوید ثبت شد یا نه. صفحه را دوباره بار کنید و پیش از آنکه بار دوم انجامش دهید نگاه کنید.
+بررسی‌های این نسخه
+بررسی‌های موفق: {passed} از {all}
+هنوز چیزی بررسی نشده است.
+رسانه پخش می‌شود
+زیرنویس‌ها هست
+پیوندها باز می‌شوند
+فراداده کامل است
+پاسخ‌های آزمون نمره می‌گیرند
+بدون بینایی یا شنوایی قابل استفاده است
+چیز دیگری
+موفق
+ناموفق
+بررسی ناموفق جلوی انتشار این نسخه را نمی‌گیرد و بازبینی نیست. چیزی است که بازبین پیش از تصمیم می‌خواند، و سندی است بر اینکه کسی نگاه کرده است.
+ثبت یک بررسی
+کدام بررسی
+آیا موفق بود
+به چه نگاه کردید، و چه دیدید (اختیاری)
+شاهد بررسی
+ثبت بررسی
+همهٔ بررسی‌ها، با آن‌هایی که بررسی بعدی جایشان را گرفته: {count}
+در این نسخه چه تغییر کرد
+هنوز دسته‌بندی نشده است.
+بگویید چه تغییر کرده و آیا بازبینی تازه می‌خواهد: این نخستین چیزی است که بازبین بعدی می‌خواند.
+املا و غلط‌های تایپی
+رسانه جایگزین شد
+ساختار تغییر کرد
+تغییر جزئی در محتوا
+تغییر در محتوای دینی
+منابع تغییر کرد
+خطر کم
+خطر متوسط
+خطر زیاد
+خطر بحرانی
+بازبینی تازه می‌خواهد
+بازبینی تازه نمی‌خواهد
+دسته‌بندی آنچه تغییر کرد
+چه نوع تغییری
+چقدر پرخطر
+نسخه‌ای که این از آن آمده
+از نسخهٔ دیگری رونویسی نشده
+نسخهٔ {number}
+تغییر در محتوای دینی یا تغییر منابع هرگز کم‌خطر نیست و همیشه بازبینی تازه می‌خواهد، پس این دو تنظیم و قفل شده‌اند.
+چه تغییر کرد، به زبان خودتان
+چرا این‌گونه دسته‌بندی شده
+ثبت دسته‌بندی
+### fa-af
+آنچه این نسخه پیش از نشر ضرورت دارد
+باز: {count}
+چیزی باز نیست
+نشر در هر حال یک تأیید علمی می‌خواهد، و آن تنظیم {setting} است. شرط اینجا سخت‌گیرانه‌تر و مشخص‌تر است: این نسخه مضمونی را درس می‌دهد، پس تأیید باید از کسی بیاید که مجاز به بازبینی آن مضمون است، و بازبینی که مجاز نیست حتی نمی‌تواند به آن گماشته شود.
+تأییدها اکنون دوباره شمرده نشد، پس آنچه در زیر می‌بینید شاید اندکی قدیمی باشد.
+شرط‌های بازبینی که هنوز باز است: {count}.
+از میان آن‌ها، بدون بازبینی که مجاز به بازبینی مضمون باشد: {count}. چنین شرطی را هیچ‌کس نمی‌تواند ببندد: یا باید به‌صورت کتبی از آن چشم‌پوشی شود، یا به کسی اجازهٔ بازبینی آن مضمون داده شود.
+تأییدهای این نسخه که کنار گذاشته شد چون بازبینی که آن‌ها را داده بود تعلیق شد: {count}. آنچه کنار گذاشته شده برای نشر شمرده نمی‌شود، و اگر بازبین بازگردانده شود هم کنار می‌ماند: این نسخه بازبینی تازه‌ای از بازبینی دیگر می‌خواهد.
+از این نسخه چیزی جز تأییدی که هر نسخه ضرورت دارد خواسته نشده است.
+نوشتن شرط است که به مضمون اهمیت می‌دهد.
+یک مضمون
+تخنیکی
+علمی
+تأییدها شمرده نشده
+تأییدها: {have} از {need}
+هیچ بازبینی برای این مجاز نیست
+بازبین‌هایی که می‌توانند آن را ببندند: {count}
+{name} از آن چشم‌پوشی کرد
+کارمندان حاکمیت از آن چشم‌پوشی کردند
+در انتظار تأییدها
+برآورده شد
+چشم‌پوشی شد
+چشم‌پوشی
+با چشم‌پوشی، این نسخه می‌تواند بدون بازبینی‌ای که خواسته شده بود نشر شود. دلیل همراه با نام شما نگه داشته می‌شود.
+چرا این بازبینی ضروری نیست
+دلیل چشم‌پوشی
+چشم‌پوشی کتبی
+لغو
+در حال اجرا…
+تأییدها را دوباره بشمارید
+هر تأیید هنگام ثبت، شرط خودش را می‌بندد. شمارش دوباره برای ترتیب وارونه است: شرطی که پس از رسیدن تأییدها نوشته شده، یا بازبینی که بعداً اجازهٔ آن مضمون را گرفته است.
+بازبینی یک مضمون را شرط کنید
+مضمونی که باید بازبینی شود
+نوع بازبینی
+تأییدهای ضروری
+بنویسید
+بالا بردن شمار تأییدها شرطی را که برآورده شده بود دوباره باز می‌کند، چون وضعیت تابع تأییدها و آن شمار است. پایین آوردنش چیزی را دوباره باز نمی‌کند.
+نوشته شد. تا وقتی تأیید کافی ثبت نشود باز می‌ماند.
+نوشته شد. تأییدهایی که ضرورت داشت از پیش ثبت شده، پس برآورده است.
+نوشته شد. این شرط برآورده یا از آن چشم‌پوشی شده بود، و تا رسیدن تأیید کافی دوباره باز است.
+چشم‌پوشی شد، با دلیل و نام شما.
+از این شرط پیش‌تر چشم‌پوشی شده بود. چیزی تغییر نکرد.
+دوباره شمرده شد. با این شمارش برآورده شد: {met}. هنوز باز: {open}.
+ثبت شد.
+اول دوباره داخل شوید.
+تصمیم این با شما نیست. چیزی تغییر نکرد.
+از این شرط چشم‌پوشی شده بود، و فقط کارمندان حاکمیت می‌توانند دوباره بازش کنند. چیزی تغییر نکرد.
+مضمونی را که باید بازبینی شود انتخاب کنید.
+شمار درستی از تأییدها بخواهید، از {min} تا {max}.
+این مضمون دیگر به کار نمی‌رود. صفحه را دوباره بار کنید و مضمون دیگری برگزینید.
+این نسخه یا شرط دیگر وجود ندارد. صفحه را دوباره بار کنید.
+دلیل را بنویسید، حداکثر در {max} نویسه.
+شاهد را حداکثر در {max} نویسه بنویسید.
+آنچه تغییر کرده را حداکثر در {max} نویسه بنویسید.
+ثبت نشد. چیزی تغییر نکرد.
+هیچ‌کس نمی‌تواند بگوید ثبت شد یا نه. صفحه را دوباره بار کنید و پیش از آنکه بار دوم انجامش دهید نگاه کنید.
+بررسی‌های این نسخه
+بررسی‌های کامیاب: {passed} از {all}
+هنوز چیزی بررسی نشده است.
+رسانه پخش می‌شود
+زیرنویس‌ها هست
+پیوندها باز می‌شوند
+فراداده کامل است
+پاسخ‌های امتحان نمره می‌گیرند
+بدون بینایی یا شنوایی قابل استفاده است
+چیز دیگر
+موفق
+ناموفق
+بررسی ناموفق جلوی نشر این نسخه را نمی‌گیرد و بازبینی نیست. چیزی است که بازبین پیش از تصمیم می‌خواند، و سندی است بر اینکه کسی نگاه کرده است.
+ثبت یک بررسی
+کدام بررسی
+آیا موفق بود
+به چه نگاه کردید، و چه دیدید (اختیاری)
+شاهد بررسی
+ثبت بررسی
+همهٔ بررسی‌ها، با آن‌هایی که بررسی بعدی جایشان را گرفته: {count}
+در این نسخه چه تغییر کرد
+هنوز دسته‌بندی نشده است.
+بگویید چه تغییر کرده و آیا بازبینی تازه می‌خواهد: این نخستین چیزی است که بازبین بعدی می‌خواند.
+املا و غلط‌های تایپی
+رسانه جایگزین شد
+ساختار تغییر کرد
+تغییر جزئی در محتوا
+تغییر در محتوای دینی
+منابع تغییر کرد
+خطر کم
+خطر متوسط
+خطر زیاد
+خطر بحرانی
+بازبینی تازه می‌خواهد
+بازبینی تازه نمی‌خواهد
+دسته‌بندی آنچه تغییر کرد
+چه نوع تغییری
+چقدر پرخطر
+نسخه‌ای که این از آن آمده
+از نسخهٔ دیگری رونویسی نشده
+نسخهٔ {number}
+تغییر در محتوای دینی یا تغییر منابع هرگز کم‌خطر نیست و همیشه بازبینی تازه می‌خواهد، پس این دو تنظیم و قفل شده‌اند.
+چه تغییر کرد، به زبان خودتان
+چرا این‌گونه دسته‌بندی شده
+ثبت دسته‌بندی
+### tr
+Bu sürümün yayımlanmadan önce neye ihtiyacı var
+Açık: {count}
+Açık bir şey yok
+Yayımlamak her durumda ilmî bir onay gerektirir; bu, {setting} ayarıdır. Buradaki şart daha sıkı ve daha belirlidir: bu sürüm bir konu öğretiyor, dolayısıyla onayın o konuyu değerlendirmeye yetkili birinden gelmesi gerekir; yetkili olmayan bir değerlendirici bu sürüme atanamaz bile.
+Onaylar şu anda yeniden sayılamadı; aşağıda görünen biraz eski olabilir.
+Hâlâ açık olan değerlendirme şartları: {count}.
+Bunlardan, konusu için yetkili değerlendiricisi olmayanlar: {count}. Böyle bir şartı kimse kapatamaz: ya yazılı olarak ondan vazgeçilir ya da birine o konu için yetki verilir.
+Bu sürümün, veren değerlendirici askıya alındığı için bir kenara ayrılan onayları: {count}. Bir kenara ayrılan onay yayımlama için sayılmaz ve değerlendirici geri alınsa da bir kenarda kalır: sürümün başka bir değerlendiriciden yeni bir değerlendirmeye ihtiyacı vardır.
+Bu sürümden, her sürümün ihtiyaç duyduğu onay dışında bir şey istenmiyor.
+Konuyu önemli kılan, şartın yazılmasıdır.
+Bir konu
+Teknik
+İlmî
+Onaylar sayılmadı
+Onaylar: {have} / {need}
+Bunun için yetkili değerlendirici yok
+Bunu kapatabilecek değerlendiriciler: {count}
+Vazgeçen: {name}
+Yönetişim görevlileri vazgeçti
+Onay bekliyor
+Karşılandı
+Vazgeçildi
+Vazgeç
+Vazgeçmek, bu sürümün istenen değerlendirme olmadan yayımlanmasına izin verir. Gerekçe adınızla birlikte saklanır.
+Bu değerlendirmeye neden gerek yok
+Vazgeçme gerekçesi
+Yazılı olarak vazgeç
+İptal
+Çalışıyor…
+Onayları yeniden say
+Bir onay, kaydedilirken kendi şartını kapatır. Yeniden sayma öbür sıra içindir: onaylar geldikten sonra yazılan bir şart ya da konu için sonradan yetki verilen bir değerlendirici.
+Bir konunun değerlendirilmesini şart koş
+Değerlendirilmesi gereken konu
+Değerlendirme türü
+Gereken onay sayısı
+Yaz
+Onay sayısını yükseltmek, karşılanmış bir şartı yeniden açar; çünkü durum onaylara ve sayıya bağlıdır. Sayıyı düşürmek hiçbir şeyi yeniden açmaz.
+Yazıldı. Yeterli onay kaydedilene kadar açık kalır.
+Yazıldı. Gerektirdiği onaylar zaten kayıtlı, dolayısıyla karşılandı.
+Yazıldı. Bu şart karşılanmış ya da ondan vazgeçilmişti; yeterli onay olana kadar yeniden açık.
+Vazgeçildi; gerekçeniz ve adınızla birlikte.
+Bu şarttan zaten vazgeçilmişti. Hiçbir şey değişmedi.
+Yeniden sayıldı. Bu sayımla karşılanan: {met}. Hâlâ açık: {open}.
+Kaydedildi.
+Önce yeniden oturum açın.
+Buna siz karar veremezsiniz. Hiçbir şey değişmedi.
+Bu şarttan vazgeçilmişti ve onu yalnızca yönetişim görevlileri yeniden açabilir. Hiçbir şey değişmedi.
+Hangi konunun değerlendirilmesi gerektiğini seçin.
+{min} ile {max} arasında tam sayıda onay isteyin.
+Bu konu artık kullanılmıyor. Sayfayı yeniden yükleyin ve başka bir konu seçin.
+Bu sürüm ya da şart artık yok. Sayfayı yeniden yükleyin.
+Gerekçeyi en çok {max} karakterle yazın.
+Kanıtı en çok {max} karakterle yazın.
+Neyin değiştiğini en çok {max} karakterle yazın.
+Kaydedilmedi. Hiçbir şey değişmedi.
+Bunun kaydedilip kaydedilmediğini kimse söyleyemez. Sayfayı yeniden yükleyin ve ikinci kez yapmadan önce bakın.
+Bu sürümdeki denetimler
+Geçilen denetimler: {all} içinden {passed}
+Henüz hiçbir şey denetlenmedi.
+Medya oynatılıyor
+Altyazılar var
+Bağlantılar açılıyor
+Üst veriler eksiksiz
+Sınav yanıtları notlanıyor
+Görmeden ya da duymadan kullanılabiliyor
+Başka bir şey
+Geçti
+Kaldı
+Kalan bir denetim bu sürümün yayımlanmasını durdurmaz ve bir değerlendirme değildir. Değerlendiricinin karar vermeden önce okuduğu şeydir ve birinin baktığının kaydıdır.
+Bir denetim kaydet
+Hangi denetim
+Geçti mi
+Neye baktınız ve ne gördünüz (isteğe bağlı)
+Denetimin kanıtı
+Denetimi kaydet
+Sonraki bir denetimin yerini aldıkları dahil bütün denetimler: {count}
+Bu sürümde ne değişti
+Henüz sınıflandırma yok.
+Neyin değiştiğini ve yeni bir değerlendirme gerekip gerekmediğini söyleyin: sonraki değerlendiricinin ilk okuduğu şey budur.
+Yazım ve dizgi hataları
+Medya değiştirildi
+Yapı değişti
+Küçük içerik değişikliği
+Dinî içerikte değişiklik
+Kaynaklar değişti
+Düşük risk
+Orta risk
+Yüksek risk
+Kritik risk
+Yeni bir değerlendirme gerekiyor
+Yeni bir değerlendirme gerekmiyor
+Değişeni sınıflandır
+Ne tür bir değişiklik
+Ne kadar riskli
+Bunun geldiği sürüm
+Başka bir sürümden kopyalanmadı
+Sürüm {number}
+Dinî içerikteki bir değişiklik ya da kaynak değişikliği hiçbir zaman düşük riskli değildir ve her zaman yeni bir değerlendirme gerektirir; bu yüzden bu ikisi ayarlanmış ve kilitlenmiştir.
+Ne değişti, kendi sözlerinizle
+Neden böyle sınıflandırıldı
+Sınıflandırmayı kaydet
+### id
+Apa yang dibutuhkan versi ini sebelum dapat terbit
+Terbuka: {count}
+Tidak ada yang terbuka
+Penerbitan selalu memerlukan satu persetujuan keilmuan; itulah pengaturan {setting}. Persyaratan di sini lebih ketat dan lebih khusus: versi ini mengajarkan suatu bidang, maka persetujuannya harus datang dari orang yang berwenang meninjau bidang itu, dan peninjau yang tidak berwenang bahkan tidak dapat ditugaskan padanya.
+Persetujuan belum dapat dihitung ulang saat ini, jadi yang tampil di bawah mungkin sedikit tertinggal.
+Persyaratan tinjauan yang masih terbuka: {count}.
+Di antaranya, yang tidak punya peninjau berwenang untuk bidangnya: {count}. Persyaratan seperti itu tidak dapat ditutup siapa pun: persyaratan itu dikesampingkan secara tertulis, atau seseorang diberi wewenang atas bidang itu.
+Persetujuan atas versi ini yang dikesampingkan karena peninjau yang memberikannya ditangguhkan: {count}. Yang dikesampingkan tidak dihitung untuk penerbitan, dan tetap dikesampingkan walaupun peninjaunya dipulihkan: versi ini memerlukan tinjauan baru oleh peninjau lain.
+Tidak ada yang dipersyaratkan dari versi ini selain persetujuan yang diperlukan setiap versi.
+Menuliskan persyaratanlah yang membuat bidangnya berarti.
+Suatu bidang
+Teknis
+Keilmuan
+Persetujuan belum dihitung
+Persetujuan: {have} dari {need}
+Tidak ada peninjau yang berwenang untuk ini
+Peninjau yang dapat menutupnya: {count}
+Dibebaskan oleh {name}
+Dibebaskan oleh staf tata kelola
+Menunggu persetujuan
+Terpenuhi
+Dibebaskan
+Bebaskan
+Membebaskan berarti versi ini dapat terbit tanpa tinjauan yang diminta. Alasannya disimpan bersama nama Anda.
+Mengapa tinjauan ini tidak diperlukan
+Alasan pembebasan
+Bebaskan secara tertulis
+Batal
+Sedang diproses…
+Hitung ulang persetujuan
+Sebuah persetujuan menutup persyaratannya sendiri saat dicatat. Hitung ulang adalah untuk urutan sebaliknya: persyaratan yang ditulis setelah persetujuan datang, atau peninjau yang diberi wewenang atas bidang itu belakangan.
+Wajibkan tinjauan suatu bidang
+Bidang yang perlu ditinjau
+Jenis tinjauan
+Persetujuan yang diperlukan
+Tuliskan
+Menaikkan jumlah persetujuan membuka kembali persyaratan yang sudah terpenuhi, karena keadaannya mengikuti persetujuan dan jumlah itu. Menurunkannya tidak membuka kembali apa pun.
+Sudah ditulis. Persyaratan ini terbuka sampai cukup persetujuan dicatat.
+Sudah ditulis. Persetujuan yang diperlukannya sudah tercatat, jadi persyaratan ini terpenuhi.
+Sudah ditulis. Persyaratan ini tadinya terpenuhi atau dibebaskan, dan terbuka lagi sampai persetujuannya cukup.
+Dibebaskan, dengan alasan dan nama Anda.
+Persyaratan ini sudah dibebaskan. Tidak ada yang diubah.
+Sudah dihitung ulang. Terpenuhi oleh hitungan ini: {met}. Masih terbuka: {open}.
+Dicatat.
+Masuk lagi terlebih dahulu.
+Itu bukan keputusan Anda. Tidak ada yang diubah.
+Persyaratan ini sudah dibebaskan, dan hanya staf tata kelola yang boleh membukanya lagi. Tidak ada yang diubah.
+Pilih bidang yang perlu ditinjau.
+Mintalah persetujuan dalam bilangan bulat, dari {min} sampai {max}.
+Bidang itu tidak dipakai lagi. Muat ulang halaman ini dan pilih yang lain.
+Versi atau persyaratan itu sudah tidak ada. Muat ulang halaman ini.
+Tulis alasannya, paling banyak {max} karakter.
+Tulis buktinya paling banyak {max} karakter.
+Tulis apa yang berubah, paling banyak {max} karakter.
+Tidak tercatat. Tidak ada yang berubah.
+Tidak ada yang dapat memastikan apakah itu tercatat. Muat ulang halaman ini dan lihat dulu sebelum melakukannya untuk kedua kali.
+Pemeriksaan atas versi ini
+Pemeriksaan yang lulus: {passed} dari {all}
+Belum ada yang diperiksa.
+Media dapat diputar
+Takarir tersedia
+Tautan dapat dibuka
+Metadata lengkap
+Jawaban kuis dinilai
+Dapat dipakai tanpa penglihatan atau pendengaran
+Hal lain
+Lulus
+Gagal
+Pemeriksaan yang gagal tidak menghalangi versi ini terbit dan bukan sebuah tinjauan. Itulah yang dibaca peninjau sebelum memutuskan, dan catatan bahwa seseorang sudah melihat.
+Catat pemeriksaan
+Pemeriksaan yang mana
+Apakah lulus
+Apa yang Anda lihat, dan apa yang Anda dapati (opsional)
+Bukti pemeriksaan
+Catat pemeriksaan ini
+Semua pemeriksaan, termasuk yang sudah digantikan pemeriksaan sesudahnya: {count}
+Apa yang berubah di versi ini
+Belum ada klasifikasi.
+Katakan apa yang berubah dan apakah perlu tinjauan baru: itulah yang pertama dibaca peninjau berikutnya.
+Ejaan dan salah ketik
+Media diganti
+Struktur berubah
+Perubahan kecil pada isi
+Perubahan isi keagamaan
+Sumber berubah
+Risiko rendah
+Risiko sedang
+Risiko tinggi
+Risiko kritis
+Perlu tinjauan baru
+Tidak perlu tinjauan baru
+Klasifikasikan apa yang berubah
+Jenis perubahan apa
+Seberapa berisiko
+Versi asal versi ini
+Tidak disalin dari versi lain
+Versi {number}
+Perubahan isi keagamaan atau perubahan sumber tidak pernah berisiko rendah dan selalu perlu tinjauan baru, maka keduanya sudah ditetapkan dan dikunci.
+Apa yang berubah, dengan kata-kata Anda sendiri
+Mengapa diklasifikasikan demikian
+Catat klasifikasi
+### ms
+Apa yang diperlukan oleh versi ini sebelum boleh diterbitkan
+Terbuka: {count}
+Tiada yang terbuka
+Penerbitan sentiasa memerlukan satu kelulusan ilmiah; itulah tetapan {setting}. Keperluan di sini lebih ketat dan lebih khusus: versi ini mengajar suatu subjek, maka kelulusan mesti datang daripada seseorang yang diberi kuasa menyemak subjek itu, dan penyemak yang tidak diberi kuasa tidak boleh ditugaskan kepadanya sama sekali.
+Kelulusan tidak dapat dikira semula sekarang, jadi apa yang ditunjukkan di bawah mungkin sedikit ketinggalan.
+Keperluan semakan yang masih terbuka: {count}.
+Antaranya, yang tiada penyemak diberi kuasa untuk subjeknya: {count}. Keperluan seperti itu tidak boleh ditutup oleh sesiapa: sama ada ia dikecualikan secara bertulis, atau seseorang diberi kuasa bagi subjek itu.
+Kelulusan versi ini yang diketepikan kerana penyemak yang memberikannya digantung: {count}. Apa yang diketepikan tidak dikira untuk penerbitan, dan kekal diketepikan walaupun penyemak itu dipulihkan: versi ini memerlukan semakan baharu oleh penyemak lain.
+Tiada apa yang dikehendaki daripada versi ini selain kelulusan yang diperlukan oleh setiap versi.
+Menuliskan keperluan itulah yang menjadikan subjek itu penting.
+Suatu subjek
+Teknikal
+Keilmuan
+Kelulusan belum dikira
+Kelulusan: {have} daripada {need}
+Tiada penyemak yang diberi kuasa untuk ini
+Penyemak yang boleh menutupnya: {count}
+Dikecualikan oleh {name}
+Dikecualikan oleh kakitangan tadbir urus
+Menunggu kelulusan
+Dipenuhi
+Dikecualikan
+Kecualikan
+Pengecualian membolehkan versi ini diterbitkan tanpa semakan yang diminta. Sebabnya disimpan bersama nama anda.
+Mengapa semakan ini tidak diperlukan
+Sebab pengecualian
+Kecualikan secara bertulis
+Batal
+Sedang diproses…
+Kira semula kelulusan
+Sesuatu kelulusan menutup keperluannya sendiri ketika direkodkan. Kiraan semula adalah untuk urutan sebaliknya: keperluan yang ditulis selepas kelulusan tiba, atau penyemak yang diberi kuasa bagi subjek itu kemudian.
+Wajibkan semakan bagi suatu subjek
+Subjek yang perlu disemak
+Jenis semakan
+Kelulusan yang diperlukan
+Tuliskan
+Menaikkan bilangan kelulusan membuka semula keperluan yang sudah dipenuhi, kerana keadaannya mengikut kelulusan dan bilangan itu. Menurunkannya tidak membuka semula apa-apa.
+Sudah ditulis. Ia terbuka sehingga cukup kelulusan direkodkan.
+Sudah ditulis. Kelulusan yang diperlukannya sudah direkodkan, maka ia dipenuhi.
+Sudah ditulis. Keperluan ini telah dipenuhi atau dikecualikan, dan terbuka semula sehingga kelulusannya cukup.
+Dikecualikan, dengan sebab dan nama anda.
+Keperluan ini sudah dikecualikan. Tiada apa yang diubah.
+Sudah dikira semula. Dipenuhi oleh kiraan ini: {met}. Masih terbuka: {open}.
+Direkodkan.
+Log masuk semula dahulu.
+Itu bukan keputusan anda. Tiada apa yang diubah.
+Keperluan ini telah dikecualikan, dan hanya kakitangan tadbir urus boleh membukanya semula. Tiada apa yang diubah.
+Pilih subjek yang perlu disemak.
+Mintalah kelulusan dalam nombor bulat, dari {min} hingga {max}.
+Subjek itu tidak digunakan lagi. Muat semula halaman ini dan pilih yang lain.
+Versi atau keperluan itu sudah tiada. Muat semula halaman ini.
+Tulis sebabnya, tidak lebih daripada {max} aksara.
+Tulis buktinya tidak lebih daripada {max} aksara.
+Tulis apa yang berubah, tidak lebih daripada {max} aksara.
+Itu tidak direkodkan. Tiada apa-apa yang berubah.
+Tiada sesiapa dapat memastikan sama ada itu direkodkan. Muat semula halaman ini dan lihat dahulu sebelum melakukannya kali kedua.
+Pemeriksaan ke atas versi ini
+Pemeriksaan yang lulus: {passed} daripada {all}
+Belum ada yang diperiksa.
+Media boleh dimainkan
+Sari kata ada
+Pautan boleh dibuka
+Metadata lengkap
+Jawapan kuiz digredkan
+Boleh digunakan tanpa penglihatan atau pendengaran
+Perkara lain
+Lulus
+Gagal
+Pemeriksaan yang gagal tidak menghalang versi ini diterbitkan dan bukan suatu semakan. Itulah yang dibaca penyemak sebelum membuat keputusan, dan rekod bahawa seseorang telah melihat.
+Rekodkan pemeriksaan
+Pemeriksaan yang mana
+Adakah ia lulus
+Apa yang anda lihat, dan apa yang anda dapati (pilihan)
+Bukti pemeriksaan
+Rekodkan pemeriksaan ini
+Semua pemeriksaan, termasuk yang telah diganti oleh pemeriksaan kemudian: {count}
+Apa yang berubah dalam versi ini
+Belum ada pengelasan.
+Nyatakan apa yang berubah dan sama ada ia memerlukan semakan baharu: itulah yang mula-mula dibaca oleh penyemak seterusnya.
+Ejaan dan salah taip
+Media diganti
+Struktur berubah
+Perubahan kecil pada kandungan
+Perubahan kandungan agama
+Sumber berubah
+Risiko rendah
+Risiko sederhana
+Risiko tinggi
+Risiko kritikal
+Memerlukan semakan baharu
+Tidak memerlukan semakan baharu
+Kelaskan apa yang berubah
+Jenis perubahan apa
+Sejauh mana risikonya
+Versi asal bagi versi ini
+Tidak disalin daripada versi lain
+Versi {number}
+Perubahan kandungan agama atau perubahan sumber tidak pernah berisiko rendah dan sentiasa memerlukan semakan baharu, maka kedua-duanya ditetapkan dan dikunci.
+Apa yang berubah, dengan kata-kata anda sendiri
+Mengapa ia dikelaskan begini
+Rekodkan pengelasan
+### bn
+প্রকাশের আগে এই সংস্করণের কী দরকার
+খোলা: {count}
+কিছু খোলা নেই
+প্রকাশের জন্য যেকোনো অবস্থায় একটি শাস্ত্রীয় অনুমোদন লাগে; সেটিই {setting} সেটিং। এখানকার শর্ত আরও কড়া ও নির্দিষ্ট: এই সংস্করণ একটি বিষয় শেখায়, তাই অনুমোদন আসতে হবে এমন কারও কাছ থেকে যিনি সেই বিষয় পর্যালোচনার অনুমতিপ্রাপ্ত, আর যে পর্যালোচক অনুমতিপ্রাপ্ত নন তাঁকে এটি দেওয়াই যায় না।
+অনুমোদনগুলো এই মুহূর্তে আবার গোনা যায়নি, তাই নিচে যা দেখানো হচ্ছে তা সামান্য পুরোনো হতে পারে।
+পর্যালোচনার শর্ত যা এখনো খোলা: {count}।
+এগুলোর মধ্যে, যার বিষয়ের জন্য অনুমতিপ্রাপ্ত কোনো পর্যালোচক নেই: {count}। এমন শর্ত কেউ বন্ধ করতে পারে না: হয় লিখিতভাবে তা মওকুফ করা হবে, নয়তো কাউকে সেই বিষয়ের অনুমতি দেওয়া হবে।
+এই সংস্করণের যে অনুমোদনগুলো সরিয়ে রাখা হয়েছে কারণ সেগুলো দেওয়া পর্যালোচক স্থগিত হয়েছেন: {count}। যা সরিয়ে রাখা হয়েছে তা প্রকাশের জন্য গোনা হয় না, আর পর্যালোচক পুনর্বহাল হলেও সরানোই থাকে: সংস্করণটির অন্য পর্যালোচকের নতুন পর্যালোচনা দরকার।
+প্রতিটি সংস্করণের যে অনুমোদন লাগে তার বাইরে এই সংস্করণের কাছে কিছু চাওয়া হয়নি।
+শর্ত লিখে রাখলেই বিষয়টি গুরুত্ব পায়।
+একটি বিষয়
+কারিগরি
+ইলমি
+অনুমোদন গোনা হয়নি
+অনুমোদন: {need}-এর মধ্যে {have}
+এর জন্য কোনো পর্যালোচক অনুমতিপ্রাপ্ত নন
+যে পর্যালোচকেরা এটি বন্ধ করতে পারেন: {count}
+মওকুফ করেছেন {name}
+গভর্ন্যান্স কর্মীরা মওকুফ করেছেন
+অনুমোদনের অপেক্ষায়
+পূরণ হয়েছে
+মওকুফ করা হয়েছে
+মওকুফ করুন
+মওকুফ করলে এই সংস্করণ চাওয়া পর্যালোচনা ছাড়াই প্রকাশ হতে পারে। কারণটি আপনার নামসহ রাখা হয়।
+এই পর্যালোচনা কেন দরকার নেই
+মওকুফের কারণ
+লিখিতভাবে মওকুফ করুন
+বাতিল
+কাজ চলছে…
+অনুমোদন আবার গুনুন
+একটি অনুমোদন নথিভুক্ত হওয়ার সময় নিজের শর্ত বন্ধ করে। আবার গোনা উল্টো ক্রমের জন্য: অনুমোদন আসার পরে লেখা শর্ত, বা পরে বিষয়ের অনুমতি পাওয়া পর্যালোচক।
+কোনো বিষয়ের পর্যালোচনা আবশ্যক করুন
+যে বিষয়ের পর্যালোচনা দরকার
+পর্যালোচনার ধরন
+প্রয়োজনীয় অনুমোদন
+লিখে রাখুন
+অনুমোদনের সংখ্যা বাড়ালে আগে পূরণ হওয়া শর্ত আবার খুলে যায়, কারণ অবস্থা অনুমোদন ও সংখ্যা থেকে আসে। সংখ্যা কমালে কিছুই আবার খোলে না।
+লেখা হয়েছে। যথেষ্ট অনুমোদন নথিভুক্ত না হওয়া পর্যন্ত এটি খোলা থাকবে।
+লেখা হয়েছে। এর যে অনুমোদন দরকার ছিল তা আগেই নথিভুক্ত, তাই এটি পূরণ হয়েছে।
+লেখা হয়েছে। এই শর্ত পূরণ বা মওকুফ হয়েছিল, আর যথেষ্ট অনুমোদন না হওয়া পর্যন্ত আবার খোলা।
+মওকুফ করা হয়েছে, আপনার কারণ ও নামসহ।
+এই শর্ত আগেই মওকুফ করা ছিল। কিছুই বদলায়নি।
+আবার গোনা হয়েছে। এই গণনায় পূরণ হয়েছে: {met}। এখনো খোলা: {open}।
+নথিভুক্ত হয়েছে।
+আগে আবার সাইন ইন করুন।
+এ সিদ্ধান্ত আপনার নয়। কিছুই বদলায়নি।
+এই শর্ত মওকুফ করা হয়েছিল, আর শুধু গভর্ন্যান্স কর্মীরাই তা আবার খুলতে পারেন। কিছুই বদলায়নি।
+কোন বিষয়ের পর্যালোচনা দরকার তা বেছে নিন।
+পূর্ণসংখ্যায় অনুমোদন চান, {min} থেকে {max}।
+ওই বিষয়টি আর ব্যবহারে নেই। পাতাটি আবার লোড করে অন্য একটি বেছে নিন।
+ওই সংস্করণ বা শর্ত আর নেই। পাতাটি আবার লোড করুন।
+কারণ লিখুন, সর্বোচ্চ {max} অক্ষরে।
+প্রমাণ সর্বোচ্চ {max} অক্ষরে লিখুন।
+কী বদলেছে তা সর্বোচ্চ {max} অক্ষরে লিখুন।
+এটি নথিভুক্ত হয়নি। কিছুই বদলায়নি।
+এটি নথিভুক্ত হয়েছে কি না কেউ বলতে পারে না। পাতাটি আবার লোড করুন এবং দ্বিতীয়বার করার আগে দেখে নিন।
+এই সংস্করণের যাচাই
+উত্তীর্ণ যাচাই: {all}-এর মধ্যে {passed}
+এখনো কিছু যাচাই করা হয়নি।
+মিডিয়া চলে
+ক্যাপশন আছে
+লিংকগুলো খোলে
+মেটাডেটা সম্পূর্ণ
+কুইজের উত্তর মূল্যায়িত হয়
+দৃষ্টি বা শ্রবণ ছাড়াই ব্যবহার করা যায়
+অন্য কিছু
+উত্তীর্ণ
+অনুত্তীর্ণ
+অনুত্তীর্ণ যাচাই এই সংস্করণের প্রকাশ আটকায় না এবং এটি পর্যালোচনা নয়। সিদ্ধান্তের আগে পর্যালোচক এটিই পড়েন, আর এটি কেউ যে দেখেছেন তার নথি।
+একটি যাচাই নথিভুক্ত করুন
+কোন যাচাই
+এটি কি উত্তীর্ণ হয়েছে
+আপনি কী দেখেছেন, আর কী পেয়েছেন (ঐচ্ছিক)
+যাচাইয়ের প্রমাণ
+যাচাইটি নথিভুক্ত করুন
+সব যাচাই, পরের যাচাই যেগুলোর জায়গা নিয়েছে সেগুলোসহ: {count}
+এই সংস্করণে কী বদলেছে
+এখনো কোনো শ্রেণিবিন্যাস নেই।
+কী বদলেছে এবং নতুন পর্যালোচনা লাগবে কি না বলুন: পরের পর্যালোচক সবার আগে এটিই পড়েন।
+বানান ও টাইপের ভুল
+মিডিয়া বদলানো হয়েছে
+কাঠামো বদলেছে
+বিষয়বস্তুতে সামান্য পরিবর্তন
+ধর্মীয় বিষয়বস্তুতে পরিবর্তন
+সূত্র বদলেছে
+কম ঝুঁকি
+মাঝারি ঝুঁকি
+উচ্চ ঝুঁকি
+গুরুতর ঝুঁকি
+নতুন পর্যালোচনা দরকার
+নতুন পর্যালোচনা দরকার নেই
+কী বদলেছে তার শ্রেণিবিন্যাস করুন
+কী ধরনের পরিবর্তন
+কতটা ঝুঁকিপূর্ণ
+যে সংস্করণ থেকে এটি এসেছে
+অন্য সংস্করণ থেকে নকল করা নয়
+সংস্করণ {number}
+ধর্মীয় বিষয়বস্তুর পরিবর্তন বা সূত্রের পরিবর্তন কখনো কম ঝুঁকির নয় এবং সব সময় নতুন পর্যালোচনা লাগে, তাই এই দুটি নির্ধারিত ও আটকানো।
+কী বদলেছে, আপনার নিজের ভাষায়
+কেন এভাবে শ্রেণিবদ্ধ করা হলো
+শ্রেণিবিন্যাস নথিভুক্ত করুন
+### hi
+प्रकाशित होने से पहले इस संस्करण को क्या चाहिए
+खुली: {count}
+कुछ खुला नहीं
+प्रकाशन के लिए हर हाल में एक विद्वत मंज़ूरी चाहिए; वह सेटिंग {setting} है। यहाँ की शर्त उससे कड़ी और ख़ास है: यह संस्करण एक विषय पढ़ाता है, इसलिए मंज़ूरी उसी से आनी चाहिए जिसे उस विषय की समीक्षा का अधिकार है, और जिस समीक्षक को अधिकार नहीं है उसे यह सौंपा भी नहीं जा सकता।
+मंज़ूरियाँ अभी दोबारा नहीं गिनी जा सकीं, इसलिए नीचे जो दिख रहा है वह थोड़ा पुराना हो सकता है।
+समीक्षा की शर्तें जो अब भी खुली हैं: {count}।
+इनमें से जिनके विषय के लिए कोई अधिकृत समीक्षक नहीं है: {count}। ऐसी शर्त कोई बंद नहीं कर सकता: या तो उसे लिखित रूप में माफ़ किया जाए, या किसी को उस विषय का अधिकार दिया जाए।
+इस संस्करण की मंज़ूरियाँ जो अलग रखी गईं क्योंकि उन्हें देने वाला समीक्षक निलंबित हुआ: {count}। जो अलग रखा गया वह प्रकाशन के लिए नहीं गिना जाता, और समीक्षक के बहाल होने पर भी अलग ही रहता है: संस्करण को किसी दूसरे समीक्षक से नई समीक्षा चाहिए।
+इस संस्करण से उस मंज़ूरी के सिवा कुछ नहीं माँगा गया जो हर संस्करण को चाहिए।
+शर्त लिख देने से ही विषय मायने रखता है।
+एक विषय
+तकनीकी
+इल्मी
+मंज़ूरियाँ गिनी नहीं गईं
+मंज़ूरियाँ: {need} में से {have}
+इसके लिए कोई समीक्षक अधिकृत नहीं है
+समीक्षक जो इसे बंद कर सकते हैं: {count}
+{name} ने माफ़ की
+गवर्नेंस स्टाफ़ ने माफ़ की
+मंज़ूरियों की प्रतीक्षा में
+पूरी हुई
+माफ़ की गई
+माफ़ करें
+माफ़ करने से यह संस्करण उस समीक्षा के बिना प्रकाशित हो सकता है जो माँगी गई थी। कारण आपके नाम के साथ सहेजा जाता है।
+इस समीक्षा की ज़रूरत क्यों नहीं है
+माफ़ी का कारण
+लिखित रूप में माफ़ करें
+रद्द करें
+काम चल रहा है…
+मंज़ूरियाँ दोबारा गिनें
+मंज़ूरी दर्ज होते ही अपनी शर्त बंद कर देती है। दोबारा गिनती उलटे क्रम के लिए है: वह शर्त जो मंज़ूरियाँ आने के बाद लिखी गई, या वह समीक्षक जिसे विषय का अधिकार बाद में मिला।
+किसी विषय की समीक्षा अनिवार्य करें
+वह विषय जिसकी समीक्षा चाहिए
+समीक्षा का प्रकार
+ज़रूरी मंज़ूरियाँ
+लिख दें
+मंज़ूरियों की संख्या बढ़ाने से वह शर्त फिर खुल जाती है जो पूरी हो चुकी थी, क्योंकि स्थिति मंज़ूरियों और संख्या से तय होती है। संख्या घटाने से कुछ फिर नहीं खुलता।
+लिख दी गई। जब तक काफ़ी मंज़ूरियाँ दर्ज नहीं होतीं, यह खुली रहेगी।
+लिख दी गई। इसे जो मंज़ूरियाँ चाहिए थीं वे पहले से दर्ज हैं, इसलिए यह पूरी है।
+लिख दी गई। यह शर्त पूरी या माफ़ हो चुकी थी, और काफ़ी मंज़ूरियाँ होने तक फिर खुली है।
+माफ़ की गई, आपके कारण और आपके नाम के साथ।
+यह शर्त पहले ही माफ़ हो चुकी थी। कुछ नहीं बदला।
+दोबारा गिना गया। इस गिनती से पूरी हुईं: {met}। अब भी खुली: {open}।
+दर्ज हो गया।
+पहले दोबारा साइन इन करें।
+इसका फ़ैसला आपके हाथ में नहीं है। कुछ नहीं बदला।
+यह शर्त माफ़ की गई थी, और इसे केवल गवर्नेंस स्टाफ़ फिर खोल सकता है। कुछ नहीं बदला।
+वह विषय चुनें जिसकी समीक्षा चाहिए।
+मंज़ूरियों की पूरी संख्या माँगें, {min} से {max} तक।
+वह विषय अब उपयोग में नहीं है। पेज दोबारा लोड करें और कोई दूसरा चुनें।
+वह संस्करण या शर्त अब नहीं है। पेज दोबारा लोड करें।
+कारण लिखें, अधिकतम {max} अक्षरों में।
+प्रमाण अधिकतम {max} अक्षरों में लिखें।
+जो बदला वह अधिकतम {max} अक्षरों में लिखें।
+यह दर्ज नहीं हुआ। कुछ नहीं बदला।
+कोई नहीं कह सकता कि यह दर्ज हुआ या नहीं। पेज दोबारा लोड करें और दूसरी बार करने से पहले देख लें।
+इस संस्करण की जाँचें
+पास हुई जाँचें: {all} में से {passed}
+अभी कुछ नहीं जाँचा गया।
+मीडिया चलता है
+कैप्शन मौजूद हैं
+लिंक खुलते हैं
+मेटाडेटा पूरा है
+क्विज़ के उत्तर जाँचे जाते हैं
+बिना देखे या बिना सुने उपयोग हो सकता है
+कुछ और
+सफल
+विफल
+विफल जाँच इस संस्करण का प्रकाशन नहीं रोकती और समीक्षा नहीं है। यह वह है जो समीक्षक फ़ैसले से पहले पढ़ता है, और इस बात का रिकॉर्ड कि किसी ने देखा।
+जाँच दर्ज करें
+कौन-सी जाँच
+क्या यह सफल रही
+आपने क्या देखा, और क्या पाया (वैकल्पिक)
+जाँच का प्रमाण
+यह जाँच दर्ज करें
+सभी जाँचें, उन समेत जिनकी जगह बाद की जाँच ने ली: {count}
+इस संस्करण में क्या बदला
+अभी कोई वर्गीकरण नहीं।
+बताएँ क्या बदला और क्या उसे नई समीक्षा चाहिए: अगला समीक्षक सबसे पहले यही पढ़ता है।
+वर्तनी और टाइपिंग की ग़लतियाँ
+मीडिया बदला गया
+ढाँचा बदला
+सामग्री में मामूली बदलाव
+धार्मिक सामग्री में बदलाव
+स्रोत बदले
+कम जोखिम
+मध्यम जोखिम
+अधिक जोखिम
+गंभीर जोखिम
+नई समीक्षा चाहिए
+नई समीक्षा नहीं चाहिए
+जो बदला उसका वर्गीकरण करें
+किस तरह का बदलाव
+कितना जोखिम
+वह संस्करण जिससे यह बना
+किसी दूसरे संस्करण से नक़ल नहीं किया गया
+संस्करण {number}
+धार्मिक सामग्री में बदलाव या स्रोतों का बदलाव कभी कम जोखिम वाला नहीं होता और उसे हमेशा नई समीक्षा चाहिए, इसलिए ये दोनों तय और बंद हैं।
+क्या बदला, अपने शब्दों में
+इसका यह वर्गीकरण क्यों है
+वर्गीकरण दर्ज करें
+### fr
+Ce dont cette version a besoin avant de pouvoir être publiée
+Ouvertes : {count}
+Rien d’ouvert
+La publication exige de toute façon une approbation savante ; c’est le réglage {setting}. Une exigence posée ici est plus stricte et plus précise : cette version enseigne une matière, l’approbation doit donc venir d’une personne habilitée pour cette matière, et un relecteur qui ne l’est pas ne peut même pas y être affecté.
+Les approbations n’ont pas pu être recomptées à l’instant ; ce qui s’affiche ci-dessous peut donc dater un peu.
+Exigences de relecture encore ouvertes : {count}.
+Parmi elles, sans relecteur habilité pour la matière : {count}. Personne ne peut clore une telle exigence : soit on y renonce par écrit, soit quelqu’un reçoit l’habilitation pour la matière.
+Approbations de cette version mises de côté parce que le relecteur qui les avait données a été suspendu : {count}. Ce qui est mis de côté ne compte pas pour la publication, et reste de côté si le relecteur est rétabli : la version a besoin d’une nouvelle relecture par un autre relecteur.
+Rien n’est exigé de cette version au-delà de l’approbation qu’il faut à toute version.
+C’est en écrivant une exigence qu’on fait compter la matière.
+Une matière
+Technique
+Savante
+Approbations non comptées
+Approbations : {have} sur {need}
+Aucun relecteur n’est habilité pour ceci
+Relecteurs qui pourraient la clore : {count}
+Levée par {name}
+Levée par l’équipe de gouvernance
+En attente d’approbations
+Satisfaite
+Levée
+Lever
+Lever cette exigence permet de publier cette version sans la relecture demandée. Le motif est conservé avec votre nom.
+Pourquoi cette relecture n’est pas nécessaire
+Motif de la levée
+Lever par écrit
+Annuler
+En cours…
+Recompter les approbations
+Une approbation clôt sa propre exigence au moment où elle est enregistrée. Le recomptage sert dans l’ordre inverse : une exigence écrite après l’arrivée des approbations, ou un relecteur habilité pour la matière après coup.
+Exiger la relecture d’une matière
+Matière à relire
+Type de relecture
+Approbations nécessaires
+Écrire l’exigence
+Augmenter le nombre d’approbations rouvre une exigence déjà satisfaite, car l’état découle des approbations et de ce nombre. Le réduire ne rouvre rien.
+C’est écrit. L’exigence reste ouverte jusqu’à ce qu’assez d’approbations soient enregistrées.
+C’est écrit. Les approbations qu’il lui fallait sont déjà enregistrées : elle est satisfaite.
+C’est écrit. Cette exigence était satisfaite ou levée ; elle est de nouveau ouverte jusqu’à ce qu’il y ait assez d’approbations.
+Levée, avec votre motif et votre nom.
+Cette exigence était déjà levée. Rien n’a été modifié.
+Recompté. Satisfaites par ce recomptage : {met}. Encore ouvertes : {open}.
+Consigné.
+Reconnectez-vous d’abord.
+Ce n’est pas à vous d’en décider. Rien n’a été modifié.
+Cette exigence a été levée, et seule l’équipe de gouvernance peut la rouvrir. Rien n’a été modifié.
+Choisissez la matière à relire.
+Demandez un nombre entier d’approbations, de {min} à {max}.
+Cette matière n’est plus utilisée. Rechargez la page et choisissez-en une autre.
+Cette version ou cette exigence n’existe plus. Rechargez la page.
+Écrivez le motif, en {max} caractères au plus.
+Écrivez la preuve en {max} caractères au plus.
+Écrivez ce qui a changé, en {max} caractères au plus.
+Cela n’a pas été enregistré. Rien n’a été modifié.
+Personne ne peut dire si cela a été enregistré. Rechargez la page et regardez avant de le refaire.
+Vérifications de cette version
+Contrôles réussis : {passed} sur {all}
+Rien n’a encore été vérifié.
+Les médias se lisent
+Les sous-titres sont là
+Les liens fonctionnent
+Les métadonnées sont complètes
+Les réponses aux quiz sont notées
+Utilisable sans la vue ou sans l’ouïe
+Autre chose
+Réussie
+Échouée
+Une vérification échouée n’empêche pas de publier cette version et n’est pas une relecture. C’est ce qu’un relecteur lit avant de décider, et la trace que quelqu’un a regardé.
+Enregistrer une vérification
+Quelle vérification
+A-t-elle réussi
+Ce que vous avez regardé, et ce que vous avez vu (facultatif)
+Preuve de la vérification
+Enregistrer la vérification
+Toutes les vérifications, y compris celles qu’une vérification ultérieure a remplacées : {count}
+Ce qui a changé dans cette version
+Pas encore de classement.
+Dites ce qui a changé et s’il faut une nouvelle relecture : c’est ce que le prochain relecteur lit en premier.
+Orthographe et coquilles
+Média remplacé
+Structure modifiée
+Modification mineure du contenu
+Modification du contenu religieux
+Sources modifiées
+Risque faible
+Risque moyen
+Risque élevé
+Risque critique
+Nécessite une nouvelle relecture
+Ne nécessite pas de nouvelle relecture
+Classer ce qui a changé
+Quel genre de modification
+Quel niveau de risque
+La version dont celle-ci est issue
+Non copiée d’une autre version
+Version n° {number}
+Une modification du contenu religieux ou un changement de sources n’est jamais à risque faible et nécessite toujours une nouvelle relecture : ces deux champs sont donc fixés et verrouillés.
+Ce qui a changé, avec vos mots
+Pourquoi ce classement
+Enregistrer le classement
+### es
+Lo que necesita esta versión antes de poder publicarse
+Abiertos: {count}
+Nada abierto
+Publicar necesita en todo caso una aprobación académica; ese es el ajuste {setting}. Un requisito puesto aquí es más estricto y más concreto: esta versión enseña una materia, así que la aprobación tiene que venir de alguien autorizado para esa materia, y un revisor que no lo está ni siquiera puede ser asignado a ella.
+No se pudieron recontar las aprobaciones en este momento, así que lo que se muestra abajo puede estar algo desactualizado.
+Requisitos de revisión todavía abiertos: {count}.
+De ellos, sin revisor autorizado para la materia: {count}. Nadie puede cerrar un requisito así: o se dispensa por escrito, o se autoriza a alguien para la materia.
+Aprobaciones de esta versión dejadas a un lado porque el revisor que las dio fue suspendido: {count}. Lo que se dejó a un lado no cuenta para publicar, y sigue a un lado aunque el revisor sea restituido: la versión necesita una nueva revisión de otro revisor.
+No se exige nada de esta versión más allá de la aprobación que necesita toda versión.
+Escribir un requisito es lo que hace que la materia cuente.
+Una materia
+Técnica
+Erudita
+Aprobaciones sin contar
+Aprobaciones: {have} de {need}
+Ningún revisor está autorizado para esto
+Revisores que podrían cerrarlo: {count}
+Dispensado por {name}
+Dispensado por el personal de gobernanza
+A la espera de aprobaciones
+Cumplido
+Dispensado
+Dispensar
+Dispensar permite publicar esta versión sin la revisión que se pidió. El motivo se guarda con su nombre.
+Por qué no hace falta esta revisión
+Motivo de la dispensa
+Dispensar por escrito
+Cancelar
+Procesando…
+Recontar las aprobaciones
+Una aprobación cierra su propio requisito al registrarse. El recuento es para el orden contrario: un requisito escrito después de llegar las aprobaciones, o un revisor autorizado para la materia más tarde.
+Exigir la revisión de una materia
+Materia que hay que revisar
+Tipo de revisión
+Aprobaciones necesarias
+Dejarlo escrito
+Subir el número de aprobaciones reabre un requisito que ya estaba cumplido, porque el estado se deriva de las aprobaciones y del número. Bajarlo no reabre nada.
+Escrito. Queda abierto hasta que se registren suficientes aprobaciones.
+Escrito. Las aprobaciones que necesitaba ya están registradas, así que está cumplido.
+Escrito. Este requisito estaba cumplido o dispensado, y vuelve a estar abierto hasta que haya suficientes aprobaciones.
+Dispensado, con su motivo y su nombre.
+Este requisito ya estaba dispensado. No se cambió nada.
+Recontado. Cumplidos con este recuento: {met}. Todavía abiertos: {open}.
+Registrado.
+Inicie sesión de nuevo primero.
+Eso no le corresponde decidirlo a usted. No se cambió nada.
+Este requisito fue dispensado, y solo el personal de gobernanza puede reabrirlo. No se cambió nada.
+Elija la materia que hay que revisar.
+Pida un número entero de aprobaciones, de {min} a {max}.
+Esa materia ya no se usa. Vuelva a cargar la página y elija otra.
+Esa versión o ese requisito ya no existe. Vuelva a cargar la página.
+Escriba el motivo, en {max} caracteres como máximo.
+Escriba la evidencia en {max} caracteres como máximo.
+Escriba qué cambió, en {max} caracteres como máximo.
+No se registró. No se cambió nada.
+Nadie puede decir si eso quedó registrado. Vuelva a cargar la página y mire antes de hacerlo por segunda vez.
+Comprobaciones de esta versión
+Comprobaciones superadas: {passed} de {all}
+Todavía no se ha comprobado nada.
+Los medios se reproducen
+Los subtítulos están
+Los enlaces funcionan
+Los metadatos están completos
+Las respuestas de los cuestionarios se califican
+Se puede usar sin vista o sin oído
+Otra cosa
+Superada
+Fallida
+Una comprobación fallida no impide publicar esta versión y no es una revisión. Es lo que un revisor lee antes de decidir, y la constancia de que alguien miró.
+Registrar una comprobación
+Qué comprobación
+Se superó
+Qué miró y qué vio (opcional)
+Evidencia de la comprobación
+Registrar la comprobación
+Todas las comprobaciones, incluidas las que una comprobación posterior reemplazó: {count}
+Qué cambió en esta versión
+Todavía sin clasificar.
+Diga qué cambió y si necesita una nueva revisión: es lo primero que lee el siguiente revisor.
+Ortografía y erratas
+Medio reemplazado
+Estructura cambiada
+Cambio menor de contenido
+Cambio en el contenido religioso
+Fuentes cambiadas
+Riesgo bajo
+Riesgo medio
+Riesgo alto
+Riesgo crítico
+Necesita una nueva revisión
+No necesita una nueva revisión
+Clasificar lo que cambió
+Qué tipo de cambio
+Qué riesgo tiene
+La versión de la que viene esta
+No se copió de otra versión
+Versión {number}
+Un cambio en el contenido religioso o un cambio de fuentes nunca es de riesgo bajo y siempre necesita una nueva revisión, así que esos dos campos quedan fijados y bloqueados.
+Qué cambió, con sus palabras
+Por qué se clasifica así
+Registrar la clasificación
+### pt
+O que esta versão precisa antes de poder ser publicada
+Abertos: {count}
+Nada em aberto
+Publicar precisa, em qualquer caso, de uma aprovação académica; é a definição {setting}. Um requisito posto aqui é mais exigente e mais específico: esta versão ensina uma matéria, por isso a aprovação tem de vir de alguém autorizado para essa matéria, e um revisor que não o esteja nem sequer pode ser atribuído a ela.
+Não foi possível recontar as aprovações agora, por isso o que se mostra abaixo pode estar um pouco desatualizado.
+Requisitos de revisão ainda abertos: {count}.
+Desses, sem revisor autorizado para a matéria: {count}. Ninguém pode fechar um requisito assim: ou é dispensado por escrito, ou alguém é autorizado para a matéria.
+Aprovações desta versão postas de parte porque o revisor que as deu foi suspenso: {count}. O que foi posto de parte não conta para a publicação, e continua de parte mesmo que o revisor seja reintegrado: a versão precisa de uma nova revisão por outro revisor.
+Nada é exigido desta versão além da aprovação de que toda a versão precisa.
+Escrever um requisito é o que faz a matéria contar.
+Uma matéria
+Técnica
+Erudita
+Aprovações não contadas
+Aprovações: {have} de {need}
+Nenhum revisor está autorizado para isto
+Revisores que o poderiam fechar: {count}
+Dispensado por {name}
+Dispensado pela equipa de governação
+À espera de aprovações
+Cumprido
+Dispensado
+Dispensar
+Dispensar permite publicar esta versão sem a revisão que foi pedida. O motivo fica guardado com o seu nome.
+Porque é que esta revisão não é necessária
+Motivo da dispensa
+Dispensar por escrito
+Cancelar
+A processar…
+Recontar as aprovações
+Uma aprovação fecha o seu próprio requisito ao ser registada. A recontagem serve para a ordem inversa: um requisito escrito depois de as aprovações chegarem, ou um revisor autorizado para a matéria mais tarde.
+Exigir a revisão de uma matéria
+Matéria que precisa de revisão
+Tipo de revisão
+Aprovações necessárias
+Deixar escrito
+Aumentar o número de aprovações reabre um requisito que já estava cumprido, porque o estado decorre das aprovações e do número. Baixá-lo não reabre nada.
+Escrito. Fica aberto até serem registadas aprovações suficientes.
+Escrito. As aprovações de que precisava já estão registadas, por isso está cumprido.
+Escrito. Este requisito estava cumprido ou dispensado, e volta a estar aberto até haver aprovações suficientes.
+Dispensado, com o seu motivo e o seu nome.
+Este requisito já estava dispensado. Nada foi alterado.
+Recontado. Cumpridos com esta recontagem: {met}. Ainda abertos: {open}.
+Registado.
+Inicie sessão de novo primeiro.
+Essa decisão não lhe cabe. Nada foi alterado.
+Este requisito foi dispensado, e só a equipa de governação o pode reabrir. Nada foi alterado.
+Escolha a matéria que precisa de revisão.
+Peça um número inteiro de aprovações, de {min} a {max}.
+Essa matéria já não está em uso. Volte a carregar a página e escolha outra.
+Essa versão ou esse requisito já não existe. Volte a carregar a página.
+Escreva o motivo, em {max} caracteres no máximo.
+Escreva a evidência em {max} caracteres no máximo.
+Escreva o que mudou, em {max} caracteres no máximo.
+Não foi registado. Nada foi alterado.
+Ninguém pode dizer se isso ficou registado. Volte a carregar a página e veja antes de o fazer uma segunda vez.
+Verificações desta versão
+Verificações aprovadas: {passed} de {all}
+Ainda nada foi verificado.
+Os média reproduzem-se
+As legendas estão lá
+As ligações funcionam
+Os metadados estão completos
+As respostas dos questionários são classificadas
+Pode ser usado sem visão ou sem audição
+Outra coisa
+Passou
+Falhou
+Uma verificação que falhou não impede a publicação desta versão e não é uma revisão. É o que um revisor lê antes de decidir, e o registo de que alguém olhou.
+Registar uma verificação
+Que verificação
+Se passou
+O que viu, e o que encontrou (opcional)
+Evidência da verificação
+Registar a verificação
+Todas as verificações, incluindo as que uma verificação posterior substituiu: {count}
+O que mudou nesta versão
+Ainda sem classificação.
+Diga o que mudou e se precisa de uma nova revisão: é o que o próximo revisor lê primeiro.
+Ortografia e gralhas
+Média substituído
+Estrutura alterada
+Alteração menor de conteúdo
+Alteração do conteúdo religioso
+Fontes alteradas
+Risco baixo
+Risco médio
+Risco alto
+Risco crítico
+Precisa de uma nova revisão
+Não precisa de uma nova revisão
+Classificar o que mudou
+Que tipo de alteração
+Qual o risco
+A versão de onde esta veio
+Não foi copiada de outra versão
+Versão {number}
+Uma alteração do conteúdo religioso ou uma mudança de fontes nunca é de risco baixo e precisa sempre de uma nova revisão, por isso esses dois campos ficam definidos e bloqueados.
+O que mudou, pelas suas palavras
+Porque é que está classificado assim
+Registar a classificação
+### sw
+Toleo hili linahitaji nini kabla ya kuchapishwa
+Yaliyo wazi: {count}
+Hakuna lililo wazi
+Kuchapisha kunahitaji idhini ya kielimu kwa vyovyote vile; huo ndio mpangilio {setting}. Sharti lililowekwa hapa ni kali zaidi na mahususi: toleo hili linafundisha somo, kwa hiyo idhini lazima itoke kwa mtu aliyeidhinishwa kwa somo hilo, na mkaguzi asiyeidhinishwa hawezi hata kupangiwa.
+Idhini hazikuweza kuhesabiwa upya sasa hivi, kwa hiyo kinachoonyeshwa hapa chini huenda kimepitwa kidogo.
+Masharti ya ukaguzi ambayo bado yako wazi: {count}.
+Kati ya hayo, yasiyo na mkaguzi aliyeidhinishwa kwa somo lake: {count}. Hakuna anayeweza kufunga sharti kama hilo: ama liondolewe kwa maandishi, ama mtu apewe idhini ya somo hilo.
+Idhini za toleo hili zilizowekwa kando kwa sababu mkaguzi aliyezitoa alisimamishwa: {count}. Kilichowekwa kando hakihesabiwi kwa uchapishaji, na hubaki kando hata mkaguzi akirejeshwa: toleo linahitaji ukaguzi mpya wa mkaguzi mwingine.
+Hakuna kinachotakiwa kwa toleo hili zaidi ya idhini ambayo kila toleo linahitaji.
+Kuandika sharti ndiko kunakolifanya somo liwe na uzito.
+Somo
+Kiufundi
+Kielimu
+Idhini hazijahesabiwa
+Idhini: {have} kati ya {need}
+Hakuna mkaguzi aliyeidhinishwa kwa hili
+Wakaguzi wanaoweza kulifunga: {count}
+Limeondolewa na {name}
+Limeondolewa na wafanyakazi wa utawala
+Linasubiri idhini
+Limetimizwa
+Limeondolewa
+Ondoa sharti
+Kuondoa sharti kunaruhusu toleo hili lichapishwe bila ukaguzi ulioombwa. Sababu huhifadhiwa pamoja na jina lako.
+Kwa nini ukaguzi huu hauhitajiki
+Sababu ya kuondoa sharti
+Liondoe kwa maandishi
+Ghairi
+Inafanya kazi…
+Hesabu idhini upya
+Idhini hufunga sharti lake yenyewe inaporekodiwa. Kuhesabu upya ni kwa mpangilio wa kinyume: sharti lililoandikwa baada ya idhini kufika, au mkaguzi aliyepewa idhini ya somo baadaye.
+Taka ukaguzi wa somo
+Somo linalohitaji kukaguliwa
+Aina ya ukaguzi
+Idhini zinazohitajika
+Liandike
+Kuongeza idadi ya idhini hufungua tena sharti lililokuwa limetimizwa, kwa sababu hali hufuata idhini na idadi hiyo. Kuipunguza hakufungui chochote tena.
+Limeandikwa. Liko wazi hadi idhini za kutosha zirekodiwe.
+Limeandikwa. Idhini lilizohitaji zimesharekodiwa, kwa hiyo limetimizwa.
+Limeandikwa. Sharti hili lilikuwa limetimizwa au kuondolewa, na liko wazi tena hadi idhini zitoshe.
+Limeondolewa, pamoja na sababu yako na jina lako.
+Sharti hili lilikuwa limeshaondolewa. Hakuna kilichobadilishwa.
+Zimehesabiwa upya. Yaliyotimizwa na hesabu hii: {met}. Bado wazi: {open}.
+Imeandikwa.
+Ingia tena kwanza.
+Hilo si lako kuamua. Hakuna kilichobadilishwa.
+Sharti hili liliondolewa, na ni wafanyakazi wa utawala tu wanaoweza kulifungua tena. Hakuna kilichobadilishwa.
+Chagua somo linalohitaji kukaguliwa.
+Omba idadi kamili ya idhini, kuanzia {min} hadi {max}.
+Somo hilo halitumiki tena. Pakia ukurasa upya na uchague jingine.
+Toleo hilo au sharti hilo halipo tena. Pakia ukurasa upya.
+Andika sababu, kwa herufi zisizozidi {max}.
+Andika ushahidi kwa herufi zisizozidi {max}.
+Andika kilichobadilika, kwa herufi zisizozidi {max}.
+Hilo halikurekodiwa. Hakuna kilichobadilishwa.
+Hakuna anayeweza kusema kama hilo lilirekodiwa. Pakia ukurasa upya na uangalie kabla ya kulifanya mara ya pili.
+Uhakiki wa toleo hili
+Hakiki zilizopita: {passed} kati ya {all}
+Bado hakuna kilichohakikiwa.
+Midia inacheza
+Manukuu yapo
+Viungo vinafunguka
+Metadata imekamilika
+Majibu ya chemsha bongo yanasahihishwa
+Linatumika bila kuona au bila kusikia
+Jambo jingine
+Umefaulu
+Umeshindwa
+Uhakiki ulioshindwa hauzuii toleo hili kuchapishwa na si ukaguzi. Ndicho mkaguzi anachosoma kabla ya kuamua, na ni kumbukumbu kwamba mtu aliangalia.
+Rekodi uhakiki
+Uhakiki upi
+Je, ulifaulu
+Ulichoangalia, na ulichoona (si lazima)
+Ushahidi wa uhakiki
+Rekodi uhakiki huu
+Uhakiki wote, pamoja na ule uliobadilishwa na uhakiki wa baadaye: {count}
+Kilichobadilika katika toleo hili
+Bado hakuna uainishaji.
+Sema kilichobadilika na kama kinahitaji ukaguzi mpya: ndicho mkaguzi anayefuata anachosoma kwanza.
+Tahajia na makosa ya uchapaji
+Midia imebadilishwa
+Muundo umebadilika
+Badiliko dogo la maudhui
+Badiliko la maudhui ya kidini
+Vyanzo vimebadilika
+Hatari ndogo
+Hatari ya wastani
+Hatari kubwa
+Hatari mahututi
+Linahitaji ukaguzi mpya
+Halihitaji ukaguzi mpya
+Ainisha kilichobadilika
+Badiliko la aina gani
+Hatari kiasi gani
+Toleo ambalo hili lilitoka kwake
+Halikunakiliwa kutoka toleo jingine
+Toleo la {number}
+Badiliko la maudhui ya kidini au badiliko la vyanzo kamwe si la hatari ndogo na daima linahitaji ukaguzi mpya, kwa hiyo hayo mawili yamewekwa na kufungwa.
+Kilichobadilika, kwa maneno yako mwenyewe
+Kwa nini limeainishwa hivi
+Rekodi uainishaji
+### af
+Wat hierdie weergawe nodig het voordat dit gepubliseer kan word
+Oop: {count}
+Niks is oop nie
+Publikasie het in elk geval ’n geleerde goedkeuring nodig; dit is die instelling {setting}. ’n Vereiste hier is strenger en meer spesifiek: hierdie weergawe onderrig ’n vak, dus moet die goedkeuring kom van iemand wat vir daardie vak gemagtig is, en ’n beoordelaar wat nie gemagtig is nie, kan nie eens daaraan toegewys word nie.
+Die goedkeurings kon nie nou weer getel word nie, dus kan wat hieronder gewys word effens verouderd wees.
+Beoordelingsvereistes wat nog oop is: {count}.
+Daarvan, sonder ’n beoordelaar wat vir die vak gemagtig is: {count}. Niemand kan so ’n vereiste sluit nie: óf daar word skriftelik daarvan afstand gedoen, óf iemand word vir die vak gemagtig.
+Goedkeurings van hierdie weergawe wat opsy gesit is omdat die beoordelaar wat dit gegee het, opgeskort is: {count}. Wat opsy gesit is, tel nie vir publikasie nie, en bly opsy al word die beoordelaar herstel: die weergawe het ’n nuwe beoordeling deur ’n ander beoordelaar nodig.
+Niks word van hierdie weergawe vereis buiten die goedkeuring wat elke weergawe nodig het nie.
+Om ’n vereiste neer te skryf, is wat die vak laat saak maak.
+’n Vak
+Tegnies
+Geleerd
+Goedkeurings nie getel nie
+Goedkeurings: {have} van {need}
+Geen beoordelaar is hiervoor gemagtig nie
+Beoordelaars wat dit kan sluit: {count}
+Afstand gedoen deur {name}
+Afstand gedoen deur bestuurspersoneel
+Wag op goedkeurings
+Nagekom
+Afstand gedoen
+Doen afstand
+Deur afstand te doen, kan hierdie weergawe gepubliseer word sonder die beoordeling waarvoor gevra is. Die rede word saam met jou naam gestoor.
+Waarom hierdie beoordeling nie nodig is nie
+Rede vir die afstanddoening
+Doen skriftelik afstand
+Kanselleer
+Besig…
+Tel die goedkeurings weer
+’n Goedkeuring sluit sy eie vereiste wanneer dit aangeteken word. Om weer te tel is vir die ander volgorde: ’n vereiste wat geskryf is nadat die goedkeurings aangekom het, of ’n beoordelaar wat eers later vir die vak gemagtig is.
+Vereis ’n beoordeling van ’n vak
+Vak wat beoordeel moet word
+Soort beoordeling
+Goedkeurings nodig
+Skryf dit neer
+Om die aantal goedkeurings te verhoog, maak ’n vereiste wat reeds nagekom is weer oop, want die toestand volg uit die goedkeurings en die getal. Om dit te verlaag, maak niks weer oop nie.
+Neergeskryf. Dit is oop totdat genoeg goedkeurings aangeteken is.
+Neergeskryf. Die goedkeurings wat dit nodig gehad het, is reeds aangeteken, dus is dit nagekom.
+Neergeskryf. Hierdie vereiste is nagekom of daar is daarvan afstand gedoen, en dit is weer oop totdat daar genoeg goedkeurings is.
+Afstand gedoen, met jou rede en jou naam.
+Daar is reeds van hierdie vereiste afstand gedoen. Niks is verander nie.
+Weer getel. Deur hierdie telling nagekom: {met}. Nog oop: {open}.
+Aangeteken.
+Meld eers weer aan.
+Dit is nie joune om te besluit nie. Niks is verander nie.
+Daar is van hierdie vereiste afstand gedoen, en net bestuurspersoneel mag dit weer oopmaak. Niks is verander nie.
+Kies watter vak beoordeel moet word.
+Vra vir ’n heelgetal goedkeurings, van {min} tot {max}.
+Daardie vak word nie meer gebruik nie. Laai die bladsy weer en kies ’n ander.
+Daardie weergawe of vereiste is nie meer daar nie. Laai die bladsy weer.
+Skryf die rede, in hoogstens {max} karakters.
+Skryf die bewys in hoogstens {max} karakters.
+Skryf wat verander het, in hoogstens {max} karakters.
+Dit is nie aangeteken nie. Niks is verander nie.
+Niemand kan sê of dit aangeteken is nie. Laai die bladsy weer en kyk voordat jy dit ’n tweede keer doen.
+Kontroles op hierdie weergawe
+Kontroles geslaag: {passed} uit {all}
+Nog niks is nagegaan nie.
+Die media speel
+Onderskrifte is daar
+Die skakels werk
+Die metadata is volledig
+Vasvra-antwoorde word nagesien
+Bruikbaar sonder sig of gehoor
+Iets anders
+Geslaag
+Misluk
+’n Kontrole wat misluk het, keer nie dat hierdie weergawe gepubliseer word nie en is nie ’n beoordeling nie. Dit is wat ’n beoordelaar lees voordat hy besluit, en die rekord dat iemand gekyk het.
+Teken ’n kontrole aan
+Watter kontrole
+Het dit geslaag
+Waarna jy gekyk het, en wat jy gesien het (opsioneel)
+Bewys vir die kontrole
+Teken die kontrole aan
+Alle kontroles, insluitend dié wat deur ’n latere kontrole vervang is: {count}
+Wat in hierdie weergawe verander het
+Nog geen klassifikasie nie.
+Sê wat verander het en of dit ’n nuwe beoordeling nodig het: dit is wat die volgende beoordelaar eerste lees.
+Spelling en tikfoute
+Media vervang
+Struktuur verander
+Klein inhoudsverandering
+Verandering in godsdienstige inhoud
+Bronne verander
+Lae risiko
+Medium risiko
+Hoë risiko
+Kritieke risiko
+Het ’n nuwe beoordeling nodig
+Het nie ’n nuwe beoordeling nodig nie
+Klassifiseer wat verander het
+Watter soort verandering
+Hoe riskant
+Die weergawe waaruit hierdie een kom
+Nie van ’n ander weergawe gekopieer nie
+Weergawe {number}
+’n Verandering in godsdienstige inhoud of ’n verandering van bronne is nooit lae risiko nie en het altyd ’n nuwe beoordeling nodig, dus is daardie twee gestel en gesluit.
+Wat verander het, in jou eie woorde
+Waarom dit so geklassifiseer is
+Teken die klassifikasie aan
+### zh-hans
+这个版本在发布前需要什么
+未关闭：{count}
+没有未关闭的要求
+发布无论如何都需要一份学术通过意见，那就是设置 {setting}。这里的要求更严格也更具体：这个版本讲授某个学科，所以通过意见必须来自获准审阅该学科的人，未获准的审阅者甚至不能被分派到它。
+刚才无法重新统计通过意见，所以下面显示的内容可能稍有滞后。
+仍未关闭的审阅要求：{count}。
+其中没有获准审阅该学科的审阅者的：{count}。这样的要求谁也无法关闭：要么书面豁免，要么授权某人审阅该学科。
+这个版本因给出意见的审阅者被暂停而搁置的通过意见：{count}。被搁置的不计入发布所需，即使审阅者恢复资格也仍然搁置：这个版本需要另一位审阅者重新审阅。
+除了每个版本都需要的通过意见，这个版本没有别的要求。
+把要求写下来，学科才起作用。
+某个学科
+技术
+学术
+通过意见未统计
+通过意见：{have}／{need}
+没有获准审阅它的审阅者
+可以关闭它的审阅者：{count}
+由 {name} 豁免
+由治理人员豁免
+等待通过意见
+已满足
+已豁免
+豁免
+豁免后，这个版本可以不经所要求的审阅就发布。理由会连同你的名字一起保存。
+为什么不需要这次审阅
+豁免理由
+书面豁免
+取消
+处理中…
+重新统计通过意见
+通过意见在记录时会关闭它对应的要求。重新统计用于相反的顺序：通过意见到达之后才写下的要求，或之后才获准审阅该学科的审阅者。
+要求审阅某个学科
+需要审阅的学科
+审阅类型
+所需通过意见数
+写下来
+提高通过意见数会重新打开已满足的要求，因为状态取决于通过意见和这个数字。降低它不会重新打开任何要求。
+已写下。在记录到足够的通过意见之前，它保持未关闭。
+已写下。它所需的通过意见已经记录，所以已满足。
+已写下。这项要求原先已满足或已豁免，现在重新打开，直到通过意见足够。
+已豁免，并附上你的理由和名字。
+这项要求早已豁免。没有任何更改。
+已重新统计。这次统计中满足的：{met}。仍未关闭：{open}。
+已登记。
+请先重新登录。
+这不由你决定。没有任何更改。
+这项要求已被豁免，只有治理人员可以重新打开。没有任何更改。
+请选择需要审阅的学科。
+请填写整数的通过意见数，从 {min} 到 {max}。
+该学科已不再使用。请重新加载页面并另选一个。
+该版本或要求已不存在。请重新加载页面。
+请写下理由，不超过 {max} 个字符。
+请用不超过 {max} 个字符写下依据。
+请用不超过 {max} 个字符写下更改了什么。
+未记录。没有任何更改。
+无法确定这是否已记录。请重新加载页面查看后再做第二次。
+这个版本的检查
+已通过的检查：{all} 项中的 {passed} 项
+尚未检查任何内容。
+媒体可以播放
+有字幕
+链接可以打开
+元数据完整
+测验答案会评分
+无需视觉或听觉即可使用
+其他情况
+通过
+未通过
+未通过的检查不会阻止这个版本发布，也不是审阅。它是审阅者做决定前阅读的内容，也是有人看过的记录。
+记录一项检查
+哪项检查
+是否通过
+你看了什么，看到了什么（可选）
+检查的依据
+记录这项检查
+所有检查，包括被后来的检查取代的：{count}
+这个版本更改了什么
+尚未分类。
+说明更改了什么以及是否需要重新审阅：这是下一位审阅者最先阅读的内容。
+拼写和错字
+更换了媒体
+结构有变化
+内容小改动
+宗教内容有更改
+来源有变化
+低风险
+中风险
+高风险
+严重风险
+需要重新审阅
+不需要重新审阅
+给更改分类
+哪种更改
+风险多大
+这个版本的来源版本
+不是从其他版本复制的
+第 {number} 版
+宗教内容的更改或来源的变化绝不是低风险，并且总是需要重新审阅，所以这两项已设定并锁定。
+更改了什么，用你自己的话说
+为什么这样分类
+记录分类
+### zh-hant
+這個版本在發布前需要什麼
+未關閉：{count}
+沒有未關閉的要求
+發布無論如何都需要一份學術通過意見，那就是設定 {setting}。這裡的要求更嚴格也更具體：這個版本講授某個學科，所以通過意見必須來自獲准審閱該學科的人，未獲准的審閱者甚至不能被分派到它。
+剛才無法重新統計通過意見，所以下面顯示的內容可能稍有延遲。
+仍未關閉的審閱要求：{count}。
+其中沒有獲准審閱該學科的審閱者的：{count}。這樣的要求誰也無法關閉：要麼書面豁免，要麼授權某人審閱該學科。
+這個版本因給出意見的審閱者被暫停而擱置的通過意見：{count}。被擱置的不計入發布所需，即使審閱者恢復資格也仍然擱置：這個版本需要另一位審閱者重新審閱。
+除了每個版本都需要的通過意見，這個版本沒有別的要求。
+把要求寫下來，學科才起作用。
+某個學科
+技術
+學術
+通過意見未統計
+通過意見：{have}／{need}
+沒有獲准審閱它的審閱者
+可以關閉它的審閱者：{count}
+由 {name} 豁免
+由治理人員豁免
+等待通過意見
+已滿足
+已豁免
+豁免
+豁免後，這個版本可以不經所要求的審閱就發布。理由會連同你的名字一起保存。
+為什麼不需要這次審閱
+豁免理由
+書面豁免
+取消
+處理中…
+重新統計通過意見
+通過意見在記錄時會關閉它對應的要求。重新統計用於相反的順序：通過意見到達之後才寫下的要求，或之後才獲准審閱該學科的審閱者。
+要求審閱某個學科
+需要審閱的學科
+審閱類型
+所需通過意見數
+寫下來
+提高通過意見數會重新打開已滿足的要求，因為狀態取決於通過意見和這個數字。降低它不會重新打開任何要求。
+已寫下。在記錄到足夠的通過意見之前，它保持未關閉。
+已寫下。它所需的通過意見已經記錄，所以已滿足。
+已寫下。這項要求原先已滿足或已豁免，現在重新打開，直到通過意見足夠。
+已豁免，並附上你的理由和名字。
+這項要求早已豁免。沒有任何變更。
+已重新統計。這次統計中滿足的：{met}。仍未關閉：{open}。
+已登記。
+請先重新登入。
+這不由你決定。沒有任何變更。
+這項要求已被豁免，只有治理人員可以重新打開。沒有任何變更。
+請選擇需要審閱的學科。
+請填寫整數的通過意見數，從 {min} 到 {max}。
+該學科已不再使用。請重新載入頁面並另選一個。
+該版本或要求已不存在。請重新載入頁面。
+請寫下理由，不超過 {max} 個字元。
+請用不超過 {max} 個字元寫下依據。
+請用不超過 {max} 個字元寫下變更了什麼。
+未記錄。沒有任何變更。
+無法確定這是否已記錄。請重新載入頁面查看後再做第二次。
+這個版本的檢查
+已通過的檢查：{all} 項中的 {passed} 項
+尚未檢查任何內容。
+媒體可以播放
+有字幕
+連結可以打開
+中繼資料完整
+測驗答案會評分
+無需視覺或聽覺即可使用
+其他情況
+通過
+未通過
+未通過的檢查不會阻止這個版本發布，也不是審閱。它是審閱者做決定前閱讀的內容，也是有人看過的記錄。
+記錄一項檢查
+哪項檢查
+是否通過
+你看了什麼，看到了什麼（選填）
+檢查的依據
+記錄這項檢查
+所有檢查，包括被後來的檢查取代的：{count}
+這個版本變更了什麼
+尚未分類。
+說明變更了什麼以及是否需要重新審閱：這是下一位審閱者最先閱讀的內容。
+拼寫和錯字
+更換了媒體
+結構有變化
+內容小改動
+宗教內容有變更
+來源有變化
+低風險
+中風險
+高風險
+嚴重風險
+需要重新審閱
+不需要重新審閱
+給變更分類
+哪種變更
+風險多大
+這個版本的來源版本
+不是從其他版本複製的
+第 {number} 版
+宗教內容的變更或來源的變化絕不是低風險，並且總是需要重新審閱，所以這兩項已設定並鎖定。
+變更了什麼，用你自己的話說
+為什麼這樣分類
+記錄分類
+### vi
+Phiên bản này cần gì trước khi có thể xuất bản
+Đang mở: {count}
+Không có gì đang mở
+Việc xuất bản luôn cần một chấp thuận học thuật; đó là thiết lập {setting}. Một yêu cầu ở đây chặt hơn và cụ thể hơn: phiên bản này dạy một môn, nên chấp thuận phải đến từ người được phép duyệt môn đó, và người duyệt không được phép thì thậm chí không thể được giao phiên bản này.
+Vừa rồi không đếm lại được các chấp thuận, nên những gì hiện bên dưới có thể hơi cũ.
+Yêu cầu duyệt còn đang mở: {count}.
+Trong đó, không có người duyệt nào được phép duyệt môn ấy: {count}. Không ai đóng được một yêu cầu như vậy: hoặc nó được miễn bằng văn bản, hoặc có người được cấp quyền duyệt môn ấy.
+Chấp thuận của phiên bản này bị gác lại vì người duyệt đã cho chúng bị tạm ngưng: {count}. Những gì bị gác lại không được tính cho việc xuất bản, và vẫn bị gác lại dù người duyệt được phục hồi: phiên bản cần một lượt duyệt mới của người duyệt khác.
+Phiên bản này không bị yêu cầu gì ngoài chấp thuận mà phiên bản nào cũng cần.
+Chính việc ghi yêu cầu xuống mới làm cho môn học có ý nghĩa.
+Một môn
+Kỹ thuật
+Học thuật
+Chấp thuận chưa được đếm
+Chấp thuận: {have} trên {need}
+Không có người duyệt nào được phép duyệt mục này
+Người duyệt có thể đóng nó: {count}
+Được miễn bởi {name}
+Được miễn bởi nhân viên quản trị
+Đang chờ chấp thuận
+Đã đạt
+Đã miễn
+Miễn
+Miễn nghĩa là phiên bản này được xuất bản mà không qua lượt duyệt đã được yêu cầu. Lý do được lưu kèm tên bạn.
+Vì sao không cần lượt duyệt này
+Lý do miễn
+Miễn bằng văn bản
+Huỷ
+Đang xử lý…
+Đếm lại các chấp thuận
+Một chấp thuận tự đóng yêu cầu của nó khi được ghi nhận. Đếm lại dành cho thứ tự ngược lại: một yêu cầu được ghi sau khi chấp thuận đã đến, hoặc một người duyệt được cấp quyền duyệt môn ấy về sau.
+Yêu cầu duyệt một môn
+Môn cần được duyệt
+Loại duyệt
+Số chấp thuận cần có
+Ghi xuống
+Tăng số chấp thuận sẽ mở lại một yêu cầu đã đạt, vì trạng thái phụ thuộc vào các chấp thuận và con số ấy. Giảm nó thì không mở lại gì.
+Đã ghi xuống. Yêu cầu còn mở cho đến khi đủ chấp thuận được ghi nhận.
+Đã ghi xuống. Các chấp thuận nó cần đã được ghi nhận sẵn, nên nó đã đạt.
+Đã ghi xuống. Yêu cầu này đã đạt hoặc đã được miễn, và mở lại cho đến khi đủ chấp thuận.
+Đã miễn, kèm lý do và tên của bạn.
+Yêu cầu này đã được miễn từ trước. Không có gì thay đổi.
+Đã đếm lại. Đạt nhờ lần đếm này: {met}. Còn mở: {open}.
+Đã ghi nhận.
+Hãy đăng nhập lại trước.
+Việc đó không do bạn quyết định. Không có gì thay đổi.
+Yêu cầu này đã được miễn, và chỉ nhân viên quản trị mới được mở lại. Không có gì thay đổi.
+Hãy chọn môn cần được duyệt.
+Hãy yêu cầu một số nguyên chấp thuận, từ {min} đến {max}.
+Môn đó không còn được dùng. Hãy tải lại trang và chọn môn khác.
+Phiên bản hoặc yêu cầu đó không còn nữa. Hãy tải lại trang.
+Hãy viết lý do, không quá {max} ký tự.
+Hãy viết bằng chứng trong không quá {max} ký tự.
+Hãy viết điều gì đã thay đổi, không quá {max} ký tự.
+Việc đó chưa được ghi lại. Không có gì bị thay đổi.
+Không ai nói được việc đó đã được ghi nhận hay chưa. Hãy tải lại trang và xem trước khi làm lần thứ hai.
+Các kiểm tra trên phiên bản này
+Kiểm tra đã đạt: {passed} trên {all}
+Chưa kiểm tra gì.
+Phương tiện phát được
+Có phụ đề
+Liên kết mở được
+Siêu dữ liệu đầy đủ
+Câu trả lời trắc nghiệm được chấm
+Dùng được khi không nhìn hoặc không nghe
+Việc khác
+Đạt
+Không đạt
+Một kiểm tra không đạt không ngăn phiên bản này xuất bản và không phải là một lượt duyệt. Đó là thứ người duyệt đọc trước khi quyết định, và là ghi chép rằng đã có người xem.
+Ghi một kiểm tra
+Kiểm tra nào
+Có đạt không
+Bạn đã xem gì, và đã thấy gì (không bắt buộc)
+Bằng chứng cho kiểm tra
+Ghi kiểm tra này
+Mọi kiểm tra, kể cả những kiểm tra đã bị kiểm tra sau thay thế: {count}
+Điều gì đã thay đổi trong phiên bản này
+Chưa phân loại.
+Hãy nói điều gì đã thay đổi và có cần một lượt duyệt mới không: đó là thứ người duyệt kế tiếp đọc trước tiên.
+Chính tả và lỗi đánh máy
+Thay phương tiện
+Đổi cấu trúc
+Thay đổi nhỏ về nội dung
+Thay đổi nội dung tôn giáo
+Đổi nguồn
+Rủi ro thấp
+Rủi ro trung bình
+Rủi ro cao
+Rủi ro nghiêm trọng
+Cần một lượt duyệt mới
+Không cần lượt duyệt mới
+Phân loại điều đã thay đổi
+Loại thay đổi nào
+Rủi ro đến đâu
+Phiên bản mà bản này bắt nguồn
+Không sao chép từ phiên bản khác
+Phiên bản {number}
+Thay đổi nội dung tôn giáo hoặc đổi nguồn không bao giờ là rủi ro thấp và luôn cần một lượt duyệt mới, nên hai mục đó được đặt sẵn và khóa lại.
+Điều gì đã thay đổi, theo lời của bạn
+Vì sao được phân loại như vậy
+Ghi phân loại
+### th
+เวอร์ชันนี้ต้องการอะไรก่อนจะเผยแพร่ได้
+ยังเปิดอยู่: {count}
+ไม่มีข้อใดเปิดอยู่
+การเผยแพร่ต้องมีการอนุมัติทางวิชาการเสมอ ซึ่งก็คือการตั้งค่า {setting} ข้อกำหนดตรงนี้เข้มกว่าและเจาะจงกว่า: เวอร์ชันนี้สอนวิชาหนึ่ง การอนุมัติจึงต้องมาจากผู้ที่ได้รับอนุญาตให้ตรวจทานวิชานั้น และผู้ตรวจทานที่ไม่ได้รับอนุญาตจะถูกมอบหมายให้ตรวจไม่ได้ด้วยซ้ำ
+ขณะนี้นับการอนุมัติใหม่ไม่ได้ สิ่งที่แสดงด้านล่างจึงอาจล้าหลังเล็กน้อย
+ข้อกำหนดการตรวจทานที่ยังเปิดอยู่: {count}
+ในจำนวนนั้น ที่ไม่มีผู้ตรวจทานซึ่งได้รับอนุญาตสำหรับวิชานั้น: {count} ข้อกำหนดเช่นนี้ไม่มีใครปิดได้: ต้องยกเว้นเป็นลายลักษณ์อักษร หรือต้องมีผู้ได้รับอนุญาตสำหรับวิชานั้น
+การอนุมัติของเวอร์ชันนี้ที่ถูกพักไว้เพราะผู้ตรวจทานที่ให้ไว้ถูกระงับ: {count} สิ่งที่ถูกพักไว้จะไม่ถูกนับเพื่อการเผยแพร่ และยังคงถูกพักไว้แม้ผู้ตรวจทานจะได้รับการคืนสถานะ: เวอร์ชันนี้ต้องได้รับการตรวจทานใหม่จากผู้ตรวจทานคนอื่น
+ไม่มีสิ่งใดที่เวอร์ชันนี้ต้องมีนอกจากการอนุมัติที่ทุกเวอร์ชันต้องมี
+การเขียนข้อกำหนดลงไปคือสิ่งที่ทำให้วิชานั้นมีผล
+วิชาหนึ่ง
+ด้านเทคนิค
+ด้านวิชาการศาสนา
+ยังไม่ได้นับการอนุมัติ
+การอนุมัติ: {have} จาก {need}
+ไม่มีผู้ตรวจทานที่ได้รับอนุญาตสำหรับข้อนี้
+ผู้ตรวจทานที่ปิดข้อนี้ได้: {count}
+ยกเว้นโดย {name}
+ยกเว้นโดยเจ้าหน้าที่กำกับดูแล
+รอการอนุมัติ
+ครบแล้ว
+ยกเว้นแล้ว
+ยกเว้น
+การยกเว้นทำให้เวอร์ชันนี้เผยแพร่ได้โดยไม่ต้องผ่านการตรวจทานที่ขอไว้ เหตุผลจะถูกเก็บไว้พร้อมชื่อของคุณ
+เหตุใดจึงไม่ต้องตรวจทานครั้งนี้
+เหตุผลของการยกเว้น
+ยกเว้นเป็นลายลักษณ์อักษร
+ยกเลิก
+กำลังดำเนินการ…
+นับการอนุมัติใหม่
+การอนุมัติจะปิดข้อกำหนดของตัวเองเมื่อถูกบันทึก การนับใหม่มีไว้สำหรับลำดับกลับกัน: ข้อกำหนดที่เขียนหลังจากการอนุมัติมาถึงแล้ว หรือผู้ตรวจทานที่ได้รับอนุญาตสำหรับวิชานั้นในภายหลัง
+กำหนดให้ต้องตรวจทานวิชาหนึ่ง
+วิชาที่ต้องตรวจทาน
+ประเภทการตรวจทาน
+จำนวนการอนุมัติที่ต้องมี
+เขียนลงไป
+การเพิ่มจำนวนการอนุมัติจะเปิดข้อกำหนดที่ครบแล้วขึ้นมาอีกครั้ง เพราะสถานะขึ้นอยู่กับการอนุมัติและจำนวนนั้น การลดจำนวนไม่เปิดสิ่งใดขึ้นมาอีก
+เขียนแล้ว ข้อนี้จะเปิดอยู่จนกว่าจะมีการอนุมัติที่บันทึกไว้เพียงพอ
+เขียนแล้ว การอนุมัติที่ข้อนี้ต้องมีถูกบันทึกไว้แล้ว จึงครบแล้ว
+เขียนแล้ว ข้อกำหนดนี้เคยครบหรือเคยถูกยกเว้น และเปิดอีกครั้งจนกว่าจะมีการอนุมัติเพียงพอ
+ยกเว้นแล้ว พร้อมเหตุผลและชื่อของคุณ
+ข้อกำหนดนี้ถูกยกเว้นอยู่แล้ว ไม่มีสิ่งใดเปลี่ยนแปลง
+นับใหม่แล้ว ครบจากการนับครั้งนี้: {met} ยังเปิดอยู่: {open}
+บันทึกแล้ว
+โปรดเข้าสู่ระบบอีกครั้งก่อน
+เรื่องนี้คุณไม่ได้เป็นผู้ตัดสิน ไม่มีสิ่งใดเปลี่ยนแปลง
+ข้อกำหนดนี้ถูกยกเว้นแล้ว และมีเพียงเจ้าหน้าที่กำกับดูแลเท่านั้นที่เปิดอีกครั้งได้ ไม่มีสิ่งใดเปลี่ยนแปลง
+เลือกวิชาที่ต้องตรวจทาน
+ขอจำนวนการอนุมัติเป็นจำนวนเต็ม ตั้งแต่ {min} ถึง {max}
+วิชานั้นไม่ได้ใช้แล้ว โหลดหน้านี้ใหม่แล้วเลือกวิชาอื่น
+เวอร์ชันหรือข้อกำหนดนั้นไม่มีแล้ว โหลดหน้านี้ใหม่
+เขียนเหตุผล ไม่เกิน {max} อักขระ
+เขียนหลักฐานไม่เกิน {max} อักขระ
+เขียนว่าอะไรเปลี่ยน ไม่เกิน {max} อักขระ
+ไม่ได้บันทึก ไม่มีอะไรถูกเปลี่ยน
+ไม่มีใครบอกได้ว่าสิ่งนั้นถูกบันทึกหรือไม่ โหลดหน้านี้ใหม่แล้วดูก่อนจะทำเป็นครั้งที่สอง
+การตรวจสอบของเวอร์ชันนี้
+การตรวจที่ผ่าน: {passed} จาก {all}
+ยังไม่ได้ตรวจสอบสิ่งใด
+สื่อเล่นได้
+มีคำบรรยาย
+ลิงก์เปิดได้
+ข้อมูลเมตาครบถ้วน
+คำตอบแบบทดสอบได้รับการให้คะแนน
+ใช้ได้โดยไม่ต้องมองเห็นหรือได้ยิน
+เรื่องอื่น
+ผ่าน
+ไม่ผ่าน
+การตรวจสอบที่ไม่ผ่านไม่ได้ห้ามเวอร์ชันนี้เผยแพร่ และไม่ใช่การตรวจทาน เป็นสิ่งที่ผู้ตรวจทานอ่านก่อนตัดสินใจ และเป็นบันทึกว่ามีคนดูแล้ว
+บันทึกการตรวจสอบ
+การตรวจสอบใด
+ผ่านหรือไม่
+คุณดูอะไร และเห็นอะไร (ไม่บังคับ)
+หลักฐานของการตรวจสอบ
+บันทึกการตรวจสอบนี้
+การตรวจสอบทั้งหมด รวมถึงรายการที่ถูกการตรวจสอบภายหลังแทนที่: {count}
+อะไรเปลี่ยนในเวอร์ชันนี้
+ยังไม่มีการจัดประเภท
+บอกว่าอะไรเปลี่ยนและต้องตรวจทานใหม่หรือไม่: เป็นสิ่งแรกที่ผู้ตรวจทานคนถัดไปอ่าน
+การสะกดและคำพิมพ์ผิด
+เปลี่ยนสื่อ
+โครงสร้างเปลี่ยน
+การเปลี่ยนเนื้อหาเล็กน้อย
+การเปลี่ยนเนื้อหาทางศาสนา
+แหล่งอ้างอิงเปลี่ยน
+ความเสี่ยงต่ำ
+ความเสี่ยงปานกลาง
+ความเสี่ยงสูง
+ความเสี่ยงวิกฤต
+ต้องตรวจทานใหม่
+ไม่ต้องตรวจทานใหม่
+จัดประเภทสิ่งที่เปลี่ยน
+การเปลี่ยนแปลงประเภทใด
+เสี่ยงเพียงใด
+เวอร์ชันที่เวอร์ชันนี้มาจาก
+ไม่ได้คัดลอกจากเวอร์ชันอื่น
+ฉบับที่ {number}
+การเปลี่ยนเนื้อหาทางศาสนาหรือการเปลี่ยนแหล่งอ้างอิงไม่เคยเป็นความเสี่ยงต่ำและต้องตรวจทานใหม่เสมอ สองช่องนี้จึงถูกตั้งค่าและล็อกไว้
+อะไรเปลี่ยน ด้วยคำของคุณเอง
+เหตุใดจึงจัดประเภทเช่นนี้
+บันทึกการจัดประเภท
+### fil
+Ang kailangan ng bersiyong ito bago ito mailathala
+Bukas: {count}
+Walang bukas
+Kailangan ng paglalathala ang isang pag-aprubang pang-iskolar sa anumang kaso; iyon ang setting na {setting}. Mas mahigpit at mas tiyak ang kinakailangan dito: nagtuturo ang bersiyong ito ng isang paksa, kaya ang pag-apruba ay dapat manggaling sa taong awtorisado para sa paksang iyon, at ang tagasuring hindi awtorisado ay hindi man lang maitatalaga rito.
+Hindi nabilang muli ang mga pag-apruba ngayon, kaya maaaring medyo luma ang ipinapakita sa ibaba.
+Mga kinakailangan sa pagsusuri na bukas pa: {count}.
+Sa mga iyon, ang walang tagasuring awtorisado para sa paksa: {count}. Walang makapagsasara ng ganoong kinakailangan: alinman sa palampasin ito nang nakasulat, o may bigyan ng awtorisasyon sa paksa.
+Mga pag-apruba sa bersiyong ito na isinantabi dahil sinuspinde ang tagasuring nagbigay ng mga ito: {count}. Ang isinantabi ay hindi ibinibilang para sa paglalathala, at nananatiling nakasantabi kahit ibalik ang tagasuri: kailangan ng bersiyon ang bagong pagsusuri ng ibang tagasuri.
+Walang hinihingi sa bersiyong ito maliban sa pag-aprubang kailangan ng bawat bersiyon.
+Ang pagsusulat ng kinakailangan ang nagbibigay-halaga sa paksa.
+Isang paksa
+Teknikal
+Pang-iskolar
+Hindi nabilang ang mga pag-apruba
+Mga pag-apruba: {have} sa {need}
+Walang tagasuring awtorisado para dito
+Mga tagasuring makapagsasara nito: {count}
+Pinalampas ni {name}
+Pinalampas ng mga kawani ng pamamahala
+Naghihintay ng mga pag-apruba
+Natugunan
+Pinalampas
+Palampasin
+Ang pagpapalampas ay nagpapahintulot na mailathala ang bersiyong ito nang wala ang pagsusuring hiningi. Iniimbak ang dahilan kasama ang pangalan mo.
+Bakit hindi kailangan ang pagsusuring ito
+Dahilan ng pagpapalampas
+Palampasin nang nakasulat
+Kanselahin
+Ginagawa…
+Bilanging muli ang mga pag-apruba
+Isinasara ng isang pag-apruba ang sarili nitong kinakailangan habang itinatala ito. Ang muling pagbilang ay para sa kabilang pagkakasunod: kinakailangang isinulat matapos dumating ang mga pag-apruba, o tagasuring binigyan ng awtorisasyon sa paksa pagkatapos.
+Humingi ng pagsusuri sa isang paksa
+Paksang kailangang suriin
+Uri ng pagsusuri
+Mga pag-aprubang kailangan
+Isulat ito
+Ang pagtataas ng bilang ng mga pag-apruba ay muling nagbubukas ng kinakailangang natugunan na, dahil ang kalagayan ay sumusunod sa mga pag-apruba at sa bilang. Ang pagbababa nito ay walang muling binubuksan.
+Naisulat na. Bukas ito hanggang may sapat na pag-aprubang maitala.
+Naisulat na. Nakatala na ang mga pag-aprubang kailangan nito, kaya natugunan na ito.
+Naisulat na. Natugunan o pinalampas ang kinakailangang ito, at bukas itong muli hanggang sumapat ang mga pag-apruba.
+Pinalampas, kasama ang dahilan at pangalan mo.
+Pinalampas na ang kinakailangang ito. Walang binago.
+Nabilang muli. Natugunan sa pagbilang na ito: {met}. Bukas pa: {open}.
+Naitala.
+Mag-sign in muna ulit.
+Hindi ikaw ang magpapasya niyan. Walang binago.
+Pinalampas ang kinakailangang ito, at ang mga kawani ng pamamahala lamang ang makapagbubukas nitong muli. Walang binago.
+Piliin kung aling paksa ang kailangang suriin.
+Humingi ng buong bilang ng mga pag-apruba, mula {min} hanggang {max}.
+Hindi na ginagamit ang paksang iyon. I-load muli ang pahina at pumili ng iba.
+Wala na ang bersiyon o kinakailangang iyon. I-load muli ang pahina.
+Isulat ang dahilan, nang hindi hihigit sa {max} character.
+Isulat ang ebidensiya nang hindi hihigit sa {max} character.
+Isulat kung ano ang nagbago, nang hindi hihigit sa {max} character.
+Hindi iyon naitala. Walang nabago.
+Walang makapagsasabi kung naitala iyon. I-load muli ang pahina at tingnan bago ito gawin sa ikalawang pagkakataon.
+Mga pagsisiyasat sa bersiyong ito
+Mga tsek na pumasa: {passed} sa {all}
+Wala pang nasisiyasat.
+Tumutugtog ang media
+May mga caption
+Bumubukas ang mga link
+Kumpleto ang metadata
+Namamarkahan ang mga sagot sa pagsusulit
+Magagamit nang walang paningin o pandinig
+Iba pa
+Pumasa
+Bumagsak
+Ang pagsisiyasat na bumagsak ay hindi pumipigil sa paglalathala ng bersiyong ito at hindi isang pagsusuri. Ito ang binabasa ng tagasuri bago magpasya, at ang tala na may tumingin.
+Magtala ng pagsisiyasat
+Aling pagsisiyasat
+Pumasa ba ito
+Ang tiningnan mo, at ang nakita mo (opsiyonal)
+Ebidensiya ng pagsisiyasat
+Itala ang pagsisiyasat
+Lahat ng pagsisiyasat, kasama ang mga pinalitan ng mas huling pagsisiyasat: {count}
+Ang nagbago sa bersiyong ito
+Wala pang klasipikasyon.
+Sabihin kung ano ang nagbago at kung kailangan nito ng bagong pagsusuri: ito ang unang binabasa ng susunod na tagasuri.
+Baybay at mga maling tipa
+Pinalitan ang media
+Nagbago ang estruktura
+Maliit na pagbabago sa nilalaman
+Pagbabago sa nilalamang panrelihiyon
+Nagbago ang mga sanggunian
+Mababang panganib
+Katamtamang panganib
+Mataas na panganib
+Kritikal na panganib
+Kailangan ng bagong pagsusuri
+Hindi kailangan ng bagong pagsusuri
+Uriin ang nagbago
+Anong uri ng pagbabago
+Gaano kapanganib
+Ang bersiyong pinagmulan nito
+Hindi kinopya mula sa ibang bersiyon
+Bersyon {number}
+Ang pagbabago sa nilalamang panrelihiyon o pagbabago ng mga sanggunian ay hindi kailanman mababang panganib at laging nangangailangan ng bagong pagsusuri, kaya nakatakda at nakakandado ang dalawang iyon.
+Ang nagbago, sa sarili mong mga salita
+Bakit ganito ang pag-uuri
+Itala ang klasipikasyon
+### uz
+Bu versiyaga nashr etilishidan oldin nima kerak
+Ochiq: {count}
+Ochiq narsa yoʻq
+Nashr etish uchun har qanday holatda ilmiy maʼqullash kerak; bu {setting} sozlamasidir. Bu yerdagi talab qatʼiyroq va aniqroq: bu versiya bir fanni oʻrgatadi, shuning uchun maʼqullash oʻsha fanni taqriz qilishga vakolatli kishidan kelishi kerak, vakolati yoʻq taqrizchi esa unga hatto tayinlanishi ham mumkin emas.
+Maʼqullashlarni hozir qayta sanab boʻlmadi, shuning uchun quyida koʻrsatilgani biroz eskirgan boʻlishi mumkin.
+Hali ochiq taqriz talablari: {count}.
+Ulardan fani uchun vakolatli taqrizchisi yoʻqlari: {count}. Bunday talabni hech kim yopa olmaydi: yo undan yozma ravishda voz kechiladi, yo kimgadir oʻsha fan boʻyicha vakolat beriladi.
+Bu versiyaning, ularni bergan taqrizchi toʻxtatib qoʻyilgani uchun chetga qoʻyilgan maʼqullashlari: {count}. Chetga qoʻyilgani nashr uchun hisoblanmaydi va taqrizchi tiklansa ham chetda qoladi: versiyaga boshqa taqrizchining yangi taqrizi kerak.
+Bu versiyadan har bir versiyaga kerak boʻlgan maʼqullashdan boshqa hech narsa talab qilinmaydi.
+Talabni yozib qoʻyishgina fanga ahamiyat beradi.
+Bir fan
+Texnik
+Ilmiy
+Maʼqullashlar sanalmagan
+Maʼqullashlar: {have} / {need}
+Buning uchun vakolatli taqrizchi yoʻq
+Uni yopa oladigan taqrizchilar: {count}
+{name} voz kechgan
+Boshqaruv xodimlari voz kechgan
+Maʼqullashlarni kutmoqda
+Bajarilgan
+Voz kechilgan
+Voz kechish
+Voz kechish bu versiyani soʻralgan taqrizsiz nashr etishga imkon beradi. Sabab ismingiz bilan birga saqlanadi.
+Nega bu taqriz kerak emas
+Voz kechish sababi
+Yozma ravishda voz kechish
+Bekor qilish
+Bajarilmoqda…
+Maʼqullashlarni qayta sanash
+Maʼqullash qayd etilganda oʻz talabini yopadi. Qayta sanash teskari tartib uchun: maʼqullashlar kelgandan keyin yozilgan talab yoki fan boʻyicha vakolatni keyinroq olgan taqrizchi.
+Fan taqrizini talab qilish
+Taqriz qilinishi kerak boʻlgan fan
+Taqriz turi
+Kerakli maʼqullashlar
+Yozib qoʻyish
+Maʼqullashlar sonini oshirish bajarilgan talabni qayta ochadi, chunki holat maʼqullashlar va shu songa bogʻliq. Uni kamaytirish hech narsani qayta ochmaydi.
+Yozib qoʻyildi. Yetarli maʼqullash qayd etilmaguncha u ochiq turadi.
+Yozib qoʻyildi. Unga kerakli maʼqullashlar allaqachon qayd etilgan, demak u bajarilgan.
+Yozib qoʻyildi. Bu talab bajarilgan yoki undan voz kechilgan edi, endi maʼqullashlar yetarli boʻlmaguncha yana ochiq.
+Voz kechildi, sababingiz va ismingiz bilan.
+Bu talabdan allaqachon voz kechilgan. Hech narsa oʻzgarmadi.
+Qayta sanaldi. Shu sanoq bilan bajarilgani: {met}. Hali ochiq: {open}.
+Qayd etildi.
+Avval qayta kiring.
+Buni siz hal qilmaysiz. Hech narsa oʻzgarmadi.
+Bu talabdan voz kechilgan, uni faqat boshqaruv xodimlari qayta ochishi mumkin. Hech narsa oʻzgarmadi.
+Qaysi fan taqriz qilinishi kerakligini tanlang.
+Maʼqullashlar sonini butun son bilan soʻrang, {min} dan {max} gacha.
+U fan endi ishlatilmaydi. Sahifani qayta yuklang va boshqasini tanlang.
+U versiya yoki talab endi yoʻq. Sahifani qayta yuklang.
+Sababni koʻpi bilan {max} ta belgida yozing.
+Dalilni koʻpi bilan {max} ta belgida yozing.
+Nima oʻzgarganini koʻpi bilan {max} ta belgida yozing.
+Bu qayd etilmadi. Hech narsa oʻzgarmadi.
+Bu qayd etilgan-etilmaganini hech kim ayta olmaydi. Sahifani qayta yuklang va ikkinchi marta qilishdan oldin qarab koʻring.
+Bu versiya tekshiruvlari
+Oʻtgan tekshiruvlar: {all} dan {passed}
+Hali hech narsa tekshirilmagan.
+Media ijro etiladi
+Subtitrlar bor
+Havolalar ochiladi
+Metamaʼlumotlar toʻliq
+Test javoblari baholanadi
+Koʻrmasdan yoki eshitmasdan foydalansa boʻladi
+Boshqa narsa
+Oʻtdi
+Oʻtmadi
+Oʻtmagan tekshiruv bu versiyaning nashrini toʻxtatmaydi va taqriz emas. Bu taqrizchi qaror qilishdan oldin oʻqiydigan narsa va kimdir qaraganining qaydi.
+Tekshiruvni qayd etish
+Qaysi tekshiruv
+Oʻtdimi
+Nimaga qaradingiz va nimani koʻrdingiz (ixtiyoriy)
+Tekshiruv dalili
+Shu tekshiruvni qayd etish
+Barcha tekshiruvlar, keyingi tekshiruv oʻrnini egallaganlari bilan birga: {count}
+Bu versiyada nima oʻzgardi
+Hali tasniflanmagan.
+Nima oʻzgarganini va yangi taqriz kerak-kerakmasligini ayting: keyingi taqrizchi birinchi boʻlib shuni oʻqiydi.
+Imlo va terish xatolari
+Media almashtirildi
+Tuzilma oʻzgardi
+Mazmundagi kichik oʻzgarish
+Diniy mazmundagi oʻzgarish
+Manbalar oʻzgardi
+Past xavf
+Oʻrtacha xavf
+Yuqori xavf
+Oʻta jiddiy xavf
+Yangi taqriz kerak
+Yangi taqriz kerak emas
+Oʻzgarganini tasniflash
+Qanday oʻzgarish
+Qanchalik xavfli
+Bu versiya kelib chiqqan versiya
+Boshqa versiyadan nusxalanmagan
+{number}-versiya
+Diniy mazmundagi oʻzgarish yoki manbalarning oʻzgarishi hech qachon past xavfli boʻlmaydi va doim yangi taqriz talab qiladi, shuning uchun bu ikkisi belgilab, qulflab qoʻyilgan.
+Nima oʻzgardi, oʻz soʻzlaringiz bilan
+Nega shunday tasniflangan
+Tasnifni qayd etish
+### kk
+Бұл нұсқаға жарияланар алдында не керек
+Ашық: {count}
+Ашық ештеңе жоқ
+Жариялау үшін қалай болғанда да ғылыми мақұлдау керек; бұл — {setting} баптауы. Мұндағы талап одан қатаң әрі нақты: бұл нұсқа бір пәнді оқытады, сондықтан мақұлдау сол пәнді рецензиялауға өкілетті адамнан келуі тиіс, ал өкілеттігі жоқ рецензент оған тіпті тағайындала алмайды.
+Мақұлдауларды дәл қазір қайта санау мүмкін болмады, сондықтан төменде көрсетілген сәл ескірген болуы мүмкін.
+Әлі ашық рецензия талаптары: {count}.
+Соның ішінде пәні бойынша өкілетті рецензенті жоқтары: {count}. Мұндай талапты ешкім жаба алмайды: не одан жазбаша түрде бас тартылады, не біреуге сол пән бойынша өкілеттік беріледі.
+Бұл нұсқаның, оларды берген рецензент тоқтатыла тұрғандықтан шетке қойылған мақұлдаулары: {count}. Шетке қойылғаны жариялау үшін есептелмейді және рецензент қалпына келтірілсе де шетте қалады: нұсқаға басқа рецензенттің жаңа рецензиясы қажет.
+Бұл нұсқадан әр нұсқаға керек мақұлдаудан басқа ештеңе талап етілмейді.
+Талапты жазып қою ғана пәнге мән береді.
+Бір пән
+Техникалық
+Ғылыми
+Мақұлдаулар саналмаған
+Мақұлдаулар: {have} / {need}
+Бұған өкілетті рецензент жоқ
+Оны жаба алатын рецензенттер: {count}
+{name} бас тартқан
+Басқару қызметкерлері бас тартқан
+Мақұлдауларды күтуде
+Орындалды
+Бас тартылды
+Бас тарту
+Бас тарту бұл нұсқаны сұралған рецензиясыз жариялауға мүмкіндік береді. Себеп атыңызбен бірге сақталады.
+Бұл рецензия неге қажет емес
+Бас тарту себебі
+Жазбаша түрде бас тарту
+Болдырмау
+Орындалып жатыр…
+Мақұлдауларды қайта санау
+Мақұлдау тіркелген кезде өз талабын жабады. Қайта санау кері рет үшін керек: мақұлдаулар келгеннен кейін жазылған талап немесе пән бойынша өкілеттікті кейін алған рецензент.
+Пәннің рецензиясын талап ету
+Рецензиялануы тиіс пән
+Рецензия түрі
+Қажет мақұлдаулар
+Жазып қою
+Мақұлдаулар санын көбейту орындалған талапты қайта ашады, өйткені күй мақұлдаулар мен сол санға байланысты. Оны азайту ештеңені қайта ашпайды.
+Жазылды. Жеткілікті мақұлдау тіркелгенше ол ашық тұрады.
+Жазылды. Оған қажет мақұлдаулар бұрыннан тіркелген, демек ол орындалды.
+Жазылды. Бұл талап орындалған немесе одан бас тартылған еді, енді мақұлдаулар жеткілікті болғанша қайта ашық.
+Бас тартылды, себебіңізбен және атыңызбен бірге.
+Бұл талаптан бұрыннан бас тартылған. Ештеңе өзгерген жоқ.
+Қайта саналды. Осы санақпен орындалғаны: {met}. Әлі ашық: {open}.
+Тіркелді.
+Алдымен қайта кіріңіз.
+Мұны сіз шешпейсіз. Ештеңе өзгерген жоқ.
+Бұл талаптан бас тартылған, оны тек басқару қызметкерлері қайта аша алады. Ештеңе өзгерген жоқ.
+Қай пән рецензиялануы тиіс екенін таңдаңыз.
+Мақұлдаулар санын бүтін санмен сұраңыз, {min} мен {max} аралығында.
+Ол пән енді қолданылмайды. Бетті қайта жүктеп, басқасын таңдаңыз.
+Ол нұсқа немесе талап енді жоқ. Бетті қайта жүктеңіз.
+Себепті ең көбі {max} таңбамен жазыңыз.
+Дәлелді ең көбі {max} таңбамен жазыңыз.
+Не өзгергенін ең көбі {max} таңбамен жазыңыз.
+Бұл жазылмады. Ештеңе өзгерген жоқ.
+Оның тіркелген-тіркелмегенін ешкім айта алмайды. Бетті қайта жүктеп, екінші рет жасамас бұрын қарап алыңыз.
+Бұл нұсқаның тексерулері
+Өткен тексерулер: {all} ішінен {passed}
+Әлі ештеңе тексерілмеген.
+Медиа ойнатылады
+Субтитрлер бар
+Сілтемелер ашылады
+Метадеректер толық
+Тест жауаптары бағаланады
+Көрмей не естімей қолдануға болады
+Басқа нәрсе
+Өтті
+Өтпеді
+Өтпеген тексеру бұл нұсқаның жариялануын тоқтатпайды және рецензия емес. Бұл — рецензент шешім қабылдамас бұрын оқитын нәрсе әрі біреудің қарағанының жазбасы.
+Тексеруді тіркеу
+Қай тексеру
+Өтті ме
+Неге қарадыңыз және не көрдіңіз (міндетті емес)
+Тексерудің дәлелі
+Осы тексеруді тіркеу
+Барлық тексерулер, кейінгі тексеру орнын басқандарын қоса: {count}
+Бұл нұсқада не өзгерді
+Әлі жіктелмеген.
+Не өзгергенін және жаңа рецензия керек пе, соны айтыңыз: келесі рецензент ең алдымен осыны оқиды.
+Емле және теру қателері
+Медиа ауыстырылды
+Құрылым өзгерді
+Мазмұндағы шағын өзгеріс
+Діни мазмұндағы өзгеріс
+Дереккөздер өзгерді
+Төмен қауіп
+Орташа қауіп
+Жоғары қауіп
+Аса жоғары қауіп
+Жаңа рецензия қажет
+Жаңа рецензия қажет емес
+Өзгергенді жіктеу
+Қандай өзгеріс
+Қаншалықты қауіпті
+Бұл нұсқа шыққан нұсқа
+Басқа нұсқадан көшірілмеген
+{number}-нұсқа
+Діни мазмұндағы өзгеріс немесе дереккөздердің өзгеруі ешқашан төмен қауіпті болмайды және әрқашан жаңа рецензияны қажет етеді, сондықтан бұл екеуі белгіленіп, құлыпталған.
+Не өзгерді, өз сөзіңізбен
+Неге осылай жіктелген
+Жіктеуді тіркеу
+### az
+Bu versiyaya dərc olunmazdan əvvəl nə lazımdır
+Açıq: {count}
+Açıq heç nə yoxdur
+Dərc üçün hər halda elmi təsdiq lazımdır; bu, {setting} tənzimləməsidir. Buradakı tələb daha sərt və daha konkretdir: bu versiya bir fənni öyrədir, ona görə təsdiq həmin fənnə rəy verməyə səlahiyyətli şəxsdən gəlməlidir, səlahiyyəti olmayan rəyçi isə ona heç təyin oluna da bilməz.
+Təsdiqləri indi yenidən saymaq mümkün olmadı, ona görə aşağıda göstərilən bir az köhnəlmiş ola bilər.
+Hələ açıq olan rəy tələbləri: {count}.
+Onlardan fənni üçün səlahiyyətli rəyçisi olmayanlar: {count}. Belə tələbi heç kim bağlaya bilməz: ya ondan yazılı şəkildə imtina edilir, ya da kiməsə həmin fənn üzrə səlahiyyət verilir.
+Bu versiyanın, onları verən rəyçi dayandırıldığı üçün kənara qoyulmuş təsdiqləri: {count}. Kənara qoyulan dərc üçün sayılmır və rəyçi bərpa edilsə də kənarda qalır: versiyaya başqa rəyçinin yeni rəyi lazımdır.
+Bu versiyadan hər versiyaya lazım olan təsdiqdən başqa heç nə tələb olunmur.
+Fənni əhəmiyyətli edən tələbin yazılmasıdır.
+Bir fənn
+Texniki
+Elmi
+Təsdiqlər sayılmayıb
+Təsdiqlər: {have} / {need}
+Bunun üçün səlahiyyətli rəyçi yoxdur
+Onu bağlaya bilən rəyçilər: {count}
+{name} imtina edib
+İdarəetmə əməkdaşları imtina edib
+Təsdiqləri gözləyir
+Yerinə yetirilib
+İmtina edilib
+İmtina et
+İmtina bu versiyanın istənilən rəy olmadan dərc olunmasına imkan verir. Səbəb adınızla birlikdə saxlanılır.
+Bu rəy niyə lazım deyil
+İmtinanın səbəbi
+Yazılı şəkildə imtina et
+Ləğv et
+İcra olunur…
+Təsdiqləri yenidən say
+Təsdiq qeydə alınarkən öz tələbini bağlayır. Yenidən sayma əks ardıcıllıq üçündür: təsdiqlər gəldikdən sonra yazılan tələb və ya fənn üzrə səlahiyyəti sonradan alan rəyçi.
+Fənnə rəy verilməsini tələb et
+Rəy verilməli olan fənn
+Rəyin növü
+Lazım olan təsdiqlər
+Yaz
+Təsdiqlərin sayını artırmaq yerinə yetirilmiş tələbi yenidən açır, çünki vəziyyət təsdiqlərdən və bu saydan asılıdır. Onu azaltmaq heç nəyi yenidən açmır.
+Yazıldı. Kifayət qədər təsdiq qeydə alınana qədər açıq qalır.
+Yazıldı. Ona lazım olan təsdiqlər artıq qeydə alınıb, deməli yerinə yetirilib.
+Yazıldı. Bu tələb yerinə yetirilmiş və ya ondan imtina edilmişdi, indi kifayət qədər təsdiq olana qədər yenidən açıqdır.
+İmtina edildi, səbəbiniz və adınızla birlikdə.
+Bu tələbdən artıq imtina edilmişdi. Heç nə dəyişmədi.
+Yenidən sayıldı. Bu sayma ilə yerinə yetirilən: {met}. Hələ açıq: {open}.
+Qeyd olundu.
+Əvvəlcə yenidən daxil olun.
+Buna siz qərar vermirsiniz. Heç nə dəyişmədi.
+Bu tələbdən imtina edilib və onu yalnız idarəetmə əməkdaşları yenidən aça bilər. Heç nə dəyişmədi.
+Hansı fənnə rəy verilməli olduğunu seçin.
+Təsdiqlərin sayını tam ədədlə istəyin, {min} ilə {max} arasında.
+Həmin fənn artıq istifadə olunmur. Səhifəni yenidən yükləyin və başqasını seçin.
+Həmin versiya və ya tələb artıq yoxdur. Səhifəni yenidən yükləyin.
+Səbəbi ən çoxu {max} simvolla yazın.
+Sübutu ən çoxu {max} simvolla yazın.
+Nəyin dəyişdiyini ən çoxu {max} simvolla yazın.
+Bu qeydə alınmadı. Heç nə dəyişmədi.
+Bunun qeydə alınıb-alınmadığını heç kim deyə bilməz. Səhifəni yenidən yükləyin və ikinci dəfə etməzdən əvvəl baxın.
+Bu versiyanın yoxlamaları
+Keçilmiş yoxlamalar: {all} yoxlamadan {passed}
+Hələ heç nə yoxlanılmayıb.
+Media oxunur
+Subtitrlər var
+Keçidlər açılır
+Metaməlumatlar tamdır
+Test cavabları qiymətləndirilir
+Görmədən və ya eşitmədən istifadə etmək olur
+Başqa bir şey
+Keçdi
+Keçmədi
+Keçməyən yoxlama bu versiyanın dərcini dayandırmır və rəy deyil. Bu, rəyçinin qərar verməzdən əvvəl oxuduğu şeydir və kiminsə baxdığının qeydidir.
+Yoxlamanı qeydə al
+Hansı yoxlama
+Keçdimi
+Nəyə baxdınız və nə gördünüz (istəyə görə)
+Yoxlamanın sübutu
+Bu yoxlamanı qeydə al
+Bütün yoxlamalar, sonrakı yoxlamanın əvəz etdikləri də daxil: {count}
+Bu versiyada nə dəyişdi
+Hələ təsnifat yoxdur.
+Nəyin dəyişdiyini və yeni rəyə ehtiyac olub-olmadığını deyin: növbəti rəyçi ilk olaraq bunu oxuyur.
+Orfoqrafiya və yığım səhvləri
+Media əvəz edildi
+Struktur dəyişdi
+Məzmunda kiçik dəyişiklik
+Dini məzmunda dəyişiklik
+Mənbələr dəyişdi
+Aşağı risk
+Orta risk
+Yüksək risk
+Kritik risk
+Yeni rəy lazımdır
+Yeni rəy lazım deyil
+Dəyişəni təsnif et
+Hansı növ dəyişiklik
+Nə qədər riskli
+Bu versiyanın yarandığı versiya
+Başqa versiyadan köçürülməyib
+Versiya {number}
+Dini məzmundakı dəyişiklik və ya mənbələrin dəyişməsi heç vaxt aşağı riskli olmur və həmişə yeni rəy tələb edir, ona görə bu ikisi təyin edilib və kilidlənib.
+Nə dəyişdi, öz sözlərinizlə
+Niyə belə təsnif edilib
+Təsnifatı qeydə al
+### tg
+Ба ин нусха пеш аз нашр чӣ лозим аст
+Кушода: {count}
+Ҳеҷ чиз кушода нест
+Нашр дар ҳар ҳол як тасдиқи илмиро талаб мекунад; ин танзими {setting} аст. Талаби ин ҷо сахттар ва мушаххастар аст: ин нусха як фанро таълим медиҳад, пас тасдиқ бояд аз касе ояд, ки барои бознигарии ҳамон фан ваколат дорад, ва бознигаре, ки ваколат надорад, ҳатто ба он таъин шуда наметавонад.
+Тасдиқҳоро ҳозир аз нав шумурдан муяссар нашуд, бинобар ин он чи дар поён нишон дода шудааст, шояд каме кӯҳна бошад.
+Талаботи бознигарие, ки ҳанӯз кушодаанд: {count}.
+Аз онҳо, бе бознигаре, ки барои фан ваколат дошта бошад: {count}. Чунин талабро ҳеҷ кас баста наметавонад: ё аз он ба таври хаттӣ даст кашида мешавад, ё ба касе барои ҳамон фан ваколат дода мешавад.
+Тасдиқҳои ин нусха, ки як сӯ гузошта шудаанд, зеро бознигаре, ки онҳоро дода буд, боздошта шуд: {count}. Он чи як сӯ гузошта шудааст, барои нашр ба ҳисоб намеравад ва агар бознигар барқарор шавад ҳам, як сӯ мемонад: нусха ба бознигарии нави бознигари дигар ниёз дорад.
+Аз ин нусха ғайр аз тасдиқе, ки ба ҳар нусха лозим аст, чизе талаб карда намешавад.
+Маҳз навишта мондани талаб ба фан аҳамият медиҳад.
+Як фан
+Техникӣ
+Илмӣ
+Тасдиқҳо шумурда нашудаанд
+Тасдиқҳо: {have} аз {need}
+Барои ин бознигари ваколатдор нест
+Бознигароне, ки онро баста метавонанд: {count}
+{name} аз он даст кашид
+Кормандони идоракунӣ аз он даст кашиданд
+Мунтазири тасдиқҳо
+Иҷро шуд
+Аз он даст кашида шуд
+Даст кашидан
+Даст кашидан имкон медиҳад, ки ин нусха бе бознигарии дархостшуда нашр шавад. Сабаб ҳамроҳи номи шумо нигоҳ дошта мешавад.
+Чаро ин бознигарӣ лозим нест
+Сабаби даст кашидан
+Ба таври хаттӣ даст кашидан
+Бекор кардан
+Кор карда истодааст…
+Тасдиқҳоро аз нав шумурдан
+Тасдиқ ҳангоми сабт шудан талаби худро мебандад. Аз нав шумурдан барои тартиби баръакс аст: талабе, ки баъд аз расидани тасдиқҳо навишта шудааст, ё бознигаре, ки ваколати фанро баъдтар гирифтааст.
+Бознигарии фанро талаб кардан
+Фанне, ки бояд бознигарӣ шавад
+Навъи бознигарӣ
+Тасдиқҳои лозимӣ
+Навишта мондан
+Зиёд кардани шумораи тасдиқҳо талаби иҷрошударо аз нав мекушояд, зеро ҳолат ба тасдиқҳо ва ҳамин шумора вобаста аст. Кам кардани он чизеро аз нав намекушояд.
+Навишта шуд. То сабт шудани тасдиқҳои кофӣ он кушода мемонад.
+Навишта шуд. Тасдиқҳое, ки ба он лозим буданд, аллакай сабт шудаанд, пас он иҷро шудааст.
+Навишта шуд. Ин талаб иҷро шуда буд ё аз он даст кашида шуда буд, ва то кофӣ шудани тасдиқҳо боз кушода аст.
+Даст кашида шуд, бо сабаб ва номи шумо.
+Аз ин талаб аллакай даст кашида шуда буд. Чизе тағйир наёфт.
+Аз нав шумурда шуд. Бо ин шумориш иҷро шуд: {met}. Ҳанӯз кушода: {open}.
+Сабт шуд.
+Аввал аз нав ворид шавед.
+Инро шумо ҳал намекунед. Чизе тағйир наёфт.
+Аз ин талаб даст кашида шудааст, ва онро танҳо кормандони идоракунӣ аз нав кушода метавонанд. Чизе тағйир наёфт.
+Интихоб кунед, ки кадом фан бояд бознигарӣ шавад.
+Шумораи бутуни тасдиқҳоро пурсед, аз {min} то {max}.
+Он фан дигар истифода намешавад. Саҳифаро аз нав бор кунед ва дигареро интихоб кунед.
+Он нусха ё талаб дигар вуҷуд надорад. Саҳифаро аз нав бор кунед.
+Сабабро бо на бештар аз {max} аломат нависед.
+Далелро бо на бештар аз {max} аломат нависед.
+Он чиро, ки тағйир ёфт, бо на бештар аз {max} аломат нависед.
+Ин сабт нашуд. Чизе тағйир наёфт.
+Ҳеҷ кас гуфта наметавонад, ки он сабт шуд ё не. Саҳифаро аз нав бор кунед ва пеш аз бори дуюм кардан нигоҳ кунед.
+Санҷишҳои ин нусха
+Санҷишҳои гузашта: {passed} аз {all}
+Ҳанӯз чизе санҷида нашудааст.
+Медиа пахш мешавад
+Зернавис ҳаст
+Пайвандҳо кушода мешаванд
+Метамаълумот пурра аст
+Ҷавобҳои тест баҳо мегиранд
+Бе дидан ё бе шунидан истифода бурдан мумкин аст
+Чизи дигар
+Гузашт
+Нагузашт
+Санҷиши нагузашта нашри ин нусхаро манъ намекунад ва бознигарӣ нест. Ин он чизест, ки бознигар пеш аз қарор мехонад, ва сабти он ки касе нигоҳ кардааст.
+Санҷишро сабт кардан
+Кадом санҷиш
+Оё гузашт
+Ба чӣ нигоҳ кардед ва чӣ дидед (ихтиёрӣ)
+Далели санҷиш
+Ин санҷишро сабт кардан
+Ҳамаи санҷишҳо, бо онҳое, ки санҷиши баъдӣ ҷойгузинашон шуд: {count}
+Дар ин нусха чӣ тағйир ёфт
+Ҳанӯз тасниф нашудааст.
+Бигӯед, ки чӣ тағйир ёфт ва оё бознигарии нав лозим аст: бознигари навбатӣ пеш аз ҳама ҳаминро мехонад.
+Имло ва хатоҳои чопӣ
+Медиа иваз шуд
+Сохтор тағйир ёфт
+Тағйироти хурди мӯҳтаво
+Тағйирот дар мӯҳтавои динӣ
+Манбаъҳо тағйир ёфтанд
+Хатари паст
+Хатари миёна
+Хатари баланд
+Хатари ниҳоят ҷиддӣ
+Бознигарии нав лозим аст
+Бознигарии нав лозим нест
+Он чиро, ки тағйир ёфт, тасниф кардан
+Кадом навъи тағйирот
+То чӣ андоза хатарнок
+Нусхае, ки ин аз он омадааст
+Аз нусхаи дигар нусхабардорӣ нашудааст
+Нусхаи {number}
+Тағйирот дар мӯҳтавои динӣ ё тағйири манбаъҳо ҳеҷ гоҳ хатари паст надорад ва ҳамеша бознигарии навро талаб мекунад, бинобар ин ин ду таъин ва қулф шудаанд.
+Чӣ тағйир ёфт, бо суханони худатон
+Чаро чунин тасниф шудааст
+Таснифро сабт кардан
+### ky
+Бул версияга жарыяланардан мурда эмне керек
+Ачык: {count}
+Ачык эч нерсе жок
+Жарыялоо үчүн кандай болсо да илимий жактыруу керек; бул — {setting} жөндөөсү. Бул жердеги талап андан катуураак жана так: бул версия бир предметти окутат, ошондуктан жактыруу ошол предметти рецензиялоого ыйгарымдуу адамдан келиши керек, ал эми ыйгарымы жок рецензент ага дайындала да албайт.
+Жактырууларды азыр кайра саноо мүмкүн болгон жок, ошондуктан төмөндө көрсөтүлгөн бир аз эскирген болушу мүмкүн.
+Дагы эле ачык рецензия талаптары: {count}.
+Алардын ичинен предмети боюнча ыйгарымдуу рецензенти жоктору: {count}. Мындай талапты эч ким жаба албайт: же андан жазуу түрүндө баш тартылат, же бирөөгө ошол предмет боюнча ыйгарым берилет.
+Бул версиянын, аларды берген рецензент токтотулуп тургандыктан четке коюлган жактыруулары: {count}. Четке коюлганы жарыялоо үчүн эсептелбейт жана рецензент калыбына келтирилсе да четте калат: версияга башка рецензенттин жаңы рецензиясы керек.
+Бул версиядан ар бир версияга керек болгон жактыруудан башка эч нерсе талап кылынбайт.
+Талапты жазып коюу гана предметке маани берет.
+Бир предмет
+Техникалык
+Илимий
+Жактыруулар саналган жок
+Жактыруулар: {have} / {need}
+Бул үчүн ыйгарымдуу рецензент жок
+Аны жаба алган рецензенттер: {count}
+{name} баш тарткан
+Башкаруу кызматкерлери баш тарткан
+Жактырууларды күтүүдө
+Аткарылды
+Баш тартылды
+Баш тартуу
+Баш тартуу бул версияны суралган рецензиясыз жарыялоого мүмкүндүк берет. Себеп атыңыз менен кошо сакталат.
+Бул рецензия эмне үчүн керек эмес
+Баш тартуунун себеби
+Жазуу түрүндө баш тартуу
+Жокко чыгаруу
+Иштеп жатат…
+Жактырууларды кайра саноо
+Жактыруу катталганда өз талабын жабат. Кайра саноо тескери тартип үчүн: жактыруулар келгенден кийин жазылган талап же предмет боюнча ыйгарымды кийин алган рецензент.
+Предметтин рецензиясын талап кылуу
+Рецензияланышы керек болгон предмет
+Рецензиянын түрү
+Керектүү жактыруулар
+Жазып коюу
+Жактыруулардын санын көбөйтүү аткарылган талапты кайра ачат, анткени абал жактырууларга жана ошол санга жараша болот. Аны азайтуу эч нерсени кайра ачпайт.
+Жазылды. Жетиштүү жактыруу катталганга чейин ал ачык турат.
+Жазылды. Ага керектүү жактыруулар мурунтан эле катталган, демек ал аткарылды.
+Жазылды. Бул талап аткарылган же андан баш тартылган эле, эми жактыруулар жетиштүү болгонго чейин кайра ачык.
+Баш тартылды, себебиңиз жана атыңыз менен кошо.
+Бул талаптан мурунтан эле баш тартылган. Эч нерсе өзгөргөн жок.
+Кайра саналды. Ушул саноо менен аткарылганы: {met}. Дагы эле ачык: {open}.
+Катталды.
+Адегенде кайра кириңиз.
+Муну сиз чечпейсиз. Эч нерсе өзгөргөн жок.
+Бул талаптан баш тартылган, аны башкаруу кызматкерлери гана кайра ача алат. Эч нерсе өзгөргөн жок.
+Кайсы предмет рецензияланышы керек экенин тандаңыз.
+Жактыруулардын санын бүтүн сан менен сураңыз, {min} менен {max} аралыгында.
+Ал предмет мындан ары колдонулбайт. Баракты кайра жүктөп, башкасын тандаңыз.
+Ал версия же талап эми жок. Баракты кайра жүктөңүз.
+Себепти эң көп {max} белги менен жазыңыз.
+Далилди эң көп {max} белги менен жазыңыз.
+Эмне өзгөргөнүн эң көп {max} белги менен жазыңыз.
+Бул жазылган жок. Эч нерсе өзгөргөн жок.
+Анын катталган-катталбаганын эч ким айта албайт. Баракты кайра жүктөп, экинчи жолу жасардан мурда карап алыңыз.
+Бул версиянын текшерүүлөрү
+Өткөн текшерүүлөр: {all} ичинен {passed}
+Азырынча эч нерсе текшериле элек.
+Медиа ойнотулат
+Субтитрлер бар
+Шилтемелер ачылат
+Метамаалыматтар толук
+Тест жооптору бааланат
+Көрбөй же укпай колдонууга болот
+Башка нерсе
+Өттү
+Өткөн жок
+Өтпөгөн текшерүү бул версиянын жарыяланышын токтотпойт жана рецензия эмес. Бул — рецензент чечим кабыл алардан мурда окуй турган нерсе жана бирөөнүн караганынын жазуусу.
+Текшерүүнү каттоо
+Кайсы текшерүү
+Өттүбү
+Эмнеге карадыңыз жана эмне көрдүңүз (милдеттүү эмес)
+Текшерүүнүн далили
+Ушул текшерүүнү каттоо
+Бардык текшерүүлөр, кийинки текшерүү ордун баскандарын кошо: {count}
+Бул версияда эмне өзгөрдү
+Азырынча классификация жок.
+Эмне өзгөргөнүн жана жаңы рецензия керекпи, ошону айтыңыз: кийинки рецензент баарынан мурда ушуну окуйт.
+Орфография жана терүү каталары
+Медиа алмаштырылды
+Түзүм өзгөрдү
+Мазмундагы майда өзгөрүү
+Диний мазмундагы өзгөрүү
+Булактар өзгөрдү
+Төмөн тобокелдик
+Орточо тобокелдик
+Жогорку тобокелдик
+Өтө олуттуу тобокелдик
+Жаңы рецензия керек
+Жаңы рецензия керек эмес
+Өзгөргөндү классификациялоо
+Кандай өзгөрүү
+Канчалык тобокелдүү
+Бул версия келип чыккан версия
+Башка версиядан көчүрүлгөн эмес
+{number}-версия
+Диний мазмундагы өзгөрүү же булактардын өзгөрүшү эч качан төмөн тобокелдикте болбойт жана ар дайым жаңы рецензияны талап кылат, ошондуктан бул экөө белгиленип, кулпуланган.
+Эмне өзгөрдү, өз сөзүңүз менен
+Эмне үчүн ушундай классификацияланган
+Классификацияны каттоо
+### tk
+Bu wersiýa çap edilmezden öň näme gerek
+Açyk: {count}
+Açyk zat ýok
+Çap etmek üçin her niçik-de bolsa ylmy tassyklama gerek; ol {setting} sazlamasydyr. Bu ýerdäki talap has berk we has anyk: bu wersiýa bir dersi öwredýär, şonuň üçin tassyklama şol derse syn bermäge ygtyýarly adamdan gelmeli, ygtyýary ýok synçy bolsa oňa bellenip hem bilmez.
+Tassyklamalary häzir täzeden sanap bolmady, şonuň üçin aşakda görkezilen biraz köne bolup biler.
+Henizem açyk syn talaplary: {count}.
+Şolardan dersi üçin ygtyýarly synçysy ýoklary: {count}. Şeýle talaby hiç kim ýapyp bilmez: ýa ondan ýazmaça ýüz dönderilýär, ýa-da kimdir birine şol ders boýunça ygtyýar berilýär.
+Bu wersiýanyň, olary beren synçy togtadylandygy sebäpli bir gyra goýlan tassyklamalary: {count}. Bir gyra goýlan zat çap etmek üçin hasaplanmaýar we synçy dikeldilse-de bir gyrada galýar: wersiýa başga synçynyň täze syny gerek.
+Bu wersiýadan her wersiýa gerek bolan tassyklamadan başga zat talap edilmeýär.
+Dersi ähmiýetli edýän zat talabyň ýazylmagydyr.
+Bir ders
+Tehniki
+Ylmy
+Tassyklamalar sanalmady
+Tassyklamalar: {have} / {need}
+Munuň üçin ygtyýarly synçy ýok
+Ony ýapyp bilýän synçylar: {count}
+{name} ýüz dönderdi
+Dolandyryş işgärleri ýüz dönderdi
+Tassyklamalara garaşýar
+Ýerine ýetirildi
+Ýüz dönderildi
+Ýüz döndermek
+Ýüz döndermek bu wersiýany soralan synsyz çap etmäge mümkinçilik berýär. Sebäp adyňyz bilen bile saklanýar.
+Bu syn näme üçin gerek däl
+Ýüz döndermegiň sebäbi
+Ýazmaça ýüz döndermek
+Ýatyrmak
+Işlenýär…
+Tassyklamalary täzeden sanamak
+Tassyklama bellige alnanda öz talabyny ýapýar. Täzeden sanamak ters tertip üçindir: tassyklamalar gelenden soň ýazylan talap ýa-da ders boýunça ygtyýary soň alan synçy.
+Dersiň synyny talap etmek
+Syn berilmeli ders
+Synyň görnüşi
+Gerekli tassyklamalar
+Ýazyp goýmak
+Tassyklamalaryň sanyny köpeltmek ýerine ýetirilen talaby täzeden açýar, sebäbi ýagdaý tassyklamalara we şol sana baglydyr. Ony azaltmak hiç zady täzeden açmaýar.
+Ýazyldy. Ýeterlik tassyklama bellige alynýança ol açyk durýar.
+Ýazyldy. Oňa gerek tassyklamalar eýýäm bellige alnan, diýmek ol ýerine ýetirildi.
+Ýazyldy. Bu talap ýerine ýetirilipdi ýa-da ondan ýüz dönderilipdi, indi tassyklamalar ýeterlik bolýança täzeden açyk.
+Ýüz dönderildi, sebäbiňiz we adyňyz bilen bile.
+Bu talapdan eýýäm ýüz dönderilipdi. Hiç zat üýtgemedi.
+Täzeden sanaldy. Şu sanaw bilen ýerine ýetirileni: {met}. Henizem açyk: {open}.
+Ýazga geçirildi.
+Ilki täzeden giriň.
+Muny siz çözmeýärsiňiz. Hiç zat üýtgemedi.
+Bu talapdan ýüz dönderilipdi, ony diňe dolandyryş işgärleri täzeden açyp biler. Hiç zat üýtgemedi.
+Haýsy derse syn berilmelidigini saýlaň.
+Tassyklamalaryň sanyny bitin san bilen soraň, {min} bilen {max} aralygynda.
+Ol ders indi ulanylmaýar. Sahypany täzeden ýükläň we başgasyny saýlaň.
+Ol wersiýa ýa-da talap indi ýok. Sahypany täzeden ýükläň.
+Sebäbi iň köp {max} nyşan bilen ýazyň.
+Subutnamany iň köp {max} nyşan bilen ýazyň.
+Nämäniň üýtgändigini iň köp {max} nyşan bilen ýazyň.
+Bu ýazylmady. Hiç zat üýtgemedi.
+Onuň bellige alnandygyny ýa-da alynmandygyny hiç kim aýdyp bilmez. Sahypany täzeden ýükläň we ikinji gezek etmezden öň serediň.
+Bu wersiýanyň barlaglary
+Geçen barlaglar: {all} sanydan {passed}
+Entek hiç zat barlanmady.
+Media oýnaýar
+Subtitrler bar
+Baglanyşyklar açylýar
+Metamaglumatlar doly
+Test jogaplary bahalandyrylýar
+Görmän ýa-da eşitmän ulanyp bolýar
+Başga zat
+Geçdi
+Geçmedi
+Geçmedik barlag bu wersiýanyň çap edilmegini saklamaýar we syn däldir. Ol synçynyň karar bermezden öň okaýan zadydyr we kimdir biriniň seredendiginiň ýazgysydyr.
+Barlagy bellige almak
+Haýsy barlag
+Geçdimi
+Nämä seretdiňiz we näme gördüňiz (hökmany däl)
+Barlagyň subutnamasy
+Şu barlagy bellige almak
+Ähli barlaglar, soňky barlagyň ornuny tutanlary bilen bile: {count}
+Bu wersiýada näme üýtgedi
+Entek toparlara bölünmedi.
+Nämäniň üýtgändigini we täze synyň gerekdigini ýa-da däldigini aýdyň: indiki synçy ilki bilen şony okaýar.
+Ýazuw we ýazgy ýalňyşlary
+Media çalşyryldy
+Gurluş üýtgedi
+Mazmunda kiçi üýtgeşme
+Dini mazmunda üýtgeşme
+Çeşmeler üýtgedi
+Pes töwekgelçilik
+Orta töwekgelçilik
+Ýokary töwekgelçilik
+Örän çynlakaý töwekgelçilik
+Täze syn gerek
+Täze syn gerek däl
+Üýtgäni toparlara bölmek
+Haýsy görnüşli üýtgeşme
+Näderejede töwekgelçilikli
+Bu wersiýanyň gelip çykan wersiýasy
+Başga wersiýadan göçürilmedi
+Wersiýa {number}
+Dini mazmundaky üýtgeşme ýa-da çeşmeleriň üýtgemegi hiç haçan pes töwekgelçilikli bolmaýar we hemişe täze syny talap edýär, şonuň üçin bu ikisi bellenip, gulplanan.
+Näme üýtgedi, öz sözleriňiz bilen
+Näme üçin şeýle toparlara bölündi
+Toparlara bölmegi bellige almak
+### ta
+வெளியிடப்படுவதற்கு முன் இந்தப் பதிப்புக்கு என்ன தேவை
+திறந்தவை: {count}
+திறந்தது எதுவும் இல்லை
+வெளியீட்டுக்கு எப்படியும் ஓர் அறிஞர் அங்கீகாரம் தேவை; அதுவே {setting} அமைப்பு. இங்குள்ள தேவை அதைவிடக் கடுமையானது, குறிப்பானது: இந்தப் பதிப்பு ஒரு பாடத்தைக் கற்பிக்கிறது, ஆகவே அந்தப் பாடத்தை மதிப்பாய்வு செய்ய அதிகாரம் பெற்றவரிடமிருந்தே அங்கீகாரம் வர வேண்டும்; அதிகாரம் பெறாத மதிப்பாய்வாளருக்கு இதை ஒதுக்கவே முடியாது.
+அங்கீகாரங்களை இப்போது மீண்டும் எண்ண முடியவில்லை, ஆகவே கீழே காட்டப்படுவது சற்றுப் பழையதாக இருக்கலாம்.
+இன்னும் திறந்திருக்கும் மதிப்பாய்வுத் தேவைகள்: {count}.
+அவற்றில், பாடத்துக்கு அதிகாரம் பெற்ற மதிப்பாய்வாளர் இல்லாதவை: {count}. அத்தகைய தேவையை யாராலும் மூட முடியாது: அது எழுத்துமூலம் விலக்கப்பட வேண்டும், அல்லது யாருக்காவது அந்தப் பாடத்துக்கான அதிகாரம் வழங்கப்பட வேண்டும்.
+இந்தப் பதிப்பின் அங்கீகாரங்களில், அவற்றை வழங்கிய மதிப்பாய்வாளர் இடைநிறுத்தப்பட்டதால் ஒதுக்கி வைக்கப்பட்டவை: {count}. ஒதுக்கி வைக்கப்பட்டது வெளியீட்டுக்குக் கணக்கில் சேராது; மதிப்பாய்வாளர் மீண்டும் அமர்த்தப்பட்டாலும் ஒதுக்கியே இருக்கும்: இந்தப் பதிப்புக்கு வேறொரு மதிப்பாய்வாளரின் புதிய மதிப்பாய்வு தேவை.
+ஒவ்வொரு பதிப்புக்கும் தேவைப்படும் அங்கீகாரத்தைத் தவிர இந்தப் பதிப்பிடம் வேறெதுவும் கோரப்படவில்லை.
+தேவையை எழுதி வைப்பதே பாடத்துக்கு முக்கியத்துவம் தருகிறது.
+ஒரு பாடம்
+தொழில்நுட்பம்
+மார்க்க அறிவு
+அங்கீகாரங்கள் எண்ணப்படவில்லை
+அங்கீகாரங்கள்: {need}-இல் {have}
+இதற்கு அதிகாரம் பெற்ற மதிப்பாய்வாளர் இல்லை
+இதை மூடக்கூடிய மதிப்பாய்வாளர்கள்: {count}
+விலக்கியவர்: {name}
+ஆளுகைப் பணியாளர்கள் விலக்கினர்
+அங்கீகாரங்களுக்காகக் காத்திருக்கிறது
+நிறைவேறியது
+விலக்கப்பட்டது
+விலக்கு
+விலக்கினால், கோரப்பட்ட மதிப்பாய்வு இல்லாமலே இந்தப் பதிப்பு வெளியாகலாம். காரணம் உங்கள் பெயருடன் சேமிக்கப்படும்.
+இந்த மதிப்பாய்வு ஏன் தேவையில்லை
+விலக்குக்கான காரணம்
+எழுத்துமூலம் விலக்கு
+ரத்து செய்
+செயல்படுகிறது…
+அங்கீகாரங்களை மீண்டும் எண்ணு
+ஓர் அங்கீகாரம் பதிவாகும்போதே தன் தேவையை மூடுகிறது. மீண்டும் எண்ணுவது மறு வரிசைக்கானது: அங்கீகாரங்கள் வந்த பிறகு எழுதப்பட்ட தேவை, அல்லது பாடத்துக்கான அதிகாரத்தைப் பின்னர் பெற்ற மதிப்பாய்வாளர்.
+ஒரு பாடத்தின் மதிப்பாய்வைக் கோரு
+மதிப்பாய்வு தேவைப்படும் பாடம்
+மதிப்பாய்வின் வகை
+தேவையான அங்கீகாரங்கள்
+எழுதி வை
+அங்கீகாரங்களின் எண்ணிக்கையை உயர்த்தினால் ஏற்கெனவே நிறைவேறிய தேவை மீண்டும் திறக்கும், ஏனெனில் நிலை அங்கீகாரங்களையும் அந்த எண்ணிக்கையையும் பொறுத்தது. அதைக் குறைத்தால் எதுவும் மீண்டும் திறக்காது.
+எழுதப்பட்டது. போதுமான அங்கீகாரங்கள் பதிவாகும் வரை இது திறந்திருக்கும்.
+எழுதப்பட்டது. இதற்குத் தேவையான அங்கீகாரங்கள் ஏற்கெனவே பதிவாகியுள்ளன, ஆகவே இது நிறைவேறியது.
+எழுதப்பட்டது. இந்தத் தேவை நிறைவேறியிருந்தது அல்லது விலக்கப்பட்டிருந்தது; போதுமான அங்கீகாரங்கள் வரும் வரை மீண்டும் திறந்துள்ளது.
+விலக்கப்பட்டது, உங்கள் காரணத்துடனும் பெயருடனும்.
+இந்தத் தேவை ஏற்கெனவே விலக்கப்பட்டிருந்தது. எதுவும் மாற்றப்படவில்லை.
+மீண்டும் எண்ணப்பட்டது. இந்த எண்ணிக்கையால் நிறைவேறியவை: {met}. இன்னும் திறந்தவை: {open}.
+பதிவானது.
+முதலில் மீண்டும் உள்நுழையுங்கள்.
+அதை முடிவு செய்வது உங்கள் பொறுப்பல்ல. எதுவும் மாற்றப்படவில்லை.
+இந்தத் தேவை விலக்கப்பட்டது; ஆளுகைப் பணியாளர்கள் மட்டுமே அதை மீண்டும் திறக்கலாம். எதுவும் மாற்றப்படவில்லை.
+எந்தப் பாடத்துக்கு மதிப்பாய்வு தேவை என்பதைத் தேர்ந்தெடுங்கள்.
+அங்கீகாரங்களை முழு எண்ணாகக் கேளுங்கள், {min} முதல் {max} வரை.
+அந்தப் பாடம் இனி பயன்பாட்டில் இல்லை. பக்கத்தை மீண்டும் ஏற்றி வேறொன்றைத் தேர்ந்தெடுங்கள்.
+அந்தப் பதிப்போ தேவையோ இனி இல்லை. பக்கத்தை மீண்டும் ஏற்றுங்கள்.
+காரணத்தை அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள்.
+சான்றை அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள்.
+என்ன மாறியது என்பதை அதிகபட்சம் {max} எழுத்துகளில் எழுதுங்கள்.
+அது பதிவாகவில்லை. எதுவும் மாற்றப்படவில்லை.
+அது பதிவானதா என்று யாராலும் சொல்ல முடியாது. பக்கத்தை மீண்டும் ஏற்றி, இரண்டாம் முறை செய்வதற்கு முன் பாருங்கள்.
+இந்தப் பதிப்பின் சரிபார்ப்புகள்
+தேர்ச்சி பெற்ற சரிபார்ப்புகள்: {all} இல் {passed}
+இன்னும் எதுவும் சரிபார்க்கப்படவில்லை.
+ஊடகம் இயங்குகிறது
+வசனவரிகள் உள்ளன
+இணைப்புகள் திறக்கின்றன
+மீத்தரவு முழுமையாக உள்ளது
+வினாடி வினா விடைகள் மதிப்பிடப்படுகின்றன
+பார்வையோ கேள்வியோ இல்லாமல் பயன்படுத்தலாம்
+வேறு ஏதாவது
+தேறியது
+தேறவில்லை
+தேறாத சரிபார்ப்பு இந்தப் பதிப்பின் வெளியீட்டைத் தடுக்காது; அது மதிப்பாய்வும் அல்ல. முடிவெடுப்பதற்கு முன் மதிப்பாய்வாளர் படிப்பது அதுவே; யாரோ பார்த்தார் என்பதற்கான பதிவும் அதுவே.
+ஒரு சரிபார்ப்பைப் பதிவு செய்
+எந்தச் சரிபார்ப்பு
+அது தேறியதா
+நீங்கள் எதைப் பார்த்தீர்கள், என்ன கண்டீர்கள் (விருப்பத்தேர்வு)
+சரிபார்ப்புக்கான சான்று
+இந்தச் சரிபார்ப்பைப் பதிவு செய்
+எல்லாச் சரிபார்ப்புகளும், பின்னர் வந்த சரிபார்ப்பு மாற்றியவை உட்பட: {count}
+இந்தப் பதிப்பில் என்ன மாறியது
+இன்னும் வகைப்படுத்தப்படவில்லை.
+என்ன மாறியது, புதிய மதிப்பாய்வு தேவையா என்பதைச் சொல்லுங்கள்: அடுத்த மதிப்பாய்வாளர் முதலில் படிப்பது அதுவே.
+எழுத்துப்பிழைகளும் தட்டச்சுப் பிழைகளும்
+ஊடகம் மாற்றப்பட்டது
+அமைப்பு மாறியது
+உள்ளடக்கத்தில் சிறு மாற்றம்
+சமய உள்ளடக்கத்தில் மாற்றம்
+மூலங்கள் மாறின
+குறைந்த இடர்
+நடுத்தர இடர்
+அதிக இடர்
+மிகக் கடுமையான இடர்
+புதிய மதிப்பாய்வு தேவை
+புதிய மதிப்பாய்வு தேவையில்லை
+மாறியதை வகைப்படுத்து
+எந்த வகை மாற்றம்
+எவ்வளவு இடர்
+இந்தப் பதிப்பு உருவான பதிப்பு
+வேறொரு பதிப்பிலிருந்து நகலெடுக்கப்படவில்லை
+பதிப்பு {number}
+சமய உள்ளடக்க மாற்றமோ மூலங்களின் மாற்றமோ ஒருபோதும் குறைந்த இடர் அல்ல; அதற்கு எப்போதும் புதிய மதிப்பாய்வு தேவை. ஆகவே அந்த இரண்டும் அமைக்கப்பட்டுப் பூட்டப்பட்டுள்ளன.
+என்ன மாறியது, உங்கள் சொற்களில்
+ஏன் இவ்வாறு வகைப்படுத்தப்பட்டது
+வகைப்பாட்டைப் பதிவு செய்
+### ne
+प्रकाशित हुनुअघि यो संस्करणलाई के चाहिन्छ
+खुला: {count}
+केही खुला छैन
+प्रकाशनका लागि जुनसुकै अवस्थामा पनि एउटा विद्वत् स्वीकृति चाहिन्छ; त्यो {setting} सेटिङ हो। यहाँको सर्त त्योभन्दा कडा र निश्चित छ: यो संस्करणले एउटा विषय सिकाउँछ, त्यसैले स्वीकृति त्यो विषयको समीक्षा गर्न अधिकार पाएको व्यक्तिबाट आउनुपर्छ, र अधिकार नपाएको समीक्षकलाई यो जिम्मा दिनसमेत सकिँदैन।
+स्वीकृतिहरू अहिले फेरि गन्न सकिएन, त्यसैले तल देखाइएको कुरा अलि पुरानो हुन सक्छ।
+अझै खुला रहेका समीक्षाका सर्तहरू: {count}।
+तीमध्ये, विषयका लागि अधिकार पाएको समीक्षक नभएका: {count}। यस्तो सर्त कसैले बन्द गर्न सक्दैन: कि त यसलाई लिखित रूपमा छुट दिइन्छ, कि कसैलाई त्यो विषयको अधिकार दिइन्छ।
+यो संस्करणका स्वीकृतिहरू, जुन तिनलाई दिने समीक्षक निलम्बित भएकाले पन्छाइएका छन्: {count}। पन्छाइएको कुरा प्रकाशनका लागि गनिँदैन, र समीक्षक पुनर्बहाली भए पनि पन्छाइएकै रहन्छ: संस्करणलाई अर्को समीक्षकको नयाँ समीक्षा चाहिन्छ।
+हरेक संस्करणलाई चाहिने स्वीकृतिबाहेक यो संस्करणबाट केही मागिएको छैन।
+सर्त लेखेर राख्दा मात्र विषयले अर्थ राख्छ।
+एउटा विषय
+प्राविधिक
+इल्मी
+स्वीकृतिहरू गनिएका छैनन्
+स्वीकृतिहरू: {need} मध्ये {have}
+यसका लागि कुनै समीक्षकले अधिकार पाएको छैन
+यसलाई बन्द गर्न सक्ने समीक्षकहरू: {count}
+{name} ले छुट दिनुभयो
+सुशासन कर्मचारीले छुट दिए
+स्वीकृतिको प्रतीक्षामा
+पूरा भयो
+छुट दिइयो
+छुट दिनुहोस्
+छुट दिँदा यो संस्करण मागिएको समीक्षाबिना प्रकाशित हुन सक्छ। कारण तपाईंको नामसँगै राखिन्छ।
+यो समीक्षा किन चाहिँदैन
+छुटको कारण
+लिखित रूपमा छुट दिनुहोस्
+रद्द गर्नुहोस्
+काम भइरहेको छ…
+स्वीकृतिहरू फेरि गन्नुहोस्
+स्वीकृति दर्ता हुँदा आफ्नै सर्त बन्द गर्छ। फेरि गन्ने काम उल्टो क्रमका लागि हो: स्वीकृतिहरू आइसकेपछि लेखिएको सर्त, वा विषयको अधिकार पछि पाएको समीक्षक।
+कुनै विषयको समीक्षा अनिवार्य गर्नुहोस्
+समीक्षा चाहिने विषय
+समीक्षाको प्रकार
+चाहिने स्वीकृतिहरू
+लेखेर राख्नुहोस्
+स्वीकृतिको संख्या बढाउँदा पहिले पूरा भएको सर्त फेरि खुल्छ, किनभने अवस्था स्वीकृतिहरू र त्यो संख्याबाट आउँछ। संख्या घटाउँदा केही पनि फेरि खुल्दैन।
+लेखियो। पर्याप्त स्वीकृति दर्ता नभएसम्म यो खुला रहन्छ।
+लेखियो। यसलाई चाहिने स्वीकृतिहरू पहिले नै दर्ता भएका छन्, त्यसैले यो पूरा भयो।
+लेखियो। यो सर्त पूरा भएको वा छुट दिइएको थियो, र पर्याप्त स्वीकृति नभएसम्म फेरि खुला छ।
+छुट दिइयो, तपाईंको कारण र नामसहित।
+यो सर्तलाई पहिले नै छुट दिइएको थियो। केही परिवर्तन भएन।
+फेरि गनियो। यो गणनाले पूरा भएका: {met}। अझै खुला: {open}।
+दर्ता भयो।
+पहिले फेरि साइन इन गर्नुहोस्।
+यो निर्णय तपाईंको होइन। केही परिवर्तन भएन।
+यो सर्तलाई छुट दिइएको थियो, र सुशासन कर्मचारीले मात्र यसलाई फेरि खोल्न सक्छन्। केही परिवर्तन भएन।
+कुन विषयको समीक्षा चाहिन्छ, छान्नुहोस्।
+स्वीकृतिको संख्या पूर्ण संख्यामा माग्नुहोस्, {min} देखि {max} सम्म।
+त्यो विषय अब प्रयोगमा छैन। पृष्ठ फेरि लोड गरेर अर्को छान्नुहोस्।
+त्यो संस्करण वा सर्त अब छैन। पृष्ठ फेरि लोड गर्नुहोस्।
+कारण बढीमा {max} अक्षरमा लेख्नुहोस्।
+प्रमाण बढीमा {max} अक्षरमा लेख्नुहोस्।
+के परिवर्तन भयो, बढीमा {max} अक्षरमा लेख्नुहोस्।
+त्यो अभिलेख भएन। केही फेरिएन।
+त्यो दर्ता भयो कि भएन, कसैले भन्न सक्दैन। पृष्ठ फेरि लोड गर्नुहोस् र दोस्रो पटक गर्नुअघि हेर्नुहोस्।
+यो संस्करणका जाँचहरू
+पास भएका जाँचहरू: {all} मध्ये {passed}
+अहिलेसम्म केही जाँचिएको छैन।
+मिडिया चल्छ
+क्याप्सनहरू छन्
+लिङ्कहरू खुल्छन्
+मेटाडेटा पूरा छ
+क्विजका उत्तरहरू जाँचिन्छन्
+नदेखी वा नसुनी प्रयोग गर्न सकिन्छ
+अरू केही
+उत्तीर्ण
+अनुत्तीर्ण
+अनुत्तीर्ण जाँचले यो संस्करणको प्रकाशन रोक्दैन र यो समीक्षा होइन। यो समीक्षकले निर्णय गर्नुअघि पढ्ने कुरा हो, र कसैले हेरेको अभिलेख हो।
+जाँच दर्ता गर्नुहोस्
+कुन जाँच
+के यो उत्तीर्ण भयो
+तपाईंले के हेर्नुभयो, र के देख्नुभयो (ऐच्छिक)
+जाँचको प्रमाण
+यो जाँच दर्ता गर्नुहोस्
+सबै जाँचहरू, पछिको जाँचले प्रतिस्थापन गरेकासमेत: {count}
+यो संस्करणमा के परिवर्तन भयो
+अहिलेसम्म वर्गीकरण छैन।
+के परिवर्तन भयो र नयाँ समीक्षा चाहिन्छ कि चाहिँदैन भन्नुहोस्: अर्को समीक्षकले सबैभन्दा पहिले यही पढ्छ।
+हिज्जे र टाइपिङका गल्ती
+मिडिया फेरियो
+संरचना फेरियो
+सामग्रीमा सानो परिवर्तन
+धार्मिक सामग्रीमा परिवर्तन
+स्रोतहरू फेरिए
+कम जोखिम
+मध्यम जोखिम
+उच्च जोखिम
+गम्भीर जोखिम
+नयाँ समीक्षा चाहिन्छ
+नयाँ समीक्षा चाहिँदैन
+के परिवर्तन भयो, वर्गीकरण गर्नुहोस्
+कस्तो परिवर्तन
+कति जोखिम
+यो संस्करण जुन संस्करणबाट आएको हो
+अर्को संस्करणबाट प्रतिलिपि गरिएको होइन
+संस्करण {number}
+धार्मिक सामग्रीको परिवर्तन वा स्रोतको परिवर्तन कहिल्यै कम जोखिमको हुँदैन र यसलाई सधैं नयाँ समीक्षा चाहिन्छ, त्यसैले ती दुई तय गरिएका र बन्द छन्।
+के परिवर्तन भयो, आफ्नै शब्दमा
+यसलाई किन यसरी वर्गीकरण गरियो
+वर्गीकरण दर्ता गर्नुहोस्

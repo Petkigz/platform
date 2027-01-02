@@ -1,0 +1,302 @@
+# The gates that used to be run by hand at the end of every work session.
+#
+# They are here because the person building this works with an AI assistant in
+# sessions that end and restart, and a gate that lives only in somebody's memory
+# of the last session is a gate that gets skipped. Nothing in this file deploys
+# anything or holds a secret: database suites run against PGlite in memory, and
+# the web build succeeds with no Supabase credentials configured at all.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A solo builder pushes often; a superseded run on the same branch is wasted
+# minutes rather than lost information.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      # Node builtins only, so there is nothing to install before this runs.
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+      - run: node scripts/repo-check.mjs
+      - run: node scripts/cloudflare-probe-lock/check.mjs
+      - run: node --test scripts/cloudflare-probe-lock/preview-gate.test.mjs scripts/cloudflare-probe-lock/preview-label.test.mjs scripts/cloudflare-probe-lock/deploy-guard.test.mjs scripts/cloudflare-probe-lock/reviewer-guard.test.mjs scripts/db-suite-watchdog.test.mjs
+      - name: Hosted PostgREST smoke guard (stubbed requests only)
+        run: node --test scripts/hosted-postgrest-smoke.test.mjs
+
+  database:
+    name: Full database suite
+    runs-on: ubuntu-latest
+    # A stalled in-memory run must report a failure instead of consuming a
+    # runner indefinitely. The independent web job can still provide feedback.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci
+      - name: Same privileges with and without the hosted platform's defaults
+        run: node scripts/platform-grants-check.mjs
+      - name: Schema snapshot the web select check reads is current
+        run: node scripts/postgrest-schema-snapshot.mjs --check
+      - name: Run all registered database suites together
+        run: node scripts/db-suite-watchdog.mjs
+
+  gates:
+    name: Web, routes, types and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          # Pinned to the version the suite was verified against. Bumping it is
+          # a deliberate act, not something a runner image decides.
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci
+
+      - name: Migration preview and apply guard tests
+        run: node --test scripts/hosted-migration-dry-run.test.mjs scripts/hosted-backup.test.mjs scripts/hosted-migration-apply.test.mjs scripts/hosted-migration-advance.test.mjs scripts/hosted-migration-one-more.test.mjs scripts/hosted-migration-354.test.mjs scripts/hosted-migration-356.test.mjs scripts/hosted-migration-357.test.mjs scripts/hosted-migration-358.test.mjs scripts/hosted-migration-368.test.mjs scripts/hosted-migration-369.test.mjs scripts/hosted-migration-370.test.mjs scripts/hosted-migration-371.test.mjs scripts/hosted-migration-372.test.mjs scripts/hosted-migration-373.test.mjs scripts/hosted-migration-375.test.mjs scripts/hosted-migration-376.test.mjs scripts/hosted-migration-377.test.mjs scripts/hosted-migration-380.test.mjs scripts/hosted-migration-387.test.mjs scripts/hosted-migration-394.test.mjs
+
+      - name: Migration 405 exact-chain apply guard tests
+        run: node --test scripts/hosted-migration-405.test.mjs
+
+      - name: Resend probe against a stand-in
+        run: node --experimental-strip-types --test scripts/resend-probe.test.mjs
+
+      - name: Scheduler against a stand-in
+        run: node --test scripts/scheduler-run.test.mjs
+
+      - name: Prayer component simulation
+        run: npm run test:prayer-component
+
+      - name: Progress control component simulation
+        run: node scripts/mark-complete-component-test.mjs
+
+      - name: Media position component simulation
+        run: node scripts/media-position-component-test.mjs
+
+      - name: Resource media position component simulation
+        run: node scripts/media-resource-position-component-test.mjs
+
+      - name: Earlier lesson-wide place simulation
+        run: node scripts/media-legacy-position-component-test.mjs
+
+      - name: Earlier lesson-wide recovery simulation
+        run: node scripts/media-legacy-recovery-component-test.mjs
+
+      - name: Conflict-aware position route simulation
+        run: node scripts/media-position-v2-route-test.mjs
+
+      - name: Resource-scoped position route simulation
+        run: node scripts/media-position-v3-route-test.mjs
+
+      - name: Legacy position route regression
+        run: node scripts/legacy-position-route-test.mjs
+
+      - name: Redirect route HTTP regression
+        run: node scripts/redirect-route-smoke.mjs
+
+      - name: Learner dashboard synthetic HTTP regression
+        run: node scripts/learner-dashboard-route-smoke.mjs
+
+      - name: Account page and profile route synthetic HTTP regression
+        run: node scripts/account-route-smoke.mjs
+
+      - name: Password-change route synthetic Auth regression
+        run: npm run test:password-route
+
+      - name: Family pages and family routes synthetic HTTP regression
+        run: node scripts/family-route-smoke.mjs
+
+      - name: Buy page and checkout routes synthetic HTTP regression
+        run: node scripts/buy-route-smoke.mjs
+
+      - name: Checkout, pledge payment and payment webhook with a synthetic pawaPay, MTN and Safaricom HTTP regression
+        run: node scripts/pawapay-route-smoke.mjs
+
+      - name: Closing-account page and erase route synthetic HTTP regression
+        run: node scripts/close-route-smoke.mjs
+
+      - name: Help page, one request and the support route synthetic HTTP regression
+        run: node scripts/support-route-smoke.mjs
+
+      - name: Ask page, its route and a teacher's public page synthetic HTTP regression
+        run: node scripts/ask-teacher-route-smoke.mjs
+
+      - name: Board member's page synthetic HTTP regression
+        run: node scripts/panel-route-smoke.mjs
+
+      - name: Review queue, reviewer register and its route synthetic HTTP regression
+        run: node scripts/review-route-smoke.mjs
+
+      - name: One review assignment and its route synthetic HTTP regression
+        run: node scripts/review-assignment-smoke.mjs
+
+      - name: Staff console synthetic HTTP regression
+        run: node scripts/admin-route-smoke.mjs
+
+      - name: Export pages and export route synthetic HTTP regression
+        run: node scripts/export-route-smoke.mjs
+
+      - name: Reading settings page synthetic HTTP regression
+        run: node scripts/reading-route-smoke.mjs
+
+      - name: Restore page and restore route synthetic HTTP regression
+        run: node scripts/restore-route-smoke.mjs
+
+      - name: Phone number card and phone route synthetic HTTP regression
+        run: node scripts/phone-route-smoke.mjs
+
+      - name: Merge page and merge route synthetic HTTP regression
+        run: node scripts/merge-route-smoke.mjs
+
+      - name: Sharing pages and sharing route synthetic HTTP regression
+        run: node scripts/sharing-route-smoke.mjs
+
+      - name: Invitation pages and invitation routes synthetic HTTP regression
+        run: node scripts/referral-route-smoke.mjs
+
+      - name: Sponsored seats page synthetic HTTP regression
+        run: node scripts/sponsorship-route-smoke.mjs
+
+      - name: Sponsors' pool, asking page and sponsorship route synthetic HTTP regression
+        run: node scripts/sponsor-pool-route-smoke.mjs
+
+      - name: My orders, refund request and order code synthetic HTTP regression
+        run: node scripts/orders-route-smoke.mjs
+
+      - name: What you have paid synthetic HTTP regression
+        run: node scripts/billing-route-smoke.mjs
+
+      - name: Receipt synthetic HTTP regression
+        run: node scripts/receipt-route-smoke.mjs
+
+      - name: Notifications synthetic HTTP regression
+        run: node scripts/notifications-route-smoke.mjs
+
+      - name: Plans synthetic HTTP regression
+        run: node scripts/plans-route-smoke.mjs
+
+      - name: Subscriptions synthetic HTTP regression
+        run: node scripts/subscriptions-route-smoke.mjs
+
+      - name: Policies synthetic HTTP regression
+        run: node scripts/policies-route-smoke.mjs
+
+      - name: Institution synthetic HTTP regression
+        run: node scripts/institution-route-smoke.mjs
+
+      - name: School codes synthetic HTTP regression
+        run: node scripts/seats-route-smoke.mjs
+
+      - name: Staff page for scholarly panels synthetic HTTP regression
+        run: node scripts/admin-panels-route-smoke.mjs
+
+      - name: Staff page for the reviewer register synthetic HTTP regression
+        run: node scripts/admin-reviewers-route-smoke.mjs
+
+      - name: Staff queue of learner reviews synthetic HTTP regression
+        run: node scripts/admin-course-reviews-route-smoke.mjs
+
+      - name: Staff desk for institutions synthetic HTTP regression
+        run: node scripts/admin-institutions-route-smoke.mjs
+
+      - name: Staff page that assigns reviews synthetic HTTP regression
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/admin-reviews-smoke.log"
+          if node scripts/admin-reviews-route-smoke.mjs > "$log" 2>&1; then
+            cat "$log"
+          else
+            cat "$log"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").slice(-2500).replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");console.log(`::error title=Admin reviews smoke::${s}`)' "$log"
+            exit 1
+          fi
+
+      - name: Teaching application synthetic HTTP regression
+        run: node scripts/teach-apply-route-smoke.mjs
+
+      - name: Teacher's dashboard and a new course synthetic HTTP regression
+        run: node scripts/teach-route-smoke.mjs
+
+      - name: Teacher's earnings and payout requests synthetic HTTP regression
+        run: node scripts/teach-money-route-smoke.mjs
+
+      - name: Finance's payout desk synthetic HTTP regression
+        run: node scripts/admin-payouts-route-smoke.mjs
+
+      - name: Teacher's course page and its settings synthetic HTTP regression
+        run: node scripts/teach-course-route-smoke.mjs
+
+      - name: Teacher's curriculum builder synthetic HTTP regression
+        run: node scripts/teach-curriculum-route-smoke.mjs
+
+      - name: Teacher's dated classes synthetic HTTP regression
+        run: node scripts/teach-classes-route-smoke.mjs
+
+      - name: Teacher's page of one class synthetic HTTP regression
+        run: node scripts/teach-roster-route-smoke.mjs
+
+      - name: Teacher's assignments synthetic HTTP regression
+        run: node scripts/teach-assignments-route-smoke.mjs
+
+      - name: Teacher's live classes and private recordings synthetic HTTP regression
+        run: node scripts/teach-live-route-smoke.mjs
+
+      - name: Discussion boards synthetic HTTP regression
+        run: node scripts/boards-route-smoke.mjs
+
+      - name: Email webhook synthetic HTTP regression
+        run: node scripts/email-webhook-route-smoke.mjs
+
+      - name: Translate button and staff teachers page synthetic HTTP regression
+        run: node scripts/translate-route-smoke.mjs
+
+      - name: Catalogue synthetic HTTP regression
+        run: node scripts/catalogue-route-smoke.mjs
+
+      - name: Lesson synthetic HTTP regression
+        run: node scripts/lesson-route-smoke.mjs
+
+      - name: Enrolled-course synthetic HTTP regression
+        run: node scripts/course-workspace-route-smoke.mjs
+
+      - name: Native mobile app unit suite
+        run: npm run test:mobile
+
+      - name: Web unit suite
+        run: npm run test:web
+
+      - name: Focused code lint
+        run: npm run lint
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Mobile types
+        run: npm run typecheck:mobile
+
+      - name: Production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: No translation catalogue in what the browser downloads
+        run: node scripts/client-bundle-check.mjs

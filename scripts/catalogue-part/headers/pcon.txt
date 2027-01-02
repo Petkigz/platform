@@ -1,0 +1,57 @@
+import type { LocaleCode } from '../locales.ts';
+import type { Messages } from './en.ts';
+
+/**
+ * The staff page for scholarly panels, `/admin/panels`: what a panel is and
+ * who does what, the three counts, whether publication waits for a panel,
+ * making a panel and setting its quorum, the members with a seat and giving
+ * or taking one, convening, adjourning and dissolving, the cases with their
+ * votes, recording a decision, opening a case on an unpublished version, and
+ * a sentence for each way the database refuses one of those.
+ *
+ * Written on 2026-11-29, in the same twenty-seven languages as the member's
+ * own page (`panel.`) and the rest of the staff pages (`staff.`,
+ * `console.`). **Written by the people who built the site and read by no
+ * speaker.** Several of these sentences say what the owner and the
+ * governance team can rely on and what they cannot undo: that a dissolved
+ * panel is never convened again, that a case is approved only at quorum and
+ * with more votes to approve than to reject, that only a checked and
+ * appointed reviewer can be given a seat, that a convened panel cannot be
+ * left under its quorum, and that nothing here holds a publication back
+ * while publication does not wait for a panel. A wrong one misdescribes a
+ * rule. Nothing here enforces one: the database decides, whatever the
+ * sentence says.
+ *
+ * Every count is a name, a colon and `{count}`, so that no language needs a
+ * plural form. `{count}`, `{number}`, `{cast}`, `{quorum}`, `{approve}`,
+ * `{reject}`, `{abstain}`, `{min}` and `{max}` arrive in the reader's
+ * digits.
+ *
+ * "Panel", "case", "quorum", "convene", "seat", "chair", "the owner", "the
+ * governance team", "the roles page" and "subject area" are said as
+ * `panel.` and `console.nPanels` say them in each language. Where those two
+ * disagreed about "case" (Indonesian, Vietnamese, Nepali), this part follows
+ * `panel.`, because a member reads the same case on that page; Bengali keeps
+ * the word of `console.nPanels`, because `panel.`'s word there is also the
+ * word for a subject, and this page needs both. French puts a no-break space
+ * before `:`, `;` and `?`. Uzbek writes oʻ and gʻ with U+02BB and the tutuq
+ * with U+02BC. Thai has no full stops.
+ *
+ * Twenty-seven sentences are copies, letter for letter, of what older parts
+ * say: the page's name and its eyebrow, the names of two neighbouring pages,
+ * the three states of a panel, the two seats, "Quorum: {count}", "Version
+ * {number}" and four states of a version, three ways a case ends, the two
+ * sentences that count votes, "Cancel", "Working…", and four ways of not
+ * being done. They are copied rather than borrowed so that this part is
+ * whole on its own.
+ *
+ * Not here: a panel's name and description, a member's name, a course's
+ * title, a subject area's name, the reason somebody typed and the sentence
+ * a decision was recorded with are what somebody typed, in whatever language
+ * they typed it. Nothing the database says in its own words is here either:
+ * a refusal reaches the reader as one of the `pcon.e…` sentences or not at
+ * all.
+ *
+ * Made by `scripts/catalogue-part/gen.py` from
+ * `scripts/catalogue-part/data/pcon.txt`.
+ */

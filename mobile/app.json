@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "AyahSpring",
+    "slug": "ayahspring",
+    "owner": "petkigzs-team",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ayahspring",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/app-icon.png",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.petkigz.ayahspring",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.petkigz.ayahspring",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#f4f8f5"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9d3ed632-744e-4d38-8cce-706909382c4c"
+      }
+    }
+  }
+}
