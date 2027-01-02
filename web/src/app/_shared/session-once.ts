@@ -7,23 +7,24 @@ export const SESSION_REFRESH_EVENT = 'ayahspring:session-refresh';
  * Who is signed in, asked once for each page that is loaded.
  *
  * The masthead asked `/api/session` by itself. The policy pop-up needs the
- * same answer, and a second request for it on every
- * page would be paid by every visitor. So the question is asked once, and
- * whoever needs the answer waits for the same one.
+ * same answer, and a second request for it on every page would be paid by every
+ * visitor. So the question is asked once, and whoever needs the answer waits
+ * for the same one.
  *
- * It lasts as long as the page: moving between pages inside the application
- * keeps the header that is already drawn. A full load or an in-page sign-in
- * invalidates the answer so mounted readers can refresh for the new session.
- *
- * A request that fails, or an answer that is not one, is "nobody": the
- * header stays as the server drew it and the notice says nothing.
+ * A request that fails, or an answer that is not one, is "nobody": the header
+ * stays as the server drew it and the notice says nothing.
  */
 let asked: Promise<SessionSummary> | null = null;
 
-export function sessionOnce(): Promise<SessionSummary> {
+type SessionOnceOptions = { nativeBridge?: boolean };
+
+export function sessionOnce(options: SessionOnceOptions = {}): Promise<SessionSummary> {
   asked ??= (async () => {
     try {
-      const response = await fetch('/api/session', { cache: 'no-store' });
+      const response = await fetch('/api/session', {
+        cache: 'no-store',
+        ...(options.nativeBridge ? { headers: { 'x-ayahspring-native-bridge': '1' } } : {}),
+      });
       if (!response.ok) return NOBODY;
       return parseSession(await response.json());
     } catch {
@@ -33,9 +34,12 @@ export function sessionOnce(): Promise<SessionSummary> {
   return asked;
 }
 
-/** Forget the signed-out page's cached answer and let mounted readers refresh. */
-export function refreshSessionOnce(): Promise<SessionSummary> {
+/** Forget the page's cached answer and let mounted readers refresh. */
+export function refreshSessionOnce(options: SessionOnceOptions = {}): Promise<SessionSummary> {
   asked = null;
+  // Create the marked request before notifying listeners; they reuse this
+  // promise instead of racing an unmarked `/api/session` request.
+  const answer = sessionOnce(options);
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(SESSION_REFRESH_EVENT));
-  return sessionOnce();
+  return answer;
 }

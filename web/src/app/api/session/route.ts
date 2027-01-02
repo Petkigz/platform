@@ -23,17 +23,29 @@ import { createClient } from '@/lib/supabase/server';
  */
 const noStore = { 'cache-control': 'no-store' } as const;
 
-export async function GET() {
+export async function GET(request: Request) {
+  const nativeBridgeProbe = request.headers.get('x-ayahspring-native-bridge') === '1';
+  const logNativeBridgeResult = (result: 'supabase_unconfigured' | 'auth_error' | 'no_session' | 'signed_in') => {
+    if (nativeBridgeProbe) console.info(`[native-session-bridge] ${result}`);
+  };
+
   if (!isSupabaseConfigured()) {
+    logNativeBridgeResult('supabase_unconfigured');
     return NextResponse.json({ signedIn: false }, { headers: noStore });
   }
 
   const supabase = await createClient();
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
 
-  if (!user) return NextResponse.json({ signedIn: false }, { headers: noStore });
+  if (authError) logNativeBridgeResult('auth_error');
+  if (!user) {
+    if (!authError) logNativeBridgeResult('no_session');
+    return NextResponse.json({ signedIn: false }, { headers: noStore });
+  }
+  logNativeBridgeResult('signed_in');
 
   const { data } = await supabase
     .from('user_profiles')

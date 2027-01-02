@@ -3,11 +3,27 @@ export type NativeBridgeCredentials = {
   refresh_token: string;
 };
 
+export const nativeBridgeFailureCodes = [
+  'supabase_unconfigured',
+  'native_session_rejected',
+  'server_session_not_signed_in',
+  'native_session_bridge_exception',
+  'native_sign_out_failed',
+  'native_auth_state_failed',
+] as const;
+
+export type NativeBridgeFailureCode = typeof nativeBridgeFailureCodes[number];
+
+export function isNativeBridgeFailureCode(value: unknown): value is NativeBridgeFailureCode {
+  return typeof value === 'string'
+    && (nativeBridgeFailureCodes as readonly string[]).includes(value);
+}
+
 export type NativeBridgeMessagePayload =
   | ({ type: 'auth-session' } & NativeBridgeCredentials)
   | { type: 'auth-signed-out' }
   | { type: 'bridge-ready'; signed_in: boolean }
-  | { type: 'bridge-error' };
+  | { type: 'bridge-error'; reason?: NativeBridgeFailureCode };
 
 export type NativeBridgeMessage = NativeBridgeMessagePayload & { bridge_id: string };
 

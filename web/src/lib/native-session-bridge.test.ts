@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import {
   isNativeBridgeCredentials,
+  isNativeBridgeFailureCode,
   isNativeBridgeId,
   sameNativeSession,
   shouldBrowserAutoRefreshToken,
@@ -16,6 +17,13 @@ const session = {
 test('native bridge ids must match the short-lived page handshake format', () => {
   assert.equal(isNativeBridgeId('as-abc123-00112233445566778899aabb'), true);
   assert.equal(isNativeBridgeId('wrong-id'), false);
+});
+
+test('native bridge diagnostics accept only non-sensitive fixed reason codes', () => {
+  assert.equal(isNativeBridgeFailureCode('server_session_not_signed_in'), true);
+  assert.equal(isNativeBridgeFailureCode('native_session_rejected'), true);
+  assert.equal(isNativeBridgeFailureCode('access_token_invalid_eyJhbGciOi...'), false);
+  assert.equal(isNativeBridgeFailureCode(''), false);
 });
 
 test('native bridge accepts only bounded session tokens', () => {

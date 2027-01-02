@@ -26,6 +26,7 @@ import {
   nativeSignOutInjection,
   parsePlatformSessionMessage,
   safePlatformPath,
+  type PlatformBridgeFailureCode,
   trustedPlatformOrigin,
 } from '@/lib/platform-bridge';
 import { platformPathRequiresNativeSession } from '@/lib/platform-route';
@@ -66,6 +67,7 @@ export default function PlatformScreen() {
   const [loading, setLoading] = useState(true);
   const [canGoBack, setCanGoBack] = useState(false);
   const [bridgeState, setBridgeState] = useState<'connecting' | 'ready' | 'error'>('connecting');
+  const [bridgeFailure, setBridgeFailure] = useState<PlatformBridgeFailureCode | null>(null);
   const [loadError, setLoadError] = useState(false);
 
   sessionRef.current = session;
@@ -84,7 +86,10 @@ export default function PlatformScreen() {
   useEffect(() => {
     if (!ready || loading || bridgeState !== 'connecting'
       || !loadedTrustedDocument.current || !isTrustedPlatformUrl(currentUrlRef.current, siteUrl)) return;
-    const timeout = setTimeout(() => setBridgeState('error'), 15_000);
+    const timeout = setTimeout(() => {
+      setBridgeFailure('native_bridge_timeout');
+      setBridgeState('error');
+    }, 15_000);
     return () => clearTimeout(timeout);
   }, [bridgeState, currentUrl, loading, pageRevision, ready, siteUrl]);
 
@@ -129,6 +134,11 @@ export default function PlatformScreen() {
     webView.current?.injectJavaScript(script);
   }, [isFirstParty, pageRevision, ready, requestedPath, requiresNativeSession, session, siteUrl, targetUrl]);
 
+  function failBridge(reason: PlatformBridgeFailureCode) {
+    setBridgeFailure(reason);
+    setBridgeState('error');
+  }
+
   function updateNavigation(navigation: Pick<WebViewNavigation, 'url' | 'canGoBack'>) {
     currentUrlRef.current = navigation.url;
     setCurrentUrl(navigation.url);
@@ -141,6 +151,7 @@ export default function PlatformScreen() {
     webReportedSignedOut.current = false;
     webReportedSession.current = null;
     webSessionSyncFailed.current = false;
+    setBridgeFailure(null);
     setBridgeState('connecting');
     updateNavigation(navigation);
     loadedTrustedDocument.current = false;
@@ -174,7 +185,7 @@ export default function PlatformScreen() {
     if (message.type === 'auth-session') {
       if (!client || !isNativeSessionPayload(message)) {
         webSessionSyncFailed.current = true;
-        setBridgeState('error');
+        failBridge('native_session_payload_invalid');
         return;
       }
       if (!canImportWebSessionIntoNative(readyRef.current, Boolean(sessionRef.current))) {
@@ -206,7 +217,7 @@ export default function PlatformScreen() {
         })
         .catch(() => {
           webSessionSyncFailed.current = true;
-          setBridgeState('error');
+          failBridge('native_session_sync_failed');
         });
       await sessionSync.current;
       return;
@@ -224,7 +235,7 @@ export default function PlatformScreen() {
         })
         .catch(() => {
           webSessionSyncFailed.current = true;
-          setBridgeState('error');
+          failBridge('native_sign_out_failed');
         });
       await sessionSync.current;
       return;
@@ -233,7 +244,7 @@ export default function PlatformScreen() {
     if (message.type === 'bridge-error') {
       webSessionReady.current = false;
       webSessionSyncFailed.current = true;
-      setBridgeState('error');
+      failBridge(message.reason ?? 'web_bridge_error');
       if (!requiresNativeSession) navigateToRequestedPath();
       return;
     }
@@ -258,7 +269,7 @@ export default function PlatformScreen() {
       try {
         await sessionSync.current;
         if (webSessionSyncFailed.current) {
-          setBridgeState('error');
+          failBridge('native_session_sync_failed');
           return;
         }
         if (message.signed_in && client) {
@@ -268,17 +279,18 @@ export default function PlatformScreen() {
             current.access_token !== expected.access_token
             || current.refresh_token !== expected.refresh_token
           ))) {
-            setBridgeState('error');
+            failBridge('native_session_mismatch');
             return;
           }
         } else if (!message.signed_in && sessionRef.current) {
           return;
         }
         webSessionReady.current = true;
+        setBridgeFailure(null);
         setBridgeState('ready');
         navigateToRequestedPath();
       } catch {
-        setBridgeState('error');
+        failBridge('native_session_check_failed');
       }
     }
   }
@@ -405,8 +417,8 @@ export default function PlatformScreen() {
                 <StateBlock
                   title={session ? 'We could not confirm your app sign-in' : 'We could not clear the previous web session'}
                   detail={session
-                    ? 'This feature is paused. The app did not open a second sign-in page, and your native session has not been changed. Check your connection and retry.'
-                    : 'This page is blocked until the old web session is cleared. Use the app sign-in or retry; we will not ask you to log in on a web page.'}
+                    ? `This feature is paused. The app did not open a second sign-in page, and your native session has not been changed. Check your connection and retry.${bridgeFailure ? ` Diagnostic code: ${bridgeFailure}.` : ''}`
+                    : `This page is blocked until the old web session is cleared. Use the app sign-in or retry; we will not ask you to log in on a web page.${bridgeFailure ? ` Diagnostic code: ${bridgeFailure}.` : ''}`}
                   action={(
                     <View style={styles.sessionActions}>
                       <AppButton title="Retry secure connection" icon="refresh-outline" onPress={() => webView.current?.reload()} />

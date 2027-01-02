@@ -2,12 +2,44 @@ import type { Session } from '@supabase/supabase-js';
 
 const MAX_ACCESS_TOKEN_LENGTH = 8_192;
 const MAX_REFRESH_TOKEN_LENGTH = 2_048;
+const PLATFORM_BRIDGE_FAILURE_CODES = new Set<PlatformBridgeFailureCode>([
+  'supabase_unconfigured',
+  'native_session_rejected',
+  'server_session_not_signed_in',
+  'native_session_bridge_exception',
+  'native_sign_out_failed',
+  'native_auth_state_failed',
+  'native_session_sync_failed',
+  'native_session_payload_invalid',
+  'native_session_mismatch',
+  'native_session_check_failed',
+  'native_bridge_timeout',
+  'web_bridge_error',
+]);
+
+function isPlatformBridgeFailureCode(value: unknown): value is PlatformBridgeFailureCode {
+  return typeof value === 'string' && PLATFORM_BRIDGE_FAILURE_CODES.has(value as PlatformBridgeFailureCode);
+}
+
+export type PlatformBridgeFailureCode =
+  | 'supabase_unconfigured'
+  | 'native_session_rejected'
+  | 'server_session_not_signed_in'
+  | 'native_session_bridge_exception'
+  | 'native_sign_out_failed'
+  | 'native_auth_state_failed'
+  | 'native_session_sync_failed'
+  | 'native_session_payload_invalid'
+  | 'native_session_mismatch'
+  | 'native_session_check_failed'
+  | 'native_bridge_timeout'
+  | 'web_bridge_error';
 
 export type PlatformSessionMessage =
   | { type: 'auth-session'; bridge_id: string; access_token: string; refresh_token: string }
   | { type: 'auth-signed-out'; bridge_id: string }
   | { type: 'bridge-ready'; bridge_id: string; signed_in: boolean }
-  | { type: 'bridge-error'; bridge_id: string };
+  | { type: 'bridge-error'; bridge_id: string; reason?: PlatformBridgeFailureCode };
 
 export function createNativeBridgeId(now = Date.now(), random = Math.random): string {
   const suffix = Array.from({ length: 4 }, () =>
@@ -145,6 +177,11 @@ export function parsePlatformSessionMessage(raw: string, expectedBridgeId: strin
   if (record.type === 'bridge-ready' && typeof record.signed_in === 'boolean') {
     return { type: 'bridge-ready', bridge_id: expectedBridgeId, signed_in: record.signed_in };
   }
-  if (record.type === 'bridge-error') return { type: 'bridge-error', bridge_id: expectedBridgeId };
+  if (record.type === 'bridge-error') {
+    const reason = isPlatformBridgeFailureCode(record.reason) ? record.reason : undefined;
+    return reason
+      ? { type: 'bridge-error', bridge_id: expectedBridgeId, reason }
+      : { type: 'bridge-error', bridge_id: expectedBridgeId };
+  }
   return null;
 }

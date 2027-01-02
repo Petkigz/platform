@@ -161,3 +161,12 @@ test('staff have a way back to the console from every page, and nobody else is s
   assert.match(link, /\{\.\.\.\(mark \?\? \{\}\)\}/u);
   assert.doesNotMatch(read('./session.ts'), /label: 'Admin'/u);
 });
+
+test('native bridge session probes log only fixed outcomes without session identifiers', () => {
+  const route = readFileSync(new URL('../app/api/session/route.ts', import.meta.url), 'utf8');
+  const sessionOnce = readFileSync(new URL('../app/_shared/session-once.ts', import.meta.url), 'utf8');
+  assert.match(sessionOnce, /x-ayahspring-native-bridge/u);
+  assert.match(route, /request\.headers\.get\('x-ayahspring-native-bridge'\) === '1'/u);
+  assert.match(route, /console\.info\(`\[native-session-bridge\] \$\{result\}`\)/u);
+  assert.doesNotMatch(route, /console\.(?:info|log|warn)\([^)]*(?:user\.id|access_token|refresh_token)/u);
+});

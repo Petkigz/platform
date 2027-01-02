@@ -132,6 +132,14 @@ test('WebView bridge messages accept only the small auth protocol', () => {
   });
   assert.equal(parsePlatformSessionMessage(JSON.stringify({ type: 'bridge-ready', signed_in: true }), bridgeId), null);
   assert.equal(parsePlatformSessionMessage(JSON.stringify({ type: 'bridge-error', bridge_id: 'other-id' }), bridgeId), null);
+  assert.deepEqual(parsePlatformSessionMessage(JSON.stringify({
+    type: 'bridge-error', bridge_id: bridgeId, reason: 'server_session_not_signed_in',
+  }), bridgeId), {
+    type: 'bridge-error', bridge_id: bridgeId, reason: 'server_session_not_signed_in',
+  });
+  assert.deepEqual(parsePlatformSessionMessage(JSON.stringify({
+    type: 'bridge-error', bridge_id: bridgeId, reason: 'raw token from server',
+  }), bridgeId), { type: 'bridge-error', bridge_id: bridgeId });
   assert.equal(parsePlatformSessionMessage(JSON.stringify({ type: 'auth-session', bridge_id: bridgeId, access_token: 'short', refresh_token: 'bad' }), bridgeId), null);
   assert.equal(parsePlatformSessionMessage('not json', bridgeId), null);
 });

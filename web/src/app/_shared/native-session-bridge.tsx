@@ -62,7 +62,7 @@ export function NativeSessionBridge() {
         const bridgeId = currentNativeBridgeId();
         if (!active || !bridge || !bridgeId || window.ReactNativeWebView !== bridge) return;
         try {
-          bridge.postMessage(JSON.stringify({ type: 'bridge-error', bridge_id: bridgeId }));
+          bridge.postMessage(JSON.stringify({ type: 'bridge-error', reason: 'supabase_unconfigured', bridge_id: bridgeId }));
           bridge.postMessage(JSON.stringify({ type: 'bridge-ready', bridge_id: bridgeId, signed_in: false }));
         } catch {
           // A closed native bridge is a normal teardown, not an auth failure.
@@ -115,18 +115,18 @@ export function NativeSessionBridge() {
           : null)) {
           const { error } = await supabase.auth.setSession(raw);
           if (error) {
-            post({ type: 'bridge-error' });
+            post({ type: 'bridge-error', reason: 'native_session_rejected' });
             return;
           }
         }
-        const serverSession = await refreshSessionOnce();
+        const serverSession = await refreshSessionOnce({ nativeBridge: true });
         if (!serverSession.signedIn) {
-          post({ type: 'bridge-error' });
+          post({ type: 'bridge-error', reason: 'server_session_not_signed_in' });
           return;
         }
         post({ type: 'bridge-ready', signed_in: true });
       } catch {
-        post({ type: 'bridge-error' });
+        post({ type: 'bridge-error', reason: 'native_session_bridge_exception' });
       } finally {
         if (window.__AYAHSPRING_NATIVE_SESSION__ === raw) {
           delete window.__AYAHSPRING_NATIVE_SESSION__;
@@ -147,10 +147,10 @@ export function NativeSessionBridge() {
       delete window.__AYAHSPRING_NATIVE_SESSION__;
       try {
         const { error } = await supabase.auth.signOut();
-        if (error) post({ type: 'bridge-error' });
-        else await refreshSessionOnce();
+        if (error) post({ type: 'bridge-error', reason: 'native_sign_out_failed' });
+        else await refreshSessionOnce({ nativeBridge: true });
       } catch {
-        post({ type: 'bridge-error' });
+        post({ type: 'bridge-error', reason: 'native_sign_out_failed' });
       } finally {
         applyingNativeSignOut = false;
         if (hasPendingNativeSignOut()) {
@@ -180,7 +180,7 @@ export function NativeSessionBridge() {
           post({ type: 'bridge-ready', signed_in: false });
         }
       } catch {
-        post({ type: 'bridge-error' });
+        post({ type: 'bridge-error', reason: 'native_auth_state_failed' });
       }
     }
 
