@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { cookies, headers } from 'next/headers';
+import { Analytics } from '@vercel/analytics/next';
 
 import { A11Y_BOOT } from '@/lib/a11y';
 import {
@@ -278,6 +279,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           then omit their URL rather than invent one. */}
       <JsonLdScript data={organisationJsonLd(origin)} />
       <JsonLdScript data={websiteJsonLd(origin)} />
+
+      <Analytics />
 
       </body>
     </html>
